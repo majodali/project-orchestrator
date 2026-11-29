@@ -9304,7 +9304,7 @@
       "id": "T302",
       "node": "P2-N073",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -9312,11 +9312,11 @@
         "out": null
       },
       "opened": "2026-11-29T01:33:22Z",
-      "closed": null,
+      "closed": "2026-11-29T01:48:00Z",
       "base": "9b04e596b267aba55c7577a87b263b2cdfca8423",
       "ref": null,
-      "pr": null,
-      "summary": "Read the results of preview deploy runs 7-8 and teardown run 4 (dispatched by the owner per D187) against open PR #69; verify criteria 7-12 and 14, finish documentation, and close the rework if every criterion is met.",
+      "pr": "majodali/project-orchestrator-service#69",
+      "summary": "Added scripts/preview-endpoint-check.sh and a workflow step proving criterion 7 (the API Gateway endpoint) after live is promoted. Documented that criteria 8 and 9 are proven by run 8, and recorded production's unchanged commit around that run. CI green on PR #69. Criterion 7's round-trip, criterion 10's FunctionVersion, and criterion 11's write exercise still need further owner action.",
       "notes": null
     }
   ],
@@ -11785,6 +11785,36 @@
       "chosen": "Leave it as built: the caller names the target in nodeId, so a done target is never removed unseen.",
       "decided": "2026-11-29",
       "rationale": "Asked by T301 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D190",
+      "node": "P2-N073",
+      "question": "Run 8 (2026-11-29) proved criteria 8 and 9 against pull request #69, but its /mcp/<owner>/<repo> round trip through the API Gateway Endpoint (criterion 7) was never exercised — the step that tests it (scripts/preview-endpoint-check.sh) only exists as of this task's commit. Criterion 10's FunctionVersion half also still needs a read against the production Lambda alias, which the preview deploy role is deliberately scoped away from (D149, D151) and no session holds a credential for. Dispatch preview.yml again against open pull request #69 (now carrying the new check), and read production's live FunctionVersion by hand immediately before and after with the owner's own AWS access, recording both numbers in docs/runbook.md's new paragraph?",
+      "options": [
+        "Dispatch preview.yml against #69 now, read production's live FunctionVersion before and after by hand, and signal this node so execute resumes to read the results",
+        "Hold the node here; something else should happen first"
+      ],
+      "default": "Dispatch preview.yml against #69 now, read production's live FunctionVersion before and after by hand, and signal this node so execute resumes to read the results",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T302 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D191",
+      "node": "P2-N073",
+      "question": "Criterion 11's second half (a write tool exercised against the preview, confirming majodali/project-orchestrator's orchestration/state.json gains no commit) needs O-prev-7 — the preview's own bearer token made available to a session as PREVIEW_MCP_AUTH_TOKEN (docs/specs/p2-n063-verify-before-deploy.md, \"The owner's actions, exactly\"), never pasted anywhere. Not provisioned to any session yet. Provision it now, so a future execute task can run that check?",
+      "options": [
+        "Provision O-prev-7 (PREVIEW_MCP_AUTH_TOKEN) now",
+        "Defer it; this criterion waits"
+      ],
+      "default": "Provision O-prev-7 (PREVIEW_MCP_AUTH_TOKEN) now",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T302 at close.",
       "standing": false,
       "source": null
     }
