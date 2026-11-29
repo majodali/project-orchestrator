@@ -3182,7 +3182,7 @@
       "kind": "work",
       "title": "Verification against a preview in the process pages",
       "outcome": "The reviewer's page and the two process pages say that a criterion needing a running deployment is verified against a preview before the merge, and which token reaches it.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N063",
       "repository": null,
       "after": [
@@ -9525,6 +9525,25 @@
       "ref": null,
       "pr": null,
       "summary": "Bring the runbook's preview section level with PR #69 (merged) and the preview-deploy runs 13/14 that proved the endpoint-check step; record D195's PREVIEW_STACK_NAME note.",
+      "notes": null
+    },
+    {
+      "id": "T310",
+      "node": "P2-N075",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-29T21:50:59Z",
+      "closed": null,
+      "base": "e6d4540a5e083e533d10a80b3d9f3de9a3871510",
+      "ref": null,
+      "pr": null,
+      "summary": "Document the preview-verification rule: reviewer.md's handling of criteria needing a running deployment, the PREVIEW_MCP_AUTH_TOKEN name, and the rule in task-loop.md/how-we-work.md that previews gate merges, not the owner.",
       "notes": null
     }
   ],
