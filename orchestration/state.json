@@ -9215,6 +9215,25 @@
       "pr": "majodali/project-orchestrator#103",
       "summary": "Closed. Criterion 14 met as recorded (D179, RU-019): the mislabel is fixed, all fourteen fired sessions in the frozen window are listed, the record is 300 lines. Criteria 15-16: every figure, mean and ratio matches state.json and the journal. PR #103 at d880983, checks green, three documents only.",
       "notes": null
+    },
+    {
+      "id": "T299",
+      "node": "P2-N073",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-29T00:13:03Z",
+      "closed": null,
+      "base": "e7cf57106e61bdb729a6b78eef05629ea2a23587",
+      "ref": null,
+      "pr": null,
+      "summary": "Read the results of the preview.yml dispatch against PR #69 (per D185) and close out the real-run criteria (7-12, 14) of P2-N073, or report what remains.",
+      "notes": null
     }
   ],
   "decisions": [
