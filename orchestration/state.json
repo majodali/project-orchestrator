@@ -12333,8 +12333,8 @@
         "C: raise the line bounds (task-loop.md 300, how-we-work.md 200) so prose can wrap at 72 again"
       ],
       "default": "A: it stands. The verdict does not depend on it: no criterion names a wrap width, and both files are inside their recorded bounds.",
-      "chosen": null,
-      "decided": null,
+      "chosen": "A: it stands. The verdict does not depend on it: no criterion names a wrap width, and both files are inside their recorded bounds.",
+      "decided": "2026-11-29",
       "rationale": "Asked by T312 at close.",
       "standing": false,
       "source": null
