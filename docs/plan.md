@@ -32,7 +32,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- Verification of Refusal to remove a node with done children (P2-N092) [majodali/project-orchestrator-service] [specified] — T301
 
 ## In progress, children carry the work
 
@@ -531,6 +531,8 @@ Documents: [plan](plans/orchestration-service.md).
 - **Refusal to remove a node with done children** (P2-N091, verifying) [majodali/project-orchestrator-service]
   `node_remove` refuses a node that has a done node beneath it unless the caller names those nodes, so finished work is never removed unseen.
   Note: Added at the owner's instruction, 2026-11-28 ("add a node"). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service, where a merge deploys, so it starts on approval. Why. On 2026-11-28 P3-N015 was removed under D075 and D183. The service removed its four children with it and its answer said nothing of them. Three were done nodes (P3-N017, P3-N018, P3-N019); the owner had them restored as P3-N022, P3-N023 and P3-N024. The owner's rule, 2026-11-28: when the plan changes, nodes that no longer contribute required outcomes can be removed; a done node that did contribute must remain. The owner's direction for later, not this node's work: plan nodes should form a graph whose edges are the outcomes one node delivers that another node or the project requires, and that graph will then say whether a node can be removed unseen. Criteria. 1. `node_remove` on a node with any descendant at stage `done` is refused, with nothing committed, and the refusal names each done descendant with its title. 2. The caller can proceed by listing those identifiers in a new input field; the removal then commits, and the journal line names every node removed, done or not. 3. `node_remove`'s answer always lists every node it removed, so a removal of children is never silent, done or not. 4. A node with no done descendant is removed as today. A test shows each of the three cases. 5. The view's remove action, if it has one, follows the same rule; if it has none, the pull request says so. 6. The tool's description says the rule. No existing test changes except to add; any other change to an existing test is an ask. 7. Build, tests, lint and format pass on the pull request.
+  - check: **Verification of Refusal to remove a node with done children** (P2-N092, specified) [majodali/project-orchestrator-service]
+    P2-N091 is verified against its outcome.
 
 ## Decisions taken
 

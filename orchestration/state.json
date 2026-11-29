@@ -9277,6 +9277,25 @@
       "pr": "majodali/project-orchestrator-service#70",
       "summary": "node_remove refuses a node with a done descendant unless confirmDone names it; confirmed removal commits and the journal names every node removed, done or not. View has no remove action. Build, tests, lint, format pass.",
       "notes": null
+    },
+    {
+      "id": "T301",
+      "node": "P2-N092",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-29T00:22:05Z",
+      "closed": null,
+      "base": "93adcff47e79a07882ad26c0b57a1fad418fab32",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N091, Refusal to remove a node with done children, against its outcome and criteria, at the commit its execute task delivered.",
+      "notes": null
     }
   ],
   "decisions": [
