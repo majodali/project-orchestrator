@@ -9348,7 +9348,7 @@
       "id": "T304",
       "node": "P2-N073",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": "claude-sonnet-5",
       "tokens": {
@@ -9356,11 +9356,11 @@
         "out": null
       },
       "opened": "2026-11-29T20:35:05Z",
-      "closed": null,
+      "closed": "2026-11-29T20:40:40Z",
       "base": "c67f7cac0c511673c3a3bc27af816f1b32d72697",
-      "ref": null,
-      "pr": null,
-      "summary": "Record run 12's new preview Endpoint and criterion 12/10 close-out in docs/runbook.md on PR #69; determine whether the endpoint-check step still needs #69 merged before it can be proven, and close accordingly.",
+      "ref": "d6b656d",
+      "pr": "majodali/project-orchestrator-service#69",
+      "summary": "Recorded run 12's new preview Endpoint and criterion 12's teardown-and-recreate close-out in docs/runbook.md (PR #69). Every criterion needing a real run (7-12, 14) is now recorded. CI green on the new commit. Only the new endpoint-check workflow step's own first dispatch remains, which needs #69 on main (criterion 1: the definition that runs is main's).",
       "notes": null
     }
   ],
@@ -11874,6 +11874,21 @@
       "chosen": "Dispatch preview-teardown.yml now, confirm production still answers, then redeploy and record the new Endpoint, and signal this node so execute resumes",
       "decided": "2026-11-29",
       "rationale": "Asked by T303 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D193",
+      "node": "P2-N073",
+      "question": "Every criterion of P2-N073 that needed a real run now has one recorded (criteria 7-12, 14), including criterion 12's teardown-and-recreate (preview teardown run 5, preview deploy run 12 recreating the stack, production checked unchanged around the teardown). The one thing still unproven is the new \"Confirm the preview's own API Gateway endpoint\" workflow step itself (scripts/preview-endpoint-check.sh) actually running: GitHub only ever dispatches workflow_dispatch/schedule from the workflow file as it stands on main (criterion 1), so no run before this pull request merges can exercise the step this pull request added. Merge #69 now, as on P2-N055 (D154) and this node's own #63 (D181), so a session can read the first post-merge dispatch and close out the node?",
+      "options": [
+        "Merge #69 now; the merge deploys production, but only workflow, template.yaml and documentation changes are included (no service-owned file is touched). Once it's on main, a session dispatches preview.yml once more, confirms the endpoint-check step runs and reports correctly, and closes the node.",
+        "Hold the merge; say what should happen first."
+      ],
+      "default": "Merge #69 now; the merge deploys production, but only workflow, template.yaml and documentation changes are included. Once it's on main, a session dispatches preview.yml once more, confirms the endpoint-check step runs, and closes the node.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T304 at close.",
       "standing": false,
       "source": null
     }
