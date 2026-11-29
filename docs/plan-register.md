@@ -129,7 +129,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N073 [done] Preview deployment of an unmerged pull request
     - P2-N074 [done] Preview dispatch from the service
     - P2-N075 [done] Verification against a preview in the process pages
-    - P2-N099 [verifying] Three faults of the first automatic preview dispatch
+    - P2-N099 [done] Three faults of the first automatic preview dispatch
   - P2-N071 [identified] The break down step on offer to a planner
   - P2-N077 [done] Readable long text on the view's node page
   - P2-N080 [identified] Report of a failed deploy after the service's own merge

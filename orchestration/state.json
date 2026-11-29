@@ -3239,7 +3239,7 @@
       "kind": "work",
       "title": "Three faults of the first automatic preview dispatch",
       "outcome": "A deploy passes with no preview configured, the service starts a preview only for an open pull request in the previewed repository, and a preview run passes its first step on `main`.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N063",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3249,7 +3249,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-11-29",
       "note": "Added at the owner's instruction, 2026-11-29 (\"add the node\"). It is a child of P2-N063 because P2-N063's own end-to-end demonstration cannot pass while these stand. This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. The owner wants it now, so it starts by itself.\n\nWhat was observed on 2026-11-29, each read from the run's log by the delegating session.\nA. Deploy run 68 (the service's merge of #72, 21:50Z) failed: \"Invalid value for '--parameter-overrides': PreviewDeploys= is not a valid format\". scripts/deploy.sh passes `PreviewDeploys=${PREVIEW_DEPLOYS}` and the variable was unset. Production stayed at the earlier commit until the owner set the variable and Deploy run 69 passed at 22:02Z. With the variable removed, every deploy would fail again.\nB. At 22:03Z the reviewer claimed P2-N063's verification (T313) and the service's App dispatched Preview deploy runs 15 and 16. Run 16 carried `PR_NUMBER: 100`: majodali/project-orchestrator#100, P2-N063's specification, sent to the service repository's workflow. `previewForVerify` in src/stateTools.ts takes every pull request of the verified node and passes only its number to the previewed repository; it does not check that the pull request is in that repository. Where the number happens to exist there, the preview would deploy an unrelated pull request.\nC. Runs 15 and 16 both failed at the first step: \"./scripts/preview-gate-check.sh: No such file or directory\". #71 moved the gate into that script, and .github/workflows/preview.yml runs it before the Checkout step. Run 14 passed because the workflow that ran was `main`'s as it stood before #71 merged. Since #71 merged, no preview run can pass, the scheduled one included.\n\nCriteria.\n1. scripts/deploy.sh and the deploy pass with `PREVIEW_DEPLOYS` unset or empty: the parameter is omitted or given a form `sam deploy` accepts, and template.yaml's default applies. A test runs the script's argument building with the variable unset, empty and set, in the manner of the existing deploy-script tests, and the pull request records the exact `sam deploy` arguments in each case.\n2. The service dispatches a preview only for a pull request whose repository is the previewed repository. A pull request of the verified node in another repository is named in the answer as not previewed, with its reason, and no dispatch is made for it. Tests: a node with one pull request in the previewed repository and one in another; a node whose only pull request is in another repository.\n3. The service does not dispatch for a pull request it can see is merged or closed (it reads this already for P2-N087's answer); the answer says so. If it cannot read the state, it dispatches and says it could not check.\n4. In .github/workflows/preview.yml the gate runs from a file that exists when it runs. The gate still runs before any AWS credential is configured (P2-N073's criterion 2), and it still runs `main`'s gate and never the pull request's own copy: the pull request's code must not be able to weaken the check that decides whether it is deployed. The pull request says how both hold (for instance a checkout of `main` for the gate, then the checkout of the merge ref), and test/previewGateCheck.test.ts still passes.\n5. .github/workflows/preview-teardown.yml and the scheduled path of preview.yml are checked for the same fault (a script used before a checkout) and the pull request says what was found.\n6. A workflow change cannot be previewed, because the workflow that runs is always `main`'s. docs/runbook.md's preview section says so in one paragraph, with fault C as the example and what to do instead: after a merge that changes a workflow, one dispatch on an open pull request, or the next scheduled run, is its first test.\n7. No existing test changes except to add; any other change to an existing test is an ask. Build, tests, lint, format and `sam validate --lint` pass on the pull request.\n8. After the merge and the deploy, not provable before them: a preview run started on an open pull request passes its first step, and the next scheduled run passes. The reviewer records the first and, if no pull request is open, says the scheduled run will show it and when."
     },
     {
@@ -3257,7 +3257,7 @@
       "kind": "check",
       "title": "Verification of Three faults of the first automatic preview dispatch",
       "outcome": "P2-N099 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N099",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3267,7 +3267,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-11-29",
       "note": null
     },
     {
@@ -9778,7 +9778,7 @@
       "id": "T317",
       "node": "P2-N100",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -9786,11 +9786,11 @@
         "out": null
       },
       "opened": "2026-11-29T22:51:39Z",
-      "closed": null,
+      "closed": "2026-11-29T22:56:31Z",
       "base": "8548aef13bd34f26d8b7c895cec27bbe99610397",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N099, Three faults of the first automatic preview dispatch, against its criteria and outcome.",
+      "ref": "28fd8a02b9f7fd6fa7e1af5f7bde7aa65ce6f204",
+      "pr": "majodali/project-orchestrator-service#74",
+      "summary": "Verified at head 28fd8a0, branch t316-p2-n099-preview-dispatch-faults. Criteria 1-7 met: deploy.sh omits PreviewDeploys when unset or empty; previewForVerify skips other-repository and merged/closed pull requests; preview.yml checks out main before the gate; teardown clear; runbook paragraph added; 7 tests added, no assertion changed; build, test, lint, format, sam lint pass. Criterion 8 recorded: unprovable before merge.",
       "notes": null
     }
   ],
@@ -12459,6 +12459,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T315 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D203",
+      "node": "P2-N099",
+      "question": "Criterion 8's second half, the next scheduled preview run passing, needs the repository variable PREVIEW_SCHEDULE_ENABLED in majodali/project-orchestrator-service not to be \"false\": the scheduled run at 06:17Z skips itself when it is. A session cannot read that variable. Should the owner check it after this merge and deploy?",
+      "options": [
+        "A: the owner checks PREVIEW_SCHEDULE_ENABLED after the merge and sets it true if it is \"false\", so the 2026-11-30 06:17Z run tests the fix",
+        "B: leave it as it stands, and let the next dispatch on an unrelated open pull request be the first test instead",
+        "C: no action, and record criterion 8's second half as untested"
+      ],
+      "default": "A: the owner checks PREVIEW_SCHEDULE_ENABLED after the merge and sets it true if it is \"false\".",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T317 at close.",
       "standing": false,
       "source": null
     }
