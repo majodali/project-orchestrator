@@ -11619,8 +11619,8 @@
         "Hold the node until a different open pull request is chosen first"
       ],
       "default": "Dispatch preview.yml with pull_request_number=69 now, while #69 is open, and signal this node so execute resumes to read the run's results",
-      "chosen": null,
-      "decided": null,
+      "chosen": "Dispatch preview.yml with pull_request_number=69 now, while #69 is open, and signal this node so execute resumes to read the run's results",
+      "decided": "2026-11-29",
       "rationale": "Asked by T286 at close.",
       "standing": false,
       "source": null
