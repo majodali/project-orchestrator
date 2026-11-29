@@ -3239,7 +3239,7 @@
       "kind": "work",
       "title": "Three faults of the first automatic preview dispatch",
       "outcome": "A deploy passes with no preview configured, the service starts a preview only for an open pull request in the previewed repository, and a preview run passes its first step on `main`.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N063",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -9732,6 +9732,25 @@
       "ref": "408f7c8593e64e7f06eb40684766ff240bf93c59",
       "pr": null,
       "summary": "Verified P2-N063: all six criteria met. The record (#107, 178 lines) names P2-N073, service#71, the endpoint and commit 29b85e0, and T306's close; git shows #71 merged by the service bot with no other merge between #69's and #71's. Four checks pass here; #71's four green. Three asks.",
+      "notes": null
+    },
+    {
+      "id": "T316",
+      "node": "P2-N099",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-29T22:38:50Z",
+      "closed": null,
+      "base": "4157cffdda09d1420d20a1b5e8acc113f97c2e80",
+      "ref": null,
+      "pr": null,
+      "summary": "Fix three preview-dispatch faults: deploy.sh PREVIEW_DEPLOYS arg, cross-repo PR dispatch, and missing preview-gate-check.sh before checkout.",
       "notes": null
     }
   ],
