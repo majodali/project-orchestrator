@@ -12041,8 +12041,8 @@
         "Leave both and note in the runbook that the variable is provisioned but unused"
       ],
       "default": "Leave both and note in the runbook that the variable is provisioned but unused",
-      "chosen": null,
-      "decided": null,
+      "chosen": "Leave both and note in the runbook that the variable is provisioned but unused",
+      "decided": "2026-11-29",
       "rationale": "Asked by T306 at close.",
       "standing": false,
       "source": null
