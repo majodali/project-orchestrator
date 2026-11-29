@@ -9693,6 +9693,25 @@
       "pr": "majodali/project-orchestrator#107",
       "summary": "Added docs/plans/p2-n063-verify-before-deploy-record.md (178 lines) recording the T313-named gap: node P2-N073's demonstration (PR#71, merged by the service, not the owner), production's FunctionVersion/commit before and after that merge's deploy, the preview run's OIDC subject vs production's, and O-prev-1..7 all done, no per-PR owner action remaining.",
       "notes": null
+    },
+    {
+      "id": "T315",
+      "node": "P2-N098",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-29T22:22:59Z",
+      "closed": null,
+      "base": "e7331a2f8333cbae5c2ef4cc03c99e18b2d5d51f",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N063 \"Service change verified before it is deployed\" against its criteria after the rework that followed T313's failed verification.",
+      "notes": null
     }
   ],
   "decisions": [
