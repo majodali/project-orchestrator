@@ -11763,8 +11763,8 @@
         "Leave it as built: the criterion and the outcome both say \"beneath\", and the caller always names the target in nodeId"
       ],
       "default": "Leave it as built: the caller names the target in nodeId, so a done target is never removed unseen.",
-      "chosen": null,
-      "decided": null,
+      "chosen": "Leave it as built: the caller names the target in nodeId, so a done target is never removed unseen.",
+      "decided": "2026-11-29",
       "rationale": "Asked by T301 at close.",
       "standing": false,
       "source": null
