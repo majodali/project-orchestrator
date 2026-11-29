@@ -3144,7 +3144,7 @@
       "kind": "work",
       "title": "Preview dispatch from the service",
       "outcome": "Claiming a verify step on a service node that carries a pull request starts that pull request's preview run and answers the endpoint, the pull request and where the run appears.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N063",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -9426,6 +9426,25 @@
       "ref": "16e1018bfb4abd1b30ff0c3926361a144ffba176",
       "pr": null,
       "summary": "Verified P2-N073: all 15 criteria met. Checked the preview endpoint myself — /health 200 and service_identity at 29b85e0 (#71's merge ref) through the Endpoint, /mcp/majodali/project-orchestrator refused. npm test 458 passed, lint, format and build pass; #71's four checks green; branch and files inside the node.",
+      "notes": null
+    },
+    {
+      "id": "T307",
+      "node": "P2-N074",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-29T21:28:05Z",
+      "closed": null,
+      "base": "3a7036313bfb953f67a1402396ebf2e463d59aaf",
+      "ref": null,
+      "pr": null,
+      "summary": "Dispatch a preview run at task_open of a verify step when the verified node's repo has a preview configured via PREVIEW_DEPLOYS and carries a PR; no task_next dispatch; handle malformed config and failed dispatch per criteria.",
       "notes": null
     }
   ],
