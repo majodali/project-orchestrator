@@ -11733,8 +11733,8 @@
         "Hold the node here; something else should happen first"
       ],
       "default": "Dispatch preview-teardown.yml now to clear ROLLBACK_COMPLETE, then dispatch preview.yml with pull_request_number=69 while it is open, and signal this node so execute resumes to read the results",
-      "chosen": null,
-      "decided": null,
+      "chosen": "Dispatch preview-teardown.yml now to clear ROLLBACK_COMPLETE, then dispatch preview.yml with pull_request_number=69 while it is open, and signal this node so execute resumes to read the results",
+      "decided": "2026-11-29",
       "rationale": "Asked by T299 at close.",
       "standing": false,
       "source": null
