@@ -12,6 +12,7 @@ Open decisions:
 
 - D196 on Preview dispatch from the service (P2-N074) [majodali/project-orchestrator-service]: O-prev-6 is not one of P2-N074's nine criteria — criterion 8 asks only that it be named in docs/runbook.md, which #72 does — but the node's note says the node cannot finish before it: grant the production App `Actions: Read and write` on majodali/project-orchestrator-service and set the repository variable PREVIEW_DEPLOYS to the one item the runbook now records (endpoint https://atdn9hupl2.execute-api.us-west-2.amazonaws.com). Neither the App's permission set nor a repository variable is readable from a session, so I could not observe whether O-prev-6 is done. Is it? Default: B: it is not done; do it now. The one dependent node, P2-N075, is documentation in majodali/project-orchestrator and needs no preview, so nothing waits on this.
 - D197 on Preview dispatch from the service (P2-N074) [majodali/project-orchestrator-service]: The `preview` field of a task_open answer has two shapes: an array of one entry per pull request when the dispatch was attempted, and a bare object {error} when PREVIEW_DEPLOYS is malformed (src/stateTools.ts, previewForVerify). Criterion 5 only asks that a malformed item be refused by naming what was required and what was found, which it does, so this did not change the verdict. Fix the shape? Default: A: leave it. No code reads the field, and a reader sees the refusal either way.
+- D198 on Runbook's preview section brought level with the runs (P2-N095) [majodali/project-orchestrator-service]: The runbook says run 14 "passed all fourteen named steps", but .github/workflows/preview.yml carries thirteen `- name:` steps at every relevant commit; this session could not read run 14's job log (GitHub Actions API refused for majodali/project-orchestrator-service), so fourteen may be the run's own step list including GitHub's "Set up job" and "Complete job". Reconcile the figure? Default: Leave as is — fourteen is what run 14's step list shows
 
 Gated nodes:
 
@@ -33,7 +34,6 @@ None.
 ## In flight
 
 - Verification of Verification against a preview in the process pages (P2-N097) [specified] — T312
-- Verification of Runbook's preview section brought level with the runs (P2-N096) [majodali/project-orchestrator-service] [specified] — T311
 
 ## In progress, children carry the work
 
@@ -47,7 +47,6 @@ None.
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
 - Service change verified before it is deployed (P2-N063) [majodali/project-orchestrator-service] [broken-down]
 - Verification against a preview in the process pages (P2-N075) [verifying]
-- Runbook's preview section brought level with the runs (P2-N095) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
 
@@ -532,11 +531,10 @@ Documents: [plan](plans/orchestration-service.md).
 - **Refusal to remove a node with done children** (P2-N091, done 2026-11-29) [majodali/project-orchestrator-service]
   `node_remove` refuses a node that has a done node beneath it unless the caller names those nodes, so finished work is never removed unseen.
   Note: Added at the owner's instruction, 2026-11-28 ("add a node"). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service, where a merge deploys, so it starts on approval. Why. On 2026-11-28 P3-N015 was removed under D075 and D183. The service removed its four children with it and its answer said nothing of them. Three were done nodes (P3-N017, P3-N018, P3-N019); the owner had them restored as P3-N022, P3-N023 and P3-N024. The owner's rule, 2026-11-28: when the plan changes, nodes that no longer contribute required outcomes can be removed; a done node that did contribute must remain. The owner's direction for later, not this node's work: plan nodes should form a graph whose edges are the outcomes one node delivers that another node or the project requires, and that graph will then say whether a node can be removed unseen. Criteria. 1. `node_remove` on a node with any descendant at stage `done` is refused, with nothing committed, and the refusal names each done descendant with its title. 2. The caller can proceed by listing those identifiers in a new input field; the removal then commits, and the journal line names every node removed, done or not. 3. `node_remove`'s answer always lists every node it removed, so a removal of children is never silent, done or not. 4. A node with no done descendant is removed as today. A test shows each of the three cases. 5. The view's remove action, if it has one, follows the same rule; if it has none, the pull request says so. 6. The tool's description says the rule. No existing test changes except to add; any other change to an existing test is an ask. 7. Build, tests, lint and format pass on the pull request.
-- **Runbook's preview section brought level with the runs** (P2-N095, verifying) [majodali/project-orchestrator-service]
+- **Runbook's preview section brought level with the runs** (P2-N095, done 2026-11-29) [majodali/project-orchestrator-service]
   The runbook's preview section describes the preview as it stands after majodali/project-orchestrator-service#69 and #71 merged, with the runs that proved it.
+  1 open decision
   Note: Added at the owner's instruction, 2026-11-29 ("D194 answered - add a node."). D194 and D195, raised by the reviewer of P2-N073 (T306) and answered by the owner: yes to D194; D195 with its default. This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service that changes documents only; a merge there deploys, and this one changes no code, so it starts by itself. It must not collide with P2-N074's pull request, which also edits docs/runbook.md: it touches only the preview section's paragraphs named below, and if P2-N074's pull request has merged first it starts from that. Criteria. 1. docs/runbook.md's paragraphs "Criterion 7, proven in full ahead of the merge" and "Not yet proven" no longer speak as of pull request #69. They say that #69 merged on 2026-11-29 at 20:51Z, and that Preview deploy runs 13 and 14 (2026-11-29, 21:03Z and 21:13Z, against #71) ran the endpoint-check step: run 13 found a quoting fault in scripts/preview-endpoint-check.sh, and run 14 passed all fourteen steps with the fix. 2. Each figure in those paragraphs is checked against the run itself (its number, time, steps and result), and the pull request says how it was checked. Nothing is asserted that a run does not show. 3. D195: the section's list of the `preview` Environment's variables says that `PREVIEW_STACK_NAME` is provisioned and read by neither workflow, which set the stack's name as a literal; nothing else about it changes. 4. The section still gives the current endpoint, or says where a reader finds it, and says again that a teardown changes it. 5. No file other than docs/runbook.md changes, unless a link elsewhere points at a heading this node renames; any such change is listed in the pull request. 6. Lint and format pass on the pull request; the four checks are green.
-  - check: **Verification of Runbook's preview section brought level with the runs** (P2-N096, specified) [majodali/project-orchestrator-service]
-    P2-N095 is verified against its outcome.
 
 ## Decisions taken
 

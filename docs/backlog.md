@@ -102,6 +102,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Preview dispatch from the service** (P2-N074) [majodali/project-orchestrator-service] — When: 2026-11-29. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Readable long text on the view's node page** (P2-N077) [majodali/project-orchestrator-service] — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Refusal to remove a node with done children** (P2-N091) [majodali/project-orchestrator-service] — When: 2026-11-29. Status: done. Pointer: `orchestration/state.json`.
+- [x] **Runbook's preview section brought level with the runs** (P2-N095) [majodali/project-orchestrator-service] — When: 2026-11-29. Status: done. Pointer: `orchestration/state.json`.
 
 ## Upcoming
 
@@ -141,4 +142,3 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The break down step on offer to a planner** (P2-N071) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Report of a failed deploy after the service's own merge** (P2-N080) [majodali/project-orchestrator-service] — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Bounded size of the service's answers** (P2-N081) [majodali/project-orchestrator-service] — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
-- [ ] **Runbook's preview section brought level with the runs** (P2-N095) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.

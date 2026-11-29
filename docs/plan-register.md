@@ -134,4 +134,4 @@ Dependencies are in the state file, not in sibling order.
   - P2-N080 [identified] Report of a failed deploy after the service's own merge
   - P2-N081 [identified] Bounded size of the service's answers
   - P2-N091 [done] Refusal to remove a node with done children
-  - P2-N095 [verifying] Runbook's preview section brought level with the runs
+  - P2-N095 [done] Runbook's preview section brought level with the runs

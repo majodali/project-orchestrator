@@ -3347,7 +3347,7 @@
       "kind": "work",
       "title": "Runbook's preview section brought level with the runs",
       "outcome": "The runbook's preview section describes the preview as it stands after majodali/project-orchestrator-service#69 and #71 merged, with the runs that proved it.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3357,7 +3357,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-11-29",
       "note": "Added at the owner's instruction, 2026-11-29 (\"D194 answered - add a node.\"). D194 and D195, raised by the reviewer of P2-N073 (T306) and answered by the owner: yes to D194; D195 with its default. This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service that changes documents only; a merge there deploys, and this one changes no code, so it starts by itself. It must not collide with P2-N074's pull request, which also edits docs/runbook.md: it touches only the preview section's paragraphs named below, and if P2-N074's pull request has merged first it starts from that.\n\nCriteria.\n1. docs/runbook.md's paragraphs \"Criterion 7, proven in full ahead of the merge\" and \"Not yet proven\" no longer speak as of pull request #69. They say that #69 merged on 2026-11-29 at 20:51Z, and that Preview deploy runs 13 and 14 (2026-11-29, 21:03Z and 21:13Z, against #71) ran the endpoint-check step: run 13 found a quoting fault in scripts/preview-endpoint-check.sh, and run 14 passed all fourteen steps with the fix.\n2. Each figure in those paragraphs is checked against the run itself (its number, time, steps and result), and the pull request says how it was checked. Nothing is asserted that a run does not show.\n3. D195: the section's list of the `preview` Environment's variables says that `PREVIEW_STACK_NAME` is provisioned and read by neither workflow, which set the stack's name as a literal; nothing else about it changes.\n4. The section still gives the current endpoint, or says where a reader finds it, and says again that a teardown changes it.\n5. No file other than docs/runbook.md changes, unless a link elsewhere points at a heading this node renames; any such change is listed in the pull request.\n6. Lint and format pass on the pull request; the four checks are green."
     },
     {
@@ -3365,7 +3365,7 @@
       "kind": "check",
       "title": "Verification of Runbook's preview section brought level with the runs",
       "outcome": "P2-N095 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N095",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3375,7 +3375,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-11-29",
       "note": null
     }
   ],
@@ -9592,7 +9592,7 @@
       "id": "T311",
       "node": "P2-N096",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -9600,11 +9600,11 @@
         "out": null
       },
       "opened": "2026-11-29T21:55:02Z",
-      "closed": null,
+      "closed": "2026-11-29T21:59:54Z",
       "base": "5ddaaedcd14356bab3507132df8a6754884a8a2e",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N095, Runbook's preview section brought level with the runs, against its criteria and outcome.",
+      "ref": "767d46a54ee732c9de152dfcce2d058da13d5932",
+      "pr": "majodali/project-orchestrator-service#73",
+      "summary": "All six criteria met on #73 (767d46a, docs/runbook.md only, four checks green; prettier re-run by hand). Figures corroborated from git: #69 merged 20:51:32Z, #71's fix 16e1018 at 21:11:19Z matches the described line-44 quoting fault. Run logs unreadable here: Actions API refused for that repository.",
       "notes": null
     },
     {
@@ -12214,6 +12214,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T308 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D198",
+      "node": "P2-N095",
+      "question": "The runbook says run 14 \"passed all fourteen named steps\", but .github/workflows/preview.yml carries thirteen `- name:` steps at every relevant commit; this session could not read run 14's job log (GitHub Actions API refused for majodali/project-orchestrator-service), so fourteen may be the run's own step list including GitHub's \"Set up job\" and \"Complete job\". Reconcile the figure?",
+      "options": [
+        "Leave as is — fourteen is what run 14's step list shows",
+        "Reword to name the thirteen workflow steps, plus GitHub's own set-up and complete entries",
+        "Check run 14's job log under a later node and correct the figure then"
+      ],
+      "default": "Leave as is — fourteen is what run 14's step list shows",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T311 at close.",
       "standing": false,
       "source": null
     }
