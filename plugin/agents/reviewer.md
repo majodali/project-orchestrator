@@ -75,6 +75,14 @@ identifier of the session that started you.
 - A pull request that moves a document a node links needs the new
   path named with `docsOnMerge` on that node. Your close is refused
   when a named path has no file on the pull request.
+- A criterion that needs a running deployment is verified against a
+  preview, never against production. `task_open` answers the
+  preview's endpoint; before you test anything, confirm with
+  `service_identity` that the preview serves the pull request's own
+  commit, and call only the preview with it. Use
+  `PREVIEW_MCP_AUTH_TOKEN` for these calls, never `MCP_AUTH_TOKEN`,
+  and never print its value. Your record names the endpoint and the
+  commit you confirmed.
 
 **The verdict is the close:**
 
