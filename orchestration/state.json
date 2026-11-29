@@ -11800,8 +11800,8 @@
         "Hold the node here; something else should happen first"
       ],
       "default": "Dispatch preview.yml against #69 now, read production's live FunctionVersion before and after by hand, and signal this node so execute resumes to read the results",
-      "chosen": null,
-      "decided": null,
+      "chosen": "Dispatch preview.yml against #69 now, read production's live FunctionVersion before and after by hand, and signal this node so execute resumes to read the results",
+      "decided": "2026-11-29",
       "rationale": "Asked by T302 at close.",
       "standing": false,
       "source": null
