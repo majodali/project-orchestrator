@@ -9674,6 +9674,25 @@
       "pr": null,
       "summary": "Criteria 1, 2, 3 and 5 not met: docs/plans/p2-n063-verify-before-deploy-record.md does not exist on main, so the demonstration, production's before/after readings, the preview run's printed OIDC sub and O-prev-1 to O-prev-7 are unrecorded. Criteria 4 and 6 met (sam validate --lint not run here; CI green). The demonstration itself happened: #71, merged by the service at T306.",
       "notes": null
+    },
+    {
+      "id": "T314",
+      "node": "P2-N063",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-29T22:10:38Z",
+      "closed": null,
+      "base": "d88764f700266b67bae00e72e6098e9709b6c86a",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: record the P2-N063 demonstration (production before/after readings, preview OIDC sub, O-prev-1..7) in docs/plans/p2-n063-verify-before-deploy-record.md per T313's failed-verification note.",
+      "notes": null
     }
   ],
   "decisions": [

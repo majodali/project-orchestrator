@@ -30,11 +30,11 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Service change verified before it is deployed (P2-N063) [majodali/project-orchestrator-service] [verifying]
+None.
 
 ## In flight
 
-None.
+- Service change verified before it is deployed (P2-N063) [majodali/project-orchestrator-service] [verifying] — T314
 
 ## In progress, children carry the work
 
