@@ -12301,8 +12301,8 @@
         "B: a small follow-up makes the misconfiguration case an array of one entry too, so one shape covers both."
       ],
       "default": "A: leave it. No code reads the field, and a reader sees the refusal either way.",
-      "chosen": null,
-      "decided": null,
+      "chosen": "A: leave it. No code reads the field, and a reader sees the refusal either way.",
+      "decided": "2026-11-29",
       "rationale": "Asked by T308 at close.",
       "standing": false,
       "source": null
