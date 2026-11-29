@@ -9365,6 +9365,25 @@
       "pr": "majodali/project-orchestrator-service#69",
       "summary": "Recorded run 12's new preview Endpoint and criterion 12's teardown-and-recreate close-out in docs/runbook.md (PR #69). Every criterion needing a real run (7-12, 14) is now recorded. CI green on the new commit. Only the new endpoint-check workflow step's own first dispatch remains, which needs #69 on main (criterion 1: the definition that runs is main's).",
       "notes": null
+    },
+    {
+      "id": "T305",
+      "node": "P2-N073",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-29T20:53:26Z",
+      "closed": null,
+      "base": "7557dfab17fadac5af7c0f21caf78b22f8612b55",
+      "ref": null,
+      "pr": null,
+      "summary": "Confirm preview.yml's new endpoint-check step on its first post-merge dispatch (PR #69 now on main) and close out P2-N073.",
+      "notes": null
     }
   ],
   "decisions": [

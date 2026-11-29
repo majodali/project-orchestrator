@@ -23,11 +23,11 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Preview deployment of an unmerged pull request (P2-N073) [majodali/project-orchestrator-service] [executing]
+None.
 
 ## In flight
 
-None.
+- Preview deployment of an unmerged pull request (P2-N073) [majodali/project-orchestrator-service] [executing] — T305
 
 ## In progress, children carry the work
 
