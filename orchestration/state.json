@@ -3257,7 +3257,7 @@
       "kind": "work",
       "title": "Refusal to remove a node with done children",
       "outcome": "`node_remove` refuses a node that has a done node beneath it unless the caller names those nodes, so finished work is never removed unseen.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3267,7 +3267,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-11-29",
       "note": "Added at the owner's instruction, 2026-11-28 (\"add a node\"). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service, where a merge deploys, so it starts on approval.\n\nWhy. On 2026-11-28 P3-N015 was removed under D075 and D183. The service removed its four children with it and its answer said nothing of them. Three were done nodes (P3-N017, P3-N018, P3-N019); the owner had them restored as P3-N022, P3-N023 and P3-N024. The owner's rule, 2026-11-28: when the plan changes, nodes that no longer contribute required outcomes can be removed; a done node that did contribute must remain. The owner's direction for later, not this node's work: plan nodes should form a graph whose edges are the outcomes one node delivers that another node or the project requires, and that graph will then say whether a node can be removed unseen.\n\nCriteria.\n1. `node_remove` on a node with any descendant at stage `done` is refused, with nothing committed, and the refusal names each done descendant with its title.\n2. The caller can proceed by listing those identifiers in a new input field; the removal then commits, and the journal line names every node removed, done or not.\n3. `node_remove`'s answer always lists every node it removed, so a removal of children is never silent, done or not.\n4. A node with no done descendant is removed as today. A test shows each of the three cases.\n5. The view's remove action, if it has one, follows the same rule; if it has none, the pull request says so.\n6. The tool's description says the rule. No existing test changes except to add; any other change to an existing test is an ask.\n7. Build, tests, lint and format pass on the pull request."
     },
     {
@@ -3275,7 +3275,7 @@
       "kind": "check",
       "title": "Verification of Refusal to remove a node with done children",
       "outcome": "P2-N091 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N091",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3285,7 +3285,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-11-29",
       "note": null
     }
   ],
@@ -9282,7 +9282,7 @@
       "id": "T301",
       "node": "P2-N092",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -9290,11 +9290,11 @@
         "out": null
       },
       "opened": "2026-11-29T00:22:05Z",
-      "closed": null,
+      "closed": "2026-11-29T00:25:45Z",
       "base": "93adcff47e79a07882ad26c0b57a1fad418fab32",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N091, Refusal to remove a node with done children, against its outcome and criteria, at the commit its execute task delivered.",
+      "summary": "All seven criteria met at PR #70's head f734d06, verified in a read-only clone: refusal before any commit naming each done descendant, confirmDone proceeding and the journal naming every removed node, the answer always listing them, three tests, no view remove action, the tool description, and build, tests, lint, format passing.",
       "notes": null
     }
   ],
@@ -11748,6 +11748,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T299 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D189",
+      "node": "P2-N091",
+      "question": "node_remove requires confirmDone only for done nodes beneath the target; a node that is itself done, with no done descendant, still removes without confirmation. Should the rule extend to the target node itself?",
+      "options": [
+        "Extend it: a done target must also be named in confirmDone",
+        "Leave it as built: the criterion and the outcome both say \"beneath\", and the caller always names the target in nodeId"
+      ],
+      "default": "Leave it as built: the caller names the target in nodeId, so a done target is never removed unseen.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T301 at close.",
       "standing": false,
       "source": null
     }
