@@ -9516,9 +9516,10 @@
       "role": "implementer",
       "model": "claude-sonnet-5",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 0,
+        "out": 0
       },
+      "costSource": "reported",
       "opened": "2026-11-29T21:46:13Z",
       "closed": null,
       "base": "009ed1ccabe43fab3dc213a32f716d314a75942c",
