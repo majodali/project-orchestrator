@@ -9352,9 +9352,12 @@
       "role": "implementer",
       "model": "claude-sonnet-5",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 82,
+        "out": 19562,
+        "cacheRead": 6092118,
+        "cacheWrite": 155080
       },
+      "costSource": "transcript",
       "opened": "2026-11-29T20:35:05Z",
       "closed": "2026-11-29T20:40:40Z",
       "base": "c67f7cac0c511673c3a3bc27af816f1b32d72697",
