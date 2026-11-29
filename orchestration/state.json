@@ -12286,8 +12286,8 @@
         "C: carry O-prev-6 as outstanding on P2-N063, which owns the owner-action list, and do it before that node's end-to-end demonstration."
       ],
       "default": "B: it is not done; do it now. The one dependent node, P2-N075, is documentation in majodali/project-orchestrator and needs no preview, so nothing waits on this.",
-      "chosen": null,
-      "decided": null,
+      "chosen": "A: it is done; nothing further is needed.",
+      "decided": "2026-11-29",
       "rationale": "Asked by T308 at close.",
       "standing": false,
       "source": null
