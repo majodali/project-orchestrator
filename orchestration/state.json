@@ -9326,7 +9326,7 @@
       "id": "T303",
       "node": "P2-N073",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -9334,11 +9334,11 @@
         "out": null
       },
       "opened": "2026-11-29T20:14:41Z",
-      "closed": null,
+      "closed": "2026-11-29T20:23:23Z",
       "base": "76238d33dc8da2aa04219273ce5c05296712a429",
       "ref": null,
-      "pr": null,
-      "summary": "Prove criterion 7 (API Gateway endpoint round trip) and criterion 11's write exercise directly, now that O-prev-7 (PREVIEW_MCP_AUTH_TOKEN) is provisioned and the preview holds PR #69's deployed code from run 11.",
+      "pr": "majodali/project-orchestrator-service#69",
+      "summary": "Proved criteria 7 and 11 directly via the preview's Endpoint, now O-prev-7 is provisioned: service_identity matched run 11's deployed merge-ref commit; a write exercise on fixture node P1-N002 landed two commits on orchestrator-preview while project-orchestrator's state.json stayed unchanged. Recorded criterion 10's 59/59. Pushed to PR #69; CI green. Criterion 12's teardown-and-recreate still needs a dispatch this session's classifier refuses.",
       "notes": null
     }
   ],
@@ -11837,6 +11837,21 @@
       "chosen": "Provision O-prev-7 (PREVIEW_MCP_AUTH_TOKEN) now",
       "decided": "2026-11-29",
       "rationale": "Asked by T302 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D192",
+      "node": "P2-N073",
+      "question": "Criterion 12 of P2-N073 still needs its teardown-and-recreate half: a dispatch of .github/workflows/preview-teardown.yml, production still answering immediately after it, and then a further dispatch of preview.yml (or the next scheduled run) to recreate the stack, with the new Endpoint re-recorded in docs/runbook.md. This session's permission classifier refuses to dispatch a GitHub Actions workflow itself, the same precedent D182, D185 and D187 already set. Dispatch the teardown now, confirm production still answers, then redeploy and record the new Endpoint, so execute resumes to close out criterion 12?",
+      "options": [
+        "Dispatch preview-teardown.yml now, confirm production still answers immediately after, then dispatch preview.yml (or let the next scheduled run) recreate the stack and record the new Endpoint, and signal this node so execute resumes to read the results",
+        "Hold the node here; something else should happen first"
+      ],
+      "default": "Dispatch preview-teardown.yml now, confirm production still answers, then redeploy and record the new Endpoint, and signal this node so execute resumes",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T303 at close.",
       "standing": false,
       "source": null
     }
