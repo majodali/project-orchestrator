@@ -9405,6 +9405,25 @@
       "pr": "majodali/project-orchestrator-service#71",
       "summary": "Confirmed #69 on main; dispatched preview.yml against PR #71 (run 13), found and fixed a bash quote-matching bug in preview-endpoint-check.sh, never dispatched before. Run 14 passed all 14 steps, including the endpoint-check step (service_identity matched the deployed commit). Also fixed a recorded gap: the gate now refuses a non-open pull request, with tests. Every criterion now has proof.",
       "notes": null
+    },
+    {
+      "id": "T306",
+      "node": "P2-N093",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-29T21:18:42Z",
+      "closed": null,
+      "base": "37f06560c55409ab891fbf32d7151169eb49e9db",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N073 (Preview deployment of an unmerged pull request) against its criteria and outcome, reading the work in a read-only clone of majodali/project-orchestrator-service.",
+      "notes": null
     }
   ],
   "decisions": [
