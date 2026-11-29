@@ -11852,8 +11852,8 @@
         "Hold the node here; something else should happen first"
       ],
       "default": "Dispatch preview-teardown.yml now, confirm production still answers, then redeploy and record the new Endpoint, and signal this node so execute resumes",
-      "chosen": null,
-      "decided": null,
+      "chosen": "Dispatch preview-teardown.yml now, confirm production still answers, then redeploy and record the new Endpoint, and signal this node so execute resumes",
+      "decided": "2026-11-29",
       "rationale": "Asked by T303 at close.",
       "standing": false,
       "source": null
