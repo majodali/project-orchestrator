@@ -9220,7 +9220,7 @@
       "id": "T299",
       "node": "P2-N073",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -9228,11 +9228,11 @@
         "out": null
       },
       "opened": "2026-11-29T00:13:03Z",
-      "closed": null,
+      "closed": "2026-11-29T00:20:18Z",
       "base": "e7cf57106e61bdb729a6b78eef05629ea2a23587",
-      "ref": null,
-      "pr": null,
-      "summary": "Read the results of the preview.yml dispatch against PR #69 (per D185) and close out the real-run criteria (7-12, 14) of P2-N073, or report what remains.",
+      "ref": "a5471532488850d67204bc7a23aed10b9765829f",
+      "pr": "majodali/project-orchestrator-service#69",
+      "summary": "Fixed the two faults preview runs 4-6 found on #69: added DependsOn: PreprodAlias to template.yaml's PreprodFunctionUrl, and apigateway:PUT/TagResource/UntagResource to the preview role's policy doc. CI green (Build, Lint, Test, SAM validate --lint). The stack is left in ROLLBACK_COMPLETE from run 6; criteria 7-12 and 14 still need a real run.",
       "notes": null
     },
     {
@@ -11675,6 +11675,36 @@
       "chosen": "Correct the sentence in whichever pull request next touches the record",
       "decided": "2026-11-29",
       "rationale": "Asked by T298 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D187",
+      "node": "P2-N073",
+      "question": "Preview deploy run 6 left project-orchestrator-service-preview in ROLLBACK_COMPLETE, and this task's fix (template.yaml's DependsOn and the preview role policy's three apigateway actions) is now on #69 with CI green but untested by a real run, since this unattended session's permission classifier refuses to dispatch a GitHub Actions workflow itself (the precedent D182 and D185 already set). Tear down the stack and dispatch preview.yml against #69 while it is still open, then signal this node so execute resumes to read the run's results for criteria 7-12 and 14?",
+      "options": [
+        "Dispatch preview-teardown.yml now to clear ROLLBACK_COMPLETE, then dispatch preview.yml with pull_request_number=69 while it is open, and signal this node so execute resumes to read the results",
+        "Hold the node here; something else should happen first"
+      ],
+      "default": "Dispatch preview-teardown.yml now to clear ROLLBACK_COMPLETE, then dispatch preview.yml with pull_request_number=69 while it is open, and signal this node so execute resumes to read the results",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T299 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D188",
+      "node": "P2-N073",
+      "question": "docs/deploy-role-permissions-preview.md's ApiGatewayV2AuthoringHasNoResourceLevelPermissions statement now carries apigateway:PUT, TagResource and UntagResource, which docs/deploy-role-permissions.md's copy of the same statement does not, because the production role has only ever updated a stack the owner first created by hand and so never exercised creating one from nothing. Should docs/deploy-role-permissions.md (and the production role) gain the same three actions now, for the same reason?",
+      "options": [
+        "Yes, add the same three actions to docs/deploy-role-permissions.md and the production role as a separate documentation-only change",
+        "No — leave the production role as it is until it actually needs to create its stack from nothing"
+      ],
+      "default": "No — leave the production role as it is until it actually needs to create its stack from nothing",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T299 at close.",
       "standing": false,
       "source": null
     }
