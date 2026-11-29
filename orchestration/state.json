@@ -9649,6 +9649,25 @@
       "pr": "majodali/project-orchestrator#106",
       "summary": "Verified #106 at head 2b76346, branch t310-p2-n075-preview-verification, CI success. All six criteria met: reviewer.md and its plugin copy name PREVIEW_MCP_AUTH_TOKEN and the preview rule; task-loop.md 300 lines, how-we-work.md 199; sync_agents --check in sync; check, test (247), lint, format pass; no token value; no service-owned file changed.",
       "notes": null
+    },
+    {
+      "id": "T313",
+      "node": "P2-N098",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-29T22:03:01Z",
+      "closed": null,
+      "base": "1b96fed48a75a95fae3669e4eb50dc149c4924fb",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N063, \"Service change verified before it is deployed\", against its outcome and criteria.",
+      "notes": null
     }
   ],
   "decisions": [
