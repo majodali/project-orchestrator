@@ -9773,6 +9773,25 @@
       "pr": "majodali/project-orchestrator-service#74",
       "summary": "Fixed deploy.sh's PreviewDeploys argument (omitted when unset/empty, with a new test), previewForVerify's cross-repo and merged/closed pull-request dispatch (two new paths, five new tests), and preview.yml's missing checkout before the gate script; one new runbook paragraph on previewing workflow changes.",
       "notes": null
+    },
+    {
+      "id": "T317",
+      "node": "P2-N100",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-29T22:51:39Z",
+      "closed": null,
+      "base": "8548aef13bd34f26d8b7c895cec27bbe99610397",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N099, Three faults of the first automatic preview dispatch, against its criteria and outcome.",
+      "notes": null
     }
   ],
   "decisions": [
