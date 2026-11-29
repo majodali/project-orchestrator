@@ -11672,8 +11672,8 @@
         "Correct the sentence in whichever pull request next touches the record"
       ],
       "default": "Leave it as recorded: the record's own table carries the right timestamps and no finding turns on the interval",
-      "chosen": null,
-      "decided": null,
+      "chosen": "Correct the sentence in whichever pull request next touches the record",
+      "decided": "2026-11-29",
       "rationale": "Asked by T298 at close.",
       "standing": false,
       "source": null
