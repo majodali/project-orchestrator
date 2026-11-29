@@ -11748,8 +11748,8 @@
         "No — leave the production role as it is until it actually needs to create its stack from nothing"
       ],
       "default": "No — leave the production role as it is until it actually needs to create its stack from nothing",
-      "chosen": null,
-      "decided": null,
+      "chosen": "No — leave the production role as it is until it actually needs to create its stack from nothing",
+      "decided": "2026-11-29",
       "rationale": "Asked by T299 at close.",
       "standing": false,
       "source": null
