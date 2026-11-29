@@ -9321,6 +9321,25 @@
       "pr": "majodali/project-orchestrator-service#69",
       "summary": "Added scripts/preview-endpoint-check.sh and a workflow step proving criterion 7 (the API Gateway endpoint) after live is promoted. Documented that criteria 8 and 9 are proven by run 8, and recorded production's unchanged commit around that run. CI green on PR #69. Criterion 7's round-trip, criterion 10's FunctionVersion, and criterion 11's write exercise still need further owner action.",
       "notes": null
+    },
+    {
+      "id": "T303",
+      "node": "P2-N073",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-29T20:14:41Z",
+      "closed": null,
+      "base": "76238d33dc8da2aa04219273ce5c05296712a429",
+      "ref": null,
+      "pr": null,
+      "summary": "Prove criterion 7 (API Gateway endpoint round trip) and criterion 11's write exercise directly, now that O-prev-7 (PREVIEW_MCP_AUTH_TOKEN) is provisioned and the preview holds PR #69's deployed code from run 11.",
+      "notes": null
     }
   ],
   "decisions": [
