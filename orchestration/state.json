@@ -11815,8 +11815,8 @@
         "Defer it; this criterion waits"
       ],
       "default": "Provision O-prev-7 (PREVIEW_MCP_AUTH_TOKEN) now",
-      "chosen": null,
-      "decided": null,
+      "chosen": "Provision O-prev-7 (PREVIEW_MCP_AUTH_TOKEN) now",
+      "decided": "2026-11-29",
       "rationale": "Asked by T302 at close.",
       "standing": false,
       "source": null
