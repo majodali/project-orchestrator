@@ -9343,6 +9343,25 @@
       "pr": "majodali/project-orchestrator-service#69",
       "summary": "Proved criteria 7 and 11 directly via the preview's Endpoint, now O-prev-7 is provisioned: service_identity matched run 11's deployed merge-ref commit; a write exercise on fixture node P1-N002 landed two commits on orchestrator-preview while project-orchestrator's state.json stayed unchanged. Recorded criterion 10's 59/59. Pushed to PR #69; CI green. Criterion 12's teardown-and-recreate still needs a dispatch this session's classifier refuses.",
       "notes": null
+    },
+    {
+      "id": "T304",
+      "node": "P2-N073",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-29T20:35:05Z",
+      "closed": null,
+      "base": "c67f7cac0c511673c3a3bc27af816f1b32d72697",
+      "ref": null,
+      "pr": null,
+      "summary": "Record run 12's new preview Endpoint and criterion 12/10 close-out in docs/runbook.md on PR #69; determine whether the endpoint-check step still needs #69 merged before it can be proven, and close accordingly.",
+      "notes": null
     }
   ],
   "decisions": [
