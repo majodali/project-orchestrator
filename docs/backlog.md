@@ -139,7 +139,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **View trial with its measured delay** (P2-N041) [majodali/project-orchestrator-service] — When: after P2-N039, P2-N040. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **Session field adopted in this repository** (P2-N042) — When: after P2-N039. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **Scratch project that compares review regimes** (P2-N051) — When: not dated. Status: planned, waiting on the owner. Pointer: [plan](plans/p2-n051-review-regimes.md).
-- [ ] **Three faults of the first automatic preview dispatch** (P2-N099) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
+- [ ] **Three faults of the first automatic preview dispatch** (P2-N099) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **The break down step on offer to a planner** (P2-N071) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Report of a failed deploy after the service's own merge** (P2-N080) [majodali/project-orchestrator-service] — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Bounded size of the service's answers** (P2-N081) [majodali/project-orchestrator-service] — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
