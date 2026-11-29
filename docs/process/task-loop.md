@@ -149,8 +149,8 @@ A failed verification is not a stop: the loop goes on to the rework.
 
 A node is done only when its pull requests are merged, and the service
 merges them itself when the done decision is taken, so no merge waits
-on a person (owner, 2026-11-11). A session opens a pull request and
-never merges it.
+on a person (owner, 2026-11-11): a criterion needing a running deployment is verified against a preview before the merge. A session opens
+a pull request and never merges it.
 
 - A planning step (`plan`, `specify`, `break down`) has no
   verification: its pull request merges at its `closed` close.

@@ -59,10 +59,9 @@ A node's stage decides the step on offer:
 | `verifying`, verification failed | `execute`, the rework | implementer | `verifying`, a new round |
 
 Verification runs on a check node: a child the service adds, titled
-"Verification of ...". When the reviewer closes it `closed`, the
-service merges the node's pull requests and marks the node done. A
-planning step's pull request merges at its own close. GitHub deletes
-a merged branch, by the repository's setting; no session does.
+"Verification of ...". When the reviewer closes it `closed`, the service merges the node's pull requests and marks the node done: a criterion
+needing a running deployment is verified against a preview before the merge, so no merge ever waits on the owner. A planning step's pull
+request merges at its own close. GitHub deletes a merged branch, by the repository's setting; no session does.
 
 A reviewer closes a failed verification as `blocked`, naming each
 unmet criterion. Nothing then waits on the owner: the node offers
