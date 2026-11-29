@@ -12006,8 +12006,8 @@
         "No, leave them as a record of where #69 stood"
       ],
       "default": "Yes, as a documentation-only change recording runs 13 and 14 and correcting the two paragraphs",
-      "chosen": null,
-      "decided": null,
+      "chosen": "Yes, as a documentation-only change recording runs 13 and 14 and correcting the two paragraphs",
+      "decided": "2026-11-29",
       "rationale": "Asked by T306 at close.",
       "standing": false,
       "source": null
