@@ -33,6 +33,7 @@ None.
 ## In flight
 
 - Verification against a preview in the process pages (P2-N075) [executing] — T310
+- Verification of Runbook's preview section brought level with the runs (P2-N096) [majodali/project-orchestrator-service] [specified] — T311
 
 ## In progress, children carry the work
 
@@ -531,6 +532,8 @@ Documents: [plan](plans/orchestration-service.md).
 - **Runbook's preview section brought level with the runs** (P2-N095, verifying) [majodali/project-orchestrator-service]
   The runbook's preview section describes the preview as it stands after majodali/project-orchestrator-service#69 and #71 merged, with the runs that proved it.
   Note: Added at the owner's instruction, 2026-11-29 ("D194 answered - add a node."). D194 and D195, raised by the reviewer of P2-N073 (T306) and answered by the owner: yes to D194; D195 with its default. This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service that changes documents only; a merge there deploys, and this one changes no code, so it starts by itself. It must not collide with P2-N074's pull request, which also edits docs/runbook.md: it touches only the preview section's paragraphs named below, and if P2-N074's pull request has merged first it starts from that. Criteria. 1. docs/runbook.md's paragraphs "Criterion 7, proven in full ahead of the merge" and "Not yet proven" no longer speak as of pull request #69. They say that #69 merged on 2026-11-29 at 20:51Z, and that Preview deploy runs 13 and 14 (2026-11-29, 21:03Z and 21:13Z, against #71) ran the endpoint-check step: run 13 found a quoting fault in scripts/preview-endpoint-check.sh, and run 14 passed all fourteen steps with the fix. 2. Each figure in those paragraphs is checked against the run itself (its number, time, steps and result), and the pull request says how it was checked. Nothing is asserted that a run does not show. 3. D195: the section's list of the `preview` Environment's variables says that `PREVIEW_STACK_NAME` is provisioned and read by neither workflow, which set the stack's name as a literal; nothing else about it changes. 4. The section still gives the current endpoint, or says where a reader finds it, and says again that a teardown changes it. 5. No file other than docs/runbook.md changes, unless a link elsewhere points at a heading this node renames; any such change is listed in the pull request. 6. Lint and format pass on the pull request; the four checks are green.
+  - check: **Verification of Runbook's preview section brought level with the runs** (P2-N096, specified) [majodali/project-orchestrator-service]
+    P2-N095 is verified against its outcome.
 
 ## Decisions taken
 

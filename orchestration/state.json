@@ -9566,6 +9566,25 @@
       "pr": null,
       "summary": "Document the preview-verification rule: reviewer.md's handling of criteria needing a running deployment, the PREVIEW_MCP_AUTH_TOKEN name, and the rule in task-loop.md/how-we-work.md that previews gate merges, not the owner.",
       "notes": null
+    },
+    {
+      "id": "T311",
+      "node": "P2-N096",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-29T21:55:02Z",
+      "closed": null,
+      "base": "5ddaaedcd14356bab3507132df8a6754884a8a2e",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N095, Runbook's preview section brought level with the runs, against its criteria and outcome.",
+      "notes": null
     }
   ],
   "decisions": [
