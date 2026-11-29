@@ -11889,8 +11889,8 @@
         "Hold the merge; say what should happen first."
       ],
       "default": "Merge #69 now; the merge deploys production, but only workflow, template.yaml and documentation changes are included. Once it's on main, a session dispatches preview.yml once more, confirms the endpoint-check step runs, and closes the node.",
-      "chosen": null,
-      "decided": null,
+      "chosen": "Merge #69 now; the merge deploys production, but only workflow, template.yaml and documentation changes are included. Once it's on main, a session dispatches preview.yml once more, confirms the endpoint-check step runs, and closes the node.",
+      "decided": "2026-11-29",
       "rationale": "Asked by T304 at close.",
       "standing": false,
       "source": null
