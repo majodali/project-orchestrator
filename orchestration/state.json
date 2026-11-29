@@ -3225,10 +3225,7 @@
       "parent": "P2-N063",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T313: Criteria 1, 2, 3 and 5 not met: docs/plans/p2-n063-verify-before-deploy-record.md does not exist on main, so the demonstration, production's before/after readings, the preview run's printed OIDC sub and O-prev-1 to O-prev-7 are unrecorded. Criteria 4 and 6 met (sam validate --lint not run here; CI green). The demonstration itself happened: #71, merged by the service at T306."
-      },
+      "hold": null,
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p2-n063-verify-before-deploy.md",
@@ -9679,7 +9676,7 @@
       "id": "T314",
       "node": "P2-N063",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -9687,11 +9684,11 @@
         "out": null
       },
       "opened": "2026-11-29T22:10:38Z",
-      "closed": null,
+      "closed": "2026-11-29T22:22:18Z",
       "base": "d88764f700266b67bae00e72e6098e9709b6c86a",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: record the P2-N063 demonstration (production before/after readings, preview OIDC sub, O-prev-1..7) in docs/plans/p2-n063-verify-before-deploy-record.md per T313's failed-verification note.",
+      "ref": "408f7c8593e64e7f06eb40684766ff240bf93c59",
+      "pr": "majodali/project-orchestrator#107",
+      "summary": "Added docs/plans/p2-n063-verify-before-deploy-record.md (178 lines) recording the T313-named gap: node P2-N073's demonstration (PR#71, merged by the service, not the owner), production's FunctionVersion/commit before and after that merge's deploy, the preview run's OIDC subject vs production's, and O-prev-1..7 all done, no per-PR owner action remaining.",
       "notes": null
     }
   ],

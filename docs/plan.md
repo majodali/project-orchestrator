@@ -34,7 +34,7 @@ None.
 
 ## In flight
 
-- Service change verified before it is deployed (P2-N063) [majodali/project-orchestrator-service] [verifying] — T314
+None.
 
 ## In progress, children carry the work
 
@@ -46,6 +46,7 @@ None.
 - Orchestrator session that keeps work moving (P2-N027) [broken-down]
 - Tasks started by the service through scheduled tasks (P2-N046) [broken-down]
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
+- Service change verified before it is deployed (P2-N063) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
 
@@ -60,7 +61,6 @@ None.
 
 - Project comprehension and continuous implementation (P3-N001) [broken-down] — Paused by the owner (D005) and kept held by D063. The line resumes when the owner decides to resume it and lifts this hold in the view.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
-- Verification of Service change verified before it is deployed (P2-N098) [majodali/project-orchestrator-service] [specified] — T313: Criteria 1, 2, 3 and 5 not met: docs/plans/p2-n063-verify-before-deploy-record.md does not exist on main, so the demonstration, production's before/after readings, the preview run's printed OIDC sub and O-prev-1 to O-prev-7 are unrecorded. Criteria 4 and 6 met (sam validate --lint not run here; CI green). The demonstration itself happened: #71, merged by the service at T306.
 
 ## Paused by a hold or a park above
 
@@ -514,9 +514,6 @@ Documents: [plan](plans/orchestration-service.md).
     The reviewer's page and the two process pages say that a criterion needing a running deployment is verified against a preview before the merge, and which token reaches it.
     after P2-N073, P2-N074 · 1 open decision
     Note: Child D of P2-N063, the plan's items 17 and 18 and the specification's child D (docs/specs/p2-n063-verify-before-deploy.md), with O-prev-7 added there. Criteria here, not in that document (D123). Its work is in majodali/project-orchestrator, this repository, so no merge of it deploys anything and it starts by itself. It waits for children B and C. The plan's items 19 and 20 are not this child's: the specification makes them P2-N063's own criteria 1 and 6, met at P2-N063's verification, where the end-to-end demonstration and docs/plans/p2-n063-verify-before-deploy-record.md are produced. Criteria. 1. .claude/agents/reviewer.md says what a reviewer does with a criterion that needs a running deployment: that `task_open` answers a preview endpoint, how it confirms the preview serves the pull request's own commit (`service_identity`), which token it uses, that it calls the preview and never production, and that its record names the endpoint and the commit. 2. That page names `PREVIEW_MCP_AUTH_TOKEN` as the token, never `MCP_AUTH_TOKEN`, and says it is never printed. 3. docs/process/task-loop.md (Pull requests and done) and docs/process/how-we-work.md say the rule itself: a criterion needing a running deployment is verified against a preview before the merge, so no merge waits on the owner. task-loop.md stands at exactly 300 lines, its bound (measured 2026-11-26 on main), so the sentence is carried by the existing bullets rather than added as new lines; how-we-work.md is at 200 lines and stays within the bound. 4. `node plugin/scripts/sync_agents.ts` is run after the role page changes, and `node plugin/scripts/sync_agents.ts --check` reports the plugin copy current. 5. No token value appears anywhere in the pull request. 6. `npm run check`, `npm test`, `npm run lint` and `npm run format` pass; no pull request changes one of the five files the service owns. Cannot finish before the owner's setup action O-prev-7, which comes after child B's first run: - O-prev-7, the preview token in a session: make O-prev-3's bearer token available to a session as `PREVIEW_MCP_AUTH_TOKEN`, beside the `MCP_AUTH_TOKEN` that .mcp.json already expands. It is never pasted into a repository, a tool call or a transcript.
-  - check: **Verification of Service change verified before it is deployed** (P2-N098, specified, blocked: T313: Criteria 1, 2, 3 and 5 not met: docs/plans/p2-n063-verify-before-deploy-record.md does not exist on main, so the demonstration, production's before/after readings, the preview run's printed OIDC sub and O-prev-1 to O-prev-7 are unrecorded. Criteria 4 and 6 met (sam validate --lint not run here; CI green). The demonstration itself happened: #71, merged by the service at T306.) [majodali/project-orchestrator-service]
-    P2-N063 is verified against its outcome.
-    [plan](plans/p2-n063-verify-before-deploy.md), [spec](specs/p2-n063-verify-before-deploy.md)
 - **The break down step on offer to a planner** (P2-N071, identified)
   `task_next` offers a planner the break down of a specified node that is to be broken down, so no session has to be told to ask for it.
   Note: Added at the owner's instruction, 2026-11-26 ("add the node"), under D148 (standing): what is hard to automate in the current system is built into the service. Its work is in majodali/project-orchestrator-service (standing scope, RU-016), where a merge deploys, so it starts on approval. Why. A node at `specified` offers `execute` first, and `break down` only to a claim that names it; `task_next` never shows the break down to a planner. The planner's scheduled task therefore does specify and break down in one run. When the specify step ends with a decision for the owner, the run stops, and afterwards nothing offers the break down: on P2-N063 (T252, D157, D158), `task_next` answered a planner nothing and answered an implementer the execute step of the whole node, which was wrong for a node whose specification names children. The owner had to be told not to fire an implementer, and the break down was started by hand from another session. A service that fires sessions (P2-N046) would have fired the implementer. What the plan step settles. How the service knows a specified node is to be broken down and not executed: a field the specify step sets, or a reading of the node's documents, or another rule; and that such a node is then offered to a planner as `break down` and is not offered to an implementer as `execute`. The fire check of P2-N048 reads the same offers, so it must agree.
