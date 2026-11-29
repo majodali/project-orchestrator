@@ -3144,7 +3144,7 @@
       "kind": "work",
       "title": "Preview dispatch from the service",
       "outcome": "Claiming a verify step on a service node that carries a pull request starts that pull request's preview run and answers the endpoint, the pull request and where the run appears.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N063",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -3158,6 +3158,24 @@
       },
       "done": null,
       "note": "Child C of P2-N063, the plan's items 13 to 16 and the specification's child C (docs/specs/p2-n063-verify-before-deploy.md), with `task_next` dispatching nothing added there. Criteria here, not in that document (D123). D148 (standing) sends this into the service; D152 answered A grants the dispatch's App permission. Its work is in majodali/project-orchestrator-service, where a merge deploys, so it starts on approval. It waits for child B.\n\nCriteria.\n1. At `task_open` of a `verify` step, where the verified node's repository has a preview configured and that node carries a pull request, the service dispatches the preview run, and the answer gains the preview endpoint, the pull request, the workflow and where its runs appear.\n2. `workflow_dispatch` answers no run identifier, so the answer names the workflow's run list and says the run takes a moment to appear. The service does not poll.\n3. `task_next` dispatches nothing, shown by a test: reading the offered work cannot start a deployment.\n4. No code in src/ branches on a repository or project name for this (D067). The preview is configuration: one environment variable, `PREVIEW_DEPLOYS`, read by a module in the shape of src/projects.ts, items `<owner>/<repo>|<workflow file>|<endpoint>`, comma separated.\n5. A malformed or duplicate item is refused by naming what was required and what was found (RU-013).\n6. A deployment with no preview configured answers a `verify` step exactly as it does today, shown by a test.\n7. A failed dispatch is named in the `task_open` answer, with the manual dispatch as the fallback, and the claim still commits.\n8. The App permission the dispatch needs, `Actions: Read and write` on majodali/project-orchestrator-service (D152), is named in the service's docs/runbook.md together with `PREVIEW_DEPLOYS` and its one item; no log line and no refusal message carries a token.\n9. `npm test`, `npm run lint`, `npm run format` and `sam validate --lint` pass; documentation moves in the same pull request as the work; no pull request changes one of the five files the service owns.\n\nCannot finish before the owner's setup action O-prev-6, which comes after child B's first run because it needs the endpoint that run printed:\n- O-prev-6, the dispatch (D152): grant the production App `Actions: Read and write` on majodali/project-orchestrator-service and set the repository variable `PREVIEW_DEPLOYS` to the one item this node defines, with the endpoint child B's first run printed."
+    },
+    {
+      "id": "P2-N094",
+      "kind": "check",
+      "title": "Verification of Preview dispatch from the service",
+      "outcome": "P2-N074 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N074",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N075",
@@ -9432,7 +9450,7 @@
       "id": "T307",
       "node": "P2-N074",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": "claude-sonnet-5",
       "tokens": {
@@ -9440,11 +9458,11 @@
         "out": null
       },
       "opened": "2026-11-29T21:28:05Z",
-      "closed": null,
+      "closed": "2026-11-29T21:43:22Z",
       "base": "3a7036313bfb953f67a1402396ebf2e463d59aaf",
-      "ref": null,
-      "pr": null,
-      "summary": "Dispatch a preview run at task_open of a verify step when the verified node's repo has a preview configured via PREVIEW_DEPLOYS and carries a PR; no task_next dispatch; handle malformed config and failed dispatch per criteria.",
+      "ref": "23a60d5ee51470641ebd95f7219ba31de3862ae0",
+      "pr": "majodali/project-orchestrator-service#72",
+      "summary": "Dispatches a pull request's preview run at task_open of a verify step when PREVIEW_DEPLOYS names its repository, naming the endpoint, workflow and run list; task_next never dispatches. No preview, a malformed item, or a failed dispatch is named in the answer, never failing the claim. Documented the App's Actions:RW permission and PREVIEW_DEPLOYS in the runbook; CI's sam validate --lint passed.",
       "notes": null
     }
   ],
