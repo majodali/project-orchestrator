@@ -9467,6 +9467,25 @@
       "pr": "majodali/project-orchestrator-service#72",
       "summary": "Dispatches a pull request's preview run at task_open of a verify step when PREVIEW_DEPLOYS names its repository, naming the endpoint, workflow and run list; task_next never dispatches. No preview, a malformed item, or a failed dispatch is named in the answer, never failing the claim. Documented the App's Actions:RW permission and PREVIEW_DEPLOYS in the runbook; CI's sam validate --lint passed.",
       "notes": null
+    },
+    {
+      "id": "T308",
+      "node": "P2-N094",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-29T21:43:57Z",
+      "closed": null,
+      "base": "eb38d095c96f36491e78340d4050577946252afa",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N074, Preview dispatch from the service, against its criteria and outcome: read the pull request at its head in a read-only clone, check each criterion and the pull request's own checks, change nothing, and record the verdict at close.",
+      "notes": null
     }
   ],
   "decisions": [

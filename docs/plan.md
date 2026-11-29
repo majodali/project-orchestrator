@@ -31,7 +31,7 @@ None.
 
 ## In flight
 
-None.
+- Verification of Preview dispatch from the service (P2-N094) [majodali/project-orchestrator-service] [specified] — T308
 
 ## In progress, children carry the work
 
@@ -510,6 +510,8 @@ Documents: [plan](plans/orchestration-service.md).
     Claiming a verify step on a service node that carries a pull request starts that pull request's preview run and answers the endpoint, the pull request and where the run appears.
     after P2-N073
     Note: Child C of P2-N063, the plan's items 13 to 16 and the specification's child C (docs/specs/p2-n063-verify-before-deploy.md), with `task_next` dispatching nothing added there. Criteria here, not in that document (D123). D148 (standing) sends this into the service; D152 answered A grants the dispatch's App permission. Its work is in majodali/project-orchestrator-service, where a merge deploys, so it starts on approval. It waits for child B. Criteria. 1. At `task_open` of a `verify` step, where the verified node's repository has a preview configured and that node carries a pull request, the service dispatches the preview run, and the answer gains the preview endpoint, the pull request, the workflow and where its runs appear. 2. `workflow_dispatch` answers no run identifier, so the answer names the workflow's run list and says the run takes a moment to appear. The service does not poll. 3. `task_next` dispatches nothing, shown by a test: reading the offered work cannot start a deployment. 4. No code in src/ branches on a repository or project name for this (D067). The preview is configuration: one environment variable, `PREVIEW_DEPLOYS`, read by a module in the shape of src/projects.ts, items `<owner>/<repo>|<workflow file>|<endpoint>`, comma separated. 5. A malformed or duplicate item is refused by naming what was required and what was found (RU-013). 6. A deployment with no preview configured answers a `verify` step exactly as it does today, shown by a test. 7. A failed dispatch is named in the `task_open` answer, with the manual dispatch as the fallback, and the claim still commits. 8. The App permission the dispatch needs, `Actions: Read and write` on majodali/project-orchestrator-service (D152), is named in the service's docs/runbook.md together with `PREVIEW_DEPLOYS` and its one item; no log line and no refusal message carries a token. 9. `npm test`, `npm run lint`, `npm run format` and `sam validate --lint` pass; documentation moves in the same pull request as the work; no pull request changes one of the five files the service owns. Cannot finish before the owner's setup action O-prev-6, which comes after child B's first run because it needs the endpoint that run printed: - O-prev-6, the dispatch (D152): grant the production App `Actions: Read and write` on majodali/project-orchestrator-service and set the repository variable `PREVIEW_DEPLOYS` to the one item this node defines, with the endpoint child B's first run printed.
+    - check: **Verification of Preview dispatch from the service** (P2-N094, specified) [majodali/project-orchestrator-service]
+      P2-N074 is verified against its outcome.
   - **Verification against a preview in the process pages** (P2-N075, specified)
     The reviewer's page and the two process pages say that a criterion needing a running deployment is verified against a preview before the merge, and which token reaches it.
     after P2-N074
