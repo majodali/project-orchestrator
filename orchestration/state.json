@@ -12317,8 +12317,8 @@
         "Check run 14's job log under a later node and correct the figure then"
       ],
       "default": "Leave as is — fourteen is what run 14's step list shows",
-      "chosen": null,
-      "decided": null,
+      "chosen": "Leave as is — fourteen is what run 14's step list shows",
+      "decided": "2026-11-29",
       "rationale": "Asked by T311 at close.",
       "standing": false,
       "source": null
