@@ -24,11 +24,10 @@ Gated nodes:
 - The break down step on offer to a planner (P2-N071): start needs the owner's approval
 - Report of a failed deploy after the service's own merge (P2-N080) [majodali/project-orchestrator-service]: start needs the owner's approval
 - Bounded size of the service's answers (P2-N081) [majodali/project-orchestrator-service]: start needs the owner's approval
-- Refusal to remove a node with done children (P2-N091) [majodali/project-orchestrator-service]: start needs the owner's approval
 
 ## Ready, starting automatically when the loop runs
 
-None.
+- Refusal to remove a node with done children (P2-N091) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
