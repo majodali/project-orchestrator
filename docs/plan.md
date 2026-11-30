@@ -8,6 +8,14 @@ its stage and its outcome. The state file holds the rest.
 
 ## Waiting on the owner
 
+Open decisions:
+
+- D205 on Analysis of the view's layout, comprehensibility and workflows (P5-N003): P2-N039 (Session, duration and criteria on pages): its session half is this plan's V4, and its criteria half (criterion 15, read the "Criteria" section of the node's document) predates D123 and D137 — 23 of 37 live work nodes have no document to read. Does it stand, change or go? Default: Remove P2-N039: V4 carries the session and duration, V5 carries the criteria from the note.
+- D206 on Analysis of the view's layout, comprehensibility and workflows (P5-N003): P2-N040 (Feedback in place and the node panel): its feedback half is covered by V1 (the answer stays where it was given) and V3 (what needs the owner fits a screen); its node-panel half is untouched by anything measured here. Does it stand, change or go? Default: Change it: strike the feedback half, and keep P2-N040 for the node panel alone.
+- D207 on Analysis of the view's layout, comprehensibility and workflows (P5-N003): P2-N041 (View trial with its measured delay) measures the commit-to-shown delay and the hourly GitHub reads, which P5-N002's own criteria 1 and 2 now measure. Does it stand, change or go? Default: Remove P2-N041: P5-N002 records the same two numbers.
+- D208 on Analysis of the view's layout, comprehensibility and workflows (P5-N003): P2-N042 (Session field adopted in this repository) waits for P2-N039, which this plan proposes to replace with V4. Does it stand, change or go? Default: Keep P2-N042 and make it wait for V4 instead of P2-N039.
+- D209 on Analysis of the view's layout, comprehensibility and workflows (P5-N003): Fault F1 is the largest in the record: 51 decisions answered since 2026-11-24, 47 of them with exactly their own default, median 4.2 hours from raised to answered, and 24 of 72 task closes stopping for judgment. No change in this plan reduces it. Where does it belong? Default: Leave it to P2-N051, whose recorded direction already covers risk from observable signals (point 4), and D204.
+
 Gated nodes:
 
 - A change on the plan shown in the view within seconds (P5-N002) [majodali/project-orchestrator-service]: start needs the owner's approval
@@ -25,11 +33,10 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-None.
+- Analysis of the view's layout, comprehensibility and workflows (P5-N003) [planned]
 
 ## In flight
 
-- Analysis of the view's layout, comprehensibility and workflows (P5-N003) [identified] — T318
 - Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [identified] — T319
 
 ## In progress, children carry the work
@@ -123,8 +130,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 - **A change on the plan shown in the view within seconds** (P5-N002, specified) [majodali/project-orchestrator-service]
   A change to the plan shows on an open view page within about five seconds, without a reload.
   Note: Added at the owner's instruction, 2026-11-30 ("open the line"): the specific issue the owner named, "making the view more responsive rather than the ~20s lag". This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It shows as starting on approval only until the standing rule on starts is applied after P2-N080; the owner may approve it sooner. What is there now. src/view/appScript.ts polls `GET /view/version` every 20 seconds while the tab is visible (`POLL_MS = 20000`), and src/view/routes.ts answers that path from memory for 10 seconds (`VERSION_CACHE_MS`) before it reads the default branch's commit through the App. So a change can take up to about 30 seconds to show. After the owner's own action (an answer, an approval) the page reloads at once, which is not this node's subject. Criteria. 1. With a view page open and visible, a commit to the plan by any writer shows on the page within about five seconds, measured in a test with a faked clock and stated in the pull request with the two intervals chosen. 2. The cost is bounded and stated: the number of calls to GitHub per hour that one open page, and five open pages, cause at the chosen intervals, set beside the App's rate limit. If a mechanism other than faster polling is chosen (for instance a conditional request, or a long-held request), the pull request says why and what it costs on Lambda. 3. A page in a hidden tab still does not poll, and polls once when it becomes visible, as today. 4. The rule for typed text is unchanged: when a text field holds text the owner typed, the page shows "The plan changed" with its Update button instead of replacing itself. 5. A page read at a named ref still does not update. 6. No existing test changes except where it pins the old interval; each such change is named in the pull request. Build, tests, lint and format pass.
-- **Analysis of the view's layout, comprehensibility and workflows** (P5-N003, identified)
+- **Analysis of the view's layout, comprehensibility and workflows** (P5-N003, planned)
   A plan names the view's main faults for the owner, in order of cost to them, with a first set of changes small enough to try and judge one at a time.
+  [plan](plans/p5-n003-view-faults.md) · 5 open decisions
   Note: Added at the owner's instruction, 2026-11-30 ("open the line"): the broader issues the owner named, which "will need some analysis and iteration (e.g. improving view layout, comprehensibility and workflows, improving integration between assistant sessions and the view)". Its plan step is the analysis; it delivers a plan document in this repository and children under this line, not code. What the plan step reads. The view as it is (majodali/project-orchestrator-service, src/view/), and what the owner met in use, recorded in this plan's notes and journal since 2026-11-24: the owner answering decisions from the Plan page and landing on a node page each time; notes shown as one block until P2-N077; the owner working across four places (the view, the Claude app's scheduled tasks, GitHub, AWS) at a session's direction; an adviser session relaying what the view could have shown (which decision to answer first, what an answer will start, which runs failed); answers in the view starting sessions before a related write landed. The earlier view nodes under P2-N028: P2-N039 (session, duration and criteria on pages), P2-N040 (feedback in place and the node panel), P2-N041 (view trial with its measured delay), P2-N042. The owner's direction recorded on P2-N051: a live view with progress shown on the task, not as plan subnodes. P2-N057 (the view over several projects) and P2-N080 (a failed deploy reported) change what the view shows and are read too. What the plan settles. Which faults cost the owner most, from that record and not from taste; for each, a change small enough to ship and judge alone; how a change is judged (what the owner does before and after, and where possible a measure); what "integration between assistant sessions and the view" means concretely, for instance what a session's report should link to and what the view should say that a session now says; and which of P2-N039 to P2-N042 stand, change or go, as asks. Questions that are the owner's taste or priority are asks with a default, few and concrete; the owner has said they are ready for decision work.
 
 ### Project comprehension and continuous implementation (P3-N001)
