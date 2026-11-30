@@ -12702,8 +12702,8 @@
         "Keep P2-N039 and amend criterion 15 to read the note where a node has no document; V4 and V5 are then not cut."
       ],
       "default": "Remove P2-N039: V4 carries the session and duration, V5 carries the criteria from the note.",
-      "chosen": null,
-      "decided": null,
+      "chosen": "Remove P2-N039: V4 carries the session and duration, V5 carries the criteria from the note.",
+      "decided": "2026-11-30",
       "rationale": "Asked by T318 at close.",
       "standing": false,
       "source": null
