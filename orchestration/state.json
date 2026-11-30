@@ -12721,8 +12721,8 @@
         "Remove P2-N040; the panel is re-opened later if the layout work wants it."
       ],
       "default": "Change it: strike the feedback half, and keep P2-N040 for the node panel alone.",
-      "chosen": null,
-      "decided": null,
+      "chosen": "Change it: strike the feedback half, and keep P2-N040 for the node panel alone.",
+      "decided": "2026-11-30",
       "rationale": "Asked by T318 at close.",
       "standing": false,
       "source": null
