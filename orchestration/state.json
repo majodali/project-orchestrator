@@ -10088,9 +10088,12 @@
       "role": "planner",
       "model": "claude-opus-5",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 52,
+        "out": 18338,
+        "cacheRead": 4516146,
+        "cacheWrite": 33793
       },
+      "costSource": "transcript",
       "opened": "2026-11-30T22:40:21Z",
       "closed": "2026-11-30T22:48:53Z",
       "base": "f6548c4de3005fff44813c1bef0347482786111b",
