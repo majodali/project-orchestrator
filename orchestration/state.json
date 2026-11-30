@@ -12766,8 +12766,8 @@
         "Open a node in the P5 line now for a decision that proceeds on its default below a risk threshold."
       ],
       "default": "Leave it to P2-N051, whose recorded direction already covers risk from observable signals (point 4), and D204.",
-      "chosen": null,
-      "decided": null,
+      "chosen": "Leave it to P2-N051, whose recorded direction already covers risk from observable signals (point 4), and D204.",
+      "decided": "2026-11-30",
       "rationale": "Asked by T318 at close.",
       "standing": false,
       "source": null
