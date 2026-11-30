@@ -60,7 +60,6 @@ Gated nodes:
 
 ## Waiting on a dependency
 
-- Reversibility and its measurement (P3-N004) [identified] — after Comprehension model (P3-N002)
 - Determination on W-001 sequence mode (P3-N016) [identified] — after Orchestrator session that keeps work moving (P2-N027)
 - The pilot's first task through its own instance (P4-N047) [specified] — after The pilot on this deployment (P2-N058)
 - Pilot on methodology-tools: sessions on the task loop (P2-N006) [identified] — after Pilot enlistment of methodology-tools (P4-N027)
@@ -175,9 +174,6 @@ Documents: [plan](plans/comprehension-and-continuous-implementation.md), [spec](
   - **Article 8 amendment proposal** (P3-N012, identified, blocked: Paused by the owner pending the re-plan of line P3 (2026-11-30). The re-plan says whether this node stands.)
     after P3-N011
     Note: depends on P3-N011, done 2026-11-03
-- **Reversibility and its measurement** (P3-N004, identified)
-  after P3-N002
-  Note: Chunk 3 of the parent plan; depends on P3-N002
 - **Sequence mode** (P3-N005, broken-down)
   This project's own dispatch loop runs methodology W-001's pre-ratified sequence mode, and the four conditions that stop a sequence are applied mechanically by the roles that meet them.
   [plan](plans/p3-n005-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md)
