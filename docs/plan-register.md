@@ -22,7 +22,7 @@ Dependencies are in the state file, not in sibling order.
   - P1-N015 [done] Methodology amendments for delegated multi-agent work — plan: archive/plans/p1-n015-methodology-amendments-delegated-work.md · spec: archive/specs/p1-n015-methodology-amendments-delegated-work.md
   - P1-N016 [done] Process specification maintenance — plan: archive/plans/p1-n016-process-spec-maintenance.md
 - P5-N001 [broken-down] The view and the owner's experience
-  - P5-N002 [specified] A responsive view: changes shown within seconds and actions acknowledged at once
+  - P5-N002 [executing] A responsive view: changes shown within seconds and actions acknowledged at once
   - P5-N003 [planned] Analysis of the view's layout, comprehensibility and workflows — plan: plans/p5-n003-view-faults.md
 - P3-N001 [broken-down] Project comprehension and continuous implementation — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
   - P3-N002 [broken-down] Comprehension model — plan: plans/p3-n002-comprehension-model.md · spec: specs/p3-n002-comprehension-model.md
