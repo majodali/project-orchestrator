@@ -221,6 +221,28 @@ links a class in the archived
   open; recorded 2026-10-30, proposed at P2-N003's specification
   (T093) and by P2-N021's task E1 (T094), which built the cookie in
   majodali/project-orchestrator-service commit `bf8f1b5`.
+- <a id="r19"></a>**R19 — The preview deploy role can act on production's HTTP API.**
+  A preview deploys an unmerged pull request's code with the role
+  `project-orchestrator-service-preview-deploy`. Its CloudFormation,
+  Lambda, IAM and Secrets Manager statements are scoped to the preview
+  stack's names. Its API Gateway statement
+  (`ApiGatewayV2AuthoringHasNoResourceLevelPermissions`, in
+  majodali/project-orchestrator-service's
+  `docs/deploy-role-permissions-preview.md`) is `Resource: "*"` over
+  seven actions, `apigateway:DELETE` among them, so that credential
+  can alter or delete any HTTP API in the account, production's
+  included. A pull request's own `scripts/deploy.sh` and `template.yaml`
+  run with it. *Why no narrower form*: the policy document records
+  HTTP API authoring as having no resource-level permissions; the
+  production deploy role carries the same statement with four of the
+  seven actions. *Mitigation*: a preview is started only by an
+  explicit dispatch, of a pull request from the service repository
+  itself, never a fork; the workflow and its gate that run are
+  `main`'s; the job runs in the `preview` Environment, whose token the
+  production deploy role does not accept (D157). A second AWS account
+  for previews (D157's option C) would remove the risk and was not
+  chosen. *Status*: open, accepted by the owner 2026-11-30 (D201,
+  raised by T315 at P2-N063's verification).
 
 Unexpected interplay is by nature not enumerable in advance: the
 pilot (plan chunk 5) treats every failure it hits as a candidate

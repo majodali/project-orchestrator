@@ -42,6 +42,12 @@ deployments" section, written across node P2-N073's own tasks.
   #71 (merge timestamp 21:26:16Z, one second earlier) and marked
   P2-N073 done — no merge by the owner's hand, and the node's criteria
   needed the running preview to be checked at all.
+- **The two merges before it** (D200). P2-N073's earlier pull
+  requests, `majodali/project-orchestrator-service#63` and `#69`, the
+  owner merged by hand (D181, D193), because GitHub dispatches a
+  workflow only from the default branch and `preview.yml` had to be on
+  `main` before any preview could run. So the demonstration is #71's
+  merge, not P2-N073's whole life.
 
 ## Criterion 2 — production untouched across that demonstration
 
@@ -97,6 +103,10 @@ between the before and after readings is #71's own merge and deploy.
   `majodali/project-orchestrator`'s own `orchestration/state.json`
   stayed at commit `82d6e632301215e723355a4a9077f740843b86cd`,
   unchanged, read directly from this repository's default branch.
+- **One exception, an accepted risk** (D201). The preview role's API
+  Gateway statement cannot be scoped by name, so it reaches every HTTP
+  API in the account, production's included:
+  [R19](../open-risks.md#r19).
 
 ## Criterion 4 — no secret value anywhere
 
