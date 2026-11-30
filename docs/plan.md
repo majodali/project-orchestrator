@@ -35,13 +35,13 @@ Gated nodes:
 - Feedback in place and the node panel (P2-N040) [majodali/project-orchestrator-service]: start needs the owner's approval
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
 - The break down step on offer to a planner (P2-N071): start needs the owner's approval
-- Report of a failed deploy after the service's own merge (P2-N080) [majodali/project-orchestrator-service]: start needs the owner's approval
 - Bounded size of the service's answers (P2-N081) [majodali/project-orchestrator-service]: start needs the owner's approval
 
 ## Ready, starting automatically when the loop runs
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [planned]
 - Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [planned]
+- Report of a failed deploy after the service's own merge (P2-N080) [majodali/project-orchestrator-service] [identified]
 
 ## In flight
 
