@@ -10084,7 +10084,7 @@
       "id": "T325",
       "node": "P3-N025",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "tokens": {
@@ -10092,11 +10092,11 @@
         "out": null
       },
       "opened": "2026-11-30T22:40:21Z",
-      "closed": null,
+      "closed": "2026-11-30T22:48:53Z",
       "base": "f6548c4de3005fff44813c1bef0347482786111b",
-      "ref": null,
-      "pr": null,
-      "summary": "Apply the re-plan's dispositions: restate P3-N001, P3-N002, P3-N005, P3-N012 and P3-N016, remove P3-N009 and P3-N004, add children C1, C2, C3 and C5, and restate P3-N008 as C4.",
+      "ref": "99cfcf1",
+      "pr": "majodali/project-orchestrator#114",
+      "summary": "Twelve writes applied the re-plan: outcomes restated on P3-N001, P3-N002, P3-N005, P3-N012 and P3-N016; P3-N009 and P3-N004 removed; children P3-N026, P3-N027, P3-N028 and P3-N029 added; P3-N008 restated as C4 with its plan rewritten. Three corrections: start auto under D204, P3-N012 held, C1 writes its own document.",
       "notes": null
     },
     {
@@ -13141,6 +13141,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T323 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D226",
+      "node": "P3-N025",
+      "question": "P3-N008 is kept and restated as C4 (D212, option b), whose stated reason is that keeping it keeps its decisions. All six, D031 to D036, are closed as \"superseded by the rebuild: not answered\", so the node keeps its identifier, its gate and its history, but no live answer. Leave it kept, or remove it and let a new child carry C4?",
+      "options": [
+        "leave it kept and restated, as written",
+        "remove P3-N008 and add C4 as a new child of P3-N025, which also drops the six superseded decisions",
+        "leave it kept and strike the six decisions separately"
+      ],
+      "default": "leave it kept and restated, as written",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T325 at close.",
       "standing": false,
       "source": null
     }
