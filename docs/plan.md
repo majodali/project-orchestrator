@@ -24,11 +24,11 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Analysis of the view's layout, comprehensibility and workflows (P5-N003) [identified]
+None.
 
 ## In flight
 
-None.
+- Analysis of the view's layout, comprehensibility and workflows (P5-N003) [identified] — T318
 
 ## In progress, children carry the work
 

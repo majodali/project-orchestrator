@@ -111,7 +111,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 
 - [ ] **The view and the owner's experience** (P5-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **A change on the plan shown in the view within seconds** (P5-N002) [majodali/project-orchestrator-service] — When: not dated. Status: specified, waiting on the owner. Pointer: `orchestration/state.json`.
-- [ ] **Analysis of the view's layout, comprehensibility and workflows** (P5-N003) — When: not dated. Status: identified, ready, starts automatically. Pointer: `orchestration/state.json`.
+- [ ] **Analysis of the view's layout, comprehensibility and workflows** (P5-N003) — When: not dated. Status: identified, in flight. Pointer: `orchestration/state.json`.
 - [ ] **Project comprehension and continuous implementation** (P3-N001) — When: not dated. Status: broken-down, blocked. Pointer: [plan](plans/comprehension-and-continuous-implementation.md), [spec](specs/p3-n001-comprehension-and-continuous-implementation.md).
 - [ ] **Comprehension model** (P3-N002) — When: not dated. Status: broken-down, paused by a hold or a park above. Pointer: [plan](plans/p3-n002-comprehension-model.md), [spec](specs/p3-n002-comprehension-model.md).
 - [ ] **Project model instance for this repository** (P3-N008) — When: not dated. Status: planned, paused by a hold or a park above. Pointer: [plan](plans/p3-n008-instance-over-this-repository.md), [spec](specs/p3-n002-comprehension-model.md).

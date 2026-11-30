@@ -9849,6 +9849,25 @@
       "pr": "majodali/project-orchestrator-service#74",
       "summary": "Verified at head 28fd8a0, branch t316-p2-n099-preview-dispatch-faults. Criteria 1-7 met: deploy.sh omits PreviewDeploys when unset or empty; previewForVerify skips other-repository and merged/closed pull requests; preview.yml checks out main before the gate; teardown clear; runbook paragraph added; 7 tests added, no assertion changed; build, test, lint, format, sam lint pass. Criterion 8 recorded: unprovable before merge.",
       "notes": null
+    },
+    {
+      "id": "T318",
+      "node": "P5-N003",
+      "step": "plan",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-30T10:53:39Z",
+      "closed": null,
+      "base": "5d749a4b744dc79f2641a886d6d4e7009263b75e",
+      "ref": null,
+      "pr": null,
+      "summary": "Plan the analysis of the view's layout, comprehensibility and workflows: name the faults that cost the owner most from the recorded use, a first set of small changes, how each is judged, and what session-to-view integration means.",
+      "notes": null
     }
   ],
   "decisions": [
