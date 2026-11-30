@@ -23,7 +23,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-None.
+- The view and the owner's experience (P5-N001) [identified]
 
 ## In flight
 
@@ -111,6 +111,15 @@ Documents: [plan](plans/orchestrator-v1.md).
   Every Backlog row routed to this node is either landed in the process specification, or closed with a stated reason.
   [plan](archive/plans/p1-n016-process-spec-maintenance.md)
   Note: plan gate crossed 2026-11-03, the plan's criteria are its specification (decision 2); does not wait on P3-N009 (decision 3); E1 (T103) accepted 2026-11-03, E2 (T104) accepted 2026-11-05 under the owner's rulings A26 to A28; verifying gate crossed 2026-11-08
+
+### The view and the owner's experience (P5-N001)
+
+Stage: identified, ready, starts automatically.
+
+The owner sees the state of every project and acts on it in the view without delay or confusion, and assistant sessions and the view work as one surface.
+
+Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner's words, 2026-11-30: "The UX needs work, with some very specific issues (e.g. making the view more responsive rather than the ~20s lag), as well as broader issues that will need some analysis and iteration (e.g. improving view layout, comprehensibility and workflows, improving integration between assistant sessions and the view). We should have a separate ongoing UX thread." This line is that thread: it has no fixed end, and it always carries a next step. The view's earlier nodes stay where they are, under P2-N028 (P2-N039, P2-N040, P2-N041, P2-N042), because the service has no way to move a node to another parent; this line's planning reads them and says whether each still stands.
+
 
 ### Project comprehension and continuous implementation (P3-N001)
 
