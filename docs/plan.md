@@ -22,8 +22,8 @@ Open decisions:
 
 Gated nodes:
 
-- Project model instance for this repository (P3-N008): owner review of the plan
 - Article 8 amendment proposal (P3-N012): Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.
+- This project's nodes in the outcome-and-edge form (P3-N008): owner review of the plan
 - methodology-tools' Binding block at the pinned methodology version (P4-N059): start needs the owner's approval
 - The view over several projects (P2-N057) [majodali/project-orchestrator-service]: start needs the owner's approval
 - The pilot on this deployment (P2-N058): start needs the owner's approval
@@ -48,9 +48,9 @@ Gated nodes:
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
-- Comprehension model (P3-N002) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Sequence mode (P3-N005) [broken-down]
+- Comprehension model (P3-N002) [broken-down]
 - Rebuild: the orchestrator runs on a checked data model (P4-N001) [broken-down]
 - Re-plan, prune and hand back (P4-N008) [broken-down]
 - Pilot enlistment of methodology-tools (P4-N027) [broken-down]
@@ -65,7 +65,7 @@ Gated nodes:
 - Determination on W-001 sequence mode (P3-N016) [identified] — after The old orchestrator parts retired (P2-N050)
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after The outcome-and-edge form on one subtree (P3-N026), Scratch project that compares review regimes (P2-N051)
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
-- The order of work read from the edges (P3-N029) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service], Project model instance for this repository (P3-N008)
+- The order of work read from the edges (P3-N029) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service], This project's nodes in the outcome-and-edge form (P3-N008)
 - The pilot's first task through its own instance (P4-N047) [specified] — after The pilot on this deployment (P2-N058)
 - Pilot on methodology-tools: sessions on the task loop (P2-N006) [identified] — after Pilot enlistment of methodology-tools (P4-N027)
 - Faster writes, a bounded journal and a deploy write test (P2-N025) [identified] — after Re-plan, prune and hand back (P4-N008)
@@ -151,21 +151,6 @@ Documents: [plan](plans/comprehension-and-continuous-implementation.md), [spec](
 
 Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as items 1 to 9. Three are this line's. - Item 2: an owner's action, a significant decision included, is a node of its own, so its dependencies are tracked and it is validated against objectives and criteria like any other. Today a decision is a record on a node that gates it, and an owner's action is prose in an answer. The re-plan (docs/plans/p3-n025-outcomes-and-dependencies.md) did not have this; it bears on child C2's schema (what kind of node, who may close it, what its evidence is) and on C1's form, and it is put to those nodes before they are built. - Item 6, the part that is the model's: when the owner questions a decision already taken, work that rests on it can be paused, and the nodes that may need rework if it is decided otherwise are named. That is the re-plan's re-verification (child C3) applied to a decision node's edges, and it is why item 2 comes first. Item 7's display reads the same edges. - Item 9, a long-term goal, recorded so later planning does not close it off: one or more formal domain models per project, used to define outcomes and a node's input and output types and criteria; software system models, physical and engineering models, economic and business models, and the target domain's own model; a project defined formally by its outcomes, inputs and constraints in those models; planning and execution as solution finding and optimisation, with experiment and learning where a model does not cover the real domain. Nothing is built for it now. What the current work owes it: an outcome and a criterion are structured enough to be typed later, and an edge names what is delivered and required, not only which node.
 
-- **Comprehension model** (P3-N002, broken-down)
-  The state file carries a node's outcome with its evidence and the edges to the outcomes it requires, and `plan-state check` enforces them, so the model is fields of the plan and not a second document.
-  [plan](plans/p3-n002-comprehension-model.md), [spec](specs/p3-n002-comprehension-model.md)
-  Note: Chunk 1 of the parent plan
-  - **Thin end-to-end slice of the model** (P3-N006, done 2026-10-30)
-    Five real parts of this repository carried through the model, the navigation bound and both renderings, in one commit, so that P3-N007 can define the type against content that has already pushed back.
-    [plan](archive/plans/p3-n006-thin-end-to-end-slice.md), [spec](specs/p3-n002-comprehension-model.md)
-  - **Project model type and K-003 amendment draft** (P3-N007, done 2026-10-31)
-    The Project model becomes a declared type of this repository, and the K-003 (the Backlog is the single source of progress truth) amendment exists as a reviewed proposal ready for the owner to carry.
-    after P3-N006 · [plan](archive/plans/p3-n007-type-declared-amendment-drafted.md), [spec](specs/p3-n002-comprehension-model.md)
-    Note: depends on P3-N006
-  - **Project model instance for this repository** (P3-N008, planned, gated: owner review of the plan)
-    The instance describes every current part of the project.
-    after P3-N007 · [plan](plans/p3-n008-instance-over-this-repository.md), [spec](specs/p3-n002-comprehension-model.md)
-    Note: The hold on P3-N001 covers this node: its own gate is not asked of the owner until the P3 line resumes (D005, D063).
 - **Common risk catalogue** (P3-N003, broken-down)
   A catalogue of recurring risk classes, each carried from one instance to a check that reads the Risk register's class lines.
   [plan](plans/p3-n003-common-risk-catalogue.md), [spec](specs/p3-n003-common-risk-catalogue.md)
@@ -208,6 +193,21 @@ Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as
     A proposal for a checker extension point is written and ready to carry upstream.
     [plan](plans/p3-n015-sequence-demonstration.md)
     Note: Restored at the owner's instruction, 2026-11-28 ("restore them"). This node was P3-N019, done 2026-11-08, a child of P3-N015 (Sequence mode demonstration). It was removed by mistake on 2026-11-28 when P3-N015 was removed under D075 and D183: the service removes a node's children with it, and the session that removed P3-N015 had not read its children. The owner's rule: a done node that contributed stays. It carries a new identifier because an identifier is never reused. Its original note: "T107 accepted 2026-11-08, member 3 of the ratified sequence". Its outcome sentence is rewritten from its title, since the original repeated its parent's.
+- **Comprehension model** (P3-N002, broken-down)
+  The state file carries a node's outcome with its evidence and the edges to the outcomes it requires, and `plan-state check` enforces them, so the model is fields of the plan and not a second document.
+  [plan](plans/p3-n002-comprehension-model.md), [spec](specs/p3-n002-comprehension-model.md)
+  Note: Chunk 1 of the parent plan
+  - **Thin end-to-end slice of the model** (P3-N006, done 2026-10-30)
+    Five real parts of this repository carried through the model, the navigation bound and both renderings, in one commit, so that P3-N007 can define the type against content that has already pushed back.
+    [plan](archive/plans/p3-n006-thin-end-to-end-slice.md), [spec](specs/p3-n002-comprehension-model.md)
+  - **Project model type and K-003 amendment draft** (P3-N007, done 2026-10-31)
+    The Project model becomes a declared type of this repository, and the K-003 (the Backlog is the single source of progress truth) amendment exists as a reviewed proposal ready for the owner to carry.
+    after P3-N006 · [plan](archive/plans/p3-n007-type-declared-amendment-drafted.md), [spec](specs/p3-n002-comprehension-model.md)
+    Note: depends on P3-N006
+  - **This project's nodes in the outcome-and-edge form** (P3-N008, planned, gated: owner review of the plan)
+    Every node not `done` carries an evidence kind and a labelled edge for each outcome it requires, the `done` nodes keep their edges bare, and the record names what was not reconstructed and why.
+    after P3-N027 · [plan](plans/p3-n008-instance-over-this-repository.md), [spec](specs/p3-n025-outcomes-and-dependencies.md)
+    Note: Child C4 of the re-plan of line P3 (D212, 2026-11-30, option b): kept and restated in place rather than removed, so it keeps its identifier, its gate and its closed decisions D031 to D036 — all six closed on 2026-11-09 as superseded by the rebuild, so they answer nothing for the restated node. Its plan document is rewritten by T325; its criteria are section C4 of docs/specs/p3-n025-outcomes-and-dependencies.md. Its gate asks the re-plan's §5 questions first: the project's own outcomes, whether the done nodes' edges are labelled, and whether a done node's outcome may be edited. It waits on P3-N027, the schema child, because there is nowhere to write a kind or an edge until then. Its old plan, against the archived Project model type, is superseded; git keeps it.
 - **Re-plan of the comprehension line around outcomes and dependencies** (P3-N025, broken-down)
   Line P3 has a current plan: which of its goals stand, which are met elsewhere and which are obsolete, and a model in which a node's outcome is verifiable and its dependencies on other nodes' outcomes are explicit.
   [plan](plans/p3-n025-outcomes-and-dependencies.md), [spec](specs/p3-n025-outcomes-and-dependencies.md)

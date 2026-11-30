@@ -26,8 +26,6 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Methodology amendments for delegated multi-agent work** (P1-N015) — When: 2026-09-01. Status: done. Pointer: [plan](archive/plans/p1-n015-methodology-amendments-delegated-work.md), [spec](archive/specs/p1-n015-methodology-amendments-delegated-work.md).
 - [x] **Process specification maintenance** (P1-N016) — When: 2026-11-05. Status: done. Pointer: [plan](archive/plans/p1-n016-process-spec-maintenance.md).
 - [x] **A responsive view: changes shown within seconds and actions acknowledged at once** (P5-N002) [majodali/project-orchestrator-service] — When: 2026-11-30. Status: done. Pointer: `orchestration/state.json`.
-- [x] **Thin end-to-end slice of the model** (P3-N006) — When: 2026-10-30. Status: done. Pointer: [plan](archive/plans/p3-n006-thin-end-to-end-slice.md), [spec](specs/p3-n002-comprehension-model.md).
-- [x] **Project model type and K-003 amendment draft** (P3-N007) — When: 2026-10-31. Status: done. Pointer: [plan](archive/plans/p3-n007-type-declared-amendment-drafted.md), [spec](specs/p3-n002-comprehension-model.md).
 - [x] **First risk class end to end** (P3-N010) — When: 2026-10-30. Status: done. Pointer: [plan](archive/plans/p3-n010-one-class-end-to-end.md), [spec](specs/p3-n003-common-risk-catalogue.md).
 - [x] **Catalogue sweep and omission list** (P3-N011) — When: 2026-10-31. Status: done. Pointer: [plan](archive/plans/p3-n011-sweep-and-omission-list.md), [spec](specs/p3-n003-common-risk-catalogue.md).
 - [x] **Decidable stop conditions** (P3-N013) — When: 2026-10-30. Status: done. Pointer: [plan](archive/plans/p3-n013-stop-conditions-decidable.md), [spec](specs/p3-n005-sequence-mode.md).
@@ -35,6 +33,8 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Methodology citations pinned in the process specification** (P3-N022) — When: 2026-11-28. Status: done. Pointer: [plan](plans/p3-n015-sequence-demonstration.md).
 - [x] **Anchors on Risk register entries** (P3-N023) — When: 2026-11-28. Status: done. Pointer: [plan](plans/p3-n015-sequence-demonstration.md).
 - [x] **Checker extension-point proposal ready to carry** (P3-N024) — When: 2026-11-28. Status: done. Pointer: [plan](plans/p3-n015-sequence-demonstration.md).
+- [x] **Thin end-to-end slice of the model** (P3-N006) — When: 2026-10-30. Status: done. Pointer: [plan](archive/plans/p3-n006-thin-end-to-end-slice.md), [spec](specs/p3-n002-comprehension-model.md).
+- [x] **Project model type and K-003 amendment draft** (P3-N007) — When: 2026-10-31. Status: done. Pointer: [plan](archive/plans/p3-n007-type-declared-amendment-drafted.md), [spec](specs/p3-n002-comprehension-model.md).
 - [x] **Freeze and declare** (P4-N002) — When: 2026-11-09. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **State file and checker** (P4-N003) — When: 2026-11-09. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **View on the state file** (P4-N004) — When: 2026-11-10. Status: done. Pointer: [plan](plans/rebuild.md).
@@ -113,12 +113,12 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The view and the owner's experience** (P5-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **Analysis of the view's layout, comprehensibility and workflows** (P5-N003) — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p5-n003-view-faults.md).
 - [ ] **Project comprehension and continuous implementation** (P3-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/comprehension-and-continuous-implementation.md), [spec](specs/p3-n001-comprehension-and-continuous-implementation.md).
-- [ ] **Comprehension model** (P3-N002) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n002-comprehension-model.md), [spec](specs/p3-n002-comprehension-model.md).
-- [ ] **Project model instance for this repository** (P3-N008) — When: not dated. Status: planned, waiting on the owner. Pointer: [plan](plans/p3-n008-instance-over-this-repository.md), [spec](specs/p3-n002-comprehension-model.md).
 - [ ] **Common risk catalogue** (P3-N003) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n003-common-risk-catalogue.md), [spec](specs/p3-n003-common-risk-catalogue.md).
 - [ ] **Article 8 amendment proposal** (P3-N012) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Sequence mode** (P3-N005) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n005-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md).
 - [ ] **Determination on W-001 sequence mode** (P3-N016) — When: after P2-N050. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
+- [ ] **Comprehension model** (P3-N002) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n002-comprehension-model.md), [spec](specs/p3-n002-comprehension-model.md).
+- [ ] **This project's nodes in the outcome-and-edge form** (P3-N008) — When: after P3-N027. Status: planned, waiting on the owner. Pointer: [plan](plans/p3-n008-instance-over-this-repository.md), [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [ ] **Re-plan of the comprehension line around outcomes and dependencies** (P3-N025) — When: not dated. Status: broken-down, in flight. Pointer: [plan](plans/p3-n025-outcomes-and-dependencies.md), [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [ ] **The outcome-and-edge form on one subtree** (P3-N026) — When: not dated. Status: executing, in flight. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [ ] **The edge and the evidence kind in the schema** (P3-N027) [majodali/project-orchestrator-service] — When: after P3-N026, P2-N051. Status: identified, waiting on a dependency. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).

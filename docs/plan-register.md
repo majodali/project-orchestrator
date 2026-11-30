@@ -25,10 +25,6 @@ Dependencies are in the state file, not in sibling order.
   - P5-N002 [done] A responsive view: changes shown within seconds and actions acknowledged at once
   - P5-N003 [specified] Analysis of the view's layout, comprehensibility and workflows — plan: plans/p5-n003-view-faults.md
 - P3-N001 [broken-down] Project comprehension and continuous implementation — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
-  - P3-N002 [broken-down] Comprehension model — plan: plans/p3-n002-comprehension-model.md · spec: specs/p3-n002-comprehension-model.md
-    - P3-N006 [done] Thin end-to-end slice of the model — plan: archive/plans/p3-n006-thin-end-to-end-slice.md · spec: specs/p3-n002-comprehension-model.md
-    - P3-N007 [done] Project model type and K-003 amendment draft — plan: archive/plans/p3-n007-type-declared-amendment-drafted.md · spec: specs/p3-n002-comprehension-model.md
-    - P3-N008 [planned] [gated: owner review of the plan] Project model instance for this repository — plan: plans/p3-n008-instance-over-this-repository.md · spec: specs/p3-n002-comprehension-model.md
   - P3-N003 [broken-down] Common risk catalogue — plan: plans/p3-n003-common-risk-catalogue.md · spec: specs/p3-n003-common-risk-catalogue.md
     - P3-N010 [done] First risk class end to end — plan: archive/plans/p3-n010-one-class-end-to-end.md · spec: specs/p3-n003-common-risk-catalogue.md
     - P3-N011 [done] Catalogue sweep and omission list — plan: archive/plans/p3-n011-sweep-and-omission-list.md · spec: specs/p3-n003-common-risk-catalogue.md
@@ -40,6 +36,10 @@ Dependencies are in the state file, not in sibling order.
     - P3-N022 [done] Methodology citations pinned in the process specification — plan: plans/p3-n015-sequence-demonstration.md
     - P3-N023 [done] Anchors on Risk register entries — plan: plans/p3-n015-sequence-demonstration.md
     - P3-N024 [done] Checker extension-point proposal ready to carry — plan: plans/p3-n015-sequence-demonstration.md
+  - P3-N002 [broken-down] Comprehension model — plan: plans/p3-n002-comprehension-model.md · spec: specs/p3-n002-comprehension-model.md
+    - P3-N006 [done] Thin end-to-end slice of the model — plan: archive/plans/p3-n006-thin-end-to-end-slice.md · spec: specs/p3-n002-comprehension-model.md
+    - P3-N007 [done] Project model type and K-003 amendment draft — plan: archive/plans/p3-n007-type-declared-amendment-drafted.md · spec: specs/p3-n002-comprehension-model.md
+    - P3-N008 [planned] [gated: owner review of the plan] This project's nodes in the outcome-and-edge form — plan: plans/p3-n008-instance-over-this-repository.md · spec: specs/p3-n025-outcomes-and-dependencies.md
   - P3-N025 [broken-down] Re-plan of the comprehension line around outcomes and dependencies — plan: plans/p3-n025-outcomes-and-dependencies.md · spec: specs/p3-n025-outcomes-and-dependencies.md
     - P3-N026 [executing] The outcome-and-edge form on one subtree — spec: specs/p3-n025-outcomes-and-dependencies.md
     - P3-N027 [identified] The edge and the evidence kind in the schema — spec: specs/p3-n025-outcomes-and-dependencies.md

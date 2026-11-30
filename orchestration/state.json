@@ -363,85 +363,6 @@
       "note": "\n\nThe owner's items for this line, 2026-11-30, verbatim on P5-N001's note as items 1 to 9. Three are this line's.\n- Item 2: an owner's action, a significant decision included, is a node of its own, so its dependencies are tracked and it is validated against objectives and criteria like any other. Today a decision is a record on a node that gates it, and an owner's action is prose in an answer. The re-plan (docs/plans/p3-n025-outcomes-and-dependencies.md) did not have this; it bears on child C2's schema (what kind of node, who may close it, what its evidence is) and on C1's form, and it is put to those nodes before they are built.\n- Item 6, the part that is the model's: when the owner questions a decision already taken, work that rests on it can be paused, and the nodes that may need rework if it is decided otherwise are named. That is the re-plan's re-verification (child C3) applied to a decision node's edges, and it is why item 2 comes first. Item 7's display reads the same edges.\n- Item 9, a long-term goal, recorded so later planning does not close it off: one or more formal domain models per project, used to define outcomes and a node's input and output types and criteria; software system models, physical and engineering models, economic and business models, and the target domain's own model; a project defined formally by its outcomes, inputs and constraints in those models; planning and execution as solution finding and optimisation, with experiment and learning where a model does not cover the real domain. Nothing is built for it now. What the current work owes it: an outcome and a criterion are structured enough to be typed later, and an edge names what is delivered and required, not only which node."
     },
     {
-      "id": "P3-N002",
-      "kind": "work",
-      "title": "Comprehension model",
-      "outcome": "The state file carries a node's outcome with its evidence and the edges to the outcomes it requires, and `plan-state check` enforces them, so the model is fields of the plan and not a second document.",
-      "stage": "broken-down",
-      "parent": "P3-N001",
-      "repository": null,
-      "after": [],
-      "hold": null,
-      "start": "auto",
-      "docs": {
-        "plan": "docs/plans/p3-n002-comprehension-model.md",
-        "spec": "docs/specs/p3-n002-comprehension-model.md"
-      },
-      "done": null,
-      "note": "Chunk 1 of the parent plan"
-    },
-    {
-      "id": "P3-N006",
-      "kind": "work",
-      "title": "Thin end-to-end slice of the model",
-      "outcome": "Five real parts of this repository carried through the model, the navigation bound and both renderings, in one commit, so that P3-N007 can define the type against content that has already pushed back.",
-      "stage": "done",
-      "parent": "P3-N002",
-      "repository": null,
-      "after": [],
-      "hold": null,
-      "start": "auto",
-      "docs": {
-        "plan": "docs/archive/plans/p3-n006-thin-end-to-end-slice.md",
-        "spec": "docs/specs/p3-n002-comprehension-model.md"
-      },
-      "done": "2026-10-30",
-      "note": null
-    },
-    {
-      "id": "P3-N007",
-      "kind": "work",
-      "title": "Project model type and K-003 amendment draft",
-      "outcome": "The Project model becomes a declared type of this repository, and the K-003 (the Backlog is the single source of progress truth) amendment exists as a reviewed proposal ready for the owner to carry.",
-      "stage": "done",
-      "parent": "P3-N002",
-      "repository": null,
-      "after": [
-        "P3-N006"
-      ],
-      "hold": null,
-      "start": "auto",
-      "docs": {
-        "plan": "docs/archive/plans/p3-n007-type-declared-amendment-drafted.md",
-        "spec": "docs/specs/p3-n002-comprehension-model.md"
-      },
-      "done": "2026-10-31",
-      "note": "depends on P3-N006"
-    },
-    {
-      "id": "P3-N008",
-      "kind": "work",
-      "title": "Project model instance for this repository",
-      "outcome": "The instance describes every current part of the project.",
-      "stage": "planned",
-      "parent": "P3-N002",
-      "repository": null,
-      "after": [
-        "P3-N007"
-      ],
-      "hold": {
-        "kind": "gated",
-        "reason": "owner review of the plan"
-      },
-      "start": "auto",
-      "docs": {
-        "plan": "docs/plans/p3-n008-instance-over-this-repository.md",
-        "spec": "docs/specs/p3-n002-comprehension-model.md"
-      },
-      "done": null,
-      "note": "The hold on P3-N001 covers this node: its own gate is not asked of the owner until the P3 line resumes (D005, D063)."
-    },
-    {
       "id": "P3-N003",
       "kind": "work",
       "title": "Common risk catalogue",
@@ -650,6 +571,85 @@
       },
       "done": "2026-11-28",
       "note": "Restored at the owner's instruction, 2026-11-28 (\"restore them\"). This node was P3-N019, done 2026-11-08, a child of P3-N015 (Sequence mode demonstration). It was removed by mistake on 2026-11-28 when P3-N015 was removed under D075 and D183: the service removes a node's children with it, and the session that removed P3-N015 had not read its children. The owner's rule: a done node that contributed stays. It carries a new identifier because an identifier is never reused. Its original note: \"T107 accepted 2026-11-08, member 3 of the ratified sequence\". Its outcome sentence is rewritten from its title, since the original repeated its parent's."
+    },
+    {
+      "id": "P3-N002",
+      "kind": "work",
+      "title": "Comprehension model",
+      "outcome": "The state file carries a node's outcome with its evidence and the edges to the outcomes it requires, and `plan-state check` enforces them, so the model is fields of the plan and not a second document.",
+      "stage": "broken-down",
+      "parent": "P3-N001",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p3-n002-comprehension-model.md",
+        "spec": "docs/specs/p3-n002-comprehension-model.md"
+      },
+      "done": null,
+      "note": "Chunk 1 of the parent plan"
+    },
+    {
+      "id": "P3-N006",
+      "kind": "work",
+      "title": "Thin end-to-end slice of the model",
+      "outcome": "Five real parts of this repository carried through the model, the navigation bound and both renderings, in one commit, so that P3-N007 can define the type against content that has already pushed back.",
+      "stage": "done",
+      "parent": "P3-N002",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/archive/plans/p3-n006-thin-end-to-end-slice.md",
+        "spec": "docs/specs/p3-n002-comprehension-model.md"
+      },
+      "done": "2026-10-30",
+      "note": null
+    },
+    {
+      "id": "P3-N007",
+      "kind": "work",
+      "title": "Project model type and K-003 amendment draft",
+      "outcome": "The Project model becomes a declared type of this repository, and the K-003 (the Backlog is the single source of progress truth) amendment exists as a reviewed proposal ready for the owner to carry.",
+      "stage": "done",
+      "parent": "P3-N002",
+      "repository": null,
+      "after": [
+        "P3-N006"
+      ],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/archive/plans/p3-n007-type-declared-amendment-drafted.md",
+        "spec": "docs/specs/p3-n002-comprehension-model.md"
+      },
+      "done": "2026-10-31",
+      "note": "depends on P3-N006"
+    },
+    {
+      "id": "P3-N008",
+      "kind": "work",
+      "title": "This project's nodes in the outcome-and-edge form",
+      "outcome": "Every node not `done` carries an evidence kind and a labelled edge for each outcome it requires, the `done` nodes keep their edges bare, and the record names what was not reconstructed and why.",
+      "stage": "planned",
+      "parent": "P3-N002",
+      "repository": null,
+      "after": [
+        "P3-N027"
+      ],
+      "hold": {
+        "kind": "gated",
+        "reason": "owner review of the plan"
+      },
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p3-n008-instance-over-this-repository.md",
+        "spec": "docs/specs/p3-n025-outcomes-and-dependencies.md"
+      },
+      "done": null,
+      "note": "Child C4 of the re-plan of line P3 (D212, 2026-11-30, option b): kept and restated in place rather than removed, so it keeps its identifier, its gate and its closed decisions D031 to D036 — all six closed on 2026-11-09 as superseded by the rebuild, so they answer nothing for the restated node. Its plan document is rewritten by T325; its criteria are section C4 of docs/specs/p3-n025-outcomes-and-dependencies.md. Its gate asks the re-plan's §5 questions first: the project's own outcomes, whether the done nodes' edges are labelled, and whether a done node's outcome may be edited. It waits on P3-N027, the schema child, because there is nowhere to write a kind or an edge until then. Its old plan, against the archived Project model type, is superseded; git keeps it."
     },
     {
       "id": "P3-N025",
