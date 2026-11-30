@@ -25,11 +25,12 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [identified]
+None.
 
 ## In flight
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [identified] — T318
+- Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [identified] — T319
 
 ## In progress, children carry the work
 
