@@ -42,7 +42,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- Verification of The outcome-and-edge form on one subtree (P3-N030) [specified] — T327
 
 ## In progress, children carry the work
 
@@ -218,6 +218,9 @@ Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as
     A written form for a verifiable outcome and a dependency edge exists, and every node of one named subtree carries it in a worked record, with the removal test run over that subtree and its answer recorded.
     [spec](specs/p3-n025-outcomes-and-dependencies.md)
     Note: Child C1 of the re-plan, the thin slice: end to end, and it changes no code. Criteria 1 to 7 of the specification, section C1. The subtree is P2-N026's, named there. May start before P2-N051 has run (D215).
+    - check: **Verification of The outcome-and-edge form on one subtree** (P3-N030, specified)
+      P3-N026 is verified against its outcome.
+      [spec](specs/p3-n025-outcomes-and-dependencies.md)
   - **The edge and the evidence kind in the schema** (P3-N027, identified) [majodali/project-orchestrator-service]
     A node's outcome carries its evidence kind, its edges name the outcome each requires, `plan-state check` enforces their integrity and acyclicity, and `after` is derived from the edges rather than held beside them.
     after P3-N026, P2-N051 · [spec](specs/p3-n025-outcomes-and-dependencies.md)

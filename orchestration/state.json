@@ -10141,6 +10141,25 @@
       "pr": "majodali/project-orchestrator#115",
       "summary": "Added docs/outcome-and-edge-form.md: the four evidence kinds, a dependency edge's three parts, and the five graph conditions mapped to invariants or marked new. Carried P2-N026's subtree (11 descendants, 3 not done) into the form at bb39fe56: 7 after entries as edges, 5 labelled, 2 bare where documents give no outcome. Removal test answered; two deferred to C4's gate.",
       "notes": null
+    },
+    {
+      "id": "T327",
+      "node": "P3-N030",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-30T22:54:44Z",
+      "closed": null,
+      "base": "4d6318e6f8f6a23b3a04ad7a6342bbf44d559a54",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P3-N026, the outcome-and-edge form on one subtree, against its outcome and the criteria in docs/specs/p3-n025-outcomes-and-dependencies.md, at the head of its pull request.",
+      "notes": null
     }
   ],
   "decisions": [
