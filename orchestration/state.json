@@ -335,10 +335,7 @@
       "parent": null,
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "Paused by the owner (D005) and kept held by D063. The line resumes when the owner decides to resume it and lifts this hold in the view."
-      },
+      "hold": null,
       "start": "auto",
       "docs": {
         "plan": "docs/plans/comprehension-and-continuous-implementation.md",

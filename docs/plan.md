@@ -11,6 +11,7 @@ its stage and its outcome. The state file holds the rest.
 Gated nodes:
 
 - A change on the plan shown in the view within seconds (P5-N002) [majodali/project-orchestrator-service]: start needs the owner's approval
+- Project model instance for this repository (P3-N008): owner review of the plan
 - methodology-tools' Binding block at the pinned methodology version (P4-N059): start needs the owner's approval
 - The view over several projects (P2-N057) [majodali/project-orchestrator-service]: start needs the owner's approval
 - The pilot on this deployment (P2-N058): start needs the owner's approval
@@ -24,7 +25,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-None.
+- Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [identified]
 
 ## In flight
 
@@ -33,6 +34,10 @@ None.
 ## In progress, children carry the work
 
 - The view and the owner's experience (P5-N001) [broken-down]
+- Project comprehension and continuous implementation (P3-N001) [broken-down]
+- Comprehension model (P3-N002) [broken-down]
+- Common risk catalogue (P3-N003) [broken-down]
+- Sequence mode (P3-N005) [broken-down]
 - Rebuild: the orchestrator runs on a checked data model (P4-N001) [broken-down]
 - Re-plan, prune and hand back (P4-N008) [broken-down]
 - Pilot enlistment of methodology-tools (P4-N027) [broken-down]
@@ -44,6 +49,9 @@ None.
 
 ## Waiting on a dependency
 
+- Replacement of sibling ordering by recorded dependencies (P3-N009) [identified] — after Project model instance for this repository (P3-N008)
+- Reversibility and its measurement (P3-N004) [identified] — after Comprehension model (P3-N002)
+- Determination on W-001 sequence mode (P3-N016) [identified] — after Orchestrator session that keeps work moving (P2-N027)
 - The pilot's first task through its own instance (P4-N047) [specified] — after The pilot on this deployment (P2-N058)
 - Pilot on methodology-tools: sessions on the task loop (P2-N006) [identified] — after Pilot enlistment of methodology-tools (P4-N027)
 - Faster writes, a bounded journal and a deploy write test (P2-N025) [identified] — after Re-plan, prune and hand back (P4-N008)
@@ -53,20 +61,8 @@ None.
 
 ## Blocked
 
-- Project comprehension and continuous implementation (P3-N001) [broken-down] — Paused by the owner (D005) and kept held by D063. The line resumes when the owner decides to resume it and lifts this hold in the view.
+- Article 8 amendment proposal (P3-N012) [identified] — Paused by the owner pending the re-plan of line P3 (2026-11-30). The re-plan says whether this node stands.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
-
-## Paused by a hold or a park above
-
-- Comprehension model (P3-N002) [broken-down] — under Project comprehension and continuous implementation (P3-N001)
-- Project model instance for this repository (P3-N008) [planned] — under Project comprehension and continuous implementation (P3-N001)
-- Replacement of sibling ordering by recorded dependencies (P3-N009) [identified] — under Project comprehension and continuous implementation (P3-N001)
-- Common risk catalogue (P3-N003) [broken-down] — under Project comprehension and continuous implementation (P3-N001)
-- Article 8 amendment proposal (P3-N012) [identified] — under Project comprehension and continuous implementation (P3-N001)
-- Reversibility and its measurement (P3-N004) [identified] — under Project comprehension and continuous implementation (P3-N001)
-- Sequence mode (P3-N005) [broken-down] — under Project comprehension and continuous implementation (P3-N001)
-- Determination on W-001 sequence mode (P3-N016) [identified] — under Project comprehension and continuous implementation (P3-N001)
-- Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [identified] — under Project comprehension and continuous implementation (P3-N001)
 
 ## The plan
 
@@ -132,7 +128,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 
 ### Project comprehension and continuous implementation (P3-N001)
 
-Stage: broken-down, blocked.
+Stage: broken-down, in progress, its children carry the work.
 
 A model of each part of a project and what depends on it, plus the safeguards for longer runs of work without owner review.
 
