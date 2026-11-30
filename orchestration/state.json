@@ -10017,6 +10017,25 @@
       "pr": "majodali/project-orchestrator#112",
       "summary": "docs/plans/p5-n003-view-faults.md now gives the view's target form as one page: the six calls it makes with each answer's measured size, where fold state lives, the tree as the organising form with statuses on nodes and ancestors, what works without scripts, and a path of seven nodes. V1 to V6 re-cut; D205 to D208 not yet applied.",
       "notes": null
+    },
+    {
+      "id": "T324",
+      "node": "P3-N025",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-30T22:27:02Z",
+      "closed": null,
+      "base": "8152112cafef284837af570a4ff3f4896a6fba33",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify the re-plan of line P3: carry the plan's criteria to the depth the work needs, so the five proposed children can be entered at break down with verifiable outcomes and explicit dependencies.",
+      "notes": null
     }
   ],
   "decisions": [
