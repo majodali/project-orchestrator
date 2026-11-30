@@ -110,7 +110,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 ## Upcoming
 
 - [ ] **The view and the owner's experience** (P5-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: `orchestration/state.json`.
-- [ ] **A responsive view: changes shown within seconds and actions acknowledged at once** (P5-N002) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
+- [ ] **A responsive view: changes shown within seconds and actions acknowledged at once** (P5-N002) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **Analysis of the view's layout, comprehensibility and workflows** (P5-N003) — When: not dated. Status: planned, ready, starts automatically. Pointer: [plan](plans/p5-n003-view-faults.md).
 - [ ] **Project comprehension and continuous implementation** (P3-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/comprehension-and-continuous-implementation.md), [spec](specs/p3-n001-comprehension-and-continuous-implementation.md).
 - [ ] **Comprehension model** (P3-N002) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n002-comprehension-model.md), [spec](specs/p3-n002-comprehension-model.md).
