@@ -12475,8 +12475,8 @@
         "C: no action, and record criterion 8's second half as untested"
       ],
       "default": "A: the owner checks PREVIEW_SCHEDULE_ENABLED after the merge and sets it true if it is \"false\".",
-      "chosen": null,
-      "decided": null,
+      "chosen": "A: the owner checks PREVIEW_SCHEDULE_ENABLED after the merge and sets it true if it is \"false\".",
+      "decided": "2026-11-30",
       "rationale": "Asked by T317 at close.",
       "standing": false,
       "source": null
