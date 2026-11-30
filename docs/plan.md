@@ -64,6 +64,7 @@ Gated nodes:
 
 - Determination on W-001 sequence mode (P3-N016) [identified] — after The old orchestrator parts retired (P2-N050)
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after The outcome-and-edge form on one subtree (P3-N026), Scratch project that compares review regimes (P2-N051)
+- Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
 - The pilot's first task through its own instance (P4-N047) [specified] — after The pilot on this deployment (P2-N058)
 - Pilot on methodology-tools: sessions on the task loop (P2-N006) [identified] — after Pilot enlistment of methodology-tools (P4-N027)
 - Faster writes, a bounded journal and a deploy write test (P2-N025) [identified] — after Re-plan, prune and hand back (P4-N008)
@@ -218,6 +219,10 @@ Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as
     A node's outcome carries its evidence kind, its edges name the outcome each requires, `plan-state check` enforces their integrity and acyclicity, and `after` is derived from the edges rather than held beside them.
     after P3-N026, P2-N051 · [spec](specs/p3-n025-outcomes-and-dependencies.md)
     Note: Child C2 of the re-plan. Criteria 1 to 6 of the specification, section C2, with what its plan step settles: where the evidence kind sits, whether SCHEMA_VERSION moves, and whether the state-model page is a child of its own. Starts by itself: D204 says writing to the service repository is no longer a reason to wait for the owner, and its first task is a plan step whose close asks.
+  - **Removal and re-verification answered by the service** (P3-N028, identified) [majodali/project-orchestrator-service]
+    `node_remove` answers whether any edge requires the node's outcome, and a change to an outcome names every node whose verification it puts in question.
+    after P3-N027 · [spec](specs/p3-n025-outcomes-and-dependencies.md)
+    Note: Child C3 of the re-plan. Criteria 1 to 5 of the specification, section C3. P2-N091's refusal stands whatever the edges say; what the service does with the re-verification report follows the re-plan's §6 figure 2 and is settled at this node's plan step.
 
 ### Rebuild: the orchestrator runs on a checked data model (P4-N001)
 

@@ -709,6 +709,26 @@
       "note": "Child C2 of the re-plan. Criteria 1 to 6 of the specification, section C2, with what its plan step settles: where the evidence kind sits, whether SCHEMA_VERSION moves, and whether the state-model page is a child of its own. Starts by itself: D204 says writing to the service repository is no longer a reason to wait for the owner, and its first task is a plan step whose close asks."
     },
     {
+      "id": "P3-N028",
+      "kind": "work",
+      "title": "Removal and re-verification answered by the service",
+      "outcome": "`node_remove` answers whether any edge requires the node's outcome, and a change to an outcome names every node whose verification it puts in question.",
+      "stage": "identified",
+      "parent": "P3-N025",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P3-N027"
+      ],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": null,
+        "spec": "docs/specs/p3-n025-outcomes-and-dependencies.md"
+      },
+      "done": null,
+      "note": "Child C3 of the re-plan. Criteria 1 to 5 of the specification, section C3. P2-N091's refusal stands whatever the edges say; what the service does with the re-verification report follows the re-plan's §6 figure 2 and is settled at this node's plan step."
+    },
+    {
       "id": "P4-N001",
       "kind": "work",
       "title": "Rebuild: the orchestrator runs on a checked data model",
