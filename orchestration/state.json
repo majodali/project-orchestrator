@@ -674,7 +674,7 @@
       "kind": "work",
       "title": "The outcome-and-edge form on one subtree",
       "outcome": "A written form for a verifiable outcome and a dependency edge exists, and every node of one named subtree carries it in a worked record, with the removal test run over that subtree and its answer recorded.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P3-N025",
       "repository": null,
       "after": [],
@@ -10076,6 +10076,25 @@
       "ref": null,
       "pr": null,
       "summary": "Apply the re-plan's dispositions: restate P3-N001, P3-N002, P3-N005, P3-N012 and P3-N016, remove P3-N009 and P3-N004, add children C1, C2, C3 and C5, and restate P3-N008 as C4.",
+      "notes": null
+    },
+    {
+      "id": "T326",
+      "node": "P3-N026",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-30T22:44:20Z",
+      "closed": null,
+      "base": "353a02f7cbdc670f466fd60ffcbf157702f31b9c",
+      "ref": null,
+      "pr": null,
+      "summary": "Define the verifiable-outcome and dependency-edge form and apply it, as a worked record, to every node of the P2-N026 subtree; run the removal test over that subtree and record its answer.",
       "notes": null
     }
   ],

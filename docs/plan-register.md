@@ -41,7 +41,7 @@ Dependencies are in the state file, not in sibling order.
     - P3-N023 [done] Anchors on Risk register entries — plan: plans/p3-n015-sequence-demonstration.md
     - P3-N024 [done] Checker extension-point proposal ready to carry — plan: plans/p3-n015-sequence-demonstration.md
   - P3-N025 [broken-down] Re-plan of the comprehension line around outcomes and dependencies — plan: plans/p3-n025-outcomes-and-dependencies.md · spec: specs/p3-n025-outcomes-and-dependencies.md
-    - P3-N026 [specified] The outcome-and-edge form on one subtree — spec: specs/p3-n025-outcomes-and-dependencies.md
+    - P3-N026 [executing] The outcome-and-edge form on one subtree — spec: specs/p3-n025-outcomes-and-dependencies.md
     - P3-N027 [identified] The edge and the evidence kind in the schema — spec: specs/p3-n025-outcomes-and-dependencies.md
     - P3-N028 [identified] Removal and re-verification answered by the service — spec: specs/p3-n025-outcomes-and-dependencies.md
 - P4-N001 [broken-down] Rebuild: the orchestrator runs on a checked data model — plan: plans/rebuild.md
