@@ -501,7 +501,7 @@
       "id": "P3-N012",
       "kind": "work",
       "title": "Article 8 amendment proposal",
-      "outcome": null,
+      "outcome": "The common risk catalogue is an Article 8 amendment proposal in RU-015's delivery form, ready for the owner to carry, with this repository's Risk register citing the classes it carries.",
       "stage": "identified",
       "parent": "P3-N003",
       "repository": null,
@@ -509,8 +509,8 @@
         "P3-N011"
       ],
       "hold": {
-        "kind": "blocked",
-        "reason": "Paused by the owner pending the re-plan of line P3 (2026-11-30). The re-plan says whether this node stands."
+        "kind": "gated",
+        "reason": "Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done."
       },
       "start": "auto",
       "docs": {

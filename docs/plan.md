@@ -23,6 +23,7 @@ Open decisions:
 Gated nodes:
 
 - Project model instance for this repository (P3-N008): owner review of the plan
+- Article 8 amendment proposal (P3-N012): Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.
 - methodology-tools' Binding block at the pinned methodology version (P4-N059): start needs the owner's approval
 - The view over several projects (P2-N057) [majodali/project-orchestrator-service]: start needs the owner's approval
 - The pilot on this deployment (P2-N058): start needs the owner's approval
@@ -70,7 +71,6 @@ Gated nodes:
 
 ## Blocked
 
-- Article 8 amendment proposal (P3-N012) [identified] — Paused by the owner pending the re-plan of line P3 (2026-11-30). The re-plan says whether this node stands.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -171,7 +171,8 @@ Documents: [plan](plans/comprehension-and-continuous-implementation.md), [spec](
     Every candidate in the five sources that criterion B1 (one recorded pass per source) names is dispositioned on the record.
     after P3-N010 · [plan](archive/plans/p3-n011-sweep-and-omission-list.md), [spec](specs/p3-n003-common-risk-catalogue.md)
     Note: depends on P3-N010
-  - **Article 8 amendment proposal** (P3-N012, identified, blocked: Paused by the owner pending the re-plan of line P3 (2026-11-30). The re-plan says whether this node stands.)
+  - **Article 8 amendment proposal** (P3-N012, identified, gated: Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.)
+    The common risk catalogue is an Article 8 amendment proposal in RU-015's delivery form, ready for the owner to carry, with this repository's Risk register citing the classes it carries.
     after P3-N011
     Note: depends on P3-N011, done 2026-11-03
 - **Sequence mode** (P3-N005, broken-down)
