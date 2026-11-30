@@ -12480,6 +12480,21 @@
       "rationale": "Asked by T317 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D204",
+      "node": null,
+      "question": "Which nodes wait for the owner to approve their start?",
+      "options": [
+        "A node starts by itself unless it does something a merge cannot undo: a repository or grant new to the project, a credential or setting only the owner holds, or spending. Writing to the service repository is no longer a reason.",
+        "Keep the convention: a node that writes to another repository, or where a merge deploys, starts on approval."
+      ],
+      "default": "A node starts by itself unless it does something a merge cannot undo: a repository or grant new to the project, a credential or setting only the owner holds, or spending. Writing to the service repository is no longer a reason.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by the delegating session in its review of 2026-11-30. No process page states a rule; the planner's page and the plans set approval by convention on nodes that write to another repository or where a merge deploys. Previews now verify a service change before its merge (P2-N063), and P2-N080 will report a deploy that fails after it. It is applied to the waiting nodes once P2-N080 is done, not before.",
+      "standing": false,
+      "source": null
     }
   ],
   "highWater": {

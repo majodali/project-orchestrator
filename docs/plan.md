@@ -8,6 +8,10 @@ its stage and its outcome. The state file holds the rest.
 
 ## Waiting on the owner
 
+Open decisions:
+
+- D204: Which nodes wait for the owner to approve their start? Default: A node starts by itself unless it does something a merge cannot undo: a repository or grant new to the project, a credential or setting only the owner holds, or spending. Writing to the service repository is no longer a reason.
+
 Gated nodes:
 
 - methodology-tools' Binding block at the pinned methodology version (P4-N059): start needs the owner's approval
