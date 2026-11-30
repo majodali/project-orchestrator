@@ -87,3 +87,19 @@ Defined in [the task loop](process/task-loop.md) and
 | Term | Meaning | Proposed in |
 |---|---|---|
 | <a id="def-project-path"></a>project path | The `/<owner>/<repo>` segment of a service endpoint that names which project a call is for. | [plan of P2-N026](plans/p2-n026-several-projects.md#terms-introduced), T228, 2026-11-22; the plan's report asks the owner to ratify or strike it |
+
+## Proposed 2026-11-30
+
+Introduced by [the re-plan of line P3](plans/p3-n025-outcomes-and-dependencies.md),
+T319 on node P3-N025; the plan's ask 7 asks the owner to ratify or
+strike them.
+
+| Term | Meaning | Proposed in |
+|---|---|---|
+| <a id="def-verifiable-outcome"></a>verifiable outcome | A node's outcome sentence together with criteria that each record what shows the criterion is met. | [the re-plan of line P3](plans/p3-n025-outcomes-and-dependencies.md), §2 |
+| <a id="def-evidence-kind"></a>evidence kind | Which of *enforced*, *run*, *observed* or *read* shows a criterion is met. | [the re-plan of line P3](plans/p3-n025-outcomes-and-dependencies.md), §2 |
+| <a id="def-dependency-edge"></a>dependency edge | The labelled triple of delivering node, required outcome and requiring node. | [the re-plan of line P3](plans/p3-n025-outcomes-and-dependencies.md), §3 |
+| <a id="def-required-outcome"></a>required outcome | The clause of an outcome sentence, or the numbered criterion, that a dependency edge names. | [the re-plan of line P3](plans/p3-n025-outcomes-and-dependencies.md), §3 |
+| <a id="def-bare-edge"></a>bare edge | An edge carried from an `after` entry whose required outcome is not yet named. | [the re-plan of line P3](plans/p3-n025-outcomes-and-dependencies.md), §5 |
+| <a id="def-project-outcome"></a>project outcome | An outcome the plan exists to deliver, which no node is required to consume. | [the re-plan of line P3](plans/p3-n025-outcomes-and-dependencies.md), §3 |
+| <a id="def-removal-test"></a>removal test | The test that a node's outcome is required by some edge or is a project outcome, and that a `done` node is never removed on that test alone. | [the re-plan of line P3](plans/p3-n025-outcomes-and-dependencies.md), §3 |
