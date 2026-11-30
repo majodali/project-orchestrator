@@ -12444,8 +12444,8 @@
         "C: leave it in the service repository's policy document alone, where it already is"
       ],
       "default": "A: docs/open-risks.md, as a known and accepted risk.",
-      "chosen": null,
-      "decided": null,
+      "chosen": "A: docs/open-risks.md, as a known and accepted risk.",
+      "decided": "2026-11-30",
       "rationale": "Asked by T315 at close.",
       "standing": false,
       "source": null
