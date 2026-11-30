@@ -10,6 +10,7 @@ its stage and its outcome. The state file holds the rest.
 
 Gated nodes:
 
+- A change on the plan shown in the view within seconds (P5-N002) [majodali/project-orchestrator-service]: start needs the owner's approval
 - methodology-tools' Binding block at the pinned methodology version (P4-N059): start needs the owner's approval
 - The view over several projects (P2-N057) [majodali/project-orchestrator-service]: start needs the owner's approval
 - The pilot on this deployment (P2-N058): start needs the owner's approval
@@ -23,7 +24,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The view and the owner's experience (P5-N001) [identified]
+None.
 
 ## In flight
 
@@ -31,6 +32,7 @@ None.
 
 ## In progress, children carry the work
 
+- The view and the owner's experience (P5-N001) [broken-down]
 - Rebuild: the orchestrator runs on a checked data model (P4-N001) [broken-down]
 - Re-plan, prune and hand back (P4-N008) [broken-down]
 - Pilot enlistment of methodology-tools (P4-N027) [broken-down]
@@ -114,12 +116,15 @@ Documents: [plan](plans/orchestrator-v1.md).
 
 ### The view and the owner's experience (P5-N001)
 
-Stage: identified, ready, starts automatically.
+Stage: broken-down, in progress, its children carry the work.
 
 The owner sees the state of every project and acts on it in the view without delay or confusion, and assistant sessions and the view work as one surface.
 
 Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner's words, 2026-11-30: "The UX needs work, with some very specific issues (e.g. making the view more responsive rather than the ~20s lag), as well as broader issues that will need some analysis and iteration (e.g. improving view layout, comprehensibility and workflows, improving integration between assistant sessions and the view). We should have a separate ongoing UX thread." This line is that thread: it has no fixed end, and it always carries a next step. The view's earlier nodes stay where they are, under P2-N028 (P2-N039, P2-N040, P2-N041, P2-N042), because the service has no way to move a node to another parent; this line's planning reads them and says whether each still stands.
 
+- **A change on the plan shown in the view within seconds** (P5-N002, specified) [majodali/project-orchestrator-service]
+  A change to the plan shows on an open view page within about five seconds, without a reload.
+  Note: Added at the owner's instruction, 2026-11-30 ("open the line"): the specific issue the owner named, "making the view more responsive rather than the ~20s lag". This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It shows as starting on approval only until the standing rule on starts is applied after P2-N080; the owner may approve it sooner. What is there now. src/view/appScript.ts polls `GET /view/version` every 20 seconds while the tab is visible (`POLL_MS = 20000`), and src/view/routes.ts answers that path from memory for 10 seconds (`VERSION_CACHE_MS`) before it reads the default branch's commit through the App. So a change can take up to about 30 seconds to show. After the owner's own action (an answer, an approval) the page reloads at once, which is not this node's subject. Criteria. 1. With a view page open and visible, a commit to the plan by any writer shows on the page within about five seconds, measured in a test with a faked clock and stated in the pull request with the two intervals chosen. 2. The cost is bounded and stated: the number of calls to GitHub per hour that one open page, and five open pages, cause at the chosen intervals, set beside the App's rate limit. If a mechanism other than faster polling is chosen (for instance a conditional request, or a long-held request), the pull request says why and what it costs on Lambda. 3. A page in a hidden tab still does not poll, and polls once when it becomes visible, as today. 4. The rule for typed text is unchanged: when a text field holds text the owner typed, the page shows "The plan changed" with its Update button instead of replacing itself. 5. A page read at a named ref still does not update. 6. No existing test changes except where it pins the old interval; each such change is named in the pull request. Build, tests, lint and format pass.
 
 ### Project comprehension and continuous implementation (P3-N001)
 
