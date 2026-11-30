@@ -88,13 +88,13 @@ Defined in [the task loop](process/task-loop.md) and
 |---|---|---|
 | <a id="def-project-path"></a>project path | The `/<owner>/<repo>` segment of a service endpoint that names which project a call is for. | [plan of P2-N026](plans/p2-n026-several-projects.md#terms-introduced), T228, 2026-11-22; the plan's report asks the owner to ratify or strike it |
 
-## Proposed 2026-11-30
+## Ratified 2026-11-30
 
 Introduced by [the re-plan of line P3](plans/p3-n025-outcomes-and-dependencies.md),
-T319 on node P3-N025; the plan's ask 7 asks the owner to ratify or
-strike them.
+T319 on node P3-N025, and ratified by the owner as D216, 2026-11-30,
+all seven.
 
-| Term | Meaning | Proposed in |
+| Term | Meaning | Defined in |
 |---|---|---|
 | <a id="def-verifiable-outcome"></a>verifiable outcome | A node's outcome sentence together with criteria that each record what shows the criterion is met. | [the re-plan of line P3](plans/p3-n025-outcomes-and-dependencies.md), §2 |
 | <a id="def-evidence-kind"></a>evidence kind | Which of *enforced*, *run*, *observed* or *read* shows a criterion is met. | [the re-plan of line P3](plans/p3-n025-outcomes-and-dependencies.md), §2 |
