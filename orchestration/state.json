@@ -442,26 +442,6 @@
       "note": "The hold on P3-N001 covers this node: its own gate is not asked of the owner until the P3 line resumes (D005, D063)."
     },
     {
-      "id": "P3-N009",
-      "kind": "work",
-      "title": "Replacement of sibling ordering by recorded dependencies",
-      "outcome": null,
-      "stage": "identified",
-      "parent": "P3-N002",
-      "repository": null,
-      "after": [
-        "P3-N008"
-      ],
-      "hold": null,
-      "start": "auto",
-      "docs": {
-        "plan": null,
-        "spec": null
-      },
-      "done": null,
-      "note": "depends on P3-N008"
-    },
-    {
       "id": "P3-N003",
       "kind": "work",
       "title": "Common risk catalogue",

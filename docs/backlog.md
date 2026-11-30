@@ -115,7 +115,6 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Project comprehension and continuous implementation** (P3-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/comprehension-and-continuous-implementation.md), [spec](specs/p3-n001-comprehension-and-continuous-implementation.md).
 - [ ] **Comprehension model** (P3-N002) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n002-comprehension-model.md), [spec](specs/p3-n002-comprehension-model.md).
 - [ ] **Project model instance for this repository** (P3-N008) — When: not dated. Status: planned, waiting on the owner. Pointer: [plan](plans/p3-n008-instance-over-this-repository.md), [spec](specs/p3-n002-comprehension-model.md).
-- [ ] **Replacement of sibling ordering by recorded dependencies** (P3-N009) — When: after P3-N008. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **Common risk catalogue** (P3-N003) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n003-common-risk-catalogue.md), [spec](specs/p3-n003-common-risk-catalogue.md).
 - [ ] **Article 8 amendment proposal** (P3-N012) — When: not dated. Status: identified, blocked. Pointer: `orchestration/state.json`.
 - [ ] **Reversibility and its measurement** (P3-N004) — When: after P3-N002. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.

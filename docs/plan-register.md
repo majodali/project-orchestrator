@@ -29,7 +29,6 @@ Dependencies are in the state file, not in sibling order.
     - P3-N006 [done] Thin end-to-end slice of the model — plan: archive/plans/p3-n006-thin-end-to-end-slice.md · spec: specs/p3-n002-comprehension-model.md
     - P3-N007 [done] Project model type and K-003 amendment draft — plan: archive/plans/p3-n007-type-declared-amendment-drafted.md · spec: specs/p3-n002-comprehension-model.md
     - P3-N008 [planned] [gated: owner review of the plan] Project model instance for this repository — plan: plans/p3-n008-instance-over-this-repository.md · spec: specs/p3-n002-comprehension-model.md
-    - P3-N009 [identified] Replacement of sibling ordering by recorded dependencies
   - P3-N003 [broken-down] Common risk catalogue — plan: plans/p3-n003-common-risk-catalogue.md · spec: specs/p3-n003-common-risk-catalogue.md
     - P3-N010 [done] First risk class end to end — plan: archive/plans/p3-n010-one-class-end-to-end.md · spec: specs/p3-n003-common-risk-catalogue.md
     - P3-N011 [done] Catalogue sweep and omission list — plan: archive/plans/p3-n011-sweep-and-omission-list.md · spec: specs/p3-n003-common-risk-catalogue.md

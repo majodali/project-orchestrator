@@ -60,7 +60,6 @@ Gated nodes:
 
 ## Waiting on a dependency
 
-- Replacement of sibling ordering by recorded dependencies (P3-N009) [identified] — after Project model instance for this repository (P3-N008)
 - Reversibility and its measurement (P3-N004) [identified] — after Comprehension model (P3-N002)
 - Determination on W-001 sequence mode (P3-N016) [identified] — after Orchestrator session that keeps work moving (P2-N027)
 - The pilot's first task through its own instance (P4-N047) [specified] — after The pilot on this deployment (P2-N058)
@@ -162,9 +161,6 @@ Documents: [plan](plans/comprehension-and-continuous-implementation.md), [spec](
     The instance describes every current part of the project.
     after P3-N007 · [plan](plans/p3-n008-instance-over-this-repository.md), [spec](specs/p3-n002-comprehension-model.md)
     Note: The hold on P3-N001 covers this node: its own gate is not asked of the owner until the P3 line resumes (D005, D063).
-  - **Replacement of sibling ordering by recorded dependencies** (P3-N009, identified)
-    after P3-N008
-    Note: depends on P3-N008
 - **Common risk catalogue** (P3-N003, broken-down)
   A catalogue of recurring risk classes, each carried from one instance to a check that reads the Risk register's class lines.
   [plan](plans/p3-n003-common-risk-catalogue.md), [spec](specs/p3-n003-common-risk-catalogue.md)
