@@ -166,7 +166,7 @@ Documents: [plan](plans/comprehension-and-continuous-implementation.md), [spec](
     Every candidate in the five sources that criterion B1 (one recorded pass per source) names is dispositioned on the record.
     after P3-N010 · [plan](archive/plans/p3-n011-sweep-and-omission-list.md), [spec](specs/p3-n003-common-risk-catalogue.md)
     Note: depends on P3-N010
-  - **Article 8 amendment proposal** (P3-N012, identified)
+  - **Article 8 amendment proposal** (P3-N012, identified, blocked: Paused by the owner pending the re-plan of line P3 (2026-11-30). The re-plan says whether this node stands.)
     after P3-N011
     Note: depends on P3-N011, done 2026-11-03
 - **Reversibility and its measurement** (P3-N004, identified)
