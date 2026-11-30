@@ -581,12 +581,12 @@
       "id": "P3-N016",
       "kind": "work",
       "title": "Determination on W-001 sequence mode",
-      "outcome": null,
+      "outcome": "A written determination says whether W-001's sequence mode needs specialising for orchestrated multi-agent projects, either as an Article 8 proposal in RU-015's delivery form or as a recorded argument that it needs none.",
       "stage": "identified",
       "parent": "P3-N005",
       "repository": null,
       "after": [
-        "P2-N027"
+        "P2-N050"
       ],
       "hold": null,
       "start": "auto",

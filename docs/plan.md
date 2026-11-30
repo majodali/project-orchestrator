@@ -60,7 +60,7 @@ Gated nodes:
 
 ## Waiting on a dependency
 
-- Determination on W-001 sequence mode (P3-N016) [identified] — after Orchestrator session that keeps work moving (P2-N027)
+- Determination on W-001 sequence mode (P3-N016) [identified] — after The old orchestrator parts retired (P2-N050)
 - The pilot's first task through its own instance (P4-N047) [specified] — after The pilot on this deployment (P2-N058)
 - Pilot on methodology-tools: sessions on the task loop (P2-N006) [identified] — after Pilot enlistment of methodology-tools (P4-N027)
 - Faster writes, a bounded journal and a deploy write test (P2-N025) [identified] — after Re-plan, prune and hand back (P4-N008)
@@ -186,7 +186,8 @@ Documents: [plan](plans/comprehension-and-continuous-implementation.md), [spec](
     after P3-N013, P1-N014 · [plan](archive/plans/p3-n014-loop-runs-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md)
     Note: depends on P3-N013 and on P1-N014's execute
   - **Determination on W-001 sequence mode** (P3-N016, identified)
-    after P2-N027
+    A written determination says whether W-001's sequence mode needs specialising for orchestrated multi-agent projects, either as an Article 8 proposal in RU-015's delivery form or as a recorded argument that it needs none.
+    after P2-N050
     Note: depends on P3-N015
   - **Methodology citations pinned in the process specification** (P3-N022, done 2026-11-28)
     The process specification cites the methodology at a pinned version.
