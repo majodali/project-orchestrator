@@ -38,13 +38,12 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Analysis of the view's layout, comprehensibility and workflows (P5-N003) [planned]
 - Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [planned]
 - Report of a failed deploy after the service's own merge (P2-N080) [planned]
 
 ## In flight
 
-None.
+- Analysis of the view's layout, comprehensibility and workflows (P5-N003) [planned] — T323
 
 ## In progress, children carry the work
 
