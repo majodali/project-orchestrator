@@ -143,7 +143,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 
 Stage: broken-down, in progress, its children carry the work.
 
-A model of each part of a project and what depends on it, plus the safeguards for longer runs of work without owner review.
+Every node of a project states an outcome whose evidence is recorded, and the outcomes one node requires from another are recorded as edges, so what a change puts in question and what may be removed are read off.
 
 Documents: [plan](plans/comprehension-and-continuous-implementation.md), [spec](specs/p3-n001-comprehension-and-continuous-implementation.md).
 
