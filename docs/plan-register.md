@@ -41,7 +41,7 @@ Dependencies are in the state file, not in sibling order.
     - P3-N007 [done] Project model type and K-003 amendment draft — plan: archive/plans/p3-n007-type-declared-amendment-drafted.md · spec: specs/p3-n002-comprehension-model.md
     - P3-N008 [planned] [gated: owner review of the plan] This project's nodes in the outcome-and-edge form — plan: plans/p3-n008-instance-over-this-repository.md · spec: specs/p3-n025-outcomes-and-dependencies.md
   - P3-N025 [broken-down] Re-plan of the comprehension line around outcomes and dependencies — plan: plans/p3-n025-outcomes-and-dependencies.md · spec: specs/p3-n025-outcomes-and-dependencies.md
-    - P3-N026 [executing] The outcome-and-edge form on one subtree — spec: specs/p3-n025-outcomes-and-dependencies.md
+    - P3-N026 [verifying] The outcome-and-edge form on one subtree — spec: specs/p3-n025-outcomes-and-dependencies.md
     - P3-N027 [identified] The edge and the evidence kind in the schema — spec: specs/p3-n025-outcomes-and-dependencies.md
     - P3-N028 [identified] Removal and re-verification answered by the service — spec: specs/p3-n025-outcomes-and-dependencies.md
     - P3-N029 [identified] The order of work read from the edges — spec: specs/p3-n025-outcomes-and-dependencies.md
