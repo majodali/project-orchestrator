@@ -63,6 +63,7 @@ Gated nodes:
 ## Waiting on a dependency
 
 - Determination on W-001 sequence mode (P3-N016) [identified] — after The old orchestrator parts retired (P2-N050)
+- The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after The outcome-and-edge form on one subtree (P3-N026), Scratch project that compares review regimes (P2-N051)
 - The pilot's first task through its own instance (P4-N047) [specified] — after The pilot on this deployment (P2-N058)
 - Pilot on methodology-tools: sessions on the task loop (P2-N006) [identified] — after Pilot enlistment of methodology-tools (P4-N027)
 - Faster writes, a bounded journal and a deploy write test (P2-N025) [identified] — after Re-plan, prune and hand back (P4-N008)
@@ -213,6 +214,10 @@ Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as
     A written form for a verifiable outcome and a dependency edge exists, and every node of one named subtree carries it in a worked record, with the removal test run over that subtree and its answer recorded.
     [spec](specs/p3-n025-outcomes-and-dependencies.md)
     Note: Child C1 of the re-plan, the thin slice: end to end, and it changes no code. Criteria 1 to 7 of the specification, section C1. The subtree is P2-N026's, named there. May start before P2-N051 has run (D215).
+  - **The edge and the evidence kind in the schema** (P3-N027, identified) [majodali/project-orchestrator-service]
+    A node's outcome carries its evidence kind, its edges name the outcome each requires, `plan-state check` enforces their integrity and acyclicity, and `after` is derived from the edges rather than held beside them.
+    after P3-N026, P2-N051 · [spec](specs/p3-n025-outcomes-and-dependencies.md)
+    Note: Child C2 of the re-plan. Criteria 1 to 6 of the specification, section C2, with what its plan step settles: where the evidence kind sits, whether SCHEMA_VERSION moves, and whether the state-model page is a child of its own. Starts by itself: D204 says writing to the service repository is no longer a reason to wait for the owner, and its first task is a plan step whose close asks.
 
 ### Rebuild: the orchestrator runs on a checked data model (P4-N001)
 

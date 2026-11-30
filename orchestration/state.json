@@ -688,6 +688,27 @@
       "note": "Child C1 of the re-plan, the thin slice: end to end, and it changes no code. Criteria 1 to 7 of the specification, section C1. The subtree is P2-N026's, named there. May start before P2-N051 has run (D215)."
     },
     {
+      "id": "P3-N027",
+      "kind": "work",
+      "title": "The edge and the evidence kind in the schema",
+      "outcome": "A node's outcome carries its evidence kind, its edges name the outcome each requires, `plan-state check` enforces their integrity and acyclicity, and `after` is derived from the edges rather than held beside them.",
+      "stage": "identified",
+      "parent": "P3-N025",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P3-N026",
+        "P2-N051"
+      ],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": null,
+        "spec": "docs/specs/p3-n025-outcomes-and-dependencies.md"
+      },
+      "done": null,
+      "note": "Child C2 of the re-plan. Criteria 1 to 6 of the specification, section C2, with what its plan step settles: where the evidence kind sits, whether SCHEMA_VERSION moves, and whether the state-model page is a child of its own. Starts by itself: D204 says writing to the service repository is no longer a reason to wait for the owner, and its first task is a plan step whose close asks."
+    },
+    {
       "id": "P4-N001",
       "kind": "work",
       "title": "Rebuild: the orchestrator runs on a checked data model",
