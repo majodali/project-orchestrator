@@ -1820,3 +1820,4 @@
 {"ts":"2026-11-30T22:25:59Z","event":"state-written","task":null,"node":"P3-N025","stage":null,"role":null,"model":null,"session":"the owner, in the view","ref":"766866aac8b6fd47828059db7d6279bae784451f","note":"decision_close D215: C1 may start, and C2 to C5 wait on P2-N051's record"}
 {"ts":"2026-11-30T22:26:22Z","event":"state-written","task":null,"node":"P3-N025","stage":null,"role":null,"model":null,"session":"the owner, in the view","ref":"fee10dcacd5e5da8fa541c0428ab520efc8b1935","note":"decision_close D216: ratify all seven"}
 {"ts":"2026-11-30T22:26:28Z","event":"fired","node":"P3-N025","step":"specify","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"the owner, in the view"}
+{"ts":"2026-11-30T22:26:28Z","event":"fired-session","node":"P3-N025","step":"specify","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2Mu64orweiXfjJ2ESjA","sessionUrl":"https://claude.ai/code/cse_015Vm2Mu64orweiXfjJ2ESjA"}
