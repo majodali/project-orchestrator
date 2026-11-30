@@ -524,7 +524,7 @@
       "id": "P3-N005",
       "kind": "work",
       "title": "Sequence mode",
-      "outcome": "This project's own dispatch loop runs methodology W-001's pre-ratified sequence mode, and the four conditions that stop a sequence are applied mechanically by the roles that meet them.",
+      "outcome": "W-001's four stop conditions are applied mechanically where a session meets them, and the determination on whether the sequence mode needs specialising for orchestrated projects is written.",
       "stage": "broken-down",
       "parent": "P3-N001",
       "repository": null,

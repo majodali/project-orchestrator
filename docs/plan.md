@@ -175,7 +175,7 @@ Documents: [plan](plans/comprehension-and-continuous-implementation.md), [spec](
     after P3-N011
     Note: depends on P3-N011, done 2026-11-03
 - **Sequence mode** (P3-N005, broken-down)
-  This project's own dispatch loop runs methodology W-001's pre-ratified sequence mode, and the four conditions that stop a sequence are applied mechanically by the roles that meet them.
+  W-001's four stop conditions are applied mechanically where a session meets them, and the determination on whether the sequence mode needs specialising for orchestrated projects is written.
   [plan](plans/p3-n005-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md)
   Note: Chunk 4 of the parent plan; independent of P3-N002 (RU-018)
   - **Decidable stop conditions** (P3-N013, done 2026-10-30)
