@@ -9,6 +9,12 @@ Status: active
      The one remaining open question is chunk 1's first design
      decision, not a plan-level blocker. -->
 
+**Re-planned in part, 2026-11-30.** The dispositions of this line's
+nodes, and the model it proposes now, are in
+[outcomes and dependencies](p3-n025-outcomes-and-dependencies.md)
+(node P3-N025). Where the two disagree, that document is the current
+intent and this one is the record of the gate of 2026-09-17.
+
 The plan for **P3-N001**, the third top-level node, alongside
 [Orchestrator v1](orchestrator-v1.md) (P1-N001) and the
 [Orchestration service](orchestration-service.md) (P2-N001). The node
