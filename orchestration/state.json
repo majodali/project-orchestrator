@@ -3400,15 +3400,15 @@
       "id": "P2-N080",
       "kind": "work",
       "title": "Report of a failed deploy after the service's own merge",
-      "outcome": "When the service merges a pull request in a repository whose merge deploys, a deploy that then fails is reported to the owner and the node is not left looking finished.",
-      "stage": "identified",
+      "outcome": "When a commit the service merged fails its own post-merge checks — a failed deploy among them — the owner learns of it as an open decision on the node that merge completed, and the view marks that node.",
+      "stage": "planned",
       "parent": "P2-N001",
       "repository": null,
       "after": [],
       "hold": null,
       "start": "auto",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p2-n080-deploy-report.md",
         "spec": null
       },
       "done": null,
@@ -9935,7 +9935,7 @@
       "id": "T321",
       "node": "P2-N080",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "tokens": {
@@ -9943,11 +9943,11 @@
         "out": null
       },
       "opened": "2026-11-30T19:46:53Z",
-      "closed": null,
+      "closed": "2026-11-30T19:59:38Z",
       "base": "9e387afe9b67571cd90818865096640fe638180f",
-      "ref": null,
-      "pr": null,
-      "summary": "Plan the report of a failed deploy after the service's own merge: where the report comes from, what the owner sees, whether the node reopens, and how it fits P2-N063.",
+      "ref": "5cf22723db4e827e6cc2ac1c349c229a73a58c04",
+      "pr": "majodali/project-orchestrator#111",
+      "summary": "Planned in docs/plans/p2-n080-deploy-report.md: every merge the service makes opens a merge watch, one journal line; the check that already runs after each write and on a view load reads that commit's check runs and opens a decision on a failed one. No timer, no new credential, no state field. Nineteen criteria, three children, three asks.",
       "notes": null
     }
   ],
@@ -12835,6 +12835,51 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T319 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D217",
+      "node": "P2-N080",
+      "question": "What is watched. The outcome delivered widens the node's own sentence from \"a repository whose merge deploys\" to any failing post-merge check in any repository the service merged to.",
+      "options": [
+        "A: ratify the widened outcome — no configuration, no code naming a repository (D067), and it catches a red default branch in this repository too, the fault the view's header was added for",
+        "B: narrow it to repositories listed in a new DEPLOY_WATCH variable, a setting the owner maintains"
+      ],
+      "default": "A: ratify the widened outcome.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T321 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D218",
+      "node": "P2-N080",
+      "question": "How fast the report reaches you. The design has the service look the next time it is called, because the fire check runs only after a committing write and on a view load, never on a timer (P2-N048, criterion 1), and a deploy takes minutes while the merge's own round runs in seconds.",
+      "options": [
+        "A: the lazy check only — the verdict lands at the next write or view load, usually minutes, and not at all while nothing calls the service",
+        "B: also have deploy.yml call the service when it finishes, which reports within seconds and costs a second bearer token, a route of its own and an owner action"
+      ],
+      "default": "A: the lazy check only, with B as a node of its own if A proves too slow in use.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T321 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D219",
+      "node": "P2-N080",
+      "question": "Ratify or strike the two terms the plan introduces, added as proposed rows to docs/vocabulary.md: merge watch (the journal record that the service merged to a commit whose own checks it has not yet seen finish) and post-merge check (a check run on the commit a merge produced, as distinct from the checks of the pull request that was merged).",
+      "options": [
+        "A: ratify both",
+        "B: strike one or both, naming which"
+      ],
+      "default": "A: ratify both.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T321 at close.",
       "standing": false,
       "source": null
     }
