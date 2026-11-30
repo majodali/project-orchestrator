@@ -12428,8 +12428,8 @@
         "B: no, the criteria frame the demonstration as #71's merge and the record matches them"
       ],
       "default": "A: yes, two sentences in a documentation-only follow-up.",
-      "chosen": null,
-      "decided": null,
+      "chosen": "A: yes, two sentences in a documentation-only follow-up.",
+      "decided": "2026-11-30",
       "rationale": "Asked by T315 at close.",
       "standing": false,
       "source": null
