@@ -10039,6 +10039,25 @@
       "pr": "majodali/project-orchestrator#113",
       "summary": "The specification carries the plan's criteria to the depth the line's work needs: the owner's answers D210 to D216 as the twelve writes break down makes, criteria per child with evidence kinds, and five findings — C4 is P3-N008 restated, C2, C3 and C5 start automatically under D204, and P3-N012's wait is a hold.",
       "notes": null
+    },
+    {
+      "id": "T325",
+      "node": "P3-N025",
+      "step": "break down",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-30T22:40:21Z",
+      "closed": null,
+      "base": "f6548c4de3005fff44813c1bef0347482786111b",
+      "ref": null,
+      "pr": null,
+      "summary": "Apply the re-plan's dispositions: restate P3-N001, P3-N002, P3-N005, P3-N012 and P3-N016, remove P3-N009 and P3-N004, add children C1, C2, C3 and C5, and restate P3-N008 as C4.",
+      "notes": null
     }
   ],
   "decisions": [
