@@ -12736,8 +12736,8 @@
         "Keep P2-N041 as the trial of P5-N002 on the deployed view, after P5-N002 merges."
       ],
       "default": "Remove P2-N041: P5-N002 records the same two numbers.",
-      "chosen": null,
-      "decided": null,
+      "chosen": "Remove P2-N041: P5-N002 records the same two numbers.",
+      "decided": "2026-11-30",
       "rationale": "Asked by T318 at close.",
       "standing": false,
       "source": null
