@@ -12459,8 +12459,8 @@
         "B: leave it; the gate and the head-repository check refuse the wrong pull request anyway"
       ],
       "default": "A: a node in majodali/project-orchestrator-service now, before that repository's pull request numbering reaches 98.",
-      "chosen": null,
-      "decided": null,
+      "chosen": "A: a node in majodali/project-orchestrator-service now, before that repository's pull request numbering reaches 98.",
+      "decided": "2026-11-30",
       "rationale": "Asked by T315 at close.",
       "standing": false,
       "source": null
