@@ -44,6 +44,7 @@ Dependencies are in the state file, not in sibling order.
     - P3-N026 [executing] The outcome-and-edge form on one subtree — spec: specs/p3-n025-outcomes-and-dependencies.md
     - P3-N027 [identified] The edge and the evidence kind in the schema — spec: specs/p3-n025-outcomes-and-dependencies.md
     - P3-N028 [identified] Removal and re-verification answered by the service — spec: specs/p3-n025-outcomes-and-dependencies.md
+    - P3-N029 [identified] The order of work read from the edges — spec: specs/p3-n025-outcomes-and-dependencies.md
 - P4-N001 [broken-down] Rebuild: the orchestrator runs on a checked data model — plan: plans/rebuild.md
   - P4-N002 [done] Freeze and declare — plan: plans/rebuild.md
   - P4-N003 [done] State file and checker — plan: plans/rebuild.md

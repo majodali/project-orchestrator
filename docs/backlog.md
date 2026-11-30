@@ -123,6 +123,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The outcome-and-edge form on one subtree** (P3-N026) — When: not dated. Status: executing, in flight. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [ ] **The edge and the evidence kind in the schema** (P3-N027) [majodali/project-orchestrator-service] — When: after P3-N026, P2-N051. Status: identified, waiting on a dependency. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [ ] **Removal and re-verification answered by the service** (P3-N028) [majodali/project-orchestrator-service] — When: after P3-N027. Status: identified, waiting on a dependency. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
+- [ ] **The order of work read from the edges** (P3-N029) [majodali/project-orchestrator-service] — When: after P3-N027, P3-N008. Status: identified, waiting on a dependency. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [ ] **Rebuild: the orchestrator runs on a checked data model** (P4-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/rebuild.md).
 - [ ] **Re-plan, prune and hand back** (P4-N008) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/rebuild.md).
 - [ ] **Pilot enlistment of methodology-tools** (P4-N027) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/pilot-enlistment-methodology-tools.md).

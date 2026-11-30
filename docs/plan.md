@@ -65,6 +65,7 @@ Gated nodes:
 - Determination on W-001 sequence mode (P3-N016) [identified] — after The old orchestrator parts retired (P2-N050)
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after The outcome-and-edge form on one subtree (P3-N026), Scratch project that compares review regimes (P2-N051)
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
+- The order of work read from the edges (P3-N029) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service], Project model instance for this repository (P3-N008)
 - The pilot's first task through its own instance (P4-N047) [specified] — after The pilot on this deployment (P2-N058)
 - Pilot on methodology-tools: sessions on the task loop (P2-N006) [identified] — after Pilot enlistment of methodology-tools (P4-N027)
 - Faster writes, a bounded journal and a deploy write test (P2-N025) [identified] — after Re-plan, prune and hand back (P4-N008)
@@ -223,6 +224,10 @@ Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as
     `node_remove` answers whether any edge requires the node's outcome, and a change to an outcome names every node whose verification it puts in question.
     after P3-N027 · [spec](specs/p3-n025-outcomes-and-dependencies.md)
     Note: Child C3 of the re-plan. Criteria 1 to 5 of the specification, section C3. P2-N091's refusal stands whatever the edges say; what the service does with the re-verification report follows the re-plan's §6 figure 2 and is settled at this node's plan step.
+  - **The order of work read from the edges** (P3-N029, identified) [majodali/project-orchestrator-service]
+    `task_next` chooses among the nodes whose required outcomes are delivered, most-unblocking first with tree order as the tie-break, and two readings of one state file give the same order.
+    after P3-N027, P3-N008 · [spec](specs/p3-n025-outcomes-and-dependencies.md)
+    Note: Child C5 of the re-plan. Criteria 1 to 5 of the specification, section C5. Waits on P3-N008 (child C4) as well as the schema, because the order is only as good as the labels. "Most-unblocking" is defined at this node's plan step and reaches docs/process/task-loop.md here.
 
 ### Rebuild: the orchestrator runs on a checked data model (P4-N001)
 

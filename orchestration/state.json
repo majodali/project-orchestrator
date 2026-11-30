@@ -729,6 +729,27 @@
       "note": "Child C3 of the re-plan. Criteria 1 to 5 of the specification, section C3. P2-N091's refusal stands whatever the edges say; what the service does with the re-verification report follows the re-plan's §6 figure 2 and is settled at this node's plan step."
     },
     {
+      "id": "P3-N029",
+      "kind": "work",
+      "title": "The order of work read from the edges",
+      "outcome": "`task_next` chooses among the nodes whose required outcomes are delivered, most-unblocking first with tree order as the tie-break, and two readings of one state file give the same order.",
+      "stage": "identified",
+      "parent": "P3-N025",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P3-N027",
+        "P3-N008"
+      ],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": null,
+        "spec": "docs/specs/p3-n025-outcomes-and-dependencies.md"
+      },
+      "done": null,
+      "note": "Child C5 of the re-plan. Criteria 1 to 5 of the specification, section C5. Waits on P3-N008 (child C4) as well as the schema, because the order is only as good as the labels. \"Most-unblocking\" is defined at this node's plan step and reaches docs/process/task-loop.md here."
+    },
+    {
       "id": "P4-N001",
       "kind": "work",
       "title": "Rebuild: the orchestrator runs on a checked data model",
