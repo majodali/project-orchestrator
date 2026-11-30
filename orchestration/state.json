@@ -12836,8 +12836,8 @@
         "keep it as planned, against an archived type"
       ],
       "default": "remove, and C4 carries the work",
-      "chosen": null,
-      "decided": null,
+      "chosen": "keep it, restated as C4, which keeps the decisions and its existing gate",
+      "decided": "2026-11-30",
       "rationale": "Asked by T319 at close.",
       "standing": false,
       "source": null
