@@ -674,7 +674,7 @@
       "kind": "work",
       "title": "The outcome-and-edge form on one subtree",
       "outcome": "A written form for a verifiable outcome and a dependency edge exists, and every node of one named subtree carries it in a worked record, with the removal test run over that subtree and its answer recorded.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P3-N025",
       "repository": null,
       "after": [],
@@ -684,7 +684,7 @@
         "plan": null,
         "spec": "docs/specs/p3-n025-outcomes-and-dependencies.md"
       },
-      "done": null,
+      "done": "2026-11-30",
       "note": "Child C1 of the re-plan, the thin slice: end to end, and it changes no code. Criteria 1 to 7 of the specification, section C1. The subtree is P2-N026's, named there. May start before P2-N051 has run (D215)."
     },
     {
@@ -692,7 +692,7 @@
       "kind": "check",
       "title": "Verification of The outcome-and-edge form on one subtree",
       "outcome": "P3-N026 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P3-N026",
       "repository": null,
       "after": [],
@@ -702,7 +702,7 @@
         "plan": null,
         "spec": "docs/specs/p3-n025-outcomes-and-dependencies.md"
       },
-      "done": null,
+      "done": "2026-11-30",
       "note": null
     },
     {
@@ -10146,7 +10146,7 @@
       "id": "T327",
       "node": "P3-N030",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -10154,11 +10154,11 @@
         "out": null
       },
       "opened": "2026-11-30T22:54:44Z",
-      "closed": null,
+      "closed": "2026-11-30T22:59:22Z",
       "base": "4d6318e6f8f6a23b3a04ad7a6342bbf44d559a54",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P3-N026, the outcome-and-edge form on one subtree, against its outcome and the criteria in docs/specs/p3-n025-outcomes-and-dependencies.md, at the head of its pull request.",
+      "ref": "84ea1229cbd3631554bc40779b502dd0c9167d5a",
+      "pr": "majodali/project-orchestrator#115",
+      "summary": "All seven criteria of C1 met at #115's head 84ea122. Re-read P2-N026's subtree at bb39fe56: eleven descendants, three not done, seven after entries — the record's figures and every quoted outcome and criterion match. One file, 233 lines; check 0 violations, 247 tests, lint and format clean, CI green.",
       "notes": null
     }
   ],

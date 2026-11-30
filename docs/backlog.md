@@ -35,6 +35,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Checker extension-point proposal ready to carry** (P3-N024) — When: 2026-11-28. Status: done. Pointer: [plan](plans/p3-n015-sequence-demonstration.md).
 - [x] **Thin end-to-end slice of the model** (P3-N006) — When: 2026-10-30. Status: done. Pointer: [plan](archive/plans/p3-n006-thin-end-to-end-slice.md), [spec](specs/p3-n002-comprehension-model.md).
 - [x] **Project model type and K-003 amendment draft** (P3-N007) — When: 2026-10-31. Status: done. Pointer: [plan](archive/plans/p3-n007-type-declared-amendment-drafted.md), [spec](specs/p3-n002-comprehension-model.md).
+- [x] **The outcome-and-edge form on one subtree** (P3-N026) — When: 2026-11-30. Status: done. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [x] **Freeze and declare** (P4-N002) — When: 2026-11-09. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **State file and checker** (P4-N003) — When: 2026-11-09. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **View on the state file** (P4-N004) — When: 2026-11-10. Status: done. Pointer: [plan](plans/rebuild.md).
@@ -120,8 +121,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Comprehension model** (P3-N002) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n002-comprehension-model.md), [spec](specs/p3-n002-comprehension-model.md).
 - [ ] **This project's nodes in the outcome-and-edge form** (P3-N008) — When: after P3-N027. Status: planned, waiting on the owner. Pointer: [plan](plans/p3-n008-instance-over-this-repository.md), [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [ ] **Re-plan of the comprehension line around outcomes and dependencies** (P3-N025) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n025-outcomes-and-dependencies.md), [spec](specs/p3-n025-outcomes-and-dependencies.md).
-- [ ] **The outcome-and-edge form on one subtree** (P3-N026) — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
-- [ ] **The edge and the evidence kind in the schema** (P3-N027) [majodali/project-orchestrator-service] — When: after P3-N026, P2-N051. Status: identified, waiting on a dependency. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
+- [ ] **The edge and the evidence kind in the schema** (P3-N027) [majodali/project-orchestrator-service] — When: after P2-N051. Status: identified, waiting on a dependency. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [ ] **Removal and re-verification answered by the service** (P3-N028) [majodali/project-orchestrator-service] — When: after P3-N027. Status: identified, waiting on a dependency. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [ ] **The order of work read from the edges** (P3-N029) [majodali/project-orchestrator-service] — When: after P3-N027, P3-N008. Status: identified, waiting on a dependency. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [ ] **Rebuild: the orchestrator runs on a checked data model** (P4-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/rebuild.md).
