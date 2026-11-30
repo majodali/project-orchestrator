@@ -8,10 +8,6 @@ its stage and its outcome. The state file holds the rest.
 
 ## Waiting on the owner
 
-Open decisions:
-
-- D204: Which nodes wait for the owner to approve their start? Default: A node starts by itself unless it does something a merge cannot undo: a repository or grant new to the project, a credential or setting only the owner holds, or spending. Writing to the service repository is no longer a reason.
-
 Gated nodes:
 
 - methodology-tools' Binding block at the pinned methodology version (P4-N059): start needs the owner's approval
@@ -720,3 +716,4 @@ Documents: [plan](plans/orchestration-service.md).
 - D201 on P2-N063 (2026-11-30): The preview deploy role's statement ApiGatewayV2AuthoringHasNoResourceLevelPermissions (docs/deploy-role-permissions-preview.md) is Resource: "*" over seven apigateway actions, DELETE included, so the preview credential can act on production's HTTP API; HTTP API authoring has no resource-level form, and the production policy carries the same statement with four of the seven. P2-N063's criterion 3 enumerates CloudFormation, Lambda, IAM and Secrets Manager only, so it is met, but the record's heading claim ("nothing the preview holds reaches production") is broader than the policy supports. Where should that one path be recorded? Chosen: A: docs/open-risks.md, as a known and accepted risk.
 - D202 on P2-N063 (2026-11-30): The preview dispatch ignores a pull request ref's repository: previewForVerify in src/stateTools.ts takes pr.number from each ref and dispatches it against the repository PREVIEW_DEPLOYS configures. This claim (T315) dispatched majodali/project-orchestrator#98, #100 and #107 against majodali/project-orchestrator-service's preview.yml; that repository has no such numbers today, so each run refuses at its gate, but once its numbering reaches 98 a verify claim would deploy an unrelated open service pull request to the preview stack. Fix it? Chosen: A: a node in majodali/project-orchestrator-service now, before that repository's pull request numbering reaches 98.
 - D203 on P2-N099 (2026-11-30): Criterion 8's second half, the next scheduled preview run passing, needs the repository variable PREVIEW_SCHEDULE_ENABLED in majodali/project-orchestrator-service not to be "false": the scheduled run at 06:17Z skips itself when it is. A session cannot read that variable. Should the owner check it after this merge and deploy? Chosen: A: the owner checks PREVIEW_SCHEDULE_ENABLED after the merge and sets it true if it is "false".
+- D204 (2026-11-30, standing): Which nodes wait for the owner to approve their start? Chosen: A node starts by itself unless it does something a merge cannot undo: a repository or grant new to the project, a credential or setting only the owner holds, or spending. Writing to the service repository is no longer a reason.
