@@ -678,14 +678,14 @@
       "kind": "work",
       "title": "Re-plan of the comprehension line around outcomes and dependencies",
       "outcome": "Line P3 has a current plan: which of its goals stand, which are met elsewhere and which are obsolete, and a model in which a node's outcome is verifiable and its dependencies on other nodes' outcomes are explicit.",
-      "stage": "identified",
+      "stage": "planned",
       "parent": "P3-N001",
       "repository": null,
       "after": [],
       "hold": null,
       "start": "auto",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p3-n025-outcomes-and-dependencies.md",
         "spec": null
       },
       "done": null,
@@ -9894,7 +9894,7 @@
       "id": "T319",
       "node": "P3-N025",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "tokens": {
@@ -9902,11 +9902,11 @@
         "out": null
       },
       "opened": "2026-11-30T10:54:57Z",
-      "closed": null,
+      "closed": "2026-11-30T11:13:33Z",
       "base": "8cfc4954e233d410a1c29f2c54eb822574b4f138",
-      "ref": null,
-      "pr": null,
-      "summary": "Re-plan line P3: review every node's outcome for whether it still stands, is met elsewhere or is obsolete; define a verifiable outcome and a dependency edge; say what the service would check; propose the line's children as asks.",
+      "ref": "ad3ff36",
+      "pr": "majodali/project-orchestrator#110",
+      "summary": "One plan document dispositions all nineteen nodes of line P3, defines a verifiable outcome with four evidence kinds and a dependency edge as delivering node, required outcome and requiring node, states what the service would check as five children's outcomes, carries 188 nodes into the form, and names what P2-N051 must produce first.",
       "notes": null
     }
   ],
@@ -12682,6 +12682,118 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T318 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D210",
+      "node": "P3-N025",
+      "question": "Adopt the restated outcomes of P3-N001 and P3-N002 proposed in the re-plan's §1? Both were approved at the gate of 2026-09-17.",
+      "options": [
+        "adopt §1's sentences",
+        "adopt them amended",
+        "leave both as written, which leaves P3-N002 claiming an archived, parked instance document"
+      ],
+      "default": "adopt §1's sentences",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T319 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D211",
+      "node": "P3-N025",
+      "question": "Remove P3-N009 (sibling ordering replaced by recorded dependencies) and P3-N004 (reversibility and its measurement)? Both are identified with no outcome, plan document, task or decision; §1 names where each is met elsewhere.",
+      "options": [
+        "remove both",
+        "remove P3-N009 and keep P3-N004 as the blast-radius node",
+        "keep both"
+      ],
+      "default": "remove both",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T319 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D212",
+      "node": "P3-N025",
+      "question": "Remove P3-N008 (the project model instance over this repository)? Its plan is written against an archived type and an archived instance; removal takes its plan document's link and its six closed decisions D031 to D036 with it, and child C4 carries the work that survives.",
+      "options": [
+        "remove, and C4 carries the work",
+        "keep it, restated as C4, which keeps the decisions and its existing gate",
+        "keep it as planned, against an archived type"
+      ],
+      "default": "remove, and C4 carries the work",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T319 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D213",
+      "node": "P3-N025",
+      "question": "Restate P3-N005, whose outcome names the retired dispatch loop and so can never be met, and what should P3-N016 (the W-001 determination) wait for, now that its dependency on P2-N027 is obsolete?",
+      "options": [
+        "restate P3-N005 as §1 proposes, give P3-N016 §1's outcome, and let it wait on nothing",
+        "the same, but P3-N016 waits on P2-N050 so the determination quotes process pages that have stopped changing",
+        "leave both as they are, with an outcome that cannot be met"
+      ],
+      "default": "the same, but P3-N016 waits on P2-N050 so the determination quotes process pages that have stopped changing",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T319 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D214",
+      "node": "P3-N025",
+      "question": "P3-N012 stands: when does the common risk catalogue go upstream, and when is the node's hold lifted?",
+      "options": [
+        "§1's outcome, waiting until the owner has carried P4-N026's batch, so one batch is in flight at a time",
+        "§1's outcome with no wait, as a second batch",
+        "strike the node and leave the catalogue a local record"
+      ],
+      "default": "§1's outcome, waiting until the owner has carried P4-N026's batch, so one batch is in flight at a time",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T319 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D215",
+      "node": "P3-N025",
+      "question": "May child C1 start before P2-N051 has run? C1 writes documents and changes no code; the node's note holds the line until P2-N051 has run.",
+      "options": [
+        "C1 may start, and C2 to C5 wait on P2-N051's record",
+        "the whole line waits on P2-N051",
+        "C1 and C2 may start"
+      ],
+      "default": "C1 may start, and C2 to C5 wait on P2-N051's record",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T319 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D216",
+      "node": "P3-N025",
+      "question": "Ratify or strike the seven terms the re-plan introduces, added as proposed rows to docs/vocabulary.md: verifiable outcome, evidence kind, dependency edge, required outcome, bare edge, project outcome, removal test.",
+      "options": [
+        "ratify all seven",
+        "ratify some and strike the rest, naming which",
+        "strike all seven"
+      ],
+      "default": "ratify all seven",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T319 at close.",
       "standing": false,
       "source": null
     }
