@@ -9973,6 +9973,25 @@
       "pr": "majodali/project-orchestrator#111",
       "summary": "Planned in docs/plans/p2-n080-deploy-report.md: every merge the service makes opens a merge watch, one journal line; the check that already runs after each write and on a view load reads that commit's check runs and opens a decision on a failed one. No timer, no new credential, no state field. Nineteen criteria, three children, three asks.",
       "notes": null
+    },
+    {
+      "id": "T322",
+      "node": "P5-N004",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-11-30T20:11:28Z",
+      "closed": null,
+      "base": "873765572583b1089578c6261be850a826b5b1e8",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N002 (a responsive view: changes shown within seconds, actions acknowledged at once) against each of its criteria and its outcome, from its pull requests at head and the project's own files.",
+      "notes": null
     }
   ],
   "decisions": [
