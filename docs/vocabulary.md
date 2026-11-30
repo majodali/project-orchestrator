@@ -103,3 +103,14 @@ strike them.
 | <a id="def-bare-edge"></a>bare edge | An edge carried from an `after` entry whose required outcome is not yet named. | [the re-plan of line P3](plans/p3-n025-outcomes-and-dependencies.md), §5 |
 | <a id="def-project-outcome"></a>project outcome | An outcome the plan exists to deliver, which no node is required to consume. | [the re-plan of line P3](plans/p3-n025-outcomes-and-dependencies.md), §3 |
 | <a id="def-removal-test"></a>removal test | The test that a node's outcome is required by some edge or is a project outcome, and that a `done` node is never removed on that test alone. | [the re-plan of line P3](plans/p3-n025-outcomes-and-dependencies.md), §3 |
+
+## Proposed 2026-11-30, the merge watch
+
+Introduced by [the plan of P2-N080](plans/p2-n080-deploy-report.md),
+T321 on node P2-N080; the plan's ask 3 asks the owner to ratify or
+strike them.
+
+| Term | Meaning | Proposed in |
+|---|---|---|
+| <a id="def-merge-watch"></a>merge watch | The journal record that the service merged to a commit whose own checks it has not yet seen finish. | [the plan of P2-N080](plans/p2-n080-deploy-report.md), §1 |
+| <a id="def-post-merge-check"></a>post-merge check | A check run on the commit a merge produced, as distinct from the checks of the pull request that was merged. | [the plan of P2-N080](plans/p2-n080-deploy-report.md), §1 |
