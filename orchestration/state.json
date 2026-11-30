@@ -12820,8 +12820,8 @@
         "keep both"
       ],
       "default": "remove both",
-      "chosen": null,
-      "decided": null,
+      "chosen": "remove both",
+      "decided": "2026-11-30",
       "rationale": "Asked by T319 at close.",
       "standing": false,
       "source": null
