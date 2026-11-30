@@ -12804,8 +12804,8 @@
         "leave both as written, which leaves P3-N002 claiming an archived, parked instance document"
       ],
       "default": "adopt §1's sentences",
-      "chosen": null,
-      "decided": null,
+      "chosen": "adopt §1's sentences",
+      "decided": "2026-11-30",
       "rationale": "Asked by T319 at close.",
       "standing": false,
       "source": null
