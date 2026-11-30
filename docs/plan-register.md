@@ -40,7 +40,8 @@ Dependencies are in the state file, not in sibling order.
     - P3-N022 [done] Methodology citations pinned in the process specification — plan: plans/p3-n015-sequence-demonstration.md
     - P3-N023 [done] Anchors on Risk register entries — plan: plans/p3-n015-sequence-demonstration.md
     - P3-N024 [done] Checker extension-point proposal ready to carry — plan: plans/p3-n015-sequence-demonstration.md
-  - P3-N025 [specified] Re-plan of the comprehension line around outcomes and dependencies — plan: plans/p3-n025-outcomes-and-dependencies.md · spec: specs/p3-n025-outcomes-and-dependencies.md
+  - P3-N025 [broken-down] Re-plan of the comprehension line around outcomes and dependencies — plan: plans/p3-n025-outcomes-and-dependencies.md · spec: specs/p3-n025-outcomes-and-dependencies.md
+    - P3-N026 [specified] The outcome-and-edge form on one subtree — spec: specs/p3-n025-outcomes-and-dependencies.md
 - P4-N001 [broken-down] Rebuild: the orchestrator runs on a checked data model — plan: plans/rebuild.md
   - P4-N002 [done] Freeze and declare — plan: plans/rebuild.md
   - P4-N003 [done] State file and checker — plan: plans/rebuild.md
