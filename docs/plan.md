@@ -148,7 +148,7 @@ Every node of a project states an outcome whose evidence is recorded, and the ou
 Documents: [plan](plans/comprehension-and-continuous-implementation.md), [spec](specs/p3-n001-comprehension-and-continuous-implementation.md).
 
 - **Comprehension model** (P3-N002, broken-down)
-  One comprehension model, defined as an extension of the planning and execution model this project already has, plus one instance of it over this repository, populated from documents that already exist here.
+  The state file carries a node's outcome with its evidence and the edges to the outcomes it requires, and `plan-state check` enforces them, so the model is fields of the plan and not a second document.
   [plan](plans/p3-n002-comprehension-model.md), [spec](specs/p3-n002-comprehension-model.md)
   Note: Chunk 1 of the parent plan
   - **Thin end-to-end slice of the model** (P3-N006, done 2026-10-30)

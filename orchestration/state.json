@@ -366,7 +366,7 @@
       "id": "P3-N002",
       "kind": "work",
       "title": "Comprehension model",
-      "outcome": "One comprehension model, defined as an extension of the planning and execution model this project already has, plus one instance of it over this repository, populated from documents that already exist here.",
+      "outcome": "The state file carries a node's outcome with its evidence and the edges to the outcomes it requires, and `plan-state check` enforces them, so the model is fields of the plan and not a second document.",
       "stage": "broken-down",
       "parent": "P3-N001",
       "repository": null,
