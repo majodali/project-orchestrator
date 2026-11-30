@@ -25,7 +25,6 @@ Open decisions:
 
 Gated nodes:
 
-- A responsive view: changes shown within seconds and actions acknowledged at once (P5-N002) [majodali/project-orchestrator-service]: start needs the owner's approval
 - Project model instance for this repository (P3-N008): owner review of the plan
 - methodology-tools' Binding block at the pinned methodology version (P4-N059): start needs the owner's approval
 - The view over several projects (P2-N057) [majodali/project-orchestrator-service]: start needs the owner's approval
@@ -39,6 +38,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- A responsive view: changes shown within seconds and actions acknowledged at once (P5-N002) [majodali/project-orchestrator-service] [specified]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [planned]
 - Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [planned]
 - Report of a failed deploy after the service's own merge (P2-N080) [majodali/project-orchestrator-service] [identified]
