@@ -113,7 +113,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 
 - [ ] **The view and the owner's experience** (P5-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **Analysis of the view's layout, comprehensibility and workflows** (P5-N003) — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p5-n003-view-faults.md), [spec](specs/p5-n003-view-target-form.md).
-- [ ] **The attached assistant's part in the process** (P5-N005) — When: not dated. Status: planned, in flight. Pointer: [plan](plans/p5-n005-attached-assistant.md).
+- [ ] **The attached assistant's part in the process** (P5-N005) — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md).
 - [ ] **Project comprehension and continuous implementation** (P3-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/comprehension-and-continuous-implementation.md), [spec](specs/p3-n001-comprehension-and-continuous-implementation.md).
 - [ ] **Common risk catalogue** (P3-N003) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n003-common-risk-catalogue.md), [spec](specs/p3-n003-common-risk-catalogue.md).
 - [ ] **Article 8 amendment proposal** (P3-N012) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
@@ -140,13 +140,13 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The bare endpoint path retired** (P2-N059) [majodali/project-orchestrator-service] — When: after P2-N058. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **Orchestrator session that keeps work moving** (P2-N027) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/orchestrator-session.md), [spec](specs/orchestrator-session.md).
 - [ ] **Tasks started by the service through scheduled tasks** (P2-N046) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n046-service-fired-sessions.md).
-- [ ] **The old orchestrator parts retired** (P2-N050) — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
+- [ ] **The old orchestrator parts retired** (P2-N050) — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **View that updates itself and leads with what matters** (P2-N028) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/view-that-leads-and-updates.md).
 - [ ] **Session, duration and criteria on pages** (P2-N039) [majodali/project-orchestrator-service] — When: not dated. Status: specified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Feedback in place and the node panel** (P2-N040) [majodali/project-orchestrator-service] — When: not dated. Status: specified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **View trial with its measured delay** (P2-N041) [majodali/project-orchestrator-service] — When: after P2-N039, P2-N040. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **Session field adopted in this repository** (P2-N042) — When: after P2-N039. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **Scratch project that compares review regimes** (P2-N051) — When: not dated. Status: planned, waiting on the owner. Pointer: [plan](plans/p2-n051-review-regimes.md).
-- [ ] **The break down step on offer to a planner** (P2-N071) — When: not dated. Status: identified, in flight. Pointer: `orchestration/state.json`.
+- [ ] **The break down offer and the planning step's repository** (P2-N071) — When: not dated. Status: planned, ready, starts automatically. Pointer: [plan](plans/p2-n071-break-down-and-repository.md).
 - [ ] **Report of a failed deploy after the service's own merge** (P2-N080) — When: not dated. Status: planned, ready, starts automatically. Pointer: [plan](plans/p2-n080-deploy-report.md).
-- [ ] **Bounded size of the service's answers** (P2-N081) — When: not dated. Status: identified, in flight. Pointer: `orchestration/state.json`.
+- [ ] **Bounded size of the service's answers** (P2-N081) — When: not dated. Status: planned, ready, starts automatically. Pointer: [plan](plans/p2-n081-bounded-answers.md).

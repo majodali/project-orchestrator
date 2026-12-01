@@ -24,7 +24,7 @@ Dependencies are in the state file, not in sibling order.
 - P5-N001 [broken-down] The view and the owner's experience
   - P5-N002 [done] A responsive view: changes shown within seconds and actions acknowledged at once
   - P5-N003 [specified] Analysis of the view's layout, comprehensibility and workflows — plan: plans/p5-n003-view-faults.md · spec: specs/p5-n003-view-target-form.md
-  - P5-N005 [planned] The attached assistant's part in the process — plan: plans/p5-n005-attached-assistant.md
+  - P5-N005 [specified] The attached assistant's part in the process — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
 - P3-N001 [broken-down] Project comprehension and continuous implementation — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
   - P3-N003 [broken-down] Common risk catalogue — plan: plans/p3-n003-common-risk-catalogue.md · spec: specs/p3-n003-common-risk-catalogue.md
     - P3-N010 [done] First risk class end to end — plan: archive/plans/p3-n010-one-class-end-to-end.md · spec: specs/p3-n003-common-risk-catalogue.md
@@ -116,7 +116,7 @@ Dependencies are in the state file, not in sibling order.
       - P2-N047 [done] Fired-session trial by hand
       - P2-N048 [done] The fire in the service
       - P2-N049 [done] The owner's setup recorded
-      - P2-N050 [executing] The old orchestrator parts retired
+      - P2-N050 [verifying] The old orchestrator parts retired
       - P2-N082 [done] Recovery of a node after an acknowledged fire report
       - P2-N083 [done] Reviewer entry for the service repository in the fire settings
       - P2-N086 [done] Repository field on node_add
@@ -137,9 +137,9 @@ Dependencies are in the state file, not in sibling order.
     - P2-N074 [done] Preview dispatch from the service
     - P2-N075 [done] Verification against a preview in the process pages
     - P2-N099 [done] Three faults of the first automatic preview dispatch
-  - P2-N071 [identified] The break down step on offer to a planner
+  - P2-N071 [planned] The break down offer and the planning step's repository — plan: plans/p2-n071-break-down-and-repository.md
   - P2-N077 [done] Readable long text on the view's node page
   - P2-N080 [planned] Report of a failed deploy after the service's own merge — plan: plans/p2-n080-deploy-report.md
-  - P2-N081 [identified] Bounded size of the service's answers
+  - P2-N081 [planned] Bounded size of the service's answers — plan: plans/p2-n081-bounded-answers.md
   - P2-N091 [done] Refusal to remove a node with done children
   - P2-N095 [done] Runbook's preview section brought level with the runs
