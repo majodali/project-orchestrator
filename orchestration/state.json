@@ -15034,9 +15034,9 @@
         "Record the gap on P2-N046 and leave both as they are"
       ],
       "default": "Leave t332 unmerged and let #78 carry the text: #78 contains both P2-N050's fired-session rule and the three-ways rule, so nothing is lost, and merging t332 after #78 would conflict. Nothing further happens from this session either way.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T361 at close.",
+      "chosen": "Leave t332 unmerged and let #78 carry the text; delete the stale branch",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01 (\"1. As recommended; carry it\"), and the session closed the decision on their words. The session recommended the default.",
       "standing": false,
       "source": null
     },
