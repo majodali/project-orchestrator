@@ -24,8 +24,9 @@ a recorded list allows.
 The attached assistant sees the plan only when the owner writes to it. On
 2026-12-01 it told the owner three times that it would look at something "when
 you next write", and two pull requests sat blocked for hours before anyone
-looked. The same day 105 decisions were raised and 103 closed, most of them
-housekeeping, each read by the assistant in a long and costly session.
+looked. The same day 105 decisions were raised and 103 closed, each read by the
+assistant in a long and costly session; of the 22 the node's note counted, it
+put about 15 at housekeeping.
 
 ## What the owner settled
 
