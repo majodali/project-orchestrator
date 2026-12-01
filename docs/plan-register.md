@@ -148,7 +148,8 @@ Dependencies are in the state file, not in sibling order.
     - P2-N112 [specified] The offer rule in this repository's pages and tools — plan: plans/p2-n071-break-down-and-repository.md
     - P2-N113 [planned] The node a fired session is offered — plan: plans/p2-n113-fired-session-node.md
   - P2-N077 [done] Readable long text on the view's node page
-  - P2-N080 [specified] Report of a failed deploy after the service's own merge — plan: plans/p2-n080-deploy-report.md · spec: specs/p2-n080-deploy-report.md
+  - P2-N080 [broken-down] Report of a failed deploy after the service's own merge — plan: plans/p2-n080-deploy-report.md · spec: specs/p2-n080-deploy-report.md
+    - P2-N118 [specified] The merge watch and the report
   - P2-N081 [broken-down] Bounded size of the service's answers — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
     - P2-N103 [done] The node index and the answer budgets — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
     - P2-N104 [verifying] The claim's envelope — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
