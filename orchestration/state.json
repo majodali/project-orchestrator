@@ -12015,7 +12015,7 @@
       "id": "T388",
       "node": "P2-N114",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -12023,11 +12023,11 @@
         "out": null
       },
       "opened": "2026-12-01T10:51:38Z",
-      "closed": null,
+      "closed": "2026-12-01T11:13:59Z",
       "base": "332c5b797c73872301d6e408d7ce3f1bc35fd199",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N111 against its criteria in docs/plans/p2-n071-break-down-and-repository.md, after the rework following T384's blocked close (criterion 1 not met, criterion 12 unverified).",
+      "summary": "Criteria 1 to 11 and 13 met, each checked against PR #83 at fdd6a639 (222 nodes materialise nextStep; renderings byte-identical; three call sites; CI green). Criterion 12 not exercised: the shared preview stack served another pull request's build across 14 minutes of polling, and the fixture node P1-N002 is now gated.",
       "notes": null
     },
     {
@@ -16090,6 +16090,54 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T389 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D292",
+      "node": "P2-N114",
+      "question": "Criterion 12 (end to end against the pull request's preview deployment) was not exercised. At 10:54:36Z the preview at https://atdn9hupl2.execute-api.us-west-2.amazonaws.com answered service_identity with commit 508794e, PR #83's own merge ref; from 10:57Z to 11:12:48Z (28 samples) it answered commit 9091d3d, which is reachable from no ref in majodali/project-orchestrator-service as a merged pull request's deleted merge ref would be, and its task_close carried no `next`. PR #84 (P2-N115) merged at 10:56:48Z. How should criterion 12 be disposed of?",
+      "options": [
+        "A: re-dispatch preview.yml for #83 and let the next verify task on P2-N114 exercise criterion 12 (needs ask 2's hold lifted first)",
+        "B: accept P2-N111 on criteria 1 to 11 and 13, recording criterion 12 as unverified",
+        "C: exercise criterion 12 against production after the merge, as a node of its own"
+      ],
+      "default": "A: re-dispatch preview.yml for #83 and let the next verify task on P2-N114 exercise criterion 12 (needs ask 2's hold lifted first)",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T388 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D293",
+      "node": "P2-N114",
+      "question": "This task's preview exercise left the fixture node P1-N002 of majodali/orchestrator-preview held gated and carrying repository majodali/project-orchestrator-service: a node_update of its repository under this task counted as a scope change, so its specify close converted to needs-judgment. No node in that fixture now offers a step, so no later preview exercise can open a task there. How should the fixture be repaired?",
+      "options": [
+        "A: lift P1-N002's gated hold in the preview's own view and clear its repository",
+        "B: reset majodali/orchestrator-preview's orchestration/state.json to its fixture state",
+        "C: leave it, and a later exercise writes with ownerInstruction"
+      ],
+      "default": "A: lift P1-N002's gated hold in the preview's own view and clear its repository",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T388 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D294",
+      "node": "P2-N114",
+      "question": "The preview stack is one, shared, under concurrency group preview-stack, and the service dispatches it at task_open of every verify step: two verifications in flight overwrite each other's deploy, and service_identity then names a commit the stack no longer serves. That is the gap that stopped criterion 12 here, not anything in PR #83. Where should it be recorded?",
+      "options": [
+        "A: a new node under P2-N063, for a preview a reviewer can pin to its own pull request",
+        "B: a row in docs/open-risks.md only",
+        "C: acknowledge, with no record"
+      ],
+      "default": "A: a new node under P2-N063, for a preview a reviewer can pin to its own pull request",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T388 at close.",
       "standing": false,
       "source": null
     }

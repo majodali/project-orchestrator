@@ -25,6 +25,9 @@ Open decisions:
 - D289 on Analysis of the view's layout, comprehensibility and workflows (P5-N003): Fire: too many bare attempts: P5-N003 execute has been fired twice since its last close with no task opened. Default: acknowledge
 - D290 on Format check in the service repository's pull-request checks (P2-N115) [majodali/project-orchestrator-service]: docs/runbook.md still opens "Pull-request checks (branch protection, O10)" with "runs four independent checks on every pull request", and its "Not yet proven" paragraph still says the workflow has not yet run on GitHub and speaks of the four checks. The PR updated the count in one place only ("these five checks"). No P2-N115 criterion covers either sentence, so this did not fail the verification. Where should the correction go? Default: Fold both corrections into the next task that touches docs/runbook.md.
 - D291 on Format check in the service repository's pull-request checks (P2-N115) [majodali/project-orchestrator-service]: This run was fired with a payload naming commit ef5f75553ebef564dd56643f61780be23022e0ac for P2-N117; GitHub answers "No commit found for SHA" for it in majodali/project-orchestrator-service, and the PR head the service and T387 both record is fe28fb4 (which is what was verified). Should the fired-session payload path be investigated? Default: No node; this report records it.
+- D292 on Verification of The step's repository and the break down offer in the loop (P2-N114) [majodali/project-orchestrator-service]: Criterion 12 (end to end against the pull request's preview deployment) was not exercised. At 10:54:36Z the preview at https://atdn9hupl2.execute-api.us-west-2.amazonaws.com answered service_identity with commit 508794e, PR #83's own merge ref; from 10:57Z to 11:12:48Z (28 samples) it answered commit 9091d3d, which is reachable from no ref in majodali/project-orchestrator-service as a merged pull request's deleted merge ref would be, and its task_close carried no `next`. PR #84 (P2-N115) merged at 10:56:48Z. How should criterion 12 be disposed of? Default: A: re-dispatch preview.yml for #83 and let the next verify task on P2-N114 exercise criterion 12 (needs ask 2's hold lifted first)
+- D293 on Verification of The step's repository and the break down offer in the loop (P2-N114) [majodali/project-orchestrator-service]: This task's preview exercise left the fixture node P1-N002 of majodali/orchestrator-preview held gated and carrying repository majodali/project-orchestrator-service: a node_update of its repository under this task counted as a scope change, so its specify close converted to needs-judgment. No node in that fixture now offers a step, so no later preview exercise can open a task there. How should the fixture be repaired? Default: A: lift P1-N002's gated hold in the preview's own view and clear its repository
+- D294 on Verification of The step's repository and the break down offer in the loop (P2-N114) [majodali/project-orchestrator-service]: The preview stack is one, shared, under concurrency group preview-stack, and the service dispatches it at task_open of every verify step: two verifications in flight overwrite each other's deploy, and service_identity then names a commit the stack no longer serves. That is the gap that stopped criterion 12 here, not anything in PR #83. Where should it be recorded? Default: A: a new node under P2-N063, for a preview a reviewer can pin to its own pull request
 
 Gated nodes:
 
@@ -49,7 +52,7 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The step's repository and the break down offer in the loop (P2-N114) [majodali/project-orchestrator-service] [specified] — T388
+None.
 
 ## In progress, children carry the work
 
@@ -610,9 +613,6 @@ Documents: [plan](plans/orchestration-service.md).
     The service offers a planner the break down of a node whose `nextStep` says so, refuses an `execute` claim on it, and resolves a planning step's repository to the coordinating repository in `task_next`, `task_open` and the fire check.
     [plan](plans/p2-n071-break-down-and-repository.md)
     Note: C1 of P2-N071. Criteria 1 to 13 of docs/specs/p2-n071-break-down-and-repository.md, which refines the plan's own list against the service's source at e7a5db6. Starts by itself: writing to the service repository is no longer a reason to wait for the owner (D204, standing; RU-016 for the scope). Verified against the pull request's preview deployment (P2-N063), and its merge deploys. The specification's F9 and F10 say what the first write after this deployment does to the state file and why the pin window stays green.
-    - check: **Verification of The step's repository and the break down offer in the loop** (P2-N114, specified) [majodali/project-orchestrator-service]
-      P2-N111 is verified against its outcome.
-      [plan](plans/p2-n071-break-down-and-repository.md)
   - **The offer rule in this repository's pages and tools** (P2-N112, specified)
     This repository's process pages state the break down offer and the step's repository, its orchestrator script resolves a start's repository by the step, and its service pin carries the change.
     after P2-N111 · [plan](plans/p2-n071-break-down-and-repository.md)
