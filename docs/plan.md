@@ -39,7 +39,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
-- The open decisions on demand (P5-N007) [majodali/project-orchestrator-service] [specified]
 - The W-008 amendment proposal (P5-N011) [specified]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [planned]
 - The break down offer and the planning step's repository (P2-N071) [planned]
@@ -48,6 +47,7 @@ Gated nodes:
 
 ## In flight
 
+- The open decisions on demand (P5-N007) [majodali/project-orchestrator-service] [executing] — T346
 - Verification of The old orchestrator parts retired (P2-N101) [specified] — T345
 
 ## In progress, children carry the work
@@ -158,7 +158,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The process pages and the three role pages say, action by action, what the owner answers in an attached assistant session and what they do in the view, and what a session raising an ask does differently.
     [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C1 of the specification, the thin slice: one page, one rule, no code. Its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C1. The place each owner decision is answered". Carries D227 (the view keeps the answer form as the fallback, on a page or panel of its own) and D233 (how a decision is put to the owner is this node's; how often one is asked stays with P2-N051 and fault F1 of P5-N003, D209). Also writes the docs/vocabulary.md row for "attached assistant", ratified by D231.
-  - **The open decisions on demand** (P5-N007, specified) [majodali/project-orchestrator-service]
+  - **The open decisions on demand** (P5-N007, executing) [majodali/project-orchestrator-service]
     A session can read every open decision in one call, with the node, the task and session that raised it, the options and the default, without reading the state file.
     after P5-N006 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C2 of the specification; its five criteria are in docs/specs/p5-n005-attached-assistant.md, section "C2. The open decisions on demand". Closes the second of the two gaps the plan names: the attached assistant has no call that answers the open decisions, and reading the state file costs 811,231 bytes at commit e13e335. Writes majodali/project-orchestrator-service, which RU-016 puts permanently in this project's approved scope; starts by itself, because D204 removed writing to the service repository as a reason to wait for approval.

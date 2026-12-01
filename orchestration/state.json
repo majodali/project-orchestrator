@@ -403,7 +403,7 @@
       "kind": "work",
       "title": "The open decisions on demand",
       "outcome": "A session can read every open decision in one call, with the node, the task and session that raised it, the options and the default, without reading the state file.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N005",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -10717,6 +10717,25 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P2-N050 (The old orchestrator parts retired) against its criteria and outcome, third round after T335 and T340 closed blocked.",
+      "notes": null
+    },
+    {
+      "id": "T346",
+      "node": "P5-N007",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T03:20:56Z",
+      "closed": null,
+      "base": "14d3afbf0aa4df416232133a41922a949ca731f7",
+      "ref": null,
+      "pr": null,
+      "summary": "Add a tool that answers every open decision in one call, with node, task, session, options and default, so an attached assistant doesn't need to read the whole state file.",
       "notes": null
     }
   ],
