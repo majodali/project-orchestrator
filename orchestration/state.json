@@ -13076,9 +13076,9 @@
         "B: also have deploy.yml call the service when it finishes, which reports within seconds and costs a second bearer token, a route of its own and an owner action"
       ],
       "default": "A: the lazy check only, with B as a node of its own if A proves too slow in use.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T321 at close.",
+      "chosen": "A: the lazy check only, with B as a node of its own if A proves too slow in use.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words.",
       "standing": false,
       "source": null
     },
