@@ -18273,9 +18273,11 @@
         "B: a follow-up node rewrites them into the outcome-and-evidence form of docs/plans/p3-n025-outcomes-and-dependencies.md section 2, after this node is done"
       ],
       "default": "A: record them as superseded by D213's restated outcome, as D253 did for P3-N016, with no further work",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T407 at close.",
+      "chosen": "A: record them as superseded by D213's restated outcome, as D253 did for P3-N016, with no further work",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. All as recommended.",
       "standing": false,
       "source": null
     },
