@@ -4903,7 +4903,7 @@
       "kind": "work",
       "title": "The rule for a failed check after a merge",
       "outcome": "How we work says what happens when a check fails after a merge the service made: the node stays done, a decision opens on it, the view marks it, and the owner's three options.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N080",
       "repository": null,
       "after": [
@@ -4916,7 +4916,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "C3 of P2-N080. Its criteria are the four under \"C3 — the process rule\" in docs/specs/p2-n080-deploy-report.md. Work in this repository; docs/process/task-loop.md is at its 300-line bound and gains nothing unless a line is removed. Entered by the attached assistant session at the owner's word, 2026-12-01 (\"Break them down\"), from the specification; the criteria are the specification's and are not restated here."
     },
     {
@@ -4924,7 +4924,7 @@
       "kind": "check",
       "title": "Verification of The rule for a failed check after a merge",
       "outcome": "P2-N120 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N120",
       "repository": null,
       "after": [],
@@ -4935,7 +4935,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -15369,7 +15369,7 @@
       "id": "T470",
       "node": "P2-N142",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqUGSDLw1XeHXJ3gTz",
@@ -15378,11 +15378,11 @@
         "out": null
       },
       "opened": "2026-12-01T23:44:15Z",
-      "closed": null,
+      "closed": "2026-12-01T23:47:57Z",
       "base": "81a91dfee285b8b5791b0b75fae5605b2f33cae8",
-      "ref": null,
+      "ref": "2cccc2b50223dee2b41e90e49fef11b1394ee3c9",
       "pr": null,
-      "summary": "Verify P2-N120, The rule for a failed check after a merge, against its criteria and outcome at the commit its execute task delivered.",
+      "summary": "P2-N120 verified at majodali/project-orchestrator#147 head 2cccc2b5. All four C3 criteria met: how-we-work.md states the rule in six lines in one place, task-loop.md untouched at 300 lines, check/test/lint/format pass, no service-owned file changed. CI green. One ask: the fired brief named the wrong commit again.",
       "notes": null
     }
   ],
@@ -20318,6 +20318,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T466 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D344",
+      "node": "P2-N120",
+      "question": "The brief that fired this verification read \"commit f313bc74c1636d611ac14691ccfce6f6eb75de38\", but f313bc74 is this repository's own state commit \"T468: closed\" on main, not the work under review; PR #147's head is 2cccc2b5. This is the same defect D342 records on P2-N118, now seen twice. Fold this recurrence into D342, or open a node to fix the fired brief's commit field?",
+      "options": [
+        "A: record the recurrence against D342; no new node",
+        "B: open a node to make the fired brief name the pull request's head commit, not the service's close commit",
+        "C: leave the brief wording as it is; reviewers verify at the pull request head regardless"
+      ],
+      "default": "A: record the recurrence against D342; no new node - the verification was unaffected, because the reviewer verifies at the pull request's head.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T470 at close.",
       "standing": false,
       "source": null
     }

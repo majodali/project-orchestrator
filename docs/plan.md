@@ -14,6 +14,7 @@ Open decisions:
 - D341 on An action answered by a fragment (P5-N021) [majodali/project-orchestrator-service]: The specification's section "The script is required" says a page served where no script runs "says so plainly rather than showing something half-rendered", but no node in P5-N003's path carries that notice. With X4 landed, a write submitted with scripts disabled now paints the raw JSON answer in the window, and the two browser checks were changed to assert only that the write commits. Accept that as is, or give the notice a node? Default: Accept as is: no node now, the view requires its script (D223)
 - D342 on The merge watch and the report (P2-N118) [majodali/project-orchestrator-service]: The fired brief for this verification read "repository majodali/project-orchestrator-service, commit 0f2b25a4ade5cfde5c3490e7de78c367bed1585d", but 0f2b25a4 is a commit in the coordinating repository (T460's close), not in the service repository, whose PR head is 85468fb5. One sentence names two repositories' commits as one. Fix the fired brief's wording, or leave it? Default: A: record the finding only; no node
 - D343 on The browser checks' test derived from the folder (P5-N039) [majodali/project-orchestrator-service]: Three prose lists of browser-check file names survive this node and are already stale: docs/runbook.md's "today ownerActionsCheck.ts, selfUpdateCheck.ts and dependencyHighlightCheck.ts" (names 3 of 7), test/browserChecksWorkflow.test.ts' P5-N031 comment (the same 3), and src/view/preview/runBrowserChecks.ts' header (names 6, missing fullWidthCheck.ts). They force no edit and fail nothing, so they did not affect this verdict, but they are the second copy of the truth P5-N039 was created to remove. Strike them? Default: Leave them; the next node that touches each file strikes that file's list
+- D344 on The rule for a failed check after a merge (P2-N120): The brief that fired this verification read "commit f313bc74c1636d611ac14691ccfce6f6eb75de38", but f313bc74 is this repository's own state commit "T468: closed" on main, not the work under review; PR #147's head is 2cccc2b5. This is the same defect D342 records on P2-N118, now seen twice. Fold this recurrence into D342, or open a node to fix the fired brief's commit field? Default: A: record the recurrence against D342; no new node - the verification was unaffected, because the reviewer verifies at the pull request's head.
 
 Gated nodes:
 
@@ -43,7 +44,6 @@ Gated nodes:
 - Watches for the attached assistant and a triager for general events (P5-N033) [planned] — T467
 - The journal bounded by calendar month (P2-N133) [majodali/project-orchestrator-service] [verifying] — T469
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459
-- Verification of The rule for a failed check after a merge (P2-N142) [specified] — T470
 
 ## In progress, children carry the work
 
@@ -65,7 +65,6 @@ Gated nodes:
 - The node a fired session is offered (P2-N113) [broken-down]
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [verifying]
 - Report of a failed deploy after the service's own merge (P2-N080) [broken-down]
-- The rule for a failed check after a merge (P2-N120) [verifying]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 
 ## Waiting on a dependency
@@ -725,12 +724,10 @@ Documents: [plan](plans/orchestration-service.md).
     The view's landing page and the node's own page name each failed merge watch still open, with the commit, the failing checks and the node.
     after P2-N118
     Note: C2 of P2-N080. Its criteria are the seven under "C2 — the failed merge in the view" in docs/specs/p2-n080-deploy-report.md. D247: it does not wait for P5-N003; it adds a line beside the commit-check line the landing page already shows, and line P5's work may re-site it (the lists on that page are to be replaced by statuses on the tree, P5-N003's change X2). Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-  - **The rule for a failed check after a merge** (P2-N120, verifying)
+  - **The rule for a failed check after a merge** (P2-N120, done 2026-12-01)
     How we work says what happens when a check fails after a merge the service made: the node stays done, a decision opens on it, the view marks it, and the owner's three options.
-    after P2-N118
+    after P2-N118 · 1 open decision
     Note: C3 of P2-N080. Its criteria are the four under "C3 — the process rule" in docs/specs/p2-n080-deploy-report.md. Work in this repository; docs/process/task-loop.md is at its 300-line bound and gains nothing unless a line is removed. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-    - check: **Verification of The rule for a failed check after a merge** (P2-N142, specified)
-      P2-N120 is verified against its outcome.
 - **Bounded size of the service's answers** (P2-N081, done 2026-12-01)
   No answer of the service grows with the whole plan unless the caller asked for the whole plan, and a session's ordinary calls stay small as the plan grows.
   [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)
