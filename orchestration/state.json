@@ -640,7 +640,10 @@
       "parent": "P5-N008",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T411: Criteria 1-6 all met at cc4b592 and 6e1b5ba. The close was refused: #82 cannot be merged, branch protection wanting a required check it lacks. #82 carries four checks; main's checks.yml now has five, Format added by P2-N115 (e62cf2b, #84). Rework: merge origin/main into t376-p5-n008-answerer-owner-words so Format runs."
+      },
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p5-n005-attached-assistant.md",
@@ -13238,7 +13241,7 @@
       "id": "T411",
       "node": "P5-N016",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtXF6gXf2VkFdqc9KF",
@@ -13247,11 +13250,11 @@
         "out": null
       },
       "opened": "2026-12-01T19:29:11Z",
-      "closed": null,
+      "closed": "2026-12-01T19:36:10Z",
       "base": "8d2b35daa6a4da3ca84127b0213c5cf27fbe683b",
-      "ref": null,
+      "ref": "cc4b59239405526d91fa9acc4df2d127a4c1740c",
       "pr": null,
-      "summary": "Verify P5-N008 against its criteria in docs/plans/p5-n005-attached-assistant.md, child C3, including criterion 6's pin bump per D283.",
+      "summary": "Criteria 1-6 all met at cc4b592 and 6e1b5ba. The close was refused: #82 cannot be merged, branch protection wanting a required check it lacks. #82 carries four checks; main's checks.yml now has five, Format added by P2-N115 (e62cf2b, #84). Rework: merge origin/main into t376-p5-n008-answerer-owner-words so Format runs.",
       "notes": null
     },
     {
