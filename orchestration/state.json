@@ -502,7 +502,7 @@
       "kind": "work",
       "title": "The W-008 amendment proposal",
       "outcome": "A proposal is ready for the owner to carry that asks the methodology to let a report drop the parts the reader's own surface already shows, in the delivery form this project uses.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N005",
       "repository": null,
       "after": [
@@ -516,6 +516,24 @@
       },
       "done": null,
       "note": "C6 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C6. The W-008 amendment proposal\". It drafts now and completes at the artifact: RU-001 allows a proposal draft before its evidencing node closes and RU-003 completes such a node at the artifact, so D230 (\"join the next batch\") governs when the owner carries it, not when it is drafted. The specification's C6 row says the child is gated behind the batch; it is not, and T336's pull request corrects that line. Proposal-class, so it gates at verifying by RU-005. Risk the plan records: majodali/methodology is not readable from a session in this repository, and RU-015 requires W-008's current text quoted verbatim with a provenance line, so this child runs where it can be read or asks the owner for the text with its commit. No file under it edits CLAUDE.md's cached W-008 block."
+    },
+    {
+      "id": "P5-N014",
+      "kind": "check",
+      "title": "Verification of The W-008 amendment proposal",
+      "outcome": "P5-N011 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N011",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p5-n005-attached-assistant.md",
+        "spec": "docs/specs/p5-n005-attached-assistant.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P3-N001",
@@ -10784,7 +10802,7 @@
       "id": "T347",
       "node": "P5-N011",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -10792,11 +10810,11 @@
         "out": null
       },
       "opened": "2026-12-01T03:22:24Z",
-      "closed": null,
+      "closed": "2026-12-01T03:39:19Z",
       "base": "afff6808ff12c740364e74154341d0954deac8af",
-      "ref": null,
-      "pr": null,
-      "summary": "Draft the W-008 amendment proposal: a proposal under docs/proposals/ asking the methodology to let a report drop parts its reader's own surface already shows, per RU-015/RU-022, gated behind the batch per D230.",
+      "ref": "dd79d0a0a57442c11a672983acee586afc91ff09",
+      "pr": "majodali/project-orchestrator#127",
+      "summary": "Drafted docs/proposals/w008-surface-exemption.md + IR: lets a principal-audience report omit asks/covered/changed when the project's web view already shows them, in RU-015 form. Noted in the batch cover note behind D230/D214. Corrected a stale \"C6 is gated\" line in the spec.",
       "notes": null
     },
     {
