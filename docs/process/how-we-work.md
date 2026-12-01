@@ -189,6 +189,15 @@ A report to the owner has four parts, in order: the asks, what was
 settled, what changed with a pointer to each place, and the terms
 introduced. An empty part is stated, never dropped.
 
+## A failed check after a merge
+
+A post-merge check failing after the service's own merge leaves the
+node `done`: nothing reopens it and no hold is set. One decision opens
+on it, naming the repository, the commit and the failing check. The
+view marks it, on the landing page and the node's own page. The owner
+reruns the failed run, adds a node for the fix, or accepts the commit
+is not live — rerunning by default (P2-N080).
+
 ## Documents
 
 - A node's criteria are a list of at most 20 items in its plan
