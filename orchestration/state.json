@@ -3736,6 +3736,24 @@
       "note": "C2 of P2-N071. Criteria 14 to 19 of docs/specs/p2-n071-break-down-and-repository.md. Waits for P2-N111 (C1) because criterion 19 pins project-orchestrator-service at C1's merge commit. The coordinating repository, so no repository of its own."
     },
     {
+      "id": "P2-N113",
+      "kind": "work",
+      "title": "The node a fired session is offered",
+      "outcome": "A session the service fired learns from the service, not from the fire's text, the node and step it was fired for; and a fire whose session claimed another node is not counted a bare attempt against it.",
+      "stage": "identified",
+      "parent": "P2-N071",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "C3 of P2-N071, added by its specify step (T374) for the third gap the node's note recorded at the owner's instruction, 2026-12-01 (\"Note the cause.\"), after the plan step closed. Its plan step settles the note's four questions, as docs/specs/p2-n071-break-down-and-repository.md lists them: the trusted channel by which a fired session learns its node and step; what the session does when that node is no longer on offer; how a fire whose session claimed another node is counted; and the order task_next gives when nothing was fired, which is an ask of the owner at T374's close, a new field being scope. That ask's default is that no order field is added and the plan settles only the channel. The specification's F4, F5 and F6 are the evidence: the fire's text reaches the session as untrusted data, and the fired-session identifier matched the session's own in three of today's four fires.\n\nIts work is in majodali/project-orchestrator-service, but the field is left clear while the node is planned, the interim the owner set on P2-N080 and P2-N081 (\"clear them\", 2026-11-30), for the reason this node exists; its plan step sets it. No `after`: its work meets C1's (P2-N111) in the same two files, so its pull request is expected after C1's merge and its session rebases, which is sequencing, not a dependency (RU-018)."
+    },
+    {
       "id": "P2-N077",
       "kind": "work",
       "title": "Readable long text on the view's node page",
