@@ -114,3 +114,14 @@ strike them.
 |---|---|---|
 | <a id="def-merge-watch"></a>merge watch | The journal record that the service merged to a commit whose own checks it has not yet seen finish. | [the plan of P2-N080](plans/p2-n080-deploy-report.md), §1 |
 | <a id="def-post-merge-check"></a>post-merge check | A check run on the commit a merge produced, as distinct from the checks of the pull request that was merged. | [the plan of P2-N080](plans/p2-n080-deploy-report.md), §1 |
+
+## Proposed 2026-12-01, the attached assistant
+
+Introduced by [the plan of P5-N005](plans/p5-n005-attached-assistant.md),
+T329 on node P5-N005; the plan's ask A5 asks the owner to ratify or
+strike them.
+
+| Term | Meaning | Proposed in |
+|---|---|---|
+| <a id="def-attached-assistant"></a>attached assistant | The assistant session a person works in alongside a project, which talks to the owner, raises and closes decisions on their words, and may take a task itself or delegate one. | [the plan of P5-N005](plans/p5-n005-attached-assistant.md), Terms introduced |
+| <a id="def-way-a-b-c"></a>way A, way B, way C | The three ways a task is taken: fired by the service, taken by the attached assistant, or delegated by it to an agent session it starts. | [the plan of P5-N005](plans/p5-n005-attached-assistant.md), §3 |
