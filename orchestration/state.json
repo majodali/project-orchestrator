@@ -2770,7 +2770,7 @@
       "kind": "work",
       "title": "Orchestrator session that keeps work moving",
       "outcome": "The orchestrator role, its decision script and its watcher exist and are tested, and stand as the owner's fallback and the only time-based nudge, while the service fires an offered step itself.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N001",
       "repository": null,
       "after": [],
@@ -2780,7 +2780,7 @@
         "plan": "docs/plans/orchestrator-session.md",
         "spec": "docs/specs/orchestrator-session.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "The owner, 2026-11-16: work should always continue wherever possible. Of three ways (the service starts sessions, enlisted sessions take their next task, an orchestrator session that starts sessions and messages existing ones) the owner prefers the last, and it could be made configurable. Open for the plan step: where the model per role is recorded, how many sessions run at once, and what wakes the orchestrator session. From the P3 line, which stays held (the owner, 2026-11-17): reuse the four stop conditions of sequence mode, which P3-N013 made decidable (docs/specs/p3-n005-sequence-mode.md): a failed check, a scope change, a decision that is the owner's, and a close that carries asks. They are when the orchestrator session returns to the owner. The plan step also says what is left of P3-N005 and P3-N016 once this node exists. Input from the owner, 2026-11-17: a session that attaches a second repository after it starts loses the service tools that .mcp.json gives it, and they do not return (seen in the session that executed P4-N031). So the orchestrator session attaches no repository mid-session, and work in another repository goes to a session started for it; the plan step says how that session reaches the service. Next step: break down (the plan's four slices; docs/specs/orchestrator-session.md, S8)."
     },
     {
@@ -2938,7 +2938,7 @@
       "kind": "check",
       "title": "Verification of Orchestrator session that keeps work moving",
       "outcome": "P2-N027 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N027",
       "repository": null,
       "after": [],
@@ -2948,7 +2948,7 @@
         "plan": "docs/plans/orchestrator-session.md",
         "spec": "docs/specs/orchestrator-session.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -12253,7 +12253,7 @@
       "id": "T392",
       "node": "P2-N110",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -12261,11 +12261,11 @@
         "out": null
       },
       "opened": "2026-12-01T18:55:36Z",
-      "closed": null,
+      "closed": "2026-12-01T19:01:20Z",
       "base": "c142f24fd9ab2fab5fba6fe8f6a7eb8097bfa892",
-      "ref": null,
+      "ref": "5c613e08c02c883e183e7b38123d821481762d67",
       "pr": null,
-      "summary": "Verify P2-N027 against its reworded outcome (D275, D285) and the live criteria of docs/specs/orchestrator-session.md, at main, and close with the verdict.",
+      "summary": "Verified against the reworded outcome (D275, D285): the orchestrator role, orchestrate_next.ts and plan_watch.ts exist; 247 tests, lint, check and sync_agents --check pass; how-we-work.md makes it the owner's fallback and only time-based nudge; the service fired this step. Criteria 5, 13 and 20 met as D286 and D094 settled; 14 not met, recorded under D179/RU-019; 17 and 18 struck.",
       "notes": null
     },
     {
@@ -16483,6 +16483,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D296",
+      "node": "P2-N027",
+      "question": "P2-N027's plan document, docs/plans/orchestrator-session.md, still carries the superseded sentence in its \"## Outcome\" section (lines 10 to 14): \"One restartable session starts a session for each offered task on its role's model, messages stalled ones, and returns to the owner only on the four stop conditions\". D285 option A settled that whichever pull request next touches that file corrects it, as D276 settled for the trial record. With P2-N027 done at this close, every node that links the file (P2-N033, P2-N110) is done, so no open node will touch it. Where does the correction land?",
+      "options": [
+        "Leave D285's arrangement as it stands: the correction lands if any later pull request touches the file, and the node's stored outcome, which the renderings use, already reads the reworded sentence.",
+        "Have P3-N016's execute task carry the one-line correction: its plan already takes its evidence from this node's record.",
+        "Add a node for it."
+      ],
+      "default": "Leave D285's arrangement as it stands: the correction lands if any later pull request touches the file, and the node's stored outcome, which the renderings use, already reads the reworded sentence.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T392 at close.",
       "standing": false,
       "source": null
     }
