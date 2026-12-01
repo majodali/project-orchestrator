@@ -13396,9 +13396,9 @@
         "Strike them and name the things another way"
       ],
       "default": "Ratify both: the owner's items say \"an assistant attached to a project\", and the terms are used across these pages.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T329 at close.",
+      "chosen": "Ratify \"attached assistant\". Strike \"way A\", \"way B\" and \"way C\", and name the three by what they are: a task run by the service, a task worked by the assistant, a task delegated by the assistant.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session's recommendation, which the owner accepted.",
       "standing": false,
       "source": null
     },
