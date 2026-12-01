@@ -13381,9 +13381,9 @@
         "Go now as its own batch"
       ],
       "default": "Join the next batch: D214 keeps one batch in flight, and the report rule is not urgent while the four parts stay.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T329 at close.",
+      "chosen": "Join the next batch",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words.",
       "standing": false,
       "source": null
     },
