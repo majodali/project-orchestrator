@@ -43,11 +43,11 @@ Gated nodes:
 - Tasks started by the service through scheduled tasks (P2-N046) [verifying]
 - The break down offer and the planning step's repository (P2-N071) [planned]
 - Report of a failed deploy after the service's own merge (P2-N080) [specified]
-- Bounded size of the service's answers (P2-N081) [specified]
 
 ## In flight
 
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [planned] — T363
+- Bounded size of the service's answers (P2-N081) [specified] — T364
 
 ## In progress, children carry the work
 

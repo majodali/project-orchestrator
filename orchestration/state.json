@@ -11177,6 +11177,25 @@
       "pr": null,
       "summary": "Specify P2-N025 at the depth the work needs: the criteria of the plan's parts taken to implementable detail, the owner's divergence-alert mitigation made explicit in C5 and placed, what is done about unexpected commits before that route exists, and whether the parts are cut as children.",
       "notes": null
+    },
+    {
+      "id": "T364",
+      "node": "P2-N081",
+      "step": "break down",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T08:56:13Z",
+      "closed": null,
+      "base": "c1ecc8ad0b5c0efa393c81a884be5bfe0a7ae298",
+      "ref": null,
+      "pr": null,
+      "summary": "Break P2-N081 into the four children the specification names, each with its title, outcome, criteria, repository and dependencies.",
+      "notes": null
     }
   ],
   "decisions": [
