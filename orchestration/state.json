@@ -14907,9 +14907,9 @@
         "Amend C2 (or open a follow-up child) to add majodali/project-orchestrator to its repository, so the doc update is written directly"
       ],
       "default": "The owner hand-carries the quoted text into task-loop.md as RU-015 describes: it is a one-paragraph addition, and RU-015 exists for exactly this gap.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T346 at close.",
+      "chosen": "The owner hand-carries the quoted text into task-loop.md as RU-015 describes",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01 (\"1. As recommended; carry it\"), and the session closed the decision on their words. The session recommended the default. The delegating session carried the text at the owner's word (\"carry it\"): majodali/project-orchestrator#131.",
       "standing": false,
       "source": null
     },
