@@ -367,7 +367,7 @@
       "kind": "work",
       "title": "The place each owner decision is answered",
       "outcome": "The process pages and the three role pages say, action by action, what the owner answers in an attached assistant session and what they do in the view, and what a session raising an ask does differently.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N005",
       "repository": null,
       "after": [],
@@ -440,6 +440,46 @@
       },
       "done": null,
       "note": "C4 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C4. The three ways a task is taken\". Waits on P2-N050 by D228, which keeps the rewrite of CLAUDE.md's \"Delegated tasks\" with P2-N050: this child writes its rule in place of that section as P2-N050 leaves it, and does not re-do it. Names the three by D231's words - a task run by the service, a task worked by the assistant, a task delegated by the assistant - and never as way A, B or C. It also changes CLAUDE.md in majodali/project-orchestrator-service, within approved scope by RU-016; a second task on this node carries that pull request, since a task records one."
+    },
+    {
+      "id": "P5-N010",
+      "kind": "work",
+      "title": "The way a task was taken on its record",
+      "outcome": "Every task opened after the change records which of the three ways took it, and its cost is measured over the window D229 sets, so the cost of the three ways can be compared from the record.",
+      "stage": "specified",
+      "parent": "P5-N005",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P5-N008"
+      ],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p5-n005-attached-assistant.md",
+        "spec": "docs/specs/p5-n005-attached-assistant.md"
+      },
+      "done": null,
+      "note": "C5 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C5. The way a task was taken on its record\". Adds one field, taken: \"service\", \"assistant\" or \"delegated\", set at task_open. The gap, measured at commit e13e335: 212 of 317 tasks have a task_open journal entry carrying 154 distinct session strings, including a literal \"null\", and none of them is a fired session's cse_ identifier, so nothing joins a fired session to the task it opened. The cost window follows D229: from the claim for a task worked by the assistant, the window of 2026-11-16 for every other. P5-N003's X7 adds the session that ran a task to the same record; C5 adds taken and nothing else, and whichever runs second rebases."
+    },
+    {
+      "id": "P5-N011",
+      "kind": "work",
+      "title": "The W-008 amendment proposal",
+      "outcome": "A proposal is ready for the owner to carry that asks the methodology to let a report drop the parts the reader's own surface already shows, in the delivery form this project uses.",
+      "stage": "specified",
+      "parent": "P5-N005",
+      "repository": null,
+      "after": [
+        "P5-N006"
+      ],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p5-n005-attached-assistant.md",
+        "spec": "docs/specs/p5-n005-attached-assistant.md"
+      },
+      "done": null,
+      "note": "C6 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C6. The W-008 amendment proposal\". It drafts now and completes at the artifact: RU-001 allows a proposal draft before its evidencing node closes and RU-003 completes such a node at the artifact, so D230 (\"join the next batch\") governs when the owner carries it, not when it is drafted. The specification's C6 row says the child is gated behind the batch; it is not, and T336's pull request corrects that line. Proposal-class, so it gates at verifying by RU-005. Risk the plan records: majodali/methodology is not readable from a session in this repository, and RU-015 requires W-008's current text quoted verbatim with a provenance line, so this child runs where it can be read or asks the owner for the text with its commit. No file under it edits CLAUDE.md's cached W-008 block."
     },
     {
       "id": "P3-N001",
@@ -2886,7 +2926,10 @@
       "parent": "P2-N050",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T335: Criterion 3 not met. Four live places still carry the retired rule: docs/process/task-loop.md:250-253 (also linking the removed how-we-work.md#delegating-a-task anchor), README.md:58-62, docs/vocabulary.md:79 (same dead anchor), and plugin/scripts/lib/session-brief.ts:99, which puts it in every session's start context. Criteria 1, 2, 4-7 met."
+      },
       "start": "auto",
       "docs": {
         "plan": null,
@@ -10429,19 +10472,22 @@
       "id": "T335",
       "node": "P2-N101",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 48,
+        "out": 22647,
+        "cacheRead": 2265998,
+        "cacheWrite": 105304
       },
+      "costSource": "transcript",
       "opened": "2026-12-01T02:46:18Z",
-      "closed": null,
+      "closed": "2026-12-01T02:51:37Z",
       "base": "ed22cded255af5c53c5876b5285ea8b01782f118",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N050, the old orchestrator parts retired, against its criteria and outcome: read its execute task's pull request at its head, check each criterion and the pull request's own checks, and close with the verdict.",
+      "summary": "Criterion 3 not met. Four live places still carry the retired rule: docs/process/task-loop.md:250-253 (also linking the removed how-we-work.md#delegating-a-task anchor), README.md:58-62, docs/vocabulary.md:79 (same dead anchor), and plugin/scripts/lib/session-brief.ts:99, which puts it in every session's start context. Criteria 1, 2, 4-7 met.",
       "notes": null
     },
     {
@@ -10461,6 +10507,25 @@
       "ref": null,
       "pr": null,
       "summary": "Break down P5-N005 into the six children C1 to C6 of its specification, each entered specified with its title, outcome, repository and dependencies, and raise the two asks the specification names.",
+      "notes": null
+    },
+    {
+      "id": "T337",
+      "node": "P5-N006",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T02:51:19Z",
+      "closed": null,
+      "base": "ea767e791d979c3955f29c8819bdfa470d8dbbd9",
+      "ref": null,
+      "pr": null,
+      "summary": "Add the rule saying, action by action, what the owner answers in an attached assistant session vs. the view, and what a session raising an ask does differently; update process/role pages and the vocabulary row for \"attached assistant\".",
       "notes": null
     }
   ],
