@@ -48,6 +48,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service] [verifying]
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [specified]
@@ -56,14 +57,12 @@ Gated nodes:
 
 ## In flight
 
-- Verification of Statuses on the nodes in place of the lists (P5-N029) [majodali/project-orchestrator-service] [specified] — T426
 - The offer rule in this repository's pages and tools (P2-N112) [executing] — T425
 
 ## In progress, children carry the work
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
-- Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service] [verifying]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -98,6 +97,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of Statuses on the nodes in place of the lists (P5-N029) [majodali/project-orchestrator-service] [specified] — T426: Failed on the merge, not the work: PR #90 conflicts with main in src/view/appScript.ts, src/view/treePage.ts and src/view/preview/ownerActionsCheck.ts (PRs #88 and #83 landed after its base), so no close can merge it. Its GitHub checks have still never run (D317). Every criterion itself met; merge main and push.
 - Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service] [specified] — T420: Criteria 1, 2 met at #89 head 226eba2: taken on the record, written only at task_open; the fired/fired-session default and the refusal; five checks green, build, lint, format, 547 tests reproduced. Criterion 4 half met, no cost-window test. Criteria 3, 5, 6 not met: hook still measures every task from 2026-11-16, no measurement recorded, pin still cc4b592.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
@@ -170,7 +170,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The three lists are gone, every node row carries its status and a recently finished node its quasi-status, each ancestor carries a count per status, and a control moves the owner to the next node that needs them.
     after P5-N017 · 1 open decision
     Note: X2 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-    - check: **Verification of Statuses on the nodes in place of the lists** (P5-N029, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of Statuses on the nodes in place of the lists** (P5-N029, specified, blocked: T426: Failed on the merge, not the work: PR #90 conflicts with main in src/view/appScript.ts, src/view/treePage.ts and src/view/preview/ownerActionsCheck.ts (PRs #88 and #83 landed after its base), so no close can merge it. Its GitHub checks have still never run (D317). Every criterion itself met; merge main and push.) [majodali/project-orchestrator-service]
       P5-N019 is verified against its outcome.
   - **The tree served as data, with folds kept** (P5-N020, specified) [majodali/project-orchestrator-service]
     The page fetches the skeleton rather than a whole page when the plan changes, and the folds and the unfold mode survive a reload.

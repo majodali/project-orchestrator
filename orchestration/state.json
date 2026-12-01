@@ -431,7 +431,10 @@
       "parent": "P5-N019",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T426: Failed on the merge, not the work: PR #90 conflicts with main in src/view/appScript.ts, src/view/treePage.ts and src/view/preview/ownerActionsCheck.ts (PRs #88 and #83 landed after its base), so no close can merge it. Its GitHub checks have still never run (D317). Every criterion itself met; merge main and push."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -13862,7 +13865,7 @@
       "id": "T426",
       "node": "P5-N029",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsXi72X6cT2p34zCCg",
@@ -13871,11 +13874,11 @@
         "out": null
       },
       "opened": "2026-12-01T21:16:50Z",
-      "closed": null,
+      "closed": "2026-12-01T21:23:52Z",
       "base": "66b40f16e1d89f72a69735f77443feafe242f01a",
-      "ref": null,
+      "ref": "b0dfebe3b12b10f0028cffe333f4e1e016aff479",
       "pr": null,
-      "summary": "Verify P5-N019 (Statuses on the nodes in place of the lists) against its criteria and outcome, after the rework that followed T422's failed verification.",
+      "summary": "Failed on the merge, not the work: PR #90 conflicts with main in src/view/appScript.ts, src/view/treePage.ts and src/view/preview/ownerActionsCheck.ts (PRs #88 and #83 landed after its base), so no close can merge it. Its GitHub checks have still never run (D317). Every criterion itself met; merge main and push.",
       "notes": null
     }
   ],
