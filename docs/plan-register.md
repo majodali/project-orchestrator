@@ -36,7 +36,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N007 [done] The open decisions on demand — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N008 [done] The answerer and the owner's words on a decision — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N009 [done] The three ways a task is taken — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
-    - P5-N010 [specified] The way a task was taken on its record — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
+    - P5-N010 [executing] The way a task was taken on its record — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N011 [done] The W-008 amendment proposal — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
 - P3-N001 [broken-down] Project comprehension and continuous implementation — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
   - P3-N003 [broken-down] Common risk catalogue — plan: plans/p3-n003-common-risk-catalogue.md · spec: specs/p3-n003-common-risk-catalogue.md
