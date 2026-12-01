@@ -15483,9 +15483,9 @@
         "Hold #131 until the next change to task-loop.md, where the 300-line bound is settled together"
       ],
       "default": "The owner merges #131 now. If nobody answers, nothing happens to P5-N007, which is verified and done either way; task-loop.md simply keeps not naming open_decisions until #131 merges.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T372 at close.",
+      "chosen": "The owner merges #131 now, so task-loop.md names open_decisions once P5-N007's change is deployed",
+      "decided": "2026-12-01",
+      "rationale": "Done before this decision was put to the owner: the owner told the assistant session on 2026-12-01 that majodali/project-orchestrator#131 is merged.",
       "standing": false,
       "source": null
     },
