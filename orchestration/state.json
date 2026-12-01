@@ -14329,9 +14329,9 @@
         "B: the standing block is never shortened; the budget applies to the ancestors' decisions and the tasks alone, so a claim grows with each new precedent"
       ],
       "default": "A",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T331 at close.",
+      "chosen": "A",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended this option.",
       "standing": false,
       "source": null
     },
