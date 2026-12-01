@@ -3759,7 +3759,7 @@
       "kind": "work",
       "title": "The node index and the answer budgets",
       "outcome": "Bare `plan_read` answers one compact line per node, `detail: true` answers today's ten fields, one module names every answer budget, and a test harness measures the four answer shapes.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N081",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3769,7 +3769,7 @@
         "plan": "docs/plans/p2-n081-bounded-answers.md",
         "spec": "docs/specs/p2-n081-bounded-answers.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "C1 of P2-N081, entered by its break down step, T364, 2026-12-01. The thin slice that runs end to end: the budget module, the index, `detail`, and the harness every later child measures with. A session's bare `plan_read` drops from 83.4 KB to about 26 KB and the smoke test stays green.\n\nWork in majodali/project-orchestrator-service (RU-016, whose approved scope permanently includes it). Starts automatically (D204). Design: sections 1 and 5 of the plan, docs/plans/p2-n081-bounded-answers.md.\n\nCriteria, the specification's (docs/specs/p2-n081-bounded-answers.md) that name C1, in short:\n\n1. Bare `plan_read` answers each node as exactly `id`, `title`, `stage` and `class`, and leaves `ref`, `sha`, `fetchedAt`, `project`, `counts`, `problems`, `openDecisions` and `openTasks` as they are.\n2. `plan_read` with `detail: true` answers the ten fields `nodeSummary` answers today, and the tool's description says so.\n3. `plan_read` with `node` is unchanged: the node whole with its note, its tasks, its decisions, its children and `neededBy`.\n4. Check 3 of `scripts/smoke-test.sh` passes against the new default, and the script is not changed for it (F3).\n11. One module names the four budgets of the specification's table, measured as UTF-8 bytes of `JSON.stringify(answer, null, 2)`, and no budget is written anywhere else.\n13. A test builds a claim and a write answer over a 193-node state and over a 400-node state and asserts that neither grows with the number of nodes.\n14. `plan_read` with `node` and with `detail: true` are under no budget, and a test shows a long note answered in full through both.\n15. A test records in its output the measured bytes of each of the four answer shapes over the fixture, by the rule of criterion 11, and is met by the numbers whichever way they fall (RU-019).\n16. Each changed tool's description says what its answer carries and what it leaves out, so a session knows before it calls.\n18. No existing test is rewritten (F4): `test/stateTools.test.ts:108` and `:344`, and `test/loop.test.ts:289`, pass unchanged. A test changed beyond being added to is an ask.\n19. Build, tests, lint and format pass on the pull request, and it changes no file the service owns."
     },
     {
@@ -3777,7 +3777,7 @@
       "kind": "check",
       "title": "Verification of The node index and the answer budgets",
       "outcome": "P2-N103 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N103",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3787,7 +3787,7 @@
         "plan": "docs/plans/p2-n081-bounded-answers.md",
         "spec": "docs/specs/p2-n081-bounded-answers.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -11325,7 +11325,7 @@
       "id": "T366",
       "node": "P2-N107",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -11333,11 +11333,11 @@
         "out": null
       },
       "opened": "2026-12-01T09:12:57Z",
-      "closed": null,
+      "closed": "2026-12-01T09:19:41Z",
       "base": "2c12332464af1b78b23b8e640d72d1b25d6929e7",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N103, the node index and the answer budgets, against its criteria in the P2-N081 specification and its outcome.",
+      "summary": "Verified P2-N103 at PR #79 head e81ba77 (branch t365-p2-n103-node-index, one commit, four checks green). Criteria 1, 2, 3, 4, 11, 13, 14, 15, 16, 18, 19 met; smoke check 3 run against the preview serving the pull request. One ask: criterion 14's \"through both\" conflicts with criterion 2.",
       "notes": null
     }
   ],
@@ -14979,6 +14979,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T363 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D266",
+      "node": "P2-N103",
+      "question": "Criterion 14 of P2-N081's specification asks that a test show a long note answered in full through both `plan_read` with `node` and `plan_read` with `detail: true`. `detail: true` answers criterion 2's ten fields, which never include a note (the plan's section 1: no note or outcome in the index), so the clause cannot hold for it. T365's test instead shows a 20,000-character note answered in full through `node`, and shows `detail: true` answering every node's ten fields unreduced with that note in the state. I recorded criterion 14 as met on that reading. Ratify it, or does criterion 14 stand as written?",
+      "options": [
+        "A: ratify the reading — both shapes are under no budget and the test shows it; correct criterion 14's wording in the specification when C2 next edits it",
+        "B: criterion 14 stands as written — `detail: true` must carry the note, criterion 2 is amended to eleven fields, and C1 goes back for rework"
+      ],
+      "default": "A",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T366 at close.",
       "standing": false,
       "source": null
     }
