@@ -76,6 +76,7 @@ Gated nodes:
 - The pages and prompts for a fired session (P2-N123) [specified] — after The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service]
 - The failed merge in the view (P2-N119) [majodali/project-orchestrator-service] [specified] — after The merge watch and the report (P2-N118) [majodali/project-orchestrator-service]
 - The rule for a failed check after a merge (P2-N120) [specified] — after The merge watch and the report (P2-N118) [majodali/project-orchestrator-service]
+- The reviewer's page and the process pages on a reading (P2-N128) [specified] — after The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service]
 
 ## Blocked
 
@@ -710,6 +711,10 @@ Documents: [plan](plans/orchestration-service.md).
     The service reads a pull request's preview for a reviewer — /health, the commit it serves against the pull request's expected commit, and one named call — through preview_read and inside each verify claim's preview entry.
     [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md)
     Note: C1 of P2-N116, added by its break down step, T432. Criteria 1 to 13 of docs/specs/p2-n116-preview-read-by-service.md: the configuration pair on a PREVIEW_DEPLOYS item, the token read at run time (D298), a reading's fields, preview_read and its refusals, the named call (D297), the reading nested in each verify claim's preview entry carrying an endpoint, and the end-to-end record. Starts on the owner's approval (D204): O-n116-1 extends the PREVIEW_DEPLOYS repository variable, which only the owner sets, and the secret's name must fall under what criterion 2's statement covers (F4 of the specification).
+  - **The reviewer's page and the process pages on a reading** (P2-N128, specified)
+    The reviewer's page and the process pages say the service reads the preview on a reviewer's behalf and that a reviewer session calls it not at all, with the three terms of D299 ratified in the vocabulary.
+    after P2-N127 · [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md)
+    Note: C2 of P2-N116, added by its break down step, T432. Criteria 14 to 16 of docs/specs/p2-n116-preview-read-by-service.md: .claude/agents/reviewer.md in place of P2-N075's text, the two process pages, the vocabulary rows D299 ratified, and the service pin at C1's merge commit. After C1, P2-N127, which the pin needs.
 
 ## Decisions taken
 

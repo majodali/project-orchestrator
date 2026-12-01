@@ -4857,6 +4857,27 @@
       },
       "done": null,
       "note": "C1 of P2-N116, added by its break down step, T432. Criteria 1 to 13 of docs/specs/p2-n116-preview-read-by-service.md: the configuration pair on a PREVIEW_DEPLOYS item, the token read at run time (D298), a reading's fields, preview_read and its refusals, the named call (D297), the reading nested in each verify claim's preview entry carrying an endpoint, and the end-to-end record.\n\nStarts on the owner's approval (D204): O-n116-1 extends the PREVIEW_DEPLOYS repository variable, which only the owner sets, and the secret's name must fall under what criterion 2's statement covers (F4 of the specification)."
+    },
+    {
+      "id": "P2-N128",
+      "kind": "work",
+      "title": "The reviewer's page and the process pages on a reading",
+      "outcome": "The reviewer's page and the process pages say the service reads the preview on a reviewer's behalf and that a reviewer session calls it not at all, with the three terms of D299 ratified in the vocabulary.",
+      "stage": "specified",
+      "parent": "P2-N116",
+      "repository": null,
+      "after": [
+        "P2-N127"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n116-preview-read-by-service.md",
+        "spec": "docs/specs/p2-n116-preview-read-by-service.md"
+      },
+      "done": null,
+      "note": "C2 of P2-N116, added by its break down step, T432. Criteria 14 to 16 of docs/specs/p2-n116-preview-read-by-service.md: .claude/agents/reviewer.md in place of P2-N075's text, the two process pages, the vocabulary rows D299 ratified, and the service pin at C1's merge commit. After C1, P2-N127, which the pin needs."
     }
   ],
   "tasks": [
