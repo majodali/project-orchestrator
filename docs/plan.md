@@ -27,6 +27,10 @@ Open decisions:
 - D250 on The old orchestrator parts retired (P2-N050): Criterion 6 of P2-N050 bounds CLAUDE.md and the role pages "as they stand". This round read that as the general 300-line maximum (how-we-work.md:194), since docs/plans/p5-n005-attached-assistant.md:41 records a bound only for the two process pages and gives 143 for CLAUDE.md and 119-129 for the role pages as lengths; under it CLAUDE.md 143->145 and each role page +1 pass. The other reading freezes each page at the length it had, and fails them. Which holds for pages with no recorded bound of their own? Default: the general 300-line maximum unless a tighter bound is recorded, which is how this verification read it; and record a figure for CLAUDE.md and the role pages so the next round does not have to read it
 - D251 on The open decisions on demand (P5-N007) [majodali/project-orchestrator-service]: Criterion 5 of C2 asks docs/process/task-loop.md (majodali/project-orchestrator) to name open_decisions, but C2's own repository is declared as majodali/project-orchestrator-service alone, and this session's scope only reaches that repository. Should the owner hand-carry the text given in PR #77's body into task-loop.md (RU-015), or should C2's repository be amended to include majodali/project-orchestrator so a future task can write it directly? Default: The owner hand-carries the quoted text into task-loop.md as RU-015 describes: it is a one-paragraph addition, and RU-015 exists for exactly this gap.
 - D252 on Verification of The open decisions on demand (P5-N013) [majodali/project-orchestrator-service]: Criterion 5 of C2 (P5-N007) is half met: open_decisions is registered unconditionally, with no repository allowlist, so it is reachable by any session that connects, but docs/process/task-loop.md (majodali/project-orchestrator) still does not name it, and C2's declared repository is majodali/project-orchestrator-service alone. Does the RU-015 delivery in PR #77's body satisfy criterion 5, so this verification closes and the service merges, or does the second half stay with C2 (D251's option 2), making this a failed verification and a rework once C2's repository is amended? Note that docs/process/task-loop.md is at exactly its 300-line bound, so carrying the quoted seven-line subsection needs a cut or a decision on the bound. Default: Option 1, criterion 5 met by the RU-015 delivery. If nobody answers, nothing happens: this check node stays gated on this ask and offers verify again once it is answered, and nothing is merged. I recommend option 1 because RU-015 exists for exactly this gap, the upstream text quoted in PR #77 matches docs/process/task-loop.md verbatim at fe41049, and criteria 1 to 4 and criterion 5's reachability half are met.
+- D253 on Determination on W-001 sequence mode (P3-N016): Do the 19 criteria of the new plan replace the ratified Child D of the specification of P3-N005 (criteria D1 to D7, gate of 2026-10-29)? D1 cites child C's run, which is now a removed node's record (P3-N015, D075 and D183); D5 and D7 assume the retired dispatch loop and a verifying gate the owner no longer crosses on every node. The new plan carries D2, D3, D4 and D6 forward as its criteria 3, 7, 8 and 12 and restates the rest. Default: A: the new plan's criteria govern P3-N016
+- D254 on Determination on W-001 sequence mode (P3-N016): May this node draft an Article 8 proposal while D214 holds P3-N012 behind the 2026-11-17 upstream batch, which is drafted and not yet carried, so that one batch is in flight at a time? Default: A: the node delivers its artifact ready to carry and it queues behind P3-N012, adding nothing in flight, because the node completes at the artifact (RU-003) and a draft may precede its carry (RU-001)
+- D255 on Determination on W-001 sequence mode (P3-N016): The one ratified sequence (2026-11-04 to 2026-11-08) was never read by the two independent sessions P3-N015 planned in its criteria C7 and A5, because P3-N015 was removed before they ran. The agreement figures that exist (212 verdict rows, 95 of 95 where input existed) are over past task results, not over the run. How is that absence handled? Default: A: the determination records it as a limit and argues from child A's agreement plus the service's own operating record, which the plan assumes
+- D256 on Determination on W-001 sequence mode (P3-N016): RU-005 (standing) gates a proposal-class node at verifying. Under the task loop the reviewer's closed close marks a node done and the service merges; the owner's own actions are accept-review in the view and the hand-carry (RU-002). Where does RU-005's gate fall for this node? Default: A: the reviewer verifies, and the owner's gate is the carry, asked at close
 
 Gated nodes:
 
@@ -42,6 +46,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
+- Determination on W-001 sequence mode (P3-N016) [planned]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [planned]
 - Tasks started by the service through scheduled tasks (P2-N046) [verifying]
 - The break down offer and the planning step's repository (P2-N071) [planned]
@@ -52,7 +57,6 @@ Gated nodes:
 
 - The three ways a task is taken (P5-N009) [executing] — T348
 - Verification of The W-008 amendment proposal (P5-N014) [specified] — T352
-- Determination on W-001 sequence mode (P3-N016) [identified] — T349
 
 ## In progress, children carry the work
 
@@ -221,9 +225,9 @@ Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as
     This project's dispatch loop can run methodology W-001 (two delivery modes, human-gated)'s pre-ratified sequence.
     after P3-N013, P1-N014 · [plan](archive/plans/p3-n014-loop-runs-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md)
     Note: depends on P3-N013 and on P1-N014's execute
-  - **Determination on W-001 sequence mode** (P3-N016, identified)
+  - **Determination on W-001 sequence mode** (P3-N016, planned)
     A written determination says whether W-001's sequence mode needs specialising for orchestrated multi-agent projects, either as an Article 8 proposal in RU-015's delivery form or as a recorded argument that it needs none.
-    after P2-N050
+    after P2-N050 · [plan](plans/p3-n016-w-001-determination.md) · 4 open decisions
     Note: depends on P3-N015
   - **Methodology citations pinned in the process specification** (P3-N022, done 2026-11-28)
     The process specification cites the methodology at a pinned version.

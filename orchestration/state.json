@@ -694,7 +694,7 @@
       "kind": "work",
       "title": "Determination on W-001 sequence mode",
       "outcome": "A written determination says whether W-001's sequence mode needs specialising for orchestrated multi-agent projects, either as an Article 8 proposal in RU-015's delivery form or as a recorded argument that it needs none.",
-      "stage": "identified",
+      "stage": "planned",
       "parent": "P3-N005",
       "repository": null,
       "after": [
@@ -703,7 +703,7 @@
       "hold": null,
       "start": "auto",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p3-n016-w-001-determination.md",
         "spec": null
       },
       "done": null,
@@ -10843,7 +10843,7 @@
       "id": "T349",
       "node": "P3-N016",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "tokens": {
@@ -10851,11 +10851,11 @@
         "out": null
       },
       "opened": "2026-12-01T03:27:29Z",
-      "closed": null,
+      "closed": "2026-12-01T03:40:29Z",
       "base": "d29a23074d7181612ae9cc9c882447570adab9b0",
-      "ref": null,
-      "pr": null,
-      "summary": "Plan P3-N016: deliver the title, outcome, a revised plan document and a criteria list of at most 20 checkable items for the determination on whether W-001's sequence mode needs specialising for orchestrated multi-agent projects.",
+      "ref": "e5f3104",
+      "pr": "majodali/project-orchestrator#126",
+      "summary": "Planned P3-N016 in docs/plans/p3-n016-w-001-determination.md: six evidence sources, what they do not show, seven candidate specialisations, the delivery form, and 19 criteria. Candidate 7 is new: the service's task loop is neither of W-001's two modes. Title and D213's outcome kept. Four asks. PR #126; checks pass.",
       "notes": null
     },
     {
@@ -14360,6 +14360,68 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T351 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D253",
+      "node": "P3-N016",
+      "question": "Do the 19 criteria of the new plan replace the ratified Child D of the specification of P3-N005 (criteria D1 to D7, gate of 2026-10-29)? D1 cites child C's run, which is now a removed node's record (P3-N015, D075 and D183); D5 and D7 assume the retired dispatch loop and a verifying gate the owner no longer crosses on every node. The new plan carries D2, D3, D4 and D6 forward as its criteria 3, 7, 8 and 12 and restates the rest.",
+      "options": [
+        "A: the new plan's criteria govern P3-N016",
+        "B: Child D governs unchanged and the new plan is struck"
+      ],
+      "default": "A: the new plan's criteria govern P3-N016",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T349 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D254",
+      "node": "P3-N016",
+      "question": "May this node draft an Article 8 proposal while D214 holds P3-N012 behind the 2026-11-17 upstream batch, which is drafted and not yet carried, so that one batch is in flight at a time?",
+      "options": [
+        "A: the node delivers its artifact ready to carry and it queues behind P3-N012, adding nothing in flight, because the node completes at the artifact (RU-003) and a draft may precede its carry (RU-001)",
+        "B: the node delivers the recorded argument only, and any proposal becomes a node of its own",
+        "C: the node is held until the 2026-11-17 batch is carried"
+      ],
+      "default": "A: the node delivers its artifact ready to carry and it queues behind P3-N012, adding nothing in flight, because the node completes at the artifact (RU-003) and a draft may precede its carry (RU-001)",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T349 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D255",
+      "node": "P3-N016",
+      "question": "The one ratified sequence (2026-11-04 to 2026-11-08) was never read by the two independent sessions P3-N015 planned in its criteria C7 and A5, because P3-N015 was removed before they ran. The agreement figures that exist (212 verdict rows, 95 of 95 where input existed) are over past task results, not over the run. How is that absence handled?",
+      "options": [
+        "A: the determination records it as a limit and argues from child A's agreement plus the service's own operating record, which the plan assumes",
+        "B: a reading of the three member results is added to this node's work",
+        "C: a node of its own is added for it"
+      ],
+      "default": "A: the determination records it as a limit and argues from child A's agreement plus the service's own operating record, which the plan assumes",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T349 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D256",
+      "node": "P3-N016",
+      "question": "RU-005 (standing) gates a proposal-class node at verifying. Under the task loop the reviewer's closed close marks a node done and the service merges; the owner's own actions are accept-review in the view and the hand-carry (RU-002). Where does RU-005's gate fall for this node?",
+      "options": [
+        "A: the reviewer verifies, and the owner's gate is the carry, asked at close",
+        "B: the node's last task closes needs-judgment so the owner gates the artifact before it is final"
+      ],
+      "default": "A: the reviewer verifies, and the owner's gate is the carry, asked at close",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T349 at close.",
       "standing": false,
       "source": null
     }

@@ -125,7 +125,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Common risk catalogue** (P3-N003) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n003-common-risk-catalogue.md), [spec](specs/p3-n003-common-risk-catalogue.md).
 - [ ] **Article 8 amendment proposal** (P3-N012) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Sequence mode** (P3-N005) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n005-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md).
-- [ ] **Determination on W-001 sequence mode** (P3-N016) — When: not dated. Status: identified, in flight. Pointer: `orchestration/state.json`.
+- [ ] **Determination on W-001 sequence mode** (P3-N016) — When: not dated. Status: planned, ready, starts automatically. Pointer: [plan](plans/p3-n016-w-001-determination.md).
 - [ ] **Comprehension model** (P3-N002) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n002-comprehension-model.md), [spec](specs/p3-n002-comprehension-model.md).
 - [ ] **This project's nodes in the outcome-and-edge form** (P3-N008) — When: after P3-N027. Status: planned, waiting on the owner. Pointer: [plan](plans/p3-n008-instance-over-this-repository.md), [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [ ] **Re-plan of the comprehension line around outcomes and dependencies** (P3-N025) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n025-outcomes-and-dependencies.md), [spec](specs/p3-n025-outcomes-and-dependencies.md).
