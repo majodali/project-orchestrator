@@ -15,6 +15,8 @@ Open decisions:
 - D297 on What a reviewer needs from the preview, answered by the service (P2-N116): May a named call through preview_read invoke a write tool on the preview, or only read tools? The preview serves one fixture project (D150), and P2-N114's criterion 12 needed a claim on it. Default: A: any tool the preview serves. P2-N114's criterion 12 is the case that prompted this node, and it needs a write; option B would leave it where it is today.
 - D298 on What a reviewer needs from the preview, answered by the service (P2-N116): The production function would hold the preview's bearer token, read at run time from one Secrets Manager secret and never put in an answer or a log. D151 bars the reverse direction (no preview holds production's credentials) but says nothing about this one. Accept it? Default: A: accept on design 4's bounds. Option B gives the commit check but not a criterion's own call, which is most of the value.
 - D299 on What a reviewer needs from the preview, answered by the service (P2-N116): Ratify or strike the three terms this plan introduces: `a reading` (what the service answers about a preview at one moment: health, identity, the expected commit and whether the preview serves it), `the expected commit` (the pull request's current merge_commit_sha, which preview.yml deploys), `a named call` (one preview tool call a node's criteria name and the service makes). Default: A: ratify all three. Each names a thing the criteria depend on, and the expected commit corrects the mistake D292 recorded.
+- D300 on Determination on W-001 sequence mode (P3-N016): Criterion 20 asks the cover note record that the proposal queues behind P3-N012's catalogue proposal and the 2026-11-17 batch. docs/proposals/README.md records the queue behind the 2026-11-17 batch (D254, D214) but places P3-N012's catalogue proposal as a co-member of the same next batch, not ahead of it. P3-N012's proposal does not yet exist, so nothing can queue behind the artifact. One batch stays in flight either way. Accept as recorded, or amend the cover note? Default: Accept as recorded: co-batching keeps one batch in flight and the cover note states the real state
+- D301 on Determination on W-001 sequence mode (P3-N016): D277 ratified the hand-checked IR as meeting criterion 11. The rework (T391) withdrew that hand check, finding it tested no CK rule, and met criterion 11 with a real `mtool ir check` run instead, which this verification reproduced. The determination record declares D277's basis superseded in its own text rather than through a decision. Treat D277 as superseded by the stronger basis, or record a replacement decision? Default: Treat D277 as superseded: the tool run exceeds what D277 ratified and the record names the withdrawal
 
 Gated nodes:
 
@@ -39,7 +41,6 @@ Gated nodes:
 
 - The node panel beside the tree (P5-N017) [majodali/project-orchestrator-service] [executing] — T399
 - Verification of The session on the task (P5-N025) [majodali/project-orchestrator-service] [specified] — T405
-- Verification of Determination on W-001 sequence mode (P3-N031) [specified] — T403
 - Verification of The step's repository and the break down offer in the loop (P2-N114) [majodali/project-orchestrator-service] [specified] — T404
 - The node a fired session is offered (P2-N113) [broken-down] — T393
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing] — T397
@@ -53,8 +54,7 @@ Gated nodes:
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
-- Sequence mode (P3-N005) [broken-down]
-- Determination on W-001 sequence mode (P3-N016) [verifying]
+- Sequence mode (P3-N005) [verifying]
 - Comprehension model (P3-N002) [broken-down]
 - Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [broken-down]
 - Rebuild: the orchestrator runs on a checked data model (P4-N001) [broken-down]
@@ -242,7 +242,7 @@ Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as
     The common risk catalogue is an Article 8 amendment proposal in RU-015's delivery form, ready for the owner to carry, with this repository's Risk register citing the classes it carries.
     after P3-N011
     Note: depends on P3-N011, done 2026-11-03
-- **Sequence mode** (P3-N005, broken-down)
+- **Sequence mode** (P3-N005, verifying)
   W-001's four stop conditions are applied mechanically where a session meets them, and the determination on whether the sequence mode needs specialising for orchestrated projects is written.
   [plan](plans/p3-n005-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md)
   Note: Chunk 4 of the parent plan; independent of P3-N002 (RU-018)
@@ -253,13 +253,10 @@ Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as
     This project's dispatch loop can run methodology W-001 (two delivery modes, human-gated)'s pre-ratified sequence.
     after P3-N013, P1-N014 · [plan](archive/plans/p3-n014-loop-runs-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md)
     Note: depends on P3-N013 and on P1-N014's execute
-  - **Determination on W-001 sequence mode** (P3-N016, verifying)
+  - **Determination on W-001 sequence mode** (P3-N016, done 2026-12-01)
     A written determination says whether W-001's sequence mode needs specialising for orchestrated multi-agent projects, either as an Article 8 proposal in RU-015's delivery form or as a recorded argument that it needs none.
-    after P2-N050 · [plan](plans/p3-n016-w-001-determination.md), [spec](specs/p3-n016-w-001-determination.md)
+    after P2-N050 · [plan](plans/p3-n016-w-001-determination.md), [spec](specs/p3-n016-w-001-determination.md) · 2 open decisions
     Note: depends on P3-N015
-    - check: **Verification of Determination on W-001 sequence mode** (P3-N031, specified)
-      P3-N016 is verified against its outcome.
-      [plan](plans/p3-n016-w-001-determination.md), [spec](specs/p3-n016-w-001-determination.md)
   - **Methodology citations pinned in the process specification** (P3-N022, done 2026-11-28)
     The process specification cites the methodology at a pinned version.
     [plan](plans/p3-n015-sequence-demonstration.md)
