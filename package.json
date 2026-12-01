@@ -23,7 +23,7 @@
     "eslint": "^10.9.1",
     "eslint-config-prettier": "^10.1.8",
     "prettier": "^3.9.6",
-    "project-orchestrator-service": "github:majodali/project-orchestrator-service#7022a99d6725e3e1043cce97fe53731eed33ae37",
+    "project-orchestrator-service": "github:majodali/project-orchestrator-service#cc4b59239405526d91fa9acc4df2d127a4c1740c",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.68.0",
     "vitest": "^4.1.11"
