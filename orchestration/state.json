@@ -13184,9 +13184,9 @@
         "At today's depth, and P2-N057 moves them with the rest."
       ],
       "default": "Under the prefix now: /view/<owner>/<repo>/api/..., so P2-N057 has nothing to move.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T323 at close.",
+      "chosen": "Under the prefix now: /view/<owner>/<repo>/api/..., so P2-N057 has nothing to move. With the owner's rule: REST paths are made consistent across the whole service.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The owner asked what was meant; the session explained it is about path design, to which the owner's condition applies, and recorded the rule on P5-N003.",
       "standing": false,
       "source": null
     },
