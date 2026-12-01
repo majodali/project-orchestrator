@@ -19888,9 +19888,11 @@
         "Change the test instead: make the enumeration derive from the directory so no criterion ever needs a list update."
       ],
       "default": "Confirm the reading. The verification is already closed on it; nothing is rolled back if nobody answers.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T451 at close.",
+      "chosen": "Change the test instead: make the enumeration derive from the directory so no criterion ever needs a list update.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. This differs from the default; it is the session's recommendation, which the owner accepted. The node is added the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Test it; add the node; all others as recommended",
       "standing": false,
       "source": null
     }
