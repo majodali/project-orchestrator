@@ -743,7 +743,7 @@
       "kind": "work",
       "title": "The marks for what needs the owner kept current without a reload",
       "outcome": "When the plan changes, the tree's marks for a node that needs the owner and its ancestors' counts change with it, with no reload.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -758,6 +758,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-01 (D328, raised by the reviewer of P5-N020 and answered with its default: a new node after X4). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service, after P5-N021.\n\nWhy. P5-N020 made the page fetch the skeleton and patch the tree when the plan changes. The patch updates a row's badge but not its `data-attention` mark nor the ancestors' count flags, so P5-N019's control for the next node that needs the owner misses a node that newly needs them until a reload. The reviewer showed it in a browser: the badge changed to `gated`, no row carried the mark, and the ancestor still read \"1 ready below\". The skeleton already carries what is needed (`own.owner`, `own.decisions`); `patchRow` in src/view/appScript.ts does not use it.\n\nCriteria.\n1. After a background update, every row's attention mark and every ancestor's count per status equal what a fresh load of the page would show. A test compares the two over a state that changes in each way: a node starts to need the owner, stops needing them, starts running, finishes.\n2. The control that moves to the next node needing the owner uses the patched marks: a browser check under src/view/preview/ shows it reaching a node that began to need the owner after the page loaded.\n3. D222's quasi-status for a recently finished node appears and lapses by the same patch, without a reload.\n4. The patch still replaces only what changed; the pull request states the bytes fetched on one update before and after.\n5. Build, tests, lint, format and the browser checks pass on the pull request."
+    },
+    {
+      "id": "P5-N042",
+      "kind": "check",
+      "title": "Verification of The marks for what needs the owner kept current without a reload",
+      "outcome": "P5-N037 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N037",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N039",
@@ -15219,7 +15238,7 @@
       "id": "T462",
       "node": "P5-N037",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2MsXHoogGGLJdFqQ5qQ",
@@ -15228,11 +15247,11 @@
         "out": null
       },
       "opened": "2026-12-01T23:28:44Z",
-      "closed": null,
+      "closed": "2026-12-01T23:56:15Z",
       "base": "094929c99802b40faa84778e36aaddbe7611157f",
-      "ref": null,
-      "pr": null,
-      "summary": "Keep the view's owner-attention marks and ancestor counts current after a background patch, without a reload.",
+      "ref": "fac200400335bd628895c03a9339ca1ef6c6fc22",
+      "pr": "majodali/project-orchestrator-service#98",
+      "summary": "Patched the tree's data-attention mark, below-counts flags and D222's own quasi flag from the skeleton in patchRow, and kept the next-attention control's label and disabled state current the same way, on both the poll and write-answer paths. attentionPatchCheck.ts exercises all five criteria against a fresh load. Build, tests, lint, format and the browser checks pass in CI.",
       "notes": null
     },
     {
