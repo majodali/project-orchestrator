@@ -13366,9 +13366,9 @@
         "Kept as it is and read as an upper bound"
       ],
       "default": "From the claim for an attached task only: it is the one case where the session's earlier work is not the task's.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T329 at close.",
+      "chosen": "From the claim for a task marked attached, keeping the 2026-11-16 window for every other task",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words.",
       "standing": false,
       "source": null
     },
