@@ -10947,6 +10947,25 @@
       "pr": null,
       "summary": "Criterion 4 not met: `mtool ir check` over docs/proposals/w008-surface-exemption.ir.md reports 3 violations (CK-01: C9, C13, C25 use \"the same\" with no named referent), exit 1. Criteria 1, 2, 3, 5, 6 met; CI green. mtool does run here, from a read-only clone of majodali/methodology-tools: `tsx src/cli.ts ir check`.",
       "notes": null
+    },
+    {
+      "id": "T353",
+      "node": "P5-N011",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T03:45:54Z",
+      "closed": null,
+      "base": "a354362a579acf0a6c6ecb609442cb4f62ad933a",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: fix 3 mtool ir check CK-01 violations (unnamed \"the same\" referents at C9, C13, C25) in docs/proposals/w008-surface-exemption.ir.md, on PR #127.",
+      "notes": null
     }
   ],
   "decisions": [
