@@ -18411,9 +18411,11 @@
         "Nothing binding: the reviewer verifies the node's pull request at its head"
       ],
       "default": "Nothing binding: I verified #88 at its head da15ee7, the commit T421 recorded, and ignored the payload's commit.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T423 at close.",
+      "chosen": "The pull request's head at the fire, and the mismatch is a defect to chase",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. All as recommended.",
       "standing": false,
       "source": null
     },
