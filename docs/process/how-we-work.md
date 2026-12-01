@@ -53,7 +53,7 @@ A node's stage decides the step on offer:
 |---|---|---|---|
 | `identified` | `plan` | planner | `planned` |
 | `planned` | `specify` | planner | `specified` |
-| `specified` | `execute`, or `break down` | implementer, planner | `verifying`, or `broken-down` |
+| `specified` | `execute`, or `break down` when `nextStep` says so | implementer, planner | `verifying`, or `broken-down` |
 | `executing` | `execute`, continued | implementer | `verifying` |
 | `verifying` | `verify`, on its check node | reviewer | `done` |
 | `verifying`, verification failed | `execute`, the rework | implementer | `verifying`, a new round |
@@ -146,8 +146,8 @@ the three ways a task is taken, never called way A, B or C
   would pay for again, or speed matters more than cost.
 - **Delegated by the assistant**: it starts a session on a
   delegation brief, when the step wants a role page's discipline and
-  a fresh context the service will not offer — a `break down`, which
-  `task_next` never offers a planner (P2-N071).
+  a fresh context the service will not offer — a `break down`, until
+  the planner's scheduled prompt takes one too (D238, P2-N071).
 
 The same in all three: a node with a title, an outcome and criteria
 (state-model.md); a task before any write (The task loop, above); a branch

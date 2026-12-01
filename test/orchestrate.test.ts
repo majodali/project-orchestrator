@@ -1510,6 +1510,32 @@ describe("the repository of a start (P2-N056 criterion 4, F7)", () => {
       ["P1-N092", SERVICE],
     ]);
   });
+
+  it("is the coordinating repository for a planning step, whatever the node carries (P2-N071)", () => {
+    const planning = state([
+      node({
+        id: "P1-N093",
+        title: "To plan, elsewhere",
+        stage: "identified",
+        repository: SERVICE,
+      }),
+      node({
+        id: "P1-N094",
+        title: "To break down, elsewhere",
+        stage: "specified",
+        repository: SERVICE,
+        note: "Slices are in the plan. Next step: break down (S8).",
+      }),
+    ]);
+    expect(
+      startsOf(
+        run({ state: planning, settings: { limits: { execute: 9, plan: 9 } } }),
+      ).map((x) => [x.node, x.repository]),
+    ).toEqual([
+      ["P1-N093", PROJECT],
+      ["P1-N094", PROJECT],
+    ]);
+  });
 });
 
 // ---------------------------------------------------------------------

@@ -23,7 +23,7 @@ node as the last column says.
 |---|---|---|---|
 | `identified` | `plan` | planner | `planned` |
 | `planned` | `specify` | planner | `specified` |
-| `specified` | `execute`, or `break down` when the task says so | implementer, planner | `verifying` with a check node; `break down`: `broken-down` |
+| `specified` | `execute`, or `break down` when `nextStep` says so | implementer, planner | `verifying` with a check node; `break down`: `broken-down` |
 | `executing` | `execute` (continued or reworked) | implementer | `verifying` with a check node |
 | `verifying` | none on the node; its check node carries `verify`. When the verification failed: `execute`, the rework | implementer | the check node returns to `specified` for a new round |
 | `broken-down` | none; the children carry the work | | when the last work child is done: `verifying` with a check node |
@@ -90,6 +90,10 @@ done, and a check node has a parent.
    further — tasks, then decisions, then the standing block's text,
    then the standing block itself — and `shortened` names each part
    cut and where to read it in full: `plan_read` on the node.
+4. Given a `repository`, answers only a candidate whose step's
+   repository is it: the coordinating repository for `plan`,
+   `specify` and `break down`, the node's own for `execute` and
+   `verify` (P2-N071).
 
 A stale close keeps the task's summary; the journal says why it
 closed.
@@ -99,8 +103,9 @@ closed.
 One conditional commit: it fails when another session's claim landed
 first, and invariant 6 refuses a second open task on a node. It
 refuses a node that does not offer the step, naming the stop
-condition. It records the commit it was based on in the task's `base`
-field and answers what `task_next` answers.
+condition, and a claim naming another repository than the step's,
+naming which (P2-N071). It records the commit it was based on in the
+task's `base` field and answers what `task_next` answers.
 
 ### `task_close(status, summary, pull request, …)`
 
@@ -147,10 +152,9 @@ A failed verification is not a stop: the loop goes on to the rework.
 
 ### Pull requests and done
 
-A node is done only when its pull requests are merged, and the service
-merges them itself when the done decision is taken, so no merge waits
-on a person (owner, 2026-11-11): a criterion needing a running deployment is verified against a preview before the merge. A session opens
-a pull request and never merges it.
+A node is done only when its pull requests are merged, and the service merges them itself when the done decision
+is taken, so no merge waits on a person (owner, 2026-11-11): a criterion needing a running deployment is
+verified against a preview before the merge. A session opens a pull request and never merges it.
 
 - A planning step (`plan`, `specify`, `break down`) has no
   verification: its pull request merges at its `closed` close. An
@@ -173,8 +177,7 @@ a pull request and never merges it.
   Pull requests whose tasks closed before 2026-11-17 are not checked.
 - `task_close` with `branch` in place of a pull request opens one.
 
-The GitHub App needs `Pull requests: Read and write` and to be
-installed on each repository whose pull requests the tasks carry.
+The GitHub App needs `Pull requests: Read and write` and to be installed on each repository whose pull requests the tasks carry.
 
 ### `node_remove`
 
@@ -214,14 +217,11 @@ the subscription.
   script drives the loop. Tokens a session gives at `task_close` are
   kept and marked `reported`.
 
-Limits, so nobody trusts the figure further than it goes: the
-transcript's format is internal to Claude Code and undocumented, so
-the hook reads it tolerantly and may break on a release; it is
-written a moment behind the conversation, so the last message can be
-missed; a task opened in one session and closed in another is not
-measured; one closed before 2026-11-11, or in a session without the
-hook, has no measured cost; and repository hooks do not run in
-multi-repository cloud sessions or cloud project threads.
+Limits, so nobody trusts the figure further than it goes: the transcript's format is internal to Claude Code and
+undocumented, so the hook reads it tolerantly and may break on a release; it is written a moment behind the
+conversation, so the last message can be missed; a task opened in one session and closed in another is not
+measured; one closed before 2026-11-11, or in a session without the hook, has no measured cost; and repository
+hooks do not run in multi-repository cloud sessions or cloud project threads.
 
 ### What a session sees when it starts
 
