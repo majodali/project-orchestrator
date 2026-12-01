@@ -16026,9 +16026,9 @@
         "Keep criterion 6 as written and hold P5-N008 until the owner merges and deploys #82 by hand, after which the second execute task bumps the pin to the deployed commit."
       ],
       "default": "The first: it honours D240's shape, needs no amendment, and only reads \"the deployed commit\" as the commit under verification, which a git pin to cc4b592 satisfies once #82 merges.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T382 at close.",
+      "chosen": "Close the next verification `blocked` on criterion 6: P5-N008 offers `execute` again, that task bumps the pin to commit cc4b592 in a majodali/project-orchestrator pull request, and the service merges both pull requests at the following `closed` verification.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended this option.",
       "standing": false,
       "source": null
     },
