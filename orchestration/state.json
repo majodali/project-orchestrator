@@ -11642,6 +11642,25 @@
       "pr": null,
       "summary": "Write the determination on W-001 sequence mode per docs/plans/p3-n016-w-001-determination.md and docs/specs/p3-n016-w-001-determination.md: either an Article 8 proposal (RU-015 form) or a recorded argument that no specialisation is needed.",
       "notes": null
+    },
+    {
+      "id": "T379",
+      "node": "P2-N110",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T10:12:15Z",
+      "closed": null,
+      "base": "f50e7d5da7652a9f7e05e0199c3dfe6eab1b1240",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N027, Orchestrator session that keeps work moving, against its outcome and the criteria in its specification; report the verdict with evidence per criterion.",
+      "notes": null
     }
   ],
   "decisions": [
