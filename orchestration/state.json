@@ -15507,6 +15507,26 @@
       "pr": "majodali/project-orchestrator-service#100",
       "summary": "Landing and node pages name each open merge-watch-failed report beside the commit-check line (repository, short commit, each failing check, node), dropping one once its decision is answered. Journal's close line now carries failing checks structurally; a pure join reads it against state's decisions, no GitHub call. Build/test/lint/format green locally and on PR #100's CI.",
       "notes": null
+    },
+    {
+      "id": "T474",
+      "node": "P5-N042",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqrSBhiyKAsuVBK8Px",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T23:57:15Z",
+      "closed": null,
+      "base": "d1bfec7d2ee36eedfd6b8cdfabb4b5f830c38fba",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N037 (the marks for what needs the owner kept current without a reload) against its outcome and criteria, at the commit the fired brief names.",
+      "notes": null
     }
   ],
   "decisions": [

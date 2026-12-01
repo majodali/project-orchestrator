@@ -40,6 +40,7 @@ Gated nodes:
 ## In flight
 
 - Verification of A pull request's check state in the node panel (P5-N041) [majodali/project-orchestrator-service] [specified] — T472
+- Verification of The marks for what needs the owner kept current without a reload (P5-N042) [majodali/project-orchestrator-service] [specified] — T474
 - Watches for the attached assistant and a triager for general events (P5-N033) [planned] — T467
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459
 
@@ -195,6 +196,8 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     When the plan changes, the tree's marks for a node that needs the owner and its ancestors' counts change with it, with no reload.
     after P5-N021
     Note: Added at the owner's instruction, 2026-12-01 (D328, raised by the reviewer of P5-N020 and answered with its default: a new node after X4). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service, after P5-N021. Why. P5-N020 made the page fetch the skeleton and patch the tree when the plan changes. The patch updates a row's badge but not its `data-attention` mark nor the ancestors' count flags, so P5-N019's control for the next node that needs the owner misses a node that newly needs them until a reload. The reviewer showed it in a browser: the badge changed to `gated`, no row carried the mark, and the ancestor still read "1 ready below". The skeleton already carries what is needed (`own.owner`, `own.decisions`); `patchRow` in src/view/appScript.ts does not use it. Criteria. 1. After a background update, every row's attention mark and every ancestor's count per status equal what a fresh load of the page would show. A test compares the two over a state that changes in each way: a node starts to need the owner, stops needing them, starts running, finishes. 2. The control that moves to the next node needing the owner uses the patched marks: a browser check under src/view/preview/ shows it reaching a node that began to need the owner after the page loaded. 3. D222's quasi-status for a recently finished node appears and lapses by the same patch, without a reload. 4. The patch still replaces only what changed; the pull request states the bytes fetched on one update before and after. 5. Build, tests, lint, format and the browser checks pass on the pull request.
+    - check: **Verification of The marks for what needs the owner kept current without a reload** (P5-N042, specified) [majodali/project-orchestrator-service]
+      P5-N037 is verified against its outcome.
   - **The browser checks' test derived from the folder** (P5-N039, done 2026-12-01) [majodali/project-orchestrator-service]
     A new browser check under src/view/preview/ needs no edit to any test's list, and the test still fails when the workflow's rule would miss a check.
     1 open decision
