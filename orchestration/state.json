@@ -18238,9 +18238,11 @@
         "C: its own identifier, with the delegation recorded in a field of its own, which is new scope"
       ],
       "default": "A: its own session identifier, naming the session that started it in the task summary instead. It keeps the journal's record of who wrote, and it is the only option under which the match points a delegated session at its own node. Criterion 17 writes whichever answer this gets.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T393 at close.",
+      "chosen": "A: its own session identifier, naming the session that started it in the task summary instead",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. All as recommended.",
       "standing": false,
       "source": null
     },
