@@ -15325,6 +15325,26 @@
       "pr": null,
       "summary": "Implement C3 of P2-N080: the process rule for what happens when a check fails on a repository after the service's merge, per docs/specs/p2-n080-deploy-report.md C3.",
       "notes": null
+    },
+    {
+      "id": "T469",
+      "node": "P2-N133",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Msp6Lg4uDvNScBpuVJ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T23:42:53Z",
+      "closed": null,
+      "base": "4f0e124addf16c6a1e89a16fda9fd9e90caacec6",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: fix what the failed verification on P2-N133 (journal bounded by calendar month) names, on PR #95.",
+      "notes": null
     }
   ],
   "decisions": [

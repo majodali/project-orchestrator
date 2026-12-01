@@ -33,7 +33,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
-- The journal bounded by calendar month (P2-N133) [majodali/project-orchestrator-service] [verifying]
 - The failed merge in the view (P2-N119) [majodali/project-orchestrator-service] [specified]
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [specified]
 
@@ -42,6 +41,7 @@ Gated nodes:
 - A pull request's check state in the node panel (P5-N036) [majodali/project-orchestrator-service] [executing] — T461
 - The marks for what needs the owner kept current without a reload (P5-N037) [majodali/project-orchestrator-service] [executing] — T462
 - Watches for the attached assistant and a triager for general events (P5-N033) [planned] — T467
+- The journal bounded by calendar month (P2-N133) [majodali/project-orchestrator-service] [verifying] — T469
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459
 - The rule for a failed check after a merge (P2-N120) [executing] — T468
 
