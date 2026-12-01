@@ -708,7 +708,7 @@
       "kind": "work",
       "title": "The way a task was taken on its record",
       "outcome": "Every task opened after the change records which of the three ways took it, and its cost is measured over the window D229 sets, so the cost of the three ways can be compared from the record.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N005",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -722,6 +722,24 @@
       },
       "done": null,
       "note": "C5 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C5. The way a task was taken on its record\". Adds one field, taken: \"service\", \"assistant\" or \"delegated\", set at task_open. The gap, measured at commit e13e335: 212 of 317 tasks have a task_open journal entry carrying 154 distinct session strings, including a literal \"null\", and none of them is a fired session's cse_ identifier, so nothing joins a fired session to the task it opened. The cost window follows D229: from the claim for a task worked by the assistant, the window of 2026-11-16 for every other. P5-N003's X7 adds the session that ran a task to the same record; C5 adds taken and nothing else, and whichever runs second rebases."
+    },
+    {
+      "id": "P5-N028",
+      "kind": "check",
+      "title": "Verification of The way a task was taken on its record",
+      "outcome": "P5-N010 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N010",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p5-n005-attached-assistant.md",
+        "spec": "docs/specs/p5-n005-attached-assistant.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N011",
@@ -13402,7 +13420,7 @@
       "id": "T418",
       "node": "P5-N010",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": "claude-sonnet-5",
       "session": "session_015Vm2MsYQmNvVfH3r1G9Cq3",
@@ -13411,11 +13429,11 @@
         "out": null
       },
       "opened": "2026-12-01T19:57:36Z",
-      "closed": null,
+      "closed": "2026-12-01T20:07:36Z",
       "base": "7776781829617a61349033ad4d379fc143ee19b7",
-      "ref": null,
-      "pr": null,
-      "summary": "Add `taken` (\"service\"/\"assistant\"/\"delegated\") to the task record, set at task_open: defaults to \"service\" when a fired/fired-session journal event precedes the claim, otherwise the call must name it.",
+      "ref": "226eba248e1e04018fb02107acb431ef7d954d39",
+      "pr": "majodali/project-orchestrator-service#89",
+      "summary": "Added taken (\"service\"/\"assistant\"/\"delegated\") to the task record, set only at task_open: given directly, or \"service\" from a preceding fired/fired-session journal event for the node and step since its last close, else refused. Criteria 1,2,4 done, tests added; 3,5,6 deferred to a second round post-deploy (D240's pattern); 3 also touches the hook's canonical source in the other repo (ask).",
       "notes": null
     },
     {
@@ -17786,6 +17804,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T409 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D312",
+      "node": "P5-N010",
+      "question": "Criterion 3 (the cost hook measures a task taken \"assistant\" from its claim, D229) requires changing plugin/scripts/lib/task-cost.ts and plugin/scripts/task_cost_hook.ts, whose canonical source is in majodali/project-orchestrator (RU-012), not this node's claimed repository, and it can only be verified once this change is deployed. Who carries it, and when?",
+      "options": [
+        "A second execute task on this node, in majodali/project-orchestrator, bundled with the post-deploy round that also does criterion 5 and C3's-pattern pin bump (D240)",
+        "A separate node under P2 or P5, raised now",
+        "Folded into C3's own pin-bump round instead, since that round already touches majodali/project-orchestrator"
+      ],
+      "default": "A second execute task on this node, in majodali/project-orchestrator, bundled with the post-deploy round that also does criteria 5 and 6",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T418 at close.",
       "standing": false,
       "source": null
     }

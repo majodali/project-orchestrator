@@ -27,6 +27,7 @@ Open decisions:
 - D309 on Sequence mode (P3-N005): docs/plans/p3-n005-sequence-mode.md and docs/specs/p3-n005-sequence-mode.md both read "Status: active", and their K-007 contract says the specification goes "closed → Backlog entry" when the node reaches done. No task edits them at this close and the reviewer edits no file. Who sets the status lines? Default: A: a follow-up task sets both status lines when it next touches the line P3 documents
 - D310 on The merge watch and the report (P2-N118) [majodali/project-orchestrator-service]: Criteria 2 and 4 mandate a new per-merge journal commit and a new read round trip beside the fire check. That unavoidably changes the exact commit/round-trip counts three existing tests assert (test/loop.test.ts, test/loopFixes.test.ts, test/viewActionLatency.test.ts), and parseJournal's empty-journal shape in test/fireLedger.test.ts gained two new empty-array fields. Four existing tests changed (counts and shape updated; no assertion weakened), which criterion 20's literal text ('no existing test is changed beyond being added to') forbids without the plan naming it by name. Accept these four as a necessary, non-weakening consequence of criteria 2 and 4, or hold for a redesign that avoids touching them? Default: A: accept the four updates as necessary and non-weakening; read criterion 20 as barring weakened tests, not any byte-diff.
 - D311 on Bounded size of the service's answers (P2-N081): D266 ratified a reading of criterion 14 (plan_read with detail: true never carries a note, so only `node` can show a long note in full) and said criterion 14's wording would be corrected in the specification "when C2 next edits it". C2 (P2-N104) did all its work in majodali/project-orchestrator-service and never touched docs/specs/p2-n081-bounded-answers.md, so criterion 14 still reads "a test shows a long note answered in full through both" at main, which contradicts the ratified reading. Correct the wording, or leave it? Default: A: leave it. D266 is on the node and records the ratified reading; the specification is a closed record once P2-N081 is done, and no rework follows from this verdict.
+- D312 on The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service]: Criterion 3 (the cost hook measures a task taken "assistant" from its claim, D229) requires changing plugin/scripts/lib/task-cost.ts and plugin/scripts/task_cost_hook.ts, whose canonical source is in majodali/project-orchestrator (RU-012), not this node's claimed repository, and it can only be verified once this change is deployed. Who carries it, and when? Default: A second execute task on this node, in majodali/project-orchestrator, bundled with the post-deploy round that also does criteria 5 and 6
 
 Gated nodes:
 
@@ -51,7 +52,6 @@ Gated nodes:
 
 - Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service] [executing] — T416
 - Verification of The selected node's dependencies in the tree (P5-N027) [majodali/project-orchestrator-service] [specified] — T419
-- The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [executing] — T418
 
 ## In progress, children carry the work
 
@@ -59,6 +59,7 @@ Gated nodes:
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The selected node's dependencies in the tree (P5-N023) [majodali/project-orchestrator-service] [verifying]
 - The attached assistant's part in the process (P5-N005) [broken-down]
+- The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -207,9 +208,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The process pages and both CLAUDE.md files say who takes a task in each of the three ways, what is the same in all three, and what an attached assistant may not do on its own judgement.
     after P5-N006, P2-N050 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C4 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C4. The three ways a task is taken". Waits on P2-N050 by D228, which keeps the rewrite of CLAUDE.md's "Delegated tasks" with P2-N050: this child writes its rule in place of that section as P2-N050 leaves it, and does not re-do it. Names the three by D231's words - a task run by the service, a task worked by the assistant, a task delegated by the assistant - and never as way A, B or C. It also changes CLAUDE.md in majodali/project-orchestrator-service, within approved scope by RU-016; a second task on this node carries that pull request, since a task records one.
-  - **The way a task was taken on its record** (P5-N010, executing) [majodali/project-orchestrator-service]
+  - **The way a task was taken on its record** (P5-N010, verifying) [majodali/project-orchestrator-service]
     Every task opened after the change records which of the three ways took it, and its cost is measured over the window D229 sets, so the cost of the three ways can be compared from the record.
-    after P5-N008 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
+    after P5-N008 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md) · 1 open decision
     Note: C5 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C5. The way a task was taken on its record". Adds one field, taken: "service", "assistant" or "delegated", set at task_open. The gap, measured at commit e13e335: 212 of 317 tasks have a task_open journal entry carrying 154 distinct session strings, including a literal "null", and none of them is a fired session's cse_ identifier, so nothing joins a fired session to the task it opened. The cost window follows D229: from the claim for a task worked by the assistant, the window of 2026-11-16 for every other. P5-N003's X7 adds the session that ran a task to the same record; C5 adds taken and nothing else, and whichever runs second rebases.
   - **The W-008 amendment proposal** (P5-N011, done 2026-12-01)
     A proposal is ready for the owner to carry that asks the methodology to let a report drop the parts the reader's own surface already shows, in the delivery form this project uses.
