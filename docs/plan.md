@@ -32,6 +32,7 @@ Open decisions:
 - D255 on Determination on W-001 sequence mode (P3-N016): The one ratified sequence (2026-11-04 to 2026-11-08) was never read by the two independent sessions P3-N015 planned in its criteria C7 and A5, because P3-N015 was removed before they ran. The agreement figures that exist (212 verdict rows, 95 of 95 where input existed) are over past task results, not over the run. How is that absence handled? Default: A: the determination records it as a limit and argues from child A's agreement plus the service's own operating record, which the plan assumes
 - D256 on Determination on W-001 sequence mode (P3-N016): RU-005 (standing) gates a proposal-class node at verifying. Under the task loop the reviewer's closed close marks a node done and the service merges; the owner's own actions are accept-review in the view and the hand-carry (RU-002). Where does RU-005's gate fall for this node? Default: A: the reviewer verifies, and the owner's gate is the carry, asked at close
 - D257 on The W-008 amendment proposal (P5-N011): RU-005 (standing) gates a proposal-class node at verifying, and P5-N011's note and the proposal's own "The ask" section both say the owner approves the proposal for carrying at a hold this node offers at verifying. Under the task loop a reviewer's `closed` close marks the node done and the service merges, with no such hold. Where does RU-005's gate fall for P5-N011? This is the same question D256 asks for P3-N016, which is still open. Default: A: the reviewer verifies, and the owner's gate is the carry, asked at close. This is D256's own default, and the merge of PR #127 lands the proposal as a draft that nothing carries upstream. If nobody answers, the node is already done and the owner's gate is the carry.
+- D258 on The three ways a task is taken (P5-N009): P2-N050 is done, but its service-repository half never reached majodali/project-orchestrator-service: branch t332-p2-n050-retire-delegation (e2e9757) is not an ancestor of that repository's main, and P2-N050's three closes record only majodali/project-orchestrator#121, so its criterion 7 (one pull request in each repository) and the service-repo halves of its criteria 1 and 3 are unmet there. P5-N009's #78 now supplies that text. What becomes of t332? Default: Leave t332 unmerged and let #78 carry the text: #78 contains both P2-N050's fired-session rule and the three-ways rule, so nothing is lost, and merging t332 after #78 would conflict. Nothing further happens from this session either way.
 
 Gated nodes:
 
@@ -56,14 +57,13 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The three ways a task is taken (P5-N015) [specified] — T361
+None.
 
 ## In progress, children carry the work
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - The open decisions on demand (P5-N007) [majodali/project-orchestrator-service] [verifying]
-- The three ways a task is taken (P5-N009) [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Sequence mode (P3-N005) [broken-down]
@@ -173,13 +173,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A decision records who answered it and, when a session closed it on the owner's words, those words as given, and the view shows both.
     after P5-N007 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C3 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C3. The answerer and the owner's words on a decision". Adds two fields to the decision record: answeredBy ("view" or the closing session's string) and ownerWords (the owner's words verbatim when a session closed it on them). The gap, measured at commit e13e335: no field says who answered, and of 21 decisions closed in the attached assistant session 12 are neither the default nor any option as written, so a reader of the state file alone cannot tell the owner's answer from a session's reading of one. Criterion 6 also bumps this repository's project-orchestrator-service pin, which ask A6 puts to the owner.
-  - **The three ways a task is taken** (P5-N009, verifying)
+  - **The three ways a task is taken** (P5-N009, done 2026-12-01)
     The process pages and both CLAUDE.md files say who takes a task in each of the three ways, what is the same in all three, and what an attached assistant may not do on its own judgement.
-    after P5-N006, P2-N050 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
+    after P5-N006, P2-N050 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md) · 1 open decision
     Note: C4 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C4. The three ways a task is taken". Waits on P2-N050 by D228, which keeps the rewrite of CLAUDE.md's "Delegated tasks" with P2-N050: this child writes its rule in place of that section as P2-N050 leaves it, and does not re-do it. Names the three by D231's words - a task run by the service, a task worked by the assistant, a task delegated by the assistant - and never as way A, B or C. It also changes CLAUDE.md in majodali/project-orchestrator-service, within approved scope by RU-016; a second task on this node carries that pull request, since a task records one.
-    - check: **Verification of The three ways a task is taken** (P5-N015, specified)
-      P5-N009 is verified against its outcome.
-      [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
   - **The way a task was taken on its record** (P5-N010, specified) [majodali/project-orchestrator-service]
     Every task opened after the change records which of the three ways took it, and its cost is measured over the window D229 sets, so the cost of the three ways can be compared from the record.
     after P5-N008 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)

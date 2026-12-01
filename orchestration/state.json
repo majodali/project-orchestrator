@@ -461,7 +461,7 @@
       "kind": "work",
       "title": "The three ways a task is taken",
       "outcome": "The process pages and both CLAUDE.md files say who takes a task in each of the three ways, what is the same in all three, and what an attached assistant may not do on its own judgement.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N005",
       "repository": null,
       "after": [
@@ -474,7 +474,7 @@
         "plan": "docs/plans/p5-n005-attached-assistant.md",
         "spec": "docs/specs/p5-n005-attached-assistant.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "C4 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C4. The three ways a task is taken\". Waits on P2-N050 by D228, which keeps the rewrite of CLAUDE.md's \"Delegated tasks\" with P2-N050: this child writes its rule in place of that section as P2-N050 leaves it, and does not re-do it. Names the three by D231's words - a task run by the service, a task worked by the assistant, a task delegated by the assistant - and never as way A, B or C. It also changes CLAUDE.md in majodali/project-orchestrator-service, within approved scope by RU-016; a second task on this node carries that pull request, since a task records one."
     },
     {
@@ -482,7 +482,7 @@
       "kind": "check",
       "title": "Verification of The three ways a task is taken",
       "outcome": "P5-N009 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N009",
       "repository": null,
       "after": [],
@@ -492,7 +492,7 @@
         "plan": "docs/plans/p5-n005-attached-assistant.md",
         "spec": "docs/specs/p5-n005-attached-assistant.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -11125,7 +11125,7 @@
       "id": "T361",
       "node": "P5-N015",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -11133,11 +11133,11 @@
         "out": null
       },
       "opened": "2026-12-01T04:14:55Z",
-      "closed": null,
+      "closed": "2026-12-01T04:20:12Z",
       "base": "3d5a95a0ccc40d5973a503713704a64a7240b9fc",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N009 \"The three ways a task is taken\" against its six criteria: the pull requests at their heads, their checks, and the files as they stand in both repositories.",
+      "summary": "All six criteria met. #128 (eba2106, CI green): how-we-work.md 199->200 and task-loop.md 300 name the three ways by D231's words, the five shared things and the six reservations; CLAUDE.md 145->148. #78 (a2b8c5a, four checks green, recorded on T360): service CLAUDE.md 134->144, same rule. No service-owned file touched.",
       "notes": null
     }
   ],
@@ -14656,6 +14656,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T358 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D258",
+      "node": "P5-N009",
+      "question": "P2-N050 is done, but its service-repository half never reached majodali/project-orchestrator-service: branch t332-p2-n050-retire-delegation (e2e9757) is not an ancestor of that repository's main, and P2-N050's three closes record only majodali/project-orchestrator#121, so its criterion 7 (one pull request in each repository) and the service-repo halves of its criteria 1 and 3 are unmet there. P5-N009's #78 now supplies that text. What becomes of t332?",
+      "options": [
+        "Leave t332 unmerged and let #78 carry the text; delete the stale branch",
+        "Re-open P2-N050 for the repository it missed",
+        "Record the gap on P2-N046 and leave both as they are"
+      ],
+      "default": "Leave t332 unmerged and let #78 carry the text: #78 contains both P2-N050's fired-session rule and the three-ways rule, so nothing is lost, and merging t332 after #78 would conflict. Nothing further happens from this session either way.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T361 at close.",
       "standing": false,
       "source": null
     }
