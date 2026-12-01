@@ -54,13 +54,13 @@ Gated nodes:
 ## In flight
 
 - Verification of Statuses on the nodes in place of the lists (P5-N029) [majodali/project-orchestrator-service] [specified] — T422
-- The selected node's dependencies in the tree (P5-N023) [majodali/project-orchestrator-service] [verifying] — T421
 
 ## In progress, children carry the work
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service] [verifying]
+- The selected node's dependencies in the tree (P5-N023) [majodali/project-orchestrator-service] [verifying]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -97,7 +97,6 @@ Gated nodes:
 
 ## Blocked
 
-- Verification of The selected node's dependencies in the tree (P5-N027) [majodali/project-orchestrator-service] [specified] — T419: Criterion "a test over a named subtree" not met: test/viewDependencyHighlight.test.ts asserts only the server-rendered data-after. Deleting highlightDependencies and clearDependencyHighlight leaves all 541 tests passing, so nothing tests the reachability, the two colours or the clearing. The highlighting itself works in Chromium. Rework owes a test that fails when the highlighting is absent.
 - Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service] [specified] — T420: Criteria 1, 2 met at #89 head 226eba2: taken on the record, written only at task_open; the fired/fired-session default and the refusal; five checks green, build, lint, format, 547 tests reproduced. Criterion 4 half met, no cost-window test. Criteria 3, 5, 6 not met: hook still measures every task from 2026-11-16, no measurement recorded, pin still cc4b592.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
@@ -188,8 +187,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Selecting a node highlights what it requires and what requires it in two colours, transitive ones lighter.
     after P5-N017
     Note: X6 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-    - check: **Verification of The selected node's dependencies in the tree** (P5-N027, specified, blocked: T419: Criterion "a test over a named subtree" not met: test/viewDependencyHighlight.test.ts asserts only the server-rendered data-after. Deleting highlightDependencies and clearDependencyHighlight leaves all 541 tests passing, so nothing tests the reachability, the two colours or the clearing. The highlighting itself works in Chromium. Rework owes a test that fails when the highlighting is absent.) [majodali/project-orchestrator-service]
-      P5-N023 is verified against its outcome.
   - **The session on the task** (P5-N024, done 2026-12-01) [majodali/project-orchestrator-service]
     A task records the session that ran it, and the panel and the task page show it, linked when it names a Claude session.
     2 open decisions
