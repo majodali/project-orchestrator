@@ -14359,9 +14359,9 @@
         "B: leave the prompt; a break down stays claimed by hand or by a delegated session"
       ],
       "default": "A: the owner edits the stored prompt to take a `break down` candidate like the other two, once C1 is deployed",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T330 at close.",
+      "chosen": "A: the owner edits the stored prompt to take a `break down` candidate like the other two, once C1 is deployed",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended this option.",
       "standing": false,
       "source": null
     },
