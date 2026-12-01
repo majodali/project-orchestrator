@@ -13385,9 +13385,9 @@
         "No: raise X5's priority, or lengthen POLL_MS as an interim, which trades the cost against the five-second freshness P5-N002 just delivered."
       ],
       "default": "Yes: X1 to X4 do not need X5, and the poll's cost is the accepted interim under D220.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T328 at close.",
+      "chosen": "Acceptable for now, and X5 is to be planned sooner. The owner: \"The risk on Github polling is acceptable, since I'm only using one tab. But polling is a bad architecture, so we should plan to change it sooner rather than later.\"",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, before this decision was put to them. Recorded on P2-N025 and on P5-N003. X5 waits on P2-N025, which waits on P4-N008; whether P2-N025's planning starts now is asked of the owner separately.",
       "standing": false,
       "source": null
     }
