@@ -12073,6 +12073,25 @@
       "pr": null,
       "summary": "Plan P2-N116: what the service reads from the preview on a reviewer's behalf, how it is carried in the verify claim's answer, where the token stays, what the reviewer's page then says, and what stays impossible.",
       "notes": null
+    },
+    {
+      "id": "T391",
+      "node": "P3-N016",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T18:55:21Z",
+      "closed": null,
+      "base": "1b314383e7d3dd951056c0f5049a8d46c9af1110",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: fix criterion 11 (IR CK-02/CK-03 checks) and criterion 12 (W-008 methodology-vocabulary link) named by T383's failed verification.",
+      "notes": null
     }
   ],
   "decisions": [

@@ -38,7 +38,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
-- Determination on W-001 sequence mode (P3-N016) [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 - The node a fired session is offered (P2-N113) [planned]
 - Report of a failed deploy after the service's own merge (P2-N080) [specified]
@@ -46,6 +45,7 @@ Gated nodes:
 
 ## In flight
 
+- Determination on W-001 sequence mode (P3-N016) [verifying] — T391
 - What a reviewer needs from the preview, answered by the service (P2-N116) [identified] — T390
 
 ## In progress, children carry the work
