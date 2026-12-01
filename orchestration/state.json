@@ -12447,6 +12447,25 @@
       "pr": null,
       "summary": "Build the node detail panel beside the tree in the view: sections led by owner-facing needs, criteria in their own section, note folded shut by default.",
       "notes": null
+    },
+    {
+      "id": "T400",
+      "node": "P2-N109",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T19:03:34Z",
+      "closed": null,
+      "base": "657a0d5c215ccf37ebe5dbed0501695674b594e4",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N104, The claim's envelope, against its criteria in the P2-N081 plan and specification, at the head of its pull request, including the rework for criterion 9 and the missing checks of D279.",
+      "notes": null
     }
   ],
   "decisions": [
