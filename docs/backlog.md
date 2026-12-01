@@ -164,3 +164,4 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The claim's envelope** (P2-N104) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, ready, starts automatically. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [ ] **The task loop page's account of a claim** (P2-N106) — When: after P2-N104. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [ ] **Format check in the service repository's pull-request checks** (P2-N115) [majodali/project-orchestrator-service] — When: not dated. Status: specified, ready, starts automatically. Pointer: `orchestration/state.json`.
+- [ ] **What a reviewer needs from the preview, answered by the service** (P2-N116) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
