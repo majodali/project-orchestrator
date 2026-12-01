@@ -18641,9 +18641,11 @@
         "Wait for the review step to require the GitHub checks to go green before accepting"
       ],
       "default": "Treat the local results as sufficient for the review step; ask an admin to re-run or confirm the checks from the PR page before the merge.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T424 at close.",
+      "chosen": "Neither option: the checks did not start because majodali/project-orchestrator-service#90 conflicts with main, and GitHub runs no checks on a pull request it cannot merge. The verification closes blocked on the conflict and the rework merges main and resolves it; recorded on P5-N019's note.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, accepting the session's recommendation, and the session closed the decision on their words.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks as recommended. Add the node.",
       "standing": false,
       "source": null
     },
