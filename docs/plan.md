@@ -45,6 +45,7 @@ Gated nodes:
 
 - An action answered by a fragment (P5-N021) [majodali/project-orchestrator-service] [executing] — T449
 - Verification of The service's answer to a fired session (P2-N132) [majodali/project-orchestrator-service] [specified] — T454
+- Verification of The merge watch and the report (P2-N140) [majodali/project-orchestrator-service] [specified] — T455
 
 ## In progress, children carry the work
 
@@ -718,6 +719,8 @@ Documents: [plan](plans/orchestration-service.md).
   - **The merge watch and the report** (P2-N118, verifying) [majodali/project-orchestrator-service]
     Every merge the service makes is watched, and a failed check on the merged commit opens one decision for the owner on the node that merge completed.
     Note: C1 of P2-N080. Its criteria are the twenty under "C1 — the merge watch and the report" in docs/specs/p2-n080-deploy-report.md, with that document's findings F5 to F9, the three numbers it fixes (the grace, the verdict bound, the read cap) and its sections "Where the code goes", "The journal lines" and "The decision the owner sees". Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
+    - check: **Verification of The merge watch and the report** (P2-N140, specified) [majodali/project-orchestrator-service]
+      P2-N118 is verified against its outcome.
   - **The failed merge in the view** (P2-N119, specified) [majodali/project-orchestrator-service]
     The view's landing page and the node's own page name each failed merge watch still open, with the commit, the failing checks and the node.
     after P2-N118
