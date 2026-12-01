@@ -14897,6 +14897,26 @@
       "pr": null,
       "summary": "Rework after D310: apply the four test updates (loop.test.ts, loopFixes.test.ts, viewActionLatency.test.ts, fireLedger.test.ts) per the owner's accepted reading of criterion 20, finishing P2-N080 C1 on PR #87.",
       "notes": null
+    },
+    {
+      "id": "T454",
+      "node": "P2-N132",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mr9gFkp57wzVHndhkT",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T23:15:56Z",
+      "closed": null,
+      "base": "30f287bfdfdbdfebef86e91fb8c5b2134127ba49",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N122, the service's answer to a fired session, against its criteria in docs/plans/p2-n113-fired-session-node.md, after T443's blocked verification and D325's narrowing of criterion 13.",
+      "notes": null
     }
   ],
   "decisions": [
