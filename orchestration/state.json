@@ -11035,6 +11035,25 @@
       "pr": null,
       "summary": "Rework of T354: fix criterion 3 (name the rule for each shared thing) in how-we-work.md / task-loop.md, and criterion 5's remaining CLAUDE.md gap in the service repository, on PR #128.",
       "notes": null
+    },
+    {
+      "id": "T357",
+      "node": "P5-N011",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T04:00:16Z",
+      "closed": null,
+      "base": "ac0ac6bb50982e6bf7d1aeff70819ca980e90228",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework T355: re-wrap the Rationale \"current\" quote and its replacement in docs/proposals/w008-surface-exemption.md to match upstream 4c7b1dd's exact line breaks, byte-exact as the label claims.",
+      "notes": null
     }
   ],
   "decisions": [
