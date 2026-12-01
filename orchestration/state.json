@@ -15994,9 +15994,9 @@
         "C: a node of its own"
       ],
       "default": "A: one sentence in docs/process/state-model.md, added to P2-N112's criterion 15. The page is being amended for that same field in the same task, and the rule cost this task a redesign to discover.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T380 at close.",
+      "chosen": "A: one sentence in docs/process/state-model.md, added to P2-N112's criterion 15",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended this option.",
       "standing": false,
       "source": null
     },
