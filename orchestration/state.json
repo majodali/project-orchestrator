@@ -2926,10 +2926,7 @@
       "parent": "P2-N050",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T335: Criterion 3 not met. Four live places still carry the retired rule: docs/process/task-loop.md:250-253 (also linking the removed how-we-work.md#delegating-a-task anchor), README.md:58-62, docs/vocabulary.md:79 (same dead anchor), and plugin/scripts/lib/session-brief.ts:99, which puts it in every session's start context. Criteria 1, 2, 4-7 met."
-      },
+      "hold": null,
       "start": "auto",
       "docs": {
         "plan": null,
@@ -10538,7 +10535,7 @@
       "id": "T338",
       "node": "P2-N050",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": "claude-sonnet-5",
       "tokens": {
@@ -10546,11 +10543,11 @@
         "out": null
       },
       "opened": "2026-12-01T02:54:47Z",
-      "closed": null,
+      "closed": "2026-12-01T03:01:56Z",
       "base": "d15625bdc958c0603718477d87d62aea7f599043",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework P2-N050 per the failed verification: fix whatever criteria the review found unmet in PR #121.",
+      "ref": "def469ed8cb847d756a3a6e350b309a93b83bc33",
+      "pr": "majodali/project-orchestrator#121",
+      "summary": "Fixed criterion 3's four leftover places (T335): task-loop.md and README.md's dead #delegating-a-task link and wording, vocabulary.md's dead anchor, and session-brief.ts's every-session delegation text, now restricted to the orchestrator's brief; its test updated to match. check, test, lint, format and sync_agents --check all pass; PR #121 clean.",
       "notes": null
     },
     {
