@@ -13545,6 +13545,26 @@
       "pr": null,
       "summary": "Verify P5-N019 (Statuses on the nodes in place of the lists) against its criteria and outcome, at the pull request's head.",
       "notes": null
+    },
+    {
+      "id": "T423",
+      "node": "P5-N027",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MufjrR93HSoo3pDpKJ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T20:19:34Z",
+      "closed": null,
+      "base": "a33763fba792b689a8de3a7f2c3eef0c308f63d3",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N023 (the selected node's dependencies in the tree) against its criteria, after the rework that followed T419's failed verification over the missing test.",
+      "notes": null
     }
   ],
   "decisions": [

@@ -54,6 +54,7 @@ Gated nodes:
 ## In flight
 
 - Verification of Statuses on the nodes in place of the lists (P5-N029) [majodali/project-orchestrator-service] [specified] — T422
+- Verification of The selected node's dependencies in the tree (P5-N027) [majodali/project-orchestrator-service] [specified] — T423
 
 ## In progress, children carry the work
 
@@ -187,6 +188,8 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Selecting a node highlights what it requires and what requires it in two colours, transitive ones lighter.
     after P5-N017
     Note: X6 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
+    - check: **Verification of The selected node's dependencies in the tree** (P5-N027, specified) [majodali/project-orchestrator-service]
+      P5-N023 is verified against its outcome.
   - **The session on the task** (P5-N024, done 2026-12-01) [majodali/project-orchestrator-service]
     A task records the session that ran it, and the panel and the task page show it, linked when it names a Claude session.
     2 open decisions
