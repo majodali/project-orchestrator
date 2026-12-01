@@ -162,7 +162,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N118 [executing] The merge watch and the report
     - P2-N119 [specified] The failed merge in the view
     - P2-N120 [specified] The rule for a failed check after a merge
-  - P2-N081 [verifying] Bounded size of the service's answers — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
+  - P2-N081 [done] Bounded size of the service's answers — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
     - P2-N103 [done] The node index and the answer budgets — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
     - P2-N104 [done] The claim's envelope — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
     - P2-N105 [done] The bounded write answer — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md

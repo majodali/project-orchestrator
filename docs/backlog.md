@@ -116,6 +116,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Verification against a preview in the process pages** (P2-N075) — When: 2026-11-29. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Three faults of the first automatic preview dispatch** (P2-N099) [majodali/project-orchestrator-service] — When: 2026-11-29. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Readable long text on the view's node page** (P2-N077) [majodali/project-orchestrator-service] — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
+- [x] **Bounded size of the service's answers** (P2-N081) — When: 2026-12-01. Status: done. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [x] **The node index and the answer budgets** (P2-N103) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [x] **The claim's envelope** (P2-N104) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [x] **The bounded write answer** (P2-N105) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
@@ -176,5 +177,4 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The merge watch and the report** (P2-N118) [majodali/project-orchestrator-service] — When: not dated. Status: executing, ready, starts automatically. Pointer: `orchestration/state.json`.
 - [ ] **The failed merge in the view** (P2-N119) [majodali/project-orchestrator-service] — When: after P2-N118. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **The rule for a failed check after a merge** (P2-N120) — When: after P2-N118. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
-- [ ] **Bounded size of the service's answers** (P2-N081) — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [ ] **What a reviewer needs from the preview, answered by the service** (P2-N116) — When: not dated. Status: planned, ready, starts automatically. Pointer: [plan](plans/p2-n116-preview-read-by-service.md).
