@@ -15512,9 +15512,9 @@
         "Prove it only by hand against preprod and by a test over deploy.yml's step order, leaving criterion 5 half met"
       ],
       "default": "One deliberate pull request that reddens a Deploy run on main, with its revert behind it",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T363 at close.",
+      "chosen": "One deliberate pull request that reddens a Deploy run on main, with its revert behind it",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default. The owner: \"The quiet moment for D264 is now.\" The deliberate red Deploy run and its revert may be made as soon as the child that carries the deploy's write check reaches it.",
       "standing": false,
       "source": null
     },
