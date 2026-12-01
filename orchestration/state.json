@@ -349,7 +349,7 @@
       "kind": "work",
       "title": "The node panel beside the tree",
       "outcome": "Selecting a node opens its detail beside the tree, in sections led by what the node needs from the owner, with its criteria in their own section and its note folded shut.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -12427,6 +12427,25 @@
       "ref": null,
       "pr": null,
       "summary": "Break P5-N003 down into the seven changes of its specification's path, each pointed at its row, entered by the attached assistant at the owner's word.",
+      "notes": null
+    },
+    {
+      "id": "T399",
+      "node": "P5-N017",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T19:03:23Z",
+      "closed": null,
+      "base": "64fcfa14e1783102f6bf91dde60efa2271355358",
+      "ref": null,
+      "pr": null,
+      "summary": "Build the node detail panel beside the tree in the view: sections led by owner-facing needs, criteria in their own section, note folded shut by default.",
       "notes": null
     }
   ],
