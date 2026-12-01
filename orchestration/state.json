@@ -19708,9 +19708,11 @@
         "Let P2-N133's rework fix test/browserChecksWorkflow.test.ts inside #95, as a named exception to the node's plan"
       ],
       "default": "Fix test/browserChecksWorkflow.test.ts's expected list under its own node on main first; P2-N139 then verifies P2-N133 again and passes",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T452 at close.",
+      "chosen": "Resolved without any of the three: main no longer fails that test. The attached assistant ran test/browserChecksWorkflow.test.ts on majodali/project-orchestrator-service main at 505d70e on 2026-12-01 and nine of nine passed; a later merge had corrected the list. #95 takes main in and P2-N139 verifies P2-N133 again.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session's finding, which the owner accepted.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Test it; add the node; all others as recommended",
       "standing": false,
       "source": null
     },
