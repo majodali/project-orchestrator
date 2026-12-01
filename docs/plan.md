@@ -39,7 +39,6 @@ Gated nodes:
 - Session, duration and criteria on pages (P2-N039) [majodali/project-orchestrator-service]: start needs the owner's approval
 - Feedback in place and the node panel (P2-N040) [majodali/project-orchestrator-service]: start needs the owner's approval
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
-- What a reviewer needs from the preview, answered by the service (P2-N116): start needs the owner's approval
 
 ## Ready, starting automatically when the loop runs
 
@@ -49,6 +48,7 @@ Gated nodes:
 - The node a fired session is offered (P2-N113) [planned]
 - Report of a failed deploy after the service's own merge (P2-N080) [specified]
 - The claim's envelope (P2-N104) [majodali/project-orchestrator-service] [verifying]
+- What a reviewer needs from the preview, answered by the service (P2-N116) [identified]
 
 ## In flight
 
