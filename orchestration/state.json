@@ -14300,6 +14300,26 @@
       "pr": null,
       "summary": "Verify P5-N019 (Statuses on the nodes in place of the lists) against its criteria and outcome, at PR #90's head, including the merge-conflict failure T426 recorded.",
       "notes": null
+    },
+    {
+      "id": "T439",
+      "node": "P5-N032",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuVJYZxeB84XQheotL",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T22:16:17Z",
+      "closed": null,
+      "base": "75c72cd3954b22b4d1c5bc37015b847841574a98",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N031 (The view's browser checks in the pull-request checks) against each of its criteria and its outcome, at the pull request's head.",
+      "notes": null
     }
   ],
   "decisions": [
