@@ -15530,6 +15530,26 @@
       "pr": null,
       "summary": "Verify P5-N037 (the marks for what needs the owner kept current without a reload) against its outcome and criteria, at the commit the fired brief names.",
       "notes": null
+    },
+    {
+      "id": "T475",
+      "node": "P5-N036",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqRqaN2Km3uy1E3TVm",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T23:58:47Z",
+      "closed": null,
+      "base": "55a201b9cd8d41dc05c74bf422874e3f300e6695",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of P5-N036: rebase PR #99 onto main dropping the conflicting test edit, get checks running at head, and record the panel's GitHub reads against the view's present-cost count.",
+      "notes": null
     }
   ],
   "decisions": [

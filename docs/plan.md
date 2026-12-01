@@ -36,13 +36,13 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- A pull request's check state in the node panel (P5-N036) [majodali/project-orchestrator-service] [verifying]
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - Watches for the attached assistant and a triager for general events (P5-N033) [specified]
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
+- A pull request's check state in the node panel (P5-N036) [majodali/project-orchestrator-service] [verifying] — T475
 - Verification of The marks for what needs the owner kept current without a reload (P5-N042) [majodali/project-orchestrator-service] [specified] — T474
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459
 
