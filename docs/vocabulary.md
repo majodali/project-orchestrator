@@ -128,16 +128,16 @@ or strike them.
 | <a id="def-the-verdict-bound"></a>the verdict bound | The 60 minutes after a merge at which an unfinished merge watch closes anyway, reported if it was still running. | [the specification of P2-N080](specs/p2-n080-deploy-report.md), The three numbers |
 | <a id="def-the-read-cap"></a>the read cap | The 10 open merge watches one check reads, oldest merge first. | [the specification of P2-N080](specs/p2-n080-deploy-report.md), The three numbers |
 
-## Proposed 2026-12-01, the attached assistant
+## Ratified 2026-12-01, the attached assistant
 
 Introduced by [the plan of P5-N005](plans/p5-n005-attached-assistant.md),
-T329 on node P5-N005; the plan's ask A5 asks the owner to ratify or
-strike them.
+T329 on node P5-N005; ratified by the owner as D231, 2026-12-01, which
+struck *way A*, *way B* and *way C* (moved to the
+[retired terms](archive/vocabulary-retired.md)).
 
-| Term | Meaning | Proposed in |
+| Term | Meaning | Ratified in |
 |---|---|---|
-| <a id="def-attached-assistant"></a>attached assistant | The assistant session a person works in alongside a project, which talks to the owner, raises and closes decisions on their words, and may take a task itself or delegate one. | [the plan of P5-N005](plans/p5-n005-attached-assistant.md), Terms introduced |
-| <a id="def-way-a-b-c"></a>way A, way B, way C | The three ways a task is taken: fired by the service, taken by the attached assistant, or delegated by it to an agent session it starts. | [the plan of P5-N005](plans/p5-n005-attached-assistant.md), §3 |
+| <a id="def-attached-assistant"></a>attached assistant | The assistant session a person works in alongside a project, which talks to the owner, raises and closes decisions on their words, and may take a task itself or delegate one. | [the plan of P5-N005](plans/p5-n005-attached-assistant.md), Terms introduced; D231 |
 
 ## Proposed 2026-12-01, the state the service holds
 

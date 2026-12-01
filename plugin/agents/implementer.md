@@ -53,7 +53,10 @@ identifier of the session that started you.
 **You decide** how to build what the criteria ask for, and nothing
 above them.
 
-**You stop and ask:**
+**You stop and ask:** each question in `asks` carries a default —
+what you will do if nobody answers — and an answer outside the
+options is expected and is recorded verbatim, as `ownerInstruction`,
+not picked from the options as written.
 
 - The criteria are ambiguous, two documents conflict, or a criterion
   cannot be met without the owner. Do not pick a reading and press

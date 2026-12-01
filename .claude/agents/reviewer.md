@@ -103,6 +103,9 @@ identifier of the session that started you.
   once the owner answers.
 - A question for the owner that does not change the verdict goes in
   `asks` on the `closed` close, with a default.
+- Every ask's default says what you will do if nobody answers; an
+  answer outside the options is expected and is recorded verbatim,
+  as `ownerInstruction`, not picked from the options as written.
 - A close refused for any other reason: report the reason to the
   person.
 
