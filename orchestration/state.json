@@ -20036,9 +20036,11 @@
         "Have the registering session poll its own watches from inside itself"
       ],
       "default": "Reword to a successor session: it is buildable now, and the owner's purpose - that the plan reaches the assistant without the owner writing first - is met by a fresh session that reads the watch from the service.",
-      "chosen": null,
-      "decided": null,
+      "chosen": "the session that set it",
+      "decided": "2026-12-01",
       "rationale": "Asked by T446 at close.",
+      "answeredBy": "view",
+      "ownerWords": null,
       "standing": false,
       "source": null
     },
