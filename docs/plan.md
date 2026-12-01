@@ -28,6 +28,9 @@ Open decisions:
 - D277 on Determination on W-001 sequence mode (P3-N016): Criterion 11's IR check: mtool is unavailable in this session (same gap the specification recorded, D069 on P4-N024). The determination's IR was checked by hand against the methodology's IR specification instead of a tool run. Ratify this as meeting criterion 11, or hold the proposal until mtool can run it. Default: Ratify the hand-checked IR as meeting criterion 11
 - D278 on Determination on W-001 sequence mode (P3-N016): Carry the proposal docs/proposals/w-001-sequence-mode-orchestrated.{ir.md,md} to majodali/methodology now (queued behind P3-N012's catalogue proposal and the 2026-11-17 batch, per D254/D214), or hold it? Default: Carry it now, queued as D254 directs
 - D279 on The claim's envelope (P2-N104) [majodali/project-orchestrator-service]: PR #81's GitHub Actions Checks workflow never fired for commit 271bbd2 (confirmed via the check-suites API: no github-actions check-suite exists for it at all, 30+ minutes after push, while sibling branches triggered one within seconds in the same window). How should this be resolved? Default: A
+- D280 on The node a fired session is offered (P2-N113): P2-N113's own `repository` stays clear and two children carry the repositories — one in majodali/project-orchestrator-service for criteria 1 to 13, one in this repository for 14 to 19 — instead of this node carrying the service repository as its note and P2-N071's specification both say. The work falls in both repositories, and D156 on P2-N065 put `repository` into `scopeOf`, so a node's own plan task cannot set its own repository without `task_close` seeing a changed scope and holding the node. Ratify the split? Default: A: ratify — the node keeps its repository clear and its two children carry theirs, set at node_add. It is the shape P2-N071 itself used, and it needs no write that the scope check would refuse.
+- D281 on The node a fired session is offered (P2-N113): Where is the general rule recorded, that a node's own planning task cannot set its own `repository` because D156 put the field into `scopeOf`? P2-N112 (C2 of P2-N071) already amends docs/process/state-model.md for the `repository` field, so adding it there changes that node's approved criteria, which is yours. Default: A: one sentence in docs/process/state-model.md, added to P2-N112's criterion 15. The page is being amended for that same field in the same task, and the rule cost this task a redesign to discover.
+- D282 on The node a fired session is offered (P2-N113): Ratify or strike the three terms this plan introduces: `firedFor` (the field `task_next` answers, naming the node and step the calling session was fired for and whether it is still on offer), *session body* (the text after the last underscore in a session identifier, by which the service matches a caller to a fire it recorded), and *answered fire* (a fire the journal ties to a session that went on to open a task, so it is not a bare attempt). Default: A: ratify all three. Each names a thing the design needs a name for, and none collides with the vocabulary as it stands.
 
 Gated nodes:
 
@@ -44,6 +47,7 @@ Gated nodes:
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
+- The node a fired session is offered (P2-N113) [planned]
 - Report of a failed deploy after the service's own merge (P2-N080) [specified]
 - The claim's envelope (P2-N104) [majodali/project-orchestrator-service] [verifying]
 
@@ -51,7 +55,6 @@ Gated nodes:
 
 - Verification of The answerer and the owner's words on a decision (P5-N016) [majodali/project-orchestrator-service] [specified] — T382
 - Verification of Determination on W-001 sequence mode (P3-N031) [specified] — T383
-- The node a fired session is offered (P2-N113) [identified] — T380
 
 ## In progress, children carry the work
 
@@ -619,8 +622,9 @@ Documents: [plan](plans/orchestration-service.md).
     This repository's process pages state the break down offer and the step's repository, its orchestrator script resolves a start's repository by the step, and its service pin carries the change.
     after P2-N111 · [plan](plans/p2-n071-break-down-and-repository.md)
     Note: C2 of P2-N071. Criteria 14 to 19 of docs/specs/p2-n071-break-down-and-repository.md. Waits for P2-N111 (C1) because criterion 19 pins project-orchestrator-service at C1's merge commit. The coordinating repository, so no repository of its own.
-  - **The node a fired session is offered** (P2-N113, identified)
+  - **The node a fired session is offered** (P2-N113, planned)
     A session the service fired learns from the service, not from the fire's text, the node and step it was fired for; and a fire whose session claimed another node is not counted a bare attempt against it.
+    [plan](plans/p2-n113-fired-session-node.md) · 3 open decisions
     Note: C3 of P2-N071, added by its specify step (T374) for the third gap the node's note recorded at the owner's instruction, 2026-12-01 ("Note the cause."), after the plan step closed. Its plan step settles the note's four questions, as docs/specs/p2-n071-break-down-and-repository.md lists them: the trusted channel by which a fired session learns its node and step; what the session does when that node is no longer on offer; how a fire whose session claimed another node is counted; and the order task_next gives when nothing was fired, which is an ask of the owner at T374's close, a new field being scope. That ask's default is that no order field is added and the plan settles only the channel. The specification's F4, F5 and F6 are the evidence: the fire's text reaches the session as untrusted data, and the fired-session identifier matched the session's own in three of today's four fires. Its work is in majodali/project-orchestrator-service, but the field is left clear while the node is planned, the interim the owner set on P2-N080 and P2-N081 ("clear them", 2026-11-30), for the reason this node exists; its plan step sets it. No `after`: its work meets C1's (P2-N111) in the same two files, so its pull request is expected after C1's merge and its session rebases, which is sequencing, not a dependency (RU-018).
 - **Readable long text on the view's node page** (P2-N077, done 2026-11-27) [majodali/project-orchestrator-service]
   A node's note, a decision's question and a task's summary show in the view with the line breaks and lists their authors wrote.
