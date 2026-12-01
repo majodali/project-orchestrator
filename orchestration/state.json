@@ -11485,6 +11485,25 @@
       "pr": null,
       "summary": "Rework: add a read-in-full pointer to the stage-3 standing-decision shortened entry, and include the claim's outer fields in the budget measurement.",
       "notes": null
+    },
+    {
+      "id": "T372",
+      "node": "P5-N013",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T09:57:37Z",
+      "closed": null,
+      "base": "06ed0a3c611e4e2b48ad4ad98c90fa944b62127f",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N007 (The open decisions on demand) against its five criteria at PR #77's head, now that D252 has been answered, and close the verification.",
+      "notes": null
     }
   ],
   "decisions": [
