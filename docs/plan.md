@@ -38,6 +38,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
+- The place each owner decision is answered (P5-N006) [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [planned]
 - The old orchestrator parts retired (P2-N050) [verifying]
 - The break down offer and the planning step's repository (P2-N071) [planned]
@@ -46,13 +47,12 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The place each owner decision is answered (P5-N012) [specified] — T341
+None.
 
 ## In progress, children carry the work
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
-- The place each owner decision is answered (P5-N006) [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Sequence mode (P3-N005) [broken-down]
@@ -86,6 +86,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of The place each owner decision is answered (P5-N012) [specified] — T341: Criterion 3: how-we-work.md says the assistant "takes the answer and closes with decision_close", not that the close carries the owner's words. Criterion 6: before/after line counts recorded for 4 of 9 touched pages; the three plugin/agents mirrors, docs/vocabulary.md (127→142) and docs/archive/vocabulary-retired.md (61→66) missing. All within bounds. 1, 2, 4, 5 met.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The old orchestrator parts retired (P2-N101) [specified] — T340: Criterion 6 not met. docs/process/task-loop.md is 302 lines at def469e, over its recorded 300-line bound (D199; docs/plans/p5-n005-attached-assistant.md:41, p2-n080-deploy-report.md:263). T338 added two net lines to a page already at its bound without removing any. Criteria 1-5 and 7 met; check, test, lint, format and sync_agents --check all pass.
 
@@ -159,7 +160,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The process pages and the three role pages say, action by action, what the owner answers in an attached assistant session and what they do in the view, and what a session raising an ask does differently.
     [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C1 of the specification, the thin slice: one page, one rule, no code. Its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C1. The place each owner decision is answered". Carries D227 (the view keeps the answer form as the fallback, on a page or panel of its own) and D233 (how a decision is put to the owner is this node's; how often one is asked stays with P2-N051 and fault F1 of P5-N003, D209). Also writes the docs/vocabulary.md row for "attached assistant", ratified by D231.
-    - check: **Verification of The place each owner decision is answered** (P5-N012, specified)
+    - check: **Verification of The place each owner decision is answered** (P5-N012, specified, blocked: T341: Criterion 3: how-we-work.md says the assistant "takes the answer and closes with decision_close", not that the close carries the owner's words. Criterion 6: before/after line counts recorded for 4 of 9 touched pages; the three plugin/agents mirrors, docs/vocabulary.md (127→142) and docs/archive/vocabulary-retired.md (61→66) missing. All within bounds. 1, 2, 4, 5 met.)
       P5-N006 is verified against its outcome.
       [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
   - **The open decisions on demand** (P5-N007, specified) [majodali/project-orchestrator-service]
