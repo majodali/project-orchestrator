@@ -465,7 +465,7 @@
       "kind": "work",
       "title": "The selected node's dependencies in the tree",
       "outcome": "Selecting a node highlights what it requires and what requires it in two colours, transitive ones lighter.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -13355,6 +13355,26 @@
       "ref": null,
       "pr": null,
       "summary": "X2: replace the three lists with per-node status, ancestor status counts, a quasi-status for recently finished nodes, and a control to jump to the next node needing the owner.",
+      "notes": null
+    },
+    {
+      "id": "T417",
+      "node": "P5-N023",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsAEGwceRxktGp5RYo",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T19:48:50Z",
+      "closed": null,
+      "base": "3000bf7f2fe6b43fc92009f48031236bb590f45e",
+      "ref": null,
+      "pr": null,
+      "summary": "Highlight, on selecting a node in the tree, the nodes it depends on and the nodes that depend on it, in two colours with transitive dependencies lighter (X6 of P5-N003's path).",
       "notes": null
     }
   ],

@@ -42,7 +42,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The selected node's dependencies in the tree (P5-N023) [majodali/project-orchestrator-service] [specified]
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [specified]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [specified]
@@ -52,6 +51,7 @@ Gated nodes:
 ## In flight
 
 - Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service] [executing] — T416
+- The selected node's dependencies in the tree (P5-N023) [majodali/project-orchestrator-service] [executing] — T417
 
 ## In progress, children carry the work
 
@@ -176,7 +176,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     No read the browser causes reaches GitHub: the view's answers come from state the service holds and refreshes when the plan changes.
     after P2-N025
     Note: X5 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. It waits on P2-N025, whose part C3 (a version marker served from storage) is its service side and whose order D245 and D262 set: C3 early, then GitHub's notifications. The owner, 2026-12-01: polling "is a bad architecture, so we should plan to change it sooner rather than later"; one open tab's cost is accepted meanwhile. When P2-N025 is broken down, this node waits on that child instead of the whole of P2-N025, which is a change for the owner to make or approve. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-  - **The selected node's dependencies in the tree** (P5-N023, specified) [majodali/project-orchestrator-service]
+  - **The selected node's dependencies in the tree** (P5-N023, executing) [majodali/project-orchestrator-service]
     Selecting a node highlights what it requires and what requires it in two colours, transitive ones lighter.
     after P5-N017
     Note: X6 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
