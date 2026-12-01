@@ -15494,9 +15494,9 @@
         "C: left as it is; a fired session on an interior node costs one session, opens no task, and the repeated-bare-fire check already reports it"
       ],
       "default": "A",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T364 at close.",
+      "chosen": "None of the three as written: it is already covered. P2-N111, the first child of P2-N071, makes a node whose `nextStep` says break down refuse an `execute` claim and offer the break down to a planner, so no new node is added and P2-N071's scope is not widened.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The answer is the session's recommendation, which the owner accepted; it is not one of the options as written.",
       "standing": false,
       "source": null
     },
