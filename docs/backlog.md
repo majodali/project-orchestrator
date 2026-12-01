@@ -161,7 +161,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The offer rule in this repository's pages and tools** (P2-N112) — When: after P2-N111. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n071-break-down-and-repository.md).
 - [ ] **The node a fired session is offered** (P2-N113) — When: not dated. Status: planned, in flight. Pointer: [plan](plans/p2-n113-fired-session-node.md).
 - [ ] **Report of a failed deploy after the service's own merge** (P2-N080) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n080-deploy-report.md), [spec](specs/p2-n080-deploy-report.md).
-- [ ] **The merge watch and the report** (P2-N118) [majodali/project-orchestrator-service] — When: not dated. Status: specified, ready, starts automatically. Pointer: `orchestration/state.json`.
+- [ ] **The merge watch and the report** (P2-N118) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
 - [ ] **The failed merge in the view** (P2-N119) [majodali/project-orchestrator-service] — When: after P2-N118. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **The rule for a failed check after a merge** (P2-N120) — When: after P2-N118. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **Bounded size of the service's answers** (P2-N081) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).

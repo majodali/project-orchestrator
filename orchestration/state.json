@@ -3869,7 +3869,7 @@
       "kind": "work",
       "title": "The merge watch and the report",
       "outcome": "Every merge the service makes is watched, and a failed check on the merged commit opens one decision for the owner on the node that merge completed.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N080",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -12244,6 +12244,25 @@
       "ref": null,
       "pr": null,
       "summary": "Three children entered from docs/specs/p2-n080-deploy-report.md, each note naming its section: the merge watch and the report; the failed merge in the view, after it; the process rule, after it. No file changed, so no pull request. P2-N080's own two criteria stay with its verification.",
+      "notes": null
+    },
+    {
+      "id": "T397",
+      "node": "P2-N118",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T18:59:35Z",
+      "closed": null,
+      "base": "328e6e2546326b4aff940efe7679c6023edb9ef3",
+      "ref": null,
+      "pr": null,
+      "summary": "Implement the merge watch and its owner report per docs/specs/p2-n080-deploy-report.md C1: record a merge watch per service merge, poll post-merge checks, and open one owner decision on a failed check.",
       "notes": null
     }
   ],
