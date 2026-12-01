@@ -31,6 +31,7 @@ Open decisions:
 - D254 on Determination on W-001 sequence mode (P3-N016): May this node draft an Article 8 proposal while D214 holds P3-N012 behind the 2026-11-17 upstream batch, which is drafted and not yet carried, so that one batch is in flight at a time? Default: A: the node delivers its artifact ready to carry and it queues behind P3-N012, adding nothing in flight, because the node completes at the artifact (RU-003) and a draft may precede its carry (RU-001)
 - D255 on Determination on W-001 sequence mode (P3-N016): The one ratified sequence (2026-11-04 to 2026-11-08) was never read by the two independent sessions P3-N015 planned in its criteria C7 and A5, because P3-N015 was removed before they ran. The agreement figures that exist (212 verdict rows, 95 of 95 where input existed) are over past task results, not over the run. How is that absence handled? Default: A: the determination records it as a limit and argues from child A's agreement plus the service's own operating record, which the plan assumes
 - D256 on Determination on W-001 sequence mode (P3-N016): RU-005 (standing) gates a proposal-class node at verifying. Under the task loop the reviewer's closed close marks a node done and the service merges; the owner's own actions are accept-review in the view and the hand-carry (RU-002). Where does RU-005's gate fall for this node? Default: A: the reviewer verifies, and the owner's gate is the carry, asked at close
+- D257 on The W-008 amendment proposal (P5-N011): RU-005 (standing) gates a proposal-class node at verifying, and P5-N011's note and the proposal's own "The ask" section both say the owner approves the proposal for carrying at a hold this node offers at verifying. Under the task loop a reviewer's `closed` close marks the node done and the service merges, with no such hold. Where does RU-005's gate fall for P5-N011? This is the same question D256 asks for P3-N016, which is still open. Default: A: the reviewer verifies, and the owner's gate is the carry, asked at close. This is D256's own default, and the merge of PR #127 lands the proposal as a draft that nothing carries upstream. If nobody answers, the node is already done and the owner's gate is the carry.
 
 Gated nodes:
 
@@ -56,14 +57,13 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The W-008 amendment proposal (P5-N014) [specified] — T358
+None.
 
 ## In progress, children carry the work
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - The open decisions on demand (P5-N007) [majodali/project-orchestrator-service] [verifying]
-- The W-008 amendment proposal (P5-N011) [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Sequence mode (P3-N005) [broken-down]
@@ -185,13 +185,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Every task opened after the change records which of the three ways took it, and its cost is measured over the window D229 sets, so the cost of the three ways can be compared from the record.
     after P5-N008 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C5 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C5. The way a task was taken on its record". Adds one field, taken: "service", "assistant" or "delegated", set at task_open. The gap, measured at commit e13e335: 212 of 317 tasks have a task_open journal entry carrying 154 distinct session strings, including a literal "null", and none of them is a fired session's cse_ identifier, so nothing joins a fired session to the task it opened. The cost window follows D229: from the claim for a task worked by the assistant, the window of 2026-11-16 for every other. P5-N003's X7 adds the session that ran a task to the same record; C5 adds taken and nothing else, and whichever runs second rebases.
-  - **The W-008 amendment proposal** (P5-N011, verifying)
+  - **The W-008 amendment proposal** (P5-N011, done 2026-12-01)
     A proposal is ready for the owner to carry that asks the methodology to let a report drop the parts the reader's own surface already shows, in the delivery form this project uses.
-    after P5-N006 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
+    after P5-N006 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md) · 1 open decision
     Note: C6 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C6. The W-008 amendment proposal". It drafts now and completes at the artifact: RU-001 allows a proposal draft before its evidencing node closes and RU-003 completes such a node at the artifact, so D230 ("join the next batch") governs when the owner carries it, not when it is drafted. The specification's C6 row says the child is gated behind the batch; it is not, and T336's pull request corrects that line. Proposal-class, so it gates at verifying by RU-005. Risk the plan records: majodali/methodology is not readable from a session in this repository, and RU-015 requires W-008's current text quoted verbatim with a provenance line, so this child runs where it can be read or asks the owner for the text with its commit. No file under it edits CLAUDE.md's cached W-008 block.
-    - check: **Verification of The W-008 amendment proposal** (P5-N014, specified)
-      P5-N011 is verified against its outcome.
-      [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
 
 ### Project comprehension and continuous implementation (P3-N001)
 

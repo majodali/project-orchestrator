@@ -523,7 +523,7 @@
       "kind": "work",
       "title": "The W-008 amendment proposal",
       "outcome": "A proposal is ready for the owner to carry that asks the methodology to let a report drop the parts the reader's own surface already shows, in the delivery form this project uses.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N005",
       "repository": null,
       "after": [
@@ -535,7 +535,7 @@
         "plan": "docs/plans/p5-n005-attached-assistant.md",
         "spec": "docs/specs/p5-n005-attached-assistant.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "C6 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C6. The W-008 amendment proposal\". It drafts now and completes at the artifact: RU-001 allows a proposal draft before its evidencing node closes and RU-003 completes such a node at the artifact, so D230 (\"join the next batch\") governs when the owner carries it, not when it is drafted. The specification's C6 row says the child is gated behind the batch; it is not, and T336's pull request corrects that line. Proposal-class, so it gates at verifying by RU-005. Risk the plan records: majodali/methodology is not readable from a session in this repository, and RU-015 requires W-008's current text quoted verbatim with a provenance line, so this child runs where it can be read or asks the owner for the text with its commit. No file under it edits CLAUDE.md's cached W-008 block."
     },
     {
@@ -543,7 +543,7 @@
       "kind": "check",
       "title": "Verification of The W-008 amendment proposal",
       "outcome": "P5-N011 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N011",
       "repository": null,
       "after": [],
@@ -553,7 +553,7 @@
         "plan": "docs/plans/p5-n005-attached-assistant.md",
         "spec": "docs/specs/p5-n005-attached-assistant.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -11062,7 +11062,7 @@
       "id": "T358",
       "node": "P5-N014",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -11070,11 +11070,11 @@
         "out": null
       },
       "opened": "2026-12-01T04:06:09Z",
-      "closed": null,
+      "closed": "2026-12-01T04:12:11Z",
       "base": "22b51e24349453760182d7debadee9629a4063e3",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N011, the W-008 amendment proposal, against its criteria: the third round after T352 (criterion 4) and T355 (criterion 3) failed.",
+      "ref": "745d5ba98e424c5d8d3ed5820ecd99f3ea60f1ff",
+      "pr": "majodali/project-orchestrator#127",
+      "summary": "All six criteria met. Quotes byte-exact against majodali/methodology 4c7b1dd in a read-only clone; `mtool ir check` 0 violations, 3 CK-03 warnings, exit 0; cover note names the order (D230, D214); CLAUDE.md untouched; PR #127 head 745d5ba, checks green, mergeable, no post-close commits. One ask: RU-005's gate.",
       "notes": null
     },
     {
@@ -14600,6 +14600,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T349 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D257",
+      "node": "P5-N011",
+      "question": "RU-005 (standing) gates a proposal-class node at verifying, and P5-N011's note and the proposal's own \"The ask\" section both say the owner approves the proposal for carrying at a hold this node offers at verifying. Under the task loop a reviewer's `closed` close marks the node done and the service merges, with no such hold. Where does RU-005's gate fall for P5-N011? This is the same question D256 asks for P3-N016, which is still open.",
+      "options": [
+        "A: the reviewer verifies, and the owner's gate is the carry, asked at close (the proposal's Status stays \"draft, not yet approved for carrying\", D230 holds it behind P4-N026's batch, and the owner approves it when carrying under RU-002)",
+        "B: the node's last task closes needs-judgment so the owner gates the artifact before the node is done, and the same reading applies to P3-N016 under D256"
+      ],
+      "default": "A: the reviewer verifies, and the owner's gate is the carry, asked at close. This is D256's own default, and the merge of PR #127 lands the proposal as a draft that nothing carries upstream. If nobody answers, the node is already done and the owner's gate is the carry.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T358 at close.",
       "standing": false,
       "source": null
     }
