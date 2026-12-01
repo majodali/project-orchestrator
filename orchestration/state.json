@@ -14937,9 +14937,9 @@
         "B: Child D governs unchanged and the new plan is struck"
       ],
       "default": "A: the new plan's criteria govern P3-N016",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T349 at close.",
+      "chosen": "A: the new plan's criteria govern P3-N016",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01 (\"1. As recommended; carry it\"), and the session closed the decision on their words. The session recommended the default.",
       "standing": false,
       "source": null
     },
