@@ -149,15 +149,15 @@ the three ways a task is taken, never called way A, B or C
   a fresh context the service will not offer — a `break down`, which
   `task_next` never offers a planner (P2-N071).
 
-The same in all three: a node with a title, an outcome and criteria;
-a task before any write (The task loop, above); a branch and a pull
-request the service merges, never the session; a verification on the
-check node; a cost record on the task. What the attached assistant
-may not do on its own judgement: merge a pull request a task carries,
-which the service merges; remove a node except an obsolete one under
-an open task; start a node D204 reserves to the owner; answer its own
-ask; edit the five files the service owns; or pass anything but the
-owner's own words, given in that conversation, as `ownerInstruction`.
+The same in all three: a node with a title, an outcome and criteria
+(state-model.md); a task before any write (The task loop, above); a branch
+and a pull request the service merges, never the session, a verification
+on the check node, and a cost record on the task (task-loop.md). What the
+attached assistant may not do on its own judgement: merge a pull request a
+task carries, which the service merges; remove a node except an obsolete
+one under an open task; start a node D204 reserves to the owner; answer
+its own ask; edit the five files the service owns; or pass anything but
+the owner's own words, given in that conversation, as `ownerInstruction`.
 
 ## The checks
 
