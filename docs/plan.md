@@ -25,6 +25,8 @@ Open decisions:
 - D274 on The break down offer and the planning step's repository (P2-N071): The order `task_next` gives when nothing was fired, the fourth question the note asks of C3 (P2-N113). Candidates come in tree order; the owner's stated order has nowhere to be recorded, and line P3's re-plan is to make order a function of the edges. A place to record it would be a new node field, which is scope. Default: A: no order field; C3's plan settles only the trusted channel for a fired session, and order stays tree order until line P3's re-plan
 - D275 on Verification of Orchestrator session that keeps work moving (P2-N110): P2-N027's outcome reads "One restartable session starts a session for each offered task on its role's model, messages stalled ones, and returns to the owner only on the four stop conditions, so offered work proceeds without the owner starting or prompting sessions." Since it was written, D119 re-pointed the trial at the service's fired sessions; the controlled test of 2026-11-19 found that none of 11 sessions started by another session opened the task its brief named; how-we-work.md (The roles) now makes the orchestrator the owner's fallback and the only time-based nudge now the service fires an offered step itself (P2-N046); criterion 17, the restart, was struck by D124; and criterion 14 is recorded not met in docs/plans/p2-n033-trial-record.md under D179 and RU-019. Every other criterion is met. Reword the outcome to what the record shows, as D184 did for P2-N033's outcome, or let it stand and verify P2-N027 on its criteria as written? Default: Reword the outcome: the orchestrator role, its decision script and its watcher exist and are tested, and stand as the owner's fallback and the only time-based nudge, while the service fires an offered step itself; P2-N110 then verifies again against the reworded outcome.
 - D276 on Verification of Orchestrator session that keeps work moving (P2-N110): D186 (2026-11-29) chose "Correct the sentence in whichever pull request next touches the record": docs/plans/p2-n033-trial-record.md line 70 says T274 "closes four seconds before T275 opens", while its own table and the journal give 12:51:17Z and 12:51:56Z, 39 seconds. GitHub shows the record's last change was 2026-11-28 (commit d880983), before D186, and P2-N033 is done, so no open node will touch the record. Where does D186's correction land? Default: Leave D186 as it stands: the correction lands if any later pull request touches the record, and no finding turns on the interval.
+- D277 on Determination on W-001 sequence mode (P3-N016): Criterion 11's IR check: mtool is unavailable in this session (same gap the specification recorded, D069 on P4-N024). The determination's IR was checked by hand against the methodology's IR specification instead of a tool run. Ratify this as meeting criterion 11, or hold the proposal until mtool can run it. Default: Ratify the hand-checked IR as meeting criterion 11
+- D278 on Determination on W-001 sequence mode (P3-N016): Carry the proposal docs/proposals/w-001-sequence-mode-orchestrated.{ir.md,md} to majodali/methodology now (queued behind P3-N012's catalogue proposal and the 2026-11-17 batch, per D254/D214), or hold it? Default: Carry it now, queued as D254 directs
 
 Gated nodes:
 
@@ -46,7 +48,6 @@ Gated nodes:
 ## In flight
 
 - Verification of The answerer and the owner's words on a decision (P5-N016) [majodali/project-orchestrator-service] [specified] — T382
-- Determination on W-001 sequence mode (P3-N016) [executing] — T378
 - The step's repository and the break down offer in the loop (P2-N111) [majodali/project-orchestrator-service] [executing] — T381
 - The node a fired session is offered (P2-N113) [identified] — T380
 - The claim's envelope (P2-N104) [majodali/project-orchestrator-service] [verifying] — T371
@@ -59,6 +60,7 @@ Gated nodes:
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Sequence mode (P3-N005) [broken-down]
+- Determination on W-001 sequence mode (P3-N016) [verifying]
 - Comprehension model (P3-N002) [broken-down]
 - Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [broken-down]
 - Rebuild: the orchestrator runs on a checked data model (P4-N001) [broken-down]
@@ -220,9 +222,9 @@ Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as
     This project's dispatch loop can run methodology W-001 (two delivery modes, human-gated)'s pre-ratified sequence.
     after P3-N013, P1-N014 · [plan](archive/plans/p3-n014-loop-runs-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md)
     Note: depends on P3-N013 and on P1-N014's execute
-  - **Determination on W-001 sequence mode** (P3-N016, executing)
+  - **Determination on W-001 sequence mode** (P3-N016, verifying)
     A written determination says whether W-001's sequence mode needs specialising for orchestrated multi-agent projects, either as an Article 8 proposal in RU-015's delivery form or as a recorded argument that it needs none.
-    after P2-N050 · [plan](plans/p3-n016-w-001-determination.md), [spec](specs/p3-n016-w-001-determination.md)
+    after P2-N050 · [plan](plans/p3-n016-w-001-determination.md), [spec](specs/p3-n016-w-001-determination.md) · 2 open decisions
     Note: depends on P3-N015
   - **Methodology citations pinned in the process specification** (P3-N022, done 2026-11-28)
     The process specification cites the methodology at a pinned version.

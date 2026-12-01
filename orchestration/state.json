@@ -730,7 +730,7 @@
       "kind": "work",
       "title": "Determination on W-001 sequence mode",
       "outcome": "A written determination says whether W-001's sequence mode needs specialising for orchestrated multi-agent projects, either as an Article 8 proposal in RU-015's delivery form or as a recorded argument that it needs none.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P3-N005",
       "repository": null,
       "after": [
@@ -744,6 +744,24 @@
       },
       "done": null,
       "note": "depends on P3-N015"
+    },
+    {
+      "id": "P3-N031",
+      "kind": "check",
+      "title": "Verification of Determination on W-001 sequence mode",
+      "outcome": "P3-N016 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P3-N016",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p3-n016-w-001-determination.md",
+        "spec": "docs/specs/p3-n016-w-001-determination.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P3-N022",
@@ -11708,7 +11726,7 @@
       "id": "T378",
       "node": "P3-N016",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -11716,11 +11734,11 @@
         "out": null
       },
       "opened": "2026-12-01T10:11:21Z",
-      "closed": null,
+      "closed": "2026-12-01T10:24:26Z",
       "base": "2c3221be7116326b582166fb9f7eb67d4b182983",
-      "ref": null,
-      "pr": null,
-      "summary": "Write the determination on W-001 sequence mode per docs/plans/p3-n016-w-001-determination.md and docs/specs/p3-n016-w-001-determination.md: either an Article 8 proposal (RU-015 form) or a recorded argument that no specialisation is needed.",
+      "ref": "c8dadfecb6c4b03ee937c74aa55c901d28b6b370",
+      "pr": "majodali/project-orchestrator#134",
+      "summary": "docs/plans/p3-n016-determination-record.md answers all 20 criteria: none of the 7 candidates needs a W-001 text change; the residue table found the owner's 2026-09-17 asks clarification fully uncarried by W-008 at v1.6.0, so a proposal follows, IR first (docs/proposals/w-001-sequence-mode-orchestrated.{ir.md,md}), IR hand-checked since mtool is unavailable. README.md lists it and notes its interaction with P5-N011's pending W-008 amendment.",
       "notes": null
     },
     {
@@ -15610,6 +15628,36 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T379 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D277",
+      "node": "P3-N016",
+      "question": "Criterion 11's IR check: mtool is unavailable in this session (same gap the specification recorded, D069 on P4-N024). The determination's IR was checked by hand against the methodology's IR specification instead of a tool run. Ratify this as meeting criterion 11, or hold the proposal until mtool can run it.",
+      "options": [
+        "Ratify the hand-checked IR as meeting criterion 11",
+        "Hold the proposal until a tool run of mtool ir check is available"
+      ],
+      "default": "Ratify the hand-checked IR as meeting criterion 11",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T378 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D278",
+      "node": "P3-N016",
+      "question": "Carry the proposal docs/proposals/w-001-sequence-mode-orchestrated.{ir.md,md} to majodali/methodology now (queued behind P3-N012's catalogue proposal and the 2026-11-17 batch, per D254/D214), or hold it?",
+      "options": [
+        "Carry it now, queued as D254 directs",
+        "Hold it until the queue clears"
+      ],
+      "default": "Carry it now, queued as D254 directs",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T378 at close.",
       "standing": false,
       "source": null
     }
