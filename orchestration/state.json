@@ -486,10 +486,7 @@
       "parent": "P5-N009",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T354: Criterion 5 not met: CLAUDE.md in majodali/project-orchestrator-service untouched, still the pre-2026-11-19 delegation text; no task covered it. Criterion 3 not met: of five shared things only \"a task before any write\" names its rule; node, pull request, verification and cost name none. Criteria 1, 2, 4, 6 met; CI green at 10d60f8."
-      },
+      "hold": null,
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p5-n005-attached-assistant.md",
@@ -11018,7 +11015,7 @@
       "id": "T356",
       "node": "P5-N009",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": "claude-sonnet-5",
       "tokens": {
@@ -11026,11 +11023,11 @@
         "out": null
       },
       "opened": "2026-12-01T03:54:29Z",
-      "closed": null,
+      "closed": "2026-12-01T04:06:47Z",
       "base": "812beac372479522954b3bb419f7fcdb431f9a19",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of T354: fix criterion 3 (name the rule for each shared thing) in how-we-work.md / task-loop.md, and criterion 5's remaining CLAUDE.md gap in the service repository, on PR #128.",
+      "ref": "eba210610d0fdaa5755c223acec2faf9dbb41cc1",
+      "pr": "majodali/project-orchestrator#128",
+      "summary": "Fixed criterion 3 on #128: how-we-work.md names the rule for each of the five shared things (state-model.md; task-loop.md's Pull requests and done, The check node, Cost capture). For criterion 5, opened majodali/project-orchestrator-service#78 (134->144 lines, CI green) with CLAUDE.md's Delegated tasks carrying the same rule; not yet recorded on a task, per the node's note that a second one carries it.",
       "notes": null
     },
     {
