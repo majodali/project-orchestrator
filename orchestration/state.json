@@ -4900,7 +4900,7 @@
       "kind": "work",
       "title": "The rule for a failed check after a merge",
       "outcome": "How we work says what happens when a check fails after a merge the service made: the node stays done, a decision opens on it, the view marks it, and the owner's three options.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N080",
       "repository": null,
       "after": [
@@ -15295,6 +15295,26 @@
       "ref": null,
       "pr": null,
       "summary": "Specify P5-N033: carry the five answered decisions (D333 to D337) into the plan's criteria at the depth the two children need, and say which step the node offers next.",
+      "notes": null
+    },
+    {
+      "id": "T468",
+      "node": "P2-N120",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "scheduled-implementer-2026-12-01",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T23:41:07Z",
+      "closed": null,
+      "base": "9dd535a37d1cca78a0343884a5a9b7b40f71a8d7",
+      "ref": null,
+      "pr": null,
+      "summary": "Implement C3 of P2-N080: the process rule for what happens when a check fails on a repository after the service's merge, per docs/specs/p2-n080-deploy-report.md C3.",
       "notes": null
     }
   ],

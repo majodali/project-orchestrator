@@ -34,7 +34,6 @@ Gated nodes:
 
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - The failed merge in the view (P2-N119) [majodali/project-orchestrator-service] [specified]
-- The rule for a failed check after a merge (P2-N120) [specified]
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -44,6 +43,7 @@ Gated nodes:
 - Watches for the attached assistant and a triager for general events (P5-N033) [planned] — T467
 - Verification of The journal bounded by calendar month (P2-N139) [majodali/project-orchestrator-service] [specified] — T465
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459
+- The rule for a failed check after a merge (P2-N120) [executing] — T468
 
 ## In progress, children carry the work
 
@@ -724,7 +724,7 @@ Documents: [plan](plans/orchestration-service.md).
     The view's landing page and the node's own page name each failed merge watch still open, with the commit, the failing checks and the node.
     after P2-N118
     Note: C2 of P2-N080. Its criteria are the seven under "C2 — the failed merge in the view" in docs/specs/p2-n080-deploy-report.md. D247: it does not wait for P5-N003; it adds a line beside the commit-check line the landing page already shows, and line P5's work may re-site it (the lists on that page are to be replaced by statuses on the tree, P5-N003's change X2). Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-  - **The rule for a failed check after a merge** (P2-N120, specified)
+  - **The rule for a failed check after a merge** (P2-N120, executing)
     How we work says what happens when a check fails after a merge the service made: the node stays done, a decision opens on it, the view marks it, and the owner's three options.
     after P2-N118
     Note: C3 of P2-N080. Its criteria are the four under "C3 — the process rule" in docs/specs/p2-n080-deploy-report.md. Work in this repository; docs/process/task-loop.md is at its 300-line bound and gains nothing unless a line is removed. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
