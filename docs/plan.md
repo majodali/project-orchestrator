@@ -65,6 +65,7 @@ Gated nodes:
 - The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service] [specified] — after The open decisions on demand (P5-N007) [majodali/project-orchestrator-service]
 - The three ways a task is taken (P5-N009) [specified] — after The place each owner decision is answered (P5-N006), The old orchestrator parts retired (P2-N050)
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [specified] — after The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service]
+- The W-008 amendment proposal (P5-N011) [specified] — after The place each owner decision is answered (P5-N006)
 - Determination on W-001 sequence mode (P3-N016) [identified] — after The old orchestrator parts retired (P2-N050)
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
@@ -165,6 +166,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Every task opened after the change records which of the three ways took it, and its cost is measured over the window D229 sets, so the cost of the three ways can be compared from the record.
     after P5-N008 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C5 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C5. The way a task was taken on its record". Adds one field, taken: "service", "assistant" or "delegated", set at task_open. The gap, measured at commit e13e335: 212 of 317 tasks have a task_open journal entry carrying 154 distinct session strings, including a literal "null", and none of them is a fired session's cse_ identifier, so nothing joins a fired session to the task it opened. The cost window follows D229: from the claim for a task worked by the assistant, the window of 2026-11-16 for every other. P5-N003's X7 adds the session that ran a task to the same record; C5 adds taken and nothing else, and whichever runs second rebases.
+  - **The W-008 amendment proposal** (P5-N011, specified)
+    A proposal is ready for the owner to carry that asks the methodology to let a report drop the parts the reader's own surface already shows, in the delivery form this project uses.
+    after P5-N006 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
+    Note: C6 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C6. The W-008 amendment proposal". It drafts now and completes at the artifact: RU-001 allows a proposal draft before its evidencing node closes and RU-003 completes such a node at the artifact, so D230 ("join the next batch") governs when the owner carries it, not when it is drafted. The specification's C6 row says the child is gated behind the batch; it is not, and T336's pull request corrects that line. Proposal-class, so it gates at verifying by RU-005. Risk the plan records: majodali/methodology is not readable from a session in this repository, and RU-015 requires W-008's current text quoted verbatim with a provenance line, so this child runs where it can be read or asks the owner for the text with its commit. No file under it edits CLAUDE.md's cached W-008 block.
 
 ### Project comprehension and continuous implementation (P3-N001)
 
