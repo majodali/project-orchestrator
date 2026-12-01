@@ -12010,6 +12010,25 @@
       "pr": "majodali/project-orchestrator-service#84",
       "summary": "Added a Format job to checks.yml (manner of Lint: same trigger, contents:read, no OIDC). docs/runbook.md names Format as fifth required check; owner adds it in branch protection. Proved: Format failed on b97cc67, passed on fe28fb4, other four checks unaffected. Main already passed format; no files reformatted.",
       "notes": null
+    },
+    {
+      "id": "T388",
+      "node": "P2-N114",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T10:51:38Z",
+      "closed": null,
+      "base": "332c5b797c73872301d6e408d7ce3f1bc35fd199",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N111 against its criteria in docs/plans/p2-n071-break-down-and-repository.md, after the rework following T384's blocked close (criterion 1 not met, criterion 12 unverified).",
+      "notes": null
     }
   ],
   "decisions": [

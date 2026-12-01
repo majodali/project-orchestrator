@@ -47,7 +47,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- Verification of The step's repository and the break down offer in the loop (P2-N114) [majodali/project-orchestrator-service] [specified] — T388
 
 ## In progress, children carry the work
 
@@ -609,6 +609,9 @@ Documents: [plan](plans/orchestration-service.md).
     The service offers a planner the break down of a node whose `nextStep` says so, refuses an `execute` claim on it, and resolves a planning step's repository to the coordinating repository in `task_next`, `task_open` and the fire check.
     [plan](plans/p2-n071-break-down-and-repository.md)
     Note: C1 of P2-N071. Criteria 1 to 13 of docs/specs/p2-n071-break-down-and-repository.md, which refines the plan's own list against the service's source at e7a5db6. Starts by itself: writing to the service repository is no longer a reason to wait for the owner (D204, standing; RU-016 for the scope). Verified against the pull request's preview deployment (P2-N063), and its merge deploys. The specification's F9 and F10 say what the first write after this deployment does to the state file and why the pin window stays green.
+    - check: **Verification of The step's repository and the break down offer in the loop** (P2-N114, specified) [majodali/project-orchestrator-service]
+      P2-N111 is verified against its outcome.
+      [plan](plans/p2-n071-break-down-and-repository.md)
   - **The offer rule in this repository's pages and tools** (P2-N112, specified)
     This repository's process pages state the break down offer and the step's repository, its orchestrator script resolves a start's repository by the step, and its service pin carries the change.
     after P2-N111 · [plan](plans/p2-n071-break-down-and-repository.md)
