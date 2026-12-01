@@ -15108,6 +15108,26 @@
       "pr": null,
       "summary": "Widen the service-owned-files guard and docs from the single journal.jsonl to the monthly journal/YYYY-MM.jsonl shape.",
       "notes": null
+    },
+    {
+      "id": "T460",
+      "node": "P2-N118",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MueyULNP7Cf9Qd2Fby",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T23:26:05Z",
+      "closed": null,
+      "base": "5e378f8332bf6b509d0986c3f35adec2aa1b9930",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework from T455: add the Checks:Read-only permission note to PR #87's description (criterion 5), and fix viewActionLatency's stale test names (8/16 vs 11/19).",
+      "notes": null
     }
   ],
   "decisions": [
