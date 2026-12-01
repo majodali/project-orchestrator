@@ -112,13 +112,13 @@ Dependencies are in the state file, not in sibling order.
     - P2-N059 [specified] The bare endpoint path retired
     - P2-N065 [done] Repository set through node_update, and the README's settings corrected
     - P2-N056 [done] The node's repository in this project
-  - P2-N027 [broken-down] Orchestrator session that keeps work moving — plan: plans/orchestrator-session.md · spec: specs/orchestrator-session.md
+  - P2-N027 [verifying] Orchestrator session that keeps work moving — plan: plans/orchestrator-session.md · spec: specs/orchestrator-session.md
     - P2-N030 [done] Decision script and settings of the orchestrator — plan: plans/orchestrator-session.md · spec: specs/orchestrator-session.md
     - P2-N031 [done] Orchestrator role and its watcher — plan: plans/orchestrator-session.md · spec: specs/orchestrator-session.md
     - P2-N032 [done] Service repository enlisted for delegated sessions — spec: specs/orchestrator-session.md
     - P2-N036 [done] Orchestrator fixes before its trial — plan: plans/orchestrator-session.md · spec: specs/orchestrator-session.md
     - P2-N033 [done] Orchestrator trial with its measured cost — plan: plans/orchestrator-session.md · spec: specs/orchestrator-session.md
-    - P2-N046 [verifying] Tasks started by the service through scheduled tasks — plan: plans/p2-n046-service-fired-sessions.md
+    - P2-N046 [done] Tasks started by the service through scheduled tasks — plan: plans/p2-n046-service-fired-sessions.md
       - P2-N047 [done] Fired-session trial by hand
       - P2-N048 [done] The fire in the service
       - P2-N049 [done] The owner's setup recorded
