@@ -19835,9 +19835,11 @@
         "Both wait for the owner's approval"
       ],
       "default": "Start by themselves behind an off setting: the code is testable without the owner's tasks, and nothing fires until the settings file names them.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T446 at close.",
+      "chosen": "Both start by themselves and land behind a setting that is off until the owner's setup exists, as P2-N048 did",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Test it; add the node; all others as recommended",
       "standing": false,
       "source": null
     },
