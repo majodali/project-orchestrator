@@ -15497,9 +15497,9 @@
         "A public-read marker object, valid only while every served project is public"
       ],
       "default": "A presigned GET URL handed to the page at load, refreshed on a 403",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T363 at close.",
+      "chosen": "A presigned GET URL handed to the page at load, refreshed on a 403",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
       "standing": false,
       "source": null
     },
