@@ -245,12 +245,11 @@ A session start hook in this repository (`.claude/settings.json`,
   tasks on offer, what is in flight, what waits on the owner, and what
   to do with it. The agent does not restate it; in its first reply it
   names the task it would take and asks before it claims anything.
-- A task is taken one of three ways — run by the service, worked by
-  the attached assistant, or delegated by it, never way A, B or C. A
-  session a scheduled task fires claims unasked with `task_open`
-  what `task_next` answers: the fire is the owner's own instruction.
-  The orchestrator role is the exception and fallback: a session it
-  starts still claims by its brief (CLAUDE.md, Delegated tasks).
+- A task is taken one of three ways: run by the service, worked by
+  the attached assistant, or delegated by it. A session a scheduled
+  task fires claims unasked what `task_next` answers: the fire is the
+  owner's instruction. The orchestrator role is the fallback: a
+  session it starts claims by its brief (CLAUDE.md, Delegated tasks).
 - It shows the person a few lines as `systemMessage`: the commit,
   what is on offer, what is in flight, how much waits on them. Nothing
   lets the agent speak first, so this is how the person learns the
@@ -259,10 +258,9 @@ A session start hook in this repository (`.claude/settings.json`,
 
 The repository's two hooks are Node scripts, started as `node
 "${CLAUDE_PROJECT_DIR}/…"`, because the owner works on Windows, where
-a hook's shell varies and a checked-out shell script can carry CRLF
-line endings. They need only `node` and `git` on the path. The
-plugin, where it is enabled, adds a third hook,
-`plugin/scripts/billing_check.sh`, a shell script.
+a hook's shell varies and a shell script can carry CRLF line endings.
+They need only `node` and `git` on the path. The plugin, where
+enabled, adds a shell hook, `plugin/scripts/billing_check.sh`.
 
 ### A session's write needs a task
 
@@ -280,9 +278,8 @@ fails this repository's checks. Document paths change, and a linked
 file moves, as [the state model](state-model.md#changing-and-moving-a-nodes-documents) says.
 
 What this does not do: every caller holds the same token, so
-`ownerInstruction` rests on the session's honesty, not on a
-credential. A separate owner credential would close that and is not
-built.
+`ownerInstruction` rests on the session's honesty, not a credential.
+A separate owner credential would close that and is not built.
 
 ### What a session is told
 
@@ -291,10 +288,13 @@ that connects: go through a task, what each close status does, never
 edit the five files the service writes, never merge a task's pull
 request, remove what is obsolete, name yourself in `session`.
 
-### `node_add`
+### `node_add` and `open_decisions`
 
 Planning and breaking down need new nodes: `node_add(parentId, title,
 outcome, after, docs, stage, start)` adds one child with the next
 identifier in the parent's plan line, or a root in a named line. A
-parent not yet broken down becomes `broken-down` with its first
-child: a node with children is broken down (invariant 3).
+parent not yet broken down becomes `broken-down` (invariant 3).
+`open_decisions(ref?, node?)` answers every open decision, or one
+node's own with `node`: each with the node's title, the question,
+options and default, and the task and session that raised it, without
+reading the whole state file (P5-N007).
