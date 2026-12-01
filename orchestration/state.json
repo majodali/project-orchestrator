@@ -14137,6 +14137,26 @@
       "pr": "majodali/project-orchestrator-service#89",
       "summary": "Recorded C5 criterion 5's 0-count (0 of 417 real tasks carry `taken`) and criterion 6's npm run check (0 violations, 4 unchanged warnings), both with method and conclusion, per D314/D284. Criteria 1,2,4(partial),5,6-check now met; criterion 3, 4's cost-window case, and the pin bump stay deferred to the post-deploy round per D312/D240. No code changed; build/test/lint/format reproduced green.",
       "notes": null
+    },
+    {
+      "id": "T434",
+      "node": "P5-N028",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtbTrHcXippFRwdXm9",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T22:05:24Z",
+      "closed": null,
+      "base": "b324119345fd774051a8f5906da1d3d9b4e9c0a8",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N010 \"The way a task was taken on its record\" against its criteria and outcome, third round, after the rework that follows T431's blocked close.",
+      "notes": null
     }
   ],
   "decisions": [
