@@ -15018,9 +15018,9 @@
         "B: the node's last task closes needs-judgment so the owner gates the artifact before the node is done, and the same reading applies to P3-N016 under D256"
       ],
       "default": "A: the reviewer verifies, and the owner's gate is the carry, asked at close. This is D256's own default, and the merge of PR #127 lands the proposal as a draft that nothing carries upstream. If nobody answers, the node is already done and the owner's gate is the carry.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T358 at close.",
+      "chosen": "A: the reviewer verifies, and the owner's gate is the carry, asked at close (the proposal's Status stays \"draft, not yet approved for carrying\", D230 holds it behind P4-N026's batch, and the owner approves it when carrying under RU-002)",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01 (\"1. As recommended; carry it\"), and the session closed the decision on their words. The session recommended the default.",
       "standing": false,
       "source": null
     },
