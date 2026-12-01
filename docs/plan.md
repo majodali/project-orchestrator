@@ -34,7 +34,6 @@ Gated nodes:
 
 - The view at the full width of the window (P5-N030) [majodali/project-orchestrator-service] [specified]
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
-- The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [verifying]
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing]
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [specified]
@@ -42,6 +41,7 @@ Gated nodes:
 ## In flight
 
 - The tree served as data, with folds kept (P5-N020) [majodali/project-orchestrator-service] [executing] — T442
+- The service's state store, a bounded journal and a deploy write test (P2-N025) [specified] — T444
 
 ## In progress, children carry the work
 

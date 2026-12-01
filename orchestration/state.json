@@ -14450,6 +14450,26 @@
       "pr": null,
       "summary": "Criteria 1-9, 11, 12 and 14 met at 135b56c. Criterion 13 not met: the matched case has no end-to-end evidence, the preview fixture carrying no journal. Criterion 10 not met: the \"exactly the fires M7 names\" half is unrecorded — re-measured, five fires, not two. The ask gives criterion 13 a route.",
       "notes": null
+    },
+    {
+      "id": "T444",
+      "node": "P2-N025",
+      "step": "break down",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mt2EqZwdvhERpww58k",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T22:36:22Z",
+      "closed": null,
+      "base": "e9b7199fcbe05b638631917a131d143efe9eb379",
+      "ref": null,
+      "pr": null,
+      "summary": "Break P2-N025 into the six children its specification carries (C1 to C6), each specified with its criteria, repository, dependencies and start, and record their identifiers in the specification.",
+      "notes": null
     }
   ],
   "decisions": [
