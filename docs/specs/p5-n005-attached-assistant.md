@@ -14,7 +14,7 @@ no page and no code itself: every change is a child.
 The plan's five asks were answered on 2026-12-01 as D227 to D231, and
 D233 was raised on P5-N003 and answered for this node — all six in an
 attached assistant session. Where the owner's words go beyond an
-option text, the words bind and the option text does not.
+option text, the words bind, not the option text.
 
 | Answer | What it settles here |
 |---|---|
@@ -31,9 +31,9 @@ Every number below is over `orchestration/state.json` and
 `orchestration/journal.jsonl` in majodali/project-orchestrator at
 commit `e13e335` — 193 nodes, 136 of them not check nodes, 317 tasks,
 218 decisions of which 1 is open, 811,231 bytes of state file, 1,914
-journal entries. The method for each row is the count stated with it,
-repeatable over those two files. The plan's numbers were taken at
-`19d772c`; where they differ, both are right at their own commit.
+journal entries. The method for each row is the count stated with it.
+The plan's numbers were taken at `19d772c`; where they differ, both
+are right at their own commit.
 
 | What | Measured at `e13e335` |
 |---|---|
@@ -98,9 +98,8 @@ taken:
 
 Each row is one child of P5-N005, shippable and judged alone. Each
 writes within this project's approved scope (RU-016) and starts by
-itself (D204): none of them needs a repository or grant new to the
-project, a credential, or spending. C1 is the thin slice — one page,
-one rule, no code.
+itself (D204): none needs a repository or grant new to the project, a
+credential, or spending.
 
 ### C1. The place each owner decision is answered
 
@@ -119,8 +118,7 @@ specified.
    own, citing P5-N003's node panel.
 3. It states what the assistant does with an ask: recommend, widen
    the options when the owner's answer is none of them, take the
-   answer, and close it with `decision_close` carrying the owner's
-   words; and that it may not answer its own ask.
+   answer, close it with the owner's words; and may not answer its own.
 4. The three role pages state the two rules a session raising an ask
    follows: the default says what the session will do if nobody
    answers, and the ask says an answer outside the options is
@@ -178,8 +176,9 @@ shows both. *Repository:* majodali/project-orchestrator-service.
    carrying the new fields: the violations and warnings it reports,
    recorded whichever way they fall. The pin
    `project-orchestrator-service#7022a99` in `package.json` here
-   renders the canonical format, so an unknown field warns under
-   invariant 1 until some node bumps it; a warning fails no check.
+   renders the canonical format, so a second execute task on this
+   same child bumps it to the deployed commit in a pull request
+   here, once the service change is deployed (ask A6).
 
 ### C4. The three ways a task is taken
 
@@ -239,7 +238,8 @@ and the cost of the three ways can be compared from the record alone.
 5. Over the tasks opened after the deploy: the share carrying a way,
    and the median total tokens by way beside the medians by step
    above, recorded whichever way the numbers fall (RU-019).
-6. `npm run check` in this repository as in C3, criterion 6.
+6. `npm run check` and the pin bump in this repository, as in C3,
+   criterion 6 (ask A6).
 
 ### C6. The W-008 amendment proposal
 
@@ -253,9 +253,9 @@ this one. *Waits for:* C1; gated behind P4-N026's batch (D230, D214).
    representation written first (RU-022), prose rendered from it.
 2. The normative text asks what the plan's §2 asks: W-008's four
    parts bind a report whose reader has no surface of their own;
-   where the reader has one that shows the asks, what is covered and
-   what changed, the report in conversation carries what that surface
-   does not, and the surface holds the rest.
+   where the reader has one showing the asks, what is covered and what
+   changed, the report carries what that surface does not, and the
+   surface holds the rest.
 3. RU-015's delivery form: the final normative text, the current
    upstream text of W-008 quoted verbatim beside it, and a provenance
    line naming the version, the commit and the date the quote was
@@ -269,7 +269,7 @@ this one. *Waits for:* C1; gated behind P4-N026's batch (D230, D214).
 
 ## The order, and what holds each child
 
-C1 first and alone: it is one page and one rule, and C2, C4 and C6
+C1 first and alone — one page, one rule, no code — and C2, C4 and C6
 all read it. C2 then C3 then C5 are a chain through the record. C4
 waits on C1 and on P2-N050 (D228); C6 on C1 and on the batch (D230);
 C5 needs nothing of C4 or C6. Nothing here waits on P5-N003, and its
@@ -281,7 +281,8 @@ X1 and X7 need nothing here.
   caller says, and the measurement above shows the `session` string
   already drifting to 154 spellings including `"null"`. A session that
   names the wrong way makes the cost comparison wrong, and nothing
-  detects it. The default from the `fired` events is the only check.
+  detects it. The default from the `fired` events is the only check,
+  and whether the service constrains `session` itself is ask A7.
 - **C3 and C5 both change the canonical format this repository
   renders.** Until the pin moves, `npm run check` here warns under
   invariant 1 on every state file carrying the new fields: a warning,
@@ -289,9 +290,8 @@ X1 and X7 need nothing here.
   repository would drop the fields. No session runs it while the pin
   is behind.
 - **C6 cannot take its own quote.** majodali/methodology is not
-  readable from a session in this repository, as the plan records. C6
-  runs where it can be read, or the owner supplies W-008's text with
-  its commit.
+  readable from a session here, as the plan records. C6 runs where it
+  can be read, or the owner supplies W-008's text with its commit.
 
 ## Terms introduced
 
