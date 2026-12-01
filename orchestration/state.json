@@ -18060,9 +18060,11 @@
         "B: a read-only list (service_identity, plan_read, open_decisions); a criterion needing a write stays verified from an attached assistant session"
       ],
       "default": "A: any tool the preview serves. P2-N114's criterion 12 is the case that prompted this node, and it needs a write; option B would leave it where it is today.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T390 at close.",
+      "chosen": "A: any tool the preview serves, writes included, bounded by the fixture project and by preview_read answering only the session holding the open verify task",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. All as recommended.",
       "standing": false,
       "source": null
     },
