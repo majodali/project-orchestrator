@@ -613,7 +613,7 @@
       "kind": "work",
       "title": "The answerer and the owner's words on a decision",
       "outcome": "A decision records who answered it and, when a session closed it on the owner's words, those words as given, and the view shows both.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N005",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -625,7 +625,7 @@
         "plan": "docs/plans/p5-n005-attached-assistant.md",
         "spec": "docs/specs/p5-n005-attached-assistant.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "C3 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C3. The answerer and the owner's words on a decision\". Adds two fields to the decision record: answeredBy (\"view\" or the closing session's string) and ownerWords (the owner's words verbatim when a session closed it on them). The gap, measured at commit e13e335: no field says who answered, and of 21 decisions closed in the attached assistant session 12 are neither the default nor any option as written, so a reader of the state file alone cannot tell the owner's answer from a session's reading of one. Criterion 6 also bumps this repository's project-orchestrator-service pin, which ask A6 puts to the owner."
     },
     {
@@ -633,7 +633,7 @@
       "kind": "check",
       "title": "Verification of The answerer and the owner's words on a decision",
       "outcome": "P5-N008 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N008",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -643,7 +643,7 @@
         "plan": "docs/plans/p5-n005-attached-assistant.md",
         "spec": "docs/specs/p5-n005-attached-assistant.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -13321,7 +13321,7 @@
       "id": "T415",
       "node": "P5-N016",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuhjR2ne5VoiSv7xGy",
@@ -13330,11 +13330,11 @@
         "out": null
       },
       "opened": "2026-12-01T19:42:07Z",
-      "closed": null,
+      "closed": "2026-12-01T19:48:41Z",
       "base": "ff7c4b051cb34dec190a7c68b4c383829b8f4e3a",
-      "ref": null,
+      "ref": "1a1b06ecc6fc855a573507e87559492a7a57269a",
       "pr": null,
-      "summary": "Verify P5-N008 against its criteria after the rework that merged origin/main into the pull request so the Format check runs.",
+      "summary": "All six criteria met at #82 head 1a1b06e and #139 head 6e1b5ba. Build, 522 tests, lint, format pass; all five checks green, both mergeable. Criterion 6 reproduced with the new pin: 0 violations, 3 warnings with and without the fields; old pin 0/4. Criterion 5: 0 decisions closed after the deploy (D284).",
       "notes": null
     },
     {
