@@ -331,7 +331,7 @@
       "kind": "work",
       "title": "Analysis of the view's layout, comprehensibility and workflows",
       "outcome": "A plan names the view's main faults for the owner, in order of cost to them, gives the view's target form as one page organised around the node tree, and a path there in changes judged one at a time.",
-      "stage": "specified",
+      "stage": "planned",
       "parent": "P5-N001",
       "repository": null,
       "after": [],
