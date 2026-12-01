@@ -19798,9 +19798,11 @@
         "A larger model hourly"
       ],
       "default": "claude-haiku-5-5 hourly: the smallest model the project runs, and an hourly backstop matches the 60-minute suppression interval and 2026-12-01's busiest hour of 8 events.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T446 at close.",
+      "chosen": "claude-haiku-5-5 hourly",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Test it; add the node; all others as recommended",
       "standing": false,
       "source": null
     },
