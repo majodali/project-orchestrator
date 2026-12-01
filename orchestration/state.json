@@ -367,7 +367,7 @@
       "kind": "work",
       "title": "The place each owner decision is answered",
       "outcome": "The process pages and the three role pages say, action by action, what the owner answers in an attached assistant session and what they do in the view, and what a session raising an ask does differently.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N005",
       "repository": null,
       "after": [],
@@ -377,7 +377,7 @@
         "plan": "docs/plans/p5-n005-attached-assistant.md",
         "spec": "docs/specs/p5-n005-attached-assistant.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "C1 of the specification, the thin slice: one page, one rule, no code. Its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C1. The place each owner decision is answered\". Carries D227 (the view keeps the answer form as the fallback, on a page or panel of its own) and D233 (how a decision is put to the owner is this node's; how often one is asked stays with P2-N051 and fault F1 of P5-N003, D209). Also writes the docs/vocabulary.md row for \"attached assistant\", ratified by D231."
     },
     {
@@ -385,7 +385,7 @@
       "kind": "check",
       "title": "Verification of The place each owner decision is answered",
       "outcome": "P5-N006 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N006",
       "repository": null,
       "after": [],
@@ -395,7 +395,7 @@
         "plan": "docs/plans/p5-n005-attached-assistant.md",
         "spec": "docs/specs/p5-n005-attached-assistant.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -10685,7 +10685,7 @@
       "id": "T344",
       "node": "P5-N012",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -10693,11 +10693,11 @@
         "out": null
       },
       "opened": "2026-12-01T03:16:11Z",
-      "closed": null,
+      "closed": "2026-12-01T03:20:07Z",
       "base": "5595659dddc0a171d93b3f4630976d9ca329f8a2",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N006, The place each owner decision is answered, against its criteria and outcome after the rework that answered T341's two unmet criteria.",
+      "ref": "f78c3c89199a57b6ff45f084658baa5d58839c2b",
+      "pr": "majodali/project-orchestrator#124",
+      "summary": "Six criteria met at #124 head f78c3c8. how-we-work.md names where each owner action is answered and `decision_close`; no page states ask frequency; the three role pages and mirrors carry both ask rules; wc -l for all 9 pages recorded, inside bound. check, lint, format, 247 tests pass; sync_agents --check in sync.",
       "notes": null
     },
     {
