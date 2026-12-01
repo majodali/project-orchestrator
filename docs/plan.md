@@ -13,6 +13,7 @@ Open decisions:
 - D320 on The view's browser checks in the pull-request checks (P5-N031) [majodali/project-orchestrator-service]: The Browser checks job's measured time (criterion 4): three real PR runs came in at 1m41s, 53s and 3m01s. The slow run's 2m24s was almost entirely one step, 'npx playwright install-deps chromium', even on a browser-binary cache hit — apt's package-index refresh on GitHub's shared runners, not this job's design. Accept that variance, or remove it by moving the job onto the mcr.microsoft.com/playwright Docker image (bundles Chromium and its system libraries, no apt step), at the cost of a pinned container image to track? Default: Accept the variance as-is — it is apt/network noise on GitHub's shared runners, not a design flaw in this job, and two of three real runs were well under the ~3 minute figure.
 - D321 on This repository's type check passing after the pin move (P2-N130): Make the type check a required check on this repository, now that this pull request carries it. Default: Yes, make it required once this pull request merges.
 - D322 on Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service]: The removed landing's review row showed a held node's pull request with its check-run state (P2-N037 criterion 10, tested in the deleted test/viewLanding.test.ts). src/view/nodePanel.ts links a task's pull request but shows no check state, and reviewInfoOf is gone from src/view/routes.ts, so accepting a review in the view no longer shows whether the checks passed. X2's criteria do not require it and the specification's panel sections do not name it. Restore it? Default: Leave it: the pull request link is enough; this record stands so a later child of P5-N003 can carry it if wanted.
+- D323 on The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service]: D312 already decided criteria 3, 4's cost-window case, and 6's pin bump go to a second execute task on P5-N010 in majodali/project-orchestrator, as T408 precedented for the sibling node P5-N008. This session's GitHub scope is majodali/project-orchestrator-service only and cannot push there, so the rework loop (T418/T429/T433/T440) cannot close it. How should that second task be dispatched? Default: The scheduled implementer running in majodali/project-orchestrator claims P5-N010 next, exactly as T408 did for P5-N008.
 
 Gated nodes:
 
@@ -31,6 +32,7 @@ Gated nodes:
 
 - The tree served as data, with folds kept (P5-N020) [majodali/project-orchestrator-service] [specified]
 - The view at the full width of the window (P5-N030) [majodali/project-orchestrator-service] [specified]
+- The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing]
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [specified]
@@ -38,7 +40,6 @@ Gated nodes:
 ## In flight
 
 - Verification of The view's browser checks in the pull-request checks (P5-N032) [majodali/project-orchestrator-service] [specified] — T439
-- The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying] — T440
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [executing] — T436
 - Verification of This repository's type check passing after the pin move (P2-N131) [specified] — T441
 
@@ -206,7 +207,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Note: C4 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C4. The three ways a task is taken". Waits on P2-N050 by D228, which keeps the rewrite of CLAUDE.md's "Delegated tasks" with P2-N050: this child writes its rule in place of that section as P2-N050 leaves it, and does not re-do it. Names the three by D231's words - a task run by the service, a task worked by the assistant, a task delegated by the assistant - and never as way A, B or C. It also changes CLAUDE.md in majodali/project-orchestrator-service, within approved scope by RU-016; a second task on this node carries that pull request, since a task records one.
   - **The way a task was taken on its record** (P5-N010, verifying) [majodali/project-orchestrator-service]
     Every task opened after the change records which of the three ways took it, and its cost is measured over the window D229 sets, so the cost of the three ways can be compared from the record.
-    after P5-N008 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
+    after P5-N008 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md) · 1 open decision
     Note: C5 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C5. The way a task was taken on its record". Adds one field, taken: "service", "assistant" or "delegated", set at task_open. The gap, measured at commit e13e335: 212 of 317 tasks have a task_open journal entry carrying 154 distinct session strings, including a literal "null", and none of them is a fired session's cse_ identifier, so nothing joins a fired session to the task it opened. The cost window follows D229: from the claim for a task worked by the assistant, the window of 2026-11-16 for every other. P5-N003's X7 adds the session that ran a task to the same record; C5 adds taken and nothing else, and whichever runs second rebases.
     - check: **Verification of The way a task was taken on its record** (P5-N028, specified, blocked: T434: Criteria 1, 2, 5 met at #89 head 226eba2; build, lint, format, 547 tests reproduced, five checks green. Criterion 3 not met: task-cost.ts still measures every task from 2026-11-16, names no taken. Criterion 4 not met: no cost-window test. Criterion 6 not met: pin still e6138bb, which lacks taken. All three need D312's task in majodali/project-orchestrator (T408's precedent).) [majodali/project-orchestrator-service]
       P5-N010 is verified against its outcome.
