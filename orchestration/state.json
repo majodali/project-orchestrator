@@ -19402,9 +19402,11 @@
         "Leave it: the pull request link is enough and the check state is read on GitHub"
       ],
       "default": "Leave it: the pull request link is enough; this record stands so a later child of P5-N003 can carry it if wanted.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T438 at close.",
+      "chosen": "Add the pull request's check state to the node panel's tasks section, as a new child of P5-N003",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. This differs from the default; it is the session's recommendation, which the owner accepted.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 and 2 as recommended; planner prompt amended",
       "standing": false,
       "source": null
     },
