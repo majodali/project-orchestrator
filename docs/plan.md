@@ -12,6 +12,7 @@ Open decisions:
 
 - D320 on The view's browser checks in the pull-request checks (P5-N031) [majodali/project-orchestrator-service]: The Browser checks job's measured time (criterion 4): three real PR runs came in at 1m41s, 53s and 3m01s. The slow run's 2m24s was almost entirely one step, 'npx playwright install-deps chromium', even on a browser-binary cache hit — apt's package-index refresh on GitHub's shared runners, not this job's design. Accept that variance, or remove it by moving the job onto the mcr.microsoft.com/playwright Docker image (bundles Chromium and its system libraries, no apt step), at the cost of a pinned container image to track? Default: Accept the variance as-is — it is apt/network noise on GitHub's shared runners, not a design flaw in this job, and two of three real runs were well under the ~3 minute figure.
 - D321 on This repository's type check passing after the pin move (P2-N130): Make the type check a required check on this repository, now that this pull request carries it. Default: Yes, make it required once this pull request merges.
+- D322 on Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service]: The removed landing's review row showed a held node's pull request with its check-run state (P2-N037 criterion 10, tested in the deleted test/viewLanding.test.ts). src/view/nodePanel.ts links a task's pull request but shows no check state, and reviewInfoOf is gone from src/view/routes.ts, so accepting a review in the view no longer shows whether the checks passed. X2's criteria do not require it and the specification's panel sections do not name it. Restore it? Default: Leave it: the pull request link is enough; this record stands so a later child of P5-N003 can carry it if wanted.
 
 Gated nodes:
 
@@ -28,13 +29,14 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- The tree served as data, with folds kept (P5-N020) [majodali/project-orchestrator-service] [specified]
+- The view at the full width of the window (P5-N030) [majodali/project-orchestrator-service] [specified]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing]
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
-- Verification of Statuses on the nodes in place of the lists (P5-N029) [majodali/project-orchestrator-service] [specified] — T438
 - Verification of The view's browser checks in the pull-request checks (P5-N032) [majodali/project-orchestrator-service] [specified] — T439
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying] — T440
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [executing] — T436
@@ -44,7 +46,6 @@ Gated nodes:
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
-- Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service] [verifying]
 - The view's browser checks in the pull-request checks (P5-N031) [majodali/project-orchestrator-service] [verifying]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
@@ -65,10 +66,8 @@ Gated nodes:
 
 ## Waiting on a dependency
 
-- The tree served as data, with folds kept (P5-N020) [majodali/project-orchestrator-service] [specified] — after Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service]
 - An action answered by a fragment (P5-N021) [majodali/project-orchestrator-service] [specified] — after The tree served as data, with folds kept (P5-N020) [majodali/project-orchestrator-service]
 - The view's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
-- The view at the full width of the window (P5-N030) [majodali/project-orchestrator-service] [specified] — after Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service]
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
 - The order of work read from the edges (P3-N029) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service], This project's nodes in the outcome-and-edge form (P3-N008)
@@ -152,12 +151,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   - **The node panel beside the tree** (P5-N017, done 2026-12-01) [majodali/project-orchestrator-service]
     Selecting a node opens its detail beside the tree, in sections led by what the node needs from the owner, with its criteria in their own section and its note folded shut.
     Note: X1 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-  - **Statuses on the nodes in place of the lists** (P5-N019, verifying) [majodali/project-orchestrator-service]
+  - **Statuses on the nodes in place of the lists** (P5-N019, done 2026-12-01) [majodali/project-orchestrator-service]
     The three lists are gone, every node row carries its status and a recently finished node its quasi-status, each ancestor carries a count per status, and a control moves the owner to the next node that needs them.
-    after P5-N017
+    after P5-N017 · 1 open decision
     Note: X2 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here. Recorded at the owner's instruction, 2026-12-01 (D317, answered as the delegating session recommended: neither option). The checks on majodali/project-orchestrator-service#90 did not start because the pull request conflicts with main: GitHub reported it `dirty` at head b0dfebe on 2026-12-01, and it runs no `pull_request` workflow on a pull request it cannot merge. It is not a lost event, and no re-run can help. The verification closes blocked on the conflict; the rework merges main into the branch, resolves the conflict, and the five checks then run on the new commit. Note for that rework: main gained `nextStep` on every node (P2-N111, #83) and the session field on a task (P5-N024, #85) since this branch was cut, and a hand-built sample node must carry `nextStep`. The same cause explains D279 on P2-N104 that morning.
-    - check: **Verification of Statuses on the nodes in place of the lists** (P5-N029, specified) [majodali/project-orchestrator-service]
-      P5-N019 is verified against its outcome.
   - **The tree served as data, with folds kept** (P5-N020, specified) [majodali/project-orchestrator-service]
     The page fetches the skeleton rather than a whole page when the plan changes, and the folds and the unfold mode survive a reload.
     after P5-N019
