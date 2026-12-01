@@ -39,6 +39,7 @@ Gated nodes:
 
 - A pull request's check state in the node panel (P5-N036) [majodali/project-orchestrator-service] [executing] — T461
 - The marks for what needs the owner kept current without a reload (P5-N037) [majodali/project-orchestrator-service] [executing] — T462
+- Verification of The browser checks' test derived from the folder (P5-N040) [majodali/project-orchestrator-service] [specified] — T466
 - Verification of The journal bounded by calendar month (P2-N139) [majodali/project-orchestrator-service] [specified] — T465
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459
 - Verification of The merge watch and the report (P2-N140) [majodali/project-orchestrator-service] [specified] — T464
@@ -198,6 +199,8 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   - **The browser checks' test derived from the folder** (P5-N039, verifying) [majodali/project-orchestrator-service]
     A new browser check under src/view/preview/ needs no edit to any test's list, and the test still fails when the workflow's rule would miss a check.
     Note: Added at the owner's instruction, 2026-12-01 (D339, raised by the reviewer of P5-N030 and answered as the delegating session recommended: change the test). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. Why. test/browserChecksWorkflow.test.ts asserts the list of `*Check.ts` files under src/view/preview/ by name. Every node that adds a browser check must then edit that test, which its own criteria usually forbid ("no existing test changes except to add"); P5-N030 and P5-N020 both did. On 2026-12-01 two checks merged without the edit and the test failed on main, turning every open pull request's Test check red (D331). A hand-kept list of files is a second copy of the truth, as the gateway's route list was before P2-N069. Criteria. 1. The test reads the folder and asserts that the rule the workflow uses finds exactly the files the folder holds that match `*Check.ts`, with no file name written in the test. 2. It still fails when the rule is wrong: the pull request shows it failing with the workflow's pattern deliberately narrowed, and passing when restored. 3. It fails when the folder holds no check at all, so an emptied folder is not a pass. 4. A sentence in docs/runbook.md, where the browser checks are described, says a new check needs no list edit. 5. Build, tests, lint, format and the browser checks pass on the pull request.
+    - check: **Verification of The browser checks' test derived from the folder** (P5-N040, specified) [majodali/project-orchestrator-service]
+      P5-N039 is verified against its outcome.
 - **The attached assistant's part in the process** (P5-N005, broken-down)
   The process pages say what an assistant session attached to a project decides with the owner, what it reports, and how it gets work done, and an amendment to the methodology's reporting rule is ready for the owner to carry.
   [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
