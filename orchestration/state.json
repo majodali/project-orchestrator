@@ -403,7 +403,7 @@
       "kind": "work",
       "title": "The open decisions on demand",
       "outcome": "A session can read every open decision in one call, with the node, the task and session that raised it, the options and the default, without reading the state file.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N005",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -417,6 +417,24 @@
       },
       "done": null,
       "note": "C2 of the specification; its five criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C2. The open decisions on demand\". Closes the second of the two gaps the plan names: the attached assistant has no call that answers the open decisions, and reading the state file costs 811,231 bytes at commit e13e335. Writes majodali/project-orchestrator-service, which RU-016 puts permanently in this project's approved scope; starts by itself, because D204 removed writing to the service repository as a reason to wait for approval."
+    },
+    {
+      "id": "P5-N013",
+      "kind": "check",
+      "title": "Verification of The open decisions on demand",
+      "outcome": "P5-N007 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N007",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p5-n005-attached-assistant.md",
+        "spec": "docs/specs/p5-n005-attached-assistant.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N008",
@@ -10741,7 +10759,7 @@
       "id": "T346",
       "node": "P5-N007",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -10749,11 +10767,11 @@
         "out": null
       },
       "opened": "2026-12-01T03:20:56Z",
-      "closed": null,
+      "closed": "2026-12-01T03:33:35Z",
       "base": "14d3afbf0aa4df416232133a41922a949ca731f7",
-      "ref": null,
-      "pr": null,
-      "summary": "Add a tool that answers every open decision in one call, with node, task, session, options and default, so an attached assistant doesn't need to read the whole state file.",
+      "ref": "81678a9dae79e17ca5b5fd6e0c20e8edfc4aaa70",
+      "pr": "majodali/project-orchestrator-service#77",
+      "summary": "Added open_decisions(ref?, node?): every open decision, or one node's own, with node title, question, options, default, rationale, task and session (from the journal). 11,731-byte answer vs. 845,984-byte state file at this PR's base commit, against the spec's 811,231. Flagged criterion 5's task-loop.md half: a cross-repo write out of scope, delivered per RU-015 in the PR body.",
       "notes": null
     },
     {
@@ -14241,6 +14259,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T345 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D251",
+      "node": "P5-N007",
+      "question": "Criterion 5 of C2 asks docs/process/task-loop.md (majodali/project-orchestrator) to name open_decisions, but C2's own repository is declared as majodali/project-orchestrator-service alone, and this session's scope only reaches that repository. Should the owner hand-carry the text given in PR #77's body into task-loop.md (RU-015), or should C2's repository be amended to include majodali/project-orchestrator so a future task can write it directly?",
+      "options": [
+        "The owner hand-carries the quoted text into task-loop.md as RU-015 describes",
+        "Amend C2 (or open a follow-up child) to add majodali/project-orchestrator to its repository, so the doc update is written directly"
+      ],
+      "default": "The owner hand-carries the quoted text into task-loop.md as RU-015 describes: it is a one-paragraph addition, and RU-015 exists for exactly this gap.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T346 at close.",
       "standing": false,
       "source": null
     }

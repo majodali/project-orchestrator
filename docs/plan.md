@@ -25,6 +25,7 @@ Open decisions:
 - D248 on Report of a failed deploy after the service's own merge (P2-N080): Ratify or strike the three terms the specification introduces, added as proposed rows to docs/vocabulary.md: the grace (the 2 minutes after a merge in which a merge watch closes only on a passing or failing answer), the verdict bound (the 60 minutes at which an unfinished watch closes anyway, reported if still running) and the read cap (the 10 open watches one check reads, oldest merge first). Default: A: ratify all three.
 - D249 on Analysis of the view's layout, comprehensibility and workflows (P5-N003): Fire: too many bare attempts: P5-N003 execute has been fired twice since its last close with no task opened. Default: acknowledge
 - D250 on The old orchestrator parts retired (P2-N050): Criterion 6 of P2-N050 bounds CLAUDE.md and the role pages "as they stand". This round read that as the general 300-line maximum (how-we-work.md:194), since docs/plans/p5-n005-attached-assistant.md:41 records a bound only for the two process pages and gives 143 for CLAUDE.md and 119-129 for the role pages as lengths; under it CLAUDE.md 143->145 and each role page +1 pass. The other reading freezes each page at the length it had, and fails them. Which holds for pages with no recorded bound of their own? Default: the general 300-line maximum unless a tighter bound is recorded, which is how this verification read it; and record a figure for CLAUDE.md and the role pages so the next round does not have to read it
+- D251 on The open decisions on demand (P5-N007) [majodali/project-orchestrator-service]: Criterion 5 of C2 asks docs/process/task-loop.md (majodali/project-orchestrator) to name open_decisions, but C2's own repository is declared as majodali/project-orchestrator-service alone, and this session's scope only reaches that repository. Should the owner hand-carry the text given in PR #77's body into task-loop.md (RU-015), or should C2's repository be amended to include majodali/project-orchestrator so a future task can write it directly? Default: The owner hand-carries the quoted text into task-loop.md as RU-015 describes: it is a one-paragraph addition, and RU-015 exists for exactly this gap.
 
 Gated nodes:
 
@@ -47,7 +48,6 @@ Gated nodes:
 
 ## In flight
 
-- The open decisions on demand (P5-N007) [majodali/project-orchestrator-service] [executing] — T346
 - The three ways a task is taken (P5-N009) [executing] — T348
 - The W-008 amendment proposal (P5-N011) [executing] — T347
 - Determination on W-001 sequence mode (P3-N016) [identified] — T349
@@ -57,6 +57,7 @@ Gated nodes:
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
+- The open decisions on demand (P5-N007) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Sequence mode (P3-N005) [broken-down]
@@ -158,9 +159,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The process pages and the three role pages say, action by action, what the owner answers in an attached assistant session and what they do in the view, and what a session raising an ask does differently.
     [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C1 of the specification, the thin slice: one page, one rule, no code. Its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C1. The place each owner decision is answered". Carries D227 (the view keeps the answer form as the fallback, on a page or panel of its own) and D233 (how a decision is put to the owner is this node's; how often one is asked stays with P2-N051 and fault F1 of P5-N003, D209). Also writes the docs/vocabulary.md row for "attached assistant", ratified by D231.
-  - **The open decisions on demand** (P5-N007, executing) [majodali/project-orchestrator-service]
+  - **The open decisions on demand** (P5-N007, verifying) [majodali/project-orchestrator-service]
     A session can read every open decision in one call, with the node, the task and session that raised it, the options and the default, without reading the state file.
-    after P5-N006 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
+    after P5-N006 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md) · 1 open decision
     Note: C2 of the specification; its five criteria are in docs/specs/p5-n005-attached-assistant.md, section "C2. The open decisions on demand". Closes the second of the two gaps the plan names: the attached assistant has no call that answers the open decisions, and reading the state file costs 811,231 bytes at commit e13e335. Writes majodali/project-orchestrator-service, which RU-016 puts permanently in this project's approved scope; starts by itself, because D204 removed writing to the service repository as a reason to wait for approval.
   - **The answerer and the owner's words on a decision** (P5-N008, specified) [majodali/project-orchestrator-service]
     A decision records who answered it and, when a session closed it on the owner's words, those words as given, and the view shows both.
