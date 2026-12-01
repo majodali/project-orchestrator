@@ -18077,9 +18077,11 @@
         "B: do not, and instead extend GET /health to carry the commit, so the service holds no preview token; the reading is then health and commit only and a criterion's own call stays impossible this way"
       ],
       "default": "A: accept on design 4's bounds. Option B gives the commit check but not a criterion's own call, which is most of the value.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T390 at close.",
+      "chosen": "A: accept, on design 4's bounds — one configured secret, read through the function's execution role, never in an answer, a log, a refusal or the journal",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. All as recommended.",
       "standing": false,
       "source": null
     },
