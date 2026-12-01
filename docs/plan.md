@@ -26,6 +26,7 @@ Open decisions:
 - D249 on Analysis of the view's layout, comprehensibility and workflows (P5-N003): Fire: too many bare attempts: P5-N003 execute has been fired twice since its last close with no task opened. Default: acknowledge
 - D250 on The old orchestrator parts retired (P2-N050): Criterion 6 of P2-N050 bounds CLAUDE.md and the role pages "as they stand". This round read that as the general 300-line maximum (how-we-work.md:194), since docs/plans/p5-n005-attached-assistant.md:41 records a bound only for the two process pages and gives 143 for CLAUDE.md and 119-129 for the role pages as lengths; under it CLAUDE.md 143->145 and each role page +1 pass. The other reading freezes each page at the length it had, and fails them. Which holds for pages with no recorded bound of their own? Default: the general 300-line maximum unless a tighter bound is recorded, which is how this verification read it; and record a figure for CLAUDE.md and the role pages so the next round does not have to read it
 - D251 on The open decisions on demand (P5-N007) [majodali/project-orchestrator-service]: Criterion 5 of C2 asks docs/process/task-loop.md (majodali/project-orchestrator) to name open_decisions, but C2's own repository is declared as majodali/project-orchestrator-service alone, and this session's scope only reaches that repository. Should the owner hand-carry the text given in PR #77's body into task-loop.md (RU-015), or should C2's repository be amended to include majodali/project-orchestrator so a future task can write it directly? Default: The owner hand-carries the quoted text into task-loop.md as RU-015 describes: it is a one-paragraph addition, and RU-015 exists for exactly this gap.
+- D252 on Verification of The open decisions on demand (P5-N013) [majodali/project-orchestrator-service]: Criterion 5 of C2 (P5-N007) is half met: open_decisions is registered unconditionally, with no repository allowlist, so it is reachable by any session that connects, but docs/process/task-loop.md (majodali/project-orchestrator) still does not name it, and C2's declared repository is majodali/project-orchestrator-service alone. Does the RU-015 delivery in PR #77's body satisfy criterion 5, so this verification closes and the service merges, or does the second half stay with C2 (D251's option 2), making this a failed verification and a rework once C2's repository is amended? Note that docs/process/task-loop.md is at exactly its 300-line bound, so carrying the quoted seven-line subsection needs a cut or a decision on the bound. Default: Option 1, criterion 5 met by the RU-015 delivery. If nobody answers, nothing happens: this check node stays gated on this ask and offers verify again once it is answered, and nothing is merged. I recommend option 1 because RU-015 exists for exactly this gap, the upstream text quoted in PR #77 matches docs/process/task-loop.md verbatim at fe41049, and criteria 1 to 4 and criterion 5's reachability half are met.
 
 Gated nodes:
 
@@ -49,7 +50,6 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The open decisions on demand (P5-N013) [majodali/project-orchestrator-service] [specified] — T351
 - The three ways a task is taken (P5-N009) [executing] — T348
 - Determination on W-001 sequence mode (P3-N016) [identified] — T349
 
@@ -164,9 +164,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A session can read every open decision in one call, with the node, the task and session that raised it, the options and the default, without reading the state file.
     after P5-N006 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md) · 1 open decision
     Note: C2 of the specification; its five criteria are in docs/specs/p5-n005-attached-assistant.md, section "C2. The open decisions on demand". Closes the second of the two gaps the plan names: the attached assistant has no call that answers the open decisions, and reading the state file costs 811,231 bytes at commit e13e335. Writes majodali/project-orchestrator-service, which RU-016 puts permanently in this project's approved scope; starts by itself, because D204 removed writing to the service repository as a reason to wait for approval.
-    - check: **Verification of The open decisions on demand** (P5-N013, specified) [majodali/project-orchestrator-service]
-      P5-N007 is verified against its outcome.
-      [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
   - **The answerer and the owner's words on a decision** (P5-N008, specified) [majodali/project-orchestrator-service]
     A decision records who answered it and, when a session closed it on the owner's words, those words as given, and the view shows both.
     after P5-N007 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
