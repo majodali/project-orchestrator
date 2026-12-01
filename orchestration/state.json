@@ -2944,7 +2944,10 @@
       "parent": "P2-N050",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T340: Criterion 6 not met. docs/process/task-loop.md is 302 lines at def469e, over its recorded 300-line bound (D199; docs/plans/p5-n005-attached-assistant.md:41, p2-n080-deploy-report.md:263). T338 added two net lines to a page already at its bound without removing any. Criteria 1-5 and 7 met; check, test, lint, format and sync_agents --check all pass."
+      },
       "start": "auto",
       "docs": {
         "plan": null,
@@ -10597,7 +10600,7 @@
       "id": "T340",
       "node": "P2-N101",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -10605,11 +10608,11 @@
         "out": null
       },
       "opened": "2026-12-01T03:02:36Z",
-      "closed": null,
+      "closed": "2026-12-01T03:07:36Z",
       "base": "d361a8720706ec28f0e0181ce1c0ea9131758fba",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N050 (the old orchestrator parts retired) against its criteria and outcome, re-checking criterion 3 which T335 found unmet.",
+      "summary": "Criterion 6 not met. docs/process/task-loop.md is 302 lines at def469e, over its recorded 300-line bound (D199; docs/plans/p5-n005-attached-assistant.md:41, p2-n080-deploy-report.md:263). T338 added two net lines to a page already at its bound without removing any. Criteria 1-5 and 7 met; check, test, lint, format and sync_agents --check all pass.",
       "notes": null
     },
     {

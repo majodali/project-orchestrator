@@ -37,13 +37,13 @@ Gated nodes:
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [planned]
+- The old orchestrator parts retired (P2-N050) [verifying]
 - The break down offer and the planning step's repository (P2-N071) [planned]
 - Bounded size of the service's answers (P2-N081) [planned]
 
 ## In flight
 
 - Verification of The place each owner decision is answered (P5-N012) [specified] — T341
-- Verification of The old orchestrator parts retired (P2-N101) [specified] — T340
 - Report of a failed deploy after the service's own merge (P2-N080) [planned] — T339
 
 ## In progress, children carry the work
@@ -63,7 +63,6 @@ Gated nodes:
 - Several projects and repositories in one instance (P2-N026) [broken-down]
 - Orchestrator session that keeps work moving (P2-N027) [broken-down]
 - Tasks started by the service through scheduled tasks (P2-N046) [broken-down]
-- The old orchestrator parts retired (P2-N050) [verifying]
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
 
 ## Waiting on a dependency
@@ -86,6 +85,7 @@ Gated nodes:
 ## Blocked
 
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
+- Verification of The old orchestrator parts retired (P2-N101) [specified] — T340: Criterion 6 not met. docs/process/task-loop.md is 302 lines at def469e, over its recorded 300-line bound (D199; docs/plans/p5-n005-attached-assistant.md:41, p2-n080-deploy-report.md:263). T338 added two net lines to a page already at its bound without removing any. Criteria 1-5 and 7 met; check, test, lint, format and sync_agents --check all pass.
 
 ## The plan
 
@@ -525,7 +525,7 @@ Documents: [plan](plans/orchestration-service.md).
       Both repositories say a fired session claims its task with task_next, and the orchestrator role, its watcher and its decision script are retired or recorded as the owner's fallback, with nothing left telling a session to start another's task.
       after P2-N033
       Note: Slice 5 of P2-N046, carrying out D120. Criteria: docs/plans/p2-n046-service-fired-sessions.md, "What becomes of the rest of P2-N027" and criterion 9, and this note. Writes CLAUDE.md, .claude/agents/ and docs/process/ here, and CLAUDE.md in majodali/project-orchestrator-service (standing, RU-016), so it starts on approval. Waits for P2-N033, slice 4: nothing done is undone until the end-to-end run has passed (D120). Criteria. (1) The "Delegated tasks" rule in this repository's CLAUDE.md says what the 2026-11-19 test showed: a session does not start another session's task, and a session fired by a scheduled task claims with task_next without asking a person. The service repository's CLAUDE.md says the same. (2) The role pages under .claude/agents/ and their generated copies say the same, by node plugin/scripts/sync_agents.ts, and docs/process/how-we-work.md's one page on how work starts agrees with them. (3) No page in either repository still tells a session to start another session's task or to send it a brief. (4) The orchestrator role, plugin/scripts/orchestrate_next.ts and plugin/scripts/plan_watch.ts are either removed, with git keeping the history, or kept and recorded as the owner's fallback and as the only time-based nudge; whichever is done, the pages say which and why. (5) The helper-session pattern for a second repository is struck from docs/process/how-we-work.md, since a scheduled task per repository replaces it. (6) Each page stays within its line bound: how-we-work.md at or below 200 lines, CLAUDE.md and the role pages as they stand. (7) One pull request in each repository.
-      - check: **Verification of The old orchestrator parts retired** (P2-N101, specified)
+      - check: **Verification of The old orchestrator parts retired** (P2-N101, specified, blocked: T340: Criterion 6 not met. docs/process/task-loop.md is 302 lines at def469e, over its recorded 300-line bound (D199; docs/plans/p5-n005-attached-assistant.md:41, p2-n080-deploy-report.md:263). T338 added two net lines to a page already at its bound without removing any. Criteria 1-5 and 7 met; check, test, lint, format and sync_agents --check all pass.)
         P2-N050 is verified against its outcome.
     - **Recovery of a node after an acknowledged fire report** (P2-N082, done 2026-11-27) [majodali/project-orchestrator-service]
       A node whose fires were reported to the owner is fired again once the owner acknowledges the report, and is reported again only after fresh bare attempts.
