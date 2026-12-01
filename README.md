@@ -58,12 +58,12 @@ them by hand.
 A session started in this repository receives the plan's brief from a
 session start hook: the tasks on offer, what is in flight and what
 waits on the owner. It names the task it would take and asks before
-claiming it, unless another session started it with a delegation
-brief. Work on a node then goes through the service's task
-loop: `task_next`, `task_open`, a branch with a pull request, and
-`task_close`. The service merges the pull request when the result is
-accepted. [How we work](docs/process/how-we-work.md) gives the loop,
-the roles and the owner's decisions.
+claiming it, unless a scheduled task fired it or the orchestrator
+started it with a brief. Work on a node then goes through the
+service's task loop: `task_next`, `task_open`, a branch with a pull
+request, and `task_close`. The service merges the pull request when
+the result is accepted. [How we work](docs/process/how-we-work.md)
+gives the loop, the roles and the owner's decisions.
 
 ## Enlisting a repository
 
