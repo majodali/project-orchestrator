@@ -19780,9 +19780,11 @@
         "Add a decision whose question says an earlier recorded decision already settles it, which the triager must cite"
       ],
       "default": "Keep the one kind: an empty list is the safe failure, and the triager's worth is its one notification. The owner widens it once the notifications show which kind repeats.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T446 at close.",
+      "chosen": "Keep the one kind, the triager sorting and notifying but closing nothing",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Test it; add the node; all others as recommended",
       "standing": false,
       "source": null
     },
