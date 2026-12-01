@@ -11549,11 +11549,14 @@
       "step": "execute",
       "status": "closed",
       "role": "implementer",
-      "model": null,
+      "model": "claude-sonnet-5",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 76,
+        "out": 30907,
+        "cacheRead": 4855108,
+        "cacheWrite": 121933
       },
+      "costSource": "transcript",
       "opened": "2026-12-01T10:01:36Z",
       "closed": "2026-12-01T10:06:49Z",
       "base": "34dc718f2cd75440aac782478742396fe139c017",
