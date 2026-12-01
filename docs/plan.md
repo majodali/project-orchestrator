@@ -30,7 +30,6 @@ Gated nodes:
 
 ## In flight
 
-- Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service] [verifying] — T435
 - The view's browser checks in the pull-request checks (P5-N031) [majodali/project-orchestrator-service] [executing] — T430
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [executing] — T436
 - This repository's type check passing after the pin move (P2-N130) [executing] — T437
@@ -39,6 +38,7 @@ Gated nodes:
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
+- Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service] [verifying]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -76,7 +76,6 @@ Gated nodes:
 
 ## Blocked
 
-- Verification of Statuses on the nodes in place of the lists (P5-N029) [majodali/project-orchestrator-service] [specified] — T426: Failed on the merge, not the work: PR #90 conflicts with main in src/view/appScript.ts, src/view/treePage.ts and src/view/preview/ownerActionsCheck.ts (PRs #88 and #83 landed after its base), so no close can merge it. Its GitHub checks have still never run (D317). Every criterion itself met; merge main and push.
 - Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service] [specified] — T434: Criteria 1, 2, 5 met at #89 head 226eba2; build, lint, format, 547 tests reproduced, five checks green. Criterion 3 not met: task-cost.ts still measures every task from 2026-11-16, names no taken. Criterion 4 not met: no cost-window test. Criterion 6 not met: pin still e6138bb, which lacks taken. All three need D312's task in majodali/project-orchestrator (T408's precedent).
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
@@ -149,8 +148,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The three lists are gone, every node row carries its status and a recently finished node its quasi-status, each ancestor carries a count per status, and a control moves the owner to the next node that needs them.
     after P5-N017
     Note: X2 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here. Recorded at the owner's instruction, 2026-12-01 (D317, answered as the delegating session recommended: neither option). The checks on majodali/project-orchestrator-service#90 did not start because the pull request conflicts with main: GitHub reported it `dirty` at head b0dfebe on 2026-12-01, and it runs no `pull_request` workflow on a pull request it cannot merge. It is not a lost event, and no re-run can help. The verification closes blocked on the conflict; the rework merges main into the branch, resolves the conflict, and the five checks then run on the new commit. Note for that rework: main gained `nextStep` on every node (P2-N111, #83) and the session field on a task (P5-N024, #85) since this branch was cut, and a hand-built sample node must carry `nextStep`. The same cause explains D279 on P2-N104 that morning.
-    - check: **Verification of Statuses on the nodes in place of the lists** (P5-N029, specified, blocked: T426: Failed on the merge, not the work: PR #90 conflicts with main in src/view/appScript.ts, src/view/treePage.ts and src/view/preview/ownerActionsCheck.ts (PRs #88 and #83 landed after its base), so no close can merge it. Its GitHub checks have still never run (D317). Every criterion itself met; merge main and push.) [majodali/project-orchestrator-service]
-      P5-N019 is verified against its outcome.
   - **The tree served as data, with folds kept** (P5-N020, specified) [majodali/project-orchestrator-service]
     The page fetches the skeleton rather than a whole page when the plan changes, and the folds and the unfold mode survive a reload.
     after P5-N019

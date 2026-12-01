@@ -431,10 +431,7 @@
       "parent": "P5-N019",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T426: Failed on the merge, not the work: PR #90 conflicts with main in src/view/appScript.ts, src/view/treePage.ts and src/view/preview/ownerActionsCheck.ts (PRs #88 and #83 landed after its base), so no close can merge it. Its GitHub checks have still never run (D317). Every criterion itself met; merge main and push."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -14203,7 +14200,7 @@
       "id": "T435",
       "node": "P5-N019",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtvfmFif4CvMNSDHna",
@@ -14212,11 +14209,11 @@
         "out": null
       },
       "opened": "2026-12-01T22:06:57Z",
-      "closed": null,
+      "closed": "2026-12-01T22:12:40Z",
       "base": "637cd6f732f375d6b5bed1a94129a7af3113fb94",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: merge main into PR #90's branch to resolve the conflict so GitHub checks can run; no functional changes.",
+      "ref": "37f26c0f201d3b64fb07acb7857d5c744f26e578",
+      "pr": "majodali/project-orchestrator-service#90",
+      "summary": "Merged main into PR #90's branch, resolving conflicts in appScript.ts (combined both doc-comment additions), treePage.ts (combined both li attributes) and ownerActionsCheck.ts (kept start: approve, added the missing nextStep). Also added nextStep to two other hand-built sample nodes the build then flagged. Build, test, lint, format and all five GitHub checks now pass.",
       "notes": null
     },
     {
