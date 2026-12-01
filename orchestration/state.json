@@ -11835,7 +11835,7 @@
       "id": "T382",
       "node": "P5-N016",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -11843,11 +11843,11 @@
         "out": null
       },
       "opened": "2026-12-01T10:19:11Z",
-      "closed": null,
+      "closed": "2026-12-01T10:27:19Z",
       "base": "c69d8eb8d768d351e3e620db525d098d7689f05d",
-      "ref": null,
+      "ref": "cc4b59239405526d91fa9acc4df2d127a4c1740c",
       "pr": null,
-      "summary": "Verify P5-N008, the answerer and the owner's words on a decision, against its criteria and outcome at the pull request's head.",
+      "summary": "Criteria 1-4 met: the fields, decision_close as the only writer, the view's rendering and the four tests, reproduced at cc4b592 (build, 507 tests, lint, format pass; CI green). Criterion 6's measurement reproduced: 0 violations and 4 warnings with the pin behind, 0 and 3 with this build. Criteria 5 and 6's post-deploy halves cannot be met before the merge.",
       "notes": null
     },
     {
@@ -15789,6 +15789,38 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T380 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D283",
+      "node": "P5-N016",
+      "question": "C3's criterion 6 has this repository's project-orchestrator-service pin bumped to the deployed commit by a second execute task on P5-N008, once the service change is deployed (D240). The service deploys only after it merges majodali/project-orchestrator-service#82, which it does only when this verification closes `closed`, so no task can meet criterion 6 before P5-N008 is done. How is it carried?",
+      "options": [
+        "Close the next verification `blocked` on criterion 6: P5-N008 offers `execute` again, that task bumps the pin to commit cc4b592 in a majodali/project-orchestrator pull request, and the service merges both pull requests at the following `closed` verification.",
+        "Amend criterion 6 to drop the pin bump and carry it as a new child of P5-N005 after the deploy, against D240's choice of a second execute task on this same child; P5-N008 then verifies `closed` on criteria 1-5.",
+        "Keep criterion 6 as written and hold P5-N008 until the owner merges and deploys #82 by hand, after which the second execute task bumps the pin to the deployed commit."
+      ],
+      "default": "The first: it honours D240's shape, needs no amendment, and only reads \"the deployed commit\" as the commit under verification, which a git pin to cc4b592 satisfies once #82 merges.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T382 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D284",
+      "node": "P5-N016",
+      "question": "C3's criterion 5 measures, over every decision closed after the deploy, whether a reader can name the answerer from the state file alone, recorded with the count (RU-019). Nothing has deployed, so the population is empty and the recorded count is 0. Is that record enough at the gate?",
+      "options": [
+        "Met by the record of 0 at the gate, with the real count taken on whichever node the first ask settles.",
+        "Strike criterion 5 from C3's gate and move it to that post-deploy node.",
+        "Hold P5-N008 until the count can be taken after the deploy."
+      ],
+      "default": "Met by the record of 0 at the gate: the number, the method and the conclusion are recorded, which RU-019 asks, and the real count belongs with the post-deploy node.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T382 at close.",
       "standing": false,
       "source": null
     }
