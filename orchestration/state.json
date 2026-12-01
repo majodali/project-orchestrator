@@ -19373,9 +19373,11 @@
         "Move the job onto the mcr.microsoft.com/playwright Docker image"
       ],
       "default": "Accept the variance as-is — it is apt/network noise on GitHub's shared runners, not a design flaw in this job, and two of three real runs were well under the ~3 minute figure.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T430 at close.",
+      "chosen": "Accept the variance as-is",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 and 2 as recommended; planner prompt amended",
       "standing": false,
       "source": null
     },
