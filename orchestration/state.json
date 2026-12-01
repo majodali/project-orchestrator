@@ -19532,9 +19532,11 @@
         "widen open_decisions's read to the frozen journal plus every rotated month, so no decision's origin is lost"
       ],
       "default": "acceptable: it degrades the same way an older, pre-journal decision already does",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T447 at close.",
+      "chosen": "acceptable: it degrades the same way an older, pre-journal decision already does",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 and 2 as recommended; planner prompt amended",
       "standing": false,
       "source": null
     },
