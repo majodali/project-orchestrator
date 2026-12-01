@@ -10664,6 +10664,25 @@
       "pr": null,
       "summary": "Rework after T341: fix how-we-work.md criterion 3 wording (close carries the owner's words) and record the missing wc -l counts for criterion 6.",
       "notes": null
+    },
+    {
+      "id": "T343",
+      "node": "P2-N050",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T03:12:23Z",
+      "closed": null,
+      "base": "cdc5ce77fb2b17e052b7448d4b6907aa09805bed",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework on P2-N050: fix criterion 6 (docs/process/task-loop.md over its 300-line bound) named by T340's failed verification, on PR #121.",
+      "notes": null
     }
   ],
   "decisions": [
