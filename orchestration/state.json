@@ -2312,16 +2312,16 @@
     {
       "id": "P2-N025",
       "kind": "work",
-      "title": "Faster writes, a bounded journal and a deploy write test",
-      "outcome": "A state write returns faster, the journal stops growing without bound, and the deploy check proves a write end to end: the review's service findings (D068).",
-      "stage": "identified",
+      "title": "The service's state store, a bounded journal and a deploy write test",
+      "outcome": "The service answers and writes from state it holds, mirrors every change to GitHub with retries and reports divergence, keeps the journal bounded, serves the view without a GitHub read, and proves a write in the deploy check.",
+      "stage": "planned",
       "parent": "P2-N001",
       "repository": null,
       "after": [],
       "hold": null,
       "start": "auto",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": null
       },
       "done": null,
@@ -10453,7 +10453,7 @@
       "id": "T334",
       "node": "P2-N025",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "tokens": {
@@ -10461,11 +10461,11 @@
         "out": null
       },
       "opened": "2026-12-01T02:33:36Z",
-      "closed": null,
+      "closed": "2026-12-01T02:55:45Z",
       "base": "3ad63d7167c32c3851e80b34a3a6224ef123a15e",
-      "ref": null,
-      "pr": null,
-      "summary": "Plan the node: write the plan document and criteria for faster service writes, a bounded journal, a deploy write test, and the owner's new direction (service-managed state with GitHub following, ending the view's poll of GitHub), with the order of the work and the asks.",
+      "ref": "38c62cf",
+      "pr": "majodali/project-orchestrator#122",
+      "summary": "P2-N025 planned in docs/plans/p2-n025-service-state-store.md: D068's three findings plus the owner's direction of 2026-12-01, as six parts in order (bounded journal, deploy write check, the view off GitHub, the held state, GitHub's notifications, the records), 20 criteria, three owner actions, the records superseded, and five asks.",
       "notes": null
     },
     {
@@ -13820,6 +13820,84 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T336 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D242",
+      "node": "P2-N025",
+      "question": "Ratify the change of direction (the service holds the plan and answers from it, GitHub follows as the record, no git-only path) and the records it supersedes: D006's \"git is authoritative\", docs/process/how-we-work.md's \"The plan and its one writer\", docs/plans/rebuild.md's outcome, R10's mitigation in docs/open-risks.md, and the service repository's CLAUDE.md Conventions?",
+      "options": [
+        "Ratify as docs/plans/p2-n025-service-state-store.md states them",
+        "Ratify the direction but keep git authoritative when the two differ",
+        "Defer the direction; take parts C1 (bounded journal) and C2 (deploy write check) only"
+      ],
+      "default": "Ratify as docs/plans/p2-n025-service-state-store.md states them",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T334 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D243",
+      "node": "P2-N025",
+      "question": "Where does the held state live, and is its cost approved (D204, spending)? orchestration/state.json is 812,564 bytes today, 182,549 compressed, against DynamoDB's 400 KB item ceiling.",
+      "options": [
+        "One object per project in S3 for the state and the journal, with a DynamoDB item per project as the version authority (the plan is written to this)",
+        "DynamoDB alone, with the state compressed",
+        "No new resource: keep reading and writing GitHub on every call"
+      ],
+      "default": "One object per project in S3 for the state and the journal, with a DynamoDB item per project as the version authority (the plan is written to this)",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T334 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D244",
+      "node": "P2-N025",
+      "question": "What is authoritative when the held state and git differ?",
+      "options": [
+        "The held state; a change made in git by hand is a divergence, reported in the view and never adopted without the owner",
+        "Git; the service discards its newer version and re-reads"
+      ],
+      "default": "The held state; a change made in git by hand is a divergence, reported in the view and never adopted without the owner",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T334 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D245",
+      "node": "P2-N025",
+      "question": "Where does this node's work sit against everything else (the owner: \"it needs some planning and prioritization against everything else\")?",
+      "options": [
+        "C1 (bounded journal) and C2 (deploy write check) now, C3 (the view off GitHub) next, and C4 to C6 placed by the owner after P5-N003's view work",
+        "All six parts in order, starting now",
+        "C1 and C2 only; re-ask when the poll's share of the GitHub rate limit actually bites"
+      ],
+      "default": "C1 (bounded journal) and C2 (deploy write check) now, C3 (the view off GitHub) next, and C4 to C6 placed by the owner after P5-N003's view work",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T334 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D246",
+      "node": "P2-N025",
+      "question": "Ratify or strike the five terms the plan proposes in docs/vocabulary.md: held state, the record, mirror, version marker, divergence report?",
+      "options": [
+        "Ratify all five",
+        "Strike or rename some, saying which"
+      ],
+      "default": "Ratify all five",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T334 at close.",
       "standing": false,
       "source": null
     }
