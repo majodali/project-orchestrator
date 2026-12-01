@@ -11438,6 +11438,25 @@
       "pr": null,
       "summary": "Verify P2-N105 (The bounded write answer) against its criteria in the P2-N081 specification, reading the work in a read-only clone of majodali/project-orchestrator-service.",
       "notes": null
+    },
+    {
+      "id": "T370",
+      "node": "P2-N109",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T09:39:09Z",
+      "closed": null,
+      "base": "4239444d55f0cea2c93ba703592ced2170fc3ef5",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N104, The claim's envelope, against its criteria in the P2-N081 specification: the claim's answer bounded, precedents graded, each pull request's diff and checks read.",
+      "notes": null
     }
   ],
   "decisions": [
