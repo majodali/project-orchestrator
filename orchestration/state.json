@@ -15674,9 +15674,9 @@
         "C: hold C3's plan until line P3's re-plan settles order"
       ],
       "default": "A: no order field; C3's plan settles only the trusted channel for a fired session, and order stays tree order until line P3's re-plan",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T374 at close.",
+      "chosen": "A: no order field; C3's plan settles only the trusted channel for a fired session, and order stays tree order until line P3's re-plan",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
       "standing": false,
       "source": null
     },
