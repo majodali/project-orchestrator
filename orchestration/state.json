@@ -18111,9 +18111,11 @@
         "Amend the cover note to record P3-N016's proposal as queuing behind P3-N012's output specifically"
       ],
       "default": "Accept as recorded: co-batching keeps one batch in flight and the cover note states the real state",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T403 at close.",
+      "chosen": "Accept as recorded: co-batching keeps one batch in flight and the cover note states the real state",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. All as recommended.",
       "standing": false,
       "source": null
     },
