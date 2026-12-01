@@ -14028,6 +14028,26 @@
       "pr": null,
       "summary": "Add a CI job that runs every browser-based check under src/view/preview/ against a locally served view, so a pull request fails if one breaks, without a person running the script by hand.",
       "notes": null
+    },
+    {
+      "id": "T431",
+      "node": "P5-N028",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Muorky1VgFE1YTyceS",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T21:51:07Z",
+      "closed": null,
+      "base": "b12fbf2d34530da7792c6d4360fac8d4ff2b7d45",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N010, \"The way a task was taken on its record\", against its criteria and outcome, at the rework's head in majodali/project-orchestrator-service.",
+      "notes": null
     }
   ],
   "decisions": [
