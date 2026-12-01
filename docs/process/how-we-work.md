@@ -58,17 +58,15 @@ A node's stage decides the step on offer:
 | `verifying` | `verify`, on its check node | reviewer | `done` |
 | `verifying`, verification failed | `execute`, the rework | implementer | `verifying`, a new round |
 
-Verification runs on a check node: a child the service adds, titled
-"Verification of ...". When the reviewer closes it `closed`, the service merges the node's pull requests and marks the node done: a criterion
-needing a running deployment is verified against a preview before the merge, so no merge ever waits on the owner. A planning step's pull
-request merges at its own close. GitHub deletes a merged branch, by the repository's setting; no session does.
-
-A reviewer closes a failed verification as `blocked`, naming each
-unmet criterion. Nothing then waits on the owner: the node offers
-`execute` again, the rework's task is told what failed, and its close
-sends the node back to be verified. The service refuses to merge a
-pull request with commits made after its last execute task closed,
-so a fix after a close is always a rework task.
+Verification runs on a check node, a hidden child added for the step.
+Closing it `closed` merges the node's pull requests and marks it
+done (a criterion needing a running deployment is verified against a
+preview first, so no merge waits on the owner); a planning step's
+pull request merges at its own close instead. Closing it `blocked`
+names each unmet criterion and sends the node back to offer `execute`
+again, the rework, with no owner action; a fix after a close is
+always a rework task. [The task loop](task-loop.md#the-check-node)
+has the detail.
 
 A node offers no step while it is held or parked, waits for a dependency
 or for approval, has an open task or an open decision, or stands below a
@@ -94,13 +92,12 @@ Four role agents live in `.claude/agents/`, each a page to follow:
 - **Reviewer**: the `verify` step. Checks every criterion itself and
   reports; it never fixes.
 - **Orchestrator**: takes no task. The owner starts one session and
-  names the role. A script tells it which sessions to start or message,
-  and a background watcher wakes it on a new action or a due check of an
-  open task. It returns to the owner on a failed check, a scope change,
-  a decision that is the owner's, or a close with asks. It is the
-  owner's fallback and the only time-based nudge now that the
-  service fires an offered step itself (P2-N046); nothing here
-  replaces `checkAfterMinutes`.
+  names the role; a script tells it which sessions to start or
+  message, and a watcher wakes it on a new action or a due check. It
+  returns to the owner on a failed check, a scope change, an owner
+  decision, or a close with asks. It is the owner's fallback and the
+  only time-based nudge now the service fires an offered step itself
+  (P2-N046); nothing here replaces `checkAfterMinutes`.
 
 A session may take any role. Each agent names its model, but a session
 runs on the model it was started on: whoever starts it chooses the
@@ -112,20 +109,18 @@ model than its role's; the cost hook records the one that ran.
 ## Enlisting a repository
 
 A repository is enlisted when a session started in it can call the
-service. Four things make that true:
-
-1. **An instance of the service serves the repository.** Deploying
-   one, and installing the GitHub App, are the owner's actions, listed in the service's
-   [runbook](https://github.com/majodali/project-orchestrator-service/blob/main/docs/runbook.md).
-2. **`.mcp.json` at the repository root** names the instance: type
-   `http`, the endpoint's `url`, the header
-   `"Authorization": "Bearer ${MCP_AUTH_TOKEN}"` and a `timeout` of
-   30000. The token's value is never committed, pasted or logged.
-3. **`.claude/settings.json`** sets `enableAllProjectMcpServers` to true and registers
-   `plugin/scripts/task_cost_hook.ts` after `task_close`, and `plugin/scripts/session_start.ts`
-   at session start where the repository carries its own `orchestration/state.json`.
-4. **`MCP_AUTH_TOKEN` is set** where the session starts: a shell
-   export locally, the environment's variables in a cloud session.
+service. Four things make that true: an instance of the service
+serves it (the owner deploys one and installs the GitHub App, per the
+service's [runbook](https://github.com/majodali/project-orchestrator-service/blob/main/docs/runbook.md));
+`.mcp.json` at its root names the instance (type `http`, the
+endpoint's `url`, the header `"Authorization": "Bearer ${MCP_AUTH_TOKEN}"`
+and a `timeout` of 30000, the token's value never committed, pasted or
+logged); `.claude/settings.json` sets `enableAllProjectMcpServers` to
+true and registers `plugin/scripts/task_cost_hook.ts` after
+`task_close` and `plugin/scripts/session_start.ts` at session start
+where it carries its own `orchestration/state.json`; and
+`MCP_AUTH_TOKEN` is set where the session starts, a shell export
+locally or the environment's variables in a cloud session.
 
 The state file first arrives by one pull request, written by
 `plan-state import` from the project's Backlog. To confirm an
@@ -133,40 +128,48 @@ enlistment, call `service_identity`. If the service cannot be
 reached, stop and tell the person: there is no git-only fallback
 (D014), so do not retry and do not edit the state file by hand.
 
-## What a session sees when it starts
+## The three ways a task is taken
 
-The session start hook fetches `origin/main`, fast-forwards a clean
-checkout on `main`, installs dependencies in a cloud session, shows
-the person a short summary, and gives the session the plan's brief.
-In its first reply the session names the task it would take and asks
-before claiming it, unless a scheduled task fired it or the
-orchestrator started it with a brief (CLAUDE.md, Delegated tasks).
+A session start hook fetches `origin/main`, fast-forwards a clean
+checkout, installs dependencies in a cloud session, and gives the
+session the plan's brief. In its first reply the session names the
+task it would take and asks before claiming it, unless a scheduled
+task fired it or the orchestrator started it with a brief — one of
+the three ways a task is taken, never called way A, B or C
+(CLAUDE.md, Delegated tasks):
 
-## Starting a session
+- **Run by the service**, the default: it fires a session for the
+  offered step (P2-N046), claimed with `task_next` unasked, the fire
+  being the owner's own instruction (the 2026-11-19 test).
+- **Worked by the attached assistant**: it opens the task itself and
+  does the step, when it already holds the context a fresh session
+  would pay for again, or speed matters more than cost.
+- **Delegated by the assistant**: it starts a session on a
+  delegation brief, when the step wants a role page's discipline and
+  a fresh context the service will not offer — a `break down`, which
+  `task_next` never offers a planner (P2-N071).
 
-A session does not start another session's task. A controlled test
-(2026-11-19, P2-N046) found that none of 11 sessions started this
-way opened the task its brief named; a session the owner's own
-scheduled task fired did, unblocked and unasked. The service now
-fires that task itself for an offered step (P2-N046), including for
-a second repository, replacing the pattern this section once
-described. The orchestrator role is the exception, kept as the
-owner's fallback and the only time-based nudge (The roles, below): a
-session it starts still claims by its brief, and stays answerable
-for what it starts.
+The same in all three: a node with a title, an outcome and criteria
+(state-model.md); a task before any write (The task loop, above); a branch
+and a pull request the service merges, never the session, a verification
+on the check node, and a cost record on the task (task-loop.md). What the
+attached assistant may not do on its own judgement: merge a pull request a
+task carries, which the service merges; remove a node except an obsolete
+one under an open task; start a node D204 reserves to the owner; answer
+its own ask; edit the five files the service owns; or pass anything but
+the owner's own words, given in that conversation, as `ownerInstruction`.
 
 ## The checks
 
-- `npm run check` runs `plan-state check` over the state file: the
-  schema, the invariants, and that the renderings are current. It is
-  the one validity rule. The service runs the same check before every
-  write and commits nothing that fails it.
-- `npm test`, `npm run lint` and `npm run format` cover the scripts.
-- CI runs these four on every pull request and on `main`, and fails
-  a pull request that changes a file the service owns.
+- `npm run check` runs `plan-state check` over the state file (the
+  schema, the invariants, the renderings), the one validity rule; the
+  service runs the same check before every write.
+- `npm test`, `npm run lint` and `npm run format` cover the scripts;
+  CI runs all four on every pull request and on `main`, and fails a
+  pull request that changes a file the service owns.
 - The TypeScript scripts need Node 22.18.0 or later (23.6.0 on the
-  23.x line). The tools run by hand check this and exit non-zero; the
-  two hooks do not, and never fail a session.
+  23.x line), checked by the tools run by hand, not by the two hooks,
+  which never fail a session.
 
 ## The owner's decisions
 
@@ -179,9 +182,8 @@ and a default; the node offers no step until it is answered.
   answer its own ask. The view keeps this as the fallback (D227):
   P5-N003's node panel.
 - **Starts, holds and reviews.** Approving a start (D204), lifting a
-  hold and accepting a review are each one action, in the view.
-- **Standing decisions.** A decision marked standing is a precedent:
-  every task receives all of them at `task_open`.
+  hold and accepting a review are each one action in the view, and a
+  standing decision is a precedent every task receives at `task_open`.
 
 A report to the owner has four parts, in order: the asks, what was
 settled, what changed with a pointer to each place, and the terms
@@ -190,9 +192,8 @@ introduced. An empty part is stated, never dropped.
 ## Documents
 
 - A node's criteria are a list of at most 20 items in its plan
-  document. No node needs a document for its own sake.
-- A new hand-written document is at most 300 lines.
-- Documentation moves in the same pull request as the work.
+  document; no node needs one for its own sake, and a new
+  hand-written document is at most 300 lines, moving with the work.
 - A document that no longer describes what we do moves to
   `docs/archive/`, opening with a status line that says why and what
   replaced it. Archived files are records: nothing loads them.
