@@ -10991,6 +10991,25 @@
       "pr": null,
       "summary": "Criterion 5 not met: CLAUDE.md in majodali/project-orchestrator-service untouched, still the pre-2026-11-19 delegation text; no task covered it. Criterion 3 not met: of five shared things only \"a task before any write\" names its rule; node, pull request, verification and cost name none. Criteria 1, 2, 4, 6 met; CI green at 10d60f8.",
       "notes": null
+    },
+    {
+      "id": "T355",
+      "node": "P5-N014",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T03:54:20Z",
+      "closed": null,
+      "base": "7a2039ff47212994bf199fe0c7db6b63b5bf40e0",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N011, The W-008 amendment proposal, against its criteria and outcome. Check every criterion myself against the pull request at its head, and close with the verdict.",
+      "notes": null
     }
   ],
   "decisions": [

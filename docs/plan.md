@@ -56,7 +56,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- Verification of The W-008 amendment proposal (P5-N014) [specified] — T355
 
 ## In progress, children carry the work
 
@@ -189,6 +189,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A proposal is ready for the owner to carry that asks the methodology to let a report drop the parts the reader's own surface already shows, in the delivery form this project uses.
     after P5-N006 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C6 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C6. The W-008 amendment proposal". It drafts now and completes at the artifact: RU-001 allows a proposal draft before its evidencing node closes and RU-003 completes such a node at the artifact, so D230 ("join the next batch") governs when the owner carries it, not when it is drafted. The specification's C6 row says the child is gated behind the batch; it is not, and T336's pull request corrects that line. Proposal-class, so it gates at verifying by RU-005. Risk the plan records: majodali/methodology is not readable from a session in this repository, and RU-015 requires W-008's current text quoted verbatim with a provenance line, so this child runs where it can be read or asks the owner for the text with its commit. No file under it edits CLAUDE.md's cached W-008 block.
+    - check: **Verification of The W-008 amendment proposal** (P5-N014, specified)
+      P5-N011 is verified against its outcome.
+      [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
 
 ### Project comprehension and continuous implementation (P3-N001)
 
