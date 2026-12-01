@@ -179,4 +179,4 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The merge watch and the report** (P2-N118) [majodali/project-orchestrator-service] — When: not dated. Status: executing, ready, starts automatically. Pointer: `orchestration/state.json`.
 - [ ] **The failed merge in the view** (P2-N119) [majodali/project-orchestrator-service] — When: after P2-N118. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **The rule for a failed check after a merge** (P2-N120) — When: after P2-N118. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
-- [ ] **What a reviewer needs from the preview, answered by the service** (P2-N116) — When: not dated. Status: planned, in flight. Pointer: [plan](plans/p2-n116-preview-read-by-service.md).
+- [ ] **What a reviewer needs from the preview, answered by the service** (P2-N116) — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md).
