@@ -465,7 +465,7 @@
       "kind": "work",
       "title": "The selected node's dependencies in the tree",
       "outcome": "Selecting a node highlights what it requires and what requires it in two colours, transitive ones lighter.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -479,6 +479,24 @@
       },
       "done": null,
       "note": "X6 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in \"The path\" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 (\"Break them down\"), from the specification; the criteria are the specification's and are not restated here."
+    },
+    {
+      "id": "P5-N027",
+      "kind": "check",
+      "title": "Verification of The selected node's dependencies in the tree",
+      "outcome": "P5-N023 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N023",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N024",
@@ -13361,7 +13379,7 @@
       "id": "T417",
       "node": "P5-N023",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsAEGwceRxktGp5RYo",
@@ -13370,11 +13388,11 @@
         "out": null
       },
       "opened": "2026-12-01T19:48:50Z",
-      "closed": null,
+      "closed": "2026-12-01T19:59:51Z",
       "base": "3000bf7f2fe6b43fc92009f48031236bb590f45e",
-      "ref": null,
-      "pr": null,
-      "summary": "Highlight, on selecting a node in the tree, the nodes it depends on and the nodes that depend on it, in two colours with transitive dependencies lighter (X6 of P5-N003's path).",
+      "ref": "12a450629310319a704583fa6fad98ea07ceb807",
+      "pr": "majodali/project-orchestrator-service#88",
+      "summary": "Embedded each shown row's after-edges as data-after in the tree; the view's script builds the graph on selection and highlights what a node requires and what requires it, direct and transitive, two colours, transitive lighter. Test over a named subtree. All checks green.",
       "notes": null
     },
     {
