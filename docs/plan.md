@@ -30,12 +30,12 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The node panel beside the tree (P5-N017) [majodali/project-orchestrator-service] [specified]
+- The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service] [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 
 ## In flight
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down] — T398
-- Verification of The answerer and the owner's words on a decision (P5-N016) [majodali/project-orchestrator-service] [specified] — T394
 - Determination on W-001 sequence mode (P3-N016) [verifying] — T391
 - The node a fired session is offered (P2-N113) [planned] — T393
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing] — T397
@@ -46,7 +46,6 @@ Gated nodes:
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
-- The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Sequence mode (P3-N005) [broken-down]
@@ -86,6 +85,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of The answerer and the owner's words on a decision (P5-N016) [majodali/project-orchestrator-service] [specified] — T394: Criteria 1-5 met at cc4b592: both fields, decision_close as the only writer, the view's rendering, the four tests; build, 507 tests, lint, format pass; CI green. Criterion 6 not met: project-orchestrator's pin is still 7022a99. Per D283 the rework bumps it to cc4b592. Measurement reproduced: pinned build 0/4, this build 0/3.
 - Verification of Determination on W-001 sequence mode (P3-N031) [specified] — T383: Blocked. Criterion 11: the IR breaks CK-02 (C4, C5, C7, C8, C14 over 40 words) and CK-03 (C4, C10, C13, C15); its Reader is RD-2 with Purpose document; the hand check tested no CK rule. Criterion 12: the "quoted verbatim" current text drops W-008's methodology-vocabulary link, and the new text repeats that. Eighteen criteria met.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The claim's envelope (P2-N109) [majodali/project-orchestrator-service] [specified] — T370: Criterion 9 not met: the stage-3 `shortened` entry ("the standing decisions: chosen text cut to 120 characters", src/model/claimEnvelope.ts:178) names no way to read the full text, unlike stages 1, 2 and 4. Criteria 5-8, 12, 13, 16, 18, 19 met; build, 502 tests, lint, format pass. Also: the budget measurement excludes the claim's outer fields (F6).
@@ -191,7 +191,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A decision records who answered it and, when a session closed it on the owner's words, those words as given, and the view shows both.
     after P5-N007 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C3 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C3. The answerer and the owner's words on a decision". Adds two fields to the decision record: answeredBy ("view" or the closing session's string) and ownerWords (the owner's words verbatim when a session closed it on them). The gap, measured at commit e13e335: no field says who answered, and of 21 decisions closed in the attached assistant session 12 are neither the default nor any option as written, so a reader of the state file alone cannot tell the owner's answer from a session's reading of one. Criterion 6 also bumps this repository's project-orchestrator-service pin, which ask A6 puts to the owner.
-    - check: **Verification of The answerer and the owner's words on a decision** (P5-N016, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The answerer and the owner's words on a decision** (P5-N016, specified, blocked: T394: Criteria 1-5 met at cc4b592: both fields, decision_close as the only writer, the view's rendering, the four tests; build, 507 tests, lint, format pass; CI green. Criterion 6 not met: project-orchestrator's pin is still 7022a99. Per D283 the rework bumps it to cc4b592. Measurement reproduced: pinned build 0/4, this build 0/3.) [majodali/project-orchestrator-service]
       P5-N008 is verified against its outcome.
       [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
   - **The three ways a task is taken** (P5-N009, done 2026-12-01)

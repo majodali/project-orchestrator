@@ -583,7 +583,10 @@
       "parent": "P5-N008",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T394: Criteria 1-5 met at cc4b592: both fields, decision_close as the only writer, the view's rendering, the four tests; build, 507 tests, lint, format pass; CI green. Criterion 6 not met: project-orchestrator's pin is still 7022a99. Per D283 the rework bumps it to cc4b592. Measurement reproduced: pinned build 0/4, this build 0/3."
+      },
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p5-n005-attached-assistant.md",
@@ -12314,7 +12317,7 @@
       "id": "T394",
       "node": "P5-N016",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -12322,11 +12325,11 @@
         "out": null
       },
       "opened": "2026-12-01T18:57:25Z",
-      "closed": null,
+      "closed": "2026-12-01T19:02:03Z",
       "base": "a2f033004bc2f3924221ccc67310cf0f5ea019bd",
-      "ref": null,
+      "ref": "cc4b59239405526d91fa9acc4df2d127a4c1740c",
       "pr": null,
-      "summary": "Verify P5-N008 against its criteria in C3 of docs/plans/p5-n005-attached-assistant.md, under D283 and D284, at pull request majodali/project-orchestrator-service#82's head.",
+      "summary": "Criteria 1-5 met at cc4b592: both fields, decision_close as the only writer, the view's rendering, the four tests; build, 507 tests, lint, format pass; CI green. Criterion 6 not met: project-orchestrator's pin is still 7022a99. Per D283 the rework bumps it to cc4b592. Measurement reproduced: pinned build 0/4, this build 0/3.",
       "notes": null
     },
     {
