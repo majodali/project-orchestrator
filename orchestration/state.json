@@ -12130,6 +12130,25 @@
       "pr": null,
       "summary": "Specify P2-N113: take the plan document's 19 criteria to the depth the work needs, so the service child and the coordinating child each have a checkable list, and say whether the plan's list already suffices.",
       "notes": null
+    },
+    {
+      "id": "T394",
+      "node": "P5-N016",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T18:57:25Z",
+      "closed": null,
+      "base": "a2f033004bc2f3924221ccc67310cf0f5ea019bd",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N008 against its criteria in C3 of docs/plans/p5-n005-attached-assistant.md, under D283 and D284, at pull request majodali/project-orchestrator-service#82's head.",
+      "notes": null
     }
   ],
   "decisions": [
