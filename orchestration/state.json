@@ -18043,9 +18043,11 @@
         "Add a node for it."
       ],
       "default": "Leave D285's arrangement as it stands: the correction lands if any later pull request touches the file, and the node's stored outcome, which the renderings use, already reads the reworded sentence.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T392 at close.",
+      "chosen": "Leave D285's arrangement as it stands: the correction lands if any later pull request touches the file, and the node's stored outcome, which the renderings use, already reads the reworded sentence.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. All as recommended.",
       "standing": false,
       "source": null
     },
