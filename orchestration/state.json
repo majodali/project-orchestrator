@@ -11139,6 +11139,25 @@
       "pr": null,
       "summary": "All six criteria met. #128 (eba2106, CI green): how-we-work.md 199->200 and task-loop.md 300 name the three ways by D231's words, the five shared things and the six reservations; CLAUDE.md 145->148. #78 (a2b8c5a, four checks green, recorded on T360): service CLAUDE.md 134->144, same rule. No service-owned file touched.",
       "notes": null
+    },
+    {
+      "id": "T362",
+      "node": "P2-N081",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T08:45:28Z",
+      "closed": null,
+      "base": "26dbeafe22bab4c923706a250433db774ea7b972",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P2-N081 at the depth the work needs: confirm or deepen the plan's nineteen criteria for bounding the service's answers, and set the work repository for the children.",
+      "notes": null
     }
   ],
   "decisions": [
