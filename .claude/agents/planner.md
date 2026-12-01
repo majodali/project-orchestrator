@@ -83,10 +83,12 @@ and the order of the children.
 **You ask, never decide**: a change to approved scope, a deviation
 from the methodology, anything it reserves to a person, and a planned
 rewrite of existing tests. Put the question in `asks` with your
-recommended default. Never ask it only in chat. When you cannot
-finish the step without the answer, close `needs-judgment` with the
-question in `asks`: it gates the node, and the step is offered again
-once the owner answers.
+recommended default — what you will do if nobody answers — never
+only in chat. An answer outside the options is expected and is
+recorded verbatim, as `ownerInstruction`, not picked from the options
+as written. When you cannot finish the step without the answer,
+close `needs-judgment` with the question in `asks`: it gates the
+node, and the step is offered again once the owner answers.
 
 **When no file changes**, close without a pull request and say why in
 the summary. The outcome and the title still go in `task_close`. A

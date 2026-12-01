@@ -59,3 +59,8 @@ gains a row when one does.
   [check document](common-risk-catalogue-check.md#def-seen-again).
 - *resource*, *slug* and *edge*, defined in
   [project-model.md](process/project-model.md#defined-terms).
+- *way A*, *way B* and *way C*, proposed in
+  [the plan of P5-N005](plans/p5-n005-attached-assistant.md), §3;
+  struck by D231, 2026-12-01: the three are named by what they are —
+  a task run by the service, a task worked by the assistant, a task
+  delegated by the assistant.

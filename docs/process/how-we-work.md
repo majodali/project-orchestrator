@@ -171,15 +171,15 @@ person which session it started and for which task, and reports back.
 
 ## The owner's decisions
 
-The owner decides in the view, a web page the service serves, and each
-answer is a commit by the service.
+A question for the owner is an open decision on a node, with options
+and a default; the node offers no step until it is answered.
 
-- **Decisions.** A question for the owner is an open decision on a node,
-  with options and a default. A session asks at `task_close`, never only
-  in chat. The node offers no step until the owner answers.
-- **Holds.** The owner lifts a hold, or accepts a review, in the view.
-- **Approval.** A node with `start: approve` waits for the owner's
-  go-ahead when it is ready, as one that writes to another repository does.
+- **Decisions.** Answered in an attached assistant session: it
+  recommends, widens the options when none fit, takes the answer and
+  closes with `decision_close`; it may not answer its own ask. The
+  view keeps this as the fallback (D227): P5-N003's node panel.
+- **Starts, holds and reviews.** Approving a start (D204), lifting a
+  hold and accepting a review are each one action, in the view.
 - **Standing decisions.** A decision marked standing is a precedent:
   every task receives all of them at `task_open`.
 
