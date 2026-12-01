@@ -31,6 +31,7 @@ Gated nodes:
 
 - The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service] [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
+- The task loop page's account of a claim (P2-N106) [specified]
 
 ## In flight
 
@@ -39,7 +40,6 @@ Gated nodes:
 - Determination on W-001 sequence mode (P3-N016) [verifying] — T391
 - The node a fired session is offered (P2-N113) [planned] — T393
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing] — T397
-- Verification of The claim's envelope (P2-N109) [majodali/project-orchestrator-service] [specified] — T400
 - What a reviewer needs from the preview, answered by the service (P2-N116) [identified] — T390
 
 ## In progress, children carry the work
@@ -62,7 +62,6 @@ Gated nodes:
 - The step's repository and the break down offer in the loop (P2-N111) [majodali/project-orchestrator-service] [verifying]
 - Report of a failed deploy after the service's own merge (P2-N080) [broken-down]
 - Bounded size of the service's answers (P2-N081) [broken-down]
-- The claim's envelope (P2-N104) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
 
@@ -83,7 +82,6 @@ Gated nodes:
 - The offer rule in this repository's pages and tools (P2-N112) [specified] — after The step's repository and the break down offer in the loop (P2-N111) [majodali/project-orchestrator-service]
 - The failed merge in the view (P2-N119) [majodali/project-orchestrator-service] [specified] — after The merge watch and the report (P2-N118) [majodali/project-orchestrator-service]
 - The rule for a failed check after a merge (P2-N120) [specified] — after The merge watch and the report (P2-N118) [majodali/project-orchestrator-service]
-- The task loop page's account of a claim (P2-N106) [specified] — after The claim's envelope (P2-N104) [majodali/project-orchestrator-service]
 
 ## Blocked
 
@@ -672,13 +670,10 @@ Documents: [plan](plans/orchestration-service.md).
     Bare `plan_read` answers one compact line per node, `detail: true` answers today's ten fields, one module names every answer budget, and a test harness measures the four answer shapes.
     [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)
     Note: C1 of P2-N081, entered by its break down step, T364, 2026-12-01. The thin slice that runs end to end: the budget module, the index, `detail`, and the harness every later child measures with. A session's bare `plan_read` drops from 83.4 KB to about 26 KB and the smoke test stays green. Work in majodali/project-orchestrator-service (RU-016, whose approved scope permanently includes it). Starts automatically (D204). Design: sections 1 and 5 of the plan, docs/plans/p2-n081-bounded-answers.md. Criteria, the specification's (docs/specs/p2-n081-bounded-answers.md) that name C1, in short: 1. Bare `plan_read` answers each node as exactly `id`, `title`, `stage` and `class`, and leaves `ref`, `sha`, `fetchedAt`, `project`, `counts`, `problems`, `openDecisions` and `openTasks` as they are. 2. `plan_read` with `detail: true` answers the ten fields `nodeSummary` answers today, and the tool's description says so. 3. `plan_read` with `node` is unchanged: the node whole with its note, its tasks, its decisions, its children and `neededBy`. 4. Check 3 of `scripts/smoke-test.sh` passes against the new default, and the script is not changed for it (F3). 11. One module names the four budgets of the specification's table, measured as UTF-8 bytes of `JSON.stringify(answer, null, 2)`, and no budget is written anywhere else. 13. A test builds a claim and a write answer over a 193-node state and over a 400-node state and asserts that neither grows with the number of nodes. 14. `plan_read` with `node` and with `detail: true` are under no budget, and a test shows a long note answered in full through both. 15. A test records in its output the measured bytes of each of the four answer shapes over the fixture, by the rule of criterion 11, and is met by the numbers whichever way they fall (RU-019). 16. Each changed tool's description says what its answer carries and what it leaves out, so a session knows before it calls. 18. No existing test is rewritten (F4): `test/stateTools.test.ts:108` and `:344`, and `test/loop.test.ts:289`, pass unchanged. A test changed beyond being added to is an ask. 19. Build, tests, lint and format pass on the pull request, and it changes no file the service owns.
-  - **The claim's envelope** (P2-N104, verifying) [majodali/project-orchestrator-service]
+  - **The claim's envelope** (P2-N104, done 2026-12-01) [majodali/project-orchestrator-service]
     A claim answers the claimed node whole and everything else lean, reduced in the plan's stated order when it is over budget, and never drops a precedent by identifier.
     after P2-N103 · [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)
     Note: C2 of P2-N081, entered by its break down step, T364, 2026-12-01. Waits on C1 (P2-N103) for the budget module and the measuring harness. Design: sections 2 and 3 of the plan, docs/plans/p2-n081-bounded-answers.md, and D236 (option A: a precedent's text is shortened or replaced by a pointer only when the budget requires, and no precedent is ever dropped). Work in majodali/project-orchestrator-service (RU-016). Starts automatically (D204). Criteria, the specification's (docs/specs/p2-n081-bounded-answers.md) that name C2, in short: 5. The envelope carries each of the ancestors' decisions as `id`, `node`, `question` (cut to 120 characters), `chosen` (cut to 300), `decided` and `source`, and a decision also in the standing block is not repeated there (F10). 6. The standing block carries every standing decision by identifier, in every claim, at every stage of reduction, with the keys `chosen`, `id`, `question` and `source` and no others (F7). 7. `tasks` carries the five highest task identifiers on the node, in descending order, and `tasksOmitted`, the count of the rest (F9). 8. The claimed node's own record is answered whole, with its note, at every stage of reduction. A test asserts it for a node whose note is over 15,000 characters. 9. Over budget, the answer is reduced in the plan's section 3 order and no other, and carries `shortened`, a `string[]` naming each part reduced and how to read it in full; with every stage applied and the answer still over budget, it is sent whole and the last entry says by how many bytes the budget was exceeded. 12. With a synthetic state of 200 nodes and 100 standing precedents, every claim's envelope is under 24 KB and no precedent is missing by identifier. A test shows it. 13. A test builds a claim over a 193-node state and over a 400-node state and asserts the envelope does not grow with the number of nodes. 16. Each changed tool's description says what its answer carries and what it leaves out. 18. No existing test is rewritten (F4); a test changed beyond being added to is an ask. 19. Build, tests, lint and format pass on the pull request, and it changes no file the service owns.
-    - check: **Verification of The claim's envelope** (P2-N109, specified) [majodali/project-orchestrator-service]
-      P2-N104 is verified against its outcome.
-      [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)
   - **The bounded write answer** (P2-N105, done 2026-12-01) [majodali/project-orchestrator-service]
     A write tool answers the warnings about the node written and its descendants in full and counts the rest by subject, and `plan_read`'s `problems` names each warning's subject.
     after P2-N103 · [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)

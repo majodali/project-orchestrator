@@ -161,7 +161,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N120 [specified] The rule for a failed check after a merge
   - P2-N081 [broken-down] Bounded size of the service's answers — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
     - P2-N103 [done] The node index and the answer budgets — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
-    - P2-N104 [verifying] The claim's envelope — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
+    - P2-N104 [done] The claim's envelope — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
     - P2-N105 [done] The bounded write answer — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
     - P2-N106 [specified] The task loop page's account of a claim — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
   - P2-N091 [done] Refusal to remove a node with done children

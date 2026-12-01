@@ -4120,7 +4120,7 @@
       "kind": "work",
       "title": "The claim's envelope",
       "outcome": "A claim answers the claimed node whole and everything else lean, reduced in the plan's stated order when it is over budget, and never drops a precedent by identifier.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N081",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -4132,7 +4132,7 @@
         "plan": "docs/plans/p2-n081-bounded-answers.md",
         "spec": "docs/specs/p2-n081-bounded-answers.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "C2 of P2-N081, entered by its break down step, T364, 2026-12-01. Waits on C1 (P2-N103) for the budget module and the measuring harness. Design: sections 2 and 3 of the plan, docs/plans/p2-n081-bounded-answers.md, and D236 (option A: a precedent's text is shortened or replaced by a pointer only when the budget requires, and no precedent is ever dropped).\n\nWork in majodali/project-orchestrator-service (RU-016). Starts automatically (D204).\n\nCriteria, the specification's (docs/specs/p2-n081-bounded-answers.md) that name C2, in short:\n\n5. The envelope carries each of the ancestors' decisions as `id`, `node`, `question` (cut to 120 characters), `chosen` (cut to 300), `decided` and `source`, and a decision also in the standing block is not repeated there (F10).\n6. The standing block carries every standing decision by identifier, in every claim, at every stage of reduction, with the keys `chosen`, `id`, `question` and `source` and no others (F7).\n7. `tasks` carries the five highest task identifiers on the node, in descending order, and `tasksOmitted`, the count of the rest (F9).\n8. The claimed node's own record is answered whole, with its note, at every stage of reduction. A test asserts it for a node whose note is over 15,000 characters.\n9. Over budget, the answer is reduced in the plan's section 3 order and no other, and carries `shortened`, a `string[]` naming each part reduced and how to read it in full; with every stage applied and the answer still over budget, it is sent whole and the last entry says by how many bytes the budget was exceeded.\n12. With a synthetic state of 200 nodes and 100 standing precedents, every claim's envelope is under 24 KB and no precedent is missing by identifier. A test shows it.\n13. A test builds a claim over a 193-node state and over a 400-node state and asserts the envelope does not grow with the number of nodes.\n16. Each changed tool's description says what its answer carries and what it leaves out.\n18. No existing test is rewritten (F4); a test changed beyond being added to is an ask.\n19. Build, tests, lint and format pass on the pull request, and it changes no file the service owns."
     },
     {
@@ -4140,7 +4140,7 @@
       "kind": "check",
       "title": "Verification of The claim's envelope",
       "outcome": "P2-N104 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N104",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -4150,7 +4150,7 @@
         "plan": "docs/plans/p2-n081-bounded-answers.md",
         "spec": "docs/specs/p2-n081-bounded-answers.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -12452,7 +12452,7 @@
       "id": "T400",
       "node": "P2-N109",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -12460,11 +12460,11 @@
         "out": null
       },
       "opened": "2026-12-01T19:03:34Z",
-      "closed": null,
+      "closed": "2026-12-01T19:08:23Z",
       "base": "657a0d5c215ccf37ebe5dbed0501695674b594e4",
-      "ref": null,
+      "ref": "81d0b773a11af6a69ff5051bea211f770ec205ee",
       "pr": null,
-      "summary": "Verify P2-N104, The claim's envelope, against its criteria in the P2-N081 plan and specification, at the head of its pull request, including the rework for criterion 9 and the missing checks of D279.",
+      "summary": "Verified P2-N104 at PR #81 head 81d0b773: criteria 5, 6, 7, 8, 9, 12, 13, 16, 18, 19 all met, read in a read-only clone. Build, 516 tests, lint, format pass locally; the PR's Build, Test, Lint, Format and SAM validate all succeed, closing D279. No service-owned file changed; no existing test rewritten.",
       "notes": null
     },
     {
