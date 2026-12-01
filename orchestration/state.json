@@ -11865,6 +11865,25 @@
       "pr": null,
       "summary": "Verify P3-N016, Determination on W-001 sequence mode, against its plan's criteria and its outcome; report the verdict at close.",
       "notes": null
+    },
+    {
+      "id": "T384",
+      "node": "P2-N114",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T10:26:53Z",
+      "closed": null,
+      "base": "b56638d10054a9a33ab37e9b454d9ef3a230f3d6",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N111, the step's repository and the break down offer in the loop, against its criteria in docs/plans/p2-n071-break-down-and-repository.md.",
+      "notes": null
     }
   ],
   "decisions": [
