@@ -34,6 +34,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The session on the task** (P5-N024) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The view at the full width of the window** (P5-N030) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The view's browser checks in the pull-request checks** (P5-N031) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The browser checks' test derived from the folder** (P5-N039) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The place each owner decision is answered** (P5-N006) — When: 2026-12-01. Status: done. Pointer: [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md).
 - [x] **The open decisions on demand** (P5-N007) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md).
 - [x] **The answerer and the owner's words on a decision** (P5-N008) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md).
@@ -144,7 +145,6 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The view's reads served without a read of GitHub** (P5-N022) [majodali/project-orchestrator-service] — When: after P2-N025. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **A pull request's check state in the node panel** (P5-N036) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
 - [ ] **The marks for what needs the owner kept current without a reload** (P5-N037) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
-- [ ] **The browser checks' test derived from the folder** (P5-N039) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **The attached assistant's part in the process** (P5-N005) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md).
 - [ ] **The way a task was taken on its record** (P5-N010) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, ready, starts automatically. Pointer: [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md).
 - [ ] **Watches for the attached assistant and a triager for general events** (P5-N033) — When: not dated. Status: planned, ready, starts automatically. Pointer: [plan](plans/p5-n033-watches-and-triager.md).

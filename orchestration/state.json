@@ -745,7 +745,7 @@
       "kind": "work",
       "title": "The browser checks' test derived from the folder",
       "outcome": "A new browser check under src/view/preview/ needs no edit to any test's list, and the test still fails when the workflow's rule would miss a check.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -756,7 +756,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "Added at the owner's instruction, 2026-12-01 (D339, raised by the reviewer of P5-N030 and answered as the delegating session recommended: change the test). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service.\n\nWhy. test/browserChecksWorkflow.test.ts asserts the list of `*Check.ts` files under src/view/preview/ by name. Every node that adds a browser check must then edit that test, which its own criteria usually forbid (\"no existing test changes except to add\"); P5-N030 and P5-N020 both did. On 2026-12-01 two checks merged without the edit and the test failed on main, turning every open pull request's Test check red (D331). A hand-kept list of files is a second copy of the truth, as the gateway's route list was before P2-N069.\n\nCriteria.\n1. The test reads the folder and asserts that the rule the workflow uses finds exactly the files the folder holds that match `*Check.ts`, with no file name written in the test.\n2. It still fails when the rule is wrong: the pull request shows it failing with the workflow's pattern deliberately narrowed, and passing when restored.\n3. It fails when the folder holds no check at all, so an emptied folder is not a pass.\n4. A sentence in docs/runbook.md, where the browser checks are described, says a new check needs no list edit.\n5. Build, tests, lint, format and the browser checks pass on the pull request."
     },
     {
@@ -764,7 +764,7 @@
       "kind": "check",
       "title": "Verification of The browser checks' test derived from the folder",
       "outcome": "P5-N039 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N039",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -775,7 +775,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -15261,7 +15261,7 @@
       "id": "T466",
       "node": "P5-N040",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqMFW7H5o48D2uoV5S",
@@ -15270,11 +15270,11 @@
         "out": null
       },
       "opened": "2026-12-01T23:35:22Z",
-      "closed": null,
+      "closed": "2026-12-01T23:40:44Z",
       "base": "ca4d10f36812371302ea872f635493134ec16b39",
-      "ref": null,
+      "ref": "12b927ff298e41b2b85c8841cc0f7209d24231f1",
       "pr": null,
-      "summary": "Verify P5-N039, the browser checks' test derived from the folder, against its outcome and criteria at the pull request's head.",
+      "summary": "All five criteria met at PR #97's head 12b927ff. Reproduced independently: narrowing findChecks' rule fails the first case; restoring passes; breaking the empty-folder exit fails the new case; a dummy check added needs no test edit. Build, lint, format, 593 tests pass locally; all six PR checks green.",
       "notes": null
     }
   ],
@@ -20194,6 +20194,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T464 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D343",
+      "node": "P5-N039",
+      "question": "Three prose lists of browser-check file names survive this node and are already stale: docs/runbook.md's \"today ownerActionsCheck.ts, selfUpdateCheck.ts and dependencyHighlightCheck.ts\" (names 3 of 7), test/browserChecksWorkflow.test.ts' P5-N031 comment (the same 3), and src/view/preview/runBrowserChecks.ts' header (names 6, missing fullWidthCheck.ts). They force no edit and fail nothing, so they did not affect this verdict, but they are the second copy of the truth P5-N039 was created to remove. Strike them?",
+      "options": [
+        "A new node under P5-N003 that strikes all three prose lists, each replaced by the rule alone",
+        "Leave them; the next node that touches each file strikes that file's list",
+        "Leave them as historical notes and record that they are not kept current"
+      ],
+      "default": "Leave them; the next node that touches each file strikes that file's list",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T466 at close.",
       "standing": false,
       "source": null
     }
