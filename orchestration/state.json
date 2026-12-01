@@ -3855,6 +3855,24 @@
       "note": null
     },
     {
+      "id": "P2-N121",
+      "kind": "work",
+      "title": "A preview a verification can rely on for its own pull request",
+      "outcome": "A verification that needs the preview is answered by its own pull request's build for as long as it checks, whatever other verifications start meanwhile.",
+      "stage": "identified",
+      "parent": "P2-N063",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "approve",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-01 (D294, raised by the reviewer of P2-N111 in T388 and answered A). It carries no repository while it is planned; its work will be in majodali/project-orchestrator-service. It waits for the owner to approve its start.\n\nWhy. There is one preview stack, under one concurrency group, and the service dispatches a preview run at task_open of every verify step on a node that carries a pull request in the previewed repository (P2-N074). With the service firing verifications minutes apart, one verification's deploy overwrites another's. On 2026-12-01 the preview answered #83's merge commit 508794e at 10:54:36Z and from 10:57Z to 11:12Z answered another pull request's build, after #84 merged at 10:56:48Z; the reviewer could not exercise P2-N111's criterion 12, and the criterion was later exercised from an attached assistant session in a quiet moment. A reviewer today can only compare `service_identity` before and after, and stop if it changed.\n\nWhat the plan settles. Whether the answer is a stack per pull request (with what that costs, how many may exist, and how each is torn down, given the preview deploy role's names and R19), a queue that gives one verification the stack until it closes, or a claim on the stack the service records and honours; what `PREVIEW_DEPLOYS` and the endpoint in a claim's answer become; how the fixture project is kept from one exercise spoiling the next (D293: a preview exercise left the fixture's one leaf held; the fixture was reset by hand); and how it fits P2-N116, where the service answers what a reviewer needs from the preview."
+    },
+    {
       "id": "P2-N071",
       "kind": "work",
       "title": "The break down offer and the planning step's repository",
