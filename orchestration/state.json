@@ -19418,9 +19418,11 @@
         "The owner hand-carries the remaining change (RU-002)"
       ],
       "default": "The scheduled implementer running in majodali/project-orchestrator claims P5-N010 next, exactly as T408 did for P5-N008.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T440 at close.",
+      "chosen": "The scheduled implementer running in majodali/project-orchestrator claims P5-N010 next (task_next there), exactly as T408 did for P5-N008",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 and 2 as recommended; planner prompt amended",
       "standing": false,
       "source": null
     },
