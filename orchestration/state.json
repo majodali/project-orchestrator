@@ -13948,6 +13948,26 @@
       "pr": null,
       "summary": "Specify P2-N116 at the depth the work needs: the service's reading of a pull request's preview for a reviewer, its place in the verify claim, token handling, the reviewer's page text, and what stays impossible.",
       "notes": null
+    },
+    {
+      "id": "T429",
+      "node": "P5-N010",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MspmXAVrYLHstpWy7m",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T21:43:18Z",
+      "closed": null,
+      "base": "25458c2702fa5011650dcaf71f2db20f350bff3d",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of T418: fix cost-window measurement (D229), hook pin bump, and remaining criteria 3,5,6 for \"taken\" field per verification failure notes.",
+      "notes": null
     }
   ],
   "decisions": [
