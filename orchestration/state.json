@@ -15689,9 +15689,9 @@
         "Let the outcome stand as written, and have P2-N110 verify P2-N027 on its criteria as they are, criterion 14 not met under D179."
       ],
       "default": "Reword the outcome: the orchestrator role, its decision script and its watcher exist and are tested, and stand as the owner's fallback and the only time-based nudge, while the service fires an offered step itself; P2-N110 then verifies again against the reworded outcome.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T379 at close.",
+      "chosen": "Reword the outcome: the orchestrator role, its decision script and its watcher exist and are tested, and stand as the owner's fallback and the only time-based nudge, while the service fires an offered step itself; P2-N110 then verifies again against the reworded outcome.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
       "standing": false,
       "source": null
     },
