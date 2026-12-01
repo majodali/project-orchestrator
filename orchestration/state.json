@@ -15527,9 +15527,9 @@
         "Strike or rename one or both, saying which"
       ],
       "default": "Ratify both",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T363 at close.",
+      "chosen": "Ratify both",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
       "standing": false,
       "source": null
     },
