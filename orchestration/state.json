@@ -3738,7 +3738,7 @@
       "kind": "work",
       "title": "The step's repository and the break down offer in the loop",
       "outcome": "The service offers a planner the break down of a node whose `nextStep` says so, refuses an `execute` claim on it, and resolves a planning step's repository to the coordinating repository in `task_next`, `task_open` and the fire check.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N071",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3750,6 +3750,24 @@
       },
       "done": null,
       "note": "C1 of P2-N071. Criteria 1 to 13 of docs/specs/p2-n071-break-down-and-repository.md, which refines the plan's own list against the service's source at e7a5db6. Starts by itself: writing to the service repository is no longer a reason to wait for the owner (D204, standing; RU-016 for the scope). Verified against the pull request's preview deployment (P2-N063), and its merge deploys. The specification's F9 and F10 say what the first write after this deployment does to the state file and why the pin window stays green."
+    },
+    {
+      "id": "P2-N114",
+      "kind": "check",
+      "title": "Verification of The step's repository and the break down offer in the loop",
+      "outcome": "P2-N111 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N111",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p2-n071-break-down-and-repository.md",
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N112",
@@ -11792,7 +11810,7 @@
       "id": "T381",
       "node": "P2-N111",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -11800,11 +11818,11 @@
         "out": null
       },
       "opened": "2026-12-01T10:14:49Z",
-      "closed": null,
+      "closed": "2026-12-01T10:26:06Z",
       "base": "790f760494150af6983a68a52b2cb2eb78d3c001",
-      "ref": null,
-      "pr": null,
-      "summary": "Implement nextStep field, stepsForStage/candidates/openTask/decideFires using repositoryForStep, task_close/node_update support for nextStep, per C1 criteria of P2-N071's plan.",
+      "ref": "c17d348617689c9544b1253199f370d69dc54556",
+      "pr": "majodali/project-orchestrator-service#83",
+      "summary": "Added nextStep to nodeSchema; stepsForStage, candidates, openTask and decideFires read it via a new repositoryForStep, replacing repositoryOf at the three offer sites. task_close takes next (required on a closing specify); node_update corrects nextStep. Build, tests, lint, format and CI pass.",
       "notes": null
     },
     {
