@@ -156,5 +156,5 @@ Dependencies are in the state file, not in sibling order.
     - P2-N106 [specified] The task loop page's account of a claim — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
   - P2-N091 [done] Refusal to remove a node with done children
   - P2-N095 [done] Runbook's preview section brought level with the runs
-  - P2-N115 [executing] Format check in the service repository's pull-request checks
+  - P2-N115 [verifying] Format check in the service repository's pull-request checks
   - P2-N116 [identified] What a reviewer needs from the preview, answered by the service

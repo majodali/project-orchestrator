@@ -4097,7 +4097,7 @@
       "kind": "work",
       "title": "Format check in the service repository's pull-request checks",
       "outcome": "A pull request in the service repository that is not formatted fails a check, so no reviewer has to run the formatter by hand.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -4109,6 +4109,24 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-01 (D267, raised by the reviewer of P2-N105 and answered as the delegating session recommended: add the job). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It starts by itself (D204).\n\nWhy. .github/workflows/checks.yml runs Build, Lint, Test and SAM validate --lint. `npm run format` (prettier --check) is a script no job runs, so a node's criterion that format passes is proven only by a reviewer running it by hand and saying so.\n\nCriteria.\n1. .github/workflows/checks.yml gains a job named `Format` that runs `npm run format` on every pull request, in the manner of the Lint job: the same triggers, `permissions: contents: read` and no OIDC permission.\n2. The pull request shows the job failing on a commit with an unformatted file and passing once it is formatted, both runs named.\n3. docs/runbook.md's list of the checks to require in branch protection names `Format` as a fifth, and says the owner adds it there; that is an action of the owner's, asked at close, and the node does not wait for it.\n4. No file is reformatted beyond what the job needs to pass on main as it stands; if main does not pass today, the pull request lists the files it formatted.\n5. Build, tests, lint and format pass on the pull request."
+    },
+    {
+      "id": "P2-N117",
+      "kind": "check",
+      "title": "Verification of Format check in the service repository's pull-request checks",
+      "outcome": "P2-N115 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N115",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N116",
@@ -11981,7 +11999,7 @@
       "id": "T387",
       "node": "P2-N115",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -11989,11 +12007,11 @@
         "out": null
       },
       "opened": "2026-12-01T10:37:02Z",
-      "closed": null,
+      "closed": "2026-12-01T10:46:01Z",
       "base": "b0a83eacb4d49c1591d26ba5520174ba7564ed69",
-      "ref": null,
-      "pr": null,
-      "summary": "Add a Format job to checks.yml running npm run format (prettier --check) on every PR, and update docs/runbook.md's required-checks list.",
+      "ref": "fe28fb44c39cdc5d2bd18735ef20e3b198eedc1e",
+      "pr": "majodali/project-orchestrator-service#84",
+      "summary": "Added a Format job to checks.yml (manner of Lint: same trigger, contents:read, no OIDC). docs/runbook.md names Format as fifth required check; owner adds it in branch protection. Proved: Format failed on b97cc67, passed on fe28fb4, other four checks unaffected. Main already passed format; no files reformatted.",
       "notes": null
     }
   ],
@@ -15961,6 +15979,18 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T386 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D287",
+      "node": "P2-N115",
+      "question": "Add `Format` as a fifth required status check in this repository's branch protection rule for main (Settings -> Branches -> Branch protection rules -> main -> Require status checks to pass before merging), now that a run naming it exists on PR #84.",
+      "options": [],
+      "default": "Add it in branch protection, as docs/runbook.md now instructs.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T387 at close.",
       "standing": false,
       "source": null
     }
