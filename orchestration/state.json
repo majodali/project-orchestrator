@@ -11542,6 +11542,25 @@
       "pr": null,
       "summary": "Specify P2-N071: confirm the plan's 18 criteria at the depth the work needs, enter its children, and settle how the third gap recorded on the node — what a fired session is offered — is carried.",
       "notes": null
+    },
+    {
+      "id": "T375",
+      "node": "P2-N046",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T10:01:36Z",
+      "closed": null,
+      "base": "34dc718f2cd75440aac782478742396fe139c017",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework P2-N046's failed verification: fix whatever the check node found unmet in the service-fired-sessions mechanism.",
+      "notes": null
     }
   ],
   "decisions": [
