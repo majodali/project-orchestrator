@@ -82,12 +82,14 @@ done, and a check node has a parent.
    own or an ancestor's, or stands below a node that is parked or
    held: a hold or a park pauses everything below it (owner,
    2026-11-11), and such a node's class is `paused`.
-3. Answers the node in full with its step and role, its outcome, its
-   documents at the commit, the chain of its ancestors' titles, the
-   summaries of the tasks that ran on it, the closed decisions on it
-   and above it, and every standing decision, compact, wherever it
-   arose: a precedent binds every task. Also the next candidates, so
-   a session can see what follows.
+3. Answers the node in full: step, role, outcome, documents, the
+   ancestors' titles, and the candidates. The rest is the claim's
+   envelope, bounded: the most recent tasks and a count of the rest,
+   the ancestors' decisions leaned, and every standing decision
+   compact, never dropped by identifier. Over budget it reduces
+   further — tasks, then decisions, then the standing block's text,
+   then the standing block itself — and `shortened` names each part
+   cut and where to read it in full: `plan_read` on the node.
 
 A stale close keeps the task's summary; the journal says why it
 closed.
@@ -179,14 +181,13 @@ installed on each repository whose pull requests the tasks carry.
 An obsolete node is removed, never parked or held, and git keeps its
 history (decision 12; owner, 2026-11-11). `node_remove(nodeId, reason)`
 removes the node with everything below it, their tasks and their
-decisions; its journal line carries what the removed tasks cost,
-since they leave the state file; a node that waited for a removed
-one no longer does; a `broken-down` parent whose remaining work is
-all done enters `verifying`. It is refused while a task is open
-under the node. The state file's `highWater` records the highest
-number removed under each identifier prefix, so no identifier is
-minted twice (invariant 1). A hold or a park is for work that will
-resume.
+decisions; its journal line carries what the removed tasks cost, since
+they leave the state file; a node that waited for a removed one no
+longer does; a `broken-down` parent whose remaining work is all done
+enters `verifying`. It is refused while a task is open under the node.
+The state file's `highWater` records the highest number removed under
+each identifier prefix, so no identifier is minted twice (invariant 1).
+A hold or a park is for work that will resume.
 
 ### Cost capture
 
@@ -213,15 +214,14 @@ the subscription.
   script drives the loop. Tokens a session gives at `task_close` are
   kept and marked `reported`.
 
-Limits, stated so nobody trusts the figure further than it goes: the
+Limits, so nobody trusts the figure further than it goes: the
 transcript's format is internal to Claude Code and undocumented, so
-the hook reads it tolerantly and may break on a release; the
-transcript is written a moment behind the conversation, so the last
-message can be missed; a task opened in one session and closed in
-another is not measured; a task closed before 2026-11-11, or in a
-session without the hook, has no measured cost; and repository
-hooks do not run in multi-repository cloud sessions or cloud
-project threads.
+the hook reads it tolerantly and may break on a release; it is
+written a moment behind the conversation, so the last message can be
+missed; a task opened in one session and closed in another is not
+measured; one closed before 2026-11-11, or in a session without the
+hook, has no measured cost; and repository hooks do not run in
+multi-repository cloud sessions or cloud project threads.
 
 ### What a session sees when it starts
 
@@ -232,9 +232,9 @@ A session start hook in this repository (`.claude/settings.json`,
 - It fetches `origin/main` and fast-forwards the main checkout when
   that is on `main` with nothing uncommitted: Claude Code reads the
   repository's hooks and settings from there, and a stale one ran a
-  session without them. It never changes a work branch, never
-  discards anything, and says what it could not bring up to date. A
-  checkout that predates the hook needs its first pull by hand.
+  session without them. It never changes a work branch or discards
+  anything, and says what it could not bring up to date; a checkout
+  that predates the hook needs its first pull by hand.
 - In a cloud session, and only there, it installs this repository's
   dependencies with `npm ci` when they are missing
   (`plugin/scripts/lib/cloud-install.ts`): the clone is fresh, and
@@ -242,9 +242,9 @@ A session start hook in this repository (`.claude/settings.json`,
 - It gives the agent the plan's brief
   (`plugin/scripts/lib/session-brief.ts`), read from `origin/main`
   with the service's own model code, as `additionalContext`: the
-  tasks on offer, what is in flight, what waits on the owner, and what
-  to do with it. The agent does not restate it; in its first reply it
-  names the task it would take and asks before it claims anything.
+  tasks on offer, what is in flight, and what waits on the owner. The
+  agent does not restate it; in its first reply it names the task it
+  would take and asks before it claims anything.
 - A task is taken one of three ways: run by the service, worked by
   the attached assistant, or delegated by it. A session a scheduled
   task fires claims unasked what `task_next` answers: the fire is the
