@@ -18656,9 +18656,11 @@
         "the recorded sha is right; investigate further"
       ],
       "default": "ratify the verified commit (e6138bb...)",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T425 at close.",
+      "chosen": "ratify the verified commit (e6138bb...)",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, accepting the session's recommendation, and the session closed the decision on their words.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks as recommended. Add the node.",
       "standing": false,
       "source": null
     },
