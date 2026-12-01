@@ -745,7 +745,7 @@
       "kind": "work",
       "title": "The browser checks' test derived from the folder",
       "outcome": "A new browser check under src/view/preview/ needs no edit to any test's list, and the test still fails when the workflow's rule would miss a check.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -15061,6 +15061,26 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P2-N133, the journal bounded by calendar month, against its criteria, now that D331 and D332 are answered.",
+      "notes": null
+    },
+    {
+      "id": "T458",
+      "node": "P5-N039",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsSvsEcEQUm5hugYqY",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T23:24:00Z",
+      "closed": null,
+      "base": "bd75905fb70b0941bc43351765721a79588fa05d",
+      "ref": null,
+      "pr": null,
+      "summary": "Derive browserChecksWorkflow.test.ts's expected check-file list from the src/view/preview/ folder itself instead of a hand-written list, with negative tests for a narrowed rule and an emptied folder; document in runbook.",
       "notes": null
     }
   ],
