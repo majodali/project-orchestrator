@@ -55,6 +55,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of The three ways a task is taken (P5-N015) [specified] — T354
 - The W-008 amendment proposal (P5-N011) [verifying] — T353
 
 ## In progress, children carry the work
@@ -177,6 +178,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The process pages and both CLAUDE.md files say who takes a task in each of the three ways, what is the same in all three, and what an attached assistant may not do on its own judgement.
     after P5-N006, P2-N050 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C4 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C4. The three ways a task is taken". Waits on P2-N050 by D228, which keeps the rewrite of CLAUDE.md's "Delegated tasks" with P2-N050: this child writes its rule in place of that section as P2-N050 leaves it, and does not re-do it. Names the three by D231's words - a task run by the service, a task worked by the assistant, a task delegated by the assistant - and never as way A, B or C. It also changes CLAUDE.md in majodali/project-orchestrator-service, within approved scope by RU-016; a second task on this node carries that pull request, since a task records one.
+    - check: **Verification of The three ways a task is taken** (P5-N015, specified)
+      P5-N009 is verified against its outcome.
+      [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
   - **The way a task was taken on its record** (P5-N010, specified) [majodali/project-orchestrator-service]
     Every task opened after the change records which of the three ways took it, and its cost is measured over the window D229 sets, so the cost of the three ways can be compared from the record.
     after P5-N008 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)

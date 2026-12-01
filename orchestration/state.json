@@ -10966,6 +10966,25 @@
       "pr": null,
       "summary": "Rework: fix 3 mtool ir check CK-01 violations (unnamed \"the same\" referents at C9, C13, C25) in docs/proposals/w008-surface-exemption.ir.md, on PR #127.",
       "notes": null
+    },
+    {
+      "id": "T354",
+      "node": "P5-N015",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T03:46:09Z",
+      "closed": null,
+      "base": "761388aaa305a8877a765b1a7a3734e2267d351f",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N009, \"The three ways a task is taken\", against its outcome and criteria.",
+      "notes": null
     }
   ],
   "decisions": [
