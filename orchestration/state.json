@@ -11010,6 +11010,25 @@
       "pr": null,
       "summary": "Verify P5-N011, The W-008 amendment proposal, against its criteria and outcome. Check every criterion myself against the pull request at its head, and close with the verdict.",
       "notes": null
+    },
+    {
+      "id": "T356",
+      "node": "P5-N009",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T03:54:29Z",
+      "closed": null,
+      "base": "812beac372479522954b3bb419f7fcdb431f9a19",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of T354: fix criterion 3 (name the rule for each shared thing) in how-we-work.md / task-loop.md, and criterion 5's remaining CLAUDE.md gap in the service repository, on PR #128.",
+      "notes": null
     }
   ],
   "decisions": [
