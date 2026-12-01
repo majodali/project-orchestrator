@@ -3759,7 +3759,7 @@
       "kind": "work",
       "title": "The node index and the answer budgets",
       "outcome": "Bare `plan_read` answers one compact line per node, `detail: true` answers today's ten fields, one module names every answer budget, and a test harness measures the four answer shapes.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N081",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -11273,6 +11273,25 @@
       "ref": null,
       "pr": null,
       "summary": "Break P2-N081 into the four children the specification names, each with its title, outcome, criteria, repository and dependencies.",
+      "notes": null
+    },
+    {
+      "id": "T365",
+      "node": "P2-N103",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T08:58:26Z",
+      "closed": null,
+      "base": "ddd9a2e7837bf4c4db4b155dbea3c8bc726798f9",
+      "ref": null,
+      "pr": null,
+      "summary": "Add the node index (id/title/stage/class) as plan_read's bare default, a detail:true flag for today's ten fields, one module naming the four answer budgets, and a test harness measuring the four answer shapes.",
       "notes": null
     }
   ],
