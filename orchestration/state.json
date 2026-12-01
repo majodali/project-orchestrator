@@ -349,7 +349,7 @@
       "kind": "work",
       "title": "The attached assistant's part in the process",
       "outcome": "The process pages say what an assistant session attached to a project decides with the owner, what it reports, and how it gets work done, and an amendment to the methodology's reporting rule is ready for the owner to carry.",
-      "stage": "planned",
+      "stage": "broken-down",
       "parent": "P5-N001",
       "repository": null,
       "after": [],
@@ -357,10 +357,129 @@
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p5-n005-attached-assistant.md",
-        "spec": null
+        "spec": "docs/specs/p5-n005-attached-assistant.md"
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-01 (\"Add the node\"). It carries items 3, 4 and 5 of the owner's nine, which are verbatim on P5-N001's note. They are the process, not the view: where decisions are answered, what an attached assistant reports, and how it gets work done. Its plan step delivers a plan in this repository; it changes no page itself.\n\nThe owner's words beyond those items. On decisions, 2026-12-01, after answering nine in the assistant session: \"These are great examples of why the decisions should be handled in a chat like this. In most cases either the defaults are taken or conversely the options given are too narrow.\" On the report, 2026-12-01: \"No need to drop the four-part report yet, but we should be thinking about the amendment.\"\n\nWhat is so today, for the plan step to check. A session closes its task with asks, and each ask becomes a decision in the view with options and a default; the owner answers by a button. The record (docs/plans/p5-n003-view-faults.md, fault F1): 51 decisions answered since 2026-11-24, 47 with exactly the default, median 4.2 hours from raised to answered. On 2026-12-01 the owner answered nine in the session instead: four as recommended, and five with an answer no option offered, two of which set direction for the service's design. The session then closed each with `decision_close`, quoting the owner's words as `ownerInstruction`; the tool already allows that. Every report to the owner carries four parts by CLAUDE.md, a cache of majodali/methodology W-008 that says to amend upstream, never there. An attached assistant has, in this project, added nodes for the service to run, done small pieces itself in pull requests outside the task loop at the owner's word (majodali/project-orchestrator#105, #108; majodali/project-orchestrator-service#65), and once started a planner agent in its own session, which could not reach the service (2026-11-26). The CLAUDE.md section \"Delegated tasks\" describes delegation as it was before the service fired sessions; P2-N050 retires the old orchestrator parts.\n\nWhat the plan settles.\n1. Decisions (item 3). Which decisions go to the owner in the assistant session and which steps stay in the view (the owner: reviews and approvals, the process steps). How a task's ask reaches the assistant session and the owner without the owner hunting for it; what the assistant does with it (recommend, widen the options, take the answer, close it with the owner's words); what the record keeps so a later reader can tell an owner's answer from an assistant's reading of one. What a fired session should do differently when it raises an ask, given that most defaults are taken and many option lists are too narrow. This bears on fault F1 and on P2-N051's direction (risk from observable signals) and is planned with them, not ahead of them.\n2. Reports (item 4). What an attached assistant says in the session once the view shows the asks, what is settled and what changed: what remains that only the session can say (what it verified and how, what went wrong, what it recommends). The four parts stay until the amendment lands. The plan drafts the amendment to W-008 as a proposal in the delivery form the project uses for upstream proposals (RU-015), for the owner to carry; it does not edit the cache.\n3. Getting work done (item 5). The three ways the owner names: a node the service runs; a node the assistant works itself; a node the assistant delegates to an agent it starts. The rule is the assistant's judgement for cost and time, sometimes speed over cost, with the orchestrator's own agents and process preferred and improved, and expedience or work outside the orchestrator's reach as the exceptions. What the plan makes checkable: that work done the second or third way is still a node with an outcome and criteria, is verified, and is recorded as how it was done, so the cost of each way can be compared; what an assistant may not do on its own judgement (a merge the service would make, a removal, anything D204 reserves to the owner); and how the task loop's rule that the service refuses a change outside an open task fits an assistant working a node directly.\n4. Which pages change and in what order: docs/process/how-we-work.md (200-line bound), docs/process/task-loop.md (300), the three role pages, CLAUDE.md here and in majodali/project-orchestrator-service (\"Delegated tasks\"), with P2-N050 named where it already carries a change.\nQuestions that are the owner's are asks; by item 3 they are put to the owner in the assistant session, with a recommendation and room for an answer outside the options.\n\nThe owner's answers, 2026-12-01, given in the assistant session; where an answer goes beyond the option texts, the words here govern.\n- D227. The owner: \"keep it as a fallback, perhaps in a separate page or panel.\" The view keeps a way to answer a decision, but it is not the tree's business: it sits on a page or panel of its own. P5-N003's specification, which moves the form onto the node's row, is read against this.\n- D228: the child that rewrites CLAUDE.md's \"Delegated tasks\" waits on P2-N050.\n- D229: a task taken in an attached assistant's session is costed from the claim; every other task keeps the window of 2026-11-16.\n- D230: the W-008 amendment proposal joins the next upstream batch.\n- D231: \"attached assistant\" is ratified. \"Way A\", \"way B\" and \"way C\" are struck. The three are named by what they are: a task run by the service, a task worked by the assistant, a task delegated by the assistant. The plan document and anything written from it use those names.\n- D233, raised on P5-N003 and answered for this node: how a decision is put to the owner is this node's subject (item 1 of what its plan settles), not only how often a default is taken. The measurement behind it: in the view, 155 of 179 decisions took exactly the default (87%); asked in the assistant session on 2026-12-01 the owner answered in their own words in 4 of 6 cases, and 3 of those widened or replaced the options. The same measurement is recorded on P2-N051."
+    },
+    {
+      "id": "P5-N006",
+      "kind": "work",
+      "title": "The place each owner decision is answered",
+      "outcome": "The process pages and the three role pages say, action by action, what the owner answers in an attached assistant session and what they do in the view, and what a session raising an ask does differently.",
+      "stage": "executing",
+      "parent": "P5-N005",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p5-n005-attached-assistant.md",
+        "spec": "docs/specs/p5-n005-attached-assistant.md"
+      },
+      "done": null,
+      "note": "C1 of the specification, the thin slice: one page, one rule, no code. Its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C1. The place each owner decision is answered\". Carries D227 (the view keeps the answer form as the fallback, on a page or panel of its own) and D233 (how a decision is put to the owner is this node's; how often one is asked stays with P2-N051 and fault F1 of P5-N003, D209). Also writes the docs/vocabulary.md row for \"attached assistant\", ratified by D231."
+    },
+    {
+      "id": "P5-N007",
+      "kind": "work",
+      "title": "The open decisions on demand",
+      "outcome": "A session can read every open decision in one call, with the node, the task and session that raised it, the options and the default, without reading the state file.",
+      "stage": "specified",
+      "parent": "P5-N005",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P5-N006"
+      ],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p5-n005-attached-assistant.md",
+        "spec": "docs/specs/p5-n005-attached-assistant.md"
+      },
+      "done": null,
+      "note": "C2 of the specification; its five criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C2. The open decisions on demand\". Closes the second of the two gaps the plan names: the attached assistant has no call that answers the open decisions, and reading the state file costs 811,231 bytes at commit e13e335. Writes majodali/project-orchestrator-service, which RU-016 puts permanently in this project's approved scope; starts by itself, because D204 removed writing to the service repository as a reason to wait for approval."
+    },
+    {
+      "id": "P5-N008",
+      "kind": "work",
+      "title": "The answerer and the owner's words on a decision",
+      "outcome": "A decision records who answered it and, when a session closed it on the owner's words, those words as given, and the view shows both.",
+      "stage": "specified",
+      "parent": "P5-N005",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P5-N007"
+      ],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p5-n005-attached-assistant.md",
+        "spec": "docs/specs/p5-n005-attached-assistant.md"
+      },
+      "done": null,
+      "note": "C3 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C3. The answerer and the owner's words on a decision\". Adds two fields to the decision record: answeredBy (\"view\" or the closing session's string) and ownerWords (the owner's words verbatim when a session closed it on them). The gap, measured at commit e13e335: no field says who answered, and of 21 decisions closed in the attached assistant session 12 are neither the default nor any option as written, so a reader of the state file alone cannot tell the owner's answer from a session's reading of one. Criterion 6 also bumps this repository's project-orchestrator-service pin, which ask A6 puts to the owner."
+    },
+    {
+      "id": "P5-N009",
+      "kind": "work",
+      "title": "The three ways a task is taken",
+      "outcome": "The process pages and both CLAUDE.md files say who takes a task in each of the three ways, what is the same in all three, and what an attached assistant may not do on its own judgement.",
+      "stage": "specified",
+      "parent": "P5-N005",
+      "repository": null,
+      "after": [
+        "P5-N006",
+        "P2-N050"
+      ],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p5-n005-attached-assistant.md",
+        "spec": "docs/specs/p5-n005-attached-assistant.md"
+      },
+      "done": null,
+      "note": "C4 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C4. The three ways a task is taken\". Waits on P2-N050 by D228, which keeps the rewrite of CLAUDE.md's \"Delegated tasks\" with P2-N050: this child writes its rule in place of that section as P2-N050 leaves it, and does not re-do it. Names the three by D231's words - a task run by the service, a task worked by the assistant, a task delegated by the assistant - and never as way A, B or C. It also changes CLAUDE.md in majodali/project-orchestrator-service, within approved scope by RU-016; a second task on this node carries that pull request, since a task records one."
+    },
+    {
+      "id": "P5-N010",
+      "kind": "work",
+      "title": "The way a task was taken on its record",
+      "outcome": "Every task opened after the change records which of the three ways took it, and its cost is measured over the window D229 sets, so the cost of the three ways can be compared from the record.",
+      "stage": "specified",
+      "parent": "P5-N005",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P5-N008"
+      ],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p5-n005-attached-assistant.md",
+        "spec": "docs/specs/p5-n005-attached-assistant.md"
+      },
+      "done": null,
+      "note": "C5 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C5. The way a task was taken on its record\". Adds one field, taken: \"service\", \"assistant\" or \"delegated\", set at task_open. The gap, measured at commit e13e335: 212 of 317 tasks have a task_open journal entry carrying 154 distinct session strings, including a literal \"null\", and none of them is a fired session's cse_ identifier, so nothing joins a fired session to the task it opened. The cost window follows D229: from the claim for a task worked by the assistant, the window of 2026-11-16 for every other. P5-N003's X7 adds the session that ran a task to the same record; C5 adds taken and nothing else, and whichever runs second rebases."
+    },
+    {
+      "id": "P5-N011",
+      "kind": "work",
+      "title": "The W-008 amendment proposal",
+      "outcome": "A proposal is ready for the owner to carry that asks the methodology to let a report drop the parts the reader's own surface already shows, in the delivery form this project uses.",
+      "stage": "specified",
+      "parent": "P5-N005",
+      "repository": null,
+      "after": [
+        "P5-N006"
+      ],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p5-n005-attached-assistant.md",
+        "spec": "docs/specs/p5-n005-attached-assistant.md"
+      },
+      "done": null,
+      "note": "C6 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C6. The W-008 amendment proposal\". It drafts now and completes at the artifact: RU-001 allows a proposal draft before its evidencing node closes and RU-003 completes such a node at the artifact, so D230 (\"join the next batch\") governs when the owner carries it, not when it is drafted. The specification's C6 row says the child is gated behind the batch; it is not, and T336's pull request corrects that line. Proposal-class, so it gates at verifying by RU-005. Risk the plan records: majodali/methodology is not readable from a session in this repository, and RU-015 requires W-008's current text quoted verbatim with a provenance line, so this child runs where it can be read or asks the owner for the text with its commit. No file under it edits CLAUDE.md's cached W-008 block."
     },
     {
       "id": "P3-N001",
@@ -2783,7 +2902,7 @@
       "kind": "work",
       "title": "The old orchestrator parts retired",
       "outcome": "Both repositories say a fired session claims its task with task_next, and the orchestrator role, its watcher and its decision script are retired or recorded as the owner's fallback, with nothing left telling a session to start another's task.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N046",
       "repository": null,
       "after": [
@@ -2797,6 +2916,27 @@
       },
       "done": null,
       "note": "Slice 5 of P2-N046, carrying out D120. Criteria: docs/plans/p2-n046-service-fired-sessions.md, \"What becomes of the rest of P2-N027\" and criterion 9, and this note. Writes CLAUDE.md, .claude/agents/ and docs/process/ here, and CLAUDE.md in majodali/project-orchestrator-service (standing, RU-016), so it starts on approval. Waits for P2-N033, slice 4: nothing done is undone until the end-to-end run has passed (D120).\n\nCriteria. (1) The \"Delegated tasks\" rule in this repository's CLAUDE.md says what the 2026-11-19 test showed: a session does not start another session's task, and a session fired by a scheduled task claims with task_next without asking a person. The service repository's CLAUDE.md says the same. (2) The role pages under .claude/agents/ and their generated copies say the same, by node plugin/scripts/sync_agents.ts, and docs/process/how-we-work.md's one page on how work starts agrees with them. (3) No page in either repository still tells a session to start another session's task or to send it a brief. (4) The orchestrator role, plugin/scripts/orchestrate_next.ts and plugin/scripts/plan_watch.ts are either removed, with git keeping the history, or kept and recorded as the owner's fallback and as the only time-based nudge; whichever is done, the pages say which and why. (5) The helper-session pattern for a second repository is struck from docs/process/how-we-work.md, since a scheduled task per repository replaces it. (6) Each page stays within its line bound: how-we-work.md at or below 200 lines, CLAUDE.md and the role pages as they stand. (7) One pull request in each repository."
+    },
+    {
+      "id": "P2-N101",
+      "kind": "check",
+      "title": "Verification of The old orchestrator parts retired",
+      "outcome": "P2-N050 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N050",
+      "repository": null,
+      "after": [],
+      "hold": {
+        "kind": "blocked",
+        "reason": "T335: Criterion 3 not met. Four live places still carry the retired rule: docs/process/task-loop.md:250-253 (also linking the removed how-we-work.md#delegating-a-task anchor), README.md:58-62, docs/vocabulary.md:79 (same dead anchor), and plugin/scripts/lib/session-brief.ts:99, which puts it in every session's start context. Criteria 1, 2, 4-7 met."
+      },
+      "start": "auto",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N082",
@@ -3437,16 +3577,16 @@
     {
       "id": "P2-N071",
       "kind": "work",
-      "title": "The break down step on offer to a planner",
-      "outcome": "`task_next` offers a planner the break down of a specified node that is to be broken down, so no session has to be told to ask for it.",
-      "stage": "identified",
+      "title": "The break down offer and the planning step's repository",
+      "outcome": "`task_next` offers a planner the break down of a specified node that is to be broken down, and resolves a plan, specify or break down step to the coordinating repository, in the loop and the fire check alike.",
+      "stage": "planned",
       "parent": "P2-N001",
       "repository": null,
       "after": [],
       "hold": null,
       "start": "auto",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p2-n071-break-down-and-repository.md",
         "spec": null
       },
       "done": null,
@@ -3511,14 +3651,14 @@
       "kind": "work",
       "title": "Bounded size of the service's answers",
       "outcome": "No answer of the service grows with the whole plan unless the caller asked for the whole plan, and a session's ordinary calls stay small as the plan grows.",
-      "stage": "identified",
+      "stage": "planned",
       "parent": "P2-N001",
       "repository": null,
       "after": [],
       "hold": null,
       "start": "auto",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p2-n081-bounded-answers.md",
         "spec": null
       },
       "done": null,
@@ -10228,64 +10368,73 @@
       "id": "T330",
       "node": "P2-N071",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 92,
+        "out": 48372,
+        "cacheRead": 5300177,
+        "cacheWrite": 129447
       },
+      "costSource": "transcript",
       "opened": "2026-12-01T02:29:42Z",
-      "closed": null,
+      "closed": "2026-12-01T02:42:12Z",
       "base": "3e2586e8c57b59bdc457d20266b2f8b47987a0ff",
-      "ref": null,
-      "pr": null,
-      "summary": "Plan the break down step's offer to a planner: how the service knows a specified node is to be broken down rather than executed, and which repository a planning step resolves to in task_next, task_open and the fire check.",
+      "ref": "7bd1f31",
+      "pr": "majodali/project-orchestrator#118",
+      "summary": "Two gaps settled: a `nextStep` field, set at a plan or specify close, makes a specified node offer `break down` to a planner and refuse an `execute` claim; `repositoryForStep` resolves a planning step to the coordinating repository in `candidates`, `task_open` and the fire check. 18 criteria, two children, one per repository.",
       "notes": null
     },
     {
       "id": "T331",
       "node": "P2-N081",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 120,
+        "out": 45832,
+        "cacheRead": 7012759,
+        "cacheWrite": 129349
       },
+      "costSource": "transcript",
       "opened": "2026-12-01T02:30:16Z",
-      "closed": null,
+      "closed": "2026-12-01T02:40:59Z",
       "base": "202b45d9ee5c84c52c486b0b3bf72404026eb46f",
-      "ref": null,
-      "pr": null,
-      "summary": "Plan the bounded size of the service's answers: what plan_read answers by default, whether task_next and task_open need a bound, what the write tools repeat, what the view needs, and how today's callers of the full answer are found and moved.",
+      "ref": "bdabb21",
+      "pr": "majodali/project-orchestrator#119",
+      "summary": "Planned in a new document: the four answer shapes measured over the live state file; a node index as bare plan_read's default, with a detail argument; the claim's envelope leaned, then reduced in a stated order that never cuts the claimed node's record; write warnings bounded to the node written; budgets in one module. Four children, nineteen criteria.",
       "notes": null
     },
     {
       "id": "T332",
       "node": "P2-N050",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
-      "model": null,
+      "model": "claude-sonnet-5",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 94,
+        "out": 61495,
+        "cacheRead": 7993400,
+        "cacheWrite": 178702
       },
+      "costSource": "transcript",
       "opened": "2026-12-01T02:30:33Z",
-      "closed": null,
+      "closed": "2026-12-01T02:45:37Z",
       "base": "3e62e93a39bdbcb66b48dfbd928a65f1e6885270",
-      "ref": null,
-      "pr": null,
-      "summary": "Retire the delegation-brief rule and orchestrator role/watcher/decision script per D120, updating CLAUDE.md, .claude/agents/, docs/process/ here and in the service repo.",
+      "ref": "5f9dd00f2003e04e841f72e1a2c808c5ce5699ac",
+      "pr": "majodali/project-orchestrator#121",
+      "summary": "Retired the old delegation rule (D120): CLAUDE.md, the three claiming role pages and how-we-work.md now say the 2026-11-19 finding; fired sessions claim unasked; orchestrator stays the named, recorded fallback. Both PRs' checks pass.",
       "notes": null
     },
     {
       "id": "T333",
       "node": "P5-N005",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "tokens": {
@@ -10293,11 +10442,11 @@
         "out": null
       },
       "opened": "2026-12-01T02:33:13Z",
-      "closed": null,
+      "closed": "2026-12-01T02:48:19Z",
       "base": "e13e335a5aba7129aaa62de4c80e978148c460ab",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify P5-N005: take the plan's criteria to the depth the work needs, against D227-D231 and D233, so each of the six children is checkable and the page changes and the W-008 amendment proposal are specified.",
+      "ref": "00b1e75d01311dbf8bc995bf33ffa814315f0c22",
+      "pr": "majodali/project-orchestrator#120",
+      "summary": "Specified P5-N005. The six changes each gain an outcome, a repository, what they wait for and their own criteria, written to D227-D231 and D233; the two record fields C3 and C5 add are named exactly. Corrected the plan under D231. Asks go at the break down close.",
       "notes": null
     },
     {
@@ -10317,6 +10466,88 @@
       "ref": null,
       "pr": null,
       "summary": "Plan the node: write the plan document and criteria for faster service writes, a bounded journal, a deploy write test, and the owner's new direction (service-managed state with GitHub following, ending the view's poll of GitHub), with the order of the work and the asks.",
+      "notes": null
+    },
+    {
+      "id": "T335",
+      "node": "P2-N101",
+      "step": "verify",
+      "status": "blocked",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": 48,
+        "out": 22647,
+        "cacheRead": 2265998,
+        "cacheWrite": 105304
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-01T02:46:18Z",
+      "closed": "2026-12-01T02:51:37Z",
+      "base": "ed22cded255af5c53c5876b5285ea8b01782f118",
+      "ref": null,
+      "pr": null,
+      "summary": "Criterion 3 not met. Four live places still carry the retired rule: docs/process/task-loop.md:250-253 (also linking the removed how-we-work.md#delegating-a-task anchor), README.md:58-62, docs/vocabulary.md:79 (same dead anchor), and plugin/scripts/lib/session-brief.ts:99, which puts it in every session's start context. Criteria 1, 2, 4-7 met.",
+      "notes": null
+    },
+    {
+      "id": "T336",
+      "node": "P5-N005",
+      "step": "break down",
+      "status": "closed",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": 34,
+        "out": 14538,
+        "cacheRead": 3069668,
+        "cacheWrite": 27088
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-01T02:49:02Z",
+      "closed": "2026-12-01T02:55:07Z",
+      "base": "349892f712da0d0b9f12f370f65f4ba2e2df15ed",
+      "ref": "7cf4cd050883c4f96e909ebc24754c365c95792a",
+      "pr": "majodali/project-orchestrator#123",
+      "summary": "Broke P5-N005 into six children, P5-N006 to P5-N011, each entered specified with its outcome, repository and dependencies. Corrected the specification's C6 row: it drafts now and completes at the artifact (RU-001, RU-003), so D230 governs the carrying, not the drafting.",
+      "notes": null
+    },
+    {
+      "id": "T337",
+      "node": "P5-N006",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T02:51:19Z",
+      "closed": null,
+      "base": "ea767e791d979c3955f29c8819bdfa470d8dbbd9",
+      "ref": null,
+      "pr": null,
+      "summary": "Add the rule saying, action by action, what the owner answers in an attached assistant session vs. the view, and what a session raising an ask does differently; update process/role pages and the vocabulary row for \"attached assistant\".",
+      "notes": null
+    },
+    {
+      "id": "T338",
+      "node": "P2-N050",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T02:54:47Z",
+      "closed": null,
+      "base": "d15625bdc958c0603718477d87d62aea7f599043",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework P2-N050 per the failed verification: fix whatever criteria the review found unmet in PR #121.",
       "notes": null
     }
   ],
@@ -13496,6 +13727,99 @@
       "chosen": null,
       "decided": null,
       "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D236",
+      "node": "P2-N081",
+      "question": "May a standing precedent's text be shortened in a claim's answer when the answer budget requires it, every precedent still named by identifier and question? How we work says every task receives all the standing decisions at task_open; the block is 8.4 KB on every claim and grows about 320 bytes per new precedent, so a bound must eventually shorten it.",
+      "options": [
+        "A: the graded reduction of the plan's section 3 — a precedent's chosen text is shortened, or replaced by a pointer to read it in full, only when the budget requires, and no precedent is ever dropped by identifier",
+        "B: the standing block is never shortened; the budget applies to the ancestors' decisions and the tasks alone, so a claim grows with each new precedent"
+      ],
+      "default": "A",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T331 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D237",
+      "node": "P2-N081",
+      "question": "Ratify or strike the three terms introduced: answer budget, the claim's envelope, and the node index, added as proposed rows to docs/vocabulary.md.",
+      "options": [
+        "Ratify all three",
+        "Strike one or more, naming which"
+      ],
+      "default": "Ratify all three",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T331 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D238",
+      "node": "P2-N071",
+      "question": "The planner's scheduled prompt takes only a `plan` or `specify` candidate, and a `break down` only after a specify step it closed itself. Once `task_next` offers `break down` to a planner, should that prompt take such a candidate too?",
+      "options": [
+        "A: the owner edits the stored prompt to take a `break down` candidate like the other two, once C1 is deployed",
+        "B: leave the prompt; a break down stays claimed by hand or by a delegated session"
+      ],
+      "default": "A: the owner edits the stored prompt to take a `break down` candidate like the other two, once C1 is deployed",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T330 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D239",
+      "node": "P2-N071",
+      "question": "Ratify or strike the terms introduced: the node field `nextStep`, the phrase \"the step's repository\", and `repositoryForStep`, its function.",
+      "options": [
+        "A: ratify all three",
+        "B: ratify the field and the phrase, rename the function",
+        "C: strike, saying what to use instead"
+      ],
+      "default": "A: ratify all three",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T330 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D240",
+      "node": "P5-N005",
+      "question": "After C3 (P5-N008) and C5 (P5-N010) deploy, who bumps the project-orchestrator-service pin in this repository's package.json, so the canonical format renders the two new fields? Measured at e13e335: an unknown field on a decision or a task raises one WARNING under invariant 1 and no violation, so no check fails while the pin is behind, but plan-state render --write run here would drop the fields.",
+      "options": [
+        "A second execute task on the same child, opening a pull request in this repository",
+        "A seventh child of P5-N005, in this repository",
+        "Let it ride with the next change here that touches package.json"
+      ],
+      "default": "A second execute task on the same child: it keeps the path at six changes, which the plan's criterion 15 caps, and the warning costs nothing while it waits.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T336 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D241",
+      "node": "P5-N005",
+      "question": "The session string a caller passes is free text. At e13e335, 212 task_open journal entries carry 154 distinct spellings, including role names, five claude.ai URLs and one literal \"null\", and not one of them is a fired session's cse_ identifier, so nothing in the record joins a fired session to the task it opened. Does the service constrain it?",
+      "options": [
+        "A new node under P2 that constrains session and records a fired session's identifier on the task",
+        "Fold it into C5 (P5-N010), widening that child",
+        "Leave it: C5's taken field carries the comparison on its own"
+      ],
+      "default": "A new node under P2, raised when P5-N003's X7 lands: X7 already puts the session on the task record and links it in the view, so the constraint belongs with that change rather than widening C5.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T336 at close.",
       "standing": false,
       "source": null
     }
