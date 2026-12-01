@@ -26,12 +26,12 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
-- The attached assistant's part in the process (P5-N005) [planned]
 - Faster writes, a bounded journal and a deploy write test (P2-N025) [identified]
 - Report of a failed deploy after the service's own merge (P2-N080) [planned]
 
 ## In flight
 
+- The attached assistant's part in the process (P5-N005) [planned] — T333
 - The old orchestrator parts retired (P2-N050) [executing] — T332
 - The break down step on offer to a planner (P2-N071) [identified] — T330
 - Bounded size of the service's answers (P2-N081) [identified] — T331
