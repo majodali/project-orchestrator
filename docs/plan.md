@@ -45,6 +45,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of The place each owner decision is answered (P5-N012) [specified] — T344
 - The old orchestrator parts retired (P2-N050) [verifying] — T343
 
 ## In progress, children carry the work
@@ -158,6 +159,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The process pages and the three role pages say, action by action, what the owner answers in an attached assistant session and what they do in the view, and what a session raising an ask does differently.
     [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C1 of the specification, the thin slice: one page, one rule, no code. Its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C1. The place each owner decision is answered". Carries D227 (the view keeps the answer form as the fallback, on a page or panel of its own) and D233 (how a decision is put to the owner is this node's; how often one is asked stays with P2-N051 and fault F1 of P5-N003, D209). Also writes the docs/vocabulary.md row for "attached assistant", ratified by D231.
+    - check: **Verification of The place each owner decision is answered** (P5-N012, specified)
+      P5-N006 is verified against its outcome.
+      [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
   - **The open decisions on demand** (P5-N007, specified) [majodali/project-orchestrator-service]
     A session can read every open decision in one call, with the node, the task and session that raised it, the options and the default, without reading the state file.
     after P5-N006 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
