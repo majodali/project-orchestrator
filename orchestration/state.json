@@ -401,6 +401,26 @@
       "note": "C2 of the specification; its five criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C2. The open decisions on demand\". Closes the second of the two gaps the plan names: the attached assistant has no call that answers the open decisions, and reading the state file costs 811,231 bytes at commit e13e335. Writes majodali/project-orchestrator-service, which RU-016 puts permanently in this project's approved scope; starts by itself, because D204 removed writing to the service repository as a reason to wait for approval."
     },
     {
+      "id": "P5-N008",
+      "kind": "work",
+      "title": "The answerer and the owner's words on a decision",
+      "outcome": "A decision records who answered it and, when a session closed it on the owner's words, those words as given, and the view shows both.",
+      "stage": "specified",
+      "parent": "P5-N005",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P5-N007"
+      ],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p5-n005-attached-assistant.md",
+        "spec": "docs/specs/p5-n005-attached-assistant.md"
+      },
+      "done": null,
+      "note": "C3 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C3. The answerer and the owner's words on a decision\". Adds two fields to the decision record: answeredBy (\"view\" or the closing session's string) and ownerWords (the owner's words verbatim when a session closed it on them). The gap, measured at commit e13e335: no field says who answered, and of 21 decisions closed in the attached assistant session 12 are neither the default nor any option as written, so a reader of the state file alone cannot tell the owner's answer from a session's reading of one. Criterion 6 also bumps this repository's project-orchestrator-service pin, which ask A6 puts to the owner."
+    },
+    {
       "id": "P3-N001",
       "kind": "work",
       "title": "Project comprehension and continuous implementation",
