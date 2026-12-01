@@ -18067,9 +18067,11 @@
         "fire it by hand with Run now"
       ],
       "default": "acknowledge",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "chosen": "acknowledge, and the node's next step is set to break down: it was specified before P2-N111 was deployed, so it still read as execute and would have been fired at an implementer again.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The answer is the session's recommendation, which the owner accepted, and differs from the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Both as you recommend.",
       "standing": false,
       "source": null
     },
