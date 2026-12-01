@@ -38,7 +38,6 @@ Gated nodes:
 ## In flight
 
 - The view's browser checks in the pull-request checks (P5-N031) [majodali/project-orchestrator-service] [executing] — T430
-- What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down] — T432
 
 ## In progress, children carry the work
 
@@ -58,6 +57,7 @@ Gated nodes:
 - The break down offer and the planning step's repository (P2-N071) [broken-down]
 - The node a fired session is offered (P2-N113) [broken-down]
 - Report of a failed deploy after the service's own merge (P2-N080) [broken-down]
+- What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 
 ## Waiting on a dependency
 

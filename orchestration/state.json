@@ -14099,7 +14099,7 @@
       "id": "T432",
       "node": "P2-N116",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2Muz6R8nUdt3k7rMYja",
@@ -14108,11 +14108,11 @@
         "out": null
       },
       "opened": "2026-12-01T21:58:10Z",
-      "closed": null,
+      "closed": "2026-12-01T22:01:28Z",
       "base": "1bb2802f1e8d79ed908b73108d78b68494672335",
-      "ref": null,
-      "pr": null,
-      "summary": "Break down P2-N116 into the two children its specification describes: C1 in the service repository carrying criteria 1 to 13, and C2 in this repository carrying 14 to 16, after C1.",
+      "ref": "897481f71b43c5e50a85c36e195417231f21e3c7",
+      "pr": "majodali/project-orchestrator#142",
+      "summary": "Broken down into two children, both specified: P2-N127, C1, in majodali/project-orchestrator-service, criteria 1 to 13, start approve for O-n116-1; P2-N128, C2, in this repository, criteria 14 to 16, after C1. The pull request names them in the specification's The children.",
       "notes": null
     }
   ],
