@@ -19433,9 +19433,11 @@
         "A rework of P5-N031"
       ],
       "default": "A new node under P5-N003, planned only if D320 is answered that way; if the variance is accepted, D320 closes with nothing further to do.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T439 at close.",
+      "chosen": "Nothing further: D320 accepts the variance, so no container move is planned and no node is added.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. D320 was answered by accepting the variance, so nothing further is planned.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 and 2 as recommended; planner prompt amended",
       "standing": false,
       "source": null
     },
