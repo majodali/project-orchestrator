@@ -2783,7 +2783,7 @@
       "kind": "work",
       "title": "The old orchestrator parts retired",
       "outcome": "Both repositories say a fired session claims its task with task_next, and the orchestrator role, its watcher and its decision script are retired or recorded as the owner's fallback, with nothing left telling a session to start another's task.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N046",
       "repository": null,
       "after": [
@@ -2797,6 +2797,24 @@
       },
       "done": null,
       "note": "Slice 5 of P2-N046, carrying out D120. Criteria: docs/plans/p2-n046-service-fired-sessions.md, \"What becomes of the rest of P2-N027\" and criterion 9, and this note. Writes CLAUDE.md, .claude/agents/ and docs/process/ here, and CLAUDE.md in majodali/project-orchestrator-service (standing, RU-016), so it starts on approval. Waits for P2-N033, slice 4: nothing done is undone until the end-to-end run has passed (D120).\n\nCriteria. (1) The \"Delegated tasks\" rule in this repository's CLAUDE.md says what the 2026-11-19 test showed: a session does not start another session's task, and a session fired by a scheduled task claims with task_next without asking a person. The service repository's CLAUDE.md says the same. (2) The role pages under .claude/agents/ and their generated copies say the same, by node plugin/scripts/sync_agents.ts, and docs/process/how-we-work.md's one page on how work starts agrees with them. (3) No page in either repository still tells a session to start another session's task or to send it a brief. (4) The orchestrator role, plugin/scripts/orchestrate_next.ts and plugin/scripts/plan_watch.ts are either removed, with git keeping the history, or kept and recorded as the owner's fallback and as the only time-based nudge; whichever is done, the pages say which and why. (5) The helper-session pattern for a second repository is struck from docs/process/how-we-work.md, since a scheduled task per repository replaces it. (6) Each page stays within its line bound: how-we-work.md at or below 200 lines, CLAUDE.md and the role pages as they stand. (7) One pull request in each repository."
+    },
+    {
+      "id": "P2-N101",
+      "kind": "check",
+      "title": "Verification of The old orchestrator parts retired",
+      "outcome": "P2-N050 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N050",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N082",
@@ -10272,7 +10290,7 @@
       "id": "T332",
       "node": "P2-N050",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -10280,11 +10298,11 @@
         "out": null
       },
       "opened": "2026-12-01T02:30:33Z",
-      "closed": null,
+      "closed": "2026-12-01T02:45:37Z",
       "base": "3e62e93a39bdbcb66b48dfbd928a65f1e6885270",
-      "ref": null,
-      "pr": null,
-      "summary": "Retire the delegation-brief rule and orchestrator role/watcher/decision script per D120, updating CLAUDE.md, .claude/agents/, docs/process/ here and in the service repo.",
+      "ref": "5f9dd00f2003e04e841f72e1a2c808c5ce5699ac",
+      "pr": "majodali/project-orchestrator#121",
+      "summary": "Retired the old delegation rule (D120): CLAUDE.md, the three claiming role pages and how-we-work.md now say the 2026-11-19 finding; fired sessions claim unasked; orchestrator stays the named, recorded fallback. Both PRs' checks pass.",
       "notes": null
     },
     {
