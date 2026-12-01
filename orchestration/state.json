@@ -13169,9 +13169,9 @@
         "The service, per owner, so folds follow the owner across devices."
       ],
       "default": "The browser's localStorage, one key per deployment, with ?open= kept as the shareable link and the no-script default.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T323 at close.",
+      "chosen": "The browser's localStorage, one key per deployment, with ?open= kept as the shareable link and the no-script default.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words.",
       "standing": false,
       "source": null
     },
