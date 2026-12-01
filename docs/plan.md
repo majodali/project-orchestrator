@@ -54,7 +54,6 @@ Gated nodes:
 ## In flight
 
 - The claim's envelope (P2-N104) [majodali/project-orchestrator-service] [executing] — T367
-- The bounded write answer (P2-N105) [majodali/project-orchestrator-service] [executing] — T368
 
 ## In progress, children carry the work
 
@@ -74,6 +73,7 @@ Gated nodes:
 - Orchestrator session that keeps work moving (P2-N027) [broken-down]
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
 - Bounded size of the service's answers (P2-N081) [broken-down]
+- The bounded write answer (P2-N105) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
 
@@ -627,7 +627,7 @@ Documents: [plan](plans/orchestration-service.md).
     A claim answers the claimed node whole and everything else lean, reduced in the plan's stated order when it is over budget, and never drops a precedent by identifier.
     after P2-N103 · [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)
     Note: C2 of P2-N081, entered by its break down step, T364, 2026-12-01. Waits on C1 (P2-N103) for the budget module and the measuring harness. Design: sections 2 and 3 of the plan, docs/plans/p2-n081-bounded-answers.md, and D236 (option A: a precedent's text is shortened or replaced by a pointer only when the budget requires, and no precedent is ever dropped). Work in majodali/project-orchestrator-service (RU-016). Starts automatically (D204). Criteria, the specification's (docs/specs/p2-n081-bounded-answers.md) that name C2, in short: 5. The envelope carries each of the ancestors' decisions as `id`, `node`, `question` (cut to 120 characters), `chosen` (cut to 300), `decided` and `source`, and a decision also in the standing block is not repeated there (F10). 6. The standing block carries every standing decision by identifier, in every claim, at every stage of reduction, with the keys `chosen`, `id`, `question` and `source` and no others (F7). 7. `tasks` carries the five highest task identifiers on the node, in descending order, and `tasksOmitted`, the count of the rest (F9). 8. The claimed node's own record is answered whole, with its note, at every stage of reduction. A test asserts it for a node whose note is over 15,000 characters. 9. Over budget, the answer is reduced in the plan's section 3 order and no other, and carries `shortened`, a `string[]` naming each part reduced and how to read it in full; with every stage applied and the answer still over budget, it is sent whole and the last entry says by how many bytes the budget was exceeded. 12. With a synthetic state of 200 nodes and 100 standing precedents, every claim's envelope is under 24 KB and no precedent is missing by identifier. A test shows it. 13. A test builds a claim over a 193-node state and over a 400-node state and asserts the envelope does not grow with the number of nodes. 16. Each changed tool's description says what its answer carries and what it leaves out. 18. No existing test is rewritten (F4); a test changed beyond being added to is an ask. 19. Build, tests, lint and format pass on the pull request, and it changes no file the service owns.
-  - **The bounded write answer** (P2-N105, executing) [majodali/project-orchestrator-service]
+  - **The bounded write answer** (P2-N105, verifying) [majodali/project-orchestrator-service]
     A write tool answers the warnings about the node written and its descendants in full and counts the rest by subject, and `plan_read`'s `problems` names each warning's subject.
     after P2-N103 · [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)
     Note: C3 of P2-N081, entered by its break down step, T364, 2026-12-01. Waits on C1 (P2-N103) for the budget module; independent of C2 (RU-018), so it may run alongside it. Design: section 4 of the plan, docs/plans/p2-n081-bounded-answers.md, with F6 (a claim answers through `writeResult`, so the 4 KB write budget governs a write that is not a claim) and F8 (`plan_read`'s `problems` drops the subject today). Work in majodali/project-orchestrator-service (RU-016). Starts automatically (D204). Criteria, the specification's (docs/specs/p2-n081-bounded-answers.md) that name C3, in short: 10. A write tool's answer carries in full the warnings whose subject is the node written or one of its descendants, then a count of the rest with their subjects' identifiers. 13. A test builds a write answer over a 193-node state and over a 400-node state and asserts it does not grow with the number of nodes. 16. Each changed tool's description says what its answer carries and what it leaves out. 18. No existing test is rewritten (F4); a test changed beyond being added to is an ask. 19. Build, tests, lint and format pass on the pull request, and it changes no file the service owns. 20. `plan_read`'s `problems` names each warning's subject, so the count criterion 10 answers resolves to a readable list (F8).
