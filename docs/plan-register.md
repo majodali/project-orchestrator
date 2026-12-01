@@ -24,7 +24,7 @@ Dependencies are in the state file, not in sibling order.
 - P5-N001 [broken-down] The view and the owner's experience
   - P5-N002 [done] A responsive view: changes shown within seconds and actions acknowledged at once
   - P5-N003 [broken-down] Analysis of the view's layout, comprehensibility and workflows — plan: plans/p5-n003-view-faults.md · spec: specs/p5-n003-view-target-form.md
-    - P5-N017 [verifying] The node panel beside the tree
+    - P5-N017 [done] The node panel beside the tree
     - P5-N019 [specified] Statuses on the nodes in place of the lists
     - P5-N020 [specified] The tree served as data, with folds kept
     - P5-N021 [specified] An action answered by a fragment
