@@ -13857,6 +13857,26 @@
       "pr": null,
       "summary": "Update this repository's process pages, planner agent page, orchestrate.ts repository resolution, vocabulary and the service pin for the nextStep/repositoryForStep change (criteria 14-19 of P2-N071's spec).",
       "notes": null
+    },
+    {
+      "id": "T426",
+      "node": "P5-N029",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsXi72X6cT2p34zCCg",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T21:16:50Z",
+      "closed": null,
+      "base": "66b40f16e1d89f72a69735f77443feafe242f01a",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N019 (Statuses on the nodes in place of the lists) against its criteria and outcome, after the rework that followed T422's failed verification.",
+      "notes": null
     }
   ],
   "decisions": [
