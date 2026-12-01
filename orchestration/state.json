@@ -745,7 +745,7 @@
       "kind": "work",
       "title": "The browser checks' test derived from the folder",
       "outcome": "A new browser check under src/view/preview/ needs no edit to any test's list, and the test still fails when the workflow's rule would miss a check.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -758,6 +758,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-01 (D339, raised by the reviewer of P5-N030 and answered as the delegating session recommended: change the test). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service.\n\nWhy. test/browserChecksWorkflow.test.ts asserts the list of `*Check.ts` files under src/view/preview/ by name. Every node that adds a browser check must then edit that test, which its own criteria usually forbid (\"no existing test changes except to add\"); P5-N030 and P5-N020 both did. On 2026-12-01 two checks merged without the edit and the test failed on main, turning every open pull request's Test check red (D331). A hand-kept list of files is a second copy of the truth, as the gateway's route list was before P2-N069.\n\nCriteria.\n1. The test reads the folder and asserts that the rule the workflow uses finds exactly the files the folder holds that match `*Check.ts`, with no file name written in the test.\n2. It still fails when the rule is wrong: the pull request shows it failing with the workflow's pattern deliberately narrowed, and passing when restored.\n3. It fails when the folder holds no check at all, so an emptied folder is not a pass.\n4. A sentence in docs/runbook.md, where the browser checks are described, says a new check needs no list edit.\n5. Build, tests, lint, format and the browser checks pass on the pull request."
+    },
+    {
+      "id": "P5-N040",
+      "kind": "check",
+      "title": "Verification of The browser checks' test derived from the folder",
+      "outcome": "P5-N039 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N039",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N005",
@@ -15073,7 +15092,7 @@
       "id": "T458",
       "node": "P5-N039",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsSvsEcEQUm5hugYqY",
@@ -15082,11 +15101,11 @@
         "out": null
       },
       "opened": "2026-12-01T23:24:00Z",
-      "closed": null,
+      "closed": "2026-12-01T23:34:38Z",
       "base": "bd75905fb70b0941bc43351765721a79588fa05d",
-      "ref": null,
-      "pr": null,
-      "summary": "Derive browserChecksWorkflow.test.ts's expected check-file list from the src/view/preview/ folder itself instead of a hand-written list, with negative tests for a narrowed rule and an emptied folder; document in runbook.",
+      "ref": "12b927ff298e41b2b85c8841cc0f7209d24231f1",
+      "pr": "majodali/project-orchestrator-service#97",
+      "summary": "Test now derives its expected *Check.ts list from src/view/preview/ itself, naming no file; added a case asserting failure when the folder holds no check, run against the real script in an empty temp dir. Verified locally that narrowing the rule fails the test, restoring it passes. runbook.md gets a sentence. All PR checks passed.",
       "notes": null
     },
     {

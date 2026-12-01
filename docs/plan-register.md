@@ -35,7 +35,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N031 [done] The view's browser checks in the pull-request checks
     - P5-N036 [executing] A pull request's check state in the node panel
     - P5-N037 [executing] The marks for what needs the owner kept current without a reload
-    - P5-N039 [executing] The browser checks' test derived from the folder
+    - P5-N039 [verifying] The browser checks' test derived from the folder
   - P5-N005 [broken-down] The attached assistant's part in the process — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N006 [done] The place each owner decision is answered — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N007 [done] The open decisions on demand — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
