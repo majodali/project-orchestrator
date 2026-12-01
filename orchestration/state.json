@@ -712,7 +712,7 @@
       "kind": "work",
       "title": "Determination on W-001 sequence mode",
       "outcome": "A written determination says whether W-001's sequence mode needs specialising for orchestrated multi-agent projects, either as an Article 8 proposal in RU-015's delivery form or as a recorded argument that it needs none.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P3-N005",
       "repository": null,
       "after": [
@@ -722,7 +722,7 @@
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p3-n016-w-001-determination.md",
-        "spec": null
+        "spec": "docs/specs/p3-n016-w-001-determination.md"
       },
       "done": null,
       "note": "depends on P3-N015"
@@ -11509,7 +11509,7 @@
       "id": "T373",
       "node": "P3-N016",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "tokens": {
@@ -11517,11 +11517,11 @@
         "out": null
       },
       "opened": "2026-12-01T09:58:28Z",
-      "closed": null,
+      "closed": "2026-12-01T10:09:30Z",
       "base": "28b4eb076676ab6b9ba83fb074aba9ed17665ce2",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify P3-N016: take the plan's 19 criteria to the depth the determination work needs, under D253 to D256, and deliver the specification at close.",
+      "ref": "0480d8e",
+      "pr": "majodali/project-orchestrator#132",
+      "summary": "The plan's 19 criteria govern (D253), with Child D's D1 to D7 mapped forward and its one uncarried half named. D254 to D256 recorded as settled. Criterion 20 added for D254's queue. Criterion 6's nine archived entries named by title, lines verified. Criterion 11's IR check has no runnable tool: both ways stated, question deferred to the execute close.",
       "notes": null
     },
     {
