@@ -116,6 +116,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The bounded write answer** (P2-N105) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [x] **Refusal to remove a node with done children** (P2-N091) [majodali/project-orchestrator-service] — When: 2026-11-29. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Runbook's preview section brought level with the runs** (P2-N095) [majodali/project-orchestrator-service] — When: 2026-11-29. Status: done. Pointer: `orchestration/state.json`.
+- [x] **Format check in the service repository's pull-request checks** (P2-N115) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
 
 ## Upcoming
 
@@ -163,5 +164,4 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Bounded size of the service's answers** (P2-N081) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [ ] **The claim's envelope** (P2-N104) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, ready, starts automatically. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [ ] **The task loop page's account of a claim** (P2-N106) — When: after P2-N104. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
-- [ ] **Format check in the service repository's pull-request checks** (P2-N115) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **What a reviewer needs from the preview, answered by the service** (P2-N116) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.

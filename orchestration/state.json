@@ -4094,7 +4094,7 @@
       "kind": "work",
       "title": "Format check in the service repository's pull-request checks",
       "outcome": "A pull request in the service repository that is not formatted fails a check, so no reviewer has to run the formatter by hand.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -4104,7 +4104,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "Added at the owner's instruction, 2026-12-01 (D267, raised by the reviewer of P2-N105 and answered as the delegating session recommended: add the job). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It starts by itself (D204).\n\nWhy. .github/workflows/checks.yml runs Build, Lint, Test and SAM validate --lint. `npm run format` (prettier --check) is a script no job runs, so a node's criterion that format passes is proven only by a reviewer running it by hand and saying so.\n\nCriteria.\n1. .github/workflows/checks.yml gains a job named `Format` that runs `npm run format` on every pull request, in the manner of the Lint job: the same triggers, `permissions: contents: read` and no OIDC permission.\n2. The pull request shows the job failing on a commit with an unformatted file and passing once it is formatted, both runs named.\n3. docs/runbook.md's list of the checks to require in branch protection names `Format` as a fifth, and says the owner adds it there; that is an action of the owner's, asked at close, and the node does not wait for it.\n4. No file is reformatted beyond what the job needs to pass on main as it stands; if main does not pass today, the pull request lists the files it formatted.\n5. Build, tests, lint and format pass on the pull request."
     },
     {
@@ -4112,7 +4112,7 @@
       "kind": "check",
       "title": "Verification of Format check in the service repository's pull-request checks",
       "outcome": "P2-N115 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N115",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -4122,7 +4122,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -12034,7 +12034,7 @@
       "id": "T389",
       "node": "P2-N117",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -12042,11 +12042,11 @@
         "out": null
       },
       "opened": "2026-12-01T10:52:25Z",
-      "closed": null,
+      "closed": "2026-12-01T10:56:50Z",
       "base": "03c50ecba88f9724eac668fc006b50861b31baa9",
-      "ref": null,
+      "ref": "fe28fb44c39cdc5d2bd18735ef20e3b198eedc1e",
       "pr": null,
-      "summary": "Verify P2-N115, the Format check in the service repository's pull-request checks, against its criteria and outcome at the pull request's head.",
+      "summary": "P2-N115 verified at PR #84 head fe28fb4: all five criteria met. Format job added in Lint's manner; run 46629298843 shows Format failing on b97cc67 (prettier flagged src/serviceInfo.ts) with the other four passing; run 46629564531 passes all five; runbook names Format fifth; main passes prettier unmodified. Branch t387-p2-n115-format-check, no post-close commits.",
       "notes": null
     }
   ],
@@ -16056,6 +16056,37 @@
       "chosen": null,
       "decided": null,
       "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D290",
+      "node": "P2-N115",
+      "question": "docs/runbook.md still opens \"Pull-request checks (branch protection, O10)\" with \"runs four independent checks on every pull request\", and its \"Not yet proven\" paragraph still says the workflow has not yet run on GitHub and speaks of the four checks. The PR updated the count in one place only (\"these five checks\"). No P2-N115 criterion covers either sentence, so this did not fail the verification. Where should the correction go?",
+      "options": [
+        "Fold both corrections into the next task that touches docs/runbook.md",
+        "Raise a new node for the runbook's pull-request-checks section",
+        "Leave both sentences as they are"
+      ],
+      "default": "Fold both corrections into the next task that touches docs/runbook.md.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T389 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D291",
+      "node": "P2-N115",
+      "question": "This run was fired with a payload naming commit ef5f75553ebef564dd56643f61780be23022e0ac for P2-N117; GitHub answers \"No commit found for SHA\" for it in majodali/project-orchestrator-service, and the PR head the service and T387 both record is fe28fb4 (which is what was verified). Should the fired-session payload path be investigated?",
+      "options": [
+        "Raise a node to investigate how the fire payload's commit is composed",
+        "No node; this report records it"
+      ],
+      "default": "No node; this report records it.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T389 at close.",
       "standing": false,
       "source": null
     }
