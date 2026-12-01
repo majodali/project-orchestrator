@@ -13253,6 +13253,26 @@
       "pr": null,
       "summary": "Verify P5-N008 against its criteria in docs/plans/p5-n005-attached-assistant.md, child C3, including criterion 6's pin bump per D283.",
       "notes": null
+    },
+    {
+      "id": "T412",
+      "node": "P5-N017",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2MsDoqBF9R6fb1m4Dsx",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T19:33:11Z",
+      "closed": null,
+      "base": "b6b1e9e9292832b6e1f480c75676027f8ea8ac4c",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of P5-N017: add each task's model to the node panel's task rows, and fix the panel's background fetch to answer 401 with no body (not a 303 redirect) when the session is unauthenticated.",
+      "notes": null
     }
   ],
   "decisions": [
