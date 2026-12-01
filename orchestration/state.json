@@ -14426,9 +14426,9 @@
         "Leave it: C5's taken field carries the comparison on its own"
       ],
       "default": "A new node under P2, raised when P5-N003's X7 lands: X7 already puts the session on the task record and links it in the view, so the constraint belongs with that change rather than widening C5.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T336 at close.",
+      "chosen": "A new node under P2, raised when P5-N003's X7 lands: X7 already puts the session on the task record and links it in the view, so the constraint belongs with that change rather than widening C5.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended this option.",
       "standing": false,
       "source": null
     },
