@@ -3702,7 +3702,7 @@
       "kind": "work",
       "title": "The step's repository and the break down offer in the loop",
       "outcome": "The service offers a planner the break down of a node whose `nextStep` says so, refuses an `execute` claim on it, and resolves a planning step's repository to the coordinating repository in `task_next`, `task_open` and the fire check.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N071",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -11735,6 +11735,25 @@
       "ref": null,
       "pr": null,
       "summary": "Plan P2-N113: settle how a fired session learns its node and step from the service rather than the fire's text, what it does when that node is off offer, and how a fire whose session claimed another node is counted. Deliver outcome, title, plan document and criteria.",
+      "notes": null
+    },
+    {
+      "id": "T381",
+      "node": "P2-N111",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T10:14:49Z",
+      "closed": null,
+      "base": "790f760494150af6983a68a52b2cb2eb78d3c001",
+      "ref": null,
+      "pr": null,
+      "summary": "Implement nextStep field, stepsForStage/candidates/openTask/decideFires using repositoryForStep, task_close/node_update support for nextStep, per C1 criteria of P2-N071's plan.",
       "notes": null
     }
   ],

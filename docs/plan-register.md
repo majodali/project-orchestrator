@@ -144,7 +144,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N075 [done] Verification against a preview in the process pages
     - P2-N099 [done] Three faults of the first automatic preview dispatch
   - P2-N071 [broken-down] The break down offer and the planning step's repository — plan: plans/p2-n071-break-down-and-repository.md
-    - P2-N111 [specified] The step's repository and the break down offer in the loop — plan: plans/p2-n071-break-down-and-repository.md
+    - P2-N111 [executing] The step's repository and the break down offer in the loop — plan: plans/p2-n071-break-down-and-repository.md
     - P2-N112 [specified] The offer rule in this repository's pages and tools — plan: plans/p2-n071-break-down-and-repository.md
     - P2-N113 [identified] The node a fired session is offered
   - P2-N077 [done] Readable long text on the view's node page
