@@ -3160,10 +3160,7 @@
       "parent": "P2-N046",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T350: Criterion 9 not met: majodali/project-orchestrator-service's CLAUDE.md on main (a28139c) still reads \"A session may start another session to do one task\". P2-N050's fix stands unmerged on branch t332-p2-n050-retire-delegation (e2e9757). Criteria 1-8 met; 8 as recorded (RU-019, D179). Rework: land that change in the service repository."
-      },
+      "hold": null,
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p2-n046-service-fired-sessions.md",
@@ -11550,7 +11547,7 @@
       "id": "T375",
       "node": "P2-N046",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -11558,11 +11555,11 @@
         "out": null
       },
       "opened": "2026-12-01T10:01:36Z",
-      "closed": null,
+      "closed": "2026-12-01T10:06:49Z",
       "base": "34dc718f2cd75440aac782478742396fe139c017",
       "ref": null,
       "pr": null,
-      "summary": "Rework P2-N046's failed verification: fix whatever the check node found unmet in the service-fired-sessions mechanism.",
+      "summary": "Criterion 9 now met: service repo main (e7a5db6) no longer has the stale delegation text in CLAUDE.md; PR #78 (T356, P5-N009) landed the identical fix first. orchestrator-session.md still points at this document, 290 lines. No repository text tells a session to start another's task. Criteria 1-8 stand as recorded.",
       "notes": null
     },
     {
@@ -15283,6 +15280,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T372 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D270",
+      "node": "P2-N046",
+      "question": "PR majodali/project-orchestrator-service#76 (branch t332-p2-n050-retire-delegation) was opened to fix criterion 9's CLAUDE.md text, but PR #78 landed the identical change first; #76 is now dirty (unmergeable) and redundant. Close it without merging?",
+      "options": [
+        "Close PR #76 without merging: its change already landed via PR #78",
+        "Leave PR #76 open"
+      ],
+      "default": "Close PR #76 without merging: its change already landed via PR #78",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T375 at close.",
       "standing": false,
       "source": null
     }
