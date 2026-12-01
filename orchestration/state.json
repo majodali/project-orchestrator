@@ -4898,7 +4898,7 @@
       "kind": "work",
       "title": "The failed merge in the view",
       "outcome": "The view's landing page and the node's own page name each failed merge watch still open, with the commit, the failing checks and the node.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N080",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -15442,6 +15442,26 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P5-N036 (A pull request's check state in the node panel) against its outcome and criteria, at the fired commit in majodali/project-orchestrator-service.",
+      "notes": null
+    },
+    {
+      "id": "T473",
+      "node": "P2-N119",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrVswPrf4V4pxuN2yh",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T23:53:17Z",
+      "closed": null,
+      "base": "4f38591f9ae34fbdfe58ef5017dc37029acef3d8",
+      "ref": null,
+      "pr": null,
+      "summary": "Add the open merge-watch-failed report to the landing and node pages, beside the commit-check line, sourced from the journal and joined against the state's decisions.",
       "notes": null
     }
   ],
