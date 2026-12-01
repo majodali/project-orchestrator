@@ -33,6 +33,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
+- The journal bounded by calendar month (P2-N133) [majodali/project-orchestrator-service] [verifying]
 - The failed merge in the view (P2-N119) [majodali/project-orchestrator-service] [specified]
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [specified]
 
@@ -41,7 +42,6 @@ Gated nodes:
 - A pull request's check state in the node panel (P5-N036) [majodali/project-orchestrator-service] [executing] — T461
 - The marks for what needs the owner kept current without a reload (P5-N037) [majodali/project-orchestrator-service] [executing] — T462
 - Watches for the attached assistant and a triager for general events (P5-N033) [planned] — T467
-- Verification of The journal bounded by calendar month (P2-N139) [majodali/project-orchestrator-service] [specified] — T465
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459
 - The rule for a failed check after a merge (P2-N120) [executing] — T468
 
@@ -59,7 +59,6 @@ Gated nodes:
 - Pilot enlistment of methodology-tools (P4-N027) [broken-down]
 - Orchestration service (P2-N001) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
-- The journal bounded by calendar month (P2-N133) [majodali/project-orchestrator-service] [verifying]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
 - The break down offer and the planning step's repository (P2-N071) [broken-down]
@@ -89,6 +88,7 @@ Gated nodes:
 
 - Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service] [specified] — T434: Criteria 1, 2, 5 met at #89 head 226eba2; build, lint, format, 547 tests reproduced, five checks green. Criterion 3 not met: task-cost.ts still measures every task from 2026-11-16, names no taken. Criterion 4 not met: no cost-window test. Criterion 6 not met: pin still e6138bb, which lacks taken. All three need D312's task in majodali/project-orchestrator (T408's precedent).
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
+- Verification of The journal bounded by calendar month (P2-N139) [majodali/project-orchestrator-service] [specified] — T465: Criteria 1-3 met at 9b55e75 (6 CI checks green, 597 tests pass locally). Unmet: #95 now conflicts with main (a7fdca4), so the close is refused. Rework: merge main; in viewActionLatency.test.ts keep main's merge-watch counts plus the journal's extra read (resolve 3/read 9/total 13; resolve 6/read 12/total 21); in fireMergeWatch.test.ts lines 57 and 139 use journalPathFor(NOW). Proved locally: 607 pass.
 
 ## The plan
 
@@ -507,7 +507,7 @@ Documents: [plan](plans/orchestration-service.md).
     The journal rotates into one file per calendar month, so a write reads and commits only the current month's file and the fire ledger still finds an earlier period's line, with the existing journal frozen as the record.
     [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
     Note: Part C1 of P2-N025. Criteria 1, 2 and 3 of docs/plans/p2-n025-service-state-store.md; the shape, the code and the methods in docs/specs/p2-n025-held-state.md, "C1 — a bounded journal". The journal rotates by calendar month into orchestration/journal/YYYY-MM.jsonl, and a write appends to the current month's file only. orchestration/journal.jsonl (882,582 bytes, 1,916 lines from 2026-08-25) is frozen in place as the record up to the cutover commit and never written again, because commitFiles has no delete and criterion 2 is met by a file still there. JOURNAL_PATH (src/model/store.ts) becomes a function of the write's date and WRITABLE_PATHS a predicate widened to the journal's directory only. Both append paths change, `write` and `appendJournalLine`. src/fire/run.ts's store.readJournalAt reads the current and previous month's files concatenated, which bounds its read at two periods (criterion 3). Needs no new resource and nothing else here: wanted now with C2 (D245). Criterion 1 is a measurement, met by its recorded number whichever way it falls (RU-019); today a write reads 1,695,146 bytes and commits 2,057,248.
-    - check: **Verification of The journal bounded by calendar month** (P2-N139, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The journal bounded by calendar month** (P2-N139, specified, blocked: T465: Criteria 1-3 met at 9b55e75 (6 CI checks green, 597 tests pass locally). Unmet: #95 now conflicts with main (a7fdca4), so the close is refused. Rework: merge main; in viewActionLatency.test.ts keep main's merge-watch counts plus the journal's extra read (resolve 3/read 9/total 13; resolve 6/read 12/total 21); in fireMergeWatch.test.ts lines 57 and 139 use journalPathFor(NOW). Proved locally: 607 pass.) [majodali/project-orchestrator-service]
       P2-N133 is verified against its outcome.
       [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
   - **A write check in the deploy** (P2-N134, specified) [majodali/project-orchestrator-service]
