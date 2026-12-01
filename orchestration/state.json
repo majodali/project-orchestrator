@@ -461,7 +461,7 @@
       "kind": "work",
       "title": "The three ways a task is taken",
       "outcome": "The process pages and both CLAUDE.md files say who takes a task in each of the three ways, what is the same in all three, and what an attached assistant may not do on its own judgement.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N005",
       "repository": null,
       "after": [
@@ -476,6 +476,24 @@
       },
       "done": null,
       "note": "C4 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C4. The three ways a task is taken\". Waits on P2-N050 by D228, which keeps the rewrite of CLAUDE.md's \"Delegated tasks\" with P2-N050: this child writes its rule in place of that section as P2-N050 leaves it, and does not re-do it. Names the three by D231's words - a task run by the service, a task worked by the assistant, a task delegated by the assistant - and never as way A, B or C. It also changes CLAUDE.md in majodali/project-orchestrator-service, within approved scope by RU-016; a second task on this node carries that pull request, since a task records one."
+    },
+    {
+      "id": "P5-N015",
+      "kind": "check",
+      "title": "Verification of The three ways a task is taken",
+      "outcome": "P5-N009 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N009",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p5-n005-attached-assistant.md",
+        "spec": "docs/specs/p5-n005-attached-assistant.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N010",
@@ -10827,7 +10845,7 @@
       "id": "T348",
       "node": "P5-N009",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": "claude-sonnet-5",
       "tokens": {
@@ -10835,11 +10853,11 @@
         "out": null
       },
       "opened": "2026-12-01T03:26:47Z",
-      "closed": null,
+      "closed": "2026-12-01T03:45:34Z",
       "base": "78fe6ff2db9ee15ede4daf3d6263fbcc2ae7ac70",
-      "ref": null,
-      "pr": null,
-      "summary": "Write the rule for how a task is taken in the three ways (service-run, assistant-worked, assistant-delegated) into the process pages and this repo's CLAUDE.md per spec C4.",
+      "ref": "10d60f8cb2d94b312c3425a57358c4445033ead5",
+      "pr": "majodali/project-orchestrator#128",
+      "summary": "how-we-work.md's \"Starting a session\" replaced by \"The three ways a task is taken\" (criteria 1-4, 199->200); task-loop.md's session-start bullet also names the three ways (300->300); CLAUDE.md's \"Delegated tasks\" opens with the same rule, same heading (145->148, D250 open). Fixed vocabulary.md's dead anchor. Checks pass. Service repo's CLAUDE.md still old; a second task carries that PR.",
       "notes": null
     },
     {
