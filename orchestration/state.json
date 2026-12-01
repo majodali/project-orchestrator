@@ -18395,9 +18395,11 @@
         "Leave it: the hand-run pattern stands"
       ],
       "default": "Leave it: the hand-run pattern stands, as it did for P2-N037 and P5-N002. I opened no node and recorded no risk.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T423 at close.",
+      "chosen": "Open a node under P5-N003 to run the three browser checks in CI. Seven changes to the view are queued, and a check that runs on every pull request is preferred to one run by hand.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The answer is the session's recommendation, which the owner accepted, and differs from the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Both as you recommend.",
       "standing": false,
       "source": null
     },
