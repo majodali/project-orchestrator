@@ -4042,7 +4042,7 @@
       "kind": "work",
       "title": "The offer rule in this repository's pages and tools",
       "outcome": "This repository's process pages state the break down offer and the step's repository, its orchestrator script resolves a start's repository by the step, and its service pin carries the change.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N071",
       "repository": null,
       "after": [
@@ -13593,6 +13593,26 @@
       "ref": null,
       "pr": null,
       "summary": "Rework of P5-N019: build the two missing X2 marks (a stronger mark for needs-judgment/blocked closes, and a mark of nodes changed since the owner's last-seen SHA) on PR #90.",
+      "notes": null
+    },
+    {
+      "id": "T425",
+      "node": "P2-N112",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MthvoHEBY7Tgi4Lmks",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T21:07:01Z",
+      "closed": null,
+      "base": "facead026e00aa833bb16e77ca93b5c1d4c3a683",
+      "ref": null,
+      "pr": null,
+      "summary": "Update this repository's process pages, planner agent page, orchestrate.ts repository resolution, vocabulary and the service pin for the nextStep/repositoryForStep change (criteria 14-19 of P2-N071's spec).",
       "notes": null
     }
   ],
