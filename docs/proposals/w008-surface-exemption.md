@@ -167,22 +167,23 @@ Current Rationale, closing sentences, byte-exact at the commit named
 above:
 
 ```markdown
-...Ratification gives the term a row in the project's vocabulary, a
-custom definition under Article 7. A struck term leaves the
-deliverable.
+...Ratification
+gives the term a row in the project's vocabulary, a custom definition
+under Article 7. A struck term leaves the deliverable.
 ```
 
 Replacement. One sentence is appended:
 
 ```markdown
-...Ratification gives the term a row in the project's vocabulary, a
-custom definition under Article 7. A struck term leaves the
-deliverable. The web-view exemption follows the same economy as the
-agent-audience accommodation: a part another surface already shows,
-kept current, earns the reader nothing by repetition in chat, so the
-rule stops requiring the repetition and keeps requiring what the view
-cannot show — the session's own account of what it did, what it could
-not do, and what it recommends, and any term it coined.
+...Ratification
+gives the term a row in the project's vocabulary, a custom definition
+under Article 7. A struck term leaves the deliverable. The web-view
+exemption follows the same economy as the agent-audience
+accommodation: a part another surface already shows, kept current,
+earns the reader nothing by repetition in chat, so the rule stops
+requiring the repetition and keeps requiring what the view cannot
+show — the session's own account of what it did, what it could not
+do, and what it recommends, and any term it coined.
 ```
 
 ## The evidencing instance
