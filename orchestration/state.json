@@ -10494,7 +10494,7 @@
       "id": "T336",
       "node": "P5-N005",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "tokens": {
@@ -10502,11 +10502,11 @@
         "out": null
       },
       "opened": "2026-12-01T02:49:02Z",
-      "closed": null,
+      "closed": "2026-12-01T02:55:07Z",
       "base": "349892f712da0d0b9f12f370f65f4ba2e2df15ed",
-      "ref": null,
-      "pr": null,
-      "summary": "Break down P5-N005 into the six children C1 to C6 of its specification, each entered specified with its title, outcome, repository and dependencies, and raise the two asks the specification names.",
+      "ref": "7cf4cd050883c4f96e909ebc24754c365c95792a",
+      "pr": "majodali/project-orchestrator#123",
+      "summary": "Broke P5-N005 into six children, P5-N006 to P5-N011, each entered specified with its outcome, repository and dependencies. Corrected the specification's C6 row: it drafts now and completes at the artifact (RU-001, RU-003), so D230 governs the carrying, not the drafting.",
       "notes": null
     },
     {
@@ -13785,6 +13785,38 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T330 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D240",
+      "node": "P5-N005",
+      "question": "After C3 (P5-N008) and C5 (P5-N010) deploy, who bumps the project-orchestrator-service pin in this repository's package.json, so the canonical format renders the two new fields? Measured at e13e335: an unknown field on a decision or a task raises one WARNING under invariant 1 and no violation, so no check fails while the pin is behind, but plan-state render --write run here would drop the fields.",
+      "options": [
+        "A second execute task on the same child, opening a pull request in this repository",
+        "A seventh child of P5-N005, in this repository",
+        "Let it ride with the next change here that touches package.json"
+      ],
+      "default": "A second execute task on the same child: it keeps the path at six changes, which the plan's criterion 15 caps, and the warning costs nothing while it waits.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T336 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D241",
+      "node": "P5-N005",
+      "question": "The session string a caller passes is free text. At e13e335, 212 task_open journal entries carry 154 distinct spellings, including role names, five claude.ai URLs and one literal \"null\", and not one of them is a fired session's cse_ identifier, so nothing in the record joins a fired session to the task it opened. Does the service constrain it?",
+      "options": [
+        "A new node under P2 that constrains session and records a fired session's identifier on the task",
+        "Fold it into C5 (P5-N010), widening that child",
+        "Leave it: C5's taken field carries the comparison on its own"
+      ],
+      "default": "A new node under P2, raised when P5-N003's X7 lands: X7 already puts the session on the task record and links it in the view, so the constraint belongs with that change rather than widening C5.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T336 at close.",
       "standing": false,
       "source": null
     }
