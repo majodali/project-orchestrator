@@ -3760,7 +3760,10 @@
       "parent": "P2-N111",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T384: Criterion 1 not met: `nextStep` is `.optional()`, not `.default(\"execute\")`, so no node ever materialises it; schema.ts:130 and a new test assert the opposite of the specification's F9. Criterion 12 unverified: the preview call was refused by the permission classifier. Criteria 2 to 11 and 13 met; CI green."
+      },
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p2-n071-break-down-and-repository.md",
@@ -11876,7 +11879,7 @@
       "id": "T384",
       "node": "P2-N114",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -11884,11 +11887,11 @@
         "out": null
       },
       "opened": "2026-12-01T10:26:53Z",
-      "closed": null,
+      "closed": "2026-12-01T10:32:51Z",
       "base": "b56638d10054a9a33ab37e9b454d9ef3a230f3d6",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N111, the step's repository and the break down offer in the loop, against its criteria in docs/plans/p2-n071-break-down-and-repository.md.",
+      "summary": "Criterion 1 not met: `nextStep` is `.optional()`, not `.default(\"execute\")`, so no node ever materialises it; schema.ts:130 and a new test assert the opposite of the specification's F9. Criterion 12 unverified: the preview call was refused by the permission classifier. Criteria 2 to 11 and 13 met; CI green.",
       "notes": null
     }
   ],

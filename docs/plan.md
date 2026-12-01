@@ -45,6 +45,7 @@ Gated nodes:
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
+- The step's repository and the break down offer in the loop (P2-N111) [majodali/project-orchestrator-service] [verifying]
 - The node a fired session is offered (P2-N113) [planned]
 - Report of a failed deploy after the service's own merge (P2-N080) [specified]
 - The claim's envelope (P2-N104) [majodali/project-orchestrator-service] [verifying]
@@ -52,7 +53,6 @@ Gated nodes:
 ## In flight
 
 - Verification of Determination on W-001 sequence mode (P3-N031) [specified] — T383
-- Verification of The step's repository and the break down offer in the loop (P2-N114) [majodali/project-orchestrator-service] [specified] — T384
 
 ## In progress, children carry the work
 
@@ -73,7 +73,6 @@ Gated nodes:
 - Orchestrator session that keeps work moving (P2-N027) [verifying]
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
 - The break down offer and the planning step's repository (P2-N071) [broken-down]
-- The step's repository and the break down offer in the loop (P2-N111) [majodali/project-orchestrator-service] [verifying]
 - Bounded size of the service's answers (P2-N081) [broken-down]
 
 ## Waiting on a dependency
@@ -93,6 +92,7 @@ Gated nodes:
 ## Blocked
 
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
+- Verification of The step's repository and the break down offer in the loop (P2-N114) [majodali/project-orchestrator-service] [specified] — T384: Criterion 1 not met: `nextStep` is `.optional()`, not `.default("execute")`, so no node ever materialises it; schema.ts:130 and a new test assert the opposite of the specification's F9. Criterion 12 unverified: the preview call was refused by the permission classifier. Criteria 2 to 11 and 13 met; CI green.
 - Verification of The claim's envelope (P2-N109) [majodali/project-orchestrator-service] [specified] — T370: Criterion 9 not met: the stage-3 `shortened` entry ("the standing decisions: chosen text cut to 120 characters", src/model/claimEnvelope.ts:178) names no way to read the full text, unlike stages 1, 2 and 4. Criteria 5-8, 12, 13, 16, 18, 19 met; build, 502 tests, lint, format pass. Also: the budget measurement excludes the claim's outer fields (F6).
 
 ## The plan
@@ -613,7 +613,7 @@ Documents: [plan](plans/orchestration-service.md).
     The service offers a planner the break down of a node whose `nextStep` says so, refuses an `execute` claim on it, and resolves a planning step's repository to the coordinating repository in `task_next`, `task_open` and the fire check.
     [plan](plans/p2-n071-break-down-and-repository.md)
     Note: C1 of P2-N071. Criteria 1 to 13 of docs/specs/p2-n071-break-down-and-repository.md, which refines the plan's own list against the service's source at e7a5db6. Starts by itself: writing to the service repository is no longer a reason to wait for the owner (D204, standing; RU-016 for the scope). Verified against the pull request's preview deployment (P2-N063), and its merge deploys. The specification's F9 and F10 say what the first write after this deployment does to the state file and why the pin window stays green.
-    - check: **Verification of The step's repository and the break down offer in the loop** (P2-N114, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The step's repository and the break down offer in the loop** (P2-N114, specified, blocked: T384: Criterion 1 not met: `nextStep` is `.optional()`, not `.default("execute")`, so no node ever materialises it; schema.ts:130 and a new test assert the opposite of the specification's F9. Criterion 12 unverified: the preview call was refused by the permission classifier. Criteria 2 to 11 and 13 met; CI green.) [majodali/project-orchestrator-service]
       P2-N111 is verified against its outcome.
       [plan](plans/p2-n071-break-down-and-repository.md)
   - **The offer rule in this repository's pages and tools** (P2-N112, specified)
