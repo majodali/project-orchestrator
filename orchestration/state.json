@@ -608,7 +608,7 @@
       "kind": "work",
       "title": "The view's browser checks in the pull-request checks",
       "outcome": "A pull request that breaks what the view does in a browser fails a check, without anyone running a script by hand.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -619,7 +619,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "Added at the owner's instruction, 2026-12-01 (D315, raised by the reviewer of P5-N023 and answered as the delegating session recommended: open the node). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It starts by itself (D204).\n\nWhy. Three checks of the view run in a real browser and only by hand: src/view/preview/selfUpdateCheck.ts (P2-N037), ownerActionsCheck.ts (P5-N002) and dependencyHighlightCheck.ts (P5-N023). Each was accepted as a test because its criterion did not say a check. Seven changes to the view are queued under P5-N003, each of which can break what the others built, and the view now requires its script (D223).\n\nCriteria.\n1. .github/workflows/checks.yml gains a job that runs every hand-run browser check under src/view/preview/ against the view served locally from a fixture, on every pull request, with `permissions: contents: read` and no OIDC permission, as the other jobs have.\n2. The job finds the checks by a rule (a folder or a name pattern) stated in the workflow and in docs/runbook.md, so a new browser check is run without editing the workflow; a check added by P5-N017, P5-N019 or a later change is picked up.\n3. The pull request shows the job failing when one of the three behaviours is deliberately broken, and passing when it is restored, both runs named.\n4. The job's time is stated, and it installs a browser in a way that is cached or otherwise bounded; if it adds more than about three minutes to a pull request, that is an ask with the figures.\n5. A dependency added for it (R14) is named with its reason, a development dependency only, and nothing reaches the deployed bundle.\n6. docs/runbook.md's list of checks names the job, and says the owner adds it to the required checks only after every open pull request carries it: on 2026-12-01 `Format` was made required while two open pull requests predated the job, and GitHub held them waiting for a check no run on their commits could produce.\n7. Build, tests, lint and format pass on the pull request."
     },
     {
@@ -627,7 +627,7 @@
       "kind": "check",
       "title": "Verification of The view's browser checks in the pull-request checks",
       "outcome": "P5-N031 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N031",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -638,7 +638,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -14327,7 +14327,7 @@
       "id": "T439",
       "node": "P5-N032",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuVJYZxeB84XQheotL",
@@ -14336,11 +14336,11 @@
         "out": null
       },
       "opened": "2026-12-01T22:16:17Z",
-      "closed": null,
+      "closed": "2026-12-01T22:23:54Z",
       "base": "75c72cd3954b22b4d1c5bc37015b847841574a98",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N031 (The view's browser checks in the pull-request checks) against each of its criteria and its outcome, at the pull request's head.",
+      "ref": "3c6a0a00c1b7e93c1fa71c2f981e5e1002814831",
+      "pr": "majodali/project-orchestrator-service#91",
+      "summary": "Verified P5-N031 at #91 head 3c6a0a0: all seven criteria met. Reproduced criterion 3 independently — npm run view:browser-checks fails naming dependencyHighlightCheck.ts with c7810f1's break, passes restored; build, lint, format, test pass locally (559); job inherits contents: read, no OIDC; playwright dev-only, no code in the bundle.",
       "notes": null
     },
     {
@@ -18989,6 +18989,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T440 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D324",
+      "node": "P5-N031",
+      "question": "D320 asks whether to move the Browser checks job onto the mcr.microsoft.com/playwright image. If you choose that, where does the work land, now that P5-N031 is verified and its pull request merged?",
+      "options": [
+        "A new node under P5-N003 for the container move",
+        "A rework of P5-N031"
+      ],
+      "default": "A new node under P5-N003, planned only if D320 is answered that way; if the variance is accepted, D320 closes with nothing further to do.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T439 at close.",
       "standing": false,
       "source": null
     }
