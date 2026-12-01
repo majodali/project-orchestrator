@@ -21,7 +21,7 @@ option text, the words bind, not the option text.
 | D227 | The view keeps a way to answer a decision as the fallback, and it is not the tree's business: "keep it as a fallback, perhaps in a separate page or panel." C1 writes the fallback; the panel is already P5-N003's X1 (below, *One conflict that is not one*) |
 | D228 | C4 waits on P2-N050: the child enters with `after: ["P2-N050"]` |
 | D229 | A task worked by the assistant is costed from the claim; every other task keeps the window of 2026-11-16. C5 is no longer gated by an ask, and the window it implements is settled |
-| D230 | C6's proposal joins the batch after P4-N026's, as P3-N012 does under D214. P4-N026 is `done`; P3-N012 is `identified` and gated. C6 is gated the same way |
+| D230 | C6 drafts now and completes at the artifact (RU-001, RU-003); it is not gated. D230 governs only when the owner carries the proposal: after P4-N026's batch, as P3-N012 does under D214 |
 | D231 | *Attached assistant* is ratified. *Way A*, *way B* and *way C* are struck. The three are named by what they are: **a task run by the service**, **a task worked by the assistant**, **a task delegated by the assistant**. The plan document is corrected in this task's pull request |
 | D233 | How a decision is **put** to the owner is this node's subject, and C1 carries it. How **often** a decision is asked at all, and whether a default taken most of the time should be an ask, stays with P2-N051 and fault F1 of P5-N003 (D209) |
 
