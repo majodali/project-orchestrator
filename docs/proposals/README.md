@@ -88,6 +88,19 @@ the answer to decision D073 on 2026-11-17. It is independent of the
 three proposals and can be carried at any time, as an issue of
 majodali/methodology-tools.
 
+## The next batch
+
+A further proposal is ready to carry once this batch is: [let a report
+drop a part its reader's own surface already shows](w008-surface-exemption.md)
+(node P5-N011), which amends W-008 so a report to the principal
+audience may omit the asks, what is already covered and what changed
+when the project's own web view already shows them for the same
+deliverable. Under D230 it joins the batch after this one, alongside
+whatever P3-N012's Article 8 amendment proposal (the common risk
+catalogue) produces; D214 holds P3-N012 gated until this batch is
+carried, so the next batch carries both once that happens. Neither
+proposal's normative text depends on the other's.
+
 ## What was not done
 
 - No stranger rounds ran on the three proposals. W-009 (the
