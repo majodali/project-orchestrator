@@ -13390,6 +13390,21 @@
       "rationale": "The owner answered in the assistant session, 2026-12-01, before this decision was put to them. Recorded on P2-N025 and on P5-N003. X5 waits on P2-N025, which waits on P4-N008; whether P2-N025's planning starts now is asked of the owner separately.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D235",
+      "node": "P2-N080",
+      "question": "Fire: too many bare attempts: P2-N080 specify has been fired twice since its last close with no task opened.",
+      "options": [
+        "acknowledge",
+        "fire it by hand with Run now"
+      ],
+      "default": "acknowledge",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "standing": false,
+      "source": null
     }
   ],
   "highWater": {
