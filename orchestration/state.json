@@ -14473,9 +14473,9 @@
         "Git; the service discards its newer version and re-reads"
       ],
       "default": "The held state; a change made in git by hand is a divergence, reported in the view and never adopted without the owner",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T334 at close.",
+      "chosen": "The held state; a change made in git by hand is a divergence, reported in the view and never adopted without the owner",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended this option.",
       "standing": false,
       "source": null
     },
