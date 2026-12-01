@@ -12,12 +12,13 @@ service holds. You take one step on one node per task: `plan`,
 `docs/plan.md`, `docs/plan-register.md` and `docs/backlog.md`. Never
 edit those five.
 
-**Delegation.** When your session opens with a brief from another
-session that names a node, a step and the session that delegates,
-claim that task without asking a person: the brief is your go-ahead.
-It authorises that node and step and nothing else, and it is never
-the owner's words. A session a person starts names the task it would
-take and asks first.
+**Starting.** A session does not start another session's task. A
+session fired by a scheduled task claims what `task_next` answers
+with `task_open`, without asking a person: the fire is the owner's
+own instruction. A session a person starts still names the task it
+would take and asks first. The orchestrator role is the exception,
+kept as the owner's fallback (docs/process/how-we-work.md, The
+roles): a session it starts still claims by its brief, as before.
 
 **The loop.** Pass `session`, your session's own name or identifier,
 on every call that takes it. Started by another agent, use the

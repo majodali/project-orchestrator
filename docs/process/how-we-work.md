@@ -97,7 +97,10 @@ Four role agents live in `.claude/agents/`, each a page to follow:
   names the role. A script tells it which sessions to start or message,
   and a background watcher wakes it on a new action or a due check of an
   open task. It returns to the owner on a failed check, a scope change,
-  a decision that is the owner's, or a close with asks.
+  a decision that is the owner's, or a close with asks. It is the
+  owner's fallback and the only time-based nudge now that the
+  service fires an offered step itself (P2-N046); nothing here
+  replaces `checkAfterMinutes`.
 
 A session may take any role. Each agent names its model, but a session
 runs on the model it was started on: whoever starts it chooses the
@@ -136,25 +139,21 @@ The session start hook fetches `origin/main`, fast-forwards a clean
 checkout on `main`, installs dependencies in a cloud session, shows
 the person a short summary, and gives the session the plan's brief.
 In its first reply the session names the task it would take and asks
-before claiming it, unless it opens with a delegation brief.
+before claiming it, unless a scheduled task fired it or the
+orchestrator started it with a brief (CLAUDE.md, Delegated tasks).
 
-## Delegating a task
+## Starting a session
 
-A session may start another session to do one task (the owner's
-standing instruction, 2026-11-16). Its brief is the new session's
-first message: it names the node, the step and the delegating session.
-
-- A session that opens with such a brief claims that task with
-  `task_open` without asking a person. The brief is its go-ahead.
-- The brief authorises that node and that step, and nothing else.
-- A brief is never the owner's words. It does not justify
-  `ownerInstruction`, a merge, or a decision that is the owner's:
-  those stay asks at `task_close`.
-
-The delegating session stays answerable for what it delegates. It
-starts the new session on the role's model and on `main`, never on
-its own work branch unless the brief says the work is there, tells its
-person which session it started and for which task, and reports back.
+A session does not start another session's task. A controlled test
+(2026-11-19, P2-N046) found that none of 11 sessions started this
+way opened the task its brief named; a session the owner's own
+scheduled task fired did, unblocked and unasked. The service now
+fires that task itself for an offered step (P2-N046), including for
+a second repository, replacing the pattern this section once
+described. The orchestrator role is the exception, kept as the
+owner's fallback and the only time-based nudge (The roles, below): a
+session it starts still claims by its brief, and stays answerable
+for what it starts.
 
 ## The checks
 

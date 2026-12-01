@@ -98,8 +98,9 @@ a clean checkout on `main`, runs `npm ci` in a cloud session that has
 no dependencies yet, shows the person a short summary on screen, and
 gives you the plan's brief. The person already sees that
 summary, so do not restate it: in your first reply name the task on
-offer you would take, and ask before claiming it, unless the session
-opens with a delegation brief (Delegated tasks, below). The founding plan is
+offer you would take, and ask before claiming it, unless a scheduled
+task fired you or the orchestrator started you with a brief
+(Delegated tasks, below). The founding plan is
 docs/plans/orchestrator-v1.md.
 
 ## Conventions
@@ -112,23 +113,24 @@ docs/plans/orchestrator-v1.md.
 
 ## Delegated tasks
 
-A session may start another session to do one task (the owner's
-standing instruction, 2026-11-16). Its brief is the first message the
-new session receives. It names the node, the step and the session
-that delegates.
+A session does not start another session's task, and a session
+fired by a scheduled task claims with `task_next` without asking a
+person. A controlled test (2026-11-19, P2-N046) found that none of
+11 sessions started by another session opened the task its brief
+named, while a session the owner's own scheduled task fired, with
+the same wording and model, had `task_open` and `task_close`
+accepted at once. The service now fires one for an offered step
+(docs/plans/p2-n046-service-fired-sessions.md).
 
-- A session that opens with such a brief claims that task with
-  `task_open` without asking a person. The brief is its go-ahead.
-- The brief authorises that node and that step, and nothing else.
-- A brief is never the owner's words. It does not justify
-  `ownerInstruction`, a merge, or a decision that is the owner's:
-  those stay asks at `task_close`.
 - A session a person starts still names the task it would take and
   asks before claiming it.
-- The delegating session starts the new session on `main`, never on
-  its own work branch, unless the brief says the work is on that
-  branch. A task's pull request comes from a new branch named for
-  the task, never from one another pull request used.
+- The orchestrator role is the exception, kept as the owner's
+  fallback and the only time-based nudge
+  (docs/process/how-we-work.md, The roles): a session it starts
+  still claims by its brief.
+- A brief is never the owner's words. It never justifies
+  `ownerInstruction`, a merge, or a decision that is the owner's:
+  those stay asks at `task_close`.
 
 ## Pointers
 
