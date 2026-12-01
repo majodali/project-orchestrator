@@ -11822,6 +11822,25 @@
       "pr": null,
       "summary": "Verify P5-N008, the answerer and the owner's words on a decision, against its criteria and outcome at the pull request's head.",
       "notes": null
+    },
+    {
+      "id": "T383",
+      "node": "P3-N031",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T10:25:07Z",
+      "closed": null,
+      "base": "6adde8a1fc55455ae80db918cb7f48e47cd3ab67",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P3-N016, Determination on W-001 sequence mode, against its plan's criteria and its outcome; report the verdict at close.",
+      "notes": null
     }
   ],
   "decisions": [
