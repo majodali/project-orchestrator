@@ -15623,9 +15623,9 @@
         "Open a small node to strike or re-word it, since the plan says the pattern is replaced"
       ],
       "default": "Leave it: the page is a node's own plan, not a process page, and criterion 9 names only pages telling a session to start another session's task. If nobody answers, nothing is done and this stands recorded here.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T377 at close.",
+      "chosen": "Leave it: that page plans P3-N016's enlistment and criterion 9 does not reach it; the pattern is retired wherever the process pages state the rule",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
       "standing": false,
       "source": null
     },
