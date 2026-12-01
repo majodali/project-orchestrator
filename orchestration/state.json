@@ -547,7 +547,10 @@
       "parent": "P5-N011",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T355: Criterion 3 not met: the Rationale \"current\" quote in docs/proposals/w008-surface-exemption.md is re-wrapped, not byte-exact as its own label claims. Upstream 4c7b1dd breaks the lines after \"Ratification\" and \"custom definition\". The words match. Re-wrap that block and its replacement to upstream's lines. Criteria 1, 2, 4, 5, 6 met; mtool ir check 0 violations; CI green."
+      },
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p5-n005-attached-assistant.md",
@@ -10996,7 +10999,7 @@
       "id": "T355",
       "node": "P5-N014",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -11004,11 +11007,11 @@
         "out": null
       },
       "opened": "2026-12-01T03:54:20Z",
-      "closed": null,
+      "closed": "2026-12-01T03:59:31Z",
       "base": "7a2039ff47212994bf199fe0c7db6b63b5bf40e0",
-      "ref": null,
+      "ref": "dd08b6465d705a15391cab6c4d5d32edc77c0643",
       "pr": null,
-      "summary": "Verify P5-N011, The W-008 amendment proposal, against its criteria and outcome. Check every criterion myself against the pull request at its head, and close with the verdict.",
+      "summary": "Criterion 3 not met: the Rationale \"current\" quote in docs/proposals/w008-surface-exemption.md is re-wrapped, not byte-exact as its own label claims. Upstream 4c7b1dd breaks the lines after \"Ratification\" and \"custom definition\". The words match. Re-wrap that block and its replacement to upstream's lines. Criteria 1, 2, 4, 5, 6 met; mtool ir check 0 violations; CI green.",
       "notes": null
     },
     {
