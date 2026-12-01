@@ -3065,7 +3065,7 @@
       "kind": "work",
       "title": "The journal bounded by calendar month",
       "outcome": "The journal rotates into one file per calendar month, so a write reads and commits only the current month's file and the fire ledger still finds an earlier period's line, with the existing journal frozen as the record.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N025",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3076,7 +3076,7 @@
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "Part C1 of P2-N025. Criteria 1, 2 and 3 of docs/plans/p2-n025-service-state-store.md; the shape, the code and the methods in docs/specs/p2-n025-held-state.md, \"C1 — a bounded journal\".\n\nThe journal rotates by calendar month into orchestration/journal/YYYY-MM.jsonl, and a write appends to the current month's file only. orchestration/journal.jsonl (882,582 bytes, 1,916 lines from 2026-08-25) is frozen in place as the record up to the cutover commit and never written again, because commitFiles has no delete and criterion 2 is met by a file still there. JOURNAL_PATH (src/model/store.ts) becomes a function of the write's date and WRITABLE_PATHS a predicate widened to the journal's directory only. Both append paths change, `write` and `appendJournalLine`. src/fire/run.ts's store.readJournalAt reads the current and previous month's files concatenated, which bounds its read at two periods (criterion 3).\n\nNeeds no new resource and nothing else here: wanted now with C2 (D245). Criterion 1 is a measurement, met by its recorded number whichever way it falls (RU-019); today a write reads 1,695,146 bytes and commits 2,057,248."
     },
     {
@@ -3084,7 +3084,7 @@
       "kind": "check",
       "title": "Verification of The journal bounded by calendar month",
       "outcome": "P2-N133 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N133",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3095,7 +3095,7 @@
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -15408,7 +15408,7 @@
       "id": "T471",
       "node": "P2-N139",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtP3EcuRUHuX7XrDXw",
@@ -15417,11 +15417,11 @@
         "out": null
       },
       "opened": "2026-12-01T23:51:04Z",
-      "closed": null,
+      "closed": "2026-12-01T23:55:46Z",
       "base": "b63ea6b71581e85bdb74c50c1ae1223742ca044b",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N133, the journal bounded by calendar month, against its criteria at the head of its pull request, after the rework T465 asked for.",
+      "ref": "f374ba9a88187753a84db02de98ccaac0e5e6c36",
+      "pr": "majodali/project-orchestrator-service#95",
+      "summary": "Criteria 1-3 met at f374ba9: a write reads and commits only the current month's two-line file with two 500-line months present; the frozen journal (1,193,702 bytes, 2,768 lines from 2026-08-25) is readable and never written; the ledger finds last month's two fires. Build, 608 tests, lint, format and six CI checks green; mergeable.",
       "notes": null
     },
     {
@@ -20413,6 +20413,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T470 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D345",
+      "node": "P2-N133",
+      "question": "The brief that fired this verification named commit de10be2a707b383183a1799669720635e27bd917, which is no object in majodali/project-orchestrator-service; #95's head is f374ba9. D342 and D344 record the same defect on P2-N118 and P2-N120. Should a fired brief stop carrying a commit, or derive it from the pull request's head?",
+      "options": [
+        "Treat this as further evidence on D342 and D344 and change nothing here",
+        "Drop the commit from the fired brief: the reviewer reads the pull request's head",
+        "Derive the brief's commit from the pull request's head at fire time"
+      ],
+      "default": "Treat this as further evidence on D342 and D344 and change nothing here",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T471 at close.",
       "standing": false,
       "source": null
     }

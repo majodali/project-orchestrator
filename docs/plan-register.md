@@ -117,7 +117,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N023 [done] Web view UX refinement — plan: archive/plans/p2-n023-web-view-ux-refinement.md
   - P2-N006 [identified] Pilot on methodology-tools: sessions on the task loop
   - P2-N025 [broken-down] The service's state store, a bounded journal and a deploy write test — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
-    - P2-N133 [verifying] The journal bounded by calendar month — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
+    - P2-N133 [done] The journal bounded by calendar month — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N134 [specified] A write check in the deploy — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N135 [specified] The version marker the browser polls — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N136 [specified] The signed webhook route for pushes — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
