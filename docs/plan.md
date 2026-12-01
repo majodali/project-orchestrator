@@ -34,13 +34,13 @@ Gated nodes:
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 - Tasks started by the service through scheduled tasks (P2-N046) [verifying]
-- The break down offer and the planning step's repository (P2-N071) [planned]
 - Report of a failed deploy after the service's own merge (P2-N080) [specified]
 
 ## In flight
 
 - Verification of The open decisions on demand (P5-N013) [majodali/project-orchestrator-service] [specified] — T372
 - Determination on W-001 sequence mode (P3-N016) [planned] — T373
+- The break down offer and the planning step's repository (P2-N071) [planned] — T374
 - The claim's envelope (P2-N104) [majodali/project-orchestrator-service] [verifying] — T371
 
 ## In progress, children carry the work

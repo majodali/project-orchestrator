@@ -11523,6 +11523,25 @@
       "pr": null,
       "summary": "Specify P3-N016: take the plan's 19 criteria to the depth the determination work needs, under D253 to D256, and deliver the specification at close.",
       "notes": null
+    },
+    {
+      "id": "T374",
+      "node": "P2-N071",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T10:01:13Z",
+      "closed": null,
+      "base": "84685b3d8217bc5057dcb1eb2439ae6ea9a0af0e",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P2-N071: confirm the plan's 18 criteria at the depth the work needs, enter its children, and settle how the third gap recorded on the node — what a fired session is offered — is carried.",
+      "notes": null
     }
   ],
   "decisions": [
