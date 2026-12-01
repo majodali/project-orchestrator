@@ -77,6 +77,7 @@ Gated nodes:
 - Session field adopted in this repository (P2-N042) [specified] — after Session, duration and criteria on pages (P2-N039) [majodali/project-orchestrator-service]
 - The offer rule in this repository's pages and tools (P2-N112) [specified] — after The step's repository and the break down offer in the loop (P2-N111) [majodali/project-orchestrator-service]
 - The failed merge in the view (P2-N119) [majodali/project-orchestrator-service] [specified] — after The merge watch and the report (P2-N118) [majodali/project-orchestrator-service]
+- The rule for a failed check after a merge (P2-N120) [specified] — after The merge watch and the report (P2-N118) [majodali/project-orchestrator-service]
 - The task loop page's account of a claim (P2-N106) [specified] — after The claim's envelope (P2-N104) [majodali/project-orchestrator-service]
 
 ## Blocked
@@ -631,6 +632,10 @@ Documents: [plan](plans/orchestration-service.md).
     The view's landing page and the node's own page name each failed merge watch still open, with the commit, the failing checks and the node.
     after P2-N118
     Note: C2 of P2-N080. Its criteria are the seven under "C2 — the failed merge in the view" in docs/specs/p2-n080-deploy-report.md. D247: it does not wait for P5-N003; it adds a line beside the commit-check line the landing page already shows, and line P5's work may re-site it (the lists on that page are to be replaced by statuses on the tree, P5-N003's change X2). Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
+  - **The rule for a failed check after a merge** (P2-N120, specified)
+    How we work says what happens when a check fails after a merge the service made: the node stays done, a decision opens on it, the view marks it, and the owner's three options.
+    after P2-N118
+    Note: C3 of P2-N080. Its criteria are the four under "C3 — the process rule" in docs/specs/p2-n080-deploy-report.md. Work in this repository; docs/process/task-loop.md is at its 300-line bound and gains nothing unless a line is removed. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
 - **Bounded size of the service's answers** (P2-N081, broken-down)
   No answer of the service grows with the whole plan unless the caller asked for the whole plan, and a session's ordinary calls stay small as the plan grows.
   [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)

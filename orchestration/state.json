@@ -3903,6 +3903,26 @@
       "note": "C2 of P2-N080. Its criteria are the seven under \"C2 — the failed merge in the view\" in docs/specs/p2-n080-deploy-report.md. D247: it does not wait for P5-N003; it adds a line beside the commit-check line the landing page already shows, and line P5's work may re-site it (the lists on that page are to be replaced by statuses on the tree, P5-N003's change X2). Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 (\"Break them down\"), from the specification; the criteria are the specification's and are not restated here."
     },
     {
+      "id": "P2-N120",
+      "kind": "work",
+      "title": "The rule for a failed check after a merge",
+      "outcome": "How we work says what happens when a check fails after a merge the service made: the node stays done, a decision opens on it, the view marks it, and the owner's three options.",
+      "stage": "specified",
+      "parent": "P2-N080",
+      "repository": null,
+      "after": [
+        "P2-N118"
+      ],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "C3 of P2-N080. Its criteria are the four under \"C3 — the process rule\" in docs/specs/p2-n080-deploy-report.md. Work in this repository; docs/process/task-loop.md is at its 300-line bound and gains nothing unless a line is removed. Entered by the attached assistant session at the owner's word, 2026-12-01 (\"Break them down\"), from the specification; the criteria are the specification's and are not restated here."
+    },
+    {
       "id": "P2-N081",
       "kind": "work",
       "title": "Bounded size of the service's answers",

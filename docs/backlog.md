@@ -163,6 +163,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Report of a failed deploy after the service's own merge** (P2-N080) — When: not dated. Status: broken-down, in flight. Pointer: [plan](plans/p2-n080-deploy-report.md), [spec](specs/p2-n080-deploy-report.md).
 - [ ] **The merge watch and the report** (P2-N118) [majodali/project-orchestrator-service] — When: not dated. Status: specified, ready, starts automatically. Pointer: `orchestration/state.json`.
 - [ ] **The failed merge in the view** (P2-N119) [majodali/project-orchestrator-service] — When: after P2-N118. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
+- [ ] **The rule for a failed check after a merge** (P2-N120) — When: after P2-N118. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **Bounded size of the service's answers** (P2-N081) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [ ] **The claim's envelope** (P2-N104) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in flight. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [ ] **The task loop page's account of a claim** (P2-N106) — When: after P2-N104. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
