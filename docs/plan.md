@@ -28,11 +28,11 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 
 ## In flight
 
+- Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified] — T398
 - Verification of The answerer and the owner's words on a decision (P5-N016) [majodali/project-orchestrator-service] [specified] — T394
 - Determination on W-001 sequence mode (P3-N016) [verifying] — T391
 - Verification of Orchestrator session that keeps work moving (P2-N110) [specified] — T392

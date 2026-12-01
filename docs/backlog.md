@@ -121,7 +121,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 ## Upcoming
 
 - [ ] **The view and the owner's experience** (P5-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: `orchestration/state.json`.
-- [ ] **Analysis of the view's layout, comprehensibility and workflows** (P5-N003) — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p5-n003-view-faults.md), [spec](specs/p5-n003-view-target-form.md).
+- [ ] **Analysis of the view's layout, comprehensibility and workflows** (P5-N003) — When: not dated. Status: specified, in flight. Pointer: [plan](plans/p5-n003-view-faults.md), [spec](specs/p5-n003-view-target-form.md).
 - [ ] **The attached assistant's part in the process** (P5-N005) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md).
 - [ ] **The answerer and the owner's words on a decision** (P5-N008) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md).
 - [ ] **The way a task was taken on its record** (P5-N010) [majodali/project-orchestrator-service] — When: after P5-N008. Status: specified, waiting on a dependency. Pointer: [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md).

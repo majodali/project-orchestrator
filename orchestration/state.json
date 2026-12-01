@@ -12264,6 +12264,25 @@
       "pr": null,
       "summary": "Implement the merge watch and its owner report per docs/specs/p2-n080-deploy-report.md C1: record a merge watch per service merge, poll post-merge checks, and open one owner decision on a failed check.",
       "notes": null
+    },
+    {
+      "id": "T398",
+      "node": "P5-N003",
+      "step": "break down",
+      "status": "open",
+      "role": "planner",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T19:00:02Z",
+      "closed": null,
+      "base": "ad1474d8a7d63f306ca31d52d6ee7df9b7a5c63d",
+      "ref": null,
+      "pr": null,
+      "summary": "Break P5-N003 down into the seven changes of its specification's path, each pointed at its row, entered by the attached assistant at the owner's word.",
+      "notes": null
     }
   ],
   "decisions": [
