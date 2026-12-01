@@ -42,7 +42,6 @@ Gated nodes:
 - Verification of A pull request's check state in the node panel (P5-N041) [majodali/project-orchestrator-service] [specified] — T472
 - Watches for the attached assistant and a triager for general events (P5-N033) [planned] — T467
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459
-- The failed merge in the view (P2-N119) [majodali/project-orchestrator-service] [executing] — T473
 
 ## In progress, children carry the work
 
@@ -66,6 +65,7 @@ Gated nodes:
 - The node a fired session is offered (P2-N113) [broken-down]
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [verifying]
 - Report of a failed deploy after the service's own merge (P2-N080) [broken-down]
+- The failed merge in the view (P2-N119) [majodali/project-orchestrator-service] [verifying]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 
 ## Waiting on a dependency
@@ -719,7 +719,7 @@ Documents: [plan](plans/orchestration-service.md).
     Every merge the service makes is watched, and a failed check on the merged commit opens one decision for the owner on the node that merge completed.
     1 open decision
     Note: C1 of P2-N080. Its criteria are the twenty under "C1 — the merge watch and the report" in docs/specs/p2-n080-deploy-report.md, with that document's findings F5 to F9, the three numbers it fixes (the grace, the verdict bound, the read cap) and its sections "Where the code goes", "The journal lines" and "The decision the owner sees". Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-  - **The failed merge in the view** (P2-N119, executing) [majodali/project-orchestrator-service]
+  - **The failed merge in the view** (P2-N119, verifying) [majodali/project-orchestrator-service]
     The view's landing page and the node's own page name each failed merge watch still open, with the commit, the failing checks and the node.
     after P2-N118
     Note: C2 of P2-N080. Its criteria are the seven under "C2 — the failed merge in the view" in docs/specs/p2-n080-deploy-report.md. D247: it does not wait for P5-N003; it adds a line beside the commit-check line the landing page already shows, and line P5's work may re-site it (the lists on that page are to be replaced by statuses on the tree, P5-N003's change X2). Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
