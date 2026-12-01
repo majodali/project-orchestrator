@@ -3651,7 +3651,7 @@
       "kind": "work",
       "title": "Report of a failed deploy after the service's own merge",
       "outcome": "When a commit the service merged fails its own post-merge checks — a failed deploy among them — the owner learns of it as an open decision on the node that merge completed, and the view marks that node.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P2-N001",
       "repository": null,
       "after": [],
@@ -3659,7 +3659,7 @@
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p2-n080-deploy-report.md",
-        "spec": null
+        "spec": "docs/specs/p2-n080-deploy-report.md"
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-11-27 (\"add both nodes\"), under D148 (standing). Its work is in majodali/project-orchestrator-service (standing scope, RU-016), where a merge deploys, so it starts on approval.\n\nWhy. On 2026-11-27 at 08:36 UTC the service merged majodali/project-orchestrator-service#62 when the verification of P2-N072 closed. Deploy run 57 for that merge failed at the smoke test, so production stayed at the merge of #60 (commit 9874d87) while the plan showed P2-N072 done. Nobody saw it until the owner's own merge of #61 failed the same way in run 58, two and a half hours later. The cause that day was the smoke test itself (an answer over 128 KB passed through an environment variable, fixed by hand in a pull request of its own), but the gap is general: a merge by the owner is watched by the owner; a merge by the service is watched by nobody.\n\nWhat the plan step settles. Where the report comes from: the service reading the Deploy run after its merge, the deploy workflow calling the service, or the reviewer's close waiting for the deploy. What the owner sees and where (the view). Whether the node reopens. How it fits P2-N063, whose previews verify before the merge but do not watch the production deploy after it. The App's permissions today may not include reading Actions runs (D130, D152).\n\nRecorded at the owner's instruction, 2026-11-30 (\"clear them\"): this node carries no repository while it is planned, because a planning step is done in majodali/project-orchestrator and the service fires and offers a step by the node's repository (the gap is on P2-N071's note). Its work is still in majodali/project-orchestrator-service: the plan step sets `repository` to that on this node, or on the children it proposes, before any execute step is offered."
@@ -10581,7 +10581,7 @@
       "id": "T339",
       "node": "P2-N080",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "tokens": {
@@ -10589,11 +10589,11 @@
         "out": null
       },
       "opened": "2026-12-01T02:56:45Z",
-      "closed": null,
+      "closed": "2026-12-01T03:09:38Z",
       "base": "96a6f68159c487ff07e262fbaedde382825b55f9",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify P2-N080: take the criteria of docs/plans/p2-n080-deploy-report.md to the depth the work needs, under D217, D218 and D219 as answered, and set the node's repository for the work that follows.",
+      "ref": "8af04afde3f174075c24f27f5450683e437e7ff3",
+      "pr": "majodali/project-orchestrator#125",
+      "summary": "Specified in docs/specs/p2-n080-deploy-report.md: the grace (2 minutes), the verdict bound (60 minutes) and the read cap (10 watches) that criteria 11 and 12 left open; five findings at a28139c; where each change lands; the criteria split C1 20, C2 7, C3 4, plus two of the node's own. D219's terms moved out of proposed.",
       "notes": null
     },
     {
@@ -13985,6 +13985,36 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T334 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D247",
+      "node": "P2-N080",
+      "question": "Does C2, the failed merge in the view, wait for P5-N003? P5-N003 (Analysis of the view's layout, comprehensibility and workflows) is on offer now, and C2 writes a line to the landing page it analyses. A new dependency is the owner's.",
+      "options": [
+        "A: C2 does not wait - it adds a line beside the commit-check line the landing page already shows, not a section, and P5-N003's analysis may re-site it",
+        "B: C2 waits on P5-N003, recorded as a dependency"
+      ],
+      "default": "A: C2 does not wait.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T339 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D248",
+      "node": "P2-N080",
+      "question": "Ratify or strike the three terms the specification introduces, added as proposed rows to docs/vocabulary.md: the grace (the 2 minutes after a merge in which a merge watch closes only on a passing or failing answer), the verdict bound (the 60 minutes at which an unfinished watch closes anyway, reported if still running) and the read cap (the 10 open watches one check reads, oldest merge first).",
+      "options": [
+        "A: ratify all three",
+        "B: strike one or more, naming which"
+      ],
+      "default": "A: ratify all three.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T339 at close.",
       "standing": false,
       "source": null
     }

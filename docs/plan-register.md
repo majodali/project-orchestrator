@@ -145,7 +145,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N099 [done] Three faults of the first automatic preview dispatch
   - P2-N071 [planned] The break down offer and the planning step's repository — plan: plans/p2-n071-break-down-and-repository.md
   - P2-N077 [done] Readable long text on the view's node page
-  - P2-N080 [planned] Report of a failed deploy after the service's own merge — plan: plans/p2-n080-deploy-report.md
+  - P2-N080 [specified] Report of a failed deploy after the service's own merge — plan: plans/p2-n080-deploy-report.md · spec: specs/p2-n080-deploy-report.md
   - P2-N081 [planned] Bounded size of the service's answers — plan: plans/p2-n081-bounded-answers.md
   - P2-N091 [done] Refusal to remove a node with done children
   - P2-N095 [done] Runbook's preview section brought level with the runs
