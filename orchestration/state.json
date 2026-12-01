@@ -12231,7 +12231,7 @@
       "id": "T396",
       "node": "P2-N080",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": null,
       "tokens": {
@@ -12239,11 +12239,11 @@
         "out": null
       },
       "opened": "2026-12-01T18:58:35Z",
-      "closed": null,
+      "closed": "2026-12-01T18:59:27Z",
       "base": "2f8e2f94fe2ce0543dc782567da5f7c253a42e0b",
       "ref": null,
       "pr": null,
-      "summary": "Break P2-N080 down into the three children its specification names, each pointed at its section, entered by the attached assistant at the owner's word.",
+      "summary": "Three children entered from docs/specs/p2-n080-deploy-report.md, each note naming its section: the merge watch and the report; the failed merge in the view, after it; the process rule, after it. No file changed, so no pull request. P2-N080's own two criteria stay with its verification.",
       "notes": null
     }
   ],

@@ -39,7 +39,6 @@ Gated nodes:
 - Determination on W-001 sequence mode (P3-N016) [verifying] — T391
 - Verification of Orchestrator session that keeps work moving (P2-N110) [specified] — T392
 - The node a fired session is offered (P2-N113) [planned] — T393
-- Report of a failed deploy after the service's own merge (P2-N080) [broken-down] — T396
 - The claim's envelope (P2-N104) [majodali/project-orchestrator-service] [verifying] — T395
 - What a reviewer needs from the preview, answered by the service (P2-N116) [identified] — T390
 
@@ -62,6 +61,7 @@ Gated nodes:
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
 - The break down offer and the planning step's repository (P2-N071) [broken-down]
 - The step's repository and the break down offer in the loop (P2-N111) [majodali/project-orchestrator-service] [verifying]
+- Report of a failed deploy after the service's own merge (P2-N080) [broken-down]
 - Bounded size of the service's answers (P2-N081) [broken-down]
 
 ## Waiting on a dependency
