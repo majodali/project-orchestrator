@@ -4267,7 +4267,7 @@
       "kind": "work",
       "title": "The task loop page's account of a claim",
       "outcome": "`docs/process/task-loop.md` says what a claim's answer carries, what is shortened when it is over budget, and how a shortened part is read in full.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N081",
       "repository": null,
       "after": [
@@ -4281,6 +4281,24 @@
       },
       "done": null,
       "note": "C4 of P2-N081, entered by its break down step, T364, 2026-12-01. Waits on C2 (P2-N104): the page describes what C2 built. Work in majodali/project-orchestrator, the coordinating repository, so the node carries no repository of its own. Starts automatically (D204).\n\nCriteria, the specification's (docs/specs/p2-n081-bounded-answers.md) that name C4, in short:\n\n17. `docs/process/task-loop.md`, `task_next` item 3, says what the claim carries, what is shortened and how a shortened part is read in full. The file is at its 300-line bound, so nothing is added without a line removed.\n19. Build, tests, lint and format pass on the pull request, and it changes no file the service owns."
+    },
+    {
+      "id": "P2-N124",
+      "kind": "check",
+      "title": "Verification of The task loop page's account of a claim",
+      "outcome": "P2-N106 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N106",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p2-n081-bounded-answers.md",
+        "spec": "docs/specs/p2-n081-bounded-answers.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N091",
@@ -12570,7 +12588,7 @@
       "id": "T402",
       "node": "P2-N106",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -12578,11 +12596,11 @@
         "out": null
       },
       "opened": "2026-12-01T19:09:14Z",
-      "closed": null,
+      "closed": "2026-12-01T19:17:15Z",
       "base": "e51ec8cbd5f84414e4ad71508f1c8d9ec2987a04",
-      "ref": null,
-      "pr": null,
-      "summary": "Update docs/process/task-loop.md's task_next item 3 to describe what a claim's answer carries, what is shortened over budget, and how to read a shortened part in full, per P2-N081's bounded-answers spec.",
+      "ref": "48fe1e68feae91ddb0bcb48b828579aeffd8c53b",
+      "pr": "majodali/project-orchestrator#137",
+      "summary": "task-loop.md's task_next item 3 now says the claim's envelope is bounded, the order it reduces in over budget (tasks, ancestors' decisions, standing text, standing block), and that `shortened` names each part and points to plan_read on the node. File held at 300 lines by tightening other prose, no meaning lost.",
       "notes": null
     },
     {

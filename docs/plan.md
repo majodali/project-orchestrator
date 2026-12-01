@@ -43,7 +43,6 @@ Gated nodes:
 - Verification of The step's repository and the break down offer in the loop (P2-N114) [majodali/project-orchestrator-service] [specified] — T404
 - The node a fired session is offered (P2-N113) [broken-down] — T393
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing] — T397
-- The task loop page's account of a claim (P2-N106) [executing] — T402
 
 ## In progress, children carry the work
 
@@ -67,6 +66,7 @@ Gated nodes:
 - The step's repository and the break down offer in the loop (P2-N111) [majodali/project-orchestrator-service] [verifying]
 - Report of a failed deploy after the service's own merge (P2-N080) [broken-down]
 - Bounded size of the service's answers (P2-N081) [broken-down]
+- The task loop page's account of a claim (P2-N106) [verifying]
 
 ## Waiting on a dependency
 
@@ -699,7 +699,7 @@ Documents: [plan](plans/orchestration-service.md).
     A write tool answers the warnings about the node written and its descendants in full and counts the rest by subject, and `plan_read`'s `problems` names each warning's subject.
     after P2-N103 · [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)
     Note: C3 of P2-N081, entered by its break down step, T364, 2026-12-01. Waits on C1 (P2-N103) for the budget module; independent of C2 (RU-018), so it may run alongside it. Design: section 4 of the plan, docs/plans/p2-n081-bounded-answers.md, with F6 (a claim answers through `writeResult`, so the 4 KB write budget governs a write that is not a claim) and F8 (`plan_read`'s `problems` drops the subject today). Work in majodali/project-orchestrator-service (RU-016). Starts automatically (D204). Criteria, the specification's (docs/specs/p2-n081-bounded-answers.md) that name C3, in short: 10. A write tool's answer carries in full the warnings whose subject is the node written or one of its descendants, then a count of the rest with their subjects' identifiers. 13. A test builds a write answer over a 193-node state and over a 400-node state and asserts it does not grow with the number of nodes. 16. Each changed tool's description says what its answer carries and what it leaves out. 18. No existing test is rewritten (F4); a test changed beyond being added to is an ask. 19. Build, tests, lint and format pass on the pull request, and it changes no file the service owns. 20. `plan_read`'s `problems` names each warning's subject, so the count criterion 10 answers resolves to a readable list (F8).
-  - **The task loop page's account of a claim** (P2-N106, executing)
+  - **The task loop page's account of a claim** (P2-N106, verifying)
     `docs/process/task-loop.md` says what a claim's answer carries, what is shortened when it is over budget, and how a shortened part is read in full.
     after P2-N104 · [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)
     Note: C4 of P2-N081, entered by its break down step, T364, 2026-12-01. Waits on C2 (P2-N104): the page describes what C2 built. Work in majodali/project-orchestrator, the coordinating repository, so the node carries no repository of its own. Starts automatically (D204). Criteria, the specification's (docs/specs/p2-n081-bounded-answers.md) that name C4, in short: 17. `docs/process/task-loop.md`, `task_next` item 3, says what the claim carries, what is shortened and how a shortened part is read in full. The file is at its 300-line bound, so nothing is added without a line removed. 19. Build, tests, lint and format pass on the pull request, and it changes no file the service owns.
