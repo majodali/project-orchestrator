@@ -3795,7 +3795,7 @@
       "kind": "work",
       "title": "The claim's envelope",
       "outcome": "A claim answers the claimed node whole and everything else lean, reduced in the plan's stated order when it is over budget, and never drops a precedent by identifier.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N081",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -3809,6 +3809,24 @@
       },
       "done": null,
       "note": "C2 of P2-N081, entered by its break down step, T364, 2026-12-01. Waits on C1 (P2-N103) for the budget module and the measuring harness. Design: sections 2 and 3 of the plan, docs/plans/p2-n081-bounded-answers.md, and D236 (option A: a precedent's text is shortened or replaced by a pointer only when the budget requires, and no precedent is ever dropped).\n\nWork in majodali/project-orchestrator-service (RU-016). Starts automatically (D204).\n\nCriteria, the specification's (docs/specs/p2-n081-bounded-answers.md) that name C2, in short:\n\n5. The envelope carries each of the ancestors' decisions as `id`, `node`, `question` (cut to 120 characters), `chosen` (cut to 300), `decided` and `source`, and a decision also in the standing block is not repeated there (F10).\n6. The standing block carries every standing decision by identifier, in every claim, at every stage of reduction, with the keys `chosen`, `id`, `question` and `source` and no others (F7).\n7. `tasks` carries the five highest task identifiers on the node, in descending order, and `tasksOmitted`, the count of the rest (F9).\n8. The claimed node's own record is answered whole, with its note, at every stage of reduction. A test asserts it for a node whose note is over 15,000 characters.\n9. Over budget, the answer is reduced in the plan's section 3 order and no other, and carries `shortened`, a `string[]` naming each part reduced and how to read it in full; with every stage applied and the answer still over budget, it is sent whole and the last entry says by how many bytes the budget was exceeded.\n12. With a synthetic state of 200 nodes and 100 standing precedents, every claim's envelope is under 24 KB and no precedent is missing by identifier. A test shows it.\n13. A test builds a claim over a 193-node state and over a 400-node state and asserts the envelope does not grow with the number of nodes.\n16. Each changed tool's description says what its answer carries and what it leaves out.\n18. No existing test is rewritten (F4); a test changed beyond being added to is an ask.\n19. Build, tests, lint and format pass on the pull request, and it changes no file the service owns."
+    },
+    {
+      "id": "P2-N109",
+      "kind": "check",
+      "title": "Verification of The claim's envelope",
+      "outcome": "P2-N104 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N104",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p2-n081-bounded-answers.md",
+        "spec": "docs/specs/p2-n081-bounded-answers.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N105",
@@ -11362,7 +11380,7 @@
       "id": "T367",
       "node": "P2-N104",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": "claude-sonnet-5",
       "tokens": {
@@ -11370,11 +11388,11 @@
         "out": null
       },
       "opened": "2026-12-01T09:20:27Z",
-      "closed": null,
+      "closed": "2026-12-01T09:38:32Z",
       "base": "700f5df115e5edc2af77810ca8369bf77d64b50f",
-      "ref": null,
-      "pr": null,
-      "summary": "Implement the claim's envelope: bound a claim's answer (ancestors' decisions, standing block, tasks list, own node record) under a byte budget per the plan's section 3 reduction order, never dropping a precedent by identifier.",
+      "ref": "02d55c7df2bd95dc43f149a1c3f1883ea43ba778",
+      "pr": "majodali/project-orchestrator-service#81",
+      "summary": "Added src/model/claimEnvelope.ts: task_next/task_open lean the claim's envelope (5 newest tasks, ancestor decisions deduped against standing, standing precedents) and grade-reduce it in order only as far as the 24 KB budget requires, logging shortened stages, never dropping a precedent. Tool descriptions updated. Tests added; none rewritten.",
       "notes": null
     },
     {
