@@ -10364,6 +10364,25 @@
       "pr": null,
       "summary": "Verify P2-N050, the old orchestrator parts retired, against its criteria and outcome: read its execute task's pull request at its head, check each criterion and the pull request's own checks, and close with the verdict.",
       "notes": null
+    },
+    {
+      "id": "T336",
+      "node": "P5-N005",
+      "step": "break down",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T02:49:02Z",
+      "closed": null,
+      "base": "349892f712da0d0b9f12f370f65f4ba2e2df15ed",
+      "ref": null,
+      "pr": null,
+      "summary": "Break down P5-N005 into the six children C1 to C6 of its specification, each entered specified with its title, outcome, repository and dependencies, and raise the two asks the specification names.",
+      "notes": null
     }
   ],
   "decisions": [
