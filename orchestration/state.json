@@ -13121,9 +13121,9 @@
         "Open a node now to bound the poll's GitHub cost"
       ],
       "default": "Leave it; revisit if the view is routinely open in several tabs or the limit is actually hit",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T322 at close.",
+      "chosen": "Neither option as written. The owner: \"we shouldn't poll Github. Rather we should get notifications from Github and synchronize with project state in the service. If we decide to keep having the view poll the service it could be content stored in S3 (via API gateway) rather than a Lambda request. At some point we could consider a websocket connection rather than polling.\"",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. Recorded on P5-N003 for the view's target form and on P2-N025 for the service. The present poll's cost stands meanwhile.",
       "standing": false,
       "source": null
     },
