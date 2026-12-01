@@ -14410,9 +14410,9 @@
         "Let it ride with the next change here that touches package.json"
       ],
       "default": "A second execute task on the same child: it keeps the path at six changes, which the plan's criterion 15 caps, and the warning costs nothing while it waits.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T336 at close.",
+      "chosen": "A second execute task on the same child: it keeps the path at six changes, which the plan's criterion 15 caps, and the warning costs nothing while it waits.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended this option.",
       "standing": false,
       "source": null
     },
