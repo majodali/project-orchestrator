@@ -14458,9 +14458,9 @@
         "No new resource: keep reading and writing GitHub on every call"
       ],
       "default": "One object per project in S3 for the state and the journal, with a DynamoDB item per project as the version authority (the plan is written to this)",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T334 at close.",
+      "chosen": "One object per project in S3 for the state and the journal, with a DynamoDB item per project as the version authority (the plan is written to this)",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended this option.",
       "standing": false,
       "source": null
     },
