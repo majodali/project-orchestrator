@@ -13427,9 +13427,9 @@
         "Open a node in the P5 line now for how a decision is put to the owner, since the measurement says the asking form, not only the answering rate, is the fault."
       ],
       "default": "It stays with P2-N051 and D204 (D209), with this measurement recorded on P2-N051 so its review-regime comparison carries it.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T328 at close.",
+      "chosen": "Neither option as written: P5-N005 carries how a decision is put to the owner, and the measurement is recorded on P2-N051.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session's recommendation, which the owner accepted. Recorded on both nodes.",
       "standing": false,
       "source": null
     },
