@@ -28,12 +28,12 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The attached assistant's part in the process (P5-N005) [identified]
 - Report of a failed deploy after the service's own merge (P2-N080) [planned]
 
 ## In flight
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [planned] — T328
+- The attached assistant's part in the process (P5-N005) [identified] — T329
 
 ## In progress, children carry the work
 
