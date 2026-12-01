@@ -611,7 +611,7 @@
       "kind": "work",
       "title": "The view's browser checks in the pull-request checks",
       "outcome": "A pull request that breaks what the view does in a browser fails a check, without anyone running a script by hand.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -14007,6 +14007,26 @@
       "ref": null,
       "pr": null,
       "summary": "Rework of T418: fix cost-window measurement (D229), hook pin bump, and remaining criteria 3,5,6 for \"taken\" field per verification failure notes.",
+      "notes": null
+    },
+    {
+      "id": "T430",
+      "node": "P5-N031",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mt4z2u2xUDr4Y4TXeE",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T21:46:51Z",
+      "closed": null,
+      "base": "7a5a832fbb1d06e5d23e638fbcd681142678e4d4",
+      "ref": null,
+      "pr": null,
+      "summary": "Add a CI job that runs every browser-based check under src/view/preview/ against a locally served view, so a pull request fails if one breaks, without a person running the script by hand.",
       "notes": null
     }
   ],

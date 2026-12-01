@@ -32,7 +32,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N023 [done] The selected node's dependencies in the tree
     - P5-N024 [done] The session on the task
     - P5-N030 [specified] The view at the full width of the window
-    - P5-N031 [specified] The view's browser checks in the pull-request checks
+    - P5-N031 [executing] The view's browser checks in the pull-request checks
   - P5-N005 [broken-down] The attached assistant's part in the process — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N006 [done] The place each owner decision is answered — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N007 [done] The open decisions on demand — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
