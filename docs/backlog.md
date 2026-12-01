@@ -118,6 +118,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Preview dispatch from the service** (P2-N074) [majodali/project-orchestrator-service] — When: 2026-11-29. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Verification against a preview in the process pages** (P2-N075) — When: 2026-11-29. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Three faults of the first automatic preview dispatch** (P2-N099) [majodali/project-orchestrator-service] — When: 2026-11-29. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The step's repository and the break down offer in the loop** (P2-N111) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: [plan](plans/p2-n071-break-down-and-repository.md).
 - [x] **Readable long text on the view's node page** (P2-N077) [majodali/project-orchestrator-service] — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Bounded size of the service's answers** (P2-N081) — When: 2026-12-01. Status: done. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [x] **The node index and the answer budgets** (P2-N103) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
@@ -168,8 +169,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Scratch project that compares review regimes** (P2-N051) — When: not dated. Status: planned, waiting on the owner. Pointer: [plan](plans/p2-n051-review-regimes.md).
 - [ ] **A preview a verification can rely on for its own pull request** (P2-N121) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **The break down offer and the planning step's repository** (P2-N071) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n071-break-down-and-repository.md), [spec](specs/p2-n071-break-down-and-repository.md).
-- [ ] **The step's repository and the break down offer in the loop** (P2-N111) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p2-n071-break-down-and-repository.md).
-- [ ] **The offer rule in this repository's pages and tools** (P2-N112) — When: after P2-N111. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n071-break-down-and-repository.md).
+- [ ] **The offer rule in this repository's pages and tools** (P2-N112) — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p2-n071-break-down-and-repository.md).
 - [ ] **The node a fired session is offered** (P2-N113) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n113-fired-session-node.md), [spec](specs/p2-n113-fired-session-node.md).
 - [ ] **The service's answer to a fired session** (P2-N122) [majodali/project-orchestrator-service] — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p2-n113-fired-session-node.md).
 - [ ] **The pages and prompts for a fired session** (P2-N123) — When: after P2-N122. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n113-fired-session-node.md).

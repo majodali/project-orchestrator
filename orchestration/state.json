@@ -4006,7 +4006,7 @@
       "kind": "work",
       "title": "The step's repository and the break down offer in the loop",
       "outcome": "The service offers a planner the break down of a node whose `nextStep` says so, refuses an `execute` claim on it, and resolves a planning step's repository to the coordinating repository in `task_next`, `task_open` and the fire check.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N071",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -4016,7 +4016,7 @@
         "plan": "docs/plans/p2-n071-break-down-and-repository.md",
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "C1 of P2-N071. Criteria 1 to 13 of docs/specs/p2-n071-break-down-and-repository.md, which refines the plan's own list against the service's source at e7a5db6. Starts by itself: writing to the service repository is no longer a reason to wait for the owner (D204, standing; RU-016 for the scope). Verified against the pull request's preview deployment (P2-N063), and its merge deploys. The specification's F9 and F10 say what the first write after this deployment does to the state file and why the pin window stays green.\n\nCriterion 12, exercised from the attached assistant session at the owner's word, 2026-12-01 (\"verify #83 here\"; D269: a criterion that needs a running deployment is verified from an attached assistant session until the service answers it). Recorded whichever way it falls (RU-019); it is met.\n- The preview. Preview deploy run 35 (run id 46722156310), a dispatch on majodali/project-orchestrator-service#83, passed at 2026-12-01T19:09Z. The preview's endpoint https://atdn9hupl2.execute-api.us-west-2.amazonaws.com answered `service_identity` with commit 508794ec7ab403143e0fdbac528acdab38e6c739, which is #83's merge commit (its head is fdd6a63), at 19:09:39Z before the calls and again at 19:10Z after them. No other verification overwrote the stack in between.\n- The fixture. majodali/orchestrator-preview was reset at commit 377af0a (D293): P1-N003 `specified` with `nextStep: \"break down\"`; P1-N004 `identified`, carrying majodali/project-orchestrator-service; P1-N005 `specified` with `nextStep: \"execute\"`; P1-N002 `identified`. In the preview the coordinating repository is majodali/orchestrator-preview, which stands where majodali/project-orchestrator stands in the criterion's words.\n- A node at `specified` with `nextStep: \"break down\"` is answered to a planner as `break down`: `task_next` for a planner answered P1-N002 plan, P1-N003 break down, P1-N004 plan.\n- It is refused to an implementer: `task_next` for an implementer answered P1-N005 execute only, and `task_open` of `execute` on P1-N003 answered \"P1-N003 is specified and offers break down, not execute\", with nothing committed (the fixture's head stayed 377af0a).\n- A node carrying the service repository is answered to a planner asking under the coordinating repository: `task_next` for a planner with repository majodali/orchestrator-preview answered P1-N004's plan step among its three; asked under majodali/project-orchestrator-service it answered no node.\nNot exercised here: a fire for such a step, since the preview has no fire settings; criterion 11's test covers `decideFires`."
     },
     {
@@ -4024,7 +4024,7 @@
       "kind": "check",
       "title": "Verification of The step's repository and the break down offer in the loop",
       "outcome": "P2-N111 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N111",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -4034,7 +4034,7 @@
         "plan": "docs/plans/p2-n071-break-down-and-repository.md",
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
