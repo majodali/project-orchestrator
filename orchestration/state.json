@@ -833,7 +833,10 @@
       "parent": "P5-N010",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T431: Criteria 1, 2 met at #89 head 226eba2; build, 547 tests, lint, format reproduced, five checks green. Criterion 4 half met: no cost-window test. Criterion 3 not met: the canonical hook still measures every task from 2026-11-16. Criterion 5 not met: no 0-record with method and conclusion (D314). Criterion 6 not met: pin is e6138bb, no check recorded."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -14033,7 +14036,7 @@
       "id": "T431",
       "node": "P5-N028",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Muorky1VgFE1YTyceS",
@@ -14042,11 +14045,11 @@
         "out": null
       },
       "opened": "2026-12-01T21:51:07Z",
-      "closed": null,
+      "closed": "2026-12-01T21:56:33Z",
       "base": "b12fbf2d34530da7792c6d4360fac8d4ff2b7d45",
-      "ref": null,
+      "ref": "226eba248e1e04018fb02107acb431ef7d954d39",
       "pr": null,
-      "summary": "Verify P5-N010, \"The way a task was taken on its record\", against its criteria and outcome, at the rework's head in majodali/project-orchestrator-service.",
+      "summary": "Criteria 1, 2 met at #89 head 226eba2; build, 547 tests, lint, format reproduced, five checks green. Criterion 4 half met: no cost-window test. Criterion 3 not met: the canonical hook still measures every task from 2026-11-16. Criterion 5 not met: no 0-record with method and conclusion (D314). Criterion 6 not met: pin is e6138bb, no check recorded.",
       "notes": null
     }
   ],

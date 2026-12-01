@@ -29,6 +29,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service] [verifying]
+- The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [specified]
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing]
@@ -36,7 +37,6 @@ Gated nodes:
 ## In flight
 
 - The view's browser checks in the pull-request checks (P5-N031) [majodali/project-orchestrator-service] [executing] — T430
-- Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service] [specified] — T431
 - What a reviewer needs from the preview, answered by the service (P2-N116) [planned] — T428
 
 ## In progress, children carry the work
@@ -44,7 +44,6 @@ Gated nodes:
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
-- The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -80,6 +79,7 @@ Gated nodes:
 ## Blocked
 
 - Verification of Statuses on the nodes in place of the lists (P5-N029) [majodali/project-orchestrator-service] [specified] — T426: Failed on the merge, not the work: PR #90 conflicts with main in src/view/appScript.ts, src/view/treePage.ts and src/view/preview/ownerActionsCheck.ts (PRs #88 and #83 landed after its base), so no close can merge it. Its GitHub checks have still never run (D317). Every criterion itself met; merge main and push.
+- Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service] [specified] — T431: Criteria 1, 2 met at #89 head 226eba2; build, 547 tests, lint, format reproduced, five checks green. Criterion 4 half met: no cost-window test. Criterion 3 not met: the canonical hook still measures every task from 2026-11-16. Criterion 5 not met: no 0-record with method and conclusion (D314). Criterion 6 not met: pin is e6138bb, no check recorded.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -203,7 +203,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Every task opened after the change records which of the three ways took it, and its cost is measured over the window D229 sets, so the cost of the three ways can be compared from the record.
     after P5-N008 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C5 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C5. The way a task was taken on its record". Adds one field, taken: "service", "assistant" or "delegated", set at task_open. The gap, measured at commit e13e335: 212 of 317 tasks have a task_open journal entry carrying 154 distinct session strings, including a literal "null", and none of them is a fired session's cse_ identifier, so nothing joins a fired session to the task it opened. The cost window follows D229: from the claim for a task worked by the assistant, the window of 2026-11-16 for every other. P5-N003's X7 adds the session that ran a task to the same record; C5 adds taken and nothing else, and whichever runs second rebases.
-    - check: **Verification of The way a task was taken on its record** (P5-N028, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The way a task was taken on its record** (P5-N028, specified, blocked: T431: Criteria 1, 2 met at #89 head 226eba2; build, 547 tests, lint, format reproduced, five checks green. Criterion 4 half met: no cost-window test. Criterion 3 not met: the canonical hook still measures every task from 2026-11-16. Criterion 5 not met: no 0-record with method and conclusion (D314). Criterion 6 not met: pin is e6138bb, no check recorded.) [majodali/project-orchestrator-service]
       P5-N010 is verified against its outcome.
       [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
   - **The W-008 amendment proposal** (P5-N011, done 2026-12-01)
