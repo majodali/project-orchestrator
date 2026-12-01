@@ -14880,6 +14880,26 @@
       "pr": null,
       "summary": "Criteria 1-3 met: rotation tested green, frozen journal untouched (1,148,339 bytes, 2,644 lines), ledger crosses the month boundary. Scope clean, branch and commits correct. But #95's Test check is red, and the same test fails at its base on main (browserChecksWorkflow.test.ts, outside this node). Asked how to treat it.",
       "notes": null
+    },
+    {
+      "id": "T453",
+      "node": "P2-N118",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2MqchSTtFMSKTbujB2c",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T23:15:03Z",
+      "closed": null,
+      "base": "1008272029725c5f7be759a9fc5e9645c543eead",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework after D310: apply the four test updates (loop.test.ts, loopFixes.test.ts, viewActionLatency.test.ts, fireLedger.test.ts) per the owner's accepted reading of criterion 20, finishing P2-N080 C1 on PR #87.",
+      "notes": null
     }
   ],
   "decisions": [

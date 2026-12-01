@@ -38,7 +38,6 @@ Gated nodes:
 
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - Watches for the attached assistant and a triager for general events (P5-N033) [planned]
-- The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing]
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -46,6 +45,7 @@ Gated nodes:
 - An action answered by a fragment (P5-N021) [majodali/project-orchestrator-service] [executing] — T449
 - Verification of The view at the full width of the window (P5-N035) [majodali/project-orchestrator-service] [specified] — T451
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [verifying] — T450
+- The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing] — T453
 
 ## In progress, children carry the work
 
