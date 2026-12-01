@@ -10552,6 +10552,25 @@
       "pr": null,
       "summary": "Rework P2-N050 per the failed verification: fix whatever criteria the review found unmet in PR #121.",
       "notes": null
+    },
+    {
+      "id": "T339",
+      "node": "P2-N080",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T02:56:45Z",
+      "closed": null,
+      "base": "96a6f68159c487ff07e262fbaedde382825b55f9",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P2-N080: take the criteria of docs/plans/p2-n080-deploy-report.md to the depth the work needs, under D217, D218 and D219 as answered, and set the node's repository for the work that follows.",
+      "notes": null
     }
   ],
   "decisions": [
