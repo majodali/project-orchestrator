@@ -16612,9 +16612,9 @@
         "C: leave it, and a later exercise writes with ownerInstruction"
       ],
       "default": "A: lift P1-N002's gated hold in the preview's own view and clear its repository",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T388 at close.",
+      "chosen": "B: reset majodali/orchestrator-preview's orchestration/state.json to its fixture state",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The delegating session reset the fixture's state file at the owner's word.",
       "standing": false,
       "source": null
     },
