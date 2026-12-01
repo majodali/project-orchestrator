@@ -42,6 +42,7 @@ Gated nodes:
 - A pull request's check state in the node panel (P5-N036) [majodali/project-orchestrator-service] [executing] — T461
 - The marks for what needs the owner kept current without a reload (P5-N037) [majodali/project-orchestrator-service] [executing] — T462
 - Watches for the attached assistant and a triager for general events (P5-N033) [planned] — T467
+- Verification of The journal bounded by calendar month (P2-N139) [majodali/project-orchestrator-service] [specified] — T471
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459
 
 ## In progress, children carry the work
@@ -506,6 +507,9 @@ Documents: [plan](plans/orchestration-service.md).
     The journal rotates into one file per calendar month, so a write reads and commits only the current month's file and the fire ledger still finds an earlier period's line, with the existing journal frozen as the record.
     [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
     Note: Part C1 of P2-N025. Criteria 1, 2 and 3 of docs/plans/p2-n025-service-state-store.md; the shape, the code and the methods in docs/specs/p2-n025-held-state.md, "C1 — a bounded journal". The journal rotates by calendar month into orchestration/journal/YYYY-MM.jsonl, and a write appends to the current month's file only. orchestration/journal.jsonl (882,582 bytes, 1,916 lines from 2026-08-25) is frozen in place as the record up to the cutover commit and never written again, because commitFiles has no delete and criterion 2 is met by a file still there. JOURNAL_PATH (src/model/store.ts) becomes a function of the write's date and WRITABLE_PATHS a predicate widened to the journal's directory only. Both append paths change, `write` and `appendJournalLine`. src/fire/run.ts's store.readJournalAt reads the current and previous month's files concatenated, which bounds its read at two periods (criterion 3). Needs no new resource and nothing else here: wanted now with C2 (D245). Criterion 1 is a measurement, met by its recorded number whichever way it falls (RU-019); today a write reads 1,695,146 bytes and commits 2,057,248.
+    - check: **Verification of The journal bounded by calendar month** (P2-N139, specified) [majodali/project-orchestrator-service]
+      P2-N133 is verified against its outcome.
+      [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
   - **A write check in the deploy** (P2-N134, specified) [majodali/project-orchestrator-service]
     The deploy writes the fixture project through the service after the preprod smoke test and before live moves, a failed write stops the promotion, and the check is proven to fail on a deliberate run.
     [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
