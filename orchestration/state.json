@@ -15276,6 +15276,26 @@
       "pr": null,
       "summary": "All five criteria met at PR #97's head 12b927ff. Reproduced independently: narrowing findChecks' rule fails the first case; restoring passes; breaking the empty-folder exit fails the new case; a dummy check added needs no test edit. Build, lint, format, 593 tests pass locally; all six PR checks green.",
       "notes": null
+    },
+    {
+      "id": "T467",
+      "node": "P5-N033",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqSBB2nVmeYBprs6Mo",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T23:40:58Z",
+      "closed": null,
+      "base": "860590bf1256cc9d9429ae3f3faf4f94b599364a",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P5-N033: carry the five answered decisions (D333 to D337) into the plan's criteria at the depth the two children need, and say which step the node offers next.",
+      "notes": null
     }
   ],
   "decisions": [
