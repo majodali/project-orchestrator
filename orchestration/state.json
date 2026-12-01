@@ -2785,7 +2785,7 @@
       "kind": "work",
       "title": "The old orchestrator parts retired",
       "outcome": "Both repositories say a fired session claims its task with task_next, and the orchestrator role, its watcher and its decision script are retired or recorded as the owner's fallback, with nothing left telling a session to start another's task.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N046",
       "repository": null,
       "after": [
@@ -10262,6 +10262,25 @@
       "ref": null,
       "pr": null,
       "summary": "Plan the bounded size of the service's answers: what plan_read answers by default, whether task_next and task_open need a bound, what the write tools repeat, what the view needs, and how today's callers of the full answer are found and moved.",
+      "notes": null
+    },
+    {
+      "id": "T332",
+      "node": "P2-N050",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T02:30:33Z",
+      "closed": null,
+      "base": "3e62e93a39bdbcb66b48dfbd928a65f1e6885270",
+      "ref": null,
+      "pr": null,
+      "summary": "Retire the delegation-brief rule and orchestrator role/watcher/decision script per D120, updating CLAUDE.md, .claude/agents/, docs/process/ here and in the service repo.",
       "notes": null
     }
   ],
