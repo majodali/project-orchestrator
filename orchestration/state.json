@@ -12662,6 +12662,25 @@
       "pr": null,
       "summary": "Verify P5-N024 (The session on the task) against its outcome and criteria: read the node's plan, its execute task's pull request at head, and judge each criterion.",
       "notes": null
+    },
+    {
+      "id": "T406",
+      "node": "P2-N124",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T19:17:59Z",
+      "closed": null,
+      "base": "4a7f8198b38df20d05817b650bafc09a1ebc4d8b",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N106, The task loop page's account of a claim, against its outcome and criteria: check the pull request's diff, its checks and branch, and that the work stayed inside the node.",
+      "notes": null
     }
   ],
   "decisions": [
