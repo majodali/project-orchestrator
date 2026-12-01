@@ -486,7 +486,7 @@
       "kind": "work",
       "title": "An action answered by a fragment",
       "outcome": "Answering a decision or taking a node action replaces the changed node's panel and the changed counts in place, with no whole page served.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -14710,6 +14710,26 @@
       "ref": null,
       "pr": null,
       "summary": "Verified P5-N020 at #93 head 5805d1b. Both judgements met: one update now fetches 58,466 bytes where the whole page was 131,345 over the live plan; folds and the unfold mode survive a reload, reproduced in a browser. Six checks green; build, test, lint, format rerun. One ask: attention marks stale after a patch.",
+      "notes": null
+    },
+    {
+      "id": "T449",
+      "node": "P5-N021",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsqyhCSSTGsiWA5ege",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T22:56:04Z",
+      "closed": null,
+      "base": "1ea2b78c03cfada449601a19ccaa8b249faaca40",
+      "ref": null,
+      "pr": null,
+      "summary": "X4 of P5-N003's path: answering a decision or taking a node action replaces the changed node's panel and the changed counts in place, with no whole page served.",
       "notes": null
     }
   ],
