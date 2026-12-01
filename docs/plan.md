@@ -39,14 +39,13 @@ Gated nodes:
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
 - Determination on W-001 sequence mode (P3-N016) [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
-- The step's repository and the break down offer in the loop (P2-N111) [majodali/project-orchestrator-service] [verifying]
 - The node a fired session is offered (P2-N113) [planned]
 - Report of a failed deploy after the service's own merge (P2-N080) [specified]
 - The claim's envelope (P2-N104) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
-None.
+- The step's repository and the break down offer in the loop (P2-N111) [majodali/project-orchestrator-service] [verifying] — T385
 
 ## In progress, children carry the work
 

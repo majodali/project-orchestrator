@@ -11899,6 +11899,25 @@
       "pr": null,
       "summary": "Criterion 1 not met: `nextStep` is `.optional()`, not `.default(\"execute\")`, so no node ever materialises it; schema.ts:130 and a new test assert the opposite of the specification's F9. Criterion 12 unverified: the preview call was refused by the permission classifier. Criteria 2 to 11 and 13 met; CI green.",
       "notes": null
+    },
+    {
+      "id": "T385",
+      "node": "P2-N111",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T10:34:27Z",
+      "closed": null,
+      "base": "4fdf75f0da9c3c1fda5fb809f12d0bcf355f50ef",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: fix nextStep schema default (was .optional(), spec requires .default(\"execute\")) per T384's failed verification on criterion 1, and verify criterion 12 against the PR preview.",
+      "notes": null
     }
   ],
   "decisions": [
