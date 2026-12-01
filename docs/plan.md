@@ -34,12 +34,12 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- A pull request's check state in the node panel (P5-N036) [majodali/project-orchestrator-service] [verifying]
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
-- Verification of A pull request's check state in the node panel (P5-N041) [majodali/project-orchestrator-service] [specified] — T472
 - Verification of The marks for what needs the owner kept current without a reload (P5-N042) [majodali/project-orchestrator-service] [specified] — T474
 - Watches for the attached assistant and a triager for general events (P5-N033) [planned] — T467
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459
@@ -48,7 +48,6 @@ Gated nodes:
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
-- A pull request's check state in the node panel (P5-N036) [majodali/project-orchestrator-service] [verifying]
 - The marks for what needs the owner kept current without a reload (P5-N037) [majodali/project-orchestrator-service] [verifying]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
@@ -88,6 +87,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of A pull request's check state in the node panel (P5-N041) [majodali/project-orchestrator-service] [specified] — T472: Blocked. #99 conflicts with main in test/browserChecksWorkflow.test.ts: P5-N039 (#97) made that list folder-derived, so rebase onto main and drop the edit. Criterion 6: no check run at head 5b669d94 in three reads. Criterion 4: no count of the panel's reads against the view's present cost is recorded. Criteria 1-3 and 5 met.
 - Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service] [specified] — T434: Criteria 1, 2, 5 met at #89 head 226eba2; build, lint, format, 547 tests reproduced, five checks green. Criterion 3 not met: task-cost.ts still measures every task from 2026-11-16, names no taken. Criterion 4 not met: no cost-window test. Criterion 6 not met: pin still e6138bb, which lacks taken. All three need D312's task in majodali/project-orchestrator (T408's precedent).
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
@@ -190,7 +190,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Where the owner accepts a review, the panel shows each pull request of the node with whether its checks passed and whether it can be merged.
     after P5-N021
     Note: Added at the owner's instruction, 2026-12-01 (D322, raised by the reviewer of P5-N019 and answered as the delegating session recommended: restore it as a new child). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service, after P5-N021 (an action answered by a fragment), which is changing the same panel now. Why. The Plan page's review row showed a held node's pull request with its check-run state (P2-N037, criterion 10). P5-N019 removed the lists; src/view/nodePanel.ts links a task's pull request and shows no check state, and `reviewInfoOf` is gone from src/view/routes.ts. On 2026-12-01 the owner accepted the review of P2-N111 while majodali/project-orchestrator-service#83 could not be merged: a required check had never run on its head commit, and the panel said nothing of it. Criteria. 1. In the node panel's tasks section, each pull request the node's closed tasks name shows: open, merged or closed; whether it can be merged and, when not, why in words (a conflict with main, a required check missing or failing); and each check's name and result at its head. 2. The same shows beside the action that accepts a review, and when a pull request cannot be merged the action says so before the owner presses it. The action is not removed: the owner may still accept, and the service's refusal is then shown in words. 3. The state is read as P2-N087 reads it for a verify claim's answer, through the App, and a failure to read it shows "could not be read" and never breaks the panel. 4. No GitHub read is added to a page that shows no pull request, and the panel's reads are counted in the pull request against the view's present cost (the owner wants the view's reads of GitHub ended, P5-N022; this node adds none per poll). 5. A test covers a pull request with all checks passed, one with a failing check, one with a required check that never ran, one in conflict, and one that cannot be read; a browser check under src/view/preview/ shows the words beside the action. 6. Build, tests, lint, format and the browser checks pass on the pull request.
-    - check: **Verification of A pull request's check state in the node panel** (P5-N041, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of A pull request's check state in the node panel** (P5-N041, specified, blocked: T472: Blocked. #99 conflicts with main in test/browserChecksWorkflow.test.ts: P5-N039 (#97) made that list folder-derived, so rebase onto main and drop the edit. Criterion 6: no check run at head 5b669d94 in three reads. Criterion 4: no count of the panel's reads against the view's present cost is recorded. Criteria 1-3 and 5 met.) [majodali/project-orchestrator-service]
       P5-N036 is verified against its outcome.
   - **The marks for what needs the owner kept current without a reload** (P5-N037, verifying) [majodali/project-orchestrator-service]
     When the plan changes, the tree's marks for a node that needs the owner and its ancestors' counts change with it, with no reload.
