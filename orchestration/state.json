@@ -13224,6 +13224,26 @@
       "pr": null,
       "summary": "Verify P5-N017 (The node panel beside the tree) against its outcome and criteria, at the pull request's head in majodali/project-orchestrator-service.",
       "notes": null
+    },
+    {
+      "id": "T411",
+      "node": "P5-N016",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtXF6gXf2VkFdqc9KF",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T19:29:11Z",
+      "closed": null,
+      "base": "8d2b35daa6a4da3ca84127b0213c5cf27fbe683b",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N008 against its criteria in docs/plans/p5-n005-attached-assistant.md, child C3, including criterion 6's pin bump per D283.",
+      "notes": null
     }
   ],
   "decisions": [
