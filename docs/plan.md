@@ -30,7 +30,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
-- The old orchestrator parts retired (P2-N050) [verifying]
 - The break down offer and the planning step's repository (P2-N071) [planned]
 - Report of a failed deploy after the service's own merge (P2-N080) [planned]
 - Bounded size of the service's answers (P2-N081) [planned]
@@ -40,6 +39,7 @@ Gated nodes:
 - The attached assistant's part in the process (P5-N005) [broken-down] — T336
 - The place each owner decision is answered (P5-N006) [executing] — T337
 - Faster writes, a bounded journal and a deploy write test (P2-N025) [identified] — T334
+- The old orchestrator parts retired (P2-N050) [verifying] — T338
 
 ## In progress, children carry the work
 

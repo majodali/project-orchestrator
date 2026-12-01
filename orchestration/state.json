@@ -10527,6 +10527,25 @@
       "pr": null,
       "summary": "Add the rule saying, action by action, what the owner answers in an attached assistant session vs. the view, and what a session raising an ask does differently; update process/role pages and the vocabulary row for \"attached assistant\".",
       "notes": null
+    },
+    {
+      "id": "T338",
+      "node": "P2-N050",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T02:54:47Z",
+      "closed": null,
+      "base": "d15625bdc958c0603718477d87d62aea7f599043",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework P2-N050 per the failed verification: fix whatever criteria the review found unmet in PR #121.",
+      "notes": null
     }
   ],
   "decisions": [
