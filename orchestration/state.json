@@ -371,10 +371,7 @@
       "parent": "P5-N017",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T410: Blocked. Two items of P5-N003's specification unmet: the panel's task rows omit each task's model (section \"The node panel\", item 3), and the panel's background fetch answers 303 to the sign-in page, not the 401 with no body the specification names for a /api call; viewNodePanel.test.ts pins the 303. Outcome, both measurements and the test met at aab3ded."
-      },
+      "hold": null,
       "start": "auto",
       "docs": {
         "plan": null,
@@ -13261,7 +13258,7 @@
       "id": "T412",
       "node": "P5-N017",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2MsDoqBF9R6fb1m4Dsx",
@@ -13270,11 +13267,11 @@
         "out": null
       },
       "opened": "2026-12-01T19:33:11Z",
-      "closed": null,
+      "closed": "2026-12-01T19:40:16Z",
       "base": "b6b1e9e9292832b6e1f480c75676027f8ea8ac4c",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of P5-N017: add each task's model to the node panel's task rows, and fix the panel's background fetch to answer 401 with no body (not a 303 redirect) when the session is unauthenticated.",
+      "ref": "7b0984840140beb18c90eddedf00b5fee50c8960",
+      "pr": "majodali/project-orchestrator-service#86",
+      "summary": "Fixed both items the verification named: the panel's task rows now show each task's model (spec item 3), and the cookie guard answers a background /api/ call 401 with no body instead of a 303 redirect. Test updated to match. All checks green.",
       "notes": null
     },
     {
