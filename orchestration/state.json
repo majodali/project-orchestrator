@@ -4875,6 +4875,25 @@
       },
       "done": null,
       "note": "C2 of P2-N116, added by its break down step, T432. Criteria 14 to 16 of docs/specs/p2-n116-preview-read-by-service.md: .claude/agents/reviewer.md in place of P2-N075's text, the two process pages, the vocabulary rows D299 ratified, and the service pin at C1's merge commit. After C1, P2-N127, which the pin needs."
+    },
+    {
+      "id": "P2-N129",
+      "kind": "work",
+      "title": "Replacement of a closed decision",
+      "outcome": "A closed decision can be replaced by a new one that names it, the old one stays in the record marked replaced, and every reader is given the one that governs.",
+      "stage": "specified",
+      "parent": "P2-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-01 (\"Add the node\"). The interim the owner approved ahead of the model in which a decision is a kind of node (recorded on P3-N027's note). \"Replaced decision\" is ratified by the owner, 2026-12-01: a closed decision that a later decision names as superseding it; it stays in the record and no longer governs. This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service, with the pin and page changes in this repository as the last criterion says.\n\nWhy. A closed decision cannot be changed. On 2026-12-01 D316 was closed with the wrong option by a script and the owner's real answer could only be put in a note on another node; D176 was reversed by a later conversation; a clause was added to D149 by a note (2026-11-23). A reader of the record meets the old answer first and has to find the correction by luck. The owner: \"it will happen from time to time we need to change an old decision.\"\n\nCriteria.\n1. `decision_open` accepts `replaces`, the identifier of one closed decision. The new decision is opened on the same node as the old unless a node is given, and carries the old question unless a question is given.\n2. A decision that replaces another is closed like any other. From its close the old decision carries `replacedBy` and the new one `replaces`; neither is otherwise altered, and the old decision's chosen text, date and rationale stay as they were.\n3. A decision may be replaced only once at a time: replacing an already replaced decision is refused, naming the one that governs. Replacing an open decision is refused.\n4. A standing decision that is replaced is no longer handed to a task as standing; its replacement is, if it is closed as standing.\n5. Every answer that carries a decision says so when it is replaced and names what replaced it: `plan_read`, `open_decisions`, the claim's answer at `task_open`, and the view's node page, where a replaced decision is shown as such with a link to the one that governs.\n6. Authority is unchanged: opening and closing a replacement needs what any decision needs (an open task or the owner's words), and the journal line names both identifiers.\n7. Nothing is computed about what the old decision's dependents are; that is line P3's work (P3-N028). The pull request says so in the tool's description.\n8. `plan-state check` enforces the pair: `replaces` names an existing closed decision, `replacedBy` mirrors it, and there is no cycle.\n9. Tests cover each refusal, the standing case, and each answer that shows the mark. No existing test changes except to add the fields where a fixture lists a decision's fields.\n10. Build, tests, lint and format pass on the pull request. After the deploy, this repository's pin moves so its check knows the two fields, as a second task on this node; docs/process/state-model.md gains the two fields in at most three lines."
     }
   ],
   "tasks": [
