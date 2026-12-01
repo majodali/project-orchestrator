@@ -4258,7 +4258,7 @@
       "kind": "work",
       "title": "The offer rule in this repository's pages and tools",
       "outcome": "This repository's process pages state the break down offer and the step's repository, its orchestrator script resolves a start's repository by the step, and its service pin carries the change.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N071",
       "repository": null,
       "after": [
@@ -4273,6 +4273,25 @@
       },
       "done": null,
       "note": "C2 of P2-N071. Criteria 14 to 19 of docs/specs/p2-n071-break-down-and-repository.md. Waits for P2-N111 (C1) because criterion 19 pins project-orchestrator-service at C1's merge commit. The coordinating repository, so no repository of its own."
+    },
+    {
+      "id": "P2-N126",
+      "kind": "check",
+      "title": "Verification of The offer rule in this repository's pages and tools",
+      "outcome": "P2-N112 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N112",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n071-break-down-and-repository.md",
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N113",
@@ -13845,7 +13864,7 @@
       "id": "T425",
       "node": "P2-N112",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MthvoHEBY7Tgi4Lmks",
@@ -13854,11 +13873,11 @@
         "out": null
       },
       "opened": "2026-12-01T21:07:01Z",
-      "closed": null,
+      "closed": "2026-12-01T21:27:28Z",
       "base": "facead026e00aa833bb16e77ca93b5c1d4c3a683",
-      "ref": null,
-      "pr": null,
-      "summary": "Update this repository's process pages, planner agent page, orchestrate.ts repository resolution, vocabulary and the service pin for the nextStep/repositoryForStep change (criteria 14-19 of P2-N071's spec).",
+      "ref": "08d29a13251be985ef16ae668a8a85de2c89a472",
+      "pr": "majodali/project-orchestrator#140",
+      "summary": "C2 of P2-N071: task-loop.md, how-we-work.md and state-model.md state nextStep's break-down offer and the step's repository; planner.md agrees and drops the stale start:approve line; orchestrate.ts gets repositoryForStep with a test; vocabulary.md ratifies the three terms (D239); package.json pins the service at PR #83's real merge commit.",
       "notes": null
     },
     {
@@ -18326,6 +18345,36 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T424 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D318",
+      "node": "P2-N112",
+      "question": "The node's note recorded 508794ec7ab403143e0fdbac528acdab38e6c739 as PR #83's merge commit for C2's criterion 19 pin, but that sha is not reachable in majodali/project-orchestrator-service's git history (verified by a direct clone); the real merge commit, confirmed against the branch's commit log, is e6138bb45fe1378443e87f83ebb3ebdcb026a664, which is what this PR pins. Ratify using the verified merge commit in place of the note's recorded one, or point to where 508794e actually lives if it is not stale.",
+      "options": [
+        "ratify the verified commit (e6138bb...)",
+        "the recorded sha is right; investigate further"
+      ],
+      "default": "ratify the verified commit (e6138bb...)",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T425 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D319",
+      "node": "P2-N112",
+      "question": "This task's pin bump to project-orchestrator-service's new schema (nextStep on Node, session on Task) makes `npm run typecheck` fail with pre-existing-shape errors in test/plan-watch.test.ts, test/rework-cost.test.ts and test/session-brief.test.ts (fixtures built before those fields existed); reproduced identically with this task's own code changes removed, so it is not something this task introduced, and typecheck is not a CI gate. Fix those fixtures now (outside this node's criteria 14-19), or leave it for its own task?",
+      "options": [
+        "leave it for its own task",
+        "fix it now as part of this node"
+      ],
+      "default": "leave it for its own task",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T425 at close.",
       "standing": false,
       "source": null
     }
