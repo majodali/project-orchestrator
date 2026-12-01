@@ -11260,7 +11260,7 @@
       "id": "T364",
       "node": "P2-N081",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "tokens": {
@@ -11268,11 +11268,11 @@
         "out": null
       },
       "opened": "2026-12-01T08:56:13Z",
-      "closed": null,
+      "closed": "2026-12-01T08:59:16Z",
       "base": "c1ecc8ad0b5c0efa393c81a884be5bfe0a7ae298",
       "ref": null,
       "pr": null,
-      "summary": "Break P2-N081 into the four children the specification names, each with its title, outcome, criteria, repository and dependencies.",
+      "summary": "Four children entered specified, each with its criteria in its note and the specification as its document: C1 the node index and the budgets (P2-N103), C2 the claim's envelope (P2-N104), C3 the bounded write answer (P2-N105), all three in the service repository, and C4 the task loop page (P2-N106), here. No file changed.",
       "notes": null
     },
     {
@@ -14856,6 +14856,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D261",
+      "node": "P2-N081",
+      "question": "Where is the gap this run observed fixed: an interior node at `specified` offers `execute` and the service fires an implementer for it. P2-N081's specify close at 08:55 was followed by commits a9792d9 (fire P2-N081 execute) and c1ecc8a (fire-session P2-N081 execute) before its break down step could be claimed, on a node whose plan says it is interior and whose repository is null, so the fired session had nothing to implement. No task was opened, so the cost was one session.",
+      "options": [
+        "A: a node of its own under P2-N001, planned separately: the service does not offer or fire `execute` on a node the plan says is interior, which needs a way for the state file to say so",
+        "B: folded into P2-N071 (which repository a planning step resolves to), whose note already records the neighbouring repository gap; that widens an in-flight node's scope",
+        "C: left as it is; a fired session on an interior node costs one session, opens no task, and the repeated-bare-fire check already reports it"
+      ],
+      "default": "A",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T364 at close.",
       "standing": false,
       "source": null
     }
