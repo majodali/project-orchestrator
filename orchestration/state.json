@@ -15003,9 +15003,9 @@
         "B: the node's last task closes needs-judgment so the owner gates the artifact before it is final"
       ],
       "default": "A: the reviewer verifies, and the owner's gate is the carry, asked at close",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T349 at close.",
+      "chosen": "A: the reviewer verifies, and the owner's gate is the carry, asked at close",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01 (\"1. As recommended; carry it\"), and the session closed the decision on their words. The session recommended the default.",
       "standing": false,
       "source": null
     },
