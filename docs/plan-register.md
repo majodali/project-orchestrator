@@ -26,7 +26,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N003 [broken-down] Analysis of the view's layout, comprehensibility and workflows — plan: plans/p5-n003-view-faults.md · spec: specs/p5-n003-view-target-form.md
     - P5-N017 [done] The node panel beside the tree
     - P5-N019 [done] Statuses on the nodes in place of the lists
-    - P5-N020 [verifying] The tree served as data, with folds kept
+    - P5-N020 [done] The tree served as data, with folds kept
     - P5-N021 [specified] An action answered by a fragment
     - P5-N022 [specified] The view's reads served without a read of GitHub
     - P5-N023 [done] The selected node's dependencies in the tree

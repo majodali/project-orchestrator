@@ -18,6 +18,7 @@ Open decisions:
 - D325 on Verification of The service's answer to a fired session (P2-N132) [majodali/project-orchestrator-service]: Criterion 13's matched case cannot be exercised on the preview: the fixture majodali/orchestrator-preview (377af0a) carries no orchestration/journal.jsonl, so no fired-session line can match, and CI's preview checks are /health, service_identity, tools/list and plan_read only. How does that half get its evidence? Default: B: narrow criterion 13 to the unmatched case against the preview plus the matched case through the app, recording why the fixture cannot carry the matched case
 - D326 on The merge watch and the report (P2-N118) [majodali/project-orchestrator-service]: Fire: too many bare attempts: P2-N118 execute has been fired twice since its last close with no task opened. Default: acknowledge
 - D327 on The service's state store, a bounded journal and a deploy write test (P2-N025): The planner's saved routine prompt says to take the first candidate whose step is `plan` or `specify`, and to take `break down` in no other case than as a continuation of a `specify` the same run just closed. The service fired this run for P2-N025's offered `break down` (D295 had set that next step), so task_next answered only that, and this session claimed it on .claude/agents/planner.md, which says a fired session claims what task_next answers. Should the saved prompt be amended so the two agree? Default: Amend the saved prompt: a fired planner session claims whatever step task_next answers, break down included
+- D328 on The tree served as data, with folds kept (P5-N020) [majodali/project-orchestrator-service]: A background skeleton patch does not refresh the tree's `data-attention` marks or the ancestor count flags, so P5-N019's "next node that needs them" control misses a node that newly needs you until a manual reload. Demonstrated in a browser: the row's badge changed to `gated`, `data-attention` stayed absent (0 rows), and the ancestor flag still read "1 ready below"; a reload fixed both. The skeleton already carries `own.owner` and `own.decisions`, so the data is there and unused (src/view/appScript.ts, `patchRow`; src/view/treePage.ts:336). Where does the fix land? Default: A new node under P5-N003, after X4, that patches the attention marks and the ancestor flags from the skeleton the page already fetches
 
 Gated nodes:
 
@@ -36,6 +37,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- An action answered by a fragment (P5-N021) [majodali/project-orchestrator-service] [specified]
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [verifying]
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing]
@@ -43,7 +45,6 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The tree served as data, with folds kept (P5-N034) [majodali/project-orchestrator-service] [specified] — T448
 - The view at the full width of the window (P5-N030) [majodali/project-orchestrator-service] [executing] — T445
 - Watches for the attached assistant and a triager for general events (P5-N033) [identified] — T446
 - The journal bounded by calendar month (P2-N133) [majodali/project-orchestrator-service] [executing] — T447
@@ -52,7 +53,6 @@ Gated nodes:
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
-- The tree served as data, with folds kept (P5-N020) [majodali/project-orchestrator-service] [verifying]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -72,7 +72,6 @@ Gated nodes:
 
 ## Waiting on a dependency
 
-- An action answered by a fragment (P5-N021) [majodali/project-orchestrator-service] [specified] — after The tree served as data, with folds kept (P5-N020) [majodali/project-orchestrator-service]
 - The view's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
@@ -165,12 +164,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The three lists are gone, every node row carries its status and a recently finished node its quasi-status, each ancestor carries a count per status, and a control moves the owner to the next node that needs them.
     after P5-N017 · 1 open decision
     Note: X2 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here. Recorded at the owner's instruction, 2026-12-01 (D317, answered as the delegating session recommended: neither option). The checks on majodali/project-orchestrator-service#90 did not start because the pull request conflicts with main: GitHub reported it `dirty` at head b0dfebe on 2026-12-01, and it runs no `pull_request` workflow on a pull request it cannot merge. It is not a lost event, and no re-run can help. The verification closes blocked on the conflict; the rework merges main into the branch, resolves the conflict, and the five checks then run on the new commit. Note for that rework: main gained `nextStep` on every node (P2-N111, #83) and the session field on a task (P5-N024, #85) since this branch was cut, and a hand-built sample node must carry `nextStep`. The same cause explains D279 on P2-N104 that morning.
-  - **The tree served as data, with folds kept** (P5-N020, verifying) [majodali/project-orchestrator-service]
+  - **The tree served as data, with folds kept** (P5-N020, done 2026-12-01) [majodali/project-orchestrator-service]
     The page fetches the skeleton rather than a whole page when the plan changes, and the folds and the unfold mode survive a reload.
-    after P5-N019
+    after P5-N019 · 1 open decision
     Note: X3 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-    - check: **Verification of The tree served as data, with folds kept** (P5-N034, specified) [majodali/project-orchestrator-service]
-      P5-N020 is verified against its outcome.
   - **An action answered by a fragment** (P5-N021, specified) [majodali/project-orchestrator-service]
     Answering a decision or taking a node action replaces the changed node's panel and the changed counts in place, with no whole page served.
     after P5-N020
