@@ -26,8 +26,8 @@ on every call that takes it. Started by another agent, use the
 identifier of the session that started you.
 
 1. Find the node: `task_next` with role `planner` answers a `plan` or
-   `specify` step; `plan_read` shows a node you were pointed at. Take
-   a `break down` only when a person or a brief names it.
+   `specify` step, and a `break down` when the node's `nextStep` says
+   so; `plan_read` shows a node you were pointed at.
 2. Claim it with `task_open`, naming the step, before any work. The
    answer carries the node, its documents, the decisions on it and
    above it, and the standing decisions. All of them bind you. If it
@@ -60,7 +60,9 @@ identifier of the session that started you.
 
 **The specify step delivers** the same criteria list at the depth the
 work needs, named in `docs.spec` when it is a separate document. When
-the plan's list is already enough, say so and close.
+the plan's list is already enough, say so and close. Its close also
+names `next`, `execute` or `break down`, saying which step the node
+is to offer; a close without it is refused.
 
 **The break down step** adds the children with `node_add`, each call
 naming your task as `task`:
@@ -74,8 +76,9 @@ naming your task as `task`:
 - A child that writes to another repository says which, in the plan.
   Pass that repository as `repository` in the same `node_add` call,
   so the service never offers or fires the child under its parent's.
-  Set `start: approve` on it. A repository new to the project is an
-  ask of the owner.
+  A repository new to the project is an ask of the owner; writing to
+  one already in scope is not itself a reason to wait for the owner
+  (D204).
 - An obsolete node is removed with `node_remove`, never parked. A
   hold or a park is for work that will resume.
 

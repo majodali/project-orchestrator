@@ -913,7 +913,11 @@ export function decide(inputs: Inputs): { actions: Action[] } {
   }
   for (const [id, step] of pending) occupy(byId.get(id)!, step);
 
-  const repositoryOf = (node: Node): string => node.repository ?? state.project;
+  // The step's repository (P2-N071): a planning step is always done in
+  // the coordinating repository, whatever the node carries; `execute`
+  // and `verify` are the node's own, as `repositoryOf` always was.
+  const repositoryForStep = (node: Node, step: Step): string =>
+    PLANNING.has(step) ? state.project : (node.repository ?? state.project);
 
   // The walk (S4): the service's candidates, in the service's order.
   for (const c of candidates(state)) {
@@ -1011,7 +1015,7 @@ export function decide(inputs: Inputs): { actions: Action[] } {
       continue;
     }
 
-    const repository = repositoryOf(node);
+    const repository = repositoryForStep(node, step);
     const model = models[role];
     if (model === undefined) continue;
     const family = new Set([

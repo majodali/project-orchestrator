@@ -154,6 +154,18 @@ them.
 | <a id="def-version-marker"></a>version marker | The small stored object the browser reads to learn the held state changed, served without a Lambda call. | [the plan of P2-N025](plans/p2-n025-service-state-store.md), Terms introduced |
 | <a id="def-divergence-report"></a>divergence report | The record and the view's notice that the record and the held state differ, naming the version, the commit and the paths. | [the plan of P2-N025](plans/p2-n025-service-state-store.md), Terms introduced |
 
+## Ratified 2026-12-01, the break down offer and the step's repository
+
+Introduced by [the plan of P2-N071](plans/p2-n071-break-down-and-repository.md),
+T330 on node P2-N071, and ratified by the owner as **D239**, 2026-12-01,
+all three.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-nextstep"></a>`nextStep` | The node field saying which step a `specified` node offers, `execute` or `break down`. | [the plan of P2-N071](plans/p2-n071-break-down-and-repository.md), Terms introduced; D239 |
+| <a id="def-the-steps-repository"></a>the step's repository | The repository a step is claimed from and worked in — the coordinating repository for `plan`, `specify` and `break down`, and the node's own for `execute` and `verify`. | [the plan of P2-N071](plans/p2-n071-break-down-and-repository.md), Terms introduced; D239 |
+| <a id="def-repositoryforstep"></a>`repositoryForStep` | The service function answering the step's repository. | [the plan of P2-N071](plans/p2-n071-break-down-and-repository.md), Terms introduced; D239 |
+
 ## Ratified 2026-12-01, the service's bounded answers
 
 Introduced by

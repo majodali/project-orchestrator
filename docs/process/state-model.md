@@ -77,7 +77,16 @@ Field rules:
 - `repository` is `owner/name`, the repository the node's work is
   claimed from and its pull request opened in, or `null` for the
   project's coordinating repository (P2-N055). A repository need not
-  itself hold a state file.
+  itself hold a state file. It governs `execute` and `verify`, the
+  pull request and the merge; a `plan`, `specify` or `break down`
+  step is always claimed from and worked in the coordinating
+  repository, whatever the node carries — *the step's repository*
+  (P2-N071).
+- `nextStep` is `execute` (the default) or `break down`: which step a
+  node at `specified` offers, to the implementer or to the planner.
+  `task_close` on a `plan` or `specify` step sets it with `next`; a
+  `specify` close without it is refused. `node_update` corrects it
+  with the field's own name (P2-N071).
 - `after` lists node identifiers this node waits for. Sibling order
   no longer implies dependency.
 - `start` is `auto` (the default: the loop takes the node when its

@@ -131,7 +131,7 @@ The three ways the owner names are three answers to one question —
 |---|---|---|
 | **Run by the service** | the service fires a session for the offered step (P2-N046); 62 `fired` events since 2026-11-27 | the default: the orchestrator's own agents and process are preferred and improved (item 5) |
 | **Worked by the assistant** | the attached assistant opens the task in its own session and does the step | when it already holds the context a fresh session would pay for again, or when speed matters more than cost (item 5) |
-| **Delegated by the assistant** | the assistant starts an agent session whose first message is a delegation brief (how-we-work.md, Delegating a task) | when the step wants a role page's discipline and a fresh context, and the service will not offer it — a `break down`, which `task_next` never offers a planner (P2-N071) |
+| **Delegated by the assistant** | the assistant starts an agent session whose first message is a delegation brief (how-we-work.md, Delegating a task) | when the step wants a role page's discipline and a fresh context, and the service will not offer it — a `break down`, until the planner's scheduled prompt takes one too (D238, P2-N071) |
 
 **The same in all three.** A node with a title, an outcome and
 criteria. A task opened before any write: the service refuses a node
