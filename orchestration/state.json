@@ -12544,6 +12544,25 @@
       "pr": null,
       "summary": "Verify P3-N016, Determination on W-001 sequence mode, against its 19 criteria, with attention to criteria 11 and 12, which T383 found unmet.",
       "notes": null
+    },
+    {
+      "id": "T404",
+      "node": "P2-N114",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T19:12:21Z",
+      "closed": null,
+      "base": "3e34004ef8f57bf8b5c47e4eb8e05aeb8e34d0f3",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N111 against the 13 criteria of docs/plans/p2-n071-break-down-and-repository.md, including criterion 12 end to end against the pull request's preview, after D292 to D294.",
+      "notes": null
     }
   ],
   "decisions": [
