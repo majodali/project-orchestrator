@@ -13334,9 +13334,9 @@
         "Remove it and make the assistant session the only path"
       ],
       "default": "Keep it as the fallback: an assistant session is not always open, 62 of the last 72 answers came through the view, and W1 of P5-N003 is already moving the form onto the node's row.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T329 at close.",
+      "chosen": "Keep it as the fallback, with the open decisions still listed The owner: \"keep it as a fallback, perhaps in a separate page or panel.\"",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words.",
       "standing": false,
       "source": null
     },
