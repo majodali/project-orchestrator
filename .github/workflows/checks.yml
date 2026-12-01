@@ -1,10 +1,10 @@
 name: Checks
 
 # The checks a pull request and main must pass (the rebuild plan,
-# docs/plans/rebuild.md, milestone 1): the plugin's tests and
-# `plan-state check` over orchestration/state.json. `plan-state` comes
-# from the service repository's package, pinned by commit in
-# package.json.
+# docs/plans/rebuild.md, milestone 1): the plugin's tests, its type
+# check, and `plan-state check` over orchestration/state.json.
+# `plan-state` comes from the service repository's package, pinned by
+# commit in package.json.
 #
 # The plugin's form checker left this workflow on 2026-11-11, on the
 # owner's decision: it checks the old process (a stage list without
@@ -61,6 +61,8 @@ jobs:
         run: npm ci
       - name: Tests
         run: npm test
+      - name: Type check
+        run: npm run typecheck
       - name: State check
         run: npm run check
       - name: Lint and format
