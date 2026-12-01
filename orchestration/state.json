@@ -14990,7 +14990,7 @@
       "id": "T454",
       "node": "P2-N132",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mr9gFkp57wzVHndhkT",
@@ -14999,11 +14999,11 @@
         "out": null
       },
       "opened": "2026-12-01T23:15:56Z",
-      "closed": null,
+      "closed": "2026-12-01T23:26:54Z",
       "base": "30f287bfdfdbdfebef86e91fb8c5b2134127ba49",
-      "ref": null,
+      "ref": "3a249f416074939c76ac56213d325996d974e2ab",
       "pr": null,
-      "summary": "Verify P2-N122, the service's answer to a fired session, against its criteria in docs/plans/p2-n113-fired-session-node.md, after T443's blocked verification and D325's narrowing of criterion 13.",
+      "summary": "Criteria 1-14 all met at 3a249f4: I re-measured criterion 10's numbers independently and verified criterion 13's unmatched half live on the preview (2f9cdf8, the merge commit). Blocking only: the Browser checks job is red, on view code identical to main's; all six pass locally on that commit. Merging over it is the owner's call.",
       "notes": null
     },
     {
@@ -19997,6 +19997,22 @@
       "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. This differs from the default; it is the session's recommendation, which the owner accepted. The node is added the same day.",
       "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
       "ownerWords": "Test it; add the node; all others as recommended",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D340",
+      "node": "P2-N132",
+      "question": "Pull request majodali/project-orchestrator-service#92 has every one of criteria 1 to 14 met, but its `Browser checks` job is red. That job (P5-N031) reached main after this branch's base, exercises src/view/, and the merge commit 2f9cdf8 carries src/view/ and .github/workflows/checks.yml byte-identical to main's — #92 touches no file under src/view/. I ran all six browser checks locally on 2f9cdf8 itself and all six passed, with the environment's preinstalled Playwright 1.63.0 rather than the pinned 1.65.2, so the failure did not reproduce. I could not read the job's log: `gh api` and api.github.com are both refused for this repository in this session, so I do not name a cause. How should the red job be treated?",
+      "options": [
+        "A: merge over it — the verdict stands on criteria 1 to 14, and the next verify task closes `closed`",
+        "B: hold until the job runs green on this pull request — the owner reads its log, or the branch takes a merge of current main so the job re-runs",
+        "C: treat the red job as a failed verification and send P2-N122 back to execute"
+      ],
+      "default": "A: merge over it, the next verify task closing `closed`, since the red job's subject is main's own view code and all six checks pass locally on the merge commit.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T454 at close.",
       "standing": false,
       "source": null
     }

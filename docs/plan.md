@@ -11,6 +11,7 @@ its stage and its outcome. The state file holds the rest.
 Open decisions:
 
 - D333 on Watches for the attached assistant and a triager for general events (P5-N033): The node's outcome and the term watch say the service wakes the session that set it, but the documentation says every fire creates a new session and only a person continues an existing one. How does the node read? Default: Reword to a successor session: it is buildable now, and the owner's purpose - that the plan reaches the assistant without the owner writing first - is met by a fresh session that reads the watch from the service.
+- D340 on Verification of The service's answer to a fired session (P2-N132) [majodali/project-orchestrator-service]: Pull request majodali/project-orchestrator-service#92 has every one of criteria 1 to 14 met, but its `Browser checks` job is red. That job (P5-N031) reached main after this branch's base, exercises src/view/, and the merge commit 2f9cdf8 carries src/view/ and .github/workflows/checks.yml byte-identical to main's — #92 touches no file under src/view/. I ran all six browser checks locally on 2f9cdf8 itself and all six passed, with the environment's preinstalled Playwright 1.63.0 rather than the pinned 1.65.2, so the failure did not reproduce. I could not read the job's log: `gh api` and api.github.com are both refused for this repository in this session, so I do not name a cause. How should the red job be treated? Default: A: merge over it, the next verify task closing `closed`, since the red job's subject is main's own view code and all six checks pass locally on the merge commit.
 
 Gated nodes:
 
@@ -39,7 +40,6 @@ Gated nodes:
 - The browser checks' test derived from the folder (P5-N039) [majodali/project-orchestrator-service] [executing] — T458
 - Verification of The journal bounded by calendar month (P2-N139) [majodali/project-orchestrator-service] [specified] — T457
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459
-- Verification of The service's answer to a fired session (P2-N132) [majodali/project-orchestrator-service] [specified] — T454
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [verifying] — T460
 
 ## In progress, children carry the work
@@ -706,9 +706,6 @@ Documents: [plan](plans/orchestration-service.md).
       `task_next` answers a session the service fired with the node and step it was fired for, matched on the session's own identifier and answered first while on offer, and the bare-attempt count ignores a fire whose session claimed anything.
       [plan](plans/p2-n113-fired-session-node.md)
       Note: C1 of P2-N113, added by its specify step (T393) under D280, which ratified the split: criteria 1 to 14 of docs/specs/p2-n113-fired-session-node.md, the service side — `parseTaskOpens`, `sessionBody`, `matchFiredFor` with the six-hour window and `answeredFires` in `src/fire/ledger.ts`, two appended optional parameters on `decideFires`, and the `firedFor` shape beside `brief` in `src/stateTools.ts`. Entered specified: its criteria are written, so it needs no plan step. No `after` on P2-N111: its work meets P2-N111's in `src/fire/decide.ts` and `src/fire/ledger.ts`, so its pull request is expected after that merge and its session rebases, which is sequencing, not a dependency (RU-018).
-      - check: **Verification of The service's answer to a fired session** (P2-N132, specified) [majodali/project-orchestrator-service]
-        P2-N122 is verified against its outcome.
-        [plan](plans/p2-n113-fired-session-node.md)
     - **The pages and prompts for a fired session** (P2-N123, specified)
       The process pages, the three role pages and the vocabulary say how a fired session learns its node, every session passes its own identifier, the owner has the stored prompts' sentences, and the pin carries C1.
       after P2-N122 · [plan](plans/p2-n113-fired-session-node.md)
