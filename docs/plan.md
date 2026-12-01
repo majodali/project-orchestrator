@@ -59,7 +59,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- Verification of The offer rule in this repository's pages and tools (P2-N126) [specified] — T427
 
 ## In progress, children carry the work
 
@@ -658,6 +658,9 @@ Documents: [plan](plans/orchestration-service.md).
     This repository's process pages state the break down offer and the step's repository, its orchestrator script resolves a start's repository by the step, and its service pin carries the change.
     after P2-N111 · [plan](plans/p2-n071-break-down-and-repository.md) · 2 open decisions
     Note: C2 of P2-N071. Criteria 14 to 19 of docs/specs/p2-n071-break-down-and-repository.md. Waits for P2-N111 (C1) because criterion 19 pins project-orchestrator-service at C1's merge commit. The coordinating repository, so no repository of its own.
+    - check: **Verification of The offer rule in this repository's pages and tools** (P2-N126, specified)
+      P2-N112 is verified against its outcome.
+      [plan](plans/p2-n071-break-down-and-repository.md)
   - **The node a fired session is offered** (P2-N113, broken-down)
     A session the service fired learns from the service, not from the fire's text, the node and step it was fired for; and a fire whose session claimed another node is not counted a bare attempt against it.
     [plan](plans/p2-n113-fired-session-node.md), [spec](specs/p2-n113-fired-session-node.md) · 2 open decisions
