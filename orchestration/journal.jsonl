@@ -2735,3 +2735,4 @@
 {"ts":"2026-12-01T23:36:27Z","event":"fired","node":"P2-N119","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","session":"session_015Vm2Mqk6S29tNAAtoB91qy"}
 {"ts":"2026-12-01T23:40:06Z","event":"state-written","task":null,"node":"P5-N033","stage":null,"role":null,"model":null,"session":"the owner, in the view","ref":"05f730368cc1aab33700b24dec124abaa00f230e","note":"decision_close D333: the session that set it"}
 {"ts":"2026-12-01T23:40:13Z","event":"fired","node":"P5-N033","step":"specify","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"the owner, in the view"}
+{"ts":"2026-12-01T23:40:13Z","event":"fired-session","node":"P5-N033","step":"specify","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2MqSBB2nVmeYBprs6Mo","sessionUrl":"https://claude.ai/code/cse_015Vm2MqSBB2nVmeYBprs6Mo"}
