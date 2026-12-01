@@ -150,5 +150,6 @@ Dependencies are in the state file, not in sibling order.
     - P2-N103 [specified] The node index and the answer budgets — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
     - P2-N104 [specified] The claim's envelope — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
     - P2-N105 [specified] The bounded write answer — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
+    - P2-N106 [specified] The task loop page's account of a claim — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
   - P2-N091 [done] Refusal to remove a node with done children
   - P2-N095 [done] Runbook's preview section brought level with the runs
