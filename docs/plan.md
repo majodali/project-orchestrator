@@ -50,7 +50,6 @@ Gated nodes:
 ## In flight
 
 - Verification of The node panel beside the tree (P5-N026) [majodali/project-orchestrator-service] [specified] — T414
-- The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service] [verifying] — T413
 
 ## In progress, children carry the work
 
@@ -58,6 +57,7 @@ Gated nodes:
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The node panel beside the tree (P5-N017) [majodali/project-orchestrator-service] [verifying]
 - The attached assistant's part in the process (P5-N005) [broken-down]
+- The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -96,7 +96,6 @@ Gated nodes:
 
 ## Blocked
 
-- Verification of The answerer and the owner's words on a decision (P5-N016) [majodali/project-orchestrator-service] [specified] — T411: Criteria 1-6 all met at cc4b592 and 6e1b5ba. The close was refused: #82 cannot be merged, branch protection wanting a required check it lacks. #82 carries four checks; main's checks.yml now has five, Format added by P2-N115 (e62cf2b, #84). Rework: merge origin/main into t376-p5-n008-answerer-owner-words so Format runs.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -206,9 +205,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A decision records who answered it and, when a session closed it on the owner's words, those words as given, and the view shows both.
     after P5-N007 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C3 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C3. The answerer and the owner's words on a decision". Adds two fields to the decision record: answeredBy ("view" or the closing session's string) and ownerWords (the owner's words verbatim when a session closed it on them). The gap, measured at commit e13e335: no field says who answered, and of 21 decisions closed in the attached assistant session 12 are neither the default nor any option as written, so a reader of the state file alone cannot tell the owner's answer from a session's reading of one. Criterion 6 also bumps this repository's project-orchestrator-service pin, which ask A6 puts to the owner.
-    - check: **Verification of The answerer and the owner's words on a decision** (P5-N016, specified, blocked: T411: Criteria 1-6 all met at cc4b592 and 6e1b5ba. The close was refused: #82 cannot be merged, branch protection wanting a required check it lacks. #82 carries four checks; main's checks.yml now has five, Format added by P2-N115 (e62cf2b, #84). Rework: merge origin/main into t376-p5-n008-answerer-owner-words so Format runs.) [majodali/project-orchestrator-service]
-      P5-N008 is verified against its outcome.
-      [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
   - **The three ways a task is taken** (P5-N009, done 2026-12-01)
     The process pages and both CLAUDE.md files say who takes a task in each of the three ways, what is the same in all three, and what an attached assistant may not do on its own judgement.
     after P5-N006, P2-N050 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)

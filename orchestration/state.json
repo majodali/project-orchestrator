@@ -637,10 +637,7 @@
       "parent": "P5-N008",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T411: Criteria 1-6 all met at cc4b592 and 6e1b5ba. The close was refused: #82 cannot be merged, branch protection wanting a required check it lacks. #82 carries four checks; main's checks.yml now has five, Format added by P2-N115 (e62cf2b, #84). Rework: merge origin/main into t376-p5-n008-answerer-owner-words so Format runs."
-      },
+      "hold": null,
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p5-n005-attached-assistant.md",
@@ -13281,7 +13278,7 @@
       "id": "T413",
       "node": "P5-N008",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtFb1vKbWRMBzmDafE",
@@ -13290,11 +13287,11 @@
         "out": null
       },
       "opened": "2026-12-01T19:37:20Z",
-      "closed": null,
+      "closed": "2026-12-01T19:41:22Z",
       "base": "494dc005529b06c988ef597b65171ede8fc14838",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T411: merge origin/main into t376-p5-n008-answerer-owner-words so the Format check (added by P2-N115) runs on PR #82, unblocking the merge.",
+      "ref": "1a1b06ecc6fc855a573507e87559492a7a57269a",
+      "pr": "majodali/project-orchestrator-service#82",
+      "summary": "Merged origin/main (2171655) into t376-p5-n008-answerer-owner-words so Format (added by P2-N115) runs. Build/Lint/Format/Test/SAM validate all pass at 1a1b06e. PR #82 mergeable_state is now clean.",
       "notes": null
     },
     {
