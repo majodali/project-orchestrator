@@ -15658,9 +15658,9 @@
         "C: strike P2-N113 and leave the third gap unplanned for now"
       ],
       "default": "A: ratify the widened outcome and keep C3 (P2-N113) under P2-N071",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T374 at close.",
+      "chosen": "A: ratify the widened outcome and keep C3 (P2-N113) under P2-N071",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
       "standing": false,
       "source": null
     },
