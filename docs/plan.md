@@ -66,6 +66,7 @@ Gated nodes:
 
 ## Waiting on a dependency
 
+- Statuses on the nodes in place of the lists (P5-N018) [majodali/project-orchestrator-service] [specified] — after The node panel beside the tree (P5-N017) [majodali/project-orchestrator-service]
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [specified] — after The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service]
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
@@ -151,6 +152,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   - **The node panel beside the tree** (P5-N017, specified) [majodali/project-orchestrator-service]
     Selecting a node opens its detail beside the tree, in sections led by what the node needs from the owner, with its criteria in their own section and its note folded shut.
     Note: X1 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
+  - **Statuses on the nodes in place of the lists** (P5-N018, specified) [majodali/project-orchestrator-service]
+    The three lists are gone, every node row carries its status and a recently finished node its quasi-status, each ancestor carries a count per status, and a control moves the owner to the next node that needs them.
+    after P5-N017
+    Note: X2 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
 - **The attached assistant's part in the process** (P5-N005, broken-down)
   The process pages say what an assistant session attached to a project decides with the owner, what it reports, and how it gets work done, and an amendment to the methodology's reporting rule is ready for the owner to carry.
   [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
