@@ -16269,9 +16269,9 @@
         "fire it by hand with Run now"
       ],
       "default": "acknowledge",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "chosen": "acknowledge",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01. The node needs its break down, not an execute step; the attached assistant enters the break down now at the owner's word, so the fire is not repeated.",
       "standing": false,
       "source": null
     },
