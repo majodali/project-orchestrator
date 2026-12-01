@@ -11959,7 +11959,7 @@
       "id": "T386",
       "node": "P2-N110",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -11967,11 +11967,11 @@
         "out": null
       },
       "opened": "2026-12-01T10:35:16Z",
-      "closed": null,
+      "closed": "2026-12-01T10:41:32Z",
       "base": "46f900e5db8f0599cdf84265eda4c4f426847bcc",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N027 against its outcome and criteria, under D275's reworded outcome and the decisions on the node, and close with the verdict.",
+      "summary": "P2-N027: every live criterion but 14 met on the files, 247 passing tests, two trial records and the done children; 17 and 18 struck; criterion 14's two-at-once bar not met, recorded under D179/RU-019. D275's reword has not landed: the stored outcome still names the orchestrator starting sessions. Asks who writes it.",
       "notes": null
     },
     {
@@ -15926,6 +15926,38 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T382 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D285",
+      "node": "P2-N110",
+      "question": "D275 (answered 2026-12-01) chose to reword P2-N027's outcome and said P2-N110 then verifies again against the reworded outcome. At main 0cf5946 the node's `outcome` still reads \"One restartable session starts a session for each offered task on its role's model, messages stalled ones, and returns to the owner only on the four stop conditions, so offered work proceeds without the owner starting or prompting sessions\", which the 2026-11-19 controlled test, P2-N046 and how-we-work.md (The roles) contradict, and whose \"restartable\" clause lost criterion 17 (D124). This task cannot carry the reword: the reviewer has no `node_update` and edits nothing, and D184's reword of P2-N033's outcome was written on the owner's words. Who writes it, and does the plan document's \"## Outcome\" section (docs/plans/orchestrator-session.md, lines 10 to 14), which carries the same superseded sentence, go with it?",
+      "options": [
+        "A: the owner, or an assistant session on the owner's words, sets P2-N027's `outcome` with `node_update` to \"The orchestrator role, its decision script and its watcher exist and are tested, and stand as the owner's fallback and the only time-based nudge now the service fires an offered step itself.\" P2-N110 then offers `verify` again and a new task verifies against it; the plan document's Outcome section is corrected by whichever pull request next touches that file, as D276 settled for the trial record.",
+        "B: the same reword, and a node for the document corrections: the plan's \"## Outcome\" section and the specification's S4 with criteria 5 and 20 (ask 2).",
+        "C: let the stored outcome stand, reversing D275, and verify P2-N027 on its criteria as written, with criterion 14's two-at-once bar recorded not met under D179 and RU-019."
+      ],
+      "default": "A: the owner, or an assistant session on the owner's words, sets P2-N027's `outcome` with `node_update` to \"The orchestrator role, its decision script and its watcher exist and are tested, and stand as the owner's fallback and the only time-based nudge now the service fires an offered step itself.\" P2-N110 then offers `verify` again and a new task verifies against it; the plan document's Outcome section is corrected by whichever pull request next touches that file, as D276 settled for the trial record.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T386 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D286",
+      "node": "P2-N110",
+      "question": "docs/specs/orchestrator-session.md still specifies, in S4 and in criteria 5 and 20, a `repositories` list of `{repository, nodes}` in orchestration/orchestrator.json that P2-N056 (done 2026-11-24, its criteria 3 and 4) removed: the settings file at main carries no top-level `repositories` key, test/orchestrate.test.ts pins its absence (\"no longer carries a `repositories` key (P2-N056 criterion 3, 4)\") and routes a `start` by the node's own `repository`, falling back to the state file's project. Criteria 5 and 20 are therefore met only in their superseded form. Where does that correction land?",
+      "options": [
+        "Leave the specification as the record of what was specified, with the supersession recorded on P2-N056's note and criteria.",
+        "Correct S4 and criteria 5 and 20 in whichever pull request next touches docs/specs/orchestrator-session.md, as D276 settled for the trial record.",
+        "Add a node for it."
+      ],
+      "default": "Leave the specification as the record of what was specified, with the supersession recorded on P2-N056's note and criteria.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T386 at close.",
       "standing": false,
       "source": null
     }
