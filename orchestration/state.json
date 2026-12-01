@@ -15605,9 +15605,9 @@
         "Leave PR #76 open"
       ],
       "default": "Close PR #76 without merging: its change already landed via PR #78",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T375 at close.",
+      "chosen": "Close PR #76 without merging: its change already landed via PR #78",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default. The delegating session closes the pull request at the owner's word (\"close it\").",
       "standing": false,
       "source": null
     },
