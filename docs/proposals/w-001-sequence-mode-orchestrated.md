@@ -83,38 +83,40 @@ Current text, quoted verbatim from `docs/rules/working-agreement.md`,
 W-008, Statement:
 
 ```markdown
-A report addressed to the human owner (the principal audience) MUST
-lead with the outcome or the decision needed, never with the process
-that produced it, and MUST carry four parts in this order: the
-**asks** (the decisions and actions requested of the reader), **what
-is already covered** (the parts of the deliverable encoding decisions
-the conversation already settled), **what changed** (the parts that
+**Statement**: A report's duties scope by its report audience. A
+report addressed to the human owner (the principal audience) MUST lead
+with the outcome or the decision needed, never with the process that
+produced it, and MUST carry four parts in this order: the **asks**
+(the decisions and actions requested of the reader), **what is already
+covered** (the parts of the deliverable encoding decisions the
+conversation already settled), **what changed** (the parts that
 are new, each with a named pointer into the deliverable and what to
 review there), and **terms introduced** (each term the report or its
-deliverable uses with a meaning that neither the methodology
-vocabulary nor the project's own vocabulary defines, each with one
-sentence giving its meaning).
+deliverable uses with a meaning that neither the
+[methodology vocabulary](../vocabulary.md) nor the project's own
+vocabulary defines, each with one sentence giving its meaning).
 ```
 
 New text, final normative text, replacing the clause that defines the
 asks part (the rest of the sentence is unchanged):
 
 ```markdown
-A report addressed to the human owner (the principal audience) MUST
-lead with the outcome or the decision needed, never with the process
-that produced it, and MUST carry four parts in this order: the
-**asks** (the decisions and actions requested of the reader that the
-reader can act on now; an open question the reader can answer on the
-spot may be an ask, but an open question waiting on other activity, or
-one the report itself says needs no answer yet, is not — such a
-question belongs in *what changed* instead), **what is already
-covered** (the parts of the deliverable encoding decisions the
-conversation already settled), **what changed** (the parts that are
-new, each with a named pointer into the deliverable and what to
-review there), and **terms introduced** (each term the report or its
-deliverable uses with a meaning that neither the methodology
-vocabulary nor the project's own vocabulary defines, each with one
-sentence giving its meaning).
+**Statement**: A report's duties scope by its report audience. A
+report addressed to the human owner (the principal audience) MUST lead
+with the outcome or the decision needed, never with the process that
+produced it, and MUST carry four parts in this order: the **asks**
+(the decisions and actions requested of the reader that the reader can
+act on now; an open question the reader can answer on the spot may be
+an ask, but an open question waiting on other activity, or one the
+report itself says needs no answer yet, is not — such a question
+belongs in *what changed* instead), **what is already covered** (the
+parts of the deliverable encoding decisions the conversation already
+settled), **what changed** (the parts that are new, each with a named
+pointer into the deliverable and what to review there), and **terms
+introduced** (each term the report or its deliverable uses with a
+meaning that neither the
+[methodology vocabulary](../vocabulary.md) nor the project's own
+vocabulary defines, each with one sentence giving its meaning).
 ```
 
 The IR specification's parallel `Ask` field is not amended by this

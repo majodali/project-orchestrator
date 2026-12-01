@@ -2,7 +2,7 @@
 
 Reader: RD-2
 Purpose: document. The proposal to tighten W-008's Asks part so it carries only what its reader can act on now, and to say where an open question that is not yet actionable belongs.
-Status: draft (written on 2026-12-01 under task T378 of node P3-N016; no stranger rounds run; 15 claims; no unratified terms)
+Status: draft (written on 2026-12-01 under task T378 of node P3-N016; no stranger rounds run; 16 claims; no unratified terms)
 Source: the owner's clarification of 2026-09-17 (project-orchestrator, archived Backlog, "'Asks' in a report means only what the reader can act on now"); node P3-N016's determination, docs/plans/p3-n016-determination-record.md, the residue table; majodali/methodology at tag v1.6.0, commit 3e3482921e7e23bb4ad690b40394bf00b7feb37f.
 Normative: yes
 Footprint: docs/proposals/w-001-sequence-mode-orchestrated.md
@@ -27,21 +27,21 @@ T2. What changed: the part of a W-008 principal report naming the parts of the d
 
 C1. W-008's Statement defines the asks part as "the decisions and actions requested of the reader", with no restriction to what the reader can act on now. evidence: E1. [decided: methodology v1.6.0]
 
-C2. The IR specification's `Ask` field is defined the same way, as "a decision or action requested of the reader". evidence: E2. [decided: methodology v1.6.0]
+C2. The IR specification's `Ask` field repeats W-008's wording for the asks part: "a decision or action requested of the reader". evidence: E2. [decided: methodology v1.6.0]
 
 C3. Neither text mentions an open question, so neither distinguishes an open question answerable on the spot from one waiting on other activity, or from one the report itself says needs no answer yet. evidence: E1, E2. [inferred: R1]
 
-C4. On 2026-09-17 the owner clarified, for project-orchestrator, that an Asks section carries only what the reader can act on now; that an open question answerable on the spot may be an ask; that an open question waiting on other activity, or one the report says needs no answer yet, is not; and that such a question belongs in What changed instead. evidence: E3. [decided: project-orchestrator, owner, 2026-09-17]
+C4. On 2026-09-17 the owner clarified: an Asks section holds only what the reader can act on now; a spot-answerable question may be an ask; one needing no answer yet, or waiting on other activity, belongs in What changed. evidence: E3. [decided: project-orchestrator, owner, 2026-09-17]
 
-C5. The clarification's trigger was a report that listed an open question as an ask while stating in the same breath that no answer was wanted, which makes the Asks section unreadable as a to-do list, the one thing W-008 says it is for. evidence: E3. [decided: project-orchestrator, owner, 2026-09-17]
+C5. The clarification's trigger was a report that listed an open question as an ask yet said no answer was wanted, leaving the Asks section unreadable as a to-do list, the one thing W-008 says it is for. evidence: E3. [decided: project-orchestrator, owner, 2026-09-17]
 
 C6. project-orchestrator's node P3-N016 found, checking the clarification part by part against the released text, that every part is residue: none of the five distinctions is carried by W-008 or by the IR's `Ask` field at v1.6.0. evidence: E4. [decided: project-orchestrator, docs/plans/p3-n016-determination-record.md]
 
-C7. The same node found that the clarification bears on W-001's sequence mode: it removes a condition-4 stop (a landing summary carrying asks) for a chunk whose only open matter is a non-actionable question, unless W-001's condition 3 (a chunk needing the human's decision) catches it separately. evidence: E5. [decided: project-orchestrator, docs/plans/p3-n016-determination-record.md]
+C7. P3-N016 found that the clarification bears on W-001's sequence mode: it removes a condition-4 stop for a chunk whose only open matter is a non-actionable question, unless W-001's condition 3 catches it separately. evidence: E5. [decided: project-orchestrator, docs/plans/p3-n016-determination-record.md]
 
 ### The change
 
-C8. The proposal amends W-008's Statement, replacing its definition of the asks part with one that is restricted to what the reader can act on now, admits an open question answerable on the spot, and excludes an open question waiting on other activity or one the report says needs no answer yet, directing the latter two to What changed. [proposed: this IR]
+C8. The proposal amends W-008's Statement, restricting the asks part to what the reader can act on now, admitting a question answerable at once, and excluding one waiting on other activity or needing no answer yet, routing both to What changed. [proposed: this IR]
 
 C9. The proposal changes no other sentence of W-008, adds no new rule, and defines no new term: it tightens an existing definition in place. [proposed: this IR]
 
@@ -53,11 +53,15 @@ C11. The Release-register entry's title is "Asks are only what the reader can ac
 
 C12. The entry names project-orchestrator as the suggesting project, with the archived Backlog entry of 2026-09-17 and node P3-N016's determination as the evidencing instance. evidence: E3, E4. [proposed: this IR]
 
-C13. The impact assessment covers methodology, methodology-tools and project-orchestrator; it does not measure the other projects with a Classification. evidence: E6. [proposed: this IR]
+C13. The impact assessment covers methodology, methodology-tools and project-orchestrator; it does not measure projects with a Classification beyond these three. evidence: E6. [proposed: this IR]
 
-C14. Every project under W-008 is accommodated: the amendment narrows what the asks part may contain and widens nothing, so an existing compliant report stays compliant, and a report that listed a non-actionable question as an ask now moves it to What changed. [inferred: R2]
+C14. Every project under W-008 is accommodated: the amendment narrows what the asks part may contain and widens nothing, so an existing compliant report stays compliant, and a report listing a non-actionable question as an ask moves it to What changed. [inferred: R2]
 
 C15. The migration note says a project rewrites no past report; the amendment binds reports written from the methodology's next release onward. [proposed: this IR]
+
+### What was not done
+
+C16. No stranger rounds ran on this proposal. `mtool ir check` runs under task T391, from a read-only clone of majodali/methodology-tools at commit 9b98c0aeb71b73a82116304ad2de5d1e0310f5b0, reporting 0 violations and 5 CK-03 warnings on C3, C8, C10, C13 and C15. [decided: project-orchestrator task T391]
 
 ## Relations
 

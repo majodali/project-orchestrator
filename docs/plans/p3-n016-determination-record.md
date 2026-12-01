@@ -189,15 +189,33 @@ the numbers as they fall (RU-019), not by a favourable reading of them.
 
 ## The IR check (criterion 11)
 
-A proposal follows, so criterion 11 binds. `mtool` is on no PATH in
-this session (`command -v mtool` exits 1) and
-`npm view @majodali/methodology-tools` resolves no package, the same
-condition the specification recorded at `1df19ff`. Per the
-specification's *The IR check* and D069 on P4-N024, the default
-stands: the IR below is checked by hand against the methodology's IR
-specification, `docs/intermediate-representation.md` at the pinned
-v1.6.0, and the absence of a tool run is recorded rather than claimed
-away.
+A proposal follows, so criterion 11 binds. The rework of this task
+(T391) found that `mtool` does run here, from a read-only clone of
+majodali/methodology-tools, as T352 found the same day for P5-N011:
+`command -v mtool` finds nothing because the package is not installed
+globally, but `tsx src/cli.ts ir check` runs directly from a checkout.
+The specification's *The IR check* default (hand-checked, no tool run)
+is superseded by this finding; the tool run below is the one that
+satisfies criterion 11, and the earlier hand check — which, as the
+rework found, tested no CK rule at all — is withdrawn.
+
+`mtool ir check` ran from a read-only clone of
+majodali/methodology-tools at commit `9b98c0aeb71b73a82116304ad2de5d1e0310f5b0`,
+over `docs/proposals/w-001-sequence-mode-orchestrated.ir.md`:
+
+```
+1 file(s); 0 violation(s), 5 warning(s)
+unratified terms: 0
+```
+
+The five warnings are CK-03 (compound-claim heuristic) on C3, C8, C10,
+C13 and C15; CK-03 is a heuristic, reported as a warning, not a
+violation (methodology-tools, `src/ir.ts`). No violation remains. The
+rework also fixed five CK-01 violations (C2, C5, C7, C8, C13 used "the
+same", "the latter" or "the other" with no named referent) and five
+CK-02 violations (C4, C5, C7, C8, C14 exceeded the 40-word limit) that
+the withdrawn hand check had not tested for. Nothing is written to
+majodali/methodology-tools by this check (criterion 13).
 
 | IR requirement | Checked |
 |---|---|
@@ -207,8 +225,11 @@ away.
 | A reference between claims is a Relation, never a pronoun inside a claim | Met: no claim below refers to another claim by pronoun. |
 | `Ask` holds a decision or action requested of the reader, with `Depends:` | Met: both asks below name their depended-on claims. |
 | CK-08 (an IR for RD-1 or RD-2 has an Asks section) | Met: the IR's reader is RD-2, and it has one. |
+| CK-01 to CK-16, mechanically | Met: `mtool ir check` reports 0 violations, 5 CK-03 warnings, exit 0 (above). |
 
-This record does not claim a clean `mtool ir check` run; none was made.
+This record no longer rests on a hand check; the tool ran, and its
+clean-of-violations result is reported above as the number fell
+(RU-019).
 
 ## Repository and record (criteria 13, 17)
 
