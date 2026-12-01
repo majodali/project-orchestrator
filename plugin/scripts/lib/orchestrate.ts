@@ -254,7 +254,10 @@ function wholeAtLeast(v: unknown, min: number): v is number {
   return typeof v === "number" && Number.isInteger(v) && v >= min;
 }
 
-function unknownKeys(o: Record<string, unknown>, known: string[]): string[] {
+function unknownKeys(
+  o: Record<string, unknown>,
+  known: readonly string[],
+): string[] {
   return Object.keys(o).filter((k) => !known.includes(k));
 }
 
