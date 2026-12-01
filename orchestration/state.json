@@ -13262,9 +13262,9 @@
         "leave it kept and strike the six decisions separately"
       ],
       "default": "leave it kept and restated, as written",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T325 at close.",
+      "chosen": "leave it kept and restated, as written",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01: \"D226 leave it\". Its six decisions hold no live answer, as T325 found; keeping the node costs nothing and removing it now is churn.",
       "standing": false,
       "source": null
     },
