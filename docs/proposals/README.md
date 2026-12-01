@@ -90,16 +90,30 @@ majodali/methodology-tools.
 
 ## The next batch
 
-A further proposal is ready to carry once this batch is: [let a report
-drop a part its reader's own surface already shows](w008-surface-exemption.md)
-(node P5-N011), which amends W-008 so a report to the principal
-audience may omit the asks, what is already covered and what changed
-when the project's own web view already shows them for the same
-deliverable. Under D230 it joins the batch after this one, alongside
-whatever P3-N012's Article 8 amendment proposal (the common risk
-catalogue) produces; D214 holds P3-N012 gated until this batch is
-carried, so the next batch carries both once that happens. Neither
-proposal's normative text depends on the other's.
+Three further proposals are ready to carry once this batch is:
+
+- [let a report drop a part its reader's own surface already
+  shows](w008-surface-exemption.md) (node P5-N011), which amends
+  W-008 so a report to the principal audience may omit the asks, what
+  is already covered and what changed when the project's own web view
+  already shows them for the same deliverable. Under D230 it joins
+  the batch after this one.
+- [asks are only what the reader can act on now](w-001-sequence-mode-orchestrated.md)
+  (node P3-N016), which amends W-008's definition of the asks part
+  itself, so it carries only what the reader can act on now and sends
+  a not-yet-actionable open question to *what changed* instead.
+  Queued behind this batch (D254, D214).
+- whatever P3-N012's Article 8 amendment proposal (the common risk
+  catalogue) produces; D214 holds P3-N012 gated until this batch is
+  carried, so the next batch carries it too once that happens.
+
+No proposal's normative text depends on another's, but two of the
+three touch the same sentence of W-008's Statement at different
+clauses: P5-N011's adds a sentence after the term-introduced clause;
+P3-N016's rewrites the asks clause near the start. Both can be
+accepted; whichever is carried second must re-quote its "current text"
+against the version the first leaves (RU-015 already asks for this
+re-verification before any carry).
 
 ## What was not done
 
