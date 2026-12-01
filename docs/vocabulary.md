@@ -125,3 +125,18 @@ strike them.
 |---|---|---|
 | <a id="def-attached-assistant"></a>attached assistant | The assistant session a person works in alongside a project, which talks to the owner, raises and closes decisions on their words, and may take a task itself or delegate one. | [the plan of P5-N005](plans/p5-n005-attached-assistant.md), Terms introduced |
 | <a id="def-way-a-b-c"></a>way A, way B, way C | The three ways a task is taken: fired by the service, taken by the attached assistant, or delegated by it to an agent session it starts. | [the plan of P5-N005](plans/p5-n005-attached-assistant.md), §3 |
+
+## Proposed 2026-12-01, the state the service holds
+
+Introduced by
+[the plan of P2-N025](plans/p2-n025-service-state-store.md), T334 on
+node P2-N025; the plan's ask A5 asks the owner to ratify or strike
+them.
+
+| Term | Meaning | Proposed in |
+|---|---|---|
+| <a id="def-held-state"></a>held state | The plan state the service keeps in its own store and answers from, accepted before anything is committed to GitHub. | [the plan of P2-N025](plans/p2-n025-service-state-store.md), Terms introduced |
+| <a id="def-the-record"></a>the record | The five owned files in git: the durable, readable copy of the held state, no longer the authority on it. | [the plan of P2-N025](plans/p2-n025-service-state-store.md), Terms introduced |
+| <a id="def-mirror"></a>mirror | The commit the service makes to bring the record level with an accepted version of the held state. | [the plan of P2-N025](plans/p2-n025-service-state-store.md), Terms introduced |
+| <a id="def-version-marker"></a>version marker | The small stored object the browser reads to learn the held state changed, served without a Lambda call. | [the plan of P2-N025](plans/p2-n025-service-state-store.md), Terms introduced |
+| <a id="def-divergence-report"></a>divergence report | The record and the view's notice that the record and the held state differ, naming the version, the commit and the paths. | [the plan of P2-N025](plans/p2-n025-service-state-store.md), Terms introduced |
