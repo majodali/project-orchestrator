@@ -18128,9 +18128,11 @@
         "Record a replacement decision on P3-N016 stating that the tool run, not the hand check, satisfies criterion 11"
       ],
       "default": "Treat D277 as superseded: the tool run exceeds what D277 ratified and the record names the withdrawal",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T403 at close.",
+      "chosen": "Treat D277 as superseded: the tool run exceeds what D277 ratified and the record names the withdrawal",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. All as recommended.",
       "standing": false,
       "source": null
     },
