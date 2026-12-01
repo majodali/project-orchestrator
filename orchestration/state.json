@@ -19746,9 +19746,11 @@
         "Leave the guard as it is"
       ],
       "default": "Its own node under P2-N025, planned when you add it",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T452 at close.",
+      "chosen": "Its own node under P2-N025, planned when you add it",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Test it; add the node; all others as recommended",
       "standing": false,
       "source": null
     },
