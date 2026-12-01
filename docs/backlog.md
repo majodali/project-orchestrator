@@ -113,6 +113,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 
 - [ ] **The view and the owner's experience** (P5-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **Analysis of the view's layout, comprehensibility and workflows** (P5-N003) — When: not dated. Status: planned, in flight. Pointer: [plan](plans/p5-n003-view-faults.md).
+- [ ] **The attached assistant's part in the process** (P5-N005) — When: not dated. Status: identified, ready, starts automatically. Pointer: `orchestration/state.json`.
 - [ ] **Project comprehension and continuous implementation** (P3-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/comprehension-and-continuous-implementation.md), [spec](specs/p3-n001-comprehension-and-continuous-implementation.md).
 - [ ] **Common risk catalogue** (P3-N003) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n003-common-risk-catalogue.md), [spec](specs/p3-n003-common-risk-catalogue.md).
 - [ ] **Article 8 amendment proposal** (P3-N012) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
