@@ -893,10 +893,7 @@
       "parent": "P3-N016",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T383: Blocked. Criterion 11: the IR breaks CK-02 (C4, C5, C7, C8, C14 over 40 words) and CK-03 (C4, C10, C13, C15); its Reader is RD-2 with Purpose document; the hand check tested no CK rule. Criterion 12: the \"quoted verbatim\" current text drops W-008's methodology-vocabulary link, and the new text repeats that. Eighteen criteria met."
-      },
+      "hold": null,
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p3-n016-w-001-determination.md",
@@ -12275,7 +12272,7 @@
       "id": "T391",
       "node": "P3-N016",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -12283,11 +12280,11 @@
         "out": null
       },
       "opened": "2026-12-01T18:55:21Z",
-      "closed": null,
+      "closed": "2026-12-01T19:09:22Z",
       "base": "1b314383e7d3dd951056c0f5049a8d46c9af1110",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix criterion 11 (IR CK-02/CK-03 checks) and criterion 12 (W-008 methodology-vocabulary link) named by T383's failed verification.",
+      "ref": "cb2c6e9dceef09884b33bf616103db7808c6f5fa",
+      "pr": "majodali/project-orchestrator#134",
+      "summary": "Fixed on PR #134: criterion 11 now runs real `mtool ir check` (read-only clone of methodology-tools, per P5-N011's T352/T353 finding), not the withdrawn hand check; fixed 5 CK-01 and 5 CK-02 violations, 0 remain. Criterion 12: restored the dropped methodology-vocabulary link in both quote blocks, made the current-text quote byte-exact. All checks pass; CI green at cb2c6e9.",
       "notes": null
     },
     {

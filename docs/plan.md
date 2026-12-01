@@ -40,7 +40,6 @@ Gated nodes:
 
 - The node panel beside the tree (P5-N017) [majodali/project-orchestrator-service] [executing] — T399
 - The session on the task (P5-N024) [majodali/project-orchestrator-service] [executing] — T401
-- Determination on W-001 sequence mode (P3-N016) [verifying] — T391
 - The node a fired session is offered (P2-N113) [planned] — T393
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing] — T397
 - The task loop page's account of a claim (P2-N106) [executing] — T402
@@ -53,6 +52,7 @@ Gated nodes:
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Sequence mode (P3-N005) [broken-down]
+- Determination on W-001 sequence mode (P3-N016) [verifying]
 - Comprehension model (P3-N002) [broken-down]
 - Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [broken-down]
 - Rebuild: the orchestrator runs on a checked data model (P4-N001) [broken-down]
@@ -89,7 +89,6 @@ Gated nodes:
 ## Blocked
 
 - Verification of The answerer and the owner's words on a decision (P5-N016) [majodali/project-orchestrator-service] [specified] — T394: Criteria 1-5 met at cc4b592: both fields, decision_close as the only writer, the view's rendering, the four tests; build, 507 tests, lint, format pass; CI green. Criterion 6 not met: project-orchestrator's pin is still 7022a99. Per D283 the rework bumps it to cc4b592. Measurement reproduced: pinned build 0/4, this build 0/3.
-- Verification of Determination on W-001 sequence mode (P3-N031) [specified] — T383: Blocked. Criterion 11: the IR breaks CK-02 (C4, C5, C7, C8, C14 over 40 words) and CK-03 (C4, C10, C13, C15); its Reader is RD-2 with Purpose document; the hand check tested no CK rule. Criterion 12: the "quoted verbatim" current text drops W-008's methodology-vocabulary link, and the new text repeats that. Eighteen criteria met.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -252,9 +251,6 @@ Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as
     A written determination says whether W-001's sequence mode needs specialising for orchestrated multi-agent projects, either as an Article 8 proposal in RU-015's delivery form or as a recorded argument that it needs none.
     after P2-N050 · [plan](plans/p3-n016-w-001-determination.md), [spec](specs/p3-n016-w-001-determination.md)
     Note: depends on P3-N015
-    - check: **Verification of Determination on W-001 sequence mode** (P3-N031, specified, blocked: T383: Blocked. Criterion 11: the IR breaks CK-02 (C4, C5, C7, C8, C14 over 40 words) and CK-03 (C4, C10, C13, C15); its Reader is RD-2 with Purpose document; the hand check tested no CK rule. Criterion 12: the "quoted verbatim" current text drops W-008's methodology-vocabulary link, and the new text repeats that. Eighteen criteria met.)
-      P3-N016 is verified against its outcome.
-      [plan](plans/p3-n016-w-001-determination.md), [spec](specs/p3-n016-w-001-determination.md)
   - **Methodology citations pinned in the process specification** (P3-N022, done 2026-11-28)
     The process specification cites the methodology at a pinned version.
     [plan](plans/p3-n015-sequence-demonstration.md)
