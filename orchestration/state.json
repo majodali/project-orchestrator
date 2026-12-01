@@ -10299,6 +10299,25 @@
       "pr": null,
       "summary": "Specify P5-N005: take the plan's criteria to the depth the work needs, against D227-D231 and D233, so each of the six children is checkable and the page changes and the W-008 amendment proposal are specified.",
       "notes": null
+    },
+    {
+      "id": "T334",
+      "node": "P2-N025",
+      "step": "plan",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T02:33:36Z",
+      "closed": null,
+      "base": "3ad63d7167c32c3851e80b34a3a6224ef123a15e",
+      "ref": null,
+      "pr": null,
+      "summary": "Plan the node: write the plan document and criteria for faster service writes, a bounded journal, a deploy write test, and the owner's new direction (service-managed state with GitHub following, ending the view's poll of GitHub), with the order of the work and the asks.",
+      "notes": null
     }
   ],
   "decisions": [
