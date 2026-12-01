@@ -13499,6 +13499,26 @@
       "pr": null,
       "summary": "Verify P5-N010 (the way a task was taken on its record) against its criteria and outcome, at the pull request's head in majodali/project-orchestrator-service.",
       "notes": null
+    },
+    {
+      "id": "T421",
+      "node": "P5-N023",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MroqSNJZbwCcMfvDnv",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T20:09:36Z",
+      "closed": null,
+      "base": "65352f46fb232ebbab161ce97a7c7ee021b3d442",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of PR #88: add a test that fails when dependency highlighting (reachability, two colours, clearing) is absent, per T419's rework note.",
+      "notes": null
     }
   ],
   "decisions": [
