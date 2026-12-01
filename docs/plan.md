@@ -34,13 +34,12 @@ Gated nodes:
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
 - The attached assistant's part in the process (P5-N005) [planned]
-- The break down step on offer to a planner (P2-N071) [identified]
 - Report of a failed deploy after the service's own merge (P2-N080) [planned]
 - Bounded size of the service's answers (P2-N081) [identified]
 
 ## In flight
 
-None.
+- The break down step on offer to a planner (P2-N071) [identified] — T330
 
 ## In progress, children carry the work
 
