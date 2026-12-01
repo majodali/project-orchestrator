@@ -10645,6 +10645,25 @@
       "pr": null,
       "summary": "Criterion 3: how-we-work.md says the assistant \"takes the answer and closes with decision_close\", not that the close carries the owner's words. Criterion 6: before/after line counts recorded for 4 of 9 touched pages; the three plugin/agents mirrors, docs/vocabulary.md (127→142) and docs/archive/vocabulary-retired.md (61→66) missing. All within bounds. 1, 2, 4, 5 met.",
       "notes": null
+    },
+    {
+      "id": "T342",
+      "node": "P5-N006",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T03:11:42Z",
+      "closed": null,
+      "base": "66734bfc490b9ce8314c73bd46f35333f6cc9e80",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework after T341: fix how-we-work.md criterion 3 wording (close carries the owner's words) and record the missing wc -l counts for criterion 6.",
+      "notes": null
     }
   ],
   "decisions": [

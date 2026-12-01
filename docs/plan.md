@@ -38,7 +38,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
-- The place each owner decision is answered (P5-N006) [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [planned]
 - The old orchestrator parts retired (P2-N050) [verifying]
 - The break down offer and the planning step's repository (P2-N071) [planned]
@@ -47,7 +46,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- The place each owner decision is answered (P5-N006) [verifying] — T342
 
 ## In progress, children carry the work
 
