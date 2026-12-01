@@ -4413,7 +4413,7 @@
       "kind": "work",
       "title": "This repository's type check passing after the pin move",
       "outcome": "`npm run typecheck` passes in this repository, and a pull request that breaks it fails a check.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N071",
       "repository": null,
       "after": [],
@@ -4426,6 +4426,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-01 (D319, raised by T425 on P2-N112 and answered as the delegating session recommended: a small node now). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository.\n\nWhy. P2-N112 moved this repository's pin of the service to the schema that carries `nextStep` on a node and `session` on a task. `npm run typecheck` then fails in test/plan-watch.test.ts, test/rework-cost.test.ts and test/session-brief.test.ts, whose hand-built fixtures predate those fields; T425 reproduced the failure with its own changes removed. The type check is not one of this repository's pull-request checks, which is how it slipped, and a failing type check hides the next real error.\n\nCriteria.\n1. `npm run typecheck` passes on the pull request and on main after it merges.\n2. The three fixtures carry the fields by a shared helper or a parsed default and not by the same literal repeated, so the next field added to the schema does not break them again; the pull request says which and why.\n3. The type check runs as one of this repository's pull-request checks, and the pull request shows it failing on a commit with a type error and passing once fixed. Making it a required check is the owner's action, asked at close, and only after every open pull request carries the job.\n4. No test's assertions change; `npm run check`, `npm test`, `npm run lint` and `npm run format` pass."
+    },
+    {
+      "id": "P2-N131",
+      "kind": "check",
+      "title": "Verification of This repository's type check passing after the pin move",
+      "outcome": "P2-N130 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N130",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N077",
@@ -14265,7 +14284,7 @@
       "id": "T437",
       "node": "P2-N130",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqfLSEpNMdLv4bbrDA",
@@ -14274,11 +14293,11 @@
         "out": null
       },
       "opened": "2026-12-01T22:07:56Z",
-      "closed": null,
+      "closed": "2026-12-01T22:17:44Z",
       "base": "6cf4e9360422b21408ae987d9bcd230e3736e590",
-      "ref": null,
-      "pr": null,
-      "summary": "Fix npm run typecheck failures in test fixtures after the service's pin move added nextStep/session fields; add typecheck as a PR check.",
+      "ref": "7095785bdf6abe87b549535b41ed3e1a2a38352c",
+      "pr": "majodali/project-orchestrator#143",
+      "summary": "Fixed the pin move's fixture breakage (nextStep, session defaults in the shared node()/task() helpers of 4 test files) and orchestrate.ts's readonly-array typecheck error. Added typecheck as a PR check; its first commit failed on the type error, the fix commit passed.",
       "notes": null
     },
     {
@@ -18878,6 +18897,18 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T430 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D321",
+      "node": "P2-N130",
+      "question": "Make the type check a required check on this repository, now that this pull request carries it.",
+      "options": [],
+      "default": "Yes, make it required once this pull request merges.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T437 at close.",
       "standing": false,
       "source": null
     }
