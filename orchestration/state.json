@@ -13137,9 +13137,9 @@
         "Keep it as a narrow strip below the tree."
       ],
       "default": "A page of its own, reached from the header: the tree is the landing, and nothing is lost.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T323 at close.",
+      "chosen": "Neither a page nor a section. The owner: \"\"Just finished\" isn't exactly a status, but should be reflected as a nodes quasi-status in the node hierarchy. It doesn't need a separate view.\"",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words.",
       "standing": false,
       "source": null
     },
