@@ -11,8 +11,10 @@ import type { Action } from "../plugin/scripts/lib/orchestrate.ts";
 import {
   DEFAULT_INTERVAL_SECONDS,
   DEFAULT_MAX_MINUTES,
+  fetchMain,
   newKeys,
   parseActed,
+  showJournalAtMain,
 } from "../plugin/scripts/lib/plan-watch.ts";
 
 /**
@@ -227,6 +229,56 @@ function printed(stdout: string): Printed {
 
 /** Long enough for several polls at one a second. */
 const SEVERAL_POLLS = 4000;
+
+describe("showJournalAtMain reads the monthly journal too (P2-N141)", () => {
+  function bareRepoWith(files: Record<string, string>): string {
+    const dir = mkdtempSync(path.join(tmpdir(), "plan-watch-journal-"));
+    const remote = path.join(dir, "remote.git");
+    const seed = path.join(dir, "seed");
+    const watch = path.join(dir, "watch");
+    git(dir, "init", "--quiet", "--bare", "--initial-branch=main", remote);
+    git(dir, "init", "--quiet", "--initial-branch=main", seed);
+    git(seed, "remote", "add", "origin", remote);
+    for (const [name, text] of Object.entries(files)) {
+      const file = path.join(seed, name);
+      mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(file, text);
+    }
+    git(seed, "add", "--all");
+    git(seed, "commit", "--quiet", "--message", "journal");
+    git(seed, "push", "--quiet", "origin", "main");
+    git(dir, "clone", "--quiet", remote, watch);
+    expect(fetchMain(watch)).toBe(true);
+    return watch;
+  }
+
+  function lines(text: string | null): string[] {
+    return (text ?? "").split("\n").filter((l) => l.trim() !== "");
+  }
+
+  it("reads the frozen file, then every monthly file in filename order", () => {
+    const watch = bareRepoWith({
+      "orchestration/journal.jsonl": '{"a":1}\n',
+      "orchestration/journal/2026-12.jsonl": '{"a":3}\n',
+      "orchestration/journal/2026-11.jsonl": '{"a":2}\n',
+    });
+    const text = showJournalAtMain(watch, "orchestration/journal.jsonl");
+    expect(lines(text)).toEqual(['{"a":1}', '{"a":2}', '{"a":3}']);
+  });
+
+  it("reads the monthly files alone once the frozen file is gone", () => {
+    const watch = bareRepoWith({
+      "orchestration/journal/2026-12.jsonl": '{"a":1}\n',
+    });
+    const text = showJournalAtMain(watch, "orchestration/journal.jsonl");
+    expect(lines(text)).toEqual(['{"a":1}']);
+  });
+
+  it("answers null when neither the frozen file nor the directory is there", () => {
+    const watch = bareRepoWith({ "README.md": "nothing to do with it\n" });
+    expect(showJournalAtMain(watch, "orchestration/journal.jsonl")).toBeNull();
+  });
+});
 
 describe("the watcher wakes on a new action key (criterion 9, S6)", () => {
   it("polls once a minute by default, and ends inside two hours", () => {

@@ -11,6 +11,11 @@
  *          [--settings <file>] [--agents <dir>] [--sessions <file>]
  *          [--self <session>] [--now <ISO 8601 time>]
  *
+ * `--journal` names the frozen file; a `journal/` directory beside it
+ * is read too, every `*.jsonl` file in it after the frozen one, in
+ * filename order (P2-N141, once the service bounds the journal by
+ * month).
+ *
  * It exits 0 whenever it printed actions, the `input` report of an
  * unreadable input included: that report is the answer. It exits 2
  * for an option it does not know.
@@ -19,6 +24,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 import { preflightNodeOrExit } from "./lib/node-preflight.ts";
+import { readJournalTextAt } from "./lib/journal-files.ts";
 
 preflightNodeOrExit("orchestrate_next");
 
@@ -74,7 +80,9 @@ const {
 const agents = given.agents ?? ".claude/agents";
 const result = decide({
   state: parseState(read(given.state ?? "orchestration/state.json")),
-  journal: parseJournal(read(given.journal ?? "orchestration/journal.jsonl")),
+  journal: parseJournal(
+    readJournalTextAt(given.journal ?? "orchestration/journal.jsonl"),
+  ),
   settings: parseSettings(
     read(given.settings ?? "orchestration/orchestrator.json"),
   ),

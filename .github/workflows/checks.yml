@@ -34,17 +34,30 @@ jobs:
           # Two commits, so that the step below can compare a pull
           # request's merge commit with its first parent, the base.
           fetch-depth: 2
-      # A pull request must not change the five files the orchestration
+      # A pull request must not change the files the orchestration
       # service owns (owner, 2026-11-12): the service is their only
       # writer, one commit per change on main, and a hand edit in a
       # branch conflicts with it and escapes its checks. On a pull
       # request the checkout is the merge of the branch into its base,
       # so the difference to the first parent is what the pull request
       # itself changes; main's own later commits are not counted.
+      #
+      # The journal guard covers both shapes of P2-N025/P2-N133's
+      # bounded journal: the single orchestration/journal.jsonl the
+      # service writes today, and the monthly
+      # orchestration/journal/YYYY-MM.jsonl files it moves to. The
+      # path rule is not taken from the service's WRITABLE_PATHS
+      # allowlist (src/model/store.ts): at this repository's pin
+      # (package.json, project-orchestrator-service), and still on
+      # that repository's main as of this change, the allowlist only
+      # names the single JOURNAL_PATH; the monthly shape does not
+      # exist there yet. When the service implements and this
+      # repository pins the monthly split, this rule should be
+      # revisited against the allowlist it then has.
       - name: Service-owned files untouched
         if: github.event_name == 'pull_request'
         run: |
-          changed="$(git diff --name-only HEAD^1 HEAD -- orchestration/state.json orchestration/journal.jsonl docs/plan.md docs/plan-register.md docs/backlog.md)"
+          changed="$(git diff --name-only HEAD^1 HEAD -- orchestration/state.json orchestration/journal.jsonl orchestration/journal/ docs/plan.md docs/plan-register.md docs/backlog.md)"
           if [ -n "$changed" ]; then
             echo "This pull request changes files only the orchestration service writes:"
             echo "$changed"
