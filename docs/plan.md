@@ -59,7 +59,7 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The offer rule in this repository's pages and tools (P2-N126) [specified] — T427
+None.
 
 ## In progress, children carry the work
 
@@ -77,7 +77,6 @@ Gated nodes:
 - Several projects and repositories in one instance (P2-N026) [broken-down]
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
 - The break down offer and the planning step's repository (P2-N071) [broken-down]
-- The offer rule in this repository's pages and tools (P2-N112) [verifying]
 - The node a fired session is offered (P2-N113) [broken-down]
 - Report of a failed deploy after the service's own merge (P2-N080) [broken-down]
 
@@ -654,13 +653,10 @@ Documents: [plan](plans/orchestration-service.md).
     The service offers a planner the break down of a node whose `nextStep` says so, refuses an `execute` claim on it, and resolves a planning step's repository to the coordinating repository in `task_next`, `task_open` and the fire check.
     [plan](plans/p2-n071-break-down-and-repository.md)
     Note: C1 of P2-N071. Criteria 1 to 13 of docs/specs/p2-n071-break-down-and-repository.md, which refines the plan's own list against the service's source at e7a5db6. Starts by itself: writing to the service repository is no longer a reason to wait for the owner (D204, standing; RU-016 for the scope). Verified against the pull request's preview deployment (P2-N063), and its merge deploys. The specification's F9 and F10 say what the first write after this deployment does to the state file and why the pin window stays green. Criterion 12, exercised from the attached assistant session at the owner's word, 2026-12-01 ("verify #83 here"; D269: a criterion that needs a running deployment is verified from an attached assistant session until the service answers it). Recorded whichever way it falls (RU-019); it is met. - The preview. Preview deploy run 35 (run id 46722156310), a dispatch on majodali/project-orchestrator-service#83, passed at 2026-12-01T19:09Z. The preview's endpoint https://atdn9hupl2.execute-api.us-west-2.amazonaws.com answered `service_identity` with commit 508794ec7ab403143e0fdbac528acdab38e6c739, which is #83's merge commit (its head is fdd6a63), at 19:09:39Z before the calls and again at 19:10Z after them. No other verification overwrote the stack in between. - The fixture. majodali/orchestrator-preview was reset at commit 377af0a (D293): P1-N003 `specified` with `nextStep: "break down"`; P1-N004 `identified`, carrying majodali/project-orchestrator-service; P1-N005 `specified` with `nextStep: "execute"`; P1-N002 `identified`. In the preview the coordinating repository is majodali/orchestrator-preview, which stands where majodali/project-orchestrator stands in the criterion's words. - A node at `specified` with `nextStep: "break down"` is answered to a planner as `break down`: `task_next` for a planner answered P1-N002 plan, P1-N003 break down, P1-N004 plan. - It is refused to an implementer: `task_next` for an implementer answered P1-N005 execute only, and `task_open` of `execute` on P1-N003 answered "P1-N003 is specified and offers break down, not execute", with nothing committed (the fixture's head stayed 377af0a). - A node carrying the service repository is answered to a planner asking under the coordinating repository: `task_next` for a planner with repository majodali/orchestrator-preview answered P1-N004's plan step among its three; asked under majodali/project-orchestrator-service it answered no node. Not exercised here: a fire for such a step, since the preview has no fire settings; criterion 11's test covers `decideFires`.
-  - **The offer rule in this repository's pages and tools** (P2-N112, verifying)
+  - **The offer rule in this repository's pages and tools** (P2-N112, done 2026-12-01)
     This repository's process pages state the break down offer and the step's repository, its orchestrator script resolves a start's repository by the step, and its service pin carries the change.
     after P2-N111 · [plan](plans/p2-n071-break-down-and-repository.md) · 2 open decisions
     Note: C2 of P2-N071. Criteria 14 to 19 of docs/specs/p2-n071-break-down-and-repository.md. Waits for P2-N111 (C1) because criterion 19 pins project-orchestrator-service at C1's merge commit. The coordinating repository, so no repository of its own.
-    - check: **Verification of The offer rule in this repository's pages and tools** (P2-N126, specified)
-      P2-N112 is verified against its outcome.
-      [plan](plans/p2-n071-break-down-and-repository.md)
   - **The node a fired session is offered** (P2-N113, broken-down)
     A session the service fired learns from the service, not from the fire's text, the node and step it was fired for; and a fire whose session claimed another node is not counted a bare attempt against it.
     [plan](plans/p2-n113-fired-session-node.md), [spec](specs/p2-n113-fired-session-node.md) · 2 open decisions

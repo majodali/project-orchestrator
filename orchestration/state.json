@@ -4258,7 +4258,7 @@
       "kind": "work",
       "title": "The offer rule in this repository's pages and tools",
       "outcome": "This repository's process pages state the break down offer and the step's repository, its orchestrator script resolves a start's repository by the step, and its service pin carries the change.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N071",
       "repository": null,
       "after": [
@@ -4271,7 +4271,7 @@
         "plan": "docs/plans/p2-n071-break-down-and-repository.md",
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "C2 of P2-N071. Criteria 14 to 19 of docs/specs/p2-n071-break-down-and-repository.md. Waits for P2-N111 (C1) because criterion 19 pins project-orchestrator-service at C1's merge commit. The coordinating repository, so no repository of its own."
     },
     {
@@ -4279,7 +4279,7 @@
       "kind": "check",
       "title": "Verification of The offer rule in this repository's pages and tools",
       "outcome": "P2-N112 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N112",
       "repository": null,
       "after": [],
@@ -4290,7 +4290,7 @@
         "plan": "docs/plans/p2-n071-break-down-and-repository.md",
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -13910,7 +13910,7 @@
       "id": "T427",
       "node": "P2-N126",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuoFnjw3nAtbZ6pw11",
@@ -13919,11 +13919,11 @@
         "out": null
       },
       "opened": "2026-12-01T21:28:11Z",
-      "closed": null,
+      "closed": "2026-12-01T21:33:15Z",
       "base": "9387bf2b0d1d834ea312208013c8a9e62b650272",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N112, the offer rule in this repository's pages and tools, against its criteria and outcome.",
+      "summary": "All six criteria (14-19) met. Pages, planner pages, repositoryForStep with its test and the vocabulary rows are in place; pin e6138bb confirmed as PR #83's merge commit in a read-only clone. check, render (no diff), 248 tests, lint, format, sync_agents --check pass; PR #140's check run green.",
       "notes": null
     }
   ],
