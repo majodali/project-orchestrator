@@ -42,6 +42,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- The node panel beside the tree (P5-N017) [majodali/project-orchestrator-service] [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [specified]
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing]
@@ -49,14 +50,12 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The node panel beside the tree (P5-N026) [majodali/project-orchestrator-service] [specified] — T410
 - Verification of The answerer and the owner's words on a decision (P5-N016) [majodali/project-orchestrator-service] [specified] — T411
 
 ## In progress, children carry the work
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
-- The node panel beside the tree (P5-N017) [majodali/project-orchestrator-service] [verifying]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
@@ -97,6 +96,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of The node panel beside the tree (P5-N026) [majodali/project-orchestrator-service] [specified] — T410: Blocked. Two items of P5-N003's specification unmet: the panel's task rows omit each task's model (section "The node panel", item 3), and the panel's background fetch answers 303 to the sign-in page, not the 401 with no body the specification names for a /api call; viewNodePanel.test.ts pins the 303. Outcome, both measurements and the test met at aab3ded.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -164,7 +164,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   - **The node panel beside the tree** (P5-N017, verifying) [majodali/project-orchestrator-service]
     Selecting a node opens its detail beside the tree, in sections led by what the node needs from the owner, with its criteria in their own section and its note folded shut.
     Note: X1 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-    - check: **Verification of The node panel beside the tree** (P5-N026, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The node panel beside the tree** (P5-N026, specified, blocked: T410: Blocked. Two items of P5-N003's specification unmet: the panel's task rows omit each task's model (section "The node panel", item 3), and the panel's background fetch answers 303 to the sign-in page, not the 401 with no body the specification names for a /api call; viewNodePanel.test.ts pins the 303. Outcome, both measurements and the test met at aab3ded.) [majodali/project-orchestrator-service]
       P5-N017 is verified against its outcome.
   - **Statuses on the nodes in place of the lists** (P5-N019, specified) [majodali/project-orchestrator-service]
     The three lists are gone, every node row carries its status and a recently finished node its quasi-status, each ancestor carries a count per status, and a control moves the owner to the next node that needs them.

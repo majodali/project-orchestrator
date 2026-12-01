@@ -371,7 +371,10 @@
       "parent": "P5-N017",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T410: Blocked. Two items of P5-N003's specification unmet: the panel's task rows omit each task's model (section \"The node panel\", item 3), and the panel's background fetch answers 303 to the sign-in page, not the 401 with no body the specification names for a /api call; viewNodePanel.test.ts pins the 303. Outcome, both measurements and the test met at aab3ded."
+      },
       "start": "auto",
       "docs": {
         "plan": null,
@@ -13212,7 +13215,7 @@
       "id": "T410",
       "node": "P5-N026",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuEAiz73P9nqtgoYzd",
@@ -13221,11 +13224,11 @@
         "out": null
       },
       "opened": "2026-12-01T19:25:08Z",
-      "closed": null,
+      "closed": "2026-12-01T19:31:59Z",
       "base": "189ca29b2a29f7f13f24678f04a86bb5309f40ce",
-      "ref": null,
+      "ref": "aab3dedb374524de153a27a2b41c5a55d5f42790",
       "pr": null,
-      "summary": "Verify P5-N017 (The node panel beside the tree) against its outcome and criteria, at the pull request's head in majodali/project-orchestrator-service.",
+      "summary": "Blocked. Two items of P5-N003's specification unmet: the panel's task rows omit each task's model (section \"The node panel\", item 3), and the panel's background fetch answers 303 to the sign-in page, not the 401 with no body the specification names for a /api call; viewNodePanel.test.ts pins the 303. Outcome, both measurements and the test met at aab3ded.",
       "notes": null
     },
     {
