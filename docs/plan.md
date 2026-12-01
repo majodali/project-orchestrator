@@ -43,6 +43,7 @@ Gated nodes:
 - Watches for the attached assistant and a triager for general events (P5-N033) [planned] — T467
 - The journal bounded by calendar month (P2-N133) [majodali/project-orchestrator-service] [verifying] — T469
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459
+- Verification of The rule for a failed check after a merge (P2-N142) [specified] — T470
 
 ## In progress, children carry the work
 
@@ -728,6 +729,8 @@ Documents: [plan](plans/orchestration-service.md).
     How we work says what happens when a check fails after a merge the service made: the node stays done, a decision opens on it, the view marks it, and the owner's three options.
     after P2-N118
     Note: C3 of P2-N080. Its criteria are the four under "C3 — the process rule" in docs/specs/p2-n080-deploy-report.md. Work in this repository; docs/process/task-loop.md is at its 300-line bound and gains nothing unless a line is removed. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
+    - check: **Verification of The rule for a failed check after a merge** (P2-N142, specified)
+      P2-N120 is verified against its outcome.
 - **Bounded size of the service's answers** (P2-N081, done 2026-12-01)
   No answer of the service grows with the whole plan unless the caller asked for the whole plan, and a session's ordinary calls stay small as the plan grows.
   [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)

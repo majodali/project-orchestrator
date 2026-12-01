@@ -15364,6 +15364,26 @@
       "pr": null,
       "summary": "Rework: fix what the failed verification on P2-N133 (journal bounded by calendar month) names, on PR #95.",
       "notes": null
+    },
+    {
+      "id": "T470",
+      "node": "P2-N142",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqUGSDLw1XeHXJ3gTz",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T23:44:15Z",
+      "closed": null,
+      "base": "81a91dfee285b8b5791b0b75fae5605b2f33cae8",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N120, The rule for a failed check after a merge, against its criteria and outcome at the commit its execute task delivered.",
+      "notes": null
     }
   ],
   "decisions": [
