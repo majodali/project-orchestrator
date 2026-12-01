@@ -47,7 +47,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
-- The three ways a task is taken (P5-N009) [verifying]
 - Determination on W-001 sequence mode (P3-N016) [planned]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [planned]
 - Tasks started by the service through scheduled tasks (P2-N046) [verifying]
@@ -57,7 +56,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- The three ways a task is taken (P5-N009) [verifying] — T360
 
 ## In progress, children carry the work
 

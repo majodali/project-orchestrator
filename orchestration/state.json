@@ -11101,6 +11101,25 @@
       "pr": null,
       "summary": "Criterion 5 not met: the service repository's half is on majodali/project-orchestrator-service#78 (head a2b8c5a, CLAUDE.md 134->144, text correct) but no task records it — T348 and T356 both record #128 — so the service will not merge it, and that repository's main still carries the pre-2026-11-19 delegation text. Criteria 1, 2, 3, 4, 6 met; #128 CI green at eba2106.",
       "notes": null
+    },
+    {
+      "id": "T360",
+      "node": "P5-N009",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T04:13:37Z",
+      "closed": null,
+      "base": "19244c95c21c571ac6cd8efabcc5422db640301f",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: record majodali/project-orchestrator-service#78 (criterion 5's service-repo half) on a task, since no prior task recorded it.",
+      "notes": null
     }
   ],
   "decisions": [
