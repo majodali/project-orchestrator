@@ -18673,9 +18673,11 @@
         "fix it now as part of this node"
       ],
       "default": "leave it for its own task",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T425 at close.",
+      "chosen": "Neither as written: a small node of its own, added now, fixes the three test fixtures so this repository's type check passes again; it is not folded into P2-N112, which is done.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, accepting the session's recommendation, and the session closed the decision on their words.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks as recommended. Add the node.",
       "standing": false,
       "source": null
     }
