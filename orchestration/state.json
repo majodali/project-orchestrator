@@ -12928,7 +12928,7 @@
       "id": "T397",
       "node": "P2-N118",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": null,
@@ -12937,11 +12937,11 @@
         "out": null
       },
       "opened": "2026-12-01T18:59:35Z",
-      "closed": null,
+      "closed": "2026-12-01T19:27:12Z",
       "base": "328e6e2546326b4aff940efe7679c6023edb9ef3",
       "ref": null,
-      "pr": null,
-      "summary": "Implement the merge watch and its owner report per docs/specs/p2-n080-deploy-report.md C1: record a merge watch per service merge, poll post-merge checks, and open one owner decision on a failed check.",
+      "pr": "majodali/project-orchestrator-service#87",
+      "summary": "Implemented P2-N080 C1: a per-merge journal watch, closed passed/failed/none/unread by a check beside the fire check, opening one owner decision on failure or stale-unread. 19 of 20 criteria met; criterion 20 conflicts with criteria 2 and 4, which mandate behavior that changes four existing tests' asserted counts/shape (not weakened).",
       "notes": null
     },
     {
@@ -17540,6 +17540,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T407 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D310",
+      "node": "P2-N118",
+      "question": "Criteria 2 and 4 mandate a new per-merge journal commit and a new read round trip beside the fire check. That unavoidably changes the exact commit/round-trip counts three existing tests assert (test/loop.test.ts, test/loopFixes.test.ts, test/viewActionLatency.test.ts), and parseJournal's empty-journal shape in test/fireLedger.test.ts gained two new empty-array fields. Four existing tests changed (counts and shape updated; no assertion weakened), which criterion 20's literal text ('no existing test is changed beyond being added to') forbids without the plan naming it by name. Accept these four as a necessary, non-weakening consequence of criteria 2 and 4, or hold for a redesign that avoids touching them?",
+      "options": [
+        "A: accept the four updates as necessary and non-weakening; read criterion 20 as barring weakened tests, not any byte-diff",
+        "B: hold this node; require the implementation to avoid changing any of the four tests (e.g. find a way the new commit/round-trip does not alter their exact asserted counts), even if that means a different design for criteria 2 or 4"
+      ],
+      "default": "A: accept the four updates as necessary and non-weakening; read criterion 20 as barring weakened tests, not any byte-diff.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T397 at close.",
       "standing": false,
       "source": null
     }
