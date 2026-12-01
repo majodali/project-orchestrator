@@ -12149,6 +12149,25 @@
       "pr": null,
       "summary": "Verify P5-N008 against its criteria in C3 of docs/plans/p5-n005-attached-assistant.md, under D283 and D284, at pull request majodali/project-orchestrator-service#82's head.",
       "notes": null
+    },
+    {
+      "id": "T395",
+      "node": "P2-N104",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T18:58:08Z",
+      "closed": null,
+      "base": "215a9f7e2c1738214c2e6616d9d1ff9e9ebe0414",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: push a follow-up commit to PR #81 so GitHub's Checks workflow fires on the branch (D279), then confirm checks pass.",
+      "notes": null
     }
   ],
   "decisions": [
