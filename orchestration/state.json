@@ -15615,9 +15615,9 @@
         "Leave it, and have a node with a deployment criterion verified in an attached assistant session instead"
       ],
       "default": "Allow the preview endpoint's host in the project's settings. If nobody answers, the next reviewer run that meets a deployment criterion will close needs-judgment on this same refusal.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T372 at close.",
+      "chosen": "Neither as written. The preview's host is not added to the permission settings: the test of 2026-11-19 found the repository's permission rules are not applied in these sessions, and widening a session's permissions is what the check guards. The service is to answer what a reviewer needs from the preview in the verify claim's answer, as a later node; until then a node with a criterion that needs a running deployment is verified from an attached assistant session.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The answer is the session's recommendation, which the owner accepted; it is not one of the options as written.",
       "standing": false,
       "source": null
     },
