@@ -385,7 +385,7 @@
       "kind": "work",
       "title": "Statuses on the nodes in place of the lists",
       "outcome": "The three lists are gone, every node row carries its status and a recently finished node its quasi-status, each ancestor carries a count per status, and a control moves the owner to the next node that needs them.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -13335,6 +13335,26 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P5-N008 against its criteria after the rework that merged origin/main into the pull request so the Format check runs.",
+      "notes": null
+    },
+    {
+      "id": "T416",
+      "node": "P5-N019",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MutRbeBs2MwM9XVVjU",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T19:47:37Z",
+      "closed": null,
+      "base": "8ba9714abc9b948f71a63ad144bfb2dd6cea3bd2",
+      "ref": null,
+      "pr": null,
+      "summary": "X2: replace the three lists with per-node status, ancestor status counts, a quasi-status for recently finished nodes, and a control to jump to the next node needing the owner.",
       "notes": null
     }
   ],
