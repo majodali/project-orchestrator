@@ -12,6 +12,7 @@ Open decisions:
 
 - D333 on Watches for the attached assistant and a triager for general events (P5-N033): The node's outcome and the term watch say the service wakes the session that set it, but the documentation says every fire creates a new session and only a person continues an existing one. How does the node read? Default: Reword to a successor session: it is buildable now, and the owner's purpose - that the plan reaches the assistant without the owner writing first - is met by a fresh session that reads the watch from the service.
 - D340 on Verification of The service's answer to a fired session (P2-N132) [majodali/project-orchestrator-service]: Pull request majodali/project-orchestrator-service#92 has every one of criteria 1 to 14 met, but its `Browser checks` job is red. That job (P5-N031) reached main after this branch's base, exercises src/view/, and the merge commit 2f9cdf8 carries src/view/ and .github/workflows/checks.yml byte-identical to main's — #92 touches no file under src/view/. I ran all six browser checks locally on 2f9cdf8 itself and all six passed, with the environment's preinstalled Playwright 1.63.0 rather than the pinned 1.65.2, so the failure did not reproduce. I could not read the job's log: `gh api` and api.github.com are both refused for this repository in this session, so I do not name a cause. How should the red job be treated? Default: A: merge over it, the next verify task closing `closed`, since the red job's subject is main's own view code and all six checks pass locally on the merge commit.
+- D341 on An action answered by a fragment (P5-N021) [majodali/project-orchestrator-service]: The specification's section "The script is required" says a page served where no script runs "says so plainly rather than showing something half-rendered", but no node in P5-N003's path carries that notice. With X4 landed, a write submitted with scripts disabled now paints the raw JSON answer in the window, and the two browser checks were changed to assert only that the write commits. Accept that as is, or give the notice a node? Default: Accept as is: no node now, the view requires its script (D223)
 
 Gated nodes:
 
@@ -30,13 +31,14 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- A pull request's check state in the node panel (P5-N036) [majodali/project-orchestrator-service] [specified]
+- The marks for what needs the owner kept current without a reload (P5-N037) [majodali/project-orchestrator-service] [specified]
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - Watches for the attached assistant and a triager for general events (P5-N033) [planned]
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
-- Verification of An action answered by a fragment (P5-N038) [majodali/project-orchestrator-service] [specified] — T456
 - The browser checks' test derived from the folder (P5-N039) [majodali/project-orchestrator-service] [executing] — T458
 - Verification of The journal bounded by calendar month (P2-N139) [majodali/project-orchestrator-service] [specified] — T457
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459
@@ -46,7 +48,6 @@ Gated nodes:
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
-- An action answered by a fragment (P5-N021) [majodali/project-orchestrator-service] [verifying]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -69,8 +70,6 @@ Gated nodes:
 ## Waiting on a dependency
 
 - The view's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
-- A pull request's check state in the node panel (P5-N036) [majodali/project-orchestrator-service] [specified] — after An action answered by a fragment (P5-N021) [majodali/project-orchestrator-service]
-- The marks for what needs the owner kept current without a reload (P5-N037) [majodali/project-orchestrator-service] [specified] — after An action answered by a fragment (P5-N021) [majodali/project-orchestrator-service]
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
 - The order of work read from the edges (P3-N029) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service], This project's nodes in the outcome-and-edge form (P3-N008)
@@ -166,12 +165,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The page fetches the skeleton rather than a whole page when the plan changes, and the folds and the unfold mode survive a reload.
     after P5-N019
     Note: X3 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-  - **An action answered by a fragment** (P5-N021, verifying) [majodali/project-orchestrator-service]
+  - **An action answered by a fragment** (P5-N021, done 2026-12-01) [majodali/project-orchestrator-service]
     Answering a decision or taking a node action replaces the changed node's panel and the changed counts in place, with no whole page served.
-    after P5-N020
+    after P5-N020 · 1 open decision
     Note: X4 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. The owner's answer to D227, given after the specification: the view keeps a way to answer a decision as a fallback, "perhaps in a separate page or panel", since most decisions are answered in an assistant session. So the answer form is not the tree row's business; this change says where the fallback sits and keeps the process steps (approve a start, lift a hold, accept a review) on the node. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-    - check: **Verification of An action answered by a fragment** (P5-N038, specified) [majodali/project-orchestrator-service]
-      P5-N021 is verified against its outcome.
   - **The view's reads served without a read of GitHub** (P5-N022, specified) [majodali/project-orchestrator-service]
     No read the browser causes reaches GitHub: the view's answers come from state the service holds and refreshes when the plan changes.
     after P2-N025
