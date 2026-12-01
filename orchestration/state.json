@@ -833,10 +833,7 @@
       "parent": "P5-N010",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T431: Criteria 1, 2 met at #89 head 226eba2; build, 547 tests, lint, format reproduced, five checks green. Criterion 4 half met: no cost-window test. Criterion 3 not met: the canonical hook still measures every task from 2026-11-16. Criterion 5 not met: no 0-record with method and conclusion (D314). Criterion 6 not met: pin is e6138bb, no check recorded."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -14122,7 +14119,7 @@
       "id": "T433",
       "node": "P5-N010",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsXwjdbc74t8dg4zBe",
@@ -14131,11 +14128,11 @@
         "out": null
       },
       "opened": "2026-12-01T22:03:42Z",
-      "closed": null,
+      "closed": "2026-12-01T22:04:39Z",
       "base": "90396e12f88ed493eaf39b0c4adf5f6dca0d33c8",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: record C5 criterion 5's 0-count measurement (D314) and criterion 6's npm run check result on PR #89, keeping criteria 3 and the pin bump deferred per D312/D240.",
+      "ref": "226eba248e1e04018fb02107acb431ef7d954d39",
+      "pr": "majodali/project-orchestrator-service#89",
+      "summary": "Recorded C5 criterion 5's 0-count (0 of 417 real tasks carry `taken`) and criterion 6's npm run check (0 violations, 4 unchanged warnings), both with method and conclusion, per D314/D284. Criteria 1,2,4(partial),5,6-check now met; criterion 3, 4's cost-window case, and the pin bump stay deferred to the post-deploy round per D312/D240. No code changed; build/test/lint/format reproduced green.",
       "notes": null
     }
   ],
