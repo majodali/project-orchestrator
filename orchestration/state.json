@@ -4413,7 +4413,7 @@
       "kind": "work",
       "title": "This repository's type check passing after the pin move",
       "outcome": "`npm run typecheck` passes in this repository, and a pull request that breaks it fails a check.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N071",
       "repository": null,
       "after": [],
@@ -4424,7 +4424,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "Added at the owner's instruction, 2026-12-01 (D319, raised by T425 on P2-N112 and answered as the delegating session recommended: a small node now). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository.\n\nWhy. P2-N112 moved this repository's pin of the service to the schema that carries `nextStep` on a node and `session` on a task. `npm run typecheck` then fails in test/plan-watch.test.ts, test/rework-cost.test.ts and test/session-brief.test.ts, whose hand-built fixtures predate those fields; T425 reproduced the failure with its own changes removed. The type check is not one of this repository's pull-request checks, which is how it slipped, and a failing type check hides the next real error.\n\nCriteria.\n1. `npm run typecheck` passes on the pull request and on main after it merges.\n2. The three fixtures carry the fields by a shared helper or a parsed default and not by the same literal repeated, so the next field added to the schema does not break them again; the pull request says which and why.\n3. The type check runs as one of this repository's pull-request checks, and the pull request shows it failing on a commit with a type error and passing once fixed. Making it a required check is the owner's action, asked at close, and only after every open pull request carries the job.\n4. No test's assertions change; `npm run check`, `npm test`, `npm run lint` and `npm run format` pass."
     },
     {
@@ -4432,7 +4432,7 @@
       "kind": "check",
       "title": "Verification of This repository's type check passing after the pin move",
       "outcome": "P2-N130 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N130",
       "repository": null,
       "after": [],
@@ -4443,7 +4443,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -14370,7 +14370,7 @@
       "id": "T441",
       "node": "P2-N131",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsJZamXfyxaN8NU4gN",
@@ -14379,11 +14379,11 @@
         "out": null
       },
       "opened": "2026-12-01T22:18:28Z",
-      "closed": null,
+      "closed": "2026-12-01T22:23:24Z",
       "base": "e51582b93c23bef4113b652172cca52d4fafd125",
-      "ref": null,
+      "ref": "7095785bdf6abe87b549535b41ed3e1a2a38352c",
       "pr": null,
-      "summary": "Verify P2-N130, this repository's type check passing after the pin move, against its criteria and outcome.",
+      "summary": "All four criteria met. At PR #143 head 7095785: typecheck, test (248, unchanged from base), lint, format, check pass; merged with main, typecheck passes. Type check runs in checks.yml; fd48575's run failed at that step, 7095785's passed. Only fixture defaults added in shared helpers; no assertion nor service-owned file changed.",
       "notes": null
     },
     {
