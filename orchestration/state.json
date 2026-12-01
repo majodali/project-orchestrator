@@ -367,7 +367,7 @@
       "kind": "work",
       "title": "The place each owner decision is answered",
       "outcome": "The process pages and the three role pages say, action by action, what the owner answers in an attached assistant session and what they do in the view, and what a session raising an ask does differently.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N005",
       "repository": null,
       "after": [],
@@ -379,6 +379,24 @@
       },
       "done": null,
       "note": "C1 of the specification, the thin slice: one page, one rule, no code. Its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C1. The place each owner decision is answered\". Carries D227 (the view keeps the answer form as the fallback, on a page or panel of its own) and D233 (how a decision is put to the owner is this node's; how often one is asked stays with P2-N051 and fault F1 of P5-N003, D209). Also writes the docs/vocabulary.md row for \"attached assistant\", ratified by D231."
+    },
+    {
+      "id": "P5-N012",
+      "kind": "check",
+      "title": "Verification of The place each owner decision is answered",
+      "outcome": "P5-N006 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N006",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p5-n005-attached-assistant.md",
+        "spec": "docs/specs/p5-n005-attached-assistant.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N007",
@@ -10516,7 +10534,7 @@
       "id": "T337",
       "node": "P5-N006",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -10524,11 +10542,11 @@
         "out": null
       },
       "opened": "2026-12-01T02:51:19Z",
-      "closed": null,
+      "closed": "2026-12-01T03:06:09Z",
       "base": "ea767e791d979c3955f29c8819bdfa470d8dbbd9",
-      "ref": null,
-      "pr": null,
-      "summary": "Add the rule saying, action by action, what the owner answers in an attached assistant session vs. the view, and what a session raising an ask does differently; update process/role pages and the vocabulary row for \"attached assistant\".",
+      "ref": "f83d5f35d6f80efa57367e5c3c02c0b058531708",
+      "pr": "majodali/project-orchestrator#124",
+      "summary": "docs/process/how-we-work.md's \"The owner's decisions\" splits decisions (attached assistant session, `decision_close`, view as fallback on P5-N003's node panel) from starts/holds/reviews (view). The three role pages state the default's meaning and verbatim recording. docs/vocabulary.md ratifies \"attached assistant\" (D231); struck way A/B/C moved to retired terms.",
       "notes": null
     },
     {
