@@ -48,6 +48,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of The open decisions on demand (P5-N013) [majodali/project-orchestrator-service] [specified] — T351
 - The three ways a task is taken (P5-N009) [executing] — T348
 - The W-008 amendment proposal (P5-N011) [executing] — T347
 - Determination on W-001 sequence mode (P3-N016) [identified] — T349
@@ -163,6 +164,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A session can read every open decision in one call, with the node, the task and session that raised it, the options and the default, without reading the state file.
     after P5-N006 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md) · 1 open decision
     Note: C2 of the specification; its five criteria are in docs/specs/p5-n005-attached-assistant.md, section "C2. The open decisions on demand". Closes the second of the two gaps the plan names: the attached assistant has no call that answers the open decisions, and reading the state file costs 811,231 bytes at commit e13e335. Writes majodali/project-orchestrator-service, which RU-016 puts permanently in this project's approved scope; starts by itself, because D204 removed writing to the service repository as a reason to wait for approval.
+    - check: **Verification of The open decisions on demand** (P5-N013, specified) [majodali/project-orchestrator-service]
+      P5-N007 is verified against its outcome.
+      [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
   - **The answerer and the owner's words on a decision** (P5-N008, specified) [majodali/project-orchestrator-service]
     A decision records who answered it and, when a session closed it on the owner's words, those words as given, and the view shows both.
     after P5-N007 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)

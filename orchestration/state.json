@@ -10852,6 +10852,25 @@
       "pr": null,
       "summary": "Verify P2-N046, Tasks started by the service through scheduled tasks, against its outcome and the criteria of its children.",
       "notes": null
+    },
+    {
+      "id": "T351",
+      "node": "P5-N013",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T03:34:16Z",
+      "closed": null,
+      "base": "fe410493da0565852f848a682ba3f199fe462e89",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N007 (The open decisions on demand) against its criteria and outcome, at the pull request's head, and record the verdict at task_close.",
+      "notes": null
     }
   ],
   "decisions": [
