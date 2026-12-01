@@ -467,7 +467,7 @@
       "kind": "work",
       "title": "The session on the task",
       "outcome": "A task records the session that ran it, and the panel and the task page show it, linked when it names a Claude session.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -477,7 +477,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "X7 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in \"The path\" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. It changes the task record's schema, so this repository's pin of the service must learn the field afterwards (P2-N042, kept by D208 to wait on this change); D241 adds a later node that constrains the session name a caller passes. Entered by the attached assistant session at the owner's word, 2026-12-01 (\"Break them down\"), from the specification; the criteria are the specification's and are not restated here."
     },
     {
@@ -485,7 +485,7 @@
       "kind": "check",
       "title": "Verification of The session on the task",
       "outcome": "P5-N024 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N024",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -495,7 +495,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -12669,7 +12669,7 @@
       "id": "T405",
       "node": "P5-N025",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -12677,11 +12677,11 @@
         "out": null
       },
       "opened": "2026-12-01T19:14:59Z",
-      "closed": null,
+      "closed": "2026-12-01T19:19:51Z",
       "base": "68b52eb9aacaee4607a8bbc7b06a7e423f3629eb",
-      "ref": null,
+      "ref": "9f5ea7b312c92c006e0df22bc775b2aadd965824",
       "pr": null,
-      "summary": "Verify P5-N024 (The session on the task) against its outcome and criteria: read the node's plan, its execute task's pull request at head, and judge each criterion.",
+      "summary": "Verified at 9f5ea7b: the task record carries session, set at task_open and untouched at close; the task page and the node page's tasks table link it. Five tests added, 509 pass, build and lint clean in a read-only clone. Journal projection: 262 of 285 task_open sessions (92%) would link.",
       "notes": null
     },
     {
@@ -16946,6 +16946,38 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T404 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D304",
+      "node": "P5-N024",
+      "question": "Should the session link also recognise a Claude session id written without the `session_` prefix? 3 of 285 task_open records in orchestration/journal.jsonl carry the form `cloud-session-<id>-implementer`; the shipped pattern matches only `session_…`, so those render as plain text.",
+      "options": [
+        "Extend the pattern now, in a follow-up node",
+        "Leave it to D241's node, which constrains the session name a caller passes",
+        "Accept plain text for that form permanently"
+      ],
+      "default": "Leave it to D241's node, which constrains the session name a caller passes.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T405 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D305",
+      "node": "P5-N024",
+      "question": "Who carries the session into X1's node panel? P5-N024's outcome names the panel, and the target-form spec's panel section 3 names the session on each task, but T399 (P5-N017, executing) is based on 64fcfa1, which predates this field, so the panel may ship without it.",
+      "options": [
+        "P5-N017's verification requires the session in its tasks section",
+        "A new node after P5-N017 adds it",
+        "Tell T399's session now, while it is open"
+      ],
+      "default": "P5-N017's verification requires the session in its tasks section, since the spec's panel section already names X7.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T405 at close.",
       "standing": false,
       "source": null
     }

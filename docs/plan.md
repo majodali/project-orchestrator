@@ -19,6 +19,8 @@ Open decisions:
 - D301 on Determination on W-001 sequence mode (P3-N016): D277 ratified the hand-checked IR as meeting criterion 11. The rework (T391) withdrew that hand check, finding it tested no CK rule, and met criterion 11 with a real `mtool ir check` run instead, which this verification reproduced. The determination record declares D277's basis superseded in its own text rather than through a decision. Treat D277 as superseded by the stronger basis, or record a replacement decision? Default: Treat D277 as superseded: the tool run exceeds what D277 ratified and the record names the withdrawal
 - D302 on Verification of The step's repository and the break down offer in the loop (P2-N114) [majodali/project-orchestrator-service]: Criterion 12 (end to end against the pull request's preview) was not exercised in this verify task: the session's permission classifier refused the HTTPS call to the preview endpoint, word for word "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Unauthorized Access].", and this run's standing instruction is not to retry it or reach it another way. P2-N111's note records criterion 12 exercised and met at 2026-12-01T19:09Z from the attached assistant session under D269, naming the endpoint, the commit 508794ec (which I confirmed independently is #83's merge commit, refs/pull/83/merge) and each half of the criterion. Does that record stand as criterion 12's evidence for this verification? Default: A: accept the note's 19:09Z record as criterion 12's evidence, so the next verify task on P2-N114 closes it `closed` on criteria 1 to 13
 - D303 on Verification of The step's repository and the break down offer in the loop (P2-N114) [majodali/project-orchestrator-service]: The fire that started this task named "repository majodali/project-orchestrator-service, commit e38f3d91491784bb4443a78d18b4ebeb99f241cb". That commit is not in majodali/project-orchestrator-service; it is the state commit in majodali/project-orchestrator that closed D292. `fireText` (src/fire/run.ts:73) puts the step's repository and the coordinating repository's state SHA in one sentence, so the sentence reads as if the commit were in the named repository, and a session acting on it looks for a commit that does not exist there. This is pre-existing, not introduced by #83, and does not change the verdict. What should happen to it? Default: A: record it on P2-N113, which plans what a fired session is told, and change nothing now
+- D304 on The session on the task (P5-N024) [majodali/project-orchestrator-service]: Should the session link also recognise a Claude session id written without the `session_` prefix? 3 of 285 task_open records in orchestration/journal.jsonl carry the form `cloud-session-<id>-implementer`; the shipped pattern matches only `session_…`, so those render as plain text. Default: Leave it to D241's node, which constrains the session name a caller passes.
+- D305 on The session on the task (P5-N024) [majodali/project-orchestrator-service]: Who carries the session into X1's node panel? P5-N024's outcome names the panel, and the target-form spec's panel section 3 names the session on each task, but T399 (P5-N017, executing) is based on 64fcfa1, which predates this field, so the panel may ship without it. Default: P5-N017's verification requires the session in its tasks section, since the spec's panel section already names X7.
 
 Gated nodes:
 
@@ -42,7 +44,6 @@ Gated nodes:
 ## In flight
 
 - The node panel beside the tree (P5-N017) [majodali/project-orchestrator-service] [executing] — T399
-- Verification of The session on the task (P5-N025) [majodali/project-orchestrator-service] [specified] — T405
 - Verification of Sequence mode (P3-N032) [specified] — T407
 - The node a fired session is offered (P2-N113) [broken-down] — T393
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing] — T397
@@ -52,7 +53,6 @@ Gated nodes:
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
-- The session on the task (P5-N024) [majodali/project-orchestrator-service] [verifying]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -182,11 +182,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Selecting a node highlights what it requires and what requires it in two colours, transitive ones lighter.
     after P5-N017
     Note: X6 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-  - **The session on the task** (P5-N024, verifying) [majodali/project-orchestrator-service]
+  - **The session on the task** (P5-N024, done 2026-12-01) [majodali/project-orchestrator-service]
     A task records the session that ran it, and the panel and the task page show it, linked when it names a Claude session.
+    2 open decisions
     Note: X7 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. It changes the task record's schema, so this repository's pin of the service must learn the field afterwards (P2-N042, kept by D208 to wait on this change); D241 adds a later node that constrains the session name a caller passes. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-    - check: **Verification of The session on the task** (P5-N025, specified) [majodali/project-orchestrator-service]
-      P5-N024 is verified against its outcome.
 - **The attached assistant's part in the process** (P5-N005, broken-down)
   The process pages say what an assistant session attached to a project decides with the owner, what it reports, and how it gets work done, and an amendment to the methodology's reporting rule is ready for the owner to carry.
   [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
