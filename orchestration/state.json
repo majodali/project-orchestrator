@@ -389,10 +389,7 @@
       "parent": "P5-N006",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T341: Criterion 3: how-we-work.md says the assistant \"takes the answer and closes with decision_close\", not that the close carries the owner's words. Criterion 6: before/after line counts recorded for 4 of 9 touched pages; the three plugin/agents mirrors, docs/vocabulary.md (127→142) and docs/archive/vocabulary-retired.md (61→66) missing. All within bounds. 1, 2, 4, 5 met."
-      },
+      "hold": null,
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p5-n005-attached-assistant.md",
@@ -10650,7 +10647,7 @@
       "id": "T342",
       "node": "P5-N006",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -10658,11 +10655,11 @@
         "out": null
       },
       "opened": "2026-12-01T03:11:42Z",
-      "closed": null,
+      "closed": "2026-12-01T03:15:30Z",
       "base": "66734bfc490b9ce8314c73bd46f35333f6cc9e80",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework after T341: fix how-we-work.md criterion 3 wording (close carries the owner's words) and record the missing wc -l counts for criterion 6.",
+      "ref": "f78c3c89199a57b6ff45f084658baa5d58839c2b",
+      "pr": "majodali/project-orchestrator#124",
+      "summary": "Rework after T341: how-we-work.md's \"Decisions\" bullet now says the close carries the owner's words (criterion 3). Added the missing wc -l before/after for the 5 remaining touched pages, all inside bound (criterion 6). npm run check/format/lint/test and sync_agents --check pass.",
       "notes": null
     },
     {
