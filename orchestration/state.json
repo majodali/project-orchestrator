@@ -486,7 +486,7 @@
       "kind": "work",
       "title": "The selected node's dependencies in the tree",
       "outcome": "Selecting a node highlights what it requires and what requires it in two colours, transitive ones lighter.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -498,7 +498,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "X6 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in \"The path\" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 (\"Break them down\"), from the specification; the criteria are the specification's and are not restated here."
     },
     {
@@ -506,7 +506,7 @@
       "kind": "check",
       "title": "Verification of The selected node's dependencies in the tree",
       "outcome": "P5-N023 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N023",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -516,7 +516,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -13556,7 +13556,7 @@
       "id": "T423",
       "node": "P5-N027",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MufjrR93HSoo3pDpKJ",
@@ -13565,11 +13565,11 @@
         "out": null
       },
       "opened": "2026-12-01T20:19:34Z",
-      "closed": null,
+      "closed": "2026-12-01T20:25:11Z",
       "base": "a33763fba792b689a8de3a7f2c3eef0c308f63d3",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N023 (the selected node's dependencies in the tree) against its criteria, after the rework that followed T419's failed verification over the missing test.",
+      "ref": "da15ee7d97f7d23f06f23eb4df5ef94effdd43cc",
+      "pr": "majodali/project-orchestrator-service#88",
+      "summary": "Every criterion met at #88's head da15ee7. Two colours with lighter transitive tints; edges read `after`, C2 provision recorded. The rework's browser check passes (10 of 10) and fails when the highlighting is removed, closing T419's gap; npm test 541 pass, build, lint, format, CI all green. Branch and scope clean.",
       "notes": null
     },
     {
@@ -17987,6 +17987,38 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T420 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D315",
+      "node": "P5-N023",
+      "question": "The test that fails when the dependency highlighting is absent is src/view/preview/dependencyHighlightCheck.ts, a hand-run Playwright script that CI does not run, following the precedent of selfUpdateCheck.ts (P2-N037) and ownerActionsCheck.ts (P5-N002). The criterion asks for a test, not a CI test, so it is met. Should a node be opened to run the three hand-run browser checks in CI, so a DOM regression is caught without a person remembering to run them?",
+      "options": [
+        "Open a node under P5-N003 to run the three browser checks in CI",
+        "Record it on docs/open-risks.md instead",
+        "Leave it: the hand-run pattern stands"
+      ],
+      "default": "Leave it: the hand-run pattern stands, as it did for P2-N037 and P5-N002. I opened no node and recorded no risk.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T423 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D316",
+      "node": "P5-N023",
+      "question": "The fire that started this task named \"repository majodali/project-orchestrator-service, commit e8a89be7e43b5b6974208d256a5156df269212cb\". No object of that id exists in that repository; #88's head is da15ee7, which is T421's recorded ref. D303 on P2-N114 records the same mismatch. Which commit does a fire's payload mean to name?",
+      "options": [
+        "The pull request's head at the fire, and the mismatch is a defect to chase",
+        "The coordinating repository's state-file commit, and the payload's wording is wrong",
+        "Nothing binding: the reviewer verifies the node's pull request at its head"
+      ],
+      "default": "Nothing binding: I verified #88 at its head da15ee7, the commit T421 recorded, and ignored the payload's commit.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T423 at close.",
       "standing": false,
       "source": null
     }

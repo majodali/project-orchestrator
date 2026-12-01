@@ -30,6 +30,8 @@ Open decisions:
 - D312 on The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service]: Criterion 3 (the cost hook measures a task taken "assistant" from its claim, D229) requires changing plugin/scripts/lib/task-cost.ts and plugin/scripts/task_cost_hook.ts, whose canonical source is in majodali/project-orchestrator (RU-012), not this node's claimed repository, and it can only be verified once this change is deployed. Who carries it, and when? Default: A second execute task on this node, in majodali/project-orchestrator, bundled with the post-deploy round that also does criteria 5 and 6
 - D313 on The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service]: Fire: too many bare attempts: P2-N122 execute has been fired twice since its last close with no task opened. Default: acknowledge
 - D314 on Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service]: D284 settled the same shape on the sibling C3 (P5-N008): a measurement over a population the deploy has not created yet is met by the record of 0 at the gate, with the real count taken on the post-deploy round. Does that reading carry to C5's criterion 5 (the share carrying a way, and the median tokens by way, over tasks opened after the deploy)? T418 recorded no number, method or conclusion at all, so criterion 5 is unmet either way; the question is what the rework must record. Default: It carries: the rework records 0 with the method and the conclusion at the gate, and the real share and medians are taken on the post-deploy round, which is what D284 chose for the sibling and what RU-019 asks of a measurement record
+- D315 on The selected node's dependencies in the tree (P5-N023) [majodali/project-orchestrator-service]: The test that fails when the dependency highlighting is absent is src/view/preview/dependencyHighlightCheck.ts, a hand-run Playwright script that CI does not run, following the precedent of selfUpdateCheck.ts (P2-N037) and ownerActionsCheck.ts (P5-N002). The criterion asks for a test, not a CI test, so it is met. Should a node be opened to run the three hand-run browser checks in CI, so a DOM regression is caught without a person remembering to run them? Default: Leave it: the hand-run pattern stands, as it did for P2-N037 and P5-N002. I opened no node and recorded no risk.
+- D316 on The selected node's dependencies in the tree (P5-N023) [majodali/project-orchestrator-service]: The fire that started this task named "repository majodali/project-orchestrator-service, commit e8a89be7e43b5b6974208d256a5156df269212cb". No object of that id exists in that repository; #88's head is da15ee7, which is T421's recorded ref. D303 on P2-N114 records the same mismatch. Which commit does a fire's payload mean to name? Default: Nothing binding: I verified #88 at its head da15ee7, the commit T421 recorded, and ignored the payload's commit.
 
 Gated nodes:
 
@@ -54,13 +56,11 @@ Gated nodes:
 ## In flight
 
 - Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service] [verifying] — T424
-- Verification of The selected node's dependencies in the tree (P5-N027) [majodali/project-orchestrator-service] [specified] — T423
 
 ## In progress, children carry the work
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
-- The selected node's dependencies in the tree (P5-N023) [majodali/project-orchestrator-service] [verifying]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -184,12 +184,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     No read the browser causes reaches GitHub: the view's answers come from state the service holds and refreshes when the plan changes.
     after P2-N025
     Note: X5 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. It waits on P2-N025, whose part C3 (a version marker served from storage) is its service side and whose order D245 and D262 set: C3 early, then GitHub's notifications. The owner, 2026-12-01: polling "is a bad architecture, so we should plan to change it sooner rather than later"; one open tab's cost is accepted meanwhile. When P2-N025 is broken down, this node waits on that child instead of the whole of P2-N025, which is a change for the owner to make or approve. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-  - **The selected node's dependencies in the tree** (P5-N023, verifying) [majodali/project-orchestrator-service]
+  - **The selected node's dependencies in the tree** (P5-N023, done 2026-12-01) [majodali/project-orchestrator-service]
     Selecting a node highlights what it requires and what requires it in two colours, transitive ones lighter.
-    after P5-N017
+    after P5-N017 · 2 open decisions
     Note: X6 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-    - check: **Verification of The selected node's dependencies in the tree** (P5-N027, specified) [majodali/project-orchestrator-service]
-      P5-N023 is verified against its outcome.
   - **The session on the task** (P5-N024, done 2026-12-01) [majodali/project-orchestrator-service]
     A task records the session that ran it, and the panel and the task page show it, linked when it names a Claude session.
     2 open decisions

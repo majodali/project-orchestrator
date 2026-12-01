@@ -29,7 +29,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N020 [specified] The tree served as data, with folds kept
     - P5-N021 [specified] An action answered by a fragment
     - P5-N022 [specified] The view's reads served without a read of GitHub
-    - P5-N023 [verifying] The selected node's dependencies in the tree
+    - P5-N023 [done] The selected node's dependencies in the tree
     - P5-N024 [done] The session on the task
   - P5-N005 [broken-down] The attached assistant's part in the process — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N006 [done] The place each owner decision is answered — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
