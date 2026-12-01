@@ -833,7 +833,10 @@
       "parent": "P5-N010",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T434: Criteria 1, 2, 5 met at #89 head 226eba2; build, lint, format, 547 tests reproduced, five checks green. Criterion 3 not met: task-cost.ts still measures every task from 2026-11-16, names no taken. Criterion 4 not met: no cost-window test. Criterion 6 not met: pin still e6138bb, which lacks taken. All three need D312's task in majodali/project-orchestrator (T408's precedent)."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -14180,7 +14183,7 @@
       "id": "T434",
       "node": "P5-N028",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtbTrHcXippFRwdXm9",
@@ -14189,11 +14192,11 @@
         "out": null
       },
       "opened": "2026-12-01T22:05:24Z",
-      "closed": null,
+      "closed": "2026-12-01T22:11:00Z",
       "base": "b324119345fd774051a8f5906da1d3d9b4e9c0a8",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N010 \"The way a task was taken on its record\" against its criteria and outcome, third round, after the rework that follows T431's blocked close.",
+      "summary": "Criteria 1, 2, 5 met at #89 head 226eba2; build, lint, format, 547 tests reproduced, five checks green. Criterion 3 not met: task-cost.ts still measures every task from 2026-11-16, names no taken. Criterion 4 not met: no cost-window test. Criterion 6 not met: pin still e6138bb, which lacks taken. All three need D312's task in majodali/project-orchestrator (T408's precedent).",
       "notes": null
     },
     {
