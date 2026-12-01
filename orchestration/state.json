@@ -753,7 +753,10 @@
       "parent": "P5-N010",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T420: Criteria 1, 2 met at #89 head 226eba2: taken on the record, written only at task_open; the fired/fired-session default and the refusal; five checks green, build, lint, format, 547 tests reproduced. Criterion 4 half met, no cost-window test. Criteria 3, 5, 6 not met: hook still measures every task from 2026-11-16, no measurement recorded, pin still cc4b592."
+      },
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p5-n005-attached-assistant.md",
@@ -13484,7 +13487,7 @@
       "id": "T420",
       "node": "P5-N028",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuArJ1yCqQEQJnwZ9m",
@@ -13493,11 +13496,11 @@
         "out": null
       },
       "opened": "2026-12-01T20:08:18Z",
-      "closed": null,
+      "closed": "2026-12-01T20:14:14Z",
       "base": "e9426a6d5326bd915db7ad71accc2469b3e4c689",
-      "ref": null,
+      "ref": "226eba248e1e04018fb02107acb431ef7d954d39",
       "pr": null,
-      "summary": "Verify P5-N010 (the way a task was taken on its record) against its criteria and outcome, at the pull request's head in majodali/project-orchestrator-service.",
+      "summary": "Criteria 1, 2 met at #89 head 226eba2: taken on the record, written only at task_open; the fired/fired-session default and the refusal; five checks green, build, lint, format, 547 tests reproduced. Criterion 4 half met, no cost-window test. Criteria 3, 5, 6 not met: hook still measures every task from 2026-11-16, no measurement recorded, pin still cc4b592.",
       "notes": null
     },
     {
@@ -17919,6 +17922,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D314",
+      "node": "P5-N028",
+      "question": "D284 settled the same shape on the sibling C3 (P5-N008): a measurement over a population the deploy has not created yet is met by the record of 0 at the gate, with the real count taken on the post-deploy round. Does that reading carry to C5's criterion 5 (the share carrying a way, and the median tokens by way, over tasks opened after the deploy)? T418 recorded no number, method or conclusion at all, so criterion 5 is unmet either way; the question is what the rework must record.",
+      "options": [
+        "It carries: the rework records 0 with the method and the conclusion at the gate, and the real share and medians are taken on the post-deploy round that also carries criteria 3 and 6",
+        "It does not carry: criterion 5 is held until tasks opened after the deploy exist, so P5-N010 cannot close until then",
+        "Strike criterion 5 from C5's gate and raise the measurement as its own node after the deploy"
+      ],
+      "default": "It carries: the rework records 0 with the method and the conclusion at the gate, and the real share and medians are taken on the post-deploy round, which is what D284 chose for the sibling and what RU-019 asks of a measurement record",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T420 at close.",
       "standing": false,
       "source": null
     }

@@ -29,6 +29,7 @@ Open decisions:
 - D311 on Bounded size of the service's answers (P2-N081): D266 ratified a reading of criterion 14 (plan_read with detail: true never carries a note, so only `node` can show a long note in full) and said criterion 14's wording would be corrected in the specification "when C2 next edits it". C2 (P2-N104) did all its work in majodali/project-orchestrator-service and never touched docs/specs/p2-n081-bounded-answers.md, so criterion 14 still reads "a test shows a long note answered in full through both" at main, which contradicts the ratified reading. Correct the wording, or leave it? Default: A: leave it. D266 is on the node and records the ratified reading; the specification is a closed record once P2-N081 is done, and no rework follows from this verdict.
 - D312 on The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service]: Criterion 3 (the cost hook measures a task taken "assistant" from its claim, D229) requires changing plugin/scripts/lib/task-cost.ts and plugin/scripts/task_cost_hook.ts, whose canonical source is in majodali/project-orchestrator (RU-012), not this node's claimed repository, and it can only be verified once this change is deployed. Who carries it, and when? Default: A second execute task on this node, in majodali/project-orchestrator, bundled with the post-deploy round that also does criteria 5 and 6
 - D313 on The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service]: Fire: too many bare attempts: P2-N122 execute has been fired twice since its last close with no task opened. Default: acknowledge
+- D314 on Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service]: D284 settled the same shape on the sibling C3 (P5-N008): a measurement over a population the deploy has not created yet is met by the record of 0 at the gate, with the real count taken on the post-deploy round. Does that reading carry to C5's criterion 5 (the share carrying a way, and the median tokens by way, over tasks opened after the deploy)? T418 recorded no number, method or conclusion at all, so criterion 5 is unmet either way; the question is what the rework must record. Default: It carries: the rework records 0 with the method and the conclusion at the gate, and the real share and medians are taken on the post-deploy round, which is what D284 chose for the sibling and what RU-019 asks of a measurement record
 
 Gated nodes:
 
@@ -44,6 +45,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [specified]
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing]
@@ -53,7 +55,6 @@ Gated nodes:
 
 - Verification of Statuses on the nodes in place of the lists (P5-N029) [majodali/project-orchestrator-service] [specified] — T422
 - The selected node's dependencies in the tree (P5-N023) [majodali/project-orchestrator-service] [verifying] — T421
-- Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service] [specified] — T420
 
 ## In progress, children carry the work
 
@@ -61,7 +62,6 @@ Gated nodes:
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service] [verifying]
 - The attached assistant's part in the process (P5-N005) [broken-down]
-- The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -98,6 +98,7 @@ Gated nodes:
 ## Blocked
 
 - Verification of The selected node's dependencies in the tree (P5-N027) [majodali/project-orchestrator-service] [specified] — T419: Criterion "a test over a named subtree" not met: test/viewDependencyHighlight.test.ts asserts only the server-rendered data-after. Deleting highlightDependencies and clearDependencyHighlight leaves all 541 tests passing, so nothing tests the reachability, the two colours or the clearing. The highlighting itself works in Chromium. Rework owes a test that fails when the highlighting is absent.
+- Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service] [specified] — T420: Criteria 1, 2 met at #89 head 226eba2: taken on the record, written only at task_open; the fired/fired-session default and the refusal; five checks green, build, lint, format, 547 tests reproduced. Criterion 4 half met, no cost-window test. Criteria 3, 5, 6 not met: hook still measures every task from 2026-11-16, no measurement recorded, pin still cc4b592.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -217,9 +218,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Every task opened after the change records which of the three ways took it, and its cost is measured over the window D229 sets, so the cost of the three ways can be compared from the record.
     after P5-N008 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md) · 1 open decision
     Note: C5 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C5. The way a task was taken on its record". Adds one field, taken: "service", "assistant" or "delegated", set at task_open. The gap, measured at commit e13e335: 212 of 317 tasks have a task_open journal entry carrying 154 distinct session strings, including a literal "null", and none of them is a fired session's cse_ identifier, so nothing joins a fired session to the task it opened. The cost window follows D229: from the claim for a task worked by the assistant, the window of 2026-11-16 for every other. P5-N003's X7 adds the session that ran a task to the same record; C5 adds taken and nothing else, and whichever runs second rebases.
-    - check: **Verification of The way a task was taken on its record** (P5-N028, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The way a task was taken on its record** (P5-N028, specified, blocked: T420: Criteria 1, 2 met at #89 head 226eba2: taken on the record, written only at task_open; the fired/fired-session default and the refusal; five checks green, build, lint, format, 547 tests reproduced. Criterion 4 half met, no cost-window test. Criteria 3, 5, 6 not met: hook still measures every task from 2026-11-16, no measurement recorded, pin still cc4b592.) [majodali/project-orchestrator-service]
       P5-N010 is verified against its outcome.
-      [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
+      [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md) · 1 open decision
   - **The W-008 amendment proposal** (P5-N011, done 2026-12-01)
     A proposal is ready for the owner to carry that asks the methodology to let a report drop the parts the reader's own surface already shows, in the delivery form this project uses.
     after P5-N006 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
