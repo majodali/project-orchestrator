@@ -3069,10 +3069,7 @@
       "parent": "P2-N133",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T465: Criteria 1-3 met at 9b55e75 (6 CI checks green, 597 tests pass locally). Unmet: #95 now conflicts with main (a7fdca4), so the close is refused. Rework: merge main; in viewActionLatency.test.ts keep main's merge-watch counts plus the journal's extra read (resolve 3/read 9/total 13; resolve 6/read 12/total 21); in fireMergeWatch.test.ts lines 57 and 139 use journalPathFor(NOW). Proved locally: 607 pass."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -15349,7 +15346,7 @@
       "id": "T469",
       "node": "P2-N133",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Msp6Lg4uDvNScBpuVJ",
@@ -15358,11 +15355,11 @@
         "out": null
       },
       "opened": "2026-12-01T23:42:53Z",
-      "closed": null,
+      "closed": "2026-12-01T23:50:22Z",
       "base": "4f0e124addf16c6a1e89a16fda9fd9e90caacec6",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix what the failed verification on P2-N133 (journal bounded by calendar month) names, on PR #95.",
+      "ref": "f374ba9a88187753a84db02de98ccaac0e5e6c36",
+      "pr": "majodali/project-orchestrator-service#95",
+      "summary": "Rework: merged main into #95. In viewActionLatency.test.ts set counts to resolve3/read9/total13 and resolve6/read12/total21 (merge-watch kept, journal's extra read added); in fireMergeWatch.test.ts lines 57/139 now use journalPathFor(NOW). Build, 608 tests, lint, format, and all 6 CI checks green; PR mergeable (clean).",
       "notes": null
     },
     {
