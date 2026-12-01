@@ -155,7 +155,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **View trial with its measured delay** (P2-N041) [majodali/project-orchestrator-service] — When: after P2-N039, P2-N040. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **Session field adopted in this repository** (P2-N042) — When: after P2-N039. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **Scratch project that compares review regimes** (P2-N051) — When: not dated. Status: planned, waiting on the owner. Pointer: [plan](plans/p2-n051-review-regimes.md).
-- [ ] **The break down offer and the planning step's repository** (P2-N071) — When: not dated. Status: broken-down, in flight. Pointer: [plan](plans/p2-n071-break-down-and-repository.md).
+- [ ] **The break down offer and the planning step's repository** (P2-N071) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n071-break-down-and-repository.md), [spec](specs/p2-n071-break-down-and-repository.md).
 - [ ] **The step's repository and the break down offer in the loop** (P2-N111) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p2-n071-break-down-and-repository.md).
 - [ ] **The offer rule in this repository's pages and tools** (P2-N112) — When: after P2-N111. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n071-break-down-and-repository.md).
 - [ ] **The node a fired session is offered** (P2-N113) — When: not dated. Status: identified, in flight. Pointer: `orchestration/state.json`.

@@ -3683,7 +3683,7 @@
       "id": "P2-N071",
       "kind": "work",
       "title": "The break down offer and the planning step's repository",
-      "outcome": "`task_next` offers a planner the break down of a specified node that is to be broken down, and resolves a plan, specify or break down step to the coordinating repository, in the loop and the fire check alike.",
+      "outcome": "`task_next` offers a planner the break down of a node whose `nextStep` says so, resolves a planning step to the coordinating repository, and answers a fired session the node it was fired for, in the loop and the fire check.",
       "stage": "broken-down",
       "parent": "P2-N001",
       "repository": null,
@@ -3692,7 +3692,7 @@
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p2-n071-break-down-and-repository.md",
-        "spec": null
+        "spec": "docs/specs/p2-n071-break-down-and-repository.md"
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-11-26 (\"add the node\"), under D148 (standing): what is hard to automate in the current system is built into the service. Its work is in majodali/project-orchestrator-service (standing scope, RU-016), where a merge deploys, so it starts on approval.\n\nWhy. A node at `specified` offers `execute` first, and `break down` only to a claim that names it; `task_next` never shows the break down to a planner. The planner's scheduled task therefore does specify and break down in one run. When the specify step ends with a decision for the owner, the run stops, and afterwards nothing offers the break down: on P2-N063 (T252, D157, D158), `task_next` answered a planner nothing and answered an implementer the execute step of the whole node, which was wrong for a node whose specification names children. The owner had to be told not to fire an implementer, and the break down was started by hand from another session. A service that fires sessions (P2-N046) would have fired the implementer.\n\nWhat the plan step settles. How the service knows a specified node is to be broken down and not executed: a field the specify step sets, or a reading of the node's documents, or another rule; and that such a node is then offered to a planner as `break down` and is not offered to an implementer as `execute`. The fire check of P2-N048 reads the same offers, so it must agree.\n\nRecorded at the owner's instruction, 2026-11-30 (\"note it on P2-N071\"). A second gap of the same kind, for this node's plan step to settle with the first. A plan, specify or break down step is done in the coordinating repository, where plans and specifications live, whatever repository the node's work is in. The service does not know this. On 2026-11-30 at 11:21:41Z the owner approved the start of P2-N080, an `identified` node carrying majodali/project-orchestrator-service. `task_next` offered its plan step to a planner asked with no repository, but the fire check fired nothing: orchestration/orchestrator.json lists a planner under majodali/project-orchestrator only, and the fire check looks a role up under the node's repository, so it found no scheduled task and logged that. A planner that passes its own repository to `task_next`, as the service's instructions tell sessions to, would not be offered the node either, and `task_open` refuses a claim that names another repository than the node's (P2-N055). The interim, on the owner's words \"clear them\": P2-N080 and P2-N081 carry no repository while they are planned, and their plan steps set it again for the work. What this node's plan settles in addition: which repository a planning step resolves to, in `task_next`, `task_open` and the fire check alike, so a node can carry its work's repository from the day it is added.\n\nRecorded at the owner's instruction, 2026-12-01 (\"Note the cause.\"). A third gap in what a fired session is offered, with the two above. The fire check fires a scheduled task for one node and one step, and the `fired` line names them. The session that starts is told neither: a fire's text reaches it marked as untrusted, so the saved prompt has it call `task_next` and take the first candidate. When several steps for that role are on offer, the session takes whichever `task_next` lists first, and the node it was fired for can be passed over each time. Observed: P2-N080's specify step was fired at 2026-12-01T00:19:34Z and again later, and both sessions opened tasks on other planning steps (P5-N003, P5-N005, P2-N071, P2-N081 were on offer); the service then opened D235, \"too many bare attempts\", which gated P2-N080, the node the owner had put first. Earlier the same day the session fired for P2-N082 took P2-N083 (2026-11-27). No work was lost, but the order the owner intends is not kept, a node can be starved, and a report is raised for a fire that did start a session.\n\nWhat the plan settles, with the rest of this node. How a fired session learns the node and step it was fired for in a way it can trust, for instance the service answering `task_next` for a session it has just fired with that node first, keyed by the session identifier the fire returned (the `fired-session` line), and not by text in the fire. What the session does when that node is no longer on offer. That a fire whose session opened a task on another node is not counted as a bare attempt against the first. And the order `task_next` gives when nothing was fired: the re-plan of line P3 (child C5) makes it a function of the edges; until then, whether the owner's stated order has a place to be recorded."
@@ -11602,7 +11602,7 @@
       "id": "T374",
       "node": "P2-N071",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "tokens": {
@@ -11610,11 +11610,11 @@
         "out": null
       },
       "opened": "2026-12-01T10:01:13Z",
-      "closed": null,
+      "closed": "2026-12-01T10:17:19Z",
       "base": "84685b3d8217bc5057dcb1eb2439ae6ea9a0af0e",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify P2-N071: confirm the plan's 18 criteria at the depth the work needs, enter its children, and settle how the third gap recorded on the node — what a fired session is offered — is carried.",
+      "ref": "e8f6b5e39db228f53088db7a06f9835eb1f1e316",
+      "pr": "majodali/project-orchestrator#133",
+      "summary": "Twenty criteria over three children: P2-N111 (service), P2-N112 (this repository, after it) and P2-N113 for the third gap the note added after the plan closed. Ten findings against the service at e7a5db6, two correcting the plan: a defaulted key is materialised on every node, and a fire attempt's repository is also its text.",
       "notes": null
     },
     {
@@ -15501,6 +15501,38 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T377 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D273",
+      "node": "P2-N071",
+      "question": "Ratify the widened outcome and C3's place. The plan step's outcome names two gaps; the note of 2026-12-01 (\"Note the cause.\") adds a third, what a fired session is offered, and says this node settles it with the rest. This close delivers an outcome covering all three and adds P2-N113 (C3) for it, identified, to be planned by its own plan step.",
+      "options": [
+        "A: ratify the widened outcome and keep C3 (P2-N113) under P2-N071",
+        "B: keep the plan step's outcome and move the third gap to a node of its own under P2-N001, striking P2-N113",
+        "C: strike P2-N113 and leave the third gap unplanned for now"
+      ],
+      "default": "A: ratify the widened outcome and keep C3 (P2-N113) under P2-N071",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T374 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D274",
+      "node": "P2-N071",
+      "question": "The order `task_next` gives when nothing was fired, the fourth question the note asks of C3 (P2-N113). Candidates come in tree order; the owner's stated order has nowhere to be recorded, and line P3's re-plan is to make order a function of the edges. A place to record it would be a new node field, which is scope.",
+      "options": [
+        "A: no order field; C3's plan settles only the trusted channel for a fired session, and order stays tree order until line P3's re-plan",
+        "B: C3's plan adds a place to record the owner's stated order, a new node field",
+        "C: hold C3's plan until line P3's re-plan settles order"
+      ],
+      "default": "A: no order field; C3's plan settles only the trusted channel for a fired session, and order stays tree order until line P3's re-plan",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T374 at close.",
       "standing": false,
       "source": null
     }
