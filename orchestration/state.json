@@ -2943,6 +2943,25 @@
       "note": "Part C2 of P2-N025. Criteria 4 and 5 of docs/plans/p2-n025-service-state-store.md; docs/specs/p2-n025-held-state.md, \"C2 — a write check in the deploy\".\n\nscripts/smoke-test.sh gains check 5: task_open on a named node and step of the fixture project majodali/orchestrator-preview, then task_close with status `stale`, which advances nothing, so the fixture converges back but for the task record and two journal lines. The check names the node and step it expects and fails naming both when the fixture does not offer them (RU-013). It runs after checks 1 to 4 and before .github/workflows/deploy.yml's \"Promote — repoint live\", and needs the endpoint path /mcp/majodali/orchestrator-preview, which exists only once the fixture is in MCP_PROJECTS (src/projects.ts).\n\nOwner action O-N025-2 — add majodali/orchestrator-preview to the deployment's MCP_PROJECTS repository variable — is a setting only the owner holds, so the node starts on approval (D204).\n\nCriterion 5 is proven by two Deploy runs on main and a revert, D264's answer: one deliberate pull request that reddens a Deploy run with its revert behind it. The owner, 2026-12-01, on when: \"The quiet moment for D264 is now.\" Across all runs this repository's orchestration/state.json stays unchanged on main, because the write only ever addresses the fixture's endpoint path.\n\nWanted now with C1 (D245)."
     },
     {
+      "id": "P2-N135",
+      "kind": "work",
+      "title": "The version marker the browser polls",
+      "outcome": "An open page learns the plan changed from a stored version marker, with no GitHub request and no Lambda invocation while the plan does not change, and a hand change in GitHub still reaches it within a stated bound.",
+      "stage": "specified",
+      "parent": "P2-N025",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n025-service-state-store.md",
+        "spec": "docs/specs/p2-n025-held-state.md"
+      },
+      "done": null,
+      "note": "Part C3 of P2-N025, and the service side of P5-N003's step X5, which waits on it and not the reverse. Criteria 6, 7 and 8 of docs/plans/p2-n025-service-state-store.md; docs/specs/p2-n025-held-state.md, \"C3 — the view off GitHub\".\n\nOne marker object per project, version/&lt;owner&gt;/&lt;repo&gt;.json carrying {version, sha, writtenAt, serviceSha, unexpected}, written by the service in the same act as a write and read by the browser in place of GET /view/version. It reaches the browser by a presigned GET URL handed to the page in its HTML at load, polled directly by src/view/appScript.ts and refreshed by one call to /view/version on a 403 (D263): no second API type, no public object, no Lambda per poll, and it serves a private project as well as a public one. S3 is strongly read-after-write consistent for overwrites, so with POLL_MS at 3,000 ms criterion 7's five seconds holds.\n\nUntil C5 it adds the safety poll (D265 ratified the term): one 60-second poll of the default branch's head, two GitHub requests each, 120 an hour however many tabs are open, so a change made in GitHub by hand still reaches an open page. C5 removes it.\n\nIt creates the bucket C4 shares, which is spending, so owner action O-N025-1 applies and the node starts on approval (D204, D243). Next after C1 and C2 (D245). Criteria 6 to 8 are measurements, met by their recorded numbers whichever way they fall (RU-019), measured as requests per hour of one open tab before and after by the method of docs/specs/p5-n003-view-target-form.md: today 1,200 polls and some 2,400 requests an hour, the cache capping the GitHub side at 1,800, against the 5,000 limit."
+    },
+    {
       "id": "P2-N026",
       "kind": "work",
       "title": "Several projects and repositories in one instance",
