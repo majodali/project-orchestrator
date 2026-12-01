@@ -51,6 +51,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of Statuses on the nodes in place of the lists (P5-N029) [majodali/project-orchestrator-service] [specified] — T422
 - The selected node's dependencies in the tree (P5-N023) [majodali/project-orchestrator-service] [verifying] — T421
 - Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service] [specified] — T420
 
@@ -168,6 +169,8 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The three lists are gone, every node row carries its status and a recently finished node its quasi-status, each ancestor carries a count per status, and a control moves the owner to the next node that needs them.
     after P5-N017
     Note: X2 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
+    - check: **Verification of Statuses on the nodes in place of the lists** (P5-N029, specified) [majodali/project-orchestrator-service]
+      P5-N019 is verified against its outcome.
   - **The tree served as data, with folds kept** (P5-N020, specified) [majodali/project-orchestrator-service]
     The page fetches the skeleton rather than a whole page when the plan changes, and the folds and the unfold mode survive a reload.
     after P5-N019

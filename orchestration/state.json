@@ -13519,6 +13519,26 @@
       "pr": null,
       "summary": "Rework of PR #88: add a test that fails when dependency highlighting (reachability, two colours, clearing) is absent, per T419's rework note.",
       "notes": null
+    },
+    {
+      "id": "T422",
+      "node": "P5-N029",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrtAtR3echWXm365uv",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T20:09:52Z",
+      "closed": null,
+      "base": "e2d427c065828204e278138b0ebf702a8287aefc",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N019 (Statuses on the nodes in place of the lists) against its criteria and outcome, at the pull request's head.",
+      "notes": null
     }
   ],
   "decisions": [
