@@ -489,7 +489,10 @@
       "parent": "P5-N023",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T419: Criterion \"a test over a named subtree\" not met: test/viewDependencyHighlight.test.ts asserts only the server-rendered data-after. Deleting highlightDependencies and clearDependencyHighlight leaves all 541 tests passing, so nothing tests the reachability, the two colours or the clearing. The highlighting itself works in Chromium. Rework owes a test that fails when the highlighting is absent."
+      },
       "start": "auto",
       "docs": {
         "plan": null,
@@ -13440,7 +13443,7 @@
       "id": "T419",
       "node": "P5-N027",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Muy5Q4hLJj29uYoajb",
@@ -13449,11 +13452,11 @@
         "out": null
       },
       "opened": "2026-12-01T20:00:41Z",
-      "closed": null,
+      "closed": "2026-12-01T20:08:56Z",
       "base": "da2370f1760aca76ea1397b7a2c053f701337496",
-      "ref": null,
+      "ref": "12a450629310319a704583fa6fad98ea07ceb807",
       "pr": null,
-      "summary": "Verify P5-N023 (the selected node's dependencies in the tree) against its outcome and criteria, at the pull request's head.",
+      "summary": "Criterion \"a test over a named subtree\" not met: test/viewDependencyHighlight.test.ts asserts only the server-rendered data-after. Deleting highlightDependencies and clearDependencyHighlight leaves all 541 tests passing, so nothing tests the reachability, the two colours or the clearing. The highlighting itself works in Chromium. Rework owes a test that fails when the highlighting is absent.",
       "notes": null
     },
     {
