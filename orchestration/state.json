@@ -486,7 +486,10 @@
       "parent": "P5-N009",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T354: Criterion 5 not met: CLAUDE.md in majodali/project-orchestrator-service untouched, still the pre-2026-11-19 delegation text; no task covered it. Criterion 3 not met: of five shared things only \"a task before any write\" names its rule; node, pull request, verification and cost name none. Criteria 1, 2, 4, 6 met; CI green at 10d60f8."
+      },
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p5-n005-attached-assistant.md",
@@ -10971,7 +10974,7 @@
       "id": "T354",
       "node": "P5-N015",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -10979,11 +10982,11 @@
         "out": null
       },
       "opened": "2026-12-01T03:46:09Z",
-      "closed": null,
+      "closed": "2026-12-01T03:49:28Z",
       "base": "761388aaa305a8877a765b1a7a3734e2267d351f",
-      "ref": null,
+      "ref": "10d60f8cb2d94b312c3425a57358c4445033ead5",
       "pr": null,
-      "summary": "Verify P5-N009, \"The three ways a task is taken\", against its outcome and criteria.",
+      "summary": "Criterion 5 not met: CLAUDE.md in majodali/project-orchestrator-service untouched, still the pre-2026-11-19 delegation text; no task covered it. Criterion 3 not met: of five shared things only \"a task before any write\" names its rule; node, pull request, verification and cost name none. Criteria 1, 2, 4, 6 met; CI green at 10d60f8.",
       "notes": null
     }
   ],
