@@ -14731,6 +14731,26 @@
       "pr": null,
       "summary": "X4 of P5-N003's path: answering a decision or taking a node action replaces the changed node's panel and the changed counts in place, with no whole page served.",
       "notes": null
+    },
+    {
+      "id": "T450",
+      "node": "P2-N122",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2MsZWziJQTaMB2osCt1",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T22:57:10Z",
+      "closed": null,
+      "base": "ae0b910adcebd04fd195dc7e21e881f6211d79f7",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework for T443: fix criterion 13 (end-to-end evidence for the matched fired-session case) and criterion 10 (the \"exactly the fires M7 names\" measurement, re-measured as five fires, not two) on PR #92.",
+      "notes": null
     }
   ],
   "decisions": [
