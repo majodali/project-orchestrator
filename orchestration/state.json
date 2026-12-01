@@ -13296,6 +13296,26 @@
       "pr": null,
       "summary": "Rework T411: merge origin/main into t376-p5-n008-answerer-owner-words so the Format check (added by P2-N115) runs on PR #82, unblocking the merge.",
       "notes": null
+    },
+    {
+      "id": "T414",
+      "node": "P5-N026",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mth4Cpx2o8M4mWmNX5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T19:40:59Z",
+      "closed": null,
+      "base": "9e6702a0df7bed5ff85907b54e397b41b51d42d6",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N017 (The node panel beside the tree) against its criteria and outcome, including the two items T410 found unmet: each task's model in the panel's task rows, and the background fetch answering 401 with no body rather than 303.",
+      "notes": null
     }
   ],
   "decisions": [
