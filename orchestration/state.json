@@ -11320,6 +11320,25 @@
       "pr": "majodali/project-orchestrator-service#79",
       "summary": "Bare plan_read now answers the four-field node index; detail:true restores today's ten fields. Added src/model/answerBudgets.ts naming the four budgets, and a harness measuring all four answer shapes over the real fixture and 193/400-node synthetic states.",
       "notes": null
+    },
+    {
+      "id": "T366",
+      "node": "P2-N107",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T09:12:57Z",
+      "closed": null,
+      "base": "2c12332464af1b78b23b8e640d72d1b25d6929e7",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N103, the node index and the answer budgets, against its criteria in the P2-N081 specification and its outcome.",
+      "notes": null
     }
   ],
   "decisions": [

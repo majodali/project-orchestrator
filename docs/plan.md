@@ -52,7 +52,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- Verification of The node index and the answer budgets (P2-N107) [majodali/project-orchestrator-service] [specified] — T366
 
 ## In progress, children carry the work
 
@@ -624,6 +624,9 @@ Documents: [plan](plans/orchestration-service.md).
     Bare `plan_read` answers one compact line per node, `detail: true` answers today's ten fields, one module names every answer budget, and a test harness measures the four answer shapes.
     [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)
     Note: C1 of P2-N081, entered by its break down step, T364, 2026-12-01. The thin slice that runs end to end: the budget module, the index, `detail`, and the harness every later child measures with. A session's bare `plan_read` drops from 83.4 KB to about 26 KB and the smoke test stays green. Work in majodali/project-orchestrator-service (RU-016, whose approved scope permanently includes it). Starts automatically (D204). Design: sections 1 and 5 of the plan, docs/plans/p2-n081-bounded-answers.md. Criteria, the specification's (docs/specs/p2-n081-bounded-answers.md) that name C1, in short: 1. Bare `plan_read` answers each node as exactly `id`, `title`, `stage` and `class`, and leaves `ref`, `sha`, `fetchedAt`, `project`, `counts`, `problems`, `openDecisions` and `openTasks` as they are. 2. `plan_read` with `detail: true` answers the ten fields `nodeSummary` answers today, and the tool's description says so. 3. `plan_read` with `node` is unchanged: the node whole with its note, its tasks, its decisions, its children and `neededBy`. 4. Check 3 of `scripts/smoke-test.sh` passes against the new default, and the script is not changed for it (F3). 11. One module names the four budgets of the specification's table, measured as UTF-8 bytes of `JSON.stringify(answer, null, 2)`, and no budget is written anywhere else. 13. A test builds a claim and a write answer over a 193-node state and over a 400-node state and asserts that neither grows with the number of nodes. 14. `plan_read` with `node` and with `detail: true` are under no budget, and a test shows a long note answered in full through both. 15. A test records in its output the measured bytes of each of the four answer shapes over the fixture, by the rule of criterion 11, and is met by the numbers whichever way they fall (RU-019). 16. Each changed tool's description says what its answer carries and what it leaves out, so a session knows before it calls. 18. No existing test is rewritten (F4): `test/stateTools.test.ts:108` and `:344`, and `test/loop.test.ts:289`, pass unchanged. A test changed beyond being added to is an ask. 19. Build, tests, lint and format pass on the pull request, and it changes no file the service owns.
+    - check: **Verification of The node index and the answer budgets** (P2-N107, specified) [majodali/project-orchestrator-service]
+      P2-N103 is verified against its outcome.
+      [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)
   - **The claim's envelope** (P2-N104, specified) [majodali/project-orchestrator-service]
     A claim answers the claimed node whole and everything else lean, reduced in the plan's stated order when it is over budget, and never drops a precedent by identifier.
     after P2-N103 · [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)
