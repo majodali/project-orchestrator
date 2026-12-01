@@ -33,6 +33,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The W-008 amendment proposal** (P5-N011) — When: 2026-12-01. Status: done. Pointer: [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md).
 - [x] **First risk class end to end** (P3-N010) — When: 2026-10-30. Status: done. Pointer: [plan](archive/plans/p3-n010-one-class-end-to-end.md), [spec](specs/p3-n003-common-risk-catalogue.md).
 - [x] **Catalogue sweep and omission list** (P3-N011) — When: 2026-10-31. Status: done. Pointer: [plan](archive/plans/p3-n011-sweep-and-omission-list.md), [spec](specs/p3-n003-common-risk-catalogue.md).
+- [x] **Sequence mode** (P3-N005) — When: 2026-12-01. Status: done. Pointer: [plan](plans/p3-n005-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md).
 - [x] **Decidable stop conditions** (P3-N013) — When: 2026-10-30. Status: done. Pointer: [plan](archive/plans/p3-n013-stop-conditions-decidable.md), [spec](specs/p3-n005-sequence-mode.md).
 - [x] **Sequence mode in the dispatch loop** (P3-N014) — When: 2026-10-30. Status: done. Pointer: [plan](archive/plans/p3-n014-loop-runs-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md).
 - [x] **Determination on W-001 sequence mode** (P3-N016) — When: 2026-12-01. Status: done. Pointer: [plan](plans/p3-n016-w-001-determination.md), [spec](specs/p3-n016-w-001-determination.md).
@@ -139,7 +140,6 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Project comprehension and continuous implementation** (P3-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/comprehension-and-continuous-implementation.md), [spec](specs/p3-n001-comprehension-and-continuous-implementation.md).
 - [ ] **Common risk catalogue** (P3-N003) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n003-common-risk-catalogue.md), [spec](specs/p3-n003-common-risk-catalogue.md).
 - [ ] **Article 8 amendment proposal** (P3-N012) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
-- [ ] **Sequence mode** (P3-N005) — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p3-n005-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md).
 - [ ] **Comprehension model** (P3-N002) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n002-comprehension-model.md), [spec](specs/p3-n002-comprehension-model.md).
 - [ ] **This project's nodes in the outcome-and-edge form** (P3-N008) — When: after P3-N027. Status: planned, waiting on the owner. Pointer: [plan](plans/p3-n008-instance-over-this-repository.md), [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [ ] **Re-plan of the comprehension line around outcomes and dependencies** (P3-N025) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n025-outcomes-and-dependencies.md), [spec](specs/p3-n025-outcomes-and-dependencies.md).

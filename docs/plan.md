@@ -23,6 +23,8 @@ Open decisions:
 - D305 on The session on the task (P5-N024) [majodali/project-orchestrator-service]: Who carries the session into X1's node panel? P5-N024's outcome names the panel, and the target-form spec's panel section 3 names the session on each task, but T399 (P5-N017, executing) is based on 64fcfa1, which predates this field, so the panel may ship without it. Default: P5-N017's verification requires the session in its tasks section, since the spec's panel section already names X7.
 - D306 on The node a fired session is offered (P2-N113): All three role pages say "Started by another agent, use the identifier of the session that started you" (F7). With `firedFor` matching on the session identifier, that sentence points a delegated session at the node its delegator was fired for. What does a session started by another session pass as `session`? Default: A: its own session identifier, naming the session that started it in the task summary instead. It keeps the journal's record of who wrote, and it is the only option under which the match points a delegated session at its own node. Criterion 17 writes whichever answer this gets.
 - D307 on The node a fired session is offered (P2-N113): Ratify or strike the four names this specification fixes, beside D282's three ratified terms: `parseTaskOpens` (the journal's claim lines), `matchFiredFor` (the latest fire within the window for a caller), `answeredFires` (a journal's answered fires) and `pairBare` (a candidate's fires with the answered ones dropped), with the window named as `FIRED_FOR_WINDOW_HOURS`. Default: A: ratify all four. Each names a thing the shapes need a name for, none collides with the vocabulary as it stands, and criterion 19 writes their rows.
+- D308 on Sequence mode (P3-N005): docs/specs/p3-n005-sequence-mode.md still carries criteria G1 to G3, I1 to I13 and P1 to P7, written against the retired dispatch loop, the removed child P3-N015, the six-role contract set and form_check.ts as a validity rule. D213 restated the node's outcome because the old one could never be met, but nothing struck those criteria, as D253 did for P3-N016. This verification judged the node against the restated outcome, as the reviewer's page directs for a node with children. Record the criteria as superseded, or have a later node rewrite them? Default: A: record them as superseded by D213's restated outcome, as D253 did for P3-N016, with no further work
+- D309 on Sequence mode (P3-N005): docs/plans/p3-n005-sequence-mode.md and docs/specs/p3-n005-sequence-mode.md both read "Status: active", and their K-007 contract says the specification goes "closed → Backlog entry" when the node reaches done. No task edits them at this close and the reviewer edits no file. Who sets the status lines? Default: A: a follow-up task sets both status lines when it next touches the line P3 documents
 
 Gated nodes:
 
@@ -46,7 +48,6 @@ Gated nodes:
 
 - Verification of The node panel beside the tree (P5-N026) [majodali/project-orchestrator-service] [specified] — T410
 - The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service] [verifying] — T408
-- Verification of Sequence mode (P3-N032) [specified] — T407
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing] — T397
 - Verification of Bounded size of the service's answers (P2-N125) [specified] — T409
 
@@ -58,7 +59,6 @@ Gated nodes:
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
-- Sequence mode (P3-N005) [verifying]
 - Comprehension model (P3-N002) [broken-down]
 - Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [broken-down]
 - Rebuild: the orchestrator runs on a checked data model (P4-N001) [broken-down]
@@ -247,9 +247,9 @@ Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as
     The common risk catalogue is an Article 8 amendment proposal in RU-015's delivery form, ready for the owner to carry, with this repository's Risk register citing the classes it carries.
     after P3-N011
     Note: depends on P3-N011, done 2026-11-03
-- **Sequence mode** (P3-N005, verifying)
+- **Sequence mode** (P3-N005, done 2026-12-01)
   W-001's four stop conditions are applied mechanically where a session meets them, and the determination on whether the sequence mode needs specialising for orchestrated projects is written.
-  [plan](plans/p3-n005-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md)
+  [plan](plans/p3-n005-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md) · 2 open decisions
   Note: Chunk 4 of the parent plan; independent of P3-N002 (RU-018)
   - **Decidable stop conditions** (P3-N013, done 2026-10-30)
     W-001's four stop conditions exist as committed predicates that two blind readings apply identically to this project's past task results.
@@ -274,9 +274,6 @@ Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as
     A proposal for a checker extension point is written and ready to carry upstream.
     [plan](plans/p3-n015-sequence-demonstration.md)
     Note: Restored at the owner's instruction, 2026-11-28 ("restore them"). This node was P3-N019, done 2026-11-08, a child of P3-N015 (Sequence mode demonstration). It was removed by mistake on 2026-11-28 when P3-N015 was removed under D075 and D183: the service removes a node's children with it, and the session that removed P3-N015 had not read its children. The owner's rule: a done node that contributed stays. It carries a new identifier because an identifier is never reused. Its original note: "T107 accepted 2026-11-08, member 3 of the ratified sequence". Its outcome sentence is rewritten from its title, since the original repeated its parent's.
-  - check: **Verification of Sequence mode** (P3-N032, specified)
-    P3-N005 is verified against its outcome.
-    [plan](plans/p3-n005-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md)
 - **Comprehension model** (P3-N002, broken-down)
   The state file carries a node's outcome with its evidence and the edges to the outcomes it requires, and `plan-state check` enforces them, so the model is fields of the plan and not a second document.
   [plan](plans/p3-n002-comprehension-model.md), [spec](specs/p3-n002-comprehension-model.md)

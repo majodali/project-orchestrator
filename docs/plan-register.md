@@ -43,7 +43,7 @@ Dependencies are in the state file, not in sibling order.
     - P3-N010 [done] First risk class end to end — plan: archive/plans/p3-n010-one-class-end-to-end.md · spec: specs/p3-n003-common-risk-catalogue.md
     - P3-N011 [done] Catalogue sweep and omission list — plan: archive/plans/p3-n011-sweep-and-omission-list.md · spec: specs/p3-n003-common-risk-catalogue.md
     - P3-N012 [identified] [gated: Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.] Article 8 amendment proposal
-  - P3-N005 [verifying] Sequence mode — plan: plans/p3-n005-sequence-mode.md · spec: specs/p3-n005-sequence-mode.md
+  - P3-N005 [done] Sequence mode — plan: plans/p3-n005-sequence-mode.md · spec: specs/p3-n005-sequence-mode.md
     - P3-N013 [done] Decidable stop conditions — plan: archive/plans/p3-n013-stop-conditions-decidable.md · spec: specs/p3-n005-sequence-mode.md
     - P3-N014 [done] Sequence mode in the dispatch loop — plan: archive/plans/p3-n014-loop-runs-sequence-mode.md · spec: specs/p3-n005-sequence-mode.md
     - P3-N016 [done] Determination on W-001 sequence mode — plan: plans/p3-n016-w-001-determination.md · spec: specs/p3-n016-w-001-determination.md
