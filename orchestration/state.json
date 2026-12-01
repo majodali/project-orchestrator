@@ -19453,9 +19453,11 @@
         "C: leave criterion 13 open until a real fire on the fixture writes a fired-session line by itself"
       ],
       "default": "B: narrow criterion 13 to the unmatched case against the preview plus the matched case through the app, recording why the fixture cannot carry the matched case",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T443 at close.",
+      "chosen": "B: narrow criterion 13 to the unmatched case against the preview (verified) plus the matched case through the app in test/stateTools.test.ts, recording why the matched case cannot run on the fixture",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 and 2 as recommended; planner prompt amended",
       "standing": false,
       "source": null
     },
