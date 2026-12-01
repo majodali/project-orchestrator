@@ -2671,7 +2671,7 @@
       "id": "P2-N027",
       "kind": "work",
       "title": "Orchestrator session that keeps work moving",
-      "outcome": "One restartable session starts a session for each offered task on its role's model, messages stalled ones, and returns to the owner only on the four stop conditions, so offered work proceeds without the owner starting or prompting sessions.",
+      "outcome": "The orchestrator role, its decision script and its watcher exist and are tested, and stand as the owner's fallback and the only time-based nudge, while the service fires an offered step itself.",
       "stage": "verifying",
       "parent": "P2-N001",
       "repository": null,
