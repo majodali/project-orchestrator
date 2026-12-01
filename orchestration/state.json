@@ -11578,7 +11578,7 @@
       "id": "T371",
       "node": "P2-N104",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -11586,11 +11586,11 @@
         "out": null
       },
       "opened": "2026-12-01T09:44:39Z",
-      "closed": null,
+      "closed": "2026-12-01T10:25:25Z",
       "base": "fb0de0a99de1d3a96ca6e8c48f115510a0795ea6",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: add a read-in-full pointer to the stage-3 standing-decision shortened entry, and include the claim's outer fields in the budget measurement.",
+      "ref": "271bbd2034100c6388e11d02e3563ec082ae84d8",
+      "pr": "majodali/project-orchestrator-service#81",
+      "summary": "Fixed and pushed to PR #81 (271bbd2): stage-3 shortened entry now names a read-in-full pointer; buildEnvelope takes outerFields, counted toward the 24 KB budget. Build, 503 tests, lint, format pass locally. GitHub's Checks workflow never started on this push after 30+ min; no github-actions check-suite exists for it, while sibling branches triggered one within ~20s.",
       "notes": null
     },
     {
@@ -15680,6 +15680,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T378 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D279",
+      "node": "P2-N104",
+      "question": "PR #81's GitHub Actions Checks workflow never fired for commit 271bbd2 (confirmed via the check-suites API: no github-actions check-suite exists for it at all, 30+ minutes after push, while sibling branches triggered one within seconds in the same window). How should this be resolved?",
+      "options": [
+        "A: the owner nudges GitHub to redeliver the pull_request webhook (Settings > Webhooks > Recent Deliveries > Redeliver, or re-saving branch protection) so Checks runs on the existing commit",
+        "B: the owner pushes a small follow-up commit (e.g. a trivial rebase onto main) to get a fresh synchronize event",
+        "C: wait longer — it may still be a delayed GitHub-side queue, not a dropped event"
+      ],
+      "default": "A",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T371 at close.",
       "standing": false,
       "source": null
     }
