@@ -1,10 +1,14 @@
 # The attached assistant's part in the process (P5-N005)
 
-Status: planned (T329, 2026-12-01), from items 3, 4 and 5 of the
-owner's nine, recorded verbatim on P5-N001's note. The criteria below
-are this node's; the changes under "The path" become its children at
-the break down step. Reader: the owner, and the sessions that work
-this node and its children, who know
+Status: specified (T333, 2026-12-01); planned by T329 the same day,
+from items 3, 4 and 5 of the owner's nine, recorded verbatim on
+P5-N001's note. The criteria below are this node's; the changes under
+"The path" are carried at the depth they need by
+[the specification](../specs/p5-n005-attached-assistant.md) and become
+this node's children at the break down step. The five asks were
+answered as D227 to D231, and D231 struck the names *way A*, *way B*
+and *way C*: the three are named below by what they are. Reader: the
+owner, and the sessions that work this node and its children, who know
 [how we work](../process/how-we-work.md) and nothing else.
 
 ## Outcome
@@ -116,7 +120,7 @@ proposal under `docs/proposals/`, the IR first (RU-022), in RU-015's
 delivery form: final normative text, the upstream text quoted
 verbatim, and a provenance line naming version, commit and date. D214
 holds one upstream batch in flight at a time, so it joins the batch
-after P4-N026's, as P3-N012 does (ask A4).
+after P4-N026's, as P3-N012 does (D230).
 
 ## 3. Getting work done: the three ways (item 5)
 
@@ -125,9 +129,9 @@ The three ways the owner names are three answers to one question —
 
 | Way | Who takes the task | When it is chosen |
 |---|---|---|
-| **A, fired** | the service fires a session for the offered step (P2-N046); 62 `fired` events since 2026-11-27 | the default: the orchestrator's own agents and process are preferred and improved (item 5) |
-| **B, attached** | the attached assistant opens the task in its own session and does the step | when it already holds the context a fresh session would pay for again, or when speed matters more than cost (item 5) |
-| **C, delegated** | the assistant starts an agent session whose first message is a delegation brief (how-we-work.md, Delegating a task) | when the step wants a role page's discipline and a fresh context, and the service will not offer it — a `break down`, which `task_next` never offers a planner (P2-N071) |
+| **Run by the service** | the service fires a session for the offered step (P2-N046); 62 `fired` events since 2026-11-27 | the default: the orchestrator's own agents and process are preferred and improved (item 5) |
+| **Worked by the assistant** | the attached assistant opens the task in its own session and does the step | when it already holds the context a fresh session would pay for again, or when speed matters more than cost (item 5) |
+| **Delegated by the assistant** | the assistant starts an agent session whose first message is a delegation brief (how-we-work.md, Delegating a task) | when the step wants a role page's discipline and a fresh context, and the service will not offer it — a `break down`, which `task_next` never offers a planner (P2-N071) |
 
 **The same in all three.** A node with a title, an outcome and
 criteria. A task opened before any write: the service refuses a node
@@ -141,12 +145,13 @@ the `fired` event marks A. Without that mark the owner's goal — to
 compare what each way costs in tokens and in time — cannot be met from
 the record. C5 adds the mark.
 
-**A measurement defect that B exposes.** The hook charges a task
+**A measurement defect an assistant-worked task exposes.** The hook charges a task
 everything in the transcript since the session's previous close. In an
 attached session that has been reading and talking for hours, a task
 claimed late charges that whole conversation to the step. The medians
 above are what the comparison would be read against, so the window
-has to be settled before B's cost means anything (ask A3).
+has to be settled before an assistant-worked task's cost means
+anything (D229: from the claim).
 
 **The exceptions.** Item 5 allows expedience and work outside the
 orchestrator's reach. Work with no node is work the plan would not
@@ -154,7 +159,7 @@ carry: answering a question, reading, and a change the owner dictates
 in the conversation, recorded with `ownerInstruction`. Everything that
 changes this project's files is a node. The 15 pull requests since
 2026-11-11 that no task names are what the rule renames: each would
-now be a node taken way B.
+now be a node the assistant works itself.
 
 **What the assistant may not do on its own judgement.** Merge a pull
 request a task carries, which the service merges (CLAUDE.md). Remove a
@@ -175,9 +180,9 @@ this project's approved scope (RU-016) and starts by itself (D204).
 | **C1. Where a decision is answered** | §1's division, the fallback and the rule for a session raising an ask go into how-we-work.md ("The owner's decisions") and the three role pages, with what each page gives up to stay inside its bound. | this one | A reader of the two pages can say, for each owner action, where it is done; and the line count of each page before and after, inside its bound. | First, alone |
 | **C2. The open decisions, answered to a session** | The service answers, on demand, the open decisions with their node, the task and session that raised each, the options and the default, so an attached assistant does not read the state file for them. | the service | A test; and the bytes of the answer against the 794,028-byte state file. | After C1 |
 | **C3. Who answered, and in whose words** | A decision records who answered — the view, or the session named — and, when a session closed it, the owner's words as given; the view shows both. | the service | A test; and, over every decision closed after the deploy, whether a reader can name the answerer from the state file alone. | After C2 |
-| **C4. The three ways, written** | §3 goes into how-we-work.md, task-loop.md and CLAUDE.md here, and CLAUDE.md in the service repository, replacing "Delegated tasks". Both process pages are at their bound. | this one, and the service | A reader can say who takes the task in each way and what is the same in all three; no page still describes delegation as it was before the service fired sessions; line counts inside the bounds. | After C1, and after P2-N050 (ask A2) |
-| **C5. How a task was taken, and what it cost** | The task record gains the way it was taken — fired, attached or delegated — set at `task_open`; the cost hook's window follows A3's answer. | the service, and this one | A test; and, over the tasks opened after the deploy, the share carrying the way, with cost by way beside the medians above (RU-019). | After C3; gated by A3 |
-| **C6. The W-008 amendment, drafted** | A proposal under `docs/proposals/`, IR first (RU-022), in RU-015's form, asking for the report rule of §2, for the owner to carry. | this one | `mtool ir check` with no violation; the provenance line names version, commit and date; the normative text matches §2. | Last; waits on the batch (ask A4) |
+| **C4. The three ways, written** | §3 goes into how-we-work.md, task-loop.md and CLAUDE.md here, and CLAUDE.md in the service repository, replacing "Delegated tasks". Both process pages are at their bound. | this one, and the service | A reader can say who takes the task in each way and what is the same in all three; no page still describes delegation as it was before the service fired sessions; line counts inside the bounds. | After C1, and after P2-N050 (D228) |
+| **C5. How a task was taken, and what it cost** | The task record gains the way it was taken — fired, attached or delegated — set at `task_open`; the cost hook's window follows D229: from the claim for a task worked by the assistant. | the service, and this one | A test; and, over the tasks opened after the deploy, the share carrying the way, with cost by way beside the medians above (RU-019). | After C3 |
+| **C6. The W-008 amendment, drafted** | A proposal under `docs/proposals/`, IR first (RU-022), in RU-015's form, asking for the report rule of §2, for the owner to carry. | this one | `mtool ir check` with no violation; the provenance line names version, commit and date; the normative text matches §2. | Last; waits on the batch (D230) |
 
 C2 and C3 are a chain. C4 and C6 each wait on something outside this
 node. C5 needs C3's record shape and nothing of C4 or C6.
@@ -241,16 +246,19 @@ node. C5 needs C3's record shape and nothing of C4 or C6.
 
 ## Asks
 
-Carried to the owner at T329's close. They gate this node, so the
-specify step waits on them.
+Carried to the owner at T329's close, and all five answered on
+2026-12-01 in an attached assistant session. The answer column holds
+what was decided; where the owner's words go beyond an option text,
+the words bind. The specification reads each answer into the child it
+governs.
 
-| Ask | Question | Options | Default |
-|---|---|---|---|
-| A1 | Does the view keep the answer form on an open decision once decisions are answered in the session? | Keep it as the fallback, with the open decisions still listed; or remove it and make the session the only path | Keep it: an assistant session is not always open, 62 of the last 72 answers came through the view, and W1 of P5-N003 is already moving the form onto the node's row |
-| A2 | C4 rewrites CLAUDE.md's "Delegated tasks", which P2-N050's criterion 1 also rewrites. Which carries it? | C4 waits on P2-N050; or C4's CLAUDE.md change folds into P2-N050 and C4 keeps the process pages; or C4 writes it and P2-N050 rebases | C4 waits on P2-N050, which is specified and holds the 2026-11-19 finding |
-| A3 | How is the cost of a task taken in an attached session measured, given the hook charges everything since the session's previous close? | From the claim for a task marked attached, the 2026-11-16 window kept for every other task; or recorded with `source: "reported"` and a stated window; or kept as it is and read as an upper bound | From the claim for an attached task only: it is the one case where the session's earlier work is not the task's |
-| A4 | Does the W-008 amendment join the next upstream batch behind P4-N026's, as P3-N012 does under D214, or go now as its own? | Join the next batch; or go now as its own | Join the next batch: D214 keeps one batch in flight, and the report rule is not urgent while the four parts stay |
-| A5 | Ratify or strike the term *attached assistant*. | Ratify; or strike it and name the thing another way | Ratify: the owner's items say "an assistant attached to a project", and the term is used across these pages |
+| Ask | Question | Options | Default | Answered |
+|---|---|---|---|---|
+| A1 | Does the view keep the answer form on an open decision once decisions are answered in the session? | Keep it as the fallback, with the open decisions still listed; or remove it and make the session the only path | Keep it: an assistant session is not always open, 62 of the last 72 answers came through the view, and W1 of P5-N003 is already moving the form onto the node's row | **D227**: kept as the fallback, and the owner: "keep it as a fallback, perhaps in a separate page or panel" |
+| A2 | C4 rewrites CLAUDE.md's "Delegated tasks", which P2-N050's criterion 1 also rewrites. Which carries it? | C4 waits on P2-N050; or C4's CLAUDE.md change folds into P2-N050 and C4 keeps the process pages; or C4 writes it and P2-N050 rebases | C4 waits on P2-N050, which is specified and holds the 2026-11-19 finding | **D228**: C4 waits on P2-N050 |
+| A3 | How is the cost of a task taken in an attached session measured, given the hook charges everything since the session's previous close? | From the claim for a task marked attached, the 2026-11-16 window kept for every other task; or recorded with `source: "reported"` and a stated window; or kept as it is and read as an upper bound | From the claim for an attached task only: it is the one case where the session's earlier work is not the task's | **D229**: from the claim for a task worked by the assistant; every other task keeps the 2026-11-16 window |
+| A4 | Does the W-008 amendment join the next upstream batch behind P4-N026's, as P3-N012 does under D214, or go now as its own? | Join the next batch; or go now as its own | Join the next batch: D214 keeps one batch in flight, and the report rule is not urgent while the four parts stay | **D230**: join the next batch |
+| A5 | Ratify or strike the term *attached assistant*. | Ratify; or strike it and name the thing another way | Ratify: the owner's items say "an assistant attached to a project", and the term is used across these pages | **D231**: *attached assistant* ratified; *way A*, *way B* and *way C* struck |
 
 ## Risks
 
@@ -269,7 +277,8 @@ specify step waits on them.
   every `task_open` answer and the view; a change to it deploys on its
   own merge, and a failed deploy after the service's own merge is
   still unreported (P2-N080).
-- **Way B weakens the loop's one protection against itself.** The
+- **A task the assistant works weakens the loop's one protection
+  against itself.** The
   service refuses a write outside an open task, and the 15 pull
   requests named by no task show the practice drifting past that. C4's
   page change is the whole defence; nothing enforces it.
@@ -279,8 +288,7 @@ specify step waits on them.
 - **Attached assistant**: the assistant session a person works in
   alongside a project, which talks to the owner, raises and closes
   decisions on their words, and may take a task itself or delegate
-  one. Ask A5 asks the owner to ratify or strike it.
-- **Way A, way B, way C**: the three ways a task is taken — fired by
-  the service, taken by the attached assistant, or delegated by it to
-  an agent session it starts. Named so the children and the task
-  record can cite them; their ratification follows A5's answer.
+  one. Ratified by D231, 2026-12-01.
+- *Way A*, *way B* and *way C* were struck by D231. The three ways
+  are named by what they are: a task run by the service, a task
+  worked by the assistant, a task delegated by the assistant.
