@@ -46,6 +46,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of The answerer and the owner's words on a decision (P5-N016) [majodali/project-orchestrator-service] [specified] — T382
 - Determination on W-001 sequence mode (P3-N016) [executing] — T378
 - The step's repository and the break down offer in the loop (P2-N111) [majodali/project-orchestrator-service] [executing] — T381
 - The node a fired session is offered (P2-N113) [identified] — T380
@@ -168,6 +169,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A decision records who answered it and, when a session closed it on the owner's words, those words as given, and the view shows both.
     after P5-N007 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C3 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C3. The answerer and the owner's words on a decision". Adds two fields to the decision record: answeredBy ("view" or the closing session's string) and ownerWords (the owner's words verbatim when a session closed it on them). The gap, measured at commit e13e335: no field says who answered, and of 21 decisions closed in the attached assistant session 12 are neither the default nor any option as written, so a reader of the state file alone cannot tell the owner's answer from a session's reading of one. Criterion 6 also bumps this repository's project-orchestrator-service pin, which ask A6 puts to the owner.
+    - check: **Verification of The answerer and the owner's words on a decision** (P5-N016, specified) [majodali/project-orchestrator-service]
+      P5-N008 is verified against its outcome.
+      [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
   - **The three ways a task is taken** (P5-N009, done 2026-12-01)
     The process pages and both CLAUDE.md files say who takes a task in each of the three ways, what is the same in all three, and what an attached assistant may not do on its own judgement.
     after P5-N006, P2-N050 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
