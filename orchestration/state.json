@@ -4354,7 +4354,7 @@
       "kind": "work",
       "title": "The service's answer to a fired session",
       "outcome": "`task_next` answers a session the service fired with the node and step it was fired for, matched on the session's own identifier and answered first while on offer, and the bare-attempt count ignores a fire whose session claimed anything.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N113",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -14214,6 +14214,26 @@
       "ref": null,
       "pr": null,
       "summary": "Rework: merge main into PR #90's branch to resolve the conflict so GitHub checks can run; no functional changes.",
+      "notes": null
+    },
+    {
+      "id": "T436",
+      "node": "P2-N122",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "cloud-session-015Vm2MtcJx2K6vDV2PZBqyn-implementer",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T22:07:43Z",
+      "closed": null,
+      "base": "52d9a892635c6ec16510736c4e35cacae0678392",
+      "ref": null,
+      "pr": null,
+      "summary": "Implement task_next matching for a fired session: answer the node/step it was fired for, matched by session identifier, within the six-hour window; bare-attempt count ignores claimed fires.",
       "notes": null
     }
   ],

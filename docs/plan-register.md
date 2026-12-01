@@ -157,7 +157,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N111 [done] The step's repository and the break down offer in the loop — plan: plans/p2-n071-break-down-and-repository.md
     - P2-N112 [done] The offer rule in this repository's pages and tools — plan: plans/p2-n071-break-down-and-repository.md
     - P2-N113 [broken-down] The node a fired session is offered — plan: plans/p2-n113-fired-session-node.md · spec: specs/p2-n113-fired-session-node.md
-      - P2-N122 [specified] The service's answer to a fired session — plan: plans/p2-n113-fired-session-node.md
+      - P2-N122 [executing] The service's answer to a fired session — plan: plans/p2-n113-fired-session-node.md
       - P2-N123 [specified] The pages and prompts for a fired session — plan: plans/p2-n113-fired-session-node.md
     - P2-N130 [specified] This repository's type check passing after the pin move
   - P2-N077 [done] Readable long text on the view's node page
