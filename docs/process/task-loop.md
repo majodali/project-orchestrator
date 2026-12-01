@@ -247,12 +247,10 @@ A session start hook in this repository (`.claude/settings.json`,
   tasks on offer, what is in flight, what waits on the owner, and what
   to do with it. The agent does not restate it; in its first reply it
   names the task it would take and asks before it claims anything.
-- A session a scheduled task fires claims what `task_next` answers
-  with `task_open`, without asking a person: the fire is the owner's
-  own instruction. The orchestrator role is the exception, kept as
-  the owner's fallback: a session it starts still claims by its
-  brief (CLAUDE.md, Delegated tasks; [how we
-  work](how-we-work.md#starting-a-session)).
+- A session a scheduled task fires claims unasked with `task_open`
+  what `task_next` answers: the fire is the owner's own instruction.
+  The orchestrator role is the exception and fallback: a session it
+  starts still claims by its brief (CLAUDE.md, Delegated tasks; [how we work](how-we-work.md#starting-a-session)).
 - It shows the person a few lines as `systemMessage`: the commit,
   what is on offer, what is in flight, how much waits on them. Nothing
   lets the agent speak first, so this is how the person learns the
