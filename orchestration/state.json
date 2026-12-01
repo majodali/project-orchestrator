@@ -4841,7 +4841,7 @@
       "kind": "work",
       "title": "The merge watch and the report",
       "outcome": "Every merge the service makes is watched, and a failed check on the merged commit opens one decision for the owner on the node that merge completed.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N080",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -4852,7 +4852,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "C1 of P2-N080. Its criteria are the twenty under \"C1 — the merge watch and the report\" in docs/specs/p2-n080-deploy-report.md, with that document's findings F5 to F9, the three numbers it fixes (the grace, the verdict bound, the read cap) and its sections \"Where the code goes\", \"The journal lines\" and \"The decision the owner sees\". Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 (\"Break them down\"), from the specification; the criteria are the specification's and are not restated here."
     },
     {
@@ -4860,7 +4860,7 @@
       "kind": "check",
       "title": "Verification of The merge watch and the report",
       "outcome": "P2-N118 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N118",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -4871,7 +4871,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -15221,7 +15221,7 @@
       "id": "T464",
       "node": "P2-N140",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mqk6S29tNAAtoB91qy",
@@ -15230,11 +15230,11 @@
         "out": null
       },
       "opened": "2026-12-01T23:30:56Z",
-      "closed": null,
+      "closed": "2026-12-01T23:36:19Z",
       "base": "84124b73a7edd42022f3a33c32eb010af98278f1",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N118, The merge watch and the report, against its criteria and outcome at its pull request's head, after the rework for criterion 5.",
+      "summary": "All 20 criteria met at PR #87 head 85468fb (branch t397-p2-n118-merge-watch, two commits, none after T460 closed). Criterion 5 now stands in the description with F2's reading of D130/D152, and viewActionLatency's titles match (11/19). Build, 515 tests, lint and format pass in a read-only clone; PR #87's six checks are green.",
       "notes": null
     },
     {
@@ -20177,6 +20177,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T456 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D342",
+      "node": "P2-N118",
+      "question": "The fired brief for this verification read \"repository majodali/project-orchestrator-service, commit 0f2b25a4ade5cfde5c3490e7de78c367bed1585d\", but 0f2b25a4 is a commit in the coordinating repository (T460's close), not in the service repository, whose PR head is 85468fb5. One sentence names two repositories' commits as one. Fix the fired brief's wording, or leave it?",
+      "options": [
+        "A: record the finding only; no node",
+        "B: add a node to the plan for the fired brief's wording, naming the state commit as the coordinating repository's and the node's repository separately"
+      ],
+      "default": "A: record the finding only; no node",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T464 at close.",
       "standing": false,
       "source": null
     }

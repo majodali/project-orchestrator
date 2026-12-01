@@ -13,6 +13,7 @@ Open decisions:
 - D333 on Watches for the attached assistant and a triager for general events (P5-N033): The node's outcome and the term watch say the service wakes the session that set it, but the documentation says every fire creates a new session and only a person continues an existing one. How does the node read? Default: Reword to a successor session: it is buildable now, and the owner's purpose - that the plan reaches the assistant without the owner writing first - is met by a fresh session that reads the watch from the service.
 - D340 on Verification of The service's answer to a fired session (P2-N132) [majodali/project-orchestrator-service]: Pull request majodali/project-orchestrator-service#92 has every one of criteria 1 to 14 met, but its `Browser checks` job is red. That job (P5-N031) reached main after this branch's base, exercises src/view/, and the merge commit 2f9cdf8 carries src/view/ and .github/workflows/checks.yml byte-identical to main's — #92 touches no file under src/view/. I ran all six browser checks locally on 2f9cdf8 itself and all six passed, with the environment's preinstalled Playwright 1.63.0 rather than the pinned 1.65.2, so the failure did not reproduce. I could not read the job's log: `gh api` and api.github.com are both refused for this repository in this session, so I do not name a cause. How should the red job be treated? Default: A: merge over it, the next verify task closing `closed`, since the red job's subject is main's own view code and all six checks pass locally on the merge commit.
 - D341 on An action answered by a fragment (P5-N021) [majodali/project-orchestrator-service]: The specification's section "The script is required" says a page served where no script runs "says so plainly rather than showing something half-rendered", but no node in P5-N003's path carries that notice. With X4 landed, a write submitted with scripts disabled now paints the raw JSON answer in the window, and the two browser checks were changed to assert only that the write commits. Accept that as is, or give the notice a node? Default: Accept as is: no node now, the view requires its script (D223)
+- D342 on The merge watch and the report (P2-N118) [majodali/project-orchestrator-service]: The fired brief for this verification read "repository majodali/project-orchestrator-service, commit 0f2b25a4ade5cfde5c3490e7de78c367bed1585d", but 0f2b25a4 is a commit in the coordinating repository (T460's close), not in the service repository, whose PR head is 85468fb5. One sentence names two repositories' commits as one. Fix the fired brief's wording, or leave it? Default: A: record the finding only; no node
 
 Gated nodes:
 
@@ -33,6 +34,8 @@ Gated nodes:
 
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - Watches for the attached assistant and a triager for general events (P5-N033) [planned]
+- The failed merge in the view (P2-N119) [majodali/project-orchestrator-service] [specified]
+- The rule for a failed check after a merge (P2-N120) [specified]
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -42,7 +45,6 @@ Gated nodes:
 - Verification of The browser checks' test derived from the folder (P5-N040) [majodali/project-orchestrator-service] [specified] — T466
 - Verification of The journal bounded by calendar month (P2-N139) [majodali/project-orchestrator-service] [specified] — T465
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459
-- Verification of The merge watch and the report (P2-N140) [majodali/project-orchestrator-service] [specified] — T464
 
 ## In progress, children carry the work
 
@@ -66,7 +68,6 @@ Gated nodes:
 - The node a fired session is offered (P2-N113) [broken-down]
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [verifying]
 - Report of a failed deploy after the service's own merge (P2-N080) [broken-down]
-- The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [verifying]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 
 ## Waiting on a dependency
@@ -84,8 +85,6 @@ Gated nodes:
 - View trial with its measured delay (P2-N041) [majodali/project-orchestrator-service] [specified] — after Session, duration and criteria on pages (P2-N039) [majodali/project-orchestrator-service], Feedback in place and the node panel (P2-N040) [majodali/project-orchestrator-service]
 - Session field adopted in this repository (P2-N042) [specified] — after Session, duration and criteria on pages (P2-N039) [majodali/project-orchestrator-service]
 - The pages and prompts for a fired session (P2-N123) [specified] — after The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service]
-- The failed merge in the view (P2-N119) [majodali/project-orchestrator-service] [specified] — after The merge watch and the report (P2-N118) [majodali/project-orchestrator-service]
-- The rule for a failed check after a merge (P2-N120) [specified] — after The merge watch and the report (P2-N118) [majodali/project-orchestrator-service]
 - The reviewer's page and the process pages on a reading (P2-N128) [specified] — after The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service]
 
 ## Blocked
@@ -720,11 +719,10 @@ Documents: [plan](plans/orchestration-service.md).
   When a commit the service merged fails its own post-merge checks — a failed deploy among them — the owner learns of it as an open decision on the node that merge completed, and the view marks that node.
   [plan](plans/p2-n080-deploy-report.md), [spec](specs/p2-n080-deploy-report.md)
   Note: Added at the owner's instruction, 2026-11-27 ("add both nodes"), under D148 (standing). Its work is in majodali/project-orchestrator-service (standing scope, RU-016), where a merge deploys, so it starts on approval. Why. On 2026-11-27 at 08:36 UTC the service merged majodali/project-orchestrator-service#62 when the verification of P2-N072 closed. Deploy run 57 for that merge failed at the smoke test, so production stayed at the merge of #60 (commit 9874d87) while the plan showed P2-N072 done. Nobody saw it until the owner's own merge of #61 failed the same way in run 58, two and a half hours later. The cause that day was the smoke test itself (an answer over 128 KB passed through an environment variable, fixed by hand in a pull request of its own), but the gap is general: a merge by the owner is watched by the owner; a merge by the service is watched by nobody. What the plan step settles. Where the report comes from: the service reading the Deploy run after its merge, the deploy workflow calling the service, or the reviewer's close waiting for the deploy. What the owner sees and where (the view). Whether the node reopens. How it fits P2-N063, whose previews verify before the merge but do not watch the production deploy after it. The App's permissions today may not include reading Actions runs (D130, D152). Recorded at the owner's instruction, 2026-11-30 ("clear them"): this node carries no repository while it is planned, because a planning step is done in majodali/project-orchestrator and the service fires and offers a step by the node's repository (the gap is on P2-N071's note). Its work is still in majodali/project-orchestrator-service: the plan step sets `repository` to that on this node, or on the children it proposes, before any execute step is offered.
-  - **The merge watch and the report** (P2-N118, verifying) [majodali/project-orchestrator-service]
+  - **The merge watch and the report** (P2-N118, done 2026-12-01) [majodali/project-orchestrator-service]
     Every merge the service makes is watched, and a failed check on the merged commit opens one decision for the owner on the node that merge completed.
+    1 open decision
     Note: C1 of P2-N080. Its criteria are the twenty under "C1 — the merge watch and the report" in docs/specs/p2-n080-deploy-report.md, with that document's findings F5 to F9, the three numbers it fixes (the grace, the verdict bound, the read cap) and its sections "Where the code goes", "The journal lines" and "The decision the owner sees". Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-    - check: **Verification of The merge watch and the report** (P2-N140, specified) [majodali/project-orchestrator-service]
-      P2-N118 is verified against its outcome.
   - **The failed merge in the view** (P2-N119, specified) [majodali/project-orchestrator-service]
     The view's landing page and the node's own page name each failed merge watch still open, with the commit, the failing checks and the node.
     after P2-N118
