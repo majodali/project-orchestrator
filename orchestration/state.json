@@ -11120,6 +11120,25 @@
       "pr": "majodali/project-orchestrator-service#78",
       "summary": "Rework for criterion 5: recorded majodali/project-orchestrator-service#78 (head a2b8c5a9, CLAUDE.md 134->144, Delegated tasks rewritten to the three ways) on this task, since T348/T356 recorded only #128. Verified via git fetch of the PR ref: head unchanged from the prior verification, origin/main still at the old 134-line text (not yet merged).",
       "notes": null
+    },
+    {
+      "id": "T361",
+      "node": "P5-N015",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T04:14:55Z",
+      "closed": null,
+      "base": "3d5a95a0ccc40d5973a503713704a64a7240b9fc",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N009 \"The three ways a task is taken\" against its six criteria: the pull requests at their heads, their checks, and the files as they stand in both repositories.",
+      "notes": null
     }
   ],
   "decisions": [
