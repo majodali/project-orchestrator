@@ -12507,6 +12507,25 @@
       "pr": null,
       "summary": "Update docs/process/task-loop.md's task_next item 3 to describe what a claim's answer carries, what is shortened over budget, and how to read a shortened part in full, per P2-N081's bounded-answers spec.",
       "notes": null
+    },
+    {
+      "id": "T403",
+      "node": "P3-N031",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T19:10:02Z",
+      "closed": null,
+      "base": "dc4453315136b7c7343d667eaca17fddce7fe08c",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P3-N016, Determination on W-001 sequence mode, against its 19 criteria, with attention to criteria 11 and 12, which T383 found unmet.",
+      "notes": null
     }
   ],
   "decisions": [

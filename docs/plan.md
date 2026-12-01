@@ -40,6 +40,7 @@ Gated nodes:
 
 - The node panel beside the tree (P5-N017) [majodali/project-orchestrator-service] [executing] — T399
 - The session on the task (P5-N024) [majodali/project-orchestrator-service] [executing] — T401
+- Verification of Determination on W-001 sequence mode (P3-N031) [specified] — T403
 - The node a fired session is offered (P2-N113) [planned] — T393
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing] — T397
 - The task loop page's account of a claim (P2-N106) [executing] — T402
@@ -251,6 +252,9 @@ Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as
     A written determination says whether W-001's sequence mode needs specialising for orchestrated multi-agent projects, either as an Article 8 proposal in RU-015's delivery form or as a recorded argument that it needs none.
     after P2-N050 · [plan](plans/p3-n016-w-001-determination.md), [spec](specs/p3-n016-w-001-determination.md)
     Note: depends on P3-N015
+    - check: **Verification of Determination on W-001 sequence mode** (P3-N031, specified)
+      P3-N016 is verified against its outcome.
+      [plan](plans/p3-n016-w-001-determination.md), [spec](specs/p3-n016-w-001-determination.md)
   - **Methodology citations pinned in the process specification** (P3-N022, done 2026-11-28)
     The process specification cites the methodology at a pinned version.
     [plan](plans/p3-n015-sequence-demonstration.md)
