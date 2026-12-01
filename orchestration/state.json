@@ -4396,7 +4396,10 @@
       "parent": "P2-N122",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T443: Criteria 1-9, 11, 12 and 14 met at 135b56c. Criterion 13 not met: the matched case has no end-to-end evidence, the preview fixture carrying no journal. Criterion 10 not met: the \"exactly the fires M7 names\" half is unrecorded — re-measured, five fires, not two. The ask gives criterion 13 a route."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -14432,7 +14435,7 @@
       "id": "T443",
       "node": "P2-N132",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrRpMqwCjWCvLSizFt",
@@ -14441,11 +14444,11 @@
         "out": null
       },
       "opened": "2026-12-01T22:24:49Z",
-      "closed": null,
+      "closed": "2026-12-01T22:34:12Z",
       "base": "bcf816836a600eda1580a9ff884f3b722dfb89dd",
-      "ref": null,
+      "ref": "135b56c955b9ca2d3e08ccae8a9a8ff839ee2b33",
       "pr": null,
-      "summary": "Verify P2-N122, The service's answer to a fired session, against its criteria in docs/plans/p2-n113-fired-session-node.md, at the pull requests' heads.",
+      "summary": "Criteria 1-9, 11, 12 and 14 met at 135b56c. Criterion 13 not met: the matched case has no end-to-end evidence, the preview fixture carrying no journal. Criterion 10 not met: the \"exactly the fires M7 names\" half is unrecorded — re-measured, five fires, not two. The ask gives criterion 13 a route.",
       "notes": null
     }
   ],
@@ -19043,6 +19046,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T439 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D325",
+      "node": "P2-N132",
+      "question": "Criterion 13's matched case cannot be exercised on the preview: the fixture majodali/orchestrator-preview (377af0a) carries no orchestration/journal.jsonl, so no fired-session line can match, and CI's preview checks are /health, service_identity, tools/list and plan_read only. How does that half get its evidence?",
+      "options": [
+        "A: add a fired-session line to majodali/orchestrator-preview's orchestration/journal.jsonl — a write to a repository RU-016's standing scope does not cover, so the owner grants it",
+        "B: narrow criterion 13 to the unmatched case against the preview (verified) plus the matched case through the app in test/stateTools.test.ts, recording why the matched case cannot run on the fixture",
+        "C: leave criterion 13 open until a real fire on the fixture writes a fired-session line by itself"
+      ],
+      "default": "B: narrow criterion 13 to the unmatched case against the preview plus the matched case through the app, recording why the fixture cannot carry the matched case",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T443 at close.",
       "standing": false,
       "source": null
     }
