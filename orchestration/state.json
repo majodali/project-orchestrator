@@ -19852,9 +19852,11 @@
         "Strike one and name the thing another way"
       ],
       "default": "Ratify all four: the owner ratified watch and triager on 2026-12-01, and the compound merge watch already distinguishes P2-N080's record.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T446 at close.",
+      "chosen": "Ratify \"watch\", \"triager\" and the WA- prefix for a watch's identifier, with \"merge watch\" always written in full for P2-N080's record. \"Successor session\" is held, neither ratified nor struck, until the test the owner ordered for D333 shows whether a watch can wake the session that set it.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session's recommendation, which the owner accepted.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Test it; add the node; all others as recommended",
       "standing": false,
       "source": null
     },
