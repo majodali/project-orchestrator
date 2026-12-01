@@ -13198,6 +13198,26 @@
       "pr": null,
       "summary": "Verify P2-N081, Bounded size of the service's answers, against its criteria and outcome at the named commit.",
       "notes": null
+    },
+    {
+      "id": "T410",
+      "node": "P5-N026",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuEAiz73P9nqtgoYzd",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T19:25:08Z",
+      "closed": null,
+      "base": "189ca29b2a29f7f13f24678f04a86bb5309f40ce",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N017 (The node panel beside the tree) against its outcome and criteria, at the pull request's head in majodali/project-orchestrator-service.",
+      "notes": null
     }
   ],
   "decisions": [
