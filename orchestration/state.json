@@ -18377,9 +18377,11 @@
         "Strike criterion 5 from C5's gate and raise the measurement as its own node after the deploy"
       ],
       "default": "It carries: the rework records 0 with the method and the conclusion at the gate, and the real share and medians are taken on the post-deploy round, which is what D284 chose for the sibling and what RU-019 asks of a measurement record",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T420 at close.",
+      "chosen": "It carries: the rework records 0 with the method and the conclusion at the gate, and the real share and medians are taken on the post-deploy round that also carries criteria 3 and 6",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. All as recommended.",
       "standing": false,
       "source": null
     },
