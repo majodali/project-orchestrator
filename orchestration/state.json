@@ -637,10 +637,7 @@
       "parent": "P5-N008",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T394: Criteria 1-5 met at cc4b592: both fields, decision_close as the only writer, the view's rendering, the four tests; build, 507 tests, lint, format pass; CI green. Criterion 6 not met: project-orchestrator's pin is still 7022a99. Per D283 the rework bumps it to cc4b592. Measurement reproduced: pinned build 0/4, this build 0/3."
-      },
+      "hold": null,
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p5-n005-attached-assistant.md",
@@ -13169,7 +13166,7 @@
       "id": "T408",
       "node": "P5-N008",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": null,
@@ -13178,11 +13175,11 @@
         "out": null
       },
       "opened": "2026-12-01T19:21:38Z",
-      "closed": null,
+      "closed": "2026-12-01T19:28:21Z",
       "base": "e34b6870c24ce4172d35f4428be9b0c29f4368a0",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: bump the project-orchestrator-service pin in majodali/project-orchestrator's package.json to the deployed commit cc4b592 (D283), satisfying C3 criterion 6.",
+      "ref": "6e1b5babb9dffccecaafbc3c80c642350828242a",
+      "pr": "majodali/project-orchestrator#139",
+      "summary": "Rework: bumped the project-orchestrator-service pin in majodali/project-orchestrator's package.json and lockfile from 7022a99 to cc4b592 (D283), in a new PR there. npm run check: 0 violations, 3 unchanged warnings. Tests, lint, format clean; pre-existing typecheck error unrelated, reproduced on old pin too.",
       "notes": null
     },
     {
