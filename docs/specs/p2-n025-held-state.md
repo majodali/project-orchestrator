@@ -1,6 +1,7 @@
 # The service's held state, a bounded journal and a deploy write check — specification
 
-Status: draft
+Status: active (the owner answered its asks as D262 to D265, 2026-12-01;
+broken down into P2-N133 to P2-N138 by T444)
 
 <!-- K-007 contract: Status transitions draft → active → (superseded
      by X, because Y | closed → Backlog entry). This is node P2-N025's
@@ -253,32 +254,31 @@ majodali/project-orchestrator-service (RU-016).
 
 | Child | Criteria | Repository | After | Start |
 |---|---|---|---|---|
-| C1 a bounded journal | 1, 2, 3 | service | — | auto |
-| C2 a write check in the deploy | 4, 5 | service | — | approve (O-N025-2) |
-| C3 the view off GitHub | 6, 7, 8 | service | — | approve (O-N025-1) |
-| C5 GitHub's notifications | 18 | service | C3 | approve (O-N025-3) |
-| C4 the held state | 9 to 17, 20 | service | C3 | approve (O-N025-1) |
-| C6 the records | 19 | this repository | C4 | approve |
+| C1 **P2-N133** the journal bounded by calendar month | 1, 2, 3 | service | — | auto |
+| C2 **P2-N134** a write check in the deploy | 4, 5 | service | — | approve (O-N025-2) |
+| C3 **P2-N135** the version marker the browser polls | 6, 7, 8 | service | — | approve (O-N025-1) |
+| C5 **P2-N136** the signed webhook route for pushes | 18 | service | C3 | approve (O-N025-3) |
+| C4 **P2-N137** the held state and its mirror | 9 to 17, 20 | service | C3 | approve (O-N025-1) |
+| C6 **P2-N138** the records of where the state lives | 19 | this repository | C4 | approve |
 
-C5 sits after C3 and before C4 by ask A6; on the other answer it moves
-to after C4 and nothing else changes. C4, C5 and C6 carry `start:
-approve` so the owner places them after P5-N003's view work, as D245
-says. No child waits on P4-N008.
+C5 sits after C3 and before C4, as D262 answered. C4, C5 and C6 carry
+`start: approve` so the owner places them after P5-N003's view work, as
+D245 says. No child waits on P4-N008. The break down (T444) entered the
+six as the table says, and set one thing this file did not: C4's next
+step is `break down`, because criteria 9 to 17 and 20 are more than one
+execute task. Nothing specified above is reopened by that.
 
-## Decisions for the gate
+## Decisions at the gate, all answered 2026-12-01
 
-- **A6 — C5's place.** After C3 and before C4, so the alert mitigation
-arrives with the view's marker (recommended), or kept after C4 as D245
-placed it. Default: after C3.
-- **A7 — how the marker reaches the browser.** A presigned GET URL
-refreshed on a 403 (recommended); a REST API with an S3 integration, the
-shape the owner named; or a public-read marker object, valid while every
-served project is public. Default: the presigned URL.
-- **A8 — the deliberate red Deploy run.** One deliberate pull request
-that reddens a Deploy run on `main`, with its revert behind it
-(recommended), or proof only by hand against preprod and by a test over
-`deploy.yml`'s step order, leaving criterion 5 half met. Default: the
-deliberate run.
+- **A6 — C5's place.** Answered **D262**: after C3 and before C4, so the
+alert mitigation arrives with the view's marker.
+- **A7 — how the marker reaches the browser.** Answered **D263**: a
+presigned GET URL handed to the page at load and refreshed on a 403, not
+a REST API with an S3 integration and not a public-read object.
+- **A8 — the deliberate red Deploy run.** Answered **D264**: one
+deliberate pull request that reddens a Deploy run on `main`, with its
+revert behind it. The owner on when: "The quiet moment for D264 is
+now."
 
 ## Terms introduced
 
