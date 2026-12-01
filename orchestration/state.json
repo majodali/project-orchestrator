@@ -11731,9 +11731,12 @@
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 60,
+        "out": 21638,
+        "cacheRead": 2721979,
+        "cacheWrite": 99250
       },
+      "costSource": "transcript",
       "opened": "2026-12-01T10:12:15Z",
       "closed": "2026-12-01T10:18:53Z",
       "base": "f50e7d5da7652a9f7e05e0199c3dfe6eab1b1240",
