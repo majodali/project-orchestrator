@@ -14427,6 +14427,26 @@
       "pr": null,
       "summary": "Serve the plan tree as JSON data with a skeleton fetch on change, and persist fold/unfold state client-side across reloads.",
       "notes": null
+    },
+    {
+      "id": "T443",
+      "node": "P2-N132",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrRpMqwCjWCvLSizFt",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T22:24:49Z",
+      "closed": null,
+      "base": "bcf816836a600eda1580a9ff884f3b722dfb89dd",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N122, The service's answer to a fired session, against its criteria in docs/plans/p2-n113-fired-session-node.md, at the pull requests' heads.",
+      "notes": null
     }
   ],
   "decisions": [

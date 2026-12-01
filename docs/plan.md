@@ -40,6 +40,7 @@ Gated nodes:
 ## In flight
 
 - The tree served as data, with folds kept (P5-N020) [majodali/project-orchestrator-service] [executing] — T442
+- Verification of The service's answer to a fired session (P2-N132) [majodali/project-orchestrator-service] [specified] — T443
 
 ## In progress, children carry the work
 
@@ -651,6 +652,9 @@ Documents: [plan](plans/orchestration-service.md).
       `task_next` answers a session the service fired with the node and step it was fired for, matched on the session's own identifier and answered first while on offer, and the bare-attempt count ignores a fire whose session claimed anything.
       [plan](plans/p2-n113-fired-session-node.md)
       Note: C1 of P2-N113, added by its specify step (T393) under D280, which ratified the split: criteria 1 to 14 of docs/specs/p2-n113-fired-session-node.md, the service side — `parseTaskOpens`, `sessionBody`, `matchFiredFor` with the six-hour window and `answeredFires` in `src/fire/ledger.ts`, two appended optional parameters on `decideFires`, and the `firedFor` shape beside `brief` in `src/stateTools.ts`. Entered specified: its criteria are written, so it needs no plan step. No `after` on P2-N111: its work meets P2-N111's in `src/fire/decide.ts` and `src/fire/ledger.ts`, so its pull request is expected after that merge and its session rebases, which is sequencing, not a dependency (RU-018).
+      - check: **Verification of The service's answer to a fired session** (P2-N132, specified) [majodali/project-orchestrator-service]
+        P2-N122 is verified against its outcome.
+        [plan](plans/p2-n113-fired-session-node.md)
     - **The pages and prompts for a fired session** (P2-N123, specified)
       The process pages, the three role pages and the vocabulary say how a fired session learns its node, every session passes its own identifier, the owner has the stored prompts' sentences, and the pin carries C1.
       after P2-N122 · [plan](plans/p2-n113-fired-session-node.md)
