@@ -18166,9 +18166,11 @@
         "C: accept it now and record as a standing rule under P2-N063 that a reviewer whose session cannot reach the preview takes a deployment criterion from the recorded exercise, naming the session that made it"
       ],
       "default": "A: accept the note's 19:09Z record as criterion 12's evidence, so the next verify task on P2-N114 closes it `closed` on criteria 1 to 13",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T404 at close.",
+      "chosen": "A: accept the note's 19:09Z record as criterion 12's evidence, so the next verify task on P2-N114 closes it `closed` on criteria 1 to 13",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. All as recommended.",
       "standing": false,
       "source": null
     },
