@@ -26,6 +26,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N003 [broken-down] Analysis of the view's layout, comprehensibility and workflows — plan: plans/p5-n003-view-faults.md · spec: specs/p5-n003-view-target-form.md
     - P5-N017 [specified] The node panel beside the tree
     - P5-N018 [specified] Statuses on the nodes in place of the lists
+    - P5-N019 [specified] Statuses on the nodes in place of the lists
   - P5-N005 [broken-down] The attached assistant's part in the process — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N006 [done] The place each owner decision is answered — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N007 [done] The open decisions on demand — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
