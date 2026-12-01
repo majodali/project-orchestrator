@@ -2789,7 +2789,7 @@
       "kind": "work",
       "title": "Tasks started by the service through scheduled tasks",
       "outcome": "When a node offers a step, the service fires the owner's scheduled task for that role and repository, and the fired session pulls its task and completes it with no message from any person or session.",
-      "stage": "broken-down",
+      "stage": "verifying",
       "parent": "P2-N027",
       "repository": null,
       "after": [],
@@ -2920,7 +2920,7 @@
       "kind": "work",
       "title": "The old orchestrator parts retired",
       "outcome": "Both repositories say a fired session claims its task with task_next, and the orchestrator role, its watcher and its decision script are retired or recorded as the owner's fallback, with nothing left telling a session to start another's task.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N046",
       "repository": null,
       "after": [
@@ -2932,7 +2932,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "Slice 5 of P2-N046, carrying out D120. Criteria: docs/plans/p2-n046-service-fired-sessions.md, \"What becomes of the rest of P2-N027\" and criterion 9, and this note. Writes CLAUDE.md, .claude/agents/ and docs/process/ here, and CLAUDE.md in majodali/project-orchestrator-service (standing, RU-016), so it starts on approval. Waits for P2-N033, slice 4: nothing done is undone until the end-to-end run has passed (D120).\n\nCriteria. (1) The \"Delegated tasks\" rule in this repository's CLAUDE.md says what the 2026-11-19 test showed: a session does not start another session's task, and a session fired by a scheduled task claims with task_next without asking a person. The service repository's CLAUDE.md says the same. (2) The role pages under .claude/agents/ and their generated copies say the same, by node plugin/scripts/sync_agents.ts, and docs/process/how-we-work.md's one page on how work starts agrees with them. (3) No page in either repository still tells a session to start another session's task or to send it a brief. (4) The orchestrator role, plugin/scripts/orchestrate_next.ts and plugin/scripts/plan_watch.ts are either removed, with git keeping the history, or kept and recorded as the owner's fallback and as the only time-based nudge; whichever is done, the pages say which and why. (5) The helper-session pattern for a second repository is struck from docs/process/how-we-work.md, since a scheduled task per repository replaces it. (6) Each page stays within its line bound: how-we-work.md at or below 200 lines, CLAUDE.md and the role pages as they stand. (7) One pull request in each repository."
     },
     {
@@ -2940,7 +2940,7 @@
       "kind": "check",
       "title": "Verification of The old orchestrator parts retired",
       "outcome": "P2-N050 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N050",
       "repository": null,
       "after": [],
@@ -2950,7 +2950,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -3095,6 +3095,24 @@
         "spec": null
       },
       "done": "2026-11-27",
+      "note": null
+    },
+    {
+      "id": "P2-N102",
+      "kind": "check",
+      "title": "Verification of Tasks started by the service through scheduled tasks",
+      "outcome": "P2-N046 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N046",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": "docs/plans/p2-n046-service-fired-sessions.md",
+        "spec": null
+      },
+      "done": null,
       "note": null
     },
     {
@@ -10704,7 +10722,7 @@
       "id": "T345",
       "node": "P2-N101",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -10712,11 +10730,11 @@
         "out": null
       },
       "opened": "2026-12-01T03:18:21Z",
-      "closed": null,
+      "closed": "2026-12-01T03:25:23Z",
       "base": "6af4620b03e95cf2348bb001ebe983e98ba7c144",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N050 (The old orchestrator parts retired) against its criteria and outcome, third round after T335 and T340 closed blocked.",
+      "ref": "a6b4c16859d3bc2cb25a84e3e4fc6f1e7f0d60ab",
+      "pr": "majodali/project-orchestrator#121",
+      "summary": "Verified P2-N050 at #121 head a6b4c16 and service #76 (e2e9757, read-only clone). All seven criteria met: both CLAUDE.md files, the three role pages and their copies, how-we-work.md 198/200, task-loop.md 300/300, the orchestrator kept and recorded, one pull request each. check, test, lint, format, sync_agents pass.",
       "notes": null
     },
     {
@@ -14150,6 +14168,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D250",
+      "node": "P2-N050",
+      "question": "Criterion 6 of P2-N050 bounds CLAUDE.md and the role pages \"as they stand\". This round read that as the general 300-line maximum (how-we-work.md:194), since docs/plans/p5-n005-attached-assistant.md:41 records a bound only for the two process pages and gives 143 for CLAUDE.md and 119-129 for the role pages as lengths; under it CLAUDE.md 143->145 and each role page +1 pass. The other reading freezes each page at the length it had, and fails them. Which holds for pages with no recorded bound of their own?",
+      "options": [
+        "the general 300-line maximum, unless a page has a tighter bound recorded somewhere a session can find it",
+        "the length the page had when the criterion was written: a page named \"as it stands\" may not grow at all",
+        "record a figure for CLAUDE.md and the role pages in docs/outcome-and-edge-form.md, as how-we-work.md's 200 and task-loop.md's 300 are recorded"
+      ],
+      "default": "the general 300-line maximum unless a tighter bound is recorded, which is how this verification read it; and record a figure for CLAUDE.md and the role pages so the next round does not have to read it",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T345 at close.",
       "standing": false,
       "source": null
     }
