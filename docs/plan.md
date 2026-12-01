@@ -25,6 +25,7 @@ Gated nodes:
 - Feedback in place and the node panel (P2-N040) [majodali/project-orchestrator-service]: start needs the owner's approval
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
 - A preview a verification can rely on for its own pull request (P2-N121): start needs the owner's approval
+- The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service]: start needs the owner's approval
 
 ## Ready, starting automatically when the loop runs
 
@@ -37,7 +38,7 @@ Gated nodes:
 ## In flight
 
 - The view's browser checks in the pull-request checks (P5-N031) [majodali/project-orchestrator-service] [executing] — T430
-- What a reviewer needs from the preview, answered by the service (P2-N116) [specified] — T432
+- What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down] — T432
 
 ## In progress, children carry the work
 
@@ -701,10 +702,14 @@ Documents: [plan](plans/orchestration-service.md).
 - **Format check in the service repository's pull-request checks** (P2-N115, done 2026-12-01) [majodali/project-orchestrator-service]
   A pull request in the service repository that is not formatted fails a check, so no reviewer has to run the formatter by hand.
   Note: Added at the owner's instruction, 2026-12-01 (D267, raised by the reviewer of P2-N105 and answered as the delegating session recommended: add the job). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It starts by itself (D204). Why. .github/workflows/checks.yml runs Build, Lint, Test and SAM validate --lint. `npm run format` (prettier --check) is a script no job runs, so a node's criterion that format passes is proven only by a reviewer running it by hand and saying so. Criteria. 1. .github/workflows/checks.yml gains a job named `Format` that runs `npm run format` on every pull request, in the manner of the Lint job: the same triggers, `permissions: contents: read` and no OIDC permission. 2. The pull request shows the job failing on a commit with an unformatted file and passing once it is formatted, both runs named. 3. docs/runbook.md's list of the checks to require in branch protection names `Format` as a fifth, and says the owner adds it there; that is an action of the owner's, asked at close, and the node does not wait for it. 4. No file is reformatted beyond what the job needs to pass on main as it stands; if main does not pass today, the pull request lists the files it formatted. 5. Build, tests, lint and format pass on the pull request.
-- **What a reviewer needs from the preview, answered by the service** (P2-N116, specified)
+- **What a reviewer needs from the preview, answered by the service** (P2-N116, broken-down)
   A reviewer verifies a criterion that needs a running deployment from the service's own answer, without calling the preview from its session.
   [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md)
   Note: Added at the owner's instruction, 2026-12-01 (D269, raised by the reviewer of P5-N007 and answered as the delegating session recommended), under D148 (standing). The owner asked for it as a later node: it waits for the owner to approve its start. It carries no repository while it is planned; its work will be in majodali/project-orchestrator-service. Why. A fired reviewer's call to the preview's endpoint was refused by its session's permission check on 2026-12-01 ("Reason: [Unauthorized Access]"), though P2-N075 wrote into the reviewer's page that a criterion needing a running deployment is verified by calling the preview with `PREVIEW_MCP_AUTH_TOKEN`. Earlier fired sessions were allowed the same call (T303, T306), so the check is not consistent. The owner will not widen the session's permissions for it: the test of 2026-11-19 found the repository's permission rules are not applied in these sessions, and widening a session's permissions is what the check guards. Until this node is done, a node with such a criterion is verified from an attached assistant session. What the plan settles. What the service reads from the preview on a reviewer's behalf and when: at least that the preview serves the pull request's own commit (`service_identity`) and answers `/health`, and whether a criterion's own call (a tool's answer, a page of the view) can be named in the node and made by the service; how that answer is carried in the verify claim's answer beside the pull request's description and checks (P2-N087) and the preview's dispatch (P2-N074) without overwriting either; that the service holds the preview's token and never puts it in an answer; what the reviewer's page then says in place of P2-N075's text; and what stays impossible this way, said plainly.
+  - **The service's reading of a preview through preview_read** (P2-N127, specified) [majodali/project-orchestrator-service]
+    The service reads a pull request's preview for a reviewer — /health, the commit it serves against the pull request's expected commit, and one named call — through preview_read and inside each verify claim's preview entry.
+    [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md)
+    Note: C1 of P2-N116, added by its break down step, T432. Criteria 1 to 13 of docs/specs/p2-n116-preview-read-by-service.md: the configuration pair on a PREVIEW_DEPLOYS item, the token read at run time (D298), a reading's fields, preview_read and its refusals, the named call (D297), the reading nested in each verify claim's preview entry carrying an endpoint, and the end-to-end record. Starts on the owner's approval (D204): O-n116-1 extends the PREVIEW_DEPLOYS repository variable, which only the owner sets, and the secret's name must fall under what criterion 2's statement covers (F4 of the specification).
 
 ## Decisions taken
 
