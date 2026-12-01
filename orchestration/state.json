@@ -13061,9 +13061,9 @@
         "B: narrow it to repositories listed in a new DEPLOY_WATCH variable, a setting the owner maintains"
       ],
       "default": "A: ratify the widened outcome.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T321 at close.",
+      "chosen": "A: ratify the widened outcome.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words.",
       "standing": false,
       "source": null
     },
