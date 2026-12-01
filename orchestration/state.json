@@ -18324,9 +18324,11 @@
         "B: correct criterion 14's wording in docs/specs/p2-n081-bounded-answers.md under a new node, so the specification matches D266."
       ],
       "default": "A: leave it. D266 is on the node and records the ratified reading; the specification is a closed record once P2-N081 is done, and no rework follows from this verdict.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T409 at close.",
+      "chosen": "A: leave it. P2-N081 is done, D266 records the ratified reading beside the criterion, and no further node is added.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. All as recommended.",
       "standing": false,
       "source": null
     },
