@@ -484,7 +484,7 @@
       "kind": "work",
       "title": "The W-008 amendment proposal",
       "outcome": "A proposal is ready for the owner to carry that asks the methodology to let a report drop the parts the reader's own surface already shows, in the delivery form this project uses.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N005",
       "repository": null,
       "after": [
@@ -10736,6 +10736,25 @@
       "ref": null,
       "pr": null,
       "summary": "Add a tool that answers every open decision in one call, with node, task, session, options and default, so an attached assistant doesn't need to read the whole state file.",
+      "notes": null
+    },
+    {
+      "id": "T347",
+      "node": "P5-N011",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T03:22:24Z",
+      "closed": null,
+      "base": "afff6808ff12c740364e74154341d0954deac8af",
+      "ref": null,
+      "pr": null,
+      "summary": "Draft the W-008 amendment proposal: a proposal under docs/proposals/ asking the methodology to let a report drop parts its reader's own surface already shows, per RU-015/RU-022, gated behind the batch per D230.",
       "notes": null
     }
   ],
