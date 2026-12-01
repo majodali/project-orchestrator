@@ -50,10 +50,10 @@ Gated nodes:
 - Tasks started by the service through scheduled tasks (P2-N046) [verifying]
 - The break down offer and the planning step's repository (P2-N071) [planned]
 - Report of a failed deploy after the service's own merge (P2-N080) [specified]
+- The claim's envelope (P2-N104) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
-- Verification of The claim's envelope (P2-N109) [majodali/project-orchestrator-service] [specified] — T370
 - Verification of The bounded write answer (P2-N108) [majodali/project-orchestrator-service] [specified] — T369
 
 ## In progress, children carry the work
@@ -74,7 +74,6 @@ Gated nodes:
 - Orchestrator session that keeps work moving (P2-N027) [broken-down]
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
 - Bounded size of the service's answers (P2-N081) [broken-down]
-- The claim's envelope (P2-N104) [majodali/project-orchestrator-service] [verifying]
 - The bounded write answer (P2-N105) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
@@ -95,6 +94,7 @@ Gated nodes:
 
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of Tasks started by the service through scheduled tasks (P2-N102) [specified] — T350: Criterion 9 not met: majodali/project-orchestrator-service's CLAUDE.md on main (a28139c) still reads "A session may start another session to do one task". P2-N050's fix stands unmerged on branch t332-p2-n050-retire-delegation (e2e9757). Criteria 1-8 met; 8 as recorded (RU-019, D179). Rework: land that change in the service repository.
+- Verification of The claim's envelope (P2-N109) [majodali/project-orchestrator-service] [specified] — T370: Criterion 9 not met: the stage-3 `shortened` entry ("the standing decisions: chosen text cut to 120 characters", src/model/claimEnvelope.ts:178) names no way to read the full text, unlike stages 1, 2 and 4. Criteria 5-8, 12, 13, 16, 18, 19 met; build, 502 tests, lint, format pass. Also: the budget measurement excludes the claim's outer fields (F6).
 
 ## The plan
 
@@ -629,7 +629,7 @@ Documents: [plan](plans/orchestration-service.md).
     A claim answers the claimed node whole and everything else lean, reduced in the plan's stated order when it is over budget, and never drops a precedent by identifier.
     after P2-N103 · [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)
     Note: C2 of P2-N081, entered by its break down step, T364, 2026-12-01. Waits on C1 (P2-N103) for the budget module and the measuring harness. Design: sections 2 and 3 of the plan, docs/plans/p2-n081-bounded-answers.md, and D236 (option A: a precedent's text is shortened or replaced by a pointer only when the budget requires, and no precedent is ever dropped). Work in majodali/project-orchestrator-service (RU-016). Starts automatically (D204). Criteria, the specification's (docs/specs/p2-n081-bounded-answers.md) that name C2, in short: 5. The envelope carries each of the ancestors' decisions as `id`, `node`, `question` (cut to 120 characters), `chosen` (cut to 300), `decided` and `source`, and a decision also in the standing block is not repeated there (F10). 6. The standing block carries every standing decision by identifier, in every claim, at every stage of reduction, with the keys `chosen`, `id`, `question` and `source` and no others (F7). 7. `tasks` carries the five highest task identifiers on the node, in descending order, and `tasksOmitted`, the count of the rest (F9). 8. The claimed node's own record is answered whole, with its note, at every stage of reduction. A test asserts it for a node whose note is over 15,000 characters. 9. Over budget, the answer is reduced in the plan's section 3 order and no other, and carries `shortened`, a `string[]` naming each part reduced and how to read it in full; with every stage applied and the answer still over budget, it is sent whole and the last entry says by how many bytes the budget was exceeded. 12. With a synthetic state of 200 nodes and 100 standing precedents, every claim's envelope is under 24 KB and no precedent is missing by identifier. A test shows it. 13. A test builds a claim over a 193-node state and over a 400-node state and asserts the envelope does not grow with the number of nodes. 16. Each changed tool's description says what its answer carries and what it leaves out. 18. No existing test is rewritten (F4); a test changed beyond being added to is an ask. 19. Build, tests, lint and format pass on the pull request, and it changes no file the service owns.
-    - check: **Verification of The claim's envelope** (P2-N109, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The claim's envelope** (P2-N109, specified, blocked: T370: Criterion 9 not met: the stage-3 `shortened` entry ("the standing decisions: chosen text cut to 120 characters", src/model/claimEnvelope.ts:178) names no way to read the full text, unlike stages 1, 2 and 4. Criteria 5-8, 12, 13, 16, 18, 19 met; build, 502 tests, lint, format pass. Also: the budget measurement excludes the claim's outer fields (F6).) [majodali/project-orchestrator-service]
       P2-N104 is verified against its outcome.
       [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)
   - **The bounded write answer** (P2-N105, verifying) [majodali/project-orchestrator-service]
