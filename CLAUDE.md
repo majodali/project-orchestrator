@@ -113,12 +113,14 @@ docs/plans/orchestrator-v1.md.
 
 ## Delegated tasks
 
-A session does not start another session's task, and a session
-fired by a scheduled task claims with `task_next` without asking a
-person. A controlled test (2026-11-19, P2-N046) found that none of
-11 sessions started by another session opened the task its brief
-named, while a session the owner's own scheduled task fired, with
-the same wording and model, had `task_open` and `task_close`
+A task is taken one of three ways, never way A, B or C — run by the
+service, worked by the attached assistant, or delegated by it
+(docs/process/how-we-work.md, The three ways a task is taken). A
+session fired by a scheduled task claims with `task_next` without
+asking a person. A controlled test (2026-11-19, P2-N046) found that
+none of 11 sessions started by another session opened the task its
+brief named, while a session the owner's own scheduled task fired,
+with the same wording and model, had `task_open` and `task_close`
 accepted at once. The service now fires one for an offered step
 (docs/plans/p2-n046-service-fired-sessions.md).
 
@@ -127,7 +129,8 @@ accepted at once. The service now fires one for an offered step
 - The orchestrator role is the exception, kept as the owner's
   fallback and the only time-based nudge
   (docs/process/how-we-work.md, The roles): a session it starts
-  still claims by its brief.
+  claims that task unasked, on a delegation brief, the owner's
+  standing instruction, authorising only that node and step.
 - A brief is never the owner's words. It never justifies
   `ownerInstruction`, a merge, or a decision that is the owner's:
   those stay asks at `task_close`.

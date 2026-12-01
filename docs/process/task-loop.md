@@ -123,9 +123,8 @@ plan document from `plan`, the specification from `specify`. Then:
   gate the node at its stage, and it offers the same step again once
   they are answered; a new task continues on the same pull request.
   This is how a task that cannot finish without the owner hands over.
-- `needs-judgment`, no ask: the node is held `gated` with the summary
-  as reason, and the owner lifts the hold.
-- `blocked`, no ask: the node is held `blocked` the same way.
+- `needs-judgment` or `blocked`, no ask: the node is held `gated` or
+  `blocked` with the summary as reason, and the owner lifts the hold.
 - A verification closed `blocked` has failed, with or without asks:
   the check node is held, as above.
 - `stale`: the record only.
@@ -136,12 +135,11 @@ Each returns the session to the owner by making the next step
 unavailable and saying why in the tool's answer:
 
 - A failed check of the state file: the write is refused with the
-  violations and nothing is committed.
-- A changed scope: the close above.
+  violations and nothing committed; a changed scope: the close above.
 - An open decision on the node: `task_next` passes the node by and
   `task_open` refuses it, naming the decision.
-- An ask at close: the decisions opened at close.
-- A hold with no ask: the owner lifts it in the view.
+- An ask at close: the decisions opened at close; a hold with no ask:
+  the owner lifts it in the view.
 
 A failed verification is not a stop: the loop goes on to the rework.
 
@@ -153,12 +151,12 @@ on a person (owner, 2026-11-11): a criterion needing a running deployment is ver
 a pull request and never merges it.
 
 - A planning step (`plan`, `specify`, `break down`) has no
-  verification: its pull request merges at its `closed` close.
-- An `execute` step's pull request stays open at its close and merges
+  verification: its pull request merges at its `closed` close. An
+  `execute` step's pull request stays open at its close and merges
   when the verification closes `closed`, with every other unmerged
   pull request of the node's closed tasks.
-- The owner's acceptance in the view, and `node_update` to `done`, merge the
-  same way before they commit: validated first, so a refusal merges nothing.
+- The owner's acceptance in the view, and `node_update` to `done`,
+  merge the same way, validated first, so a refusal merges nothing.
 - The merge goes through GitHub's merge endpoint, so branch protection
   decides. The service also refuses a pull request whose checks are
   failing or still running, that conflicts with its base, or that is a
@@ -181,13 +179,14 @@ installed on each repository whose pull requests the tasks carry.
 An obsolete node is removed, never parked or held, and git keeps its
 history (decision 12; owner, 2026-11-11). `node_remove(nodeId, reason)`
 removes the node with everything below it, their tasks and their
-decisions; its journal line carries what the removed tasks cost, since
-they leave the state file; a node that waited for a removed one no longer does; a
-`broken-down` parent whose remaining work is all done enters
-`verifying`. It is refused while a task is open under the node. The
-state file's `highWater` records the highest number removed under
-each identifier prefix, so no identifier is minted twice (invariant
-1). A hold or a park is for work that will resume.
+decisions; its journal line carries what the removed tasks cost,
+since they leave the state file; a node that waited for a removed
+one no longer does; a `broken-down` parent whose remaining work is
+all done enters `verifying`. It is refused while a task is open
+under the node. The state file's `highWater` records the highest
+number removed under each identifier prefix, so no identifier is
+minted twice (invariant 1). A hold or a park is for work that will
+resume.
 
 ### Cost capture
 
@@ -210,10 +209,9 @@ the subscription.
   every token of a session is in exactly one task; a task opened
   inside another takes what came before its own close.
 - A headless run, one task per run, calls `task_cost` with its
-  result's usage and source `headless`. That is the documented source
-  and the one to prefer once a script drives the loop.
-- Tokens a session gives at `task_close` are kept and marked
-  `reported`.
+  result's usage and source `headless`, the one to prefer once a
+  script drives the loop. Tokens a session gives at `task_close` are
+  kept and marked `reported`.
 
 Limits, stated so nobody trusts the figure further than it goes: the
 transcript's format is internal to Claude Code and undocumented, so
@@ -221,9 +219,9 @@ the hook reads it tolerantly and may break on a release; the
 transcript is written a moment behind the conversation, so the last
 message can be missed; a task opened in one session and closed in
 another is not measured; a task closed before 2026-11-11, or in a
-session without the hook, has no measured cost; and repository hooks
-do not run in multi-repository cloud sessions or in cloud project
-threads.
+session without the hook, has no measured cost; and repository
+hooks do not run in multi-repository cloud sessions or cloud
+project threads.
 
 ### What a session sees when it starts
 
@@ -247,10 +245,12 @@ A session start hook in this repository (`.claude/settings.json`,
   tasks on offer, what is in flight, what waits on the owner, and what
   to do with it. The agent does not restate it; in its first reply it
   names the task it would take and asks before it claims anything.
-- A session a scheduled task fires claims unasked with `task_open`
+- A task is taken one of three ways — run by the service, worked by
+  the attached assistant, or delegated by it, never way A, B or C. A
+  session a scheduled task fires claims unasked with `task_open`
   what `task_next` answers: the fire is the owner's own instruction.
   The orchestrator role is the exception and fallback: a session it
-  starts still claims by its brief (CLAUDE.md, Delegated tasks; [how we work](how-we-work.md#starting-a-session)).
+  starts still claims by its brief (CLAUDE.md, Delegated tasks).
 - It shows the person a few lines as `systemMessage`: the commit,
   what is on offer, what is in flight, how much waits on them. Nothing
   lets the agent speak first, so this is how the person learns the
