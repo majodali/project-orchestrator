@@ -43,7 +43,6 @@ Gated nodes:
 
 ## In flight
 
-- The tree served as data, with folds kept (P5-N020) [majodali/project-orchestrator-service] [executing] — T442
 - The view at the full width of the window (P5-N030) [majodali/project-orchestrator-service] [executing] — T445
 - Watches for the attached assistant and a triager for general events (P5-N033) [identified] — T446
 - The journal bounded by calendar month (P2-N133) [majodali/project-orchestrator-service] [executing] — T447
@@ -52,6 +51,7 @@ Gated nodes:
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
+- The tree served as data, with folds kept (P5-N020) [majodali/project-orchestrator-service] [verifying]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -164,7 +164,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The three lists are gone, every node row carries its status and a recently finished node its quasi-status, each ancestor carries a count per status, and a control moves the owner to the next node that needs them.
     after P5-N017 · 1 open decision
     Note: X2 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here. Recorded at the owner's instruction, 2026-12-01 (D317, answered as the delegating session recommended: neither option). The checks on majodali/project-orchestrator-service#90 did not start because the pull request conflicts with main: GitHub reported it `dirty` at head b0dfebe on 2026-12-01, and it runs no `pull_request` workflow on a pull request it cannot merge. It is not a lost event, and no re-run can help. The verification closes blocked on the conflict; the rework merges main into the branch, resolves the conflict, and the five checks then run on the new commit. Note for that rework: main gained `nextStep` on every node (P2-N111, #83) and the session field on a task (P5-N024, #85) since this branch was cut, and a hand-built sample node must carry `nextStep`. The same cause explains D279 on P2-N104 that morning.
-  - **The tree served as data, with folds kept** (P5-N020, executing) [majodali/project-orchestrator-service]
+  - **The tree served as data, with folds kept** (P5-N020, verifying) [majodali/project-orchestrator-service]
     The page fetches the skeleton rather than a whole page when the plan changes, and the folds and the unfold mode survive a reload.
     after P5-N019
     Note: X3 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.

@@ -446,7 +446,7 @@
       "kind": "work",
       "title": "The tree served as data, with folds kept",
       "outcome": "The page fetches the skeleton rather than a whole page when the plan changes, and the folds and the unfold mode survive a reload.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -461,6 +461,25 @@
       },
       "done": null,
       "note": "X3 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in \"The path\" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 (\"Break them down\"), from the specification; the criteria are the specification's and are not restated here."
+    },
+    {
+      "id": "P5-N034",
+      "kind": "check",
+      "title": "Verification of The tree served as data, with folds kept",
+      "outcome": "P5-N020 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N020",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N021",
@@ -14554,7 +14573,7 @@
       "id": "T442",
       "node": "P5-N020",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mqi87kVd8CGmaztBue",
@@ -14563,11 +14582,11 @@
         "out": null
       },
       "opened": "2026-12-01T22:20:29Z",
-      "closed": null,
+      "closed": "2026-12-01T22:46:31Z",
       "base": "8467f437522eb90506f6cf5a0a799f0e6b7c225d",
-      "ref": null,
-      "pr": null,
-      "summary": "Serve the plan tree as JSON data with a skeleton fetch on change, and persist fold/unfold state client-side across reloads.",
+      "ref": "5805d1b0350560abd773853a3fae1d621160d14b",
+      "pr": "majodali/project-orchestrator-service#93",
+      "summary": "Added GET /view/&lt;owner&gt;/&lt;repo&gt;/api/tree, the skeleton; the script patches rows from it on background updates instead of fetching the whole page, falling back to the whole page only when a node was added or removed. Fold state and unfold mode now live in localStorage and survive a reload. Covered by a new vitest test and a hand-run browser check; CI green.",
       "notes": null
     },
     {
