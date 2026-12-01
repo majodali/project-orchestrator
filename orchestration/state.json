@@ -703,7 +703,7 @@
       "kind": "work",
       "title": "A pull request's check state in the node panel",
       "outcome": "Where the owner accepts a review, the panel shows each pull request of the node with whether its checks passed and whether it can be merged.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -15133,6 +15133,26 @@
       "ref": null,
       "pr": null,
       "summary": "Rework from T455: add the Checks:Read-only permission note to PR #87's description (criterion 5), and fix viewActionLatency's stale test names (8/16 vs 11/19).",
+      "notes": null
+    },
+    {
+      "id": "T461",
+      "node": "P5-N036",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MraWFekPqQSvb2mH7v",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T23:28:21Z",
+      "closed": null,
+      "base": "98ed333570a78ce124f5437695c7743cb480745e",
+      "ref": null,
+      "pr": null,
+      "summary": "Show each node's pull requests with their mergeability and check state in the node panel, and surface a non-mergeable PR before the owner accepts a review.",
       "notes": null
     }
   ],
