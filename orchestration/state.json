@@ -467,7 +467,7 @@
       "kind": "work",
       "title": "The session on the task",
       "outcome": "A task records the session that ran it, and the panel and the task page show it, linked when it names a Claude session.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -479,6 +479,24 @@
       },
       "done": null,
       "note": "X7 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in \"The path\" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. It changes the task record's schema, so this repository's pin of the service must learn the field afterwards (P2-N042, kept by D208 to wait on this change); D241 adds a later node that constrains the session name a caller passes. Entered by the attached assistant session at the owner's word, 2026-12-01 (\"Break them down\"), from the specification; the criteria are the specification's and are not restated here."
+    },
+    {
+      "id": "P5-N025",
+      "kind": "check",
+      "title": "Verification of The session on the task",
+      "outcome": "P5-N024 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N024",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N005",
@@ -12492,7 +12510,7 @@
       "id": "T401",
       "node": "P5-N024",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -12500,11 +12518,11 @@
         "out": null
       },
       "opened": "2026-12-01T19:04:36Z",
-      "closed": null,
+      "closed": "2026-12-01T19:14:21Z",
       "base": "0f5589827dda35fffc29386519edf5f08d48c715",
-      "ref": null,
-      "pr": null,
-      "summary": "X7 of P5-N003: record the session that ran a task, and show it on the panel and task page, linked when it names a Claude session.",
+      "ref": "9f5ea7b312c92c006e0df22bc775b2aadd965824",
+      "pr": "majodali/project-orchestrator-service#85",
+      "summary": "Added a nullable session field to the task record, set at task_open from its session input and never overwritten at close. The node page's tasks table and the task page show it, linked to claude.ai/code when it names a Claude session (bare id, or a URL with or without scheme), plain text otherwise. Build, tests, lint and format pass.",
       "notes": null
     },
     {
