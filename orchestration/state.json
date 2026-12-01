@@ -13153,9 +13153,9 @@
         "Drop it: the view requires the script, and one renderer is maintained."
       ],
       "default": "Keep it for every page and action: the write paths are already real forms, so the cost is the server-side tree renderer alone.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T323 at close.",
+      "chosen": "Drop it: the view requires the script, and one renderer is maintained.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words.",
       "standing": false,
       "source": null
     },
