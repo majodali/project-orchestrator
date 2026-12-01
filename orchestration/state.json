@@ -14442,9 +14442,9 @@
         "Defer the direction; take parts C1 (bounded journal) and C2 (deploy write check) only"
       ],
       "default": "Ratify as docs/plans/p2-n025-service-state-store.md states them",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T334 at close.",
+      "chosen": "Ratify as docs/plans/p2-n025-service-state-store.md states them",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended this option.",
       "standing": false,
       "source": null
     },
