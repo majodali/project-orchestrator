@@ -14375,9 +14375,9 @@
         "C: strike, saying what to use instead"
       ],
       "default": "A: ratify all three",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T330 at close.",
+      "chosen": "A: ratify all three",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended this option.",
       "standing": false,
       "source": null
     },
