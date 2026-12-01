@@ -10345,6 +10345,25 @@
       "pr": null,
       "summary": "Plan the node: write the plan document and criteria for faster service writes, a bounded journal, a deploy write test, and the owner's new direction (service-managed state with GitHub following, ending the view's poll of GitHub), with the order of the work and the asks.",
       "notes": null
+    },
+    {
+      "id": "T335",
+      "node": "P2-N101",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T02:46:18Z",
+      "closed": null,
+      "base": "ed22cded255af5c53c5876b5285ea8b01782f118",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N050, the old orchestrator parts retired, against its criteria and outcome: read its execute task's pull request at its head, check each criterion and the pull request's own checks, and close with the verdict.",
+      "notes": null
     }
   ],
   "decisions": [
