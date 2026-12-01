@@ -4903,7 +4903,7 @@
       "kind": "work",
       "title": "The rule for a failed check after a merge",
       "outcome": "How we work says what happens when a check fails after a merge the service made: the node stays done, a decision opens on it, the view marks it, and the owner's three options.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N080",
       "repository": null,
       "after": [
@@ -4918,6 +4918,25 @@
       },
       "done": null,
       "note": "C3 of P2-N080. Its criteria are the four under \"C3 — the process rule\" in docs/specs/p2-n080-deploy-report.md. Work in this repository; docs/process/task-loop.md is at its 300-line bound and gains nothing unless a line is removed. Entered by the attached assistant session at the owner's word, 2026-12-01 (\"Break them down\"), from the specification; the criteria are the specification's and are not restated here."
+    },
+    {
+      "id": "P2-N142",
+      "kind": "check",
+      "title": "Verification of The rule for a failed check after a merge",
+      "outcome": "P2-N120 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N120",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N081",
@@ -15310,7 +15329,7 @@
       "id": "T468",
       "node": "P2-N120",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "scheduled-implementer-2026-12-01",
@@ -15319,11 +15338,11 @@
         "out": null
       },
       "opened": "2026-12-01T23:41:07Z",
-      "closed": null,
+      "closed": "2026-12-01T23:43:33Z",
       "base": "9dd535a37d1cca78a0343884a5a9b7b40f71a8d7",
-      "ref": null,
-      "pr": null,
-      "summary": "Implement C3 of P2-N080: the process rule for what happens when a check fails on a repository after the service's merge, per docs/specs/p2-n080-deploy-report.md C3.",
+      "ref": "2cccc2b50223dee2b41e90e49fef11b1394ee3c9",
+      "pr": "majodali/project-orchestrator#147",
+      "summary": "Added \"A failed check after a merge\" to docs/process/how-we-work.md (6 lines): node stays done, one decision opens naming repository/commit/check, view marks it, owner's three options default to rerun. task-loop.md untouched; checks, tests, lint, format pass.",
       "notes": null
     },
     {
