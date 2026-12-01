@@ -11918,6 +11918,25 @@
       "pr": null,
       "summary": "Rework: fix nextStep schema default (was .optional(), spec requires .default(\"execute\")) per T384's failed verification on criterion 1, and verify criterion 12 against the PR preview.",
       "notes": null
+    },
+    {
+      "id": "T386",
+      "node": "P2-N110",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T10:35:16Z",
+      "closed": null,
+      "base": "46f900e5db8f0599cdf84265eda4c4f426847bcc",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N027 against its outcome and criteria, under D275's reworded outcome and the decisions on the node, and close with the verdict.",
+      "notes": null
     }
   ],
   "decisions": [
