@@ -18256,9 +18256,11 @@
         "C: strike, saying what to use instead"
       ],
       "default": "A: ratify all four. Each names a thing the shapes need a name for, none collides with the vocabulary as it stands, and criterion 19 writes their rows.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T393 at close.",
+      "chosen": "A: ratify all four",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. All as recommended.",
       "standing": false,
       "source": null
     },
