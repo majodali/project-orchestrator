@@ -606,7 +606,7 @@
       "kind": "work",
       "title": "The view at the full width of the window",
       "outcome": "The view uses the whole width of the window, so the tree and the node's panel each have room and neither is squeezed into a centred band.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -619,7 +619,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "Added at the owner's instruction, 2026-12-01. The owner: \"The view now shows node details in a detail panel next to the hierarchy panel, which is good. However the view is restricted to a narrow band in the center of the page - which also negatively impacts other panels. The view should fill the whole page.\" This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It starts by itself (D204), after P5-N019 (statuses on the nodes in place of the lists), which is rewriting the same page's layout and styles now.\n\nWhat is there. src/view/html.ts sets `header,main,.source{max-width:1100px;margin-left:auto;margin-right:auto}`: the content is a centred column of at most 1,100 px (P5-N003's plan measured 1,100 of a 1,440 px window). The tree and the panel share that column (`.split>section{flex:3 1 420px}`, `aside[data-node-panel]{flex:2 1 320px}`), so at 1,440 px the panel gets about 440 px and the tree about 660 px, with 170 px empty on each side.\n\nCriteria.\n1. At 1440 x 900 and at 1920 x 1080 the page's content spans the window's width, less a margin stated in the pull request; no centred band remains on the Plan page, the node page, the task page or any other page of the view. The sign-in page may stay narrow.\n2. The tree and the panel divide the width by a stated rule that gives each a useful minimum, and the pull request records the width of each at both sizes, before and after.\n3. Long prose stays readable: a note, a decision's text and a task's summary keep a line length the pull request states and justifies, by a limit on the text block and not on the page.\n4. At a narrow window (a phone's width, V12) the page still stacks and does not scroll sideways, as today.\n5. A test, or a browser check under src/view/preview/ in the manner of the others, shows the content's width at 1440 px; the before-and-after figures are recorded whichever way they fall (RU-019).\n6. Build, tests, lint and format pass on the pull request; no existing test changes except where it pins the old width, each named."
     },
     {
@@ -627,7 +627,7 @@
       "kind": "check",
       "title": "Verification of The view at the full width of the window",
       "outcome": "P5-N030 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N030",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -638,7 +638,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -14839,7 +14839,7 @@
       "id": "T451",
       "node": "P5-N035",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrJGgx5eWHL5HvkHrG",
@@ -14848,11 +14848,11 @@
         "out": null
       },
       "opened": "2026-12-01T23:00:34Z",
-      "closed": null,
+      "closed": "2026-12-01T23:16:51Z",
       "base": "5588a8b5162d727a4890791ad5df0799c715e72e",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N030 (The view at the full width of the window) against its criteria and outcome, at the head of pull request majodali/project-orchestrator-service#94.",
+      "ref": "4979ef6816e94e9bdb21d975681ea9a83ee1e0ed",
+      "pr": "majodali/project-orchestrator-service#94",
+      "summary": "All six criteria met at #94 head 4979ef6. Reproduced both columns in a real browser: header/main 1100 to 1392 at 1440 and 1872 at 1920; tree 628.8 to 804/1092; panel 459.2 to 576/768; sign-in 420; phone unchanged, no side scroll. Build, test, lint, format and all seven browser checks pass.",
       "notes": null
     },
     {
@@ -19754,6 +19754,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T450 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D339",
+      "node": "P5-N030",
+      "question": "Criterion 6 forbids any existing test change except one pinning the old width. #94 changes one existing test, test/browserChecksWorkflow.test.ts, by adding one line, \"fullWidthCheck.ts\", to the enumeration of src/view/preview/ that the test asserts. That change is compelled by criterion 5, which requires the new check file; without it the test fails. I read criterion 6 as not reaching a registration list an earlier criterion forces, and passed it on that reading. Is that reading right for future verifications?",
+      "options": [
+        "Confirm the reading: a check-file registration list updated solely to name a file another criterion requires is not an existing-test change criterion 6 bars.",
+        "Narrow it: such a change must be named in the node's criteria beforehand, so criterion 6 as written was not met and P5-N030 goes back for rework.",
+        "Change the test instead: make the enumeration derive from the directory so no criterion ever needs a list update."
+      ],
+      "default": "Confirm the reading. The verification is already closed on it; nothing is rolled back if nobody answers.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T451 at close.",
       "standing": false,
       "source": null
     }
