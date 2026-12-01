@@ -155,4 +155,4 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Scratch project that compares review regimes** (P2-N051) — When: not dated. Status: planned, waiting on the owner. Pointer: [plan](plans/p2-n051-review-regimes.md).
 - [ ] **The break down offer and the planning step's repository** (P2-N071) — When: not dated. Status: planned, ready, starts automatically. Pointer: [plan](plans/p2-n071-break-down-and-repository.md).
 - [ ] **Report of a failed deploy after the service's own merge** (P2-N080) — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p2-n080-deploy-report.md), [spec](specs/p2-n080-deploy-report.md).
-- [ ] **Bounded size of the service's answers** (P2-N081) — When: not dated. Status: planned, in flight. Pointer: [plan](plans/p2-n081-bounded-answers.md).
+- [ ] **Bounded size of the service's answers** (P2-N081) — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
