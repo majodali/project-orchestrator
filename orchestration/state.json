@@ -4373,7 +4373,7 @@
       "kind": "work",
       "title": "The service's answer to a fired session",
       "outcome": "`task_next` answers a session the service fired with the node and step it was fired for, matched on the session's own identifier and answered first while on offer, and the bare-attempt count ignores a fire whose session claimed anything.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N113",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -4386,6 +4386,25 @@
       },
       "done": null,
       "note": "C1 of P2-N113, added by its specify step (T393) under D280, which ratified the split: criteria 1 to 14 of docs/specs/p2-n113-fired-session-node.md, the service side — `parseTaskOpens`, `sessionBody`, `matchFiredFor` with the six-hour window and `answeredFires` in `src/fire/ledger.ts`, two appended optional parameters on `decideFires`, and the `firedFor` shape beside `brief` in `src/stateTools.ts`. Entered specified: its criteria are written, so it needs no plan step. No `after` on P2-N111: its work meets P2-N111's in `src/fire/decide.ts` and `src/fire/ledger.ts`, so its pull request is expected after that merge and its session rebases, which is sequencing, not a dependency (RU-018)."
+    },
+    {
+      "id": "P2-N132",
+      "kind": "check",
+      "title": "Verification of The service's answer to a fired session",
+      "outcome": "P2-N122 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N122",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n113-fired-session-node.md",
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N123",
@@ -14264,7 +14283,7 @@
       "id": "T436",
       "node": "P2-N122",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "cloud-session-015Vm2MtcJx2K6vDV2PZBqyn-implementer",
@@ -14273,11 +14292,11 @@
         "out": null
       },
       "opened": "2026-12-01T22:07:43Z",
-      "closed": null,
+      "closed": "2026-12-01T22:24:04Z",
       "base": "52d9a892635c6ec16510736c4e35cacae0678392",
-      "ref": null,
-      "pr": null,
-      "summary": "Implement task_next matching for a fired session: answer the node/step it was fired for, matched by session identifier, within the six-hour window; bare-attempt count ignores claimed fires.",
+      "ref": "135b56c955b9ca2d3e08ccae8a9a8ff839ee2b33",
+      "pr": "majodali/project-orchestrator-service#92",
+      "summary": "task_next answers firedFor, matching the caller's session body against the journal's fired-session lines within 6 hours, promoting that node and step ahead of tree order when offered. decideFires no longer counts a fire whose session claimed any task. Criteria 1-14 met; criterion 10 measured against the real journal: none of the five standing reports would have been prevented.",
       "notes": null
     },
     {
