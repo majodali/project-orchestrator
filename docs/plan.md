@@ -45,7 +45,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service] [verifying]
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [specified]
@@ -54,6 +53,7 @@ Gated nodes:
 
 ## In flight
 
+- Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service] [verifying] — T424
 - Verification of The selected node's dependencies in the tree (P5-N027) [majodali/project-orchestrator-service] [specified] — T423
 
 ## In progress, children carry the work
