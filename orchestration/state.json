@@ -2909,7 +2909,7 @@
       "kind": "work",
       "title": "The journal bounded by calendar month",
       "outcome": "The journal rotates into one file per calendar month, so a write reads and commits only the current month's file and the fire ledger still finds an earlier period's line, with the existing journal frozen as the record.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N025",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -14585,6 +14585,26 @@
       "ref": null,
       "pr": null,
       "summary": "Plan P5-N033: write the plan document for watches that wake the attached assistant and a triager for general events, with a criteria list, and settle the five open points in the node's note.",
+      "notes": null
+    },
+    {
+      "id": "T447",
+      "node": "P2-N133",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mtw92rooPtmejEdAQn",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T22:40:07Z",
+      "closed": null,
+      "base": "7a5b5f8d8d2b9565e8de0d1d84124f8e782067e2",
+      "ref": null,
+      "pr": null,
+      "summary": "Rotate orchestration/journal.jsonl into one file per calendar month under orchestration/journal/, freezing the existing journal, per P2-N025 C1.",
       "notes": null
     }
   ],
