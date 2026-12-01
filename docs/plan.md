@@ -42,6 +42,7 @@ Gated nodes:
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [planned]
+- Tasks started by the service through scheduled tasks (P2-N046) [verifying]
 - The break down offer and the planning step's repository (P2-N071) [planned]
 - Report of a failed deploy after the service's own merge (P2-N080) [specified]
 - Bounded size of the service's answers (P2-N081) [planned]
@@ -52,7 +53,6 @@ Gated nodes:
 - The three ways a task is taken (P5-N009) [executing] — T348
 - The W-008 amendment proposal (P5-N011) [executing] — T347
 - Determination on W-001 sequence mode (P3-N016) [identified] — T349
-- Verification of Tasks started by the service through scheduled tasks (P2-N102) [specified] — T350
 
 ## In progress, children carry the work
 
@@ -70,7 +70,6 @@ Gated nodes:
 - Orchestration service (P2-N001) [broken-down]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
 - Orchestrator session that keeps work moving (P2-N027) [broken-down]
-- Tasks started by the service through scheduled tasks (P2-N046) [verifying]
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
 
 ## Waiting on a dependency
@@ -89,6 +88,7 @@ Gated nodes:
 ## Blocked
 
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
+- Verification of Tasks started by the service through scheduled tasks (P2-N102) [specified] — T350: Criterion 9 not met: majodali/project-orchestrator-service's CLAUDE.md on main (a28139c) still reads "A session may start another session to do one task". P2-N050's fix stands unmerged on branch t332-p2-n050-retire-delegation (e2e9757). Criteria 1-8 met; 8 as recorded (RU-019, D179). Rework: land that change in the service repository.
 
 ## The plan
 
@@ -540,7 +540,7 @@ Documents: [plan](plans/orchestration-service.md).
     - **Pull request description and checks in the verify claim's answer** (P2-N087, done 2026-11-27) [majodali/project-orchestrator-service]
       A reviewer session reads each pull request's description and check results from the service's answer to its claim, whichever repository the pull request is in.
       Note: Added at the owner's instruction, 2026-11-27 ("add the node for A"), under D148 (standing). It corrects the record of D176 (on P2-N083), which the owner had answered "attach it now" before asking whether two repositories on the reviewer's scheduled task would be safe. They are not known to be: a session with two repositories starts in the parent folder, both repositories carry a CLAUDE.md, a .mcp.json and a .claude/settings.json, and which one's hooks and service connection a fired run loads is not established; the owner has met that fault before. So the reviewer's scheduled task keeps one repository, and the owner chose option A of three: the service supplies what the reviewer cannot read. This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service, where a merge deploys, so it starts on approval; a second pull request in majodali/project-orchestrator carries criterion 6. Why. A session's GitHub access is scoped to the repositories its scheduled task has attached. The reviewer's task has majodali/project-orchestrator only, so for a node in majodali/project-orchestrator-service it can clone and read the code but cannot read the pull request's description or its check runs (D130, D171, D176). On P2-N077 that ended in `needs-judgment` over two clauses of criteria that named the pull request's description, and T275 verified P2-N082 without seeing its checks. The service's GitHub App is installed on both repositories and already reads check results for the view's header. Criteria. 1. The answer to `task_open` of a `verify` step carries, for each pull request the verified node's closed tasks name: the repository and number, the title, the description in full, the head commit, whether it is open and mergeable, and each check run's name and conclusion at that head. Read through the App at the time of the claim. 2. `plan_read` for a node, or a tool of its own, answers the same on request, so a reviewer can read it again later in the run, for instance after waiting for checks. The pull request says which was chosen and why. 3. No code in src/ branches on a repository or project name for this (D067); it works for any pull request in a repository the App can read, and a pull request it cannot read is named in the answer with the reason, and the claim still commits. 4. A failure to read GitHub never fails the claim: the answer says what could not be read. A test shows it. 5. Tests cover: a node with one pull request, a node with two in different repositories, a pull request with a failing check, and an unreadable one. No existing test changes except to add; any other change to an existing test is an ask. 6. In majodali/project-orchestrator, .claude/agents/reviewer.md says where the reviewer reads a pull request's description and checks, and that it no longer asks the owner when it cannot read them directly; `node plugin/scripts/sync_agents.ts --check` reports the plugin copy current. docs/process/task-loop.md is at its 300-line bound, so nothing is added there unless a line is removed. 7. The size of the answer is bounded: a description over a stated length is cut with a marker, and the pull request says how this sits with P2-N081 (bounded size of the service's answers). 8. The pull request states which permissions of the App this uses (Pull requests: read, Checks: read or Actions: read) and whether the App holds them today on both repositories; if one is missing it is an ask for the owner, named exactly, and not a silent failure. 9. Build, tests, lint and format pass on each pull request. No pull request changes one of the five files the service owns. Related: P2-N074 (preview dispatch from the service) extends the same answer of `task_open` for a verify step; the two must not overwrite each other's fields.
-    - check: **Verification of Tasks started by the service through scheduled tasks** (P2-N102, specified)
+    - check: **Verification of Tasks started by the service through scheduled tasks** (P2-N102, specified, blocked: T350: Criterion 9 not met: majodali/project-orchestrator-service's CLAUDE.md on main (a28139c) still reads "A session may start another session to do one task". P2-N050's fix stands unmerged on branch t332-p2-n050-retire-delegation (e2e9757). Criteria 1-8 met; 8 as recorded (RU-019, D179). Rework: land that change in the service repository.)
       P2-N046 is verified against its outcome.
       [plan](plans/p2-n046-service-fired-sessions.md)
 - **View that updates itself and leads with what matters** (P2-N028, broken-down)

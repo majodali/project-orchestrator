@@ -3124,7 +3124,10 @@
       "parent": "P2-N046",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T350: Criterion 9 not met: majodali/project-orchestrator-service's CLAUDE.md on main (a28139c) still reads \"A session may start another session to do one task\". P2-N050's fix stands unmerged on branch t332-p2-n050-retire-delegation (e2e9757). Criteria 1-8 met; 8 as recorded (RU-019, D179). Rework: land that change in the service repository."
+      },
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p2-n046-service-fired-sessions.md",
@@ -10838,7 +10841,7 @@
       "id": "T350",
       "node": "P2-N102",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -10846,11 +10849,11 @@
         "out": null
       },
       "opened": "2026-12-01T03:27:36Z",
-      "closed": null,
+      "closed": "2026-12-01T03:34:22Z",
       "base": "ce45e3905653d828c8ef6a9dc3ed2c23c39539df",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N046, Tasks started by the service through scheduled tasks, against its outcome and the criteria of its children.",
+      "summary": "Criterion 9 not met: majodali/project-orchestrator-service's CLAUDE.md on main (a28139c) still reads \"A session may start another session to do one task\". P2-N050's fix stands unmerged on branch t332-p2-n050-retire-delegation (e2e9757). Criteria 1-8 met; 8 as recorded (RU-019, D179). Rework: land that change in the service repository.",
       "notes": null
     },
     {
