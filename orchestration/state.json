@@ -14594,7 +14594,7 @@
       "id": "T444",
       "node": "P2-N025",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mt2EqZwdvhERpww58k",
@@ -14603,11 +14603,11 @@
         "out": null
       },
       "opened": "2026-12-01T22:36:22Z",
-      "closed": null,
+      "closed": "2026-12-01T22:44:59Z",
       "base": "e9b7199fcbe05b638631917a131d143efe9eb379",
-      "ref": null,
-      "pr": null,
-      "summary": "Break P2-N025 into the six children its specification carries (C1 to C6), each specified with its criteria, repository, dependencies and start, and record their identifiers in the specification.",
+      "ref": "6a1b516fe38b2c3ef4baae44e65bf00fb6389b60",
+      "pr": "majodali/project-orchestrator#144",
+      "summary": "Broke P2-N025 into its six specified parts: P2-N133 (bounded journal, starts by itself), P2-N134 (deploy write check), P2-N135 (version marker), P2-N136 (webhook route, after C3), P2-N137 (held state, after C3, offering break down), P2-N138 (the records, this repository, after C4). PR #144 records their identifiers and marks D262 to D264 answered.",
       "notes": null
     },
     {
@@ -19296,6 +19296,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D327",
+      "node": "P2-N025",
+      "question": "The planner's saved routine prompt says to take the first candidate whose step is `plan` or `specify`, and to take `break down` in no other case than as a continuation of a `specify` the same run just closed. The service fired this run for P2-N025's offered `break down` (D295 had set that next step), so task_next answered only that, and this session claimed it on .claude/agents/planner.md, which says a fired session claims what task_next answers. Should the saved prompt be amended so the two agree?",
+      "options": [
+        "Amend the saved prompt: a fired planner session claims whatever step task_next answers, break down included",
+        "Keep the restriction and have the service fire a separately prompted session for a break down",
+        "Keep the restriction: the planner routine reports the offered break down and stops without claiming it"
+      ],
+      "default": "Amend the saved prompt: a fired planner session claims whatever step task_next answers, break down included",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T444 at close.",
       "standing": false,
       "source": null
     }
