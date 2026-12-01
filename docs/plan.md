@@ -42,6 +42,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of An action answered by a fragment (P5-N038) [majodali/project-orchestrator-service] [specified] — T456
 - Verification of The service's answer to a fired session (P2-N132) [majodali/project-orchestrator-service] [specified] — T454
 - Verification of The merge watch and the report (P2-N140) [majodali/project-orchestrator-service] [specified] — T455
 
@@ -173,6 +174,8 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Answering a decision or taking a node action replaces the changed node's panel and the changed counts in place, with no whole page served.
     after P5-N020
     Note: X4 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. The owner's answer to D227, given after the specification: the view keeps a way to answer a decision as a fallback, "perhaps in a separate page or panel", since most decisions are answered in an assistant session. So the answer form is not the tree row's business; this change says where the fallback sits and keeps the process steps (approve a start, lift a hold, accept a review) on the node. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
+    - check: **Verification of An action answered by a fragment** (P5-N038, specified) [majodali/project-orchestrator-service]
+      P5-N021 is verified against its outcome.
   - **The view's reads served without a read of GitHub** (P5-N022, specified) [majodali/project-orchestrator-service]
     No read the browser causes reaches GitHub: the view's answers come from state the service holds and refreshes when the plan changes.
     after P2-N025
