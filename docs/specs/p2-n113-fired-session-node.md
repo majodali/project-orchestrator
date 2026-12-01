@@ -157,12 +157,12 @@ promotion reorders `found` so the match is first, and `next` and
 
 Two, added by this task (D280), as P2-N071's C1 and C2 were: each
 carries its repository, starts by itself (D204) and links this node's
-plan, its criteria reached from there. **C1**, in
+plan, its criteria reached from there. **C1**, P2-N122, in
 **majodali/project-orchestrator-service** (RU-016, standing), carries
-criteria 1 to 14; **C2**, in **majodali/project-orchestrator**, criteria
-15 to 20, with `after` on C1. D280 ratified the split at the plan's
-boundary of 13 and 14; the criterion F4 adds moves it to 14 and 15, the
-same split by substance. Neither takes an `after` on P2-N111: C1's work
+criteria 1 to 14; **C2**, P2-N123, in
+**majodali/project-orchestrator**, criteria 15 to 20, with `after` on
+C1. D280 ratified the split at the plan's boundary of 13 and 14; the
+criterion F4 adds moves it by one, the same split by substance. Neither takes an `after` on P2-N111: C1's work
 meets it in `src/fire/decide.ts` and `src/fire/ledger.ts`, so C1's pull
 request is expected after P2-N111's merge and its session rebases —
 sequencing, not a dependency (RU-018). Both are entered `specified`.
