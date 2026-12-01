@@ -261,10 +261,9 @@ view other than project-orchestrator-service's.
   maintainers amend the mirror too, by this proposal's acceptance or a
   later one.
 - No stranger rounds ran on this proposal; its IR's Status is draft.
-- `mtool ir check` could not be run over this IR and proposal in this
-  task's environment: methodology-tools is not installed here. The
-  reviewer, or a session where `mtool` is available, runs the check
-  before this proposal is carried.
+- `mtool ir check` ran over this IR under task T353, from a read-only
+  clone of majodali/methodology-tools: 0 violations, 3 CK-03 warnings
+  on C5, C11 and C14.
 - The impact assessment did not read the registers of any project
   except methodology and project-orchestrator; it relied on the
   Portfolio register's own rows to say which projects have a web view.

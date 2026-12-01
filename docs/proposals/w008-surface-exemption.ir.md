@@ -41,7 +41,7 @@ C7. The proposal leaves Applies, Protects and the Required bootstrap text block 
 
 C8. The Statement gains one clause, inserted after the sentence on a struck term and before the sentence on a stated-empty part. [proposed: this IR]
 
-C9. Under the clause, where a project's web view renders, for the same deliverable and kept current with it, the asks, what is already covered and what changed, a report to the principal audience MAY omit those three parts. [proposed: this IR]
+C9. Under the clause, where a project's web view renders, for the report's own deliverable and kept current with it, the asks, what is already covered and what changed, a report to the principal audience MAY omit those three parts. [proposed: this IR]
 
 C10. Under the clause, a report that omits the three parts MUST instead name the view and point to where it shows them. [proposed: this IR]
 
@@ -49,7 +49,7 @@ C11. Under the clause, the terms-introduced part, and whatever only the reportin
 
 C12. The proposal adds the keyword MAY to W-008's Keywords line, which the Statement already uses for the agent audience's omission and did not list. [proposed: this IR]
 
-C13. The proposal adds one rationale sentence saying the exemption follows the same economy as the agent-audience accommodation: a part already shown elsewhere earns the reader nothing by repetition. [proposed: this IR]
+C13. The proposal adds one rationale sentence saying the exemption follows the agent-audience accommodation's own economy: a part already shown elsewhere earns the reader nothing by repetition. [proposed: this IR]
 
 C14. The proposal changes no vocabulary row; web view and report audience are reused as defined today. [proposed: this IR]
 
@@ -77,11 +77,11 @@ C23. The impact assessment covers every row of the Portfolio register at commit 
 
 C24. Every project in the register is accommodated: the clause narrows what a report MUST carry and adds no duty, and today only project-orchestrator's view exists for it to condition on. evidence: E8. [inferred: R1]
 
-C25. This entry is independent of whatever P3-N012 contributes to the same batch: neither proposal's normative text depends on the other's wording. [proposed: this IR]
+C25. This entry is independent of whatever P3-N012 contributes to the batch C17 names: this entry's normative text and P3-N012's wording do not depend on each other. [proposed: this IR]
 
 ### What was not done
 
-C26. No stranger rounds ran on this proposal, and `mtool ir check` could not be run in this task's environment, so this IR's Status is draft. [decided: project-orchestrator task T347]
+C26. No stranger rounds ran on this proposal. `mtool ir check` runs under task T353, reporting 0 violations and 3 CK-03 warnings on C5, C11 and C14. [decided: project-orchestrator task T353]
 
 ## Relations
 
