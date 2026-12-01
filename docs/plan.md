@@ -45,11 +45,10 @@ Gated nodes:
 - The node a fired session is offered (P2-N113) [planned]
 - Report of a failed deploy after the service's own merge (P2-N080) [specified]
 - The claim's envelope (P2-N104) [majodali/project-orchestrator-service] [verifying]
-- What a reviewer needs from the preview, answered by the service (P2-N116) [identified]
 
 ## In flight
 
-None.
+- What a reviewer needs from the preview, answered by the service (P2-N116) [identified] — T390
 
 ## In progress, children carry the work
 
