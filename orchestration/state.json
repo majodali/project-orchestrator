@@ -14258,6 +14258,26 @@
       "pr": null,
       "summary": "Fix npm run typecheck failures in test fixtures after the service's pin move added nextStep/session fields; add typecheck as a PR check.",
       "notes": null
+    },
+    {
+      "id": "T438",
+      "node": "P5-N029",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MugZigY8H3feuqnY4C",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T22:13:32Z",
+      "closed": null,
+      "base": "55e55b7f84c036d021973a656d0f4f9af7583223",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N019 (Statuses on the nodes in place of the lists) against its criteria and outcome, at PR #90's head, including the merge-conflict failure T426 recorded.",
+      "notes": null
     }
   ],
   "decisions": [
