@@ -3166,7 +3166,7 @@
       "kind": "work",
       "title": "The guard on the service's files widened to the monthly journal",
       "outcome": "A pull request in this repository that edits any journal file the service writes fails the checks, and the pages name the files the service owns as they now are.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N025",
       "repository": null,
       "after": [],
@@ -15081,6 +15081,26 @@
       "ref": null,
       "pr": null,
       "summary": "Derive browserChecksWorkflow.test.ts's expected check-file list from the src/view/preview/ folder itself instead of a hand-written list, with negative tests for a narrowed rule and an emptied folder; document in runbook.",
+      "notes": null
+    },
+    {
+      "id": "T459",
+      "node": "P2-N141",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsVYNmBKAim5afir6A",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T23:24:18Z",
+      "closed": null,
+      "base": "6999d98cc577a73ae06d460ff9c81c34434c0874",
+      "ref": null,
+      "pr": null,
+      "summary": "Widen the service-owned-files guard and docs from the single journal.jsonl to the monthly journal/YYYY-MM.jsonl shape.",
       "notes": null
     }
   ],
