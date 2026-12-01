@@ -2821,7 +2821,7 @@
       "after": [],
       "hold": null,
       "start": "auto",
-      "nextStep": "execute",
+      "nextStep": "break down",
       "docs": {
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
