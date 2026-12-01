@@ -11504,6 +11504,25 @@
       "pr": null,
       "summary": "Verify P5-N007 (The open decisions on demand) against its five criteria at PR #77's head, now that D252 has been answered, and close the verification.",
       "notes": null
+    },
+    {
+      "id": "T373",
+      "node": "P3-N016",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T09:58:28Z",
+      "closed": null,
+      "base": "28b4eb076676ab6b9ba83fb074aba9ed17665ce2",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P3-N016: take the plan's 19 criteria to the depth the determination work needs, under D253 to D256, and deliver the specification at close.",
+      "notes": null
     }
   ],
   "decisions": [
