@@ -153,3 +153,17 @@ them.
 | <a id="def-mirror"></a>mirror | The commit the service makes to bring the record level with an accepted version of the held state. | [the plan of P2-N025](plans/p2-n025-service-state-store.md), Terms introduced |
 | <a id="def-version-marker"></a>version marker | The small stored object the browser reads to learn the held state changed, served without a Lambda call. | [the plan of P2-N025](plans/p2-n025-service-state-store.md), Terms introduced |
 | <a id="def-divergence-report"></a>divergence report | The record and the view's notice that the record and the held state differ, naming the version, the commit and the paths. | [the plan of P2-N025](plans/p2-n025-service-state-store.md), Terms introduced |
+
+## Ratified 2026-12-01, the service's bounded answers
+
+Introduced by
+[the plan of P2-N081](plans/p2-n081-bounded-answers.md), T331 on node
+P2-N081; ratified by the owner as D237, 2026-12-01. The rows were
+first written by T362, the node's specify step, because the plan's
+pull request did not carry them.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-answer-budget"></a>answer budget | The named maximum size of the bounded part of one tool answer, enforced by the service and measured by a test. | [the plan of P2-N081](plans/p2-n081-bounded-answers.md), Terms introduced; D237 |
+| <a id="def-claims-envelope"></a>the claim's envelope | Everything `task_next` and `task_open` answer except the claimed node's own record. | [the plan of P2-N081](plans/p2-n081-bounded-answers.md), Terms introduced; D237 |
+| <a id="def-node-index"></a>the node index | What bare `plan_read` answers: one compact line per node, with no note and no outcome. | [the plan of P2-N081](plans/p2-n081-bounded-answers.md), Terms introduced; D237 |
