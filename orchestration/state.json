@@ -4144,10 +4144,7 @@
       "parent": "P2-N104",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T370: Criterion 9 not met: the stage-3 `shortened` entry (\"the standing decisions: chosen text cut to 120 characters\", src/model/claimEnvelope.ts:178) names no way to read the full text, unlike stages 1, 2 and 4. Criteria 5-8, 12, 13, 16, 18, 19 met; build, 502 tests, lint, format pass. Also: the budget measurement excludes the claim's outer fields (F6)."
-      },
+      "hold": null,
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p2-n081-bounded-answers.md",
@@ -12357,7 +12354,7 @@
       "id": "T395",
       "node": "P2-N104",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -12365,11 +12362,11 @@
         "out": null
       },
       "opened": "2026-12-01T18:58:08Z",
-      "closed": null,
+      "closed": "2026-12-01T19:02:54Z",
       "base": "215a9f7e2c1738214c2e6616d9d1ff9e9ebe0414",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: push a follow-up commit to PR #81 so GitHub's Checks workflow fires on the branch (D279), then confirm checks pass.",
+      "ref": "81d0b773a11af6a69ff5051bea211f770ec205ee",
+      "pr": "majodali/project-orchestrator-service#81",
+      "summary": "Merged main into PR #81's branch (resolving a conflict in src/stateTools.ts's task_open description) to give GitHub a fresh synchronize event, per D279. Checks now fire: Build, Test, Lint, Format, SAM validate all pass; PR is clean/mergeable.",
       "notes": null
     },
     {

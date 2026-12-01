@@ -172,6 +172,6 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The failed merge in the view** (P2-N119) [majodali/project-orchestrator-service] — When: after P2-N118. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **The rule for a failed check after a merge** (P2-N120) — When: after P2-N118. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **Bounded size of the service's answers** (P2-N081) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
-- [ ] **The claim's envelope** (P2-N104) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in flight. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
+- [ ] **The claim's envelope** (P2-N104) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [ ] **The task loop page's account of a claim** (P2-N106) — When: after P2-N104. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [ ] **What a reviewer needs from the preview, answered by the service** (P2-N116) — When: not dated. Status: identified, in flight. Pointer: `orchestration/state.json`.
