@@ -176,8 +176,9 @@ and a default; the node offers no step until it is answered.
 
 - **Decisions.** Answered in an attached assistant session: it
   recommends, widens the options when none fit, takes the answer and
-  closes with `decision_close`; it may not answer its own ask. The
-  view keeps this as the fallback (D227): P5-N003's node panel.
+  closes it with the owner's words, by `decision_close`; it may not
+  answer its own ask. The view keeps this as the fallback (D227):
+  P5-N003's node panel.
 - **Starts, holds and reviews.** Approving a start (D204), lifting a
   hold and accepting a review are each one action, in the view.
 - **Standing decisions.** A decision marked standing is a precedent:
