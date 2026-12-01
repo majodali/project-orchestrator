@@ -14489,9 +14489,9 @@
         "C1 and C2 only; re-ask when the poll's share of the GitHub rate limit actually bites"
       ],
       "default": "C1 (bounded journal) and C2 (deploy write check) now, C3 (the view off GitHub) next, and C4 to C6 placed by the owner after P5-N003's view work",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T334 at close.",
+      "chosen": "C1 (bounded journal) and C2 (deploy write check) now, C3 (the view off GitHub) next, and C4 to C6 placed by the owner after P5-N003's view work",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended this option.",
       "standing": false,
       "source": null
     },
