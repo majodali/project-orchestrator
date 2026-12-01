@@ -35,11 +35,11 @@ Gated nodes:
 - The attached assistant's part in the process (P5-N005) [planned]
 - The old orchestrator parts retired (P2-N050) [specified]
 - Report of a failed deploy after the service's own merge (P2-N080) [planned]
-- Bounded size of the service's answers (P2-N081) [identified]
 
 ## In flight
 
 - The break down step on offer to a planner (P2-N071) [identified] — T330
+- Bounded size of the service's answers (P2-N081) [identified] — T331
 
 ## In progress, children carry the work
 
