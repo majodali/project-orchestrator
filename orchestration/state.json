@@ -15642,9 +15642,9 @@
         "Amend design 5's wording in the plan instead, to say a refused claim ends the run"
       ],
       "default": "Yes: stopping is a bound of zero and costs nothing; the service's own candidate order already makes a refused claim mean another session took the node. If nobody answers, the prompts and the plan stay as they are.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T377 at close.",
+      "chosen": "Yes: stopping on a refused claim is the bound, and design 5's wording is loose",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
       "standing": false,
       "source": null
     },
