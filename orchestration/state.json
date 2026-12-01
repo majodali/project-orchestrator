@@ -14117,6 +14117,26 @@
       "pr": "majodali/project-orchestrator#142",
       "summary": "Broken down into two children, both specified: P2-N127, C1, in majodali/project-orchestrator-service, criteria 1 to 13, start approve for O-n116-1; P2-N128, C2, in this repository, criteria 14 to 16, after C1. The pull request names them in the specification's The children.",
       "notes": null
+    },
+    {
+      "id": "T433",
+      "node": "P5-N010",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsXwjdbc74t8dg4zBe",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T22:03:42Z",
+      "closed": null,
+      "base": "90396e12f88ed493eaf39b0c4adf5f6dca0d33c8",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: record C5 criterion 5's 0-count measurement (D314) and criterion 6's npm run check result on PR #89, keeping criteria 3 and the pin bump deferred per D312/D240.",
+      "notes": null
     }
   ],
   "decisions": [
