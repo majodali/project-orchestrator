@@ -24,7 +24,8 @@ Dependencies are in the state file, not in sibling order.
 - P5-N001 [broken-down] The view and the owner's experience
   - P5-N002 [done] A responsive view: changes shown within seconds and actions acknowledged at once
   - P5-N003 [specified] Analysis of the view's layout, comprehensibility and workflows — plan: plans/p5-n003-view-faults.md · spec: specs/p5-n003-view-target-form.md
-  - P5-N005 [specified] The attached assistant's part in the process — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
+  - P5-N005 [broken-down] The attached assistant's part in the process — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
+    - P5-N006 [specified] The place each owner decision is answered — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
 - P3-N001 [broken-down] Project comprehension and continuous implementation — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
   - P3-N003 [broken-down] Common risk catalogue — plan: plans/p3-n003-common-risk-catalogue.md · spec: specs/p3-n003-common-risk-catalogue.md
     - P3-N010 [done] First risk class end to end — plan: archive/plans/p3-n010-one-class-end-to-end.md · spec: specs/p3-n003-common-risk-catalogue.md
