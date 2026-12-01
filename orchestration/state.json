@@ -703,7 +703,7 @@
       "kind": "work",
       "title": "A pull request's check state in the node panel",
       "outcome": "Where the owner accepts a review, the panel shows each pull request of the node with whether its checks passed and whether it can be merged.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -718,6 +718,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-01 (D322, raised by the reviewer of P5-N019 and answered as the delegating session recommended: restore it as a new child). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service, after P5-N021 (an action answered by a fragment), which is changing the same panel now.\n\nWhy. The Plan page's review row showed a held node's pull request with its check-run state (P2-N037, criterion 10). P5-N019 removed the lists; src/view/nodePanel.ts links a task's pull request and shows no check state, and `reviewInfoOf` is gone from src/view/routes.ts. On 2026-12-01 the owner accepted the review of P2-N111 while majodali/project-orchestrator-service#83 could not be merged: a required check had never run on its head commit, and the panel said nothing of it.\n\nCriteria.\n1. In the node panel's tasks section, each pull request the node's closed tasks name shows: open, merged or closed; whether it can be merged and, when not, why in words (a conflict with main, a required check missing or failing); and each check's name and result at its head.\n2. The same shows beside the action that accepts a review, and when a pull request cannot be merged the action says so before the owner presses it. The action is not removed: the owner may still accept, and the service's refusal is then shown in words.\n3. The state is read as P2-N087 reads it for a verify claim's answer, through the App, and a failure to read it shows \"could not be read\" and never breaks the panel.\n4. No GitHub read is added to a page that shows no pull request, and the panel's reads are counted in the pull request against the view's present cost (the owner wants the view's reads of GitHub ended, P5-N022; this node adds none per poll).\n5. A test covers a pull request with all checks passed, one with a failing check, one with a required check that never ran, one in conflict, and one that cannot be read; a browser check under src/view/preview/ shows the words beside the action.\n6. Build, tests, lint, format and the browser checks pass on the pull request."
+    },
+    {
+      "id": "P5-N041",
+      "kind": "check",
+      "title": "Verification of A pull request's check state in the node panel",
+      "outcome": "P5-N036 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N036",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N037",
@@ -15177,7 +15196,7 @@
       "id": "T461",
       "node": "P5-N036",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MraWFekPqQSvb2mH7v",
@@ -15186,11 +15205,11 @@
         "out": null
       },
       "opened": "2026-12-01T23:28:21Z",
-      "closed": null,
+      "closed": "2026-12-01T23:52:21Z",
       "base": "98ed333570a78ce124f5437695c7743cb480745e",
-      "ref": null,
-      "pr": null,
-      "summary": "Show each node's pull requests with their mergeability and check state in the node panel, and surface a non-mergeable PR before the owner accepts a review.",
+      "ref": "5b669d94d0ac79fb649950cf5b7236c6362c92f6",
+      "pr": "majodali/project-orchestrator-service#99",
+      "summary": "The node panel's tasks section shows each pull request's status, mergeability (and why not), and checks; the accept-review action warns the same way before it is pressed. Reused P2-N087's reader, extended with merged/mergeableState; a new browser check covers it.",
       "notes": null
     },
     {
