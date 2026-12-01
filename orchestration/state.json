@@ -4394,7 +4394,7 @@
       "kind": "work",
       "title": "This repository's type check passing after the pin move",
       "outcome": "`npm run typecheck` passes in this repository, and a pull request that breaks it fails a check.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N071",
       "repository": null,
       "after": [],
@@ -14234,6 +14234,26 @@
       "ref": null,
       "pr": null,
       "summary": "Implement task_next matching for a fired session: answer the node/step it was fired for, matched by session identifier, within the six-hour window; bare-attempt count ignores claimed fires.",
+      "notes": null
+    },
+    {
+      "id": "T437",
+      "node": "P2-N130",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqfLSEpNMdLv4bbrDA",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T22:07:56Z",
+      "closed": null,
+      "base": "6cf4e9360422b21408ae987d9bcd230e3736e590",
+      "ref": null,
+      "pr": null,
+      "summary": "Fix npm run typecheck failures in test fixtures after the service's pin move added nextStep/session fields; add typecheck as a PR check.",
       "notes": null
     }
   ],

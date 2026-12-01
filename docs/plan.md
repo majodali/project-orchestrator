@@ -24,7 +24,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
-- This repository's type check passing after the pin move (P2-N130) [specified]
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing]
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [specified]
 
@@ -34,6 +33,7 @@ Gated nodes:
 - The view's browser checks in the pull-request checks (P5-N031) [majodali/project-orchestrator-service] [executing] — T430
 - Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service] [specified] — T434
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [executing] — T436
+- This repository's type check passing after the pin move (P2-N130) [executing] — T437
 
 ## In progress, children carry the work
 
@@ -652,7 +652,7 @@ Documents: [plan](plans/orchestration-service.md).
       The process pages, the three role pages and the vocabulary say how a fired session learns its node, every session passes its own identifier, the owner has the stored prompts' sentences, and the pin carries C1.
       after P2-N122 · [plan](plans/p2-n113-fired-session-node.md)
       Note: C2 of P2-N113, added by its specify step (T393) under D280: criteria 15 to 20 of docs/specs/p2-n113-fired-session-node.md, in the coordinating repository — docs/process/task-loop.md and how-we-work.md, the three role pages under .claude/agents/, docs/vocabulary.md, the service pin, the ask carrying the stored prompts' sentences to the owner (D238), and the measurement criterion 20 re-runs. Entered specified: its criteria are written, so it needs no plan step. `after` P2-N122 (C1), which it documents and pins.
-  - **This repository's type check passing after the pin move** (P2-N130, specified)
+  - **This repository's type check passing after the pin move** (P2-N130, executing)
     `npm run typecheck` passes in this repository, and a pull request that breaks it fails a check.
     Note: Added at the owner's instruction, 2026-12-01 (D319, raised by T425 on P2-N112 and answered as the delegating session recommended: a small node now). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository. Why. P2-N112 moved this repository's pin of the service to the schema that carries `nextStep` on a node and `session` on a task. `npm run typecheck` then fails in test/plan-watch.test.ts, test/rework-cost.test.ts and test/session-brief.test.ts, whose hand-built fixtures predate those fields; T425 reproduced the failure with its own changes removed. The type check is not one of this repository's pull-request checks, which is how it slipped, and a failing type check hides the next real error. Criteria. 1. `npm run typecheck` passes on the pull request and on main after it merges. 2. The three fixtures carry the fields by a shared helper or a parsed default and not by the same literal repeated, so the next field added to the schema does not break them again; the pull request says which and why. 3. The type check runs as one of this repository's pull-request checks, and the pull request shows it failing on a commit with a type error and passing once fixed. Making it a required check is the owner's action, asked at close, and only after every open pull request carries the job. 4. No test's assertions change; `npm run check`, `npm test`, `npm run lint` and `npm run format` pass.
 - **Readable long text on the view's node page** (P2-N077, done 2026-11-27) [majodali/project-orchestrator-service]

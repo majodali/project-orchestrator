@@ -175,7 +175,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The node a fired session is offered** (P2-N113) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n113-fired-session-node.md), [spec](specs/p2-n113-fired-session-node.md).
 - [ ] **The service's answer to a fired session** (P2-N122) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p2-n113-fired-session-node.md).
 - [ ] **The pages and prompts for a fired session** (P2-N123) — When: after P2-N122. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n113-fired-session-node.md).
-- [ ] **This repository's type check passing after the pin move** (P2-N130) — When: not dated. Status: specified, ready, starts automatically. Pointer: `orchestration/state.json`.
+- [ ] **This repository's type check passing after the pin move** (P2-N130) — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
 - [ ] **Report of a failed deploy after the service's own merge** (P2-N080) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n080-deploy-report.md), [spec](specs/p2-n080-deploy-report.md).
 - [ ] **The merge watch and the report** (P2-N118) [majodali/project-orchestrator-service] — When: not dated. Status: executing, ready, starts automatically. Pointer: `orchestration/state.json`.
 - [ ] **The failed merge in the view** (P2-N119) [majodali/project-orchestrator-service] — When: after P2-N118. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
