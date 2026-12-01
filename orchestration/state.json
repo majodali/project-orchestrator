@@ -16596,9 +16596,9 @@
         "C: exercise criterion 12 against production after the merge, as a node of its own"
       ],
       "default": "A: re-dispatch preview.yml for #83 and let the next verify task on P2-N114 exercise criterion 12 (needs ask 2's hold lifted first)",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T388 at close.",
+      "chosen": "A: re-dispatch preview.yml for #83 and let the next verify task on P2-N114 exercise criterion 12 (needs ask 2's hold lifted first)",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The delegating session exercised criterion 12 against the preview from the attached assistant session at the owner's word (\"verify #83 here\"), and recorded the result on P2-N111's note.",
       "standing": false,
       "source": null
     },
