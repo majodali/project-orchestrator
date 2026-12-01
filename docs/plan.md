@@ -27,7 +27,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing]
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [specified]
@@ -36,6 +35,7 @@ Gated nodes:
 
 - Verification of Statuses on the nodes in place of the lists (P5-N029) [majodali/project-orchestrator-service] [specified] — T438
 - Verification of The view's browser checks in the pull-request checks (P5-N032) [majodali/project-orchestrator-service] [specified] — T439
+- The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying] — T440
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [executing] — T436
 - This repository's type check passing after the pin move (P2-N130) [executing] — T437
 
