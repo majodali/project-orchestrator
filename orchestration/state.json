@@ -18220,9 +18220,11 @@
         "Tell T399's session now, while it is open"
       ],
       "default": "P5-N017's verification requires the session in its tasks section, since the spec's panel section already names X7.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T405 at close.",
+      "chosen": "P5-N017's verification requires the session in its tasks section",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. All as recommended.",
       "standing": false,
       "source": null
     },
