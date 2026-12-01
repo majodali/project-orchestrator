@@ -19506,9 +19506,11 @@
         "Leave it: a reload refreshes it, and the node's own badge already changes"
       ],
       "default": "A new node under P5-N003, after X4, that patches the attention marks and the ancestor flags from the skeleton the page already fetches",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T448 at close.",
+      "chosen": "A new node under P5-N003, after X4, that patches the attention marks and the ancestor flags from the skeleton the page already fetches",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 and 2 as recommended; planner prompt amended",
       "standing": false,
       "source": null
     },
