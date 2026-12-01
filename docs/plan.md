@@ -43,6 +43,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of The tree served as data, with folds kept (P5-N034) [majodali/project-orchestrator-service] [specified] — T448
 - The view at the full width of the window (P5-N030) [majodali/project-orchestrator-service] [executing] — T445
 - Watches for the attached assistant and a triager for general events (P5-N033) [identified] — T446
 - The journal bounded by calendar month (P2-N133) [majodali/project-orchestrator-service] [executing] — T447
@@ -168,6 +169,8 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The page fetches the skeleton rather than a whole page when the plan changes, and the folds and the unfold mode survive a reload.
     after P5-N019
     Note: X3 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
+    - check: **Verification of The tree served as data, with folds kept** (P5-N034, specified) [majodali/project-orchestrator-service]
+      P5-N020 is verified against its outcome.
   - **An action answered by a fragment** (P5-N021, specified) [majodali/project-orchestrator-service]
     Answering a decision or taking a node action replaces the changed node's panel and the changed counts in place, with no whole page served.
     after P5-N020
