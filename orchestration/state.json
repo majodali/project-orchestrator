@@ -4765,7 +4765,7 @@
       "kind": "work",
       "title": "The merge watch and the report",
       "outcome": "Every merge the service makes is watched, and a failed check on the merged commit opens one decision for the owner on the node that merge completed.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N080",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -4778,6 +4778,25 @@
       },
       "done": null,
       "note": "C1 of P2-N080. Its criteria are the twenty under \"C1 — the merge watch and the report\" in docs/specs/p2-n080-deploy-report.md, with that document's findings F5 to F9, the three numbers it fixes (the grace, the verdict bound, the read cap) and its sections \"Where the code goes\", \"The journal lines\" and \"The decision the owner sees\". Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 (\"Break them down\"), from the specification; the criteria are the specification's and are not restated here."
+    },
+    {
+      "id": "P2-N140",
+      "kind": "check",
+      "title": "Verification of The merge watch and the report",
+      "outcome": "P2-N118 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N118",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N119",
@@ -14885,7 +14904,7 @@
       "id": "T453",
       "node": "P2-N118",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2MqchSTtFMSKTbujB2c",
@@ -14894,11 +14913,11 @@
         "out": null
       },
       "opened": "2026-12-01T23:15:03Z",
-      "closed": null,
+      "closed": "2026-12-01T23:18:40Z",
       "base": "1008272029725c5f7be759a9fc5e9645c543eead",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework after D310: apply the four test updates (loop.test.ts, loopFixes.test.ts, viewActionLatency.test.ts, fireLedger.test.ts) per the owner's accepted reading of criterion 20, finishing P2-N080 C1 on PR #87.",
+      "ref": "9dbb79f55dd7ede18f881a9ab9a85493c22beb7a",
+      "pr": "majodali/project-orchestrator-service#87",
+      "summary": "D310 accepted the four non-weakening test updates T397 already made. Reverified all 20 criteria against the current diff (ensureMerged's three call sites, appendMergeWatchLines ordering, runMergeWatchCheck's two sites, CheckRunsReader, the 10 fireMergeWatch tests, no owned-file changes); build/test/lint/format and PR #87's CI all green. No code changed.",
       "notes": null
     },
     {

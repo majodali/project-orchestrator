@@ -45,7 +45,6 @@ Gated nodes:
 
 - An action answered by a fragment (P5-N021) [majodali/project-orchestrator-service] [executing] — T449
 - Verification of The service's answer to a fired session (P2-N132) [majodali/project-orchestrator-service] [specified] — T454
-- The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing] — T453
 
 ## In progress, children carry the work
 
@@ -68,6 +67,7 @@ Gated nodes:
 - The node a fired session is offered (P2-N113) [broken-down]
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [verifying]
 - Report of a failed deploy after the service's own merge (P2-N080) [broken-down]
+- The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [verifying]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 
 ## Waiting on a dependency
@@ -715,7 +715,7 @@ Documents: [plan](plans/orchestration-service.md).
   When a commit the service merged fails its own post-merge checks — a failed deploy among them — the owner learns of it as an open decision on the node that merge completed, and the view marks that node.
   [plan](plans/p2-n080-deploy-report.md), [spec](specs/p2-n080-deploy-report.md)
   Note: Added at the owner's instruction, 2026-11-27 ("add both nodes"), under D148 (standing). Its work is in majodali/project-orchestrator-service (standing scope, RU-016), where a merge deploys, so it starts on approval. Why. On 2026-11-27 at 08:36 UTC the service merged majodali/project-orchestrator-service#62 when the verification of P2-N072 closed. Deploy run 57 for that merge failed at the smoke test, so production stayed at the merge of #60 (commit 9874d87) while the plan showed P2-N072 done. Nobody saw it until the owner's own merge of #61 failed the same way in run 58, two and a half hours later. The cause that day was the smoke test itself (an answer over 128 KB passed through an environment variable, fixed by hand in a pull request of its own), but the gap is general: a merge by the owner is watched by the owner; a merge by the service is watched by nobody. What the plan step settles. Where the report comes from: the service reading the Deploy run after its merge, the deploy workflow calling the service, or the reviewer's close waiting for the deploy. What the owner sees and where (the view). Whether the node reopens. How it fits P2-N063, whose previews verify before the merge but do not watch the production deploy after it. The App's permissions today may not include reading Actions runs (D130, D152). Recorded at the owner's instruction, 2026-11-30 ("clear them"): this node carries no repository while it is planned, because a planning step is done in majodali/project-orchestrator and the service fires and offers a step by the node's repository (the gap is on P2-N071's note). Its work is still in majodali/project-orchestrator-service: the plan step sets `repository` to that on this node, or on the children it proposes, before any execute step is offered.
-  - **The merge watch and the report** (P2-N118, executing) [majodali/project-orchestrator-service]
+  - **The merge watch and the report** (P2-N118, verifying) [majodali/project-orchestrator-service]
     Every merge the service makes is watched, and a failed check on the merged commit opens one decision for the owner on the node that merge completed.
     Note: C1 of P2-N080. Its criteria are the twenty under "C1 — the merge watch and the report" in docs/specs/p2-n080-deploy-report.md, with that document's findings F5 to F9, the three numbers it fixes (the grace, the verdict bound, the read cap) and its sections "Where the code goes", "The journal lines" and "The decision the owner sees". Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
   - **The failed merge in the view** (P2-N119, specified) [majodali/project-orchestrator-service]
