@@ -19486,9 +19486,11 @@
         "Keep the restriction: the planner routine reports the offered break down and stops without claiming it"
       ],
       "default": "Amend the saved prompt: a fired planner session claims whatever step task_next answers, break down included",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T444 at close.",
+      "chosen": "Amend the saved prompt: a fired planner session claims whatever step task_next answers, break down included",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The owner has amended the planner's saved prompt: it takes the first candidate task_next answers, whatever its step.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 and 2 as recommended; planner prompt amended",
       "standing": false,
       "source": null
     },
