@@ -63,9 +63,11 @@ identifier of the session that started you.
   Done children are not proof.
 - Check that the work stayed inside the node. An existing test
   changed without the plan naming it fails verification. So does a
-  pull request that changes one of the five files the service owns:
-  `orchestration/state.json`, `orchestration/journal.jsonl`,
-  `docs/plan.md`, `docs/plan-register.md`, `docs/backlog.md`.
+  pull request that changes one of the files the service owns:
+  `orchestration/state.json`, the journal (`orchestration/journal.jsonl`,
+  or, once the monthly bound ships, the files under
+  `orchestration/journal/`), `docs/plan.md`, `docs/plan-register.md`,
+  `docs/backlog.md`.
 - Check the pull request's own checks, from the claim's answer or a
   repeated `plan_read` (P2-N087) when the pull request is in a
   repository your own scheduled task cannot reach directly. Do not

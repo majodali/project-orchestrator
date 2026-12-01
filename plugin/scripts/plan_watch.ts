@@ -22,8 +22,11 @@
  *
  * `--state`, `--journal`, `--settings` and `--agents` are paths in the
  * repository, read at `origin/main`; `--sessions` and `--acted` are
- * local files. `--once` makes one poll, prints and exits, new keys or
- * none: the orchestrator's run within a turn.
+ * local files. `--journal` names the frozen file; the monthly
+ * `journal/` directory beside it, once the service bounds the
+ * journal by month, is read too (P2-N141). `--once` makes one poll,
+ * prints and exits, new keys or none: the orchestrator's run within a
+ * turn.
  *
  * Exit 0: it printed. With `"new": []` the watcher ended at its time
  * limit and is to be started again. Exit 1: `origin/main` could not

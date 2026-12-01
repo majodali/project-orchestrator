@@ -4,10 +4,11 @@
  * sets the cost of each rework round against the verification it
  * replaced and the first pass it corrected, and the owner's decisions
  * against their own units, so the owner can read whether a longer run
- * without review pays. Reads `orchestration/state.json` and
- * `orchestration/journal.jsonl` of the current repository, writes
- * nothing, and calls no tool that writes: run it as many times as
- * wanted.
+ * without review pays. Reads `orchestration/state.json` and the
+ * journal (`orchestration/journal.jsonl`, and every monthly file
+ * under `orchestration/journal/` once the service bounds it by
+ * month, P2-N141) of the current repository, writes nothing, and
+ * calls no tool that writes: run it as many times as wanted.
  *
  * The rework-round rule and the merge/judgement rule it implements are
  * stated in full in ./lib/rework-cost.ts's header; in short: a failed
@@ -25,6 +26,7 @@ import path from "node:path";
 import type { State } from "project-orchestrator-service/dist/model/schema.js";
 
 import { journalLines, type JournalEvent } from "./lib/cost-log-and-journal.ts";
+import { readJournalTextAt } from "./lib/journal-files.ts";
 import { preflightNodeOrExit } from "./lib/node-preflight.ts";
 import {
   findReworkRounds,
@@ -121,10 +123,8 @@ function main(): void {
   const state = JSON.parse(
     readFileSync(path.join(root, "orchestration", "state.json"), "utf8"),
   ) as State;
-  const journalText = readFileSync(
-    path.join(root, "orchestration", "journal.jsonl"),
-    "utf8",
-  );
+  const journalText =
+    readJournalTextAt(path.join(root, "orchestration", "journal.jsonl")) ?? "";
   const events: JournalEvent[] = journalLines(journalText)
     .filter((l) => l.status === "event")
     .map((l) => l.event);

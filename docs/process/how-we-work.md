@@ -8,11 +8,13 @@ one page on the process; the code enforces the rest.
 
 A project's plan is one file, `orchestration/state.json`: nodes, tasks
 and decisions. The orchestration service is its only writer, one commit
-per change on `main`. It also writes `orchestration/journal.jsonl`,
-`docs/plan.md`, `docs/plan-register.md` and `docs/backlog.md`; the last
-three are renderings of the state file. Nobody edits these five by hand,
-and a pull request that changes one fails the checks. Git is the only
-source of truth: the service holds no state of its own.
+per change on `main`. It also writes the journal
+(`orchestration/journal.jsonl`, or, once the monthly bound ships, the
+files under `orchestration/journal/`), `docs/plan.md`,
+`docs/plan-register.md` and `docs/backlog.md`; the last three are
+renderings of the state file. Nobody edits these by hand, and a pull
+request that changes one fails the checks. Git is the only source of
+truth: the service holds no state of its own.
 
 A node is a piece of work with a title, an outcome of one sentence,
 a stage, the nodes it waits for, and the documents that plan it. The
@@ -156,7 +158,7 @@ on the check node, and a cost record on the task (task-loop.md). What the
 attached assistant may not do on its own judgement: merge a pull request a
 task carries, which the service merges; remove a node except an obsolete
 one under an open task; start a node D204 reserves to the owner; answer
-its own ask; edit the five files the service owns; or pass anything but
+its own ask; edit the files the service owns; or pass anything but
 the owner's own words, given in that conversation, as `ownerInstruction`.
 
 ## The checks

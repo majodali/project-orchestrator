@@ -95,8 +95,10 @@ Run `npm ci` once, then:
 
 CI runs these four on every pull request and on `main`. It also fails
 a pull request that changes a file the service owns:
-`orchestration/state.json`, `orchestration/journal.jsonl`,
-`docs/plan.md`, `docs/plan-register.md` or `docs/backlog.md`.
+`orchestration/state.json`, the journal (`orchestration/journal.jsonl`,
+or, once the monthly bound ships, the files under
+`orchestration/journal/`), `docs/plan.md`, `docs/plan-register.md` or
+`docs/backlog.md`.
 
 `node plugin/scripts/sync_agents.ts --check` says whether the plugin's
 copy of the agents is current. CI does not run it.

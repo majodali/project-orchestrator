@@ -83,9 +83,11 @@ orchestration service's task loop** (`task_next`, `task_open`,
 `task_close`; the service's own instructions give the protocol when a
 session connects, docs/process/how-we-work.md is the one page on it,
 and docs/process/task-loop.md specifies it). The service is the only writer of
-`orchestration/state.json`, `orchestration/journal.jsonl`,
+`orchestration/state.json`, the journal (`orchestration/journal.jsonl`,
+or, once the monthly bound ships, the files under
+`orchestration/journal/`),
 docs/plan-register.md, docs/plan.md and docs/backlog.md: never edit
-those five (a pull
+any of those (a pull
 request that does fails the checks), and the service refuses a change
 to a node or a decision that is not under an open task. Never merge a
 pull request by hand that a task carries, because the
