@@ -12092,6 +12092,25 @@
       "pr": null,
       "summary": "Rework: fix criterion 11 (IR CK-02/CK-03 checks) and criterion 12 (W-008 methodology-vocabulary link) named by T383's failed verification.",
       "notes": null
+    },
+    {
+      "id": "T392",
+      "node": "P2-N110",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T18:55:36Z",
+      "closed": null,
+      "base": "c142f24fd9ab2fab5fba6fe8f6a7eb8097bfa892",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N027 against its reworded outcome (D275, D285) and the live criteria of docs/specs/orchestrator-session.md, at main, and close with the verdict.",
+      "notes": null
     }
   ],
   "decisions": [
