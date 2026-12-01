@@ -181,6 +181,11 @@ starts by itself: writing to the service repository is no longer a
 reason to wait for the owner (D204, standing). C2 carries the
 coordinating repository and waits for C1.
 
+C1 is P2-N111 and C2 is P2-N112. A third child, C3, P2-N113, was added
+by the specification (T374) for the gap the node's note recorded after
+this plan closed: what a fired session is offered. It is `identified`,
+to be planned by its own plan step.
+
 ### C1. The step's repository and the break down offer in the loop
 
 Repository: majodali/project-orchestrator-service. Outcome: the
@@ -264,20 +269,15 @@ carries the change.
     commit; `npm run check`, `npm run render` (no diff), `npm test`,
     `npm run lint` and `npm run format` pass.
 
-## Asks for the owner
+## What the owner answered
 
-1. **The planner's stored prompt.** The planner's scheduled task takes
-   the first candidate whose step is `plan` or `specify`, and a
-   `break down` only after a specify step it closed itself. Once
-   `task_next` offers `break down`, that prompt declines the offer.
-   Options: A, the owner edits the stored prompt to take a `break
-   down` candidate like the other two, when C1 is deployed; B, leave
-   it, and a break down stays claimed by hand. Default: A.
-2. **The three terms.** Ratify or strike the node field `nextStep`,
-   the phrase *the step's repository* and `repositoryForStep`, its
-   function. Options: A, ratify all three; B, ratify the field and the
-   phrase, rename the function; C, strike and say what to use instead.
-   Default: A.
+Both asks were answered on 2026-12-01, and this section records them
+in place of the questions. **D238**, option A: the owner edits the
+planner's stored prompt to take a `break down` candidate once C1 is
+deployed. **D239**: all three terms below are ratified, and criterion
+19 of [the specification](../specs/p2-n071-break-down-and-repository.md)
+writes their rows in C2. **D260**, a report of two bare fires of the
+specify step, was acknowledged; the third fire claimed it (T374).
 
 ## Terms introduced
 
