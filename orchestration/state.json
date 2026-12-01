@@ -13417,6 +13417,26 @@
       "pr": null,
       "summary": "Add `taken` (\"service\"/\"assistant\"/\"delegated\") to the task record, set at task_open: defaults to \"service\" when a fired/fired-session journal event precedes the claim, otherwise the call must name it.",
       "notes": null
+    },
+    {
+      "id": "T419",
+      "node": "P5-N027",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Muy5Q4hLJj29uYoajb",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T20:00:41Z",
+      "closed": null,
+      "base": "da2370f1760aca76ea1397b7a2c053f701337496",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N023 (the selected node's dependencies in the tree) against its outcome and criteria, at the pull request's head.",
+      "notes": null
     }
   ],
   "decisions": [
