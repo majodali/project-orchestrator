@@ -11727,7 +11727,7 @@
       "id": "T379",
       "node": "P2-N110",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -11735,11 +11735,11 @@
         "out": null
       },
       "opened": "2026-12-01T10:12:15Z",
-      "closed": null,
+      "closed": "2026-12-01T10:18:53Z",
       "base": "f50e7d5da7652a9f7e05e0199c3dfe6eab1b1240",
-      "ref": null,
+      "ref": "e8ba06eb3f45815388dae0ad276c5f10e764d3eb",
       "pr": null,
-      "summary": "Verify P2-N027, Orchestrator session that keeps work moving, against its outcome and the criteria in its specification; report the verdict with evidence per criterion.",
+      "summary": "Nineteen criteria met or struck as recorded; criterion 14 is recorded not met (D179, RU-019). P2-N027's outcome still names the orchestrator session starting sessions, which D119, P2-N046 and the 2026-11-19 controlled test superseded, and its \"restartable\" clause lost criterion 17 (D124). Whether to reword it, as D184 did for P2-N033, is the owner's.",
       "notes": null
     },
     {
@@ -15557,6 +15557,37 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T374 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D275",
+      "node": "P2-N110",
+      "question": "P2-N027's outcome reads \"One restartable session starts a session for each offered task on its role's model, messages stalled ones, and returns to the owner only on the four stop conditions, so offered work proceeds without the owner starting or prompting sessions.\" Since it was written, D119 re-pointed the trial at the service's fired sessions; the controlled test of 2026-11-19 found that none of 11 sessions started by another session opened the task its brief named; how-we-work.md (The roles) now makes the orchestrator the owner's fallback and the only time-based nudge now the service fires an offered step itself (P2-N046); criterion 17, the restart, was struck by D124; and criterion 14 is recorded not met in docs/plans/p2-n033-trial-record.md under D179 and RU-019. Every other criterion is met. Reword the outcome to what the record shows, as D184 did for P2-N033's outcome, or let it stand and verify P2-N027 on its criteria as written?",
+      "options": [
+        "Reword the outcome: the orchestrator role, its decision script and its watcher exist and are tested, and stand as the owner's fallback and the only time-based nudge, while the service fires an offered step itself; P2-N110 then verifies again against the reworded outcome.",
+        "Let the outcome stand as written, and have P2-N110 verify P2-N027 on its criteria as they are, criterion 14 not met under D179."
+      ],
+      "default": "Reword the outcome: the orchestrator role, its decision script and its watcher exist and are tested, and stand as the owner's fallback and the only time-based nudge, while the service fires an offered step itself; P2-N110 then verifies again against the reworded outcome.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T379 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D276",
+      "node": "P2-N110",
+      "question": "D186 (2026-11-29) chose \"Correct the sentence in whichever pull request next touches the record\": docs/plans/p2-n033-trial-record.md line 70 says T274 \"closes four seconds before T275 opens\", while its own table and the journal give 12:51:17Z and 12:51:56Z, 39 seconds. GitHub shows the record's last change was 2026-11-28 (commit d880983), before D186, and P2-N033 is done, so no open node will touch the record. Where does D186's correction land?",
+      "options": [
+        "Leave D186 as it stands: the correction lands if any later pull request touches the record, and no finding turns on the interval.",
+        "Have the next task on P2-N027 or P2-N110 carry the one-line correction.",
+        "Add a node for it."
+      ],
+      "default": "Leave D186 as it stands: the correction lands if any later pull request touches the record, and no finding turns on the interval.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T379 at close.",
       "standing": false,
       "source": null
     }
