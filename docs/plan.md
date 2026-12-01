@@ -46,6 +46,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
+- The three ways a task is taken (P5-N009) [verifying]
 - Determination on W-001 sequence mode (P3-N016) [planned]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [planned]
 - Tasks started by the service through scheduled tasks (P2-N046) [verifying]
@@ -55,7 +56,6 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The three ways a task is taken (P5-N015) [specified] — T359
 - Verification of The W-008 amendment proposal (P5-N014) [specified] — T358
 
 ## In progress, children carry the work
@@ -63,7 +63,6 @@ Gated nodes:
 - The view and the owner's experience (P5-N001) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - The open decisions on demand (P5-N007) [majodali/project-orchestrator-service] [verifying]
-- The three ways a task is taken (P5-N009) [verifying]
 - The W-008 amendment proposal (P5-N011) [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -93,6 +92,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of The three ways a task is taken (P5-N015) [specified] — T359: Criterion 5 not met: the service repository's half is on majodali/project-orchestrator-service#78 (head a2b8c5a, CLAUDE.md 134->144, text correct) but no task records it — T348 and T356 both record #128 — so the service will not merge it, and that repository's main still carries the pre-2026-11-19 delegation text. Criteria 1, 2, 3, 4, 6 met; #128 CI green at eba2106.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of Tasks started by the service through scheduled tasks (P2-N102) [specified] — T350: Criterion 9 not met: majodali/project-orchestrator-service's CLAUDE.md on main (a28139c) still reads "A session may start another session to do one task". P2-N050's fix stands unmerged on branch t332-p2-n050-retire-delegation (e2e9757). Criteria 1-8 met; 8 as recorded (RU-019, D179). Rework: land that change in the service repository.
 
@@ -178,7 +178,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The process pages and both CLAUDE.md files say who takes a task in each of the three ways, what is the same in all three, and what an attached assistant may not do on its own judgement.
     after P5-N006, P2-N050 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C4 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C4. The three ways a task is taken". Waits on P2-N050 by D228, which keeps the rewrite of CLAUDE.md's "Delegated tasks" with P2-N050: this child writes its rule in place of that section as P2-N050 leaves it, and does not re-do it. Names the three by D231's words - a task run by the service, a task worked by the assistant, a task delegated by the assistant - and never as way A, B or C. It also changes CLAUDE.md in majodali/project-orchestrator-service, within approved scope by RU-016; a second task on this node carries that pull request, since a task records one.
-    - check: **Verification of The three ways a task is taken** (P5-N015, specified)
+    - check: **Verification of The three ways a task is taken** (P5-N015, specified, blocked: T359: Criterion 5 not met: the service repository's half is on majodali/project-orchestrator-service#78 (head a2b8c5a, CLAUDE.md 134->144, text correct) but no task records it — T348 and T356 both record #128 — so the service will not merge it, and that repository's main still carries the pre-2026-11-19 delegation text. Criteria 1, 2, 3, 4, 6 met; #128 CI green at eba2106.)
       P5-N009 is verified against its outcome.
       [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
   - **The way a task was taken on its record** (P5-N010, specified) [majodali/project-orchestrator-service]

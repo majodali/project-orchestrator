@@ -486,7 +486,10 @@
       "parent": "P5-N009",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T359: Criterion 5 not met: the service repository's half is on majodali/project-orchestrator-service#78 (head a2b8c5a, CLAUDE.md 134->144, text correct) but no task records it — T348 and T356 both record #128 — so the service will not merge it, and that repository's main still carries the pre-2026-11-19 delegation text. Criteria 1, 2, 3, 4, 6 met; #128 CI green at eba2106."
+      },
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p5-n005-attached-assistant.md",
@@ -11078,7 +11081,7 @@
       "id": "T359",
       "node": "P5-N015",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -11086,11 +11089,11 @@
         "out": null
       },
       "opened": "2026-12-01T04:07:27Z",
-      "closed": null,
+      "closed": "2026-12-01T04:11:39Z",
       "base": "cea7db9bca66dfa5112051af320412f8393a5515",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N009 (The three ways a task is taken) against its criteria and outcome, after the rework that followed T354's blocked verdict on criteria 3 and 5.",
+      "summary": "Criterion 5 not met: the service repository's half is on majodali/project-orchestrator-service#78 (head a2b8c5a, CLAUDE.md 134->144, text correct) but no task records it — T348 and T356 both record #128 — so the service will not merge it, and that repository's main still carries the pre-2026-11-19 delegation text. Criteria 1, 2, 3, 4, 6 met; #128 CI green at eba2106.",
       "notes": null
     }
   ],
