@@ -103,7 +103,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N021 [done] Web view v1 — spec: archive/specs/p2-n003-owner-questions-and-plan-view.md
     - P2-N023 [done] Web view UX refinement — plan: archive/plans/p2-n023-web-view-ux-refinement.md
   - P2-N006 [identified] Pilot on methodology-tools: sessions on the task loop
-  - P2-N025 [planned] The service's state store, a bounded journal and a deploy write test — plan: plans/p2-n025-service-state-store.md
+  - P2-N025 [specified] The service's state store, a bounded journal and a deploy write test — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
   - P2-N026 [broken-down] Several projects and repositories in one instance — plan: plans/p2-n026-several-projects.md · spec: specs/p2-n026-several-projects.md
     - P2-N054 [done] The project on the endpoint path
     - P2-N055 [done] The repository on a node
