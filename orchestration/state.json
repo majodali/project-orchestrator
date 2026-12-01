@@ -14792,6 +14792,26 @@
       "pr": null,
       "summary": "Rework for T443: fix criterion 13 (end-to-end evidence for the matched fired-session case) and criterion 10 (the \"exactly the fires M7 names\" measurement, re-measured as five fires, not two) on PR #92.",
       "notes": null
+    },
+    {
+      "id": "T451",
+      "node": "P5-N035",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrJGgx5eWHL5HvkHrG",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T23:00:34Z",
+      "closed": null,
+      "base": "5588a8b5162d727a4890791ad5df0799c715e72e",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N030 (The view at the full width of the window) against its criteria and outcome, at the head of pull request majodali/project-orchestrator-service#94.",
+      "notes": null
     }
   ],
   "decisions": [

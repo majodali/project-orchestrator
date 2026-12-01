@@ -46,6 +46,7 @@ Gated nodes:
 ## In flight
 
 - An action answered by a fragment (P5-N021) [majodali/project-orchestrator-service] [executing] — T449
+- Verification of The view at the full width of the window (P5-N035) [majodali/project-orchestrator-service] [specified] — T451
 - Watches for the attached assistant and a triager for general events (P5-N033) [identified] — T446
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [verifying] — T450
 
@@ -189,6 +190,8 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The view uses the whole width of the window, so the tree and the node's panel each have room and neither is squeezed into a centred band.
     after P5-N019
     Note: Added at the owner's instruction, 2026-12-01. The owner: "The view now shows node details in a detail panel next to the hierarchy panel, which is good. However the view is restricted to a narrow band in the center of the page - which also negatively impacts other panels. The view should fill the whole page." This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It starts by itself (D204), after P5-N019 (statuses on the nodes in place of the lists), which is rewriting the same page's layout and styles now. What is there. src/view/html.ts sets `header,main,.source{max-width:1100px;margin-left:auto;margin-right:auto}`: the content is a centred column of at most 1,100 px (P5-N003's plan measured 1,100 of a 1,440 px window). The tree and the panel share that column (`.split>section{flex:3 1 420px}`, `aside[data-node-panel]{flex:2 1 320px}`), so at 1,440 px the panel gets about 440 px and the tree about 660 px, with 170 px empty on each side. Criteria. 1. At 1440 x 900 and at 1920 x 1080 the page's content spans the window's width, less a margin stated in the pull request; no centred band remains on the Plan page, the node page, the task page or any other page of the view. The sign-in page may stay narrow. 2. The tree and the panel divide the width by a stated rule that gives each a useful minimum, and the pull request records the width of each at both sizes, before and after. 3. Long prose stays readable: a note, a decision's text and a task's summary keep a line length the pull request states and justifies, by a limit on the text block and not on the page. 4. At a narrow window (a phone's width, V12) the page still stacks and does not scroll sideways, as today. 5. A test, or a browser check under src/view/preview/ in the manner of the others, shows the content's width at 1440 px; the before-and-after figures are recorded whichever way they fall (RU-019). 6. Build, tests, lint and format pass on the pull request; no existing test changes except where it pins the old width, each named.
+    - check: **Verification of The view at the full width of the window** (P5-N035, specified) [majodali/project-orchestrator-service]
+      P5-N030 is verified against its outcome.
   - **The view's browser checks in the pull-request checks** (P5-N031, done 2026-12-01) [majodali/project-orchestrator-service]
     A pull request that breaks what the view does in a browser fails a check, without anyone running a script by hand.
     2 open decisions
