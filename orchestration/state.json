@@ -587,7 +587,7 @@
       "kind": "work",
       "title": "The view at the full width of the window",
       "outcome": "The view uses the whole width of the window, so the tree and the node's panel each have room and neither is squeezed into a centred band.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -14488,6 +14488,26 @@
       "ref": null,
       "pr": null,
       "summary": "Break P2-N025 into the six children its specification carries (C1 to C6), each specified with its criteria, repository, dependencies and start, and record their identifiers in the specification.",
+      "notes": null
+    },
+    {
+      "id": "T445",
+      "node": "P5-N030",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtgXxLJwG8QZ1J2rmY",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T22:37:39Z",
+      "closed": null,
+      "base": "ce4789dc1a5f53d15fc0c86c78ceec55d84cc32e",
+      "ref": null,
+      "pr": null,
+      "summary": "Make the view use the full width of the window instead of a centred ~1100px band, with a stated split rule for tree vs panel and a readable line-length limit on prose.",
       "notes": null
     }
   ],
