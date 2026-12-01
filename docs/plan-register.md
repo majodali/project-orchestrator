@@ -39,7 +39,7 @@ Dependencies are in the state file, not in sibling order.
   - P3-N005 [broken-down] Sequence mode — plan: plans/p3-n005-sequence-mode.md · spec: specs/p3-n005-sequence-mode.md
     - P3-N013 [done] Decidable stop conditions — plan: archive/plans/p3-n013-stop-conditions-decidable.md · spec: specs/p3-n005-sequence-mode.md
     - P3-N014 [done] Sequence mode in the dispatch loop — plan: archive/plans/p3-n014-loop-runs-sequence-mode.md · spec: specs/p3-n005-sequence-mode.md
-    - P3-N016 [specified] Determination on W-001 sequence mode — plan: plans/p3-n016-w-001-determination.md · spec: specs/p3-n016-w-001-determination.md
+    - P3-N016 [executing] Determination on W-001 sequence mode — plan: plans/p3-n016-w-001-determination.md · spec: specs/p3-n016-w-001-determination.md
     - P3-N022 [done] Methodology citations pinned in the process specification — plan: plans/p3-n015-sequence-demonstration.md
     - P3-N023 [done] Anchors on Risk register entries — plan: plans/p3-n015-sequence-demonstration.md
     - P3-N024 [done] Checker extension-point proposal ready to carry — plan: plans/p3-n015-sequence-demonstration.md

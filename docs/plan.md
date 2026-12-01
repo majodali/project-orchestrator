@@ -35,13 +35,13 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
-- Determination on W-001 sequence mode (P3-N016) [specified]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 - Report of a failed deploy after the service's own merge (P2-N080) [specified]
 
 ## In flight
 
 - The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service] [executing] — T376
+- Determination on W-001 sequence mode (P3-N016) [executing] — T378
 - Verification of Tasks started by the service through scheduled tasks (P2-N102) [specified] — T377
 - The break down offer and the planning step's repository (P2-N071) [planned] — T374
 - The claim's envelope (P2-N104) [majodali/project-orchestrator-service] [verifying] — T371
@@ -210,7 +210,7 @@ Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as
     This project's dispatch loop can run methodology W-001 (two delivery modes, human-gated)'s pre-ratified sequence.
     after P3-N013, P1-N014 · [plan](archive/plans/p3-n014-loop-runs-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md)
     Note: depends on P3-N013 and on P1-N014's execute
-  - **Determination on W-001 sequence mode** (P3-N016, specified)
+  - **Determination on W-001 sequence mode** (P3-N016, executing)
     A written determination says whether W-001's sequence mode needs specialising for orchestrated multi-agent projects, either as an Article 8 proposal in RU-015's delivery form or as a recorded argument that it needs none.
     after P2-N050 · [plan](plans/p3-n016-w-001-determination.md), [spec](specs/p3-n016-w-001-determination.md)
     Note: depends on P3-N015

@@ -712,7 +712,7 @@
       "kind": "work",
       "title": "Determination on W-001 sequence mode",
       "outcome": "A written determination says whether W-001's sequence mode needs specialising for orchestrated multi-agent projects, either as an Article 8 proposal in RU-015's delivery form or as a recorded argument that it needs none.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P3-N005",
       "repository": null,
       "after": [
@@ -11601,6 +11601,25 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P2-N046 against its outcome and criteria after the rework that T350 asked for: criterion 9's CLAUDE.md text in the service repository.",
+      "notes": null
+    },
+    {
+      "id": "T378",
+      "node": "P3-N016",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T10:11:21Z",
+      "closed": null,
+      "base": "2c3221be7116326b582166fb9f7eb67d4b182983",
+      "ref": null,
+      "pr": null,
+      "summary": "Write the determination on W-001 sequence mode per docs/plans/p3-n016-w-001-determination.md and docs/specs/p3-n016-w-001-determination.md: either an Article 8 proposal (RU-015 form) or a recorded argument that no specialisation is needed.",
       "notes": null
     }
   ],
