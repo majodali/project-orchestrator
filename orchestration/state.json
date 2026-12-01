@@ -4845,7 +4845,10 @@
       "parent": "P2-N118",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T455: Criterion 5 not met: the code side is met (listCheckRuns hits the same check-runs endpoint, no new permission), but PR #87's description nowhere states that the read needs nothing beyond Checks: Read-only, with F2's reading of D130 and D152. Criteria 1-4 and 6-20 met; build, lint, format, tests pass. Also fix viewActionLatency's stale test names (8/16 vs 11/19)."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -15007,7 +15010,7 @@
       "id": "T455",
       "node": "P2-N140",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuMgf6WgVWDMvZ6MVa",
@@ -15016,11 +15019,11 @@
         "out": null
       },
       "opened": "2026-12-01T23:19:24Z",
-      "closed": null,
+      "closed": "2026-12-01T23:24:39Z",
       "base": "a62c1c7ea54bc9738a9a07e7c5ed06b688eee258",
-      "ref": null,
+      "ref": "9dbb79f55dd7ede18f881a9ab9a85493c22beb7a",
       "pr": null,
-      "summary": "Verify P2-N118, The merge watch and the report, against its criteria and outcome at the head of its pull request.",
+      "summary": "Criterion 5 not met: the code side is met (listCheckRuns hits the same check-runs endpoint, no new permission), but PR #87's description nowhere states that the read needs nothing beyond Checks: Read-only, with F2's reading of D130 and D152. Criteria 1-4 and 6-20 met; build, lint, format, tests pass. Also fix viewActionLatency's stale test names (8/16 vs 11/19).",
       "notes": null
     },
     {
