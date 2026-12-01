@@ -265,23 +265,23 @@ Interior, four children, cut by feature, the first end to end.
 19. Build, tests, lint and format pass on each pull request, and no
     pull request changes one of the five files the service owns.
 
-## Asks for the owner
+## The owner's answers
 
-1. **A shortened precedent.** [How we work](../process/how-we-work.md)
-   says every task receives all the standing decisions at `task_open`,
-   and they bind it. F5 shows the block is 8.4 KB on every claim and
-   grows about 320 B per precedent, so a bound must eventually
-   shorten it. Options: **A**, the graded reduction of §3 — every
-   precedent always named by identifier and question, its chosen text
-   shortened or replaced by a pointer only when the budget requires;
-   **B**, the standing block is never shortened, and the budget
-   applies to the ancestors' decisions and the tasks alone, so a claim
-   grows with each new precedent. Default: **A**.
-2. **The three terms.** Ratify or strike *answer budget*, *the claim's
-   envelope* and *the node index*, added as proposed rows to
-   `docs/vocabulary.md`. Default: ratify all three.
+Both asks were answered on 2026-12-01, each taking this plan's own
+default. **D236**: option A, the graded reduction of §3 — a
+precedent's chosen text is shortened, or replaced by a pointer to read
+it in full, only when the budget requires it, and no precedent is ever
+dropped by identifier. **D237**: *answer budget*, *the claim's
+envelope* and *the node index* are ratified, with rows in
+[the vocabulary](../vocabulary.md). The
+[specification](../specs/p2-n081-bounded-answers.md) (T362) carries
+the criteria from here on, with six further findings and the shapes,
+the order and the numbers this plan left open.
 
 ## Terms introduced
+
+Ratified as D237, 2026-12-01, with rows in
+[the vocabulary](../vocabulary.md).
 
 - **answer budget**: the named maximum size of the bounded part of one
   tool answer, enforced by the service and measured by a test.
