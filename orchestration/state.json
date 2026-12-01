@@ -16042,9 +16042,9 @@
         "Hold P5-N008 until the count can be taken after the deploy."
       ],
       "default": "Met by the record of 0 at the gate: the number, the method and the conclusion are recorded, which RU-019 asks, and the real count belongs with the post-deploy node.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T382 at close.",
+      "chosen": "Met by the record of 0 at the gate, with the real count taken on whichever node the first ask settles.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended this option.",
       "standing": false,
       "source": null
     },
