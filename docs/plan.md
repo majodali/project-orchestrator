@@ -42,6 +42,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
+- Determination on W-001 sequence mode (P3-N016) [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 - The step's repository and the break down offer in the loop (P2-N111) [majodali/project-orchestrator-service] [verifying]
 - The node a fired session is offered (P2-N113) [planned]
@@ -50,7 +51,7 @@ Gated nodes:
 
 ## In flight
 
-- Verification of Determination on W-001 sequence mode (P3-N031) [specified] — T383
+None.
 
 ## In progress, children carry the work
 
@@ -60,7 +61,6 @@ Gated nodes:
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Sequence mode (P3-N005) [broken-down]
-- Determination on W-001 sequence mode (P3-N016) [verifying]
 - Comprehension model (P3-N002) [broken-down]
 - Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [broken-down]
 - Rebuild: the orchestrator runs on a checked data model (P4-N001) [broken-down]
@@ -89,6 +89,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of Determination on W-001 sequence mode (P3-N031) [specified] — T383: Blocked. Criterion 11: the IR breaks CK-02 (C4, C5, C7, C8, C14 over 40 words) and CK-03 (C4, C10, C13, C15); its Reader is RD-2 with Purpose document; the hand check tested no CK rule. Criterion 12: the "quoted verbatim" current text drops W-008's methodology-vocabulary link, and the new text repeats that. Eighteen criteria met.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The step's repository and the break down offer in the loop (P2-N114) [majodali/project-orchestrator-service] [specified] — T384: Criterion 1 not met: `nextStep` is `.optional()`, not `.default("execute")`, so no node ever materialises it; schema.ts:130 and a new test assert the opposite of the specification's F9. Criterion 12 unverified: the preview call was refused by the permission classifier. Criteria 2 to 11 and 13 met; CI green.
 - Verification of The claim's envelope (P2-N109) [majodali/project-orchestrator-service] [specified] — T370: Criterion 9 not met: the stage-3 `shortened` entry ("the standing decisions: chosen text cut to 120 characters", src/model/claimEnvelope.ts:178) names no way to read the full text, unlike stages 1, 2 and 4. Criteria 5-8, 12, 13, 16, 18, 19 met; build, 502 tests, lint, format pass. Also: the budget measurement excludes the claim's outer fields (F6).
@@ -224,7 +225,7 @@ Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as
     A written determination says whether W-001's sequence mode needs specialising for orchestrated multi-agent projects, either as an Article 8 proposal in RU-015's delivery form or as a recorded argument that it needs none.
     after P2-N050 · [plan](plans/p3-n016-w-001-determination.md), [spec](specs/p3-n016-w-001-determination.md) · 2 open decisions
     Note: depends on P3-N015
-    - check: **Verification of Determination on W-001 sequence mode** (P3-N031, specified)
+    - check: **Verification of Determination on W-001 sequence mode** (P3-N031, specified, blocked: T383: Blocked. Criterion 11: the IR breaks CK-02 (C4, C5, C7, C8, C14 over 40 words) and CK-03 (C4, C10, C13, C15); its Reader is RD-2 with Purpose document; the hand check tested no CK rule. Criterion 12: the "quoted verbatim" current text drops W-008's methodology-vocabulary link, and the new text repeats that. Eighteen criteria met.)
       P3-N016 is verified against its outcome.
       [plan](plans/p3-n016-w-001-determination.md), [spec](specs/p3-n016-w-001-determination.md)
   - **Methodology citations pinned in the process specification** (P3-N022, done 2026-11-28)

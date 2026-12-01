@@ -754,7 +754,10 @@
       "parent": "P3-N016",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T383: Blocked. Criterion 11: the IR breaks CK-02 (C4, C5, C7, C8, C14 over 40 words) and CK-03 (C4, C10, C13, C15); its Reader is RD-2 with Purpose document; the hand check tested no CK rule. Criterion 12: the \"quoted verbatim\" current text drops W-008's methodology-vocabulary link, and the new text repeats that. Eighteen criteria met."
+      },
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p3-n016-w-001-determination.md",
@@ -11860,7 +11863,7 @@
       "id": "T383",
       "node": "P3-N031",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -11868,11 +11871,11 @@
         "out": null
       },
       "opened": "2026-12-01T10:25:07Z",
-      "closed": null,
+      "closed": "2026-12-01T10:33:26Z",
       "base": "6adde8a1fc55455ae80db918cb7f48e47cd3ab67",
-      "ref": null,
+      "ref": "c8dadfecb6c4b03ee937c74aa55c901d28b6b370",
       "pr": null,
-      "summary": "Verify P3-N016, Determination on W-001 sequence mode, against its plan's criteria and its outcome; report the verdict at close.",
+      "summary": "Blocked. Criterion 11: the IR breaks CK-02 (C4, C5, C7, C8, C14 over 40 words) and CK-03 (C4, C10, C13, C15); its Reader is RD-2 with Purpose document; the hand check tested no CK rule. Criterion 12: the \"quoted verbatim\" current text drops W-008's methodology-vocabulary link, and the new text repeats that. Eighteen criteria met.",
       "notes": null
     },
     {
