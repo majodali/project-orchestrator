@@ -14176,6 +14176,26 @@
       "pr": null,
       "summary": "Verify P5-N010 \"The way a task was taken on its record\" against its criteria and outcome, third round, after the rework that follows T431's blocked close.",
       "notes": null
+    },
+    {
+      "id": "T435",
+      "node": "P5-N019",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtvfmFif4CvMNSDHna",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T22:06:57Z",
+      "closed": null,
+      "base": "637cd6f732f375d6b5bed1a94129a7af3113fb94",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: merge main into PR #90's branch to resolve the conflict so GitHub checks can run; no functional changes.",
+      "notes": null
     }
   ],
   "decisions": [
