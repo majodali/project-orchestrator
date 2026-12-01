@@ -12414,7 +12414,7 @@
       "id": "T398",
       "node": "P5-N003",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": null,
       "tokens": {
@@ -12422,11 +12422,11 @@
         "out": null
       },
       "opened": "2026-12-01T19:00:02Z",
-      "closed": null,
+      "closed": "2026-12-01T19:03:43Z",
       "base": "ad1474d8a7d63f306ca31d52d6ee7df9b7a5c63d",
       "ref": null,
       "pr": null,
-      "summary": "Break P5-N003 down into the seven changes of its specification's path, each pointed at its row, entered by the attached assistant at the owner's word.",
+      "summary": "Seven children entered from the specification path, each note naming its row: the node panel; statuses on the nodes; the tree as data; an action answered by a fragment; reads without GitHub, waiting on P2-N025; dependency highlighting; the session on the task. One duplicate from a dropped connection was removed. No file changed.",
       "notes": null
     },
     {

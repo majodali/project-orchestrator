@@ -35,7 +35,6 @@ Gated nodes:
 
 ## In flight
 
-- Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down] — T398
 - The node panel beside the tree (P5-N017) [majodali/project-orchestrator-service] [executing] — T399
 - Determination on W-001 sequence mode (P3-N016) [verifying] — T391
 - The node a fired session is offered (P2-N113) [planned] — T393
@@ -46,6 +45,7 @@ Gated nodes:
 ## In progress, children carry the work
 
 - The view and the owner's experience (P5-N001) [broken-down]
+- Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
