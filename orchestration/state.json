@@ -14846,9 +14846,9 @@
         "B: C2 waits on P5-N003, recorded as a dependency"
       ],
       "default": "A: C2 does not wait.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T339 at close.",
+      "chosen": "A: C2 does not wait - it adds a line beside the commit-check line the landing page already shows, not a section, and P5-N003's analysis may re-site it",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01 (\"1. As recommended; carry it\"), and the session closed the decision on their words. The session recommended the default.",
       "standing": false,
       "source": null
     },
