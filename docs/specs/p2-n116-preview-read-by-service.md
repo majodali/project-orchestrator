@@ -175,11 +175,11 @@ either blank, is refused naming what was required and what was found
 
 ## The children
 
-Two, as the plan fixed them, added by this node's `break down` step
-(D280's shape, D156 on P2-N065 having put `repository` into `scopeOf`).
-**C1**, in **majodali/project-orchestrator-service** (RU-016,
-standing), carries criteria 1 to 13 and starts on the owner's approval
-(D204), O-n116-1 being theirs. **C2**, in
+Two, as the plan fixed them, added by this node's `break down` step,
+T432 (D280's shape, D156 on P2-N065 having put `repository` into
+`scopeOf`). **C1**, P2-N127, in **majodali/project-orchestrator-service**
+(RU-016, standing), carries criteria 1 to 13 and starts on the owner's
+approval (D204), O-n116-1 being theirs. **C2**, P2-N128, in
 **majodali/project-orchestrator**, carries criteria 14 to 16, with
 `after` on C1. Both are entered `specified`.
 
