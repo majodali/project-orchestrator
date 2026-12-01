@@ -33,11 +33,11 @@ Gated nodes:
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [specified]
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing]
-- What a reviewer needs from the preview, answered by the service (P2-N116) [specified]
 
 ## In flight
 
 - The view's browser checks in the pull-request checks (P5-N031) [majodali/project-orchestrator-service] [executing] — T430
+- What a reviewer needs from the preview, answered by the service (P2-N116) [specified] — T432
 
 ## In progress, children carry the work
 

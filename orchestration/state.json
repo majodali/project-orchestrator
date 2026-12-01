@@ -14054,6 +14054,26 @@
       "pr": null,
       "summary": "Criteria 1, 2 met at #89 head 226eba2; build, 547 tests, lint, format reproduced, five checks green. Criterion 4 half met: no cost-window test. Criterion 3 not met: the canonical hook still measures every task from 2026-11-16. Criterion 5 not met: no 0-record with method and conclusion (D314). Criterion 6 not met: pin is e6138bb, no check recorded.",
       "notes": null
+    },
+    {
+      "id": "T432",
+      "node": "P2-N116",
+      "step": "break down",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Muz6R8nUdt3k7rMYja",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T21:58:10Z",
+      "closed": null,
+      "base": "1bb2802f1e8d79ed908b73108d78b68494672335",
+      "ref": null,
+      "pr": null,
+      "summary": "Break down P2-N116 into the two children its specification describes: C1 in the service repository carrying criteria 1 to 13, and C2 in this repository carrying 14 to 16, after C1.",
+      "notes": null
     }
   ],
   "decisions": [
