@@ -148,7 +148,7 @@ Dependencies are in the state file, not in sibling order.
   - P2-N080 [specified] Report of a failed deploy after the service's own merge — plan: plans/p2-n080-deploy-report.md · spec: specs/p2-n080-deploy-report.md
   - P2-N081 [broken-down] Bounded size of the service's answers — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
     - P2-N103 [done] The node index and the answer budgets — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
-    - P2-N104 [specified] The claim's envelope — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
+    - P2-N104 [executing] The claim's envelope — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
     - P2-N105 [specified] The bounded write answer — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
     - P2-N106 [specified] The task loop page's account of a claim — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
   - P2-N091 [done] Refusal to remove a node with done children

@@ -3795,7 +3795,7 @@
       "kind": "work",
       "title": "The claim's envelope",
       "outcome": "A claim answers the claimed node whole and everything else lean, reduced in the plan's stated order when it is over budget, and never drops a precedent by identifier.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N081",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -11338,6 +11338,25 @@
       "ref": null,
       "pr": null,
       "summary": "Verified P2-N103 at PR #79 head e81ba77 (branch t365-p2-n103-node-index, one commit, four checks green). Criteria 1, 2, 3, 4, 11, 13, 14, 15, 16, 18, 19 met; smoke check 3 run against the preview serving the pull request. One ask: criterion 14's \"through both\" conflicts with criterion 2.",
+      "notes": null
+    },
+    {
+      "id": "T367",
+      "node": "P2-N104",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T09:20:27Z",
+      "closed": null,
+      "base": "700f5df115e5edc2af77810ca8369bf77d64b50f",
+      "ref": null,
+      "pr": null,
+      "summary": "Implement the claim's envelope: bound a claim's answer (ancestors' decisions, standing block, tasks list, own node record) under a byte budget per the plan's section 3 reduction order, never dropping a precedent by identifier.",
       "notes": null
     }
   ],
