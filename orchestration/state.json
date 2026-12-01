@@ -741,6 +741,25 @@
       "note": "Added at the owner's instruction, 2026-12-01 (D328, raised by the reviewer of P5-N020 and answered with its default: a new node after X4). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service, after P5-N021.\n\nWhy. P5-N020 made the page fetch the skeleton and patch the tree when the plan changes. The patch updates a row's badge but not its `data-attention` mark nor the ancestors' count flags, so P5-N019's control for the next node that needs the owner misses a node that newly needs them until a reload. The reviewer showed it in a browser: the badge changed to `gated`, no row carried the mark, and the ancestor still read \"1 ready below\". The skeleton already carries what is needed (`own.owner`, `own.decisions`); `patchRow` in src/view/appScript.ts does not use it.\n\nCriteria.\n1. After a background update, every row's attention mark and every ancestor's count per status equal what a fresh load of the page would show. A test compares the two over a state that changes in each way: a node starts to need the owner, stops needing them, starts running, finishes.\n2. The control that moves to the next node needing the owner uses the patched marks: a browser check under src/view/preview/ shows it reaching a node that began to need the owner after the page loaded.\n3. D222's quasi-status for a recently finished node appears and lapses by the same patch, without a reload.\n4. The patch still replaces only what changed; the pull request states the bytes fetched on one update before and after.\n5. Build, tests, lint, format and the browser checks pass on the pull request."
     },
     {
+      "id": "P5-N039",
+      "kind": "work",
+      "title": "The browser checks' test derived from the folder",
+      "outcome": "A new browser check under src/view/preview/ needs no edit to any test's list, and the test still fails when the workflow's rule would miss a check.",
+      "stage": "specified",
+      "parent": "P5-N003",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-01 (D339, raised by the reviewer of P5-N030 and answered as the delegating session recommended: change the test). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service.\n\nWhy. test/browserChecksWorkflow.test.ts asserts the list of `*Check.ts` files under src/view/preview/ by name. Every node that adds a browser check must then edit that test, which its own criteria usually forbid (\"no existing test changes except to add\"); P5-N030 and P5-N020 both did. On 2026-12-01 two checks merged without the edit and the test failed on main, turning every open pull request's Test check red (D331). A hand-kept list of files is a second copy of the truth, as the gateway's route list was before P2-N069.\n\nCriteria.\n1. The test reads the folder and asserts that the rule the workflow uses finds exactly the files the folder holds that match `*Check.ts`, with no file name written in the test.\n2. It still fails when the rule is wrong: the pull request shows it failing with the workflow's pattern deliberately narrowed, and passing when restored.\n3. It fails when the folder holds no check at all, so an emptied folder is not a pass.\n4. A sentence in docs/runbook.md, where the browser checks are described, says a new check needs no list edit.\n5. Build, tests, lint, format and the browser checks pass on the pull request."
+    },
+    {
       "id": "P5-N005",
       "kind": "work",
       "title": "The attached assistant's part in the process",
