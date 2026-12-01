@@ -12647,7 +12647,7 @@
       "id": "T404",
       "node": "P2-N114",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -12655,11 +12655,11 @@
         "out": null
       },
       "opened": "2026-12-01T19:12:21Z",
-      "closed": null,
+      "closed": "2026-12-01T19:19:20Z",
       "base": "3e34004ef8f57bf8b5c47e4eb8e05aeb8e34d0f3",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N111 against the 13 criteria of docs/plans/p2-n071-break-down-and-repository.md, including criterion 12 end to end against the pull request's preview, after D292 to D294.",
+      "summary": "Criteria 1 to 11 and 13 met by my own checks at #83's head fdd6a639: 234 nodes materialise nextStep, the three renderings byte-identical, check 0 violations, exactly three call sites, 514 tests, lint, format, route check and CI green. Criterion 12 unexercised: this session's permission classifier refused the preview call.",
       "notes": null
     },
     {
@@ -16911,6 +16911,38 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T403 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D302",
+      "node": "P2-N114",
+      "question": "Criterion 12 (end to end against the pull request's preview) was not exercised in this verify task: the session's permission classifier refused the HTTPS call to the preview endpoint, word for word \"Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Unauthorized Access].\", and this run's standing instruction is not to retry it or reach it another way. P2-N111's note records criterion 12 exercised and met at 2026-12-01T19:09Z from the attached assistant session under D269, naming the endpoint, the commit 508794ec (which I confirmed independently is #83's merge commit, refs/pull/83/merge) and each half of the criterion. Does that record stand as criterion 12's evidence for this verification?",
+      "options": [
+        "A: accept the note's 19:09Z record as criterion 12's evidence, so the next verify task on P2-N114 closes it `closed` on criteria 1 to 13",
+        "B: criterion 12 is re-exercised against the preview before P2-N114 closes, by a session whose permission check allows the preview call or by the attached assistant with a verify task open",
+        "C: accept it now and record as a standing rule under P2-N063 that a reviewer whose session cannot reach the preview takes a deployment criterion from the recorded exercise, naming the session that made it"
+      ],
+      "default": "A: accept the note's 19:09Z record as criterion 12's evidence, so the next verify task on P2-N114 closes it `closed` on criteria 1 to 13",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T404 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D303",
+      "node": "P2-N114",
+      "question": "The fire that started this task named \"repository majodali/project-orchestrator-service, commit e38f3d91491784bb4443a78d18b4ebeb99f241cb\". That commit is not in majodali/project-orchestrator-service; it is the state commit in majodali/project-orchestrator that closed D292. `fireText` (src/fire/run.ts:73) puts the step's repository and the coordinating repository's state SHA in one sentence, so the sentence reads as if the commit were in the named repository, and a session acting on it looks for a commit that does not exist there. This is pre-existing, not introduced by #83, and does not change the verdict. What should happen to it?",
+      "options": [
+        "A: record it on P2-N113, which plans what a fired session is told, and change nothing now",
+        "B: a new child of P2-N048 to name the commit's repository in the fire's text",
+        "C: leave it unrecorded"
+      ],
+      "default": "A: record it on P2-N113, which plans what a fired session is told, and change nothing now",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T404 at close.",
       "standing": false,
       "source": null
     }
