@@ -15174,6 +15174,26 @@
       "pr": null,
       "summary": "Keep the view's owner-attention marks and ancestor counts current after a background patch, without a reload.",
       "notes": null
+    },
+    {
+      "id": "T463",
+      "node": "P2-N133",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqsnncRPmXfgxbdm3b",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T23:29:25Z",
+      "closed": null,
+      "base": "90a8d4f561392b21c5df1877e77d2d0f09de8fe6",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework on P2-N133 (journal bounded by calendar month) after failed verification on #95.",
+      "notes": null
     }
   ],
   "decisions": [

@@ -33,7 +33,6 @@ Gated nodes:
 
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - Watches for the attached assistant and a triager for general events (P5-N033) [planned]
-- The journal bounded by calendar month (P2-N133) [majodali/project-orchestrator-service] [verifying]
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -41,6 +40,7 @@ Gated nodes:
 - A pull request's check state in the node panel (P5-N036) [majodali/project-orchestrator-service] [executing] — T461
 - The marks for what needs the owner kept current without a reload (P5-N037) [majodali/project-orchestrator-service] [executing] — T462
 - The browser checks' test derived from the folder (P5-N039) [majodali/project-orchestrator-service] [executing] — T458
+- The journal bounded by calendar month (P2-N133) [majodali/project-orchestrator-service] [verifying] — T463
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [verifying] — T460
 
