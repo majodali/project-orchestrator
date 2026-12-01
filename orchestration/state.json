@@ -14817,7 +14817,7 @@
       "id": "T452",
       "node": "P2-N139",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuGJhwuY3WTdqfAaUo",
@@ -14826,11 +14826,11 @@
         "out": null
       },
       "opened": "2026-12-01T23:01:08Z",
-      "closed": null,
+      "closed": "2026-12-01T23:07:18Z",
       "base": "a868b6f5fedaa48294d484e7194be4e9e27a6721",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N133 (The journal bounded by calendar month) against its outcome and criteria: read its plan and specification, its execute tasks' pull requests at head, their checks, and judge each criterion.",
+      "summary": "Criteria 1-3 met: rotation tested green, frozen journal untouched (1,148,339 bytes, 2,644 lines), ledger crosses the month boundary. Scope clean, branch and commits correct. But #95's Test check is red, and the same test fails at its base on main (browserChecksWorkflow.test.ts, outside this node). Asked how to treat it.",
       "notes": null
     }
   ],
@@ -19521,6 +19521,38 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T447 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D331",
+      "node": "P2-N139",
+      "question": "P2-N133's pull request majodali/project-orchestrator-service#95 has every criterion met, but its Test check is red. The failing case is test/browserChecksWorkflow.test.ts, \"picks up every *Check.ts file directly under src/view/preview/\": the expected list names dependencyHighlightCheck.ts, ownerActionsCheck.ts and selfUpdateCheck.ts, while the directory also holds changedSinceCheck.ts and nextAttentionCheck.ts. I ran that test at the pull request's base, 458b73d on main, and it fails identically there, so main itself is red and the cause is outside P2-N133 (the pull request touches nothing under src/view/preview/). The reviewer's page says not to pass work whose checks fail. How should this verification treat it?",
+      "options": [
+        "Fix test/browserChecksWorkflow.test.ts's expected list under its own node on main first; P2-N139 then verifies P2-N133 again and passes",
+        "Pass P2-N133 now over the red check, and fix the list under its own node afterwards",
+        "Let P2-N133's rework fix test/browserChecksWorkflow.test.ts inside #95, as a named exception to the node's plan"
+      ],
+      "default": "Fix test/browserChecksWorkflow.test.ts's expected list under its own node on main first; P2-N139 then verifies P2-N133 again and passes",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T452 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D332",
+      "node": "P2-N139",
+      "question": "After the rotation, majodali/project-orchestrator's CI guard no longer covers the journal: .github/workflows/checks.yml:47 lists orchestration/journal.jsonl, which the service stops writing, and not orchestration/journal/YYYY-MM.jsonl, which it starts writing. A pull request that hand-edits a month file would pass the checks. No criterion of P2-N133 names this, and the fix is in a different repository from #95, so I changed nothing. Where does widening the guard land?",
+      "options": [
+        "Its own node under P2-N025, planned when you add it",
+        "Folded into P2-N134 (C2, the write check in the deploy)",
+        "Leave the guard as it is"
+      ],
+      "default": "Its own node under P2-N025, planned when you add it",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T452 at close.",
       "standing": false,
       "source": null
     }
