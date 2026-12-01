@@ -15890,9 +15890,9 @@
         "Hold it until the queue clears"
       ],
       "default": "Carry it now, queued as D254 directs",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T378 at close.",
+      "chosen": "Carry it now, queued as D254 directs",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended this option.",
       "standing": false,
       "source": null
     },
