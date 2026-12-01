@@ -69,6 +69,7 @@ Gated nodes:
 - Statuses on the nodes in place of the lists (P5-N018) [majodali/project-orchestrator-service] [specified] — after The node panel beside the tree (P5-N017) [majodali/project-orchestrator-service]
 - Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service] [specified] — after The node panel beside the tree (P5-N017) [majodali/project-orchestrator-service]
 - The tree served as data, with folds kept (P5-N020) [majodali/project-orchestrator-service] [specified] — after Statuses on the nodes in place of the lists (P5-N019) [majodali/project-orchestrator-service]
+- An action answered by a fragment (P5-N021) [majodali/project-orchestrator-service] [specified] — after The tree served as data, with folds kept (P5-N020) [majodali/project-orchestrator-service]
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [specified] — after The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service]
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
@@ -166,6 +167,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The page fetches the skeleton rather than a whole page when the plan changes, and the folds and the unfold mode survive a reload.
     after P5-N019
     Note: X3 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
+  - **An action answered by a fragment** (P5-N021, specified) [majodali/project-orchestrator-service]
+    Answering a decision or taking a node action replaces the changed node's panel and the changed counts in place, with no whole page served.
+    after P5-N020
+    Note: X4 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. The owner's answer to D227, given after the specification: the view keeps a way to answer a decision as a fallback, "perhaps in a separate page or panel", since most decisions are answered in an assistant session. So the answer form is not the tree row's business; this change says where the fallback sits and keeps the process steps (approve a start, lift a hold, accept a review) on the node. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
 - **The attached assistant's part in the process** (P5-N005, broken-down)
   The process pages say what an assistant session attached to a project decides with the owner, what it reports, and how it gets work done, and an amendment to the methodology's reporting rule is ready for the owner to carry.
   [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
