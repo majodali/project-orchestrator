@@ -15978,9 +15978,9 @@
         "B: the node carries majodali/project-orchestrator-service, set by a write under another open task or by you in the view, and criteria 14 to 19 move to P2-N112 (C2 of P2-N071)"
       ],
       "default": "A: ratify — the node keeps its repository clear and its two children carry theirs, set at node_add. It is the shape P2-N071 itself used, and it needs no write that the scope check would refuse.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T380 at close.",
+      "chosen": "A: ratify — the node keeps its repository clear and its two children carry theirs, set at node_add",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended this option.",
       "standing": false,
       "source": null
     },
