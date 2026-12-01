@@ -467,7 +467,7 @@
       "kind": "work",
       "title": "The session on the task",
       "outcome": "A task records the session that ran it, and the panel and the task page show it, linked when it names a Claude session.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -12465,6 +12465,25 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P2-N104, The claim's envelope, against its criteria in the P2-N081 plan and specification, at the head of its pull request, including the rework for criterion 9 and the missing checks of D279.",
+      "notes": null
+    },
+    {
+      "id": "T401",
+      "node": "P5-N024",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T19:04:36Z",
+      "closed": null,
+      "base": "0f5589827dda35fffc29386519edf5f08d48c715",
+      "ref": null,
+      "pr": null,
+      "summary": "X7 of P5-N003: record the session that ran a task, and show it on the panel and task page, linked when it names a Claude session.",
       "notes": null
     }
   ],

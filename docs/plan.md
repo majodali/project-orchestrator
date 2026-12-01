@@ -29,13 +29,13 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The session on the task (P5-N024) [majodali/project-orchestrator-service] [specified]
 - The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service] [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 
 ## In flight
 
 - The node panel beside the tree (P5-N017) [majodali/project-orchestrator-service] [executing] — T399
+- The session on the task (P5-N024) [majodali/project-orchestrator-service] [executing] — T401
 - Determination on W-001 sequence mode (P3-N016) [verifying] — T391
 - The node a fired session is offered (P2-N113) [planned] — T393
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing] — T397
@@ -176,7 +176,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Selecting a node highlights what it requires and what requires it in two colours, transitive ones lighter.
     after P5-N017
     Note: X6 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-  - **The session on the task** (P5-N024, specified) [majodali/project-orchestrator-service]
+  - **The session on the task** (P5-N024, executing) [majodali/project-orchestrator-service]
     A task records the session that ran it, and the panel and the task page show it, linked when it names a Claude session.
     Note: X7 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in "The path" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. It changes the task record's schema, so this repository's pin of the service must learn the field afterwards (P2-N042, kept by D208 to wait on this change); D241 adds a later node that constrains the session name a caller passes. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
 - **The attached assistant's part in the process** (P5-N005, broken-down)
