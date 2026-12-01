@@ -41,6 +41,7 @@ Gated nodes:
 
 - The node panel beside the tree (P5-N017) [majodali/project-orchestrator-service] [executing] — T399
 - Verification of The session on the task (P5-N025) [majodali/project-orchestrator-service] [specified] — T405
+- Verification of Sequence mode (P3-N032) [specified] — T407
 - Verification of The step's repository and the break down offer in the loop (P2-N114) [majodali/project-orchestrator-service] [specified] — T404
 - The node a fired session is offered (P2-N113) [broken-down] — T393
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing] — T397
@@ -269,6 +270,9 @@ Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as
     A proposal for a checker extension point is written and ready to carry upstream.
     [plan](plans/p3-n015-sequence-demonstration.md)
     Note: Restored at the owner's instruction, 2026-11-28 ("restore them"). This node was P3-N019, done 2026-11-08, a child of P3-N015 (Sequence mode demonstration). It was removed by mistake on 2026-11-28 when P3-N015 was removed under D075 and D183: the service removes a node's children with it, and the session that removed P3-N015 had not read its children. The owner's rule: a done node that contributed stays. It carries a new identifier because an identifier is never reused. Its original note: "T107 accepted 2026-11-08, member 3 of the ratified sequence". Its outcome sentence is rewritten from its title, since the original repeated its parent's.
+  - check: **Verification of Sequence mode** (P3-N032, specified)
+    P3-N005 is verified against its outcome.
+    [plan](plans/p3-n005-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md)
 - **Comprehension model** (P3-N002, broken-down)
   The state file carries a node's outcome with its evidence and the edges to the outcomes it requires, and `plan-state check` enforces them, so the model is fields of the plan and not a second document.
   [plan](plans/p3-n002-comprehension-model.md), [spec](specs/p3-n002-comprehension-model.md)
