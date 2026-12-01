@@ -178,11 +178,17 @@ determination says which it used:
   named. The determination does not claim a clean tool run it did not
   make.
 
-Ask 1 below puts the choice to the owner. The default is the hand
-check with the absence recorded, because it is the one a session can
-complete without a grant this tree does not record. The ask does not
-gate the node: criterion 11 binds only if a proposal follows, and the
-determination can be written either way.
+The choice between them is the owner's, and D069 is the reason it is
+not settled here: the owner declined the two options that skipped the
+tool and chose to give the session a way to install it. It is not put
+as an ask of this step, because criterion 11 binds only if a proposal
+follows, and criteria 8 and 14 let the determination conclude that
+none does. The `execute` task therefore puts it in `asks` at its own
+close, if and only if a proposal follows, naming which of the two
+ways it used. Until then the default stands: the hand check with the
+absence of the tool run recorded, because it is the one a session can
+complete without a grant this tree does not record. No determination
+claims a clean tool run it did not make (criterion 11).
 
 ## Preconditions for the execute step
 
@@ -215,15 +221,17 @@ make. No child node is added.
 
 ## Asks for the owner
 
-1. **How criterion 11's IR check is satisfied.** `mtool` is on no
-   PATH here and D069's answer, "give the session a way to install
-   mtool", is recorded nowhere in this tree. Options: **A**, the
-   execute session checks the IR by hand against the IR specification
-   at v1.6.0 and records the absence of the tool run; **B**, the
-   session clones majodali/methodology-tools read-only and runs
-   `mtool ir check`, recording the tool's commit; **C**, the owner
-   runs the check on the pull request's branch and reports the
-   result. Default: **A**.
+No asks. The four this node had were answered on 2026-12-01 (D253 to
+D256) and are recorded above. One question remains live but is not
+asked yet: how criterion 11's IR check is satisfied, which *The IR
+check* above defers to the `execute` task's close, where it bites
+only if a proposal follows.
+
+One finding for the owner's attention, not a question: D069 on
+P4-N024 (2026-11-15) chose "give the session a way to install mtool",
+and no page in this tree records that way. `mtool` is on no PATH at
+`1df19ff`. The same condition met P4-N024 (T137) and is recorded in
+the archived Backlog at line 632. It is not this node's to fix.
 
 ## Terms introduced
 
