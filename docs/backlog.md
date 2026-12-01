@@ -111,6 +111,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Three faults of the first automatic preview dispatch** (P2-N099) [majodali/project-orchestrator-service] — When: 2026-11-29. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Readable long text on the view's node page** (P2-N077) [majodali/project-orchestrator-service] — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The node index and the answer budgets** (P2-N103) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
+- [x] **The bounded write answer** (P2-N105) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [x] **Refusal to remove a node with done children** (P2-N091) [majodali/project-orchestrator-service] — When: 2026-11-29. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Runbook's preview section brought level with the runs** (P2-N095) [majodali/project-orchestrator-service] — When: 2026-11-29. Status: done. Pointer: `orchestration/state.json`.
 
@@ -158,5 +159,4 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Report of a failed deploy after the service's own merge** (P2-N080) — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p2-n080-deploy-report.md), [spec](specs/p2-n080-deploy-report.md).
 - [ ] **Bounded size of the service's answers** (P2-N081) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [ ] **The claim's envelope** (P2-N104) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, ready, starts automatically. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
-- [ ] **The bounded write answer** (P2-N105) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [ ] **The task loop page's account of a claim** (P2-N106) — When: after P2-N104. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).

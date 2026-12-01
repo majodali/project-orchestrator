@@ -30,6 +30,7 @@ Open decisions:
 - D264 on The service's state store, a bounded journal and a deploy write test (P2-N025): A8 — the deliberate red Deploy run. Criterion 5 asks that the deploy's write check be proven to fail, which means deliberately turning a Deploy run on main red. Default: One deliberate pull request that reddens a Deploy run on main, with its revert behind it
 - D265 on The service's state store, a bounded journal and a deploy write test (P2-N025): Ratify or strike the two terms the specification introduces: unexpected commit (a commit on the default branch touching one of the five owned files that the service did not make, noted when its push arrives) and safety poll (the service's own low-rate poll of the default branch's head, which C3 adds and C5 removes). Default: Ratify both
 - D266 on The node index and the answer budgets (P2-N103) [majodali/project-orchestrator-service]: Criterion 14 of P2-N081's specification asks that a test show a long note answered in full through both `plan_read` with `node` and `plan_read` with `detail: true`. `detail: true` answers criterion 2's ten fields, which never include a note (the plan's section 1: no note or outcome in the index), so the clause cannot hold for it. T365's test instead shows a 20,000-character note answered in full through `node`, and shows `detail: true` answering every node's ten fields unreduced with that note in the state. I recorded criterion 14 as met on that reading. Ratify it, or does criterion 14 stand as written? Default: A
+- D267 on The bounded write answer (P2-N105) [majodali/project-orchestrator-service]: The service repository's checks workflow (.github/workflows/checks.yml) runs Build, Lint, Test and SAM validate --lint, but no Format job, while `npm run format` (prettier --check) is a separate script. Criterion 19 of P2-N081's specification says format passes on each pull request, so that half is proven only by a reviewer running it by hand. Add a Format job as its own node? Default: B: leave it. This review ran `npm run format` on a6dfc66 and it passed ('All matched files use Prettier code style!'); the next reviewer does the same.
 
 Gated nodes:
 
@@ -54,7 +55,7 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The bounded write answer (P2-N108) [majodali/project-orchestrator-service] [specified] — T369
+None.
 
 ## In progress, children carry the work
 
@@ -74,7 +75,6 @@ Gated nodes:
 - Orchestrator session that keeps work moving (P2-N027) [broken-down]
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
 - Bounded size of the service's answers (P2-N081) [broken-down]
-- The bounded write answer (P2-N105) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
 
@@ -632,13 +632,10 @@ Documents: [plan](plans/orchestration-service.md).
     - check: **Verification of The claim's envelope** (P2-N109, specified, blocked: T370: Criterion 9 not met: the stage-3 `shortened` entry ("the standing decisions: chosen text cut to 120 characters", src/model/claimEnvelope.ts:178) names no way to read the full text, unlike stages 1, 2 and 4. Criteria 5-8, 12, 13, 16, 18, 19 met; build, 502 tests, lint, format pass. Also: the budget measurement excludes the claim's outer fields (F6).) [majodali/project-orchestrator-service]
       P2-N104 is verified against its outcome.
       [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)
-  - **The bounded write answer** (P2-N105, verifying) [majodali/project-orchestrator-service]
+  - **The bounded write answer** (P2-N105, done 2026-12-01) [majodali/project-orchestrator-service]
     A write tool answers the warnings about the node written and its descendants in full and counts the rest by subject, and `plan_read`'s `problems` names each warning's subject.
-    after P2-N103 · [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)
+    after P2-N103 · [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md) · 1 open decision
     Note: C3 of P2-N081, entered by its break down step, T364, 2026-12-01. Waits on C1 (P2-N103) for the budget module; independent of C2 (RU-018), so it may run alongside it. Design: section 4 of the plan, docs/plans/p2-n081-bounded-answers.md, with F6 (a claim answers through `writeResult`, so the 4 KB write budget governs a write that is not a claim) and F8 (`plan_read`'s `problems` drops the subject today). Work in majodali/project-orchestrator-service (RU-016). Starts automatically (D204). Criteria, the specification's (docs/specs/p2-n081-bounded-answers.md) that name C3, in short: 10. A write tool's answer carries in full the warnings whose subject is the node written or one of its descendants, then a count of the rest with their subjects' identifiers. 13. A test builds a write answer over a 193-node state and over a 400-node state and asserts it does not grow with the number of nodes. 16. Each changed tool's description says what its answer carries and what it leaves out. 18. No existing test is rewritten (F4); a test changed beyond being added to is an ask. 19. Build, tests, lint and format pass on the pull request, and it changes no file the service owns. 20. `plan_read`'s `problems` names each warning's subject, so the count criterion 10 answers resolves to a readable list (F8).
-    - check: **Verification of The bounded write answer** (P2-N108, specified) [majodali/project-orchestrator-service]
-      P2-N105 is verified against its outcome.
-      [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)
   - **The task loop page's account of a claim** (P2-N106, specified)
     `docs/process/task-loop.md` says what a claim's answer carries, what is shortened when it is over budget, and how a shortened part is read in full.
     after P2-N104 · [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)

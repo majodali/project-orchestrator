@@ -3836,7 +3836,7 @@
       "kind": "work",
       "title": "The bounded write answer",
       "outcome": "A write tool answers the warnings about the node written and its descendants in full and counts the rest by subject, and `plan_read`'s `problems` names each warning's subject.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N081",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -3848,7 +3848,7 @@
         "plan": "docs/plans/p2-n081-bounded-answers.md",
         "spec": "docs/specs/p2-n081-bounded-answers.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "C3 of P2-N081, entered by its break down step, T364, 2026-12-01. Waits on C1 (P2-N103) for the budget module; independent of C2 (RU-018), so it may run alongside it. Design: section 4 of the plan, docs/plans/p2-n081-bounded-answers.md, with F6 (a claim answers through `writeResult`, so the 4 KB write budget governs a write that is not a claim) and F8 (`plan_read`'s `problems` drops the subject today).\n\nWork in majodali/project-orchestrator-service (RU-016). Starts automatically (D204).\n\nCriteria, the specification's (docs/specs/p2-n081-bounded-answers.md) that name C3, in short:\n\n10. A write tool's answer carries in full the warnings whose subject is the node written or one of its descendants, then a count of the rest with their subjects' identifiers.\n13. A test builds a write answer over a 193-node state and over a 400-node state and asserts it does not grow with the number of nodes.\n16. Each changed tool's description says what its answer carries and what it leaves out.\n18. No existing test is rewritten (F4); a test changed beyond being added to is an ask.\n19. Build, tests, lint and format pass on the pull request, and it changes no file the service owns.\n20. `plan_read`'s `problems` names each warning's subject, so the count criterion 10 answers resolves to a readable list (F8)."
     },
     {
@@ -3856,7 +3856,7 @@
       "kind": "check",
       "title": "Verification of The bounded write answer",
       "outcome": "P2-N105 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N105",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3866,7 +3866,7 @@
         "plan": "docs/plans/p2-n081-bounded-answers.md",
         "spec": "docs/specs/p2-n081-bounded-answers.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -11427,7 +11427,7 @@
       "id": "T369",
       "node": "P2-N108",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -11435,11 +11435,11 @@
         "out": null
       },
       "opened": "2026-12-01T09:36:59Z",
-      "closed": null,
+      "closed": "2026-12-01T09:44:19Z",
       "base": "3ccec469559bd98c0f8e63944e32e503c199c5f3",
-      "ref": null,
+      "ref": "a6dfc66c553d80586102359b4ccd4a14ba0cb818",
       "pr": null,
-      "summary": "Verify P2-N105 (The bounded write answer) against its criteria in the P2-N081 specification, reading the work in a read-only clone of majodali/project-orchestrator-service.",
+      "summary": "Verified in a read-only clone at PR #80 head a6dfc66: criteria 10, 13, 16, 18, 19 and 20 all met. Build, lint, test (496 pass) and format run green locally; CI's four checks green. Three files changed, no existing test rewritten, no owned file touched. Write answer 227 bytes at both 193 and 400 nodes.",
       "notes": null
     },
     {
@@ -15118,6 +15118,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T366 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D267",
+      "node": "P2-N105",
+      "question": "The service repository's checks workflow (.github/workflows/checks.yml) runs Build, Lint, Test and SAM validate --lint, but no Format job, while `npm run format` (prettier --check) is a separate script. Criterion 19 of P2-N081's specification says format passes on each pull request, so that half is proven only by a reviewer running it by hand. Add a Format job as its own node?",
+      "options": [
+        "A: add a node for a Format job in the service repository's checks workflow, so criterion 19's format half is a check",
+        "B: leave it; each reviewer runs `npm run format` by hand and records the result in its verdict"
+      ],
+      "default": "B: leave it. This review ran `npm run format` on a6dfc66 and it passed ('All matched files use Prettier code style!'); the next reviewer does the same.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T369 at close.",
       "standing": false,
       "source": null
     }
