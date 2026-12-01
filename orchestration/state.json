@@ -11466,6 +11466,25 @@
       "pr": null,
       "summary": "Criterion 9 not met: the stage-3 `shortened` entry (\"the standing decisions: chosen text cut to 120 characters\", src/model/claimEnvelope.ts:178) names no way to read the full text, unlike stages 1, 2 and 4. Criteria 5-8, 12, 13, 16, 18, 19 met; build, 502 tests, lint, format pass. Also: the budget measurement excludes the claim's outer fields (F6).",
       "notes": null
+    },
+    {
+      "id": "T371",
+      "node": "P2-N104",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T09:44:39Z",
+      "closed": null,
+      "base": "fb0de0a99de1d3a96ca6e8c48f115510a0795ea6",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: add a read-in-full pointer to the stage-3 standing-decision shortened entry, and include the claim's outer fields in the budget measurement.",
+      "notes": null
     }
   ],
   "decisions": [

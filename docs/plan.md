@@ -51,11 +51,10 @@ Gated nodes:
 - Tasks started by the service through scheduled tasks (P2-N046) [verifying]
 - The break down offer and the planning step's repository (P2-N071) [planned]
 - Report of a failed deploy after the service's own merge (P2-N080) [specified]
-- The claim's envelope (P2-N104) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
-None.
+- The claim's envelope (P2-N104) [majodali/project-orchestrator-service] [verifying] — T371
 
 ## In progress, children carry the work
 
