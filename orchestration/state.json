@@ -14892,9 +14892,9 @@
         "record a figure for CLAUDE.md and the role pages in docs/outcome-and-edge-form.md, as how-we-work.md's 200 and task-loop.md's 300 are recorded"
       ],
       "default": "the general 300-line maximum unless a tighter bound is recorded, which is how this verification read it; and record a figure for CLAUDE.md and the role pages so the next round does not have to read it",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T345 at close.",
+      "chosen": "the general 300-line maximum, unless a page has a tighter bound recorded somewhere a session can find it",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01 (\"1. As recommended; carry it\"), and the session closed the decision on their words. The session recommended the default.",
       "standing": false,
       "source": null
     },
