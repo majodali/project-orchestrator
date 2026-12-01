@@ -14504,9 +14504,9 @@
         "Strike or rename some, saying which"
       ],
       "default": "Ratify all five",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T334 at close.",
+      "chosen": "Ratify all five",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended this option.",
       "standing": false,
       "source": null
     },
