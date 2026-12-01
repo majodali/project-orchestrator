@@ -13106,9 +13106,9 @@
         "Open a node now for the one found opportunity (the always-run guard read on every node action)"
       ],
       "default": "Accept the current latency; P2-N025/P2-N081 will revisit the round trips later",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T320 at close.",
+      "chosen": "Accept the current latency; P2-N025/P2-N081 will revisit the round trips later",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The owner's direction for later is recorded on P2-N025.",
       "standing": false,
       "source": null
     },
