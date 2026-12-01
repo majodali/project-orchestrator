@@ -26,7 +26,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N003 [specified] Analysis of the view's layout, comprehensibility and workflows — plan: plans/p5-n003-view-faults.md · spec: specs/p5-n003-view-target-form.md
   - P5-N005 [broken-down] The attached assistant's part in the process — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N006 [done] The place each owner decision is answered — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
-    - P5-N007 [verifying] The open decisions on demand — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
+    - P5-N007 [done] The open decisions on demand — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N008 [specified] The answerer and the owner's words on a decision — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N009 [done] The three ways a task is taken — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N010 [specified] The way a task was taken on its record — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md

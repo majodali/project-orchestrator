@@ -17,6 +17,8 @@ Open decisions:
 - D265 on The service's state store, a bounded journal and a deploy write test (P2-N025): Ratify or strike the two terms the specification introduces: unexpected commit (a commit on the default branch touching one of the five owned files that the service did not make, noted when its push arrives) and safety poll (the service's own low-rate poll of the default branch's head, which C3 adds and C5 removes). Default: Ratify both
 - D266 on The node index and the answer budgets (P2-N103) [majodali/project-orchestrator-service]: Criterion 14 of P2-N081's specification asks that a test show a long note answered in full through both `plan_read` with `node` and `plan_read` with `detail: true`. `detail: true` answers criterion 2's ten fields, which never include a note (the plan's section 1: no note or outcome in the index), so the clause cannot hold for it. T365's test instead shows a 20,000-character note answered in full through `node`, and shows `detail: true` answering every node's ten fields unreduced with that note in the state. I recorded criterion 14 as met on that reading. Ratify it, or does criterion 14 stand as written? Default: A
 - D267 on The bounded write answer (P2-N105) [majodali/project-orchestrator-service]: The service repository's checks workflow (.github/workflows/checks.yml) runs Build, Lint, Test and SAM validate --lint, but no Format job, while `npm run format` (prettier --check) is a separate script. Criterion 19 of P2-N081's specification says format passes on each pull request, so that half is proven only by a reviewer running it by hand. Add a Format job as its own node? Default: B: leave it. This review ran `npm run format` on a6dfc66 and it passed ('All matched files use Prettier code style!'); the next reviewer does the same.
+- D268 on The open decisions on demand (P5-N007) [majodali/project-orchestrator-service]: majodali/project-orchestrator#131, which carries the open_decisions subsection into docs/process/task-loop.md under D252 and D251, is still open and unmerged. It carries no task, so the service will not merge it. Does the owner merge it now, or should it wait? Default: The owner merges #131 now. If nobody answers, nothing happens to P5-N007, which is verified and done either way; task-loop.md simply keeps not naming open_decisions until #131 merges.
+- D269 on The open decisions on demand (P5-N007) [majodali/project-orchestrator-service]: This reviewer run's attempt to call the preview endpoint (https://atdn9hupl2.execute-api.us-west-2.amazonaws.com/mcp) with curl was refused by the session's auto-mode permission classifier ('Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Unauthorized Access]'). P5-N007's criteria needed no running deployment, so the verdict did not turn on it, but a node whose criteria do need one cannot be verified from a fired reviewer session under this setting. Is the permission widened? Default: Allow the preview endpoint's host in the project's settings. If nobody answers, the next reviewer run that meets a deployment criterion will close needs-judgment on this same refusal.
 
 Gated nodes:
 
@@ -32,12 +34,12 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
+- The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service] [specified]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 - Report of a failed deploy after the service's own merge (P2-N080) [specified]
 
 ## In flight
 
-- Verification of The open decisions on demand (P5-N013) [majodali/project-orchestrator-service] [specified] — T372
 - Determination on W-001 sequence mode (P3-N016) [planned] — T373
 - Tasks started by the service through scheduled tasks (P2-N046) [verifying] — T375
 - The break down offer and the planning step's repository (P2-N071) [planned] — T374
@@ -47,7 +49,6 @@ Gated nodes:
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
-- The open decisions on demand (P5-N007) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Sequence mode (P3-N005) [broken-down]
@@ -64,7 +65,6 @@ Gated nodes:
 
 ## Waiting on a dependency
 
-- The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service] [specified] — after The open decisions on demand (P5-N007) [majodali/project-orchestrator-service]
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [specified] — after The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service]
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
@@ -152,13 +152,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The process pages and the three role pages say, action by action, what the owner answers in an attached assistant session and what they do in the view, and what a session raising an ask does differently.
     [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C1 of the specification, the thin slice: one page, one rule, no code. Its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C1. The place each owner decision is answered". Carries D227 (the view keeps the answer form as the fallback, on a page or panel of its own) and D233 (how a decision is put to the owner is this node's; how often one is asked stays with P2-N051 and fault F1 of P5-N003, D209). Also writes the docs/vocabulary.md row for "attached assistant", ratified by D231.
-  - **The open decisions on demand** (P5-N007, verifying) [majodali/project-orchestrator-service]
+  - **The open decisions on demand** (P5-N007, done 2026-12-01) [majodali/project-orchestrator-service]
     A session can read every open decision in one call, with the node, the task and session that raised it, the options and the default, without reading the state file.
-    after P5-N006 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
+    after P5-N006 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md) · 2 open decisions
     Note: C2 of the specification; its five criteria are in docs/specs/p5-n005-attached-assistant.md, section "C2. The open decisions on demand". Closes the second of the two gaps the plan names: the attached assistant has no call that answers the open decisions, and reading the state file costs 811,231 bytes at commit e13e335. Writes majodali/project-orchestrator-service, which RU-016 puts permanently in this project's approved scope; starts by itself, because D204 removed writing to the service repository as a reason to wait for approval.
-    - check: **Verification of The open decisions on demand** (P5-N013, specified) [majodali/project-orchestrator-service]
-      P5-N007 is verified against its outcome.
-      [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
   - **The answerer and the owner's words on a decision** (P5-N008, specified) [majodali/project-orchestrator-service]
     A decision records who answered it and, when a session closed it on the owner's words, those words as given, and the view shows both.
     after P5-N007 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)

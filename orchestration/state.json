@@ -403,7 +403,7 @@
       "kind": "work",
       "title": "The open decisions on demand",
       "outcome": "A session can read every open decision in one call, with the node, the task and session that raised it, the options and the default, without reading the state file.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N005",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -415,7 +415,7 @@
         "plan": "docs/plans/p5-n005-attached-assistant.md",
         "spec": "docs/specs/p5-n005-attached-assistant.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": "C2 of the specification; its five criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C2. The open decisions on demand\". Closes the second of the two gaps the plan names: the attached assistant has no call that answers the open decisions, and reading the state file costs 811,231 bytes at commit e13e335. Writes majodali/project-orchestrator-service, which RU-016 puts permanently in this project's approved scope; starts by itself, because D204 removed writing to the service repository as a reason to wait for approval."
     },
     {
@@ -423,7 +423,7 @@
       "kind": "check",
       "title": "Verification of The open decisions on demand",
       "outcome": "P5-N007 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N007",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -433,7 +433,7 @@
         "plan": "docs/plans/p5-n005-attached-assistant.md",
         "spec": "docs/specs/p5-n005-attached-assistant.md"
       },
-      "done": null,
+      "done": "2026-12-01",
       "note": null
     },
     {
@@ -11490,7 +11490,7 @@
       "id": "T372",
       "node": "P5-N013",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "tokens": {
@@ -11498,11 +11498,11 @@
         "out": null
       },
       "opened": "2026-12-01T09:57:37Z",
-      "closed": null,
+      "closed": "2026-12-01T10:02:29Z",
       "base": "06ed0a3c611e4e2b48ad4ad98c90fa944b62127f",
-      "ref": null,
+      "ref": "81678a9dae79e17ca5b5fd6e0c20e8edfc4aaa70",
       "pr": null,
-      "summary": "Verify P5-N007 (The open decisions on demand) against its five criteria at PR #77's head, now that D252 has been answered, and close the verification.",
+      "summary": "Criteria 1-5 met at PR #77 head 81678a9 (branch t346-p5-n007-open-decisions, one commit inside T346's window, four checks green). Reproduced: 845,984 and 811,231 bytes, answer 11,764 against the recorded 11,731; 49 tests pass. Criterion 5's doc half met by the RU-015 delivery per D252. Only the tool-count test changed.</summary>\n<parameter name=\"pr\">majodali/project-orchestrator-service#77",
       "notes": null
     },
     {
@@ -15231,6 +15231,36 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T369 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D268",
+      "node": "P5-N007",
+      "question": "majodali/project-orchestrator#131, which carries the open_decisions subsection into docs/process/task-loop.md under D252 and D251, is still open and unmerged. It carries no task, so the service will not merge it. Does the owner merge it now, or should it wait?",
+      "options": [
+        "The owner merges #131 now, so task-loop.md names open_decisions once P5-N007's change is deployed",
+        "Hold #131 until the next change to task-loop.md, where the 300-line bound is settled together"
+      ],
+      "default": "The owner merges #131 now. If nobody answers, nothing happens to P5-N007, which is verified and done either way; task-loop.md simply keeps not naming open_decisions until #131 merges.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T372 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D269",
+      "node": "P5-N007",
+      "question": "This reviewer run's attempt to call the preview endpoint (https://atdn9hupl2.execute-api.us-west-2.amazonaws.com/mcp) with curl was refused by the session's auto-mode permission classifier ('Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Unauthorized Access]'). P5-N007's criteria needed no running deployment, so the verdict did not turn on it, but a node whose criteria do need one cannot be verified from a fired reviewer session under this setting. Is the permission widened?",
+      "options": [
+        "Allow the preview endpoint's host in the project's .claude/settings.json permissions, so a reviewer run can call it",
+        "Leave it, and have a node with a deployment criterion verified in an attached assistant session instead"
+      ],
+      "default": "Allow the preview endpoint's host in the project's settings. If nobody answers, the next reviewer run that meets a deployment criterion will close needs-judgment on this same refusal.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T372 at close.",
       "standing": false,
       "source": null
     }
