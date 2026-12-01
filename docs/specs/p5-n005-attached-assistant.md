@@ -96,12 +96,11 @@ taken:
 
 ## The six changes
 
-Each row is one child of P5-N005, shippable and judged alone. Each
+Each row is one child of P5-N005 and names the node it became. Each
 writes within this project's approved scope (RU-016) and starts by
-itself (D204): none needs a repository or grant new to the project, a
-credential, or spending.
+itself (D204): none needs a repository or grant new to the project.
 
-### C1. The place each owner decision is answered
+### C1. The place each owner decision is answered (P5-N006)
 
 *Outcome:* The process pages and the three role pages say, action by
 action, what the owner answers in an attached assistant session and
@@ -128,7 +127,7 @@ specified.
 6. `wc -l` on every page the change touches, before and after, each
    inside its bound: how-we-work.md 200, a role page 150.
 
-### C2. The open decisions on demand
+### C2. The open decisions on demand (P5-N007)
 
 *Outcome:* A session can read every open decision in one call, with
 the node, the task and session that raised it, the options and the
@@ -150,7 +149,7 @@ specified.
    serves, and `docs/process/task-loop.md` names it in the list of
    what the service answers.
 
-### C3. The answerer and the owner's words on a decision
+### C3. The answerer and the owner's words on a decision (P5-N008)
 
 *Outcome:* A decision records who answered it and, when a session
 closed it on the owner's words, those words as given, and the view
@@ -180,7 +179,7 @@ shows both. *Repository:* majodali/project-orchestrator-service.
    same child bumps it to the deployed commit in a pull request
    here, once the service change is deployed (ask A6).
 
-### C4. The three ways a task is taken
+### C4. The three ways a task is taken (P5-N009)
 
 *Outcome:* The process pages and both CLAUDE.md files say who takes a
 task in each of the three ways, what is the same in all three, and
@@ -217,7 +216,7 @@ majodali/project-orchestrator-service. *Waits for:* C1, and P2-N050
 6. `wc -l` on each page before and after, inside its bound:
    how-we-work.md 200, task-loop.md 300, CLAUDE.md as it stands.
 
-### C5. The way a task was taken on its record
+### C5. The way a task was taken on its record (P5-N010)
 
 *Outcome:* Every task opened after the change records which of the
 three ways took it, its cost is measured over the window D229 sets,
@@ -241,12 +240,14 @@ and the cost of the three ways can be compared from the record alone.
 6. `npm run check` and the pin bump in this repository, as in C3,
    criterion 6 (ask A6).
 
-### C6. The W-008 amendment proposal
+### C6. The W-008 amendment proposal (P5-N011)
 
 *Outcome:* A proposal is ready for the owner to carry that asks the
 methodology to let a report drop the parts the reader's own surface
 already shows, in the delivery form this project uses. *Repository:*
-this one. *Waits for:* C1; gated behind P4-N026's batch (D230, D214).
+this one. *Waits for:* C1. It drafts now and completes at the artifact
+(RU-001, RU-003), so D230 governs when the owner carries it, not when
+it is drafted; proposal-class, so it gates at verifying (RU-005).
 *Stage:* specified.
 
 1. A proposal under `docs/proposals/` with its intermediate
@@ -271,9 +272,8 @@ this one. *Waits for:* C1; gated behind P4-N026's batch (D230, D214).
 
 C1 first and alone — one page, one rule, no code — and C2, C4 and C6
 all read it. C2 then C3 then C5 are a chain through the record. C4
-waits on C1 and on P2-N050 (D228); C6 on C1 and on the batch (D230);
-C5 needs nothing of C4 or C6. Nothing here waits on P5-N003, and its
-X1 and X7 need nothing here.
+waits on C1 and on P2-N050 (D228); C6 on C1 alone. Nothing here waits
+on P5-N003, and its X1 and X7 need nothing here.
 
 ## Risks this step adds to the plan's four
 
@@ -290,8 +290,8 @@ X1 and X7 need nothing here.
   repository would drop the fields. No session runs it while the pin
   is behind.
 - **C6 cannot take its own quote.** majodali/methodology is not
-  readable from a session here, as the plan records. C6 runs where it
-  can be read, or the owner supplies W-008's text with its commit.
+  readable from a session here. C6 runs where it can be read, or asks
+  the owner for W-008's text with its commit.
 
 ## Terms introduced
 
