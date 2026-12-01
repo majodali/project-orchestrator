@@ -12168,6 +12168,25 @@
       "pr": null,
       "summary": "Rework: push a follow-up commit to PR #81 so GitHub's Checks workflow fires on the branch (D279), then confirm checks pass.",
       "notes": null
+    },
+    {
+      "id": "T396",
+      "node": "P2-N080",
+      "step": "break down",
+      "status": "open",
+      "role": "planner",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T18:58:35Z",
+      "closed": null,
+      "base": "2f8e2f94fe2ce0543dc782567da5f7c253a42e0b",
+      "ref": null,
+      "pr": null,
+      "summary": "Break P2-N080 down into the three children its specification names, each pointed at its section, entered by the attached assistant at the owner's word.",
+      "notes": null
     }
   ],
   "decisions": [
