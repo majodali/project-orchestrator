@@ -19870,9 +19870,11 @@
         "C: narrow criterion 13 further to drop the live unmatched-case requirement, keeping only the in-process tests"
       ],
       "default": "A: accept it as proven once merged, the same way P2-N073 and P2-N099 were.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T450 at close.",
+      "chosen": "A: accept it as proven once merged, by the next scheduled or dispatched run against a later open pull request — the precedent P2-N073 and P2-N099 set",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Test it; add the node; all others as recommended",
       "standing": false,
       "source": null
     },
