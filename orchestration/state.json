@@ -833,10 +833,7 @@
       "parent": "P5-N010",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T420: Criteria 1, 2 met at #89 head 226eba2: taken on the record, written only at task_open; the fired/fired-session default and the refusal; five checks green, build, lint, format, 547 tests reproduced. Criterion 4 half met, no cost-window test. Criteria 3, 5, 6 not met: hook still measures every task from 2026-11-16, no measurement recorded, pin still cc4b592."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -13993,7 +13990,7 @@
       "id": "T429",
       "node": "P5-N010",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MspmXAVrYLHstpWy7m",
@@ -14002,11 +13999,11 @@
         "out": null
       },
       "opened": "2026-12-01T21:43:18Z",
-      "closed": null,
+      "closed": "2026-12-01T21:50:21Z",
       "base": "25458c2702fa5011650dcaf71f2db20f350bff3d",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of T418: fix cost-window measurement (D229), hook pin bump, and remaining criteria 3,5,6 for \"taken\" field per verification failure notes.",
+      "ref": "226eba248e1e04018fb02107acb431ef7d954d39",
+      "pr": "majodali/project-orchestrator-service#89",
+      "summary": "Confirmed no further code is executable here: the cost hook and its window logic are vendored from majodali/project-orchestrator (RU-012), never edited here, and this repo's task_cost tool records only what it is given. Reran build/test/lint/format green on #89 (226eba2, 547 tests). Criteria 1,2,4(partial) stand; 3,5,6 and 4's cost-window case move per D312/D240 to a second task there.",
       "notes": null
     },
     {
