@@ -385,7 +385,7 @@
       "kind": "work",
       "title": "Statuses on the nodes in place of the lists",
       "outcome": "The three lists are gone, every node row carries its status and a recently finished node its quasi-status, each ancestor carries a count per status, and a control moves the owner to the next node that needs them.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -399,6 +399,24 @@
       },
       "done": null,
       "note": "X2 of P5-N003's path. Its outcome, how it is judged and what it waits for are its row of the table in \"The path\" in docs/specs/p5-n003-view-target-form.md, read with the sections of that document it rests on and with the owner's nine items on P5-N001's note. Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 (\"Break them down\"), from the specification; the criteria are the specification's and are not restated here."
+    },
+    {
+      "id": "P5-N029",
+      "kind": "check",
+      "title": "Verification of Statuses on the nodes in place of the lists",
+      "outcome": "P5-N019 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N019",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N020",
@@ -13380,7 +13398,7 @@
       "id": "T416",
       "node": "P5-N019",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MutRbeBs2MwM9XVVjU",
@@ -13389,11 +13407,11 @@
         "out": null
       },
       "opened": "2026-12-01T19:47:37Z",
-      "closed": null,
+      "closed": "2026-12-01T20:09:04Z",
       "base": "8ba9714abc9b948f71a63ad144bfb2dd6cea3bd2",
-      "ref": null,
-      "pr": null,
-      "summary": "X2: replace the three lists with per-node status, ancestor status counts, a quasi-status for recently finished nodes, and a control to jump to the next node needing the owner.",
+      "ref": "404b76c33581a9f5639db149206c2371265bf0c1",
+      "pr": "majodali/project-orchestrator-service#90",
+      "summary": "Removed the three lists ahead of the tree (the panel already carries every action and decision form). Added D222's quasi-status, extended ancestor counts to all four statuses, and a \"next node that needs you\" control. Verified with two real-browser preview checks and a before/after 1440x900 measurement: height 1526px to 1174px, the one owner-needed node now reachable without scrolling.",
       "notes": null
     },
     {
