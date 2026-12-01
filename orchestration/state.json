@@ -441,7 +441,7 @@
       "kind": "work",
       "title": "The answerer and the owner's words on a decision",
       "outcome": "A decision records who answered it and, when a session closed it on the owner's words, those words as given, and the view shows both.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N005",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -11563,6 +11563,25 @@
       "ref": null,
       "pr": null,
       "summary": "Rework P2-N046's failed verification: fix whatever the check node found unmet in the service-fired-sessions mechanism.",
+      "notes": null
+    },
+    {
+      "id": "T376",
+      "node": "P5-N008",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T10:03:28Z",
+      "closed": null,
+      "base": "d4a01f73021de15ceb0f3bac8b939a062bf12321",
+      "ref": null,
+      "pr": null,
+      "summary": "Add answeredBy and ownerWords fields to decision records per C3 of the P5-N005 spec, and update the view to show both.",
       "notes": null
     }
   ],

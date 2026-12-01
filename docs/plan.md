@@ -34,12 +34,12 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
-- The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service] [specified]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 - Report of a failed deploy after the service's own merge (P2-N080) [specified]
 
 ## In flight
 
+- The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service] [executing] — T376
 - Determination on W-001 sequence mode (P3-N016) [planned] — T373
 - Tasks started by the service through scheduled tasks (P2-N046) [verifying] — T375
 - The break down offer and the planning step's repository (P2-N071) [planned] — T374
@@ -156,7 +156,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A session can read every open decision in one call, with the node, the task and session that raised it, the options and the default, without reading the state file.
     after P5-N006 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md) · 2 open decisions
     Note: C2 of the specification; its five criteria are in docs/specs/p5-n005-attached-assistant.md, section "C2. The open decisions on demand". Closes the second of the two gaps the plan names: the attached assistant has no call that answers the open decisions, and reading the state file costs 811,231 bytes at commit e13e335. Writes majodali/project-orchestrator-service, which RU-016 puts permanently in this project's approved scope; starts by itself, because D204 removed writing to the service repository as a reason to wait for approval.
-  - **The answerer and the owner's words on a decision** (P5-N008, specified) [majodali/project-orchestrator-service]
+  - **The answerer and the owner's words on a decision** (P5-N008, executing) [majodali/project-orchestrator-service]
     A decision records who answered it and, when a session closed it on the owner's words, those words as given, and the view shows both.
     after P5-N007 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C3 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C3. The answerer and the owner's words on a decision". Adds two fields to the decision record: answeredBy ("view" or the closing session's string) and ownerWords (the owner's words verbatim when a session closed it on them). The gap, measured at commit e13e335: no field says who answered, and of 21 decisions closed in the attached assistant session 12 are neither the default nor any option as written, so a reader of the state file alone cannot tell the owner's answer from a session's reading of one. Criterion 6 also bumps this repository's project-orchestrator-service pin, which ask A6 puts to the owner.
