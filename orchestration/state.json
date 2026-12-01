@@ -12745,6 +12745,25 @@
       "pr": null,
       "summary": "Verify P3-N005 (Sequence mode) against its outcome and criteria: read the plan and specification, the execute task's pull request at its head, and the files as they are.",
       "notes": null
+    },
+    {
+      "id": "T408",
+      "node": "P5-N008",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-01T19:21:38Z",
+      "closed": null,
+      "base": "e34b6870c24ce4172d35f4428be9b0c29f4368a0",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: bump the project-orchestrator-service pin in majodali/project-orchestrator's package.json to the deployed commit cc4b592 (D283), satisfying C3 criterion 6.",
+      "notes": null
     }
   ],
   "decisions": [

@@ -38,7 +38,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service] [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [specified]
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [specified]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [planned]
@@ -46,6 +45,7 @@ Gated nodes:
 ## In flight
 
 - The node panel beside the tree (P5-N017) [majodali/project-orchestrator-service] [executing] — T399
+- The answerer and the owner's words on a decision (P5-N008) [majodali/project-orchestrator-service] [verifying] — T408
 - Verification of Sequence mode (P3-N032) [specified] — T407
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing] — T397
 
