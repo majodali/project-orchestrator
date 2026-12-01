@@ -349,7 +349,7 @@
       "kind": "work",
       "title": "The attached assistant's part in the process",
       "outcome": "The process pages say what an assistant session attached to a project decides with the owner, what it reports, and how it gets work done, and an amendment to the methodology's reporting rule is ready for the owner to carry.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P5-N001",
       "repository": null,
       "after": [],
@@ -357,7 +357,7 @@
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p5-n005-attached-assistant.md",
-        "spec": null
+        "spec": "docs/specs/p5-n005-attached-assistant.md"
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-01 (\"Add the node\"). It carries items 3, 4 and 5 of the owner's nine, which are verbatim on P5-N001's note. They are the process, not the view: where decisions are answered, what an attached assistant reports, and how it gets work done. Its plan step delivers a plan in this repository; it changes no page itself.\n\nThe owner's words beyond those items. On decisions, 2026-12-01, after answering nine in the assistant session: \"These are great examples of why the decisions should be handled in a chat like this. In most cases either the defaults are taken or conversely the options given are too narrow.\" On the report, 2026-12-01: \"No need to drop the four-part report yet, but we should be thinking about the amendment.\"\n\nWhat is so today, for the plan step to check. A session closes its task with asks, and each ask becomes a decision in the view with options and a default; the owner answers by a button. The record (docs/plans/p5-n003-view-faults.md, fault F1): 51 decisions answered since 2026-11-24, 47 with exactly the default, median 4.2 hours from raised to answered. On 2026-12-01 the owner answered nine in the session instead: four as recommended, and five with an answer no option offered, two of which set direction for the service's design. The session then closed each with `decision_close`, quoting the owner's words as `ownerInstruction`; the tool already allows that. Every report to the owner carries four parts by CLAUDE.md, a cache of majodali/methodology W-008 that says to amend upstream, never there. An attached assistant has, in this project, added nodes for the service to run, done small pieces itself in pull requests outside the task loop at the owner's word (majodali/project-orchestrator#105, #108; majodali/project-orchestrator-service#65), and once started a planner agent in its own session, which could not reach the service (2026-11-26). The CLAUDE.md section \"Delegated tasks\" describes delegation as it was before the service fired sessions; P2-N050 retires the old orchestrator parts.\n\nWhat the plan settles.\n1. Decisions (item 3). Which decisions go to the owner in the assistant session and which steps stay in the view (the owner: reviews and approvals, the process steps). How a task's ask reaches the assistant session and the owner without the owner hunting for it; what the assistant does with it (recommend, widen the options, take the answer, close it with the owner's words); what the record keeps so a later reader can tell an owner's answer from an assistant's reading of one. What a fired session should do differently when it raises an ask, given that most defaults are taken and many option lists are too narrow. This bears on fault F1 and on P2-N051's direction (risk from observable signals) and is planned with them, not ahead of them.\n2. Reports (item 4). What an attached assistant says in the session once the view shows the asks, what is settled and what changed: what remains that only the session can say (what it verified and how, what went wrong, what it recommends). The four parts stay until the amendment lands. The plan drafts the amendment to W-008 as a proposal in the delivery form the project uses for upstream proposals (RU-015), for the owner to carry; it does not edit the cache.\n3. Getting work done (item 5). The three ways the owner names: a node the service runs; a node the assistant works itself; a node the assistant delegates to an agent it starts. The rule is the assistant's judgement for cost and time, sometimes speed over cost, with the orchestrator's own agents and process preferred and improved, and expedience or work outside the orchestrator's reach as the exceptions. What the plan makes checkable: that work done the second or third way is still a node with an outcome and criteria, is verified, and is recorded as how it was done, so the cost of each way can be compared; what an assistant may not do on its own judgement (a merge the service would make, a removal, anything D204 reserves to the owner); and how the task loop's rule that the service refuses a change outside an open task fits an assistant working a node directly.\n4. Which pages change and in what order: docs/process/how-we-work.md (200-line bound), docs/process/task-loop.md (300), the three role pages, CLAUDE.md here and in majodali/project-orchestrator-service (\"Delegated tasks\"), with P2-N050 named where it already carries a change.\nQuestions that are the owner's are asks; by item 3 they are put to the owner in the assistant session, with a recommendation and room for an answer outside the options.\n\nThe owner's answers, 2026-12-01, given in the assistant session; where an answer goes beyond the option texts, the words here govern.\n- D227. The owner: \"keep it as a fallback, perhaps in a separate page or panel.\" The view keeps a way to answer a decision, but it is not the tree's business: it sits on a page or panel of its own. P5-N003's specification, which moves the form onto the node's row, is read against this.\n- D228: the child that rewrites CLAUDE.md's \"Delegated tasks\" waits on P2-N050.\n- D229: a task taken in an attached assistant's session is costed from the claim; every other task keeps the window of 2026-11-16.\n- D230: the W-008 amendment proposal joins the next upstream batch.\n- D231: \"attached assistant\" is ratified. \"Way A\", \"way B\" and \"way C\" are struck. The three are named by what they are: a task run by the service, a task worked by the assistant, a task delegated by the assistant. The plan document and anything written from it use those names.\n- D233, raised on P5-N003 and answered for this node: how a decision is put to the owner is this node's subject (item 1 of what its plan settles), not only how often a default is taken. The measurement behind it: in the view, 155 of 179 decisions took exactly the default (87%); asked in the assistant session on 2026-12-01 the owner answered in their own words in 4 of 6 cases, and 3 of those widened or replaced the options. The same measurement is recorded on P2-N051."
@@ -10312,7 +10312,7 @@
       "id": "T333",
       "node": "P5-N005",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "tokens": {
@@ -10320,11 +10320,11 @@
         "out": null
       },
       "opened": "2026-12-01T02:33:13Z",
-      "closed": null,
+      "closed": "2026-12-01T02:48:19Z",
       "base": "e13e335a5aba7129aaa62de4c80e978148c460ab",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify P5-N005: take the plan's criteria to the depth the work needs, against D227-D231 and D233, so each of the six children is checkable and the page changes and the W-008 amendment proposal are specified.",
+      "ref": "00b1e75d01311dbf8bc995bf33ffa814315f0c22",
+      "pr": "majodali/project-orchestrator#120",
+      "summary": "Specified P5-N005. The six changes each gain an outcome, a repository, what they wait for and their own criteria, written to D227-D231 and D233; the two record fields C3 and C5 add are named exactly. Corrected the plan under D231. Asks go at the break down close.",
       "notes": null
     },
     {
