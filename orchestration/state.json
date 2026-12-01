@@ -14922,9 +14922,9 @@
         "Criterion 5 stays with C2: answer D251 with option 2, amend C2's repository to include majodali/project-orchestrator, and have a rework write task-loop.md before it is verified again"
       ],
       "default": "Option 1, criterion 5 met by the RU-015 delivery. If nobody answers, nothing happens: this check node stays gated on this ask and offers verify again once it is answered, and nothing is merged. I recommend option 1 because RU-015 exists for exactly this gap, the upstream text quoted in PR #77 matches docs/process/task-loop.md verbatim at fe41049, and criteria 1 to 4 and criterion 5's reachability half are met.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T351 at close.",
+      "chosen": "Criterion 5 is met by the RU-015 delivery: close this verification, merge PR #77, and carry the text into task-loop.md under D251's option 1, where the 300-line bound is settled",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01 (\"1. As recommended; carry it\"), and the session closed the decision on their words. The session recommended the default. The text is carried in majodali/project-orchestrator#131.",
       "standing": false,
       "source": null
     },
