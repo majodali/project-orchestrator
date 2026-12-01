@@ -40,7 +40,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [specified]
-- Determination on W-001 sequence mode (P3-N016) [identified]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [planned]
 - The break down offer and the planning step's repository (P2-N071) [planned]
 - Report of a failed deploy after the service's own merge (P2-N080) [specified]
@@ -51,6 +50,7 @@ Gated nodes:
 - The open decisions on demand (P5-N007) [majodali/project-orchestrator-service] [executing] — T346
 - The three ways a task is taken (P5-N009) [executing] — T348
 - The W-008 amendment proposal (P5-N011) [executing] — T347
+- Determination on W-001 sequence mode (P3-N016) [identified] — T349
 
 ## In progress, children carry the work
 
