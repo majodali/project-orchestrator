@@ -18,6 +18,7 @@ Open decisions:
 - D335 on Watches for the attached assistant and a triager for general events (P5-N033): The triager's model, and the cadence of its Schedule trigger? Default: claude-haiku-5-5 hourly: the smallest model the project runs, and an hourly backstop matches the 60-minute suppression interval and 2026-12-01's busiest hour of 8 events.
 - D336 on Watches for the attached assistant and a triager for general events (P5-N033): The capability does nothing until the owner creates two scheduled tasks, two secrets and the caps, and D204 reserves a credential or setting only the owner holds. Do the two children wait for the owner's approval to start? Default: Start by themselves behind an off setting: the code is testable without the owner's tasks, and nothing fires until the settings file names them.
 - D337 on Watches for the attached assistant and a triager for general events (P5-N033): Ratify or strike the terms introduced: watch, triager, successor session, and the WA- identifier prefix for a watch. Default: Ratify all four: the owner ratified watch and triager on 2026-12-01, and the compound merge watch already distinguishes P2-N080's record.
+- D338 on The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service]: Criterion 13's unmatched-case live check (scripts/preview-firedfor-check.sh, a new step in .github/workflows/preview.yml) cannot be exercised by this pull request's own dispatch: GitHub always runs main's copy of a workflow file, never a PR's edit of it (docs/runbook.md, "A workflow change cannot be previewed" — the same constraint P2-N073 and P2-N099 hit). Dispatch run 46767263349 confirmed the pre-existing preview checks still pass on this commit; it necessarily skipped the new step, which cannot run for real until this merges. How should this be treated? Default: A: accept it as proven once merged, the same way P2-N073 and P2-N099 were.
 
 Gated nodes:
 
@@ -44,7 +45,6 @@ Gated nodes:
 
 - An action answered by a fragment (P5-N021) [majodali/project-orchestrator-service] [executing] — T449
 - Verification of The view at the full width of the window (P5-N035) [majodali/project-orchestrator-service] [specified] — T451
-- The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [verifying] — T450
 - The merge watch and the report (P2-N118) [majodali/project-orchestrator-service] [executing] — T453
 
 ## In progress, children carry the work
@@ -67,6 +67,7 @@ Gated nodes:
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
 - The break down offer and the planning step's repository (P2-N071) [broken-down]
 - The node a fired session is offered (P2-N113) [broken-down]
+- The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [verifying]
 - Report of a failed deploy after the service's own merge (P2-N080) [broken-down]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 
@@ -95,7 +96,6 @@ Gated nodes:
 
 - Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service] [specified] — T434: Criteria 1, 2, 5 met at #89 head 226eba2; build, lint, format, 547 tests reproduced, five checks green. Criterion 3 not met: task-cost.ts still measures every task from 2026-11-16, names no taken. Criterion 4 not met: no cost-window test. Criterion 6 not met: pin still e6138bb, which lacks taken. All three need D312's task in majodali/project-orchestrator (T408's precedent).
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
-- Verification of The service's answer to a fired session (P2-N132) [majodali/project-orchestrator-service] [specified] — T443: Criteria 1-9, 11, 12 and 14 met at 135b56c. Criterion 13 not met: the matched case has no end-to-end evidence, the preview fixture carrying no journal. Criterion 10 not met: the "exactly the fires M7 names" half is unrecorded — re-measured, five fires, not two. The ask gives criterion 13 a route.
 
 ## The plan
 
@@ -699,11 +699,8 @@ Documents: [plan](plans/orchestration-service.md).
     Note: C3 of P2-N071, added by its specify step (T374) for the third gap the node's note recorded at the owner's instruction, 2026-12-01 ("Note the cause."), after the plan step closed. Its plan step settles the note's four questions, as docs/specs/p2-n071-break-down-and-repository.md lists them: the trusted channel by which a fired session learns its node and step; what the session does when that node is no longer on offer; how a fire whose session claimed another node is counted; and the order task_next gives when nothing was fired, which is an ask of the owner at T374's close, a new field being scope. That ask's default is that no order field is added and the plan settles only the channel. The specification's F4, F5 and F6 are the evidence: the fire's text reaches the session as untrusted data, and the fired-session identifier matched the session's own in three of today's four fires. Its work is in majodali/project-orchestrator-service, but the field is left clear while the node is planned, the interim the owner set on P2-N080 and P2-N081 ("clear them", 2026-11-30), for the reason this node exists; its plan step sets it. No `after`: its work meets C1's (P2-N111) in the same two files, so its pull request is expected after C1's merge and its session rebases, which is sequencing, not a dependency (RU-018). Recorded at the owner's instruction, 2026-12-01 (D303, answered A: record it here and change nothing now). The text a fire carries names "repository <the step's repository>, commit <sha>" in one sentence (`fireText`, src/fire/run.ts), and the commit is the coordinating repository's state commit, not a commit of the step's repository. Two reviewers looked that commit up in the service repository and found none (D303 on P2-N114, D316 on P5-N023; D291 on P2-N115 met the same). A fired session treats the fire's text as untrusted and verifies a pull request at its head, so nothing went wrong; the sentence misleads. What a fired session is told is this node's subject: the plan either drops the commit from the text, or names whose commit it is. A correction, by the session that closed D316. The owner answered D316 with its default: nothing in the fire's payload is binding, and the reviewer verifies the node's pull request at its head. The session's script recorded the first option instead, "The pull request's head at the fire, and the mismatch is a defect to chase". A closed decision cannot be amended, so the owner's answer is recorded here: the default stands, and no defect is to be chased beyond the wording above.
     - **The service's answer to a fired session** (P2-N122, verifying) [majodali/project-orchestrator-service]
       `task_next` answers a session the service fired with the node and step it was fired for, matched on the session's own identifier and answered first while on offer, and the bare-attempt count ignores a fire whose session claimed anything.
-      [plan](plans/p2-n113-fired-session-node.md)
+      [plan](plans/p2-n113-fired-session-node.md) · 1 open decision
       Note: C1 of P2-N113, added by its specify step (T393) under D280, which ratified the split: criteria 1 to 14 of docs/specs/p2-n113-fired-session-node.md, the service side — `parseTaskOpens`, `sessionBody`, `matchFiredFor` with the six-hour window and `answeredFires` in `src/fire/ledger.ts`, two appended optional parameters on `decideFires`, and the `firedFor` shape beside `brief` in `src/stateTools.ts`. Entered specified: its criteria are written, so it needs no plan step. No `after` on P2-N111: its work meets P2-N111's in `src/fire/decide.ts` and `src/fire/ledger.ts`, so its pull request is expected after that merge and its session rebases, which is sequencing, not a dependency (RU-018).
-      - check: **Verification of The service's answer to a fired session** (P2-N132, specified, blocked: T443: Criteria 1-9, 11, 12 and 14 met at 135b56c. Criterion 13 not met: the matched case has no end-to-end evidence, the preview fixture carrying no journal. Criterion 10 not met: the "exactly the fires M7 names" half is unrecorded — re-measured, five fires, not two. The ask gives criterion 13 a route.) [majodali/project-orchestrator-service]
-        P2-N122 is verified against its outcome.
-        [plan](plans/p2-n113-fired-session-node.md)
     - **The pages and prompts for a fired session** (P2-N123, specified)
       The process pages, the three role pages and the vocabulary say how a fired session learns its node, every session passes its own identifier, the owner has the stored prompts' sentences, and the pin carries C1.
       after P2-N122 · [plan](plans/p2-n113-fired-session-node.md)

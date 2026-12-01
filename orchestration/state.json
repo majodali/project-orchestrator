@@ -4634,10 +4634,7 @@
       "parent": "P2-N122",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T443: Criteria 1-9, 11, 12 and 14 met at 135b56c. Criterion 13 not met: the matched case has no end-to-end evidence, the preview fixture carrying no journal. Criterion 10 not met: the \"exactly the fires M7 names\" half is unrecorded — re-measured, five fires, not two. The ask gives criterion 13 a route."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -14822,7 +14819,7 @@
       "id": "T450",
       "node": "P2-N122",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2MsZWziJQTaMB2osCt1",
@@ -14831,11 +14828,11 @@
         "out": null
       },
       "opened": "2026-12-01T22:57:10Z",
-      "closed": null,
+      "closed": "2026-12-01T23:15:12Z",
       "base": "ae0b910adcebd04fd195dc7e21e881f6211d79f7",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework for T443: fix criterion 13 (end-to-end evidence for the matched fired-session case) and criterion 10 (the \"exactly the fires M7 names\" measurement, re-measured as five fires, not two) on PR #92.",
+      "ref": "3a249f416074939c76ac56213d325996d974e2ab",
+      "pr": "majodali/project-orchestrator-service#92",
+      "summary": "Criterion 10: recorded the rule's real effect over the real journal (8 fires affected, not M7's 2; none overlapping the five standing reports). Criterion 13: D325's default taken — matched case via the existing app-level suite, documented; unmatched case wired into CI, but a workflow-file change can't preview itself, so its first live run is necessarily post-merge.",
       "notes": null
     },
     {
@@ -19719,6 +19716,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T446 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D338",
+      "node": "P2-N122",
+      "question": "Criterion 13's unmatched-case live check (scripts/preview-firedfor-check.sh, a new step in .github/workflows/preview.yml) cannot be exercised by this pull request's own dispatch: GitHub always runs main's copy of a workflow file, never a PR's edit of it (docs/runbook.md, \"A workflow change cannot be previewed\" — the same constraint P2-N073 and P2-N099 hit). Dispatch run 46767263349 confirmed the pre-existing preview checks still pass on this commit; it necessarily skipped the new step, which cannot run for real until this merges. How should this be treated?",
+      "options": [
+        "A: accept it as proven once merged, by the next scheduled or dispatched run against a later open pull request — the precedent P2-N073 and P2-N099 set",
+        "B: hold this node until a dispatch against some other, already-open pull request can exercise the new step before this one merges",
+        "C: narrow criterion 13 further to drop the live unmatched-case requirement, keeping only the in-process tests"
+      ],
+      "default": "A: accept it as proven once merged, the same way P2-N073 and P2-N099 were.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T450 at close.",
       "standing": false,
       "source": null
     }
