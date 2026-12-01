@@ -608,7 +608,7 @@
       "kind": "work",
       "title": "The view's browser checks in the pull-request checks",
       "outcome": "A pull request that breaks what the view does in a browser fails a check, without anyone running a script by hand.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -621,6 +621,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-01 (D315, raised by the reviewer of P5-N023 and answered as the delegating session recommended: open the node). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It starts by itself (D204).\n\nWhy. Three checks of the view run in a real browser and only by hand: src/view/preview/selfUpdateCheck.ts (P2-N037), ownerActionsCheck.ts (P5-N002) and dependencyHighlightCheck.ts (P5-N023). Each was accepted as a test because its criterion did not say a check. Seven changes to the view are queued under P5-N003, each of which can break what the others built, and the view now requires its script (D223).\n\nCriteria.\n1. .github/workflows/checks.yml gains a job that runs every hand-run browser check under src/view/preview/ against the view served locally from a fixture, on every pull request, with `permissions: contents: read` and no OIDC permission, as the other jobs have.\n2. The job finds the checks by a rule (a folder or a name pattern) stated in the workflow and in docs/runbook.md, so a new browser check is run without editing the workflow; a check added by P5-N017, P5-N019 or a later change is picked up.\n3. The pull request shows the job failing when one of the three behaviours is deliberately broken, and passing when it is restored, both runs named.\n4. The job's time is stated, and it installs a browser in a way that is cached or otherwise bounded; if it adds more than about three minutes to a pull request, that is an ask with the figures.\n5. A dependency added for it (R14) is named with its reason, a development dependency only, and nothing reaches the deployed bundle.\n6. docs/runbook.md's list of checks names the job, and says the owner adds it to the required checks only after every open pull request carries it: on 2026-12-01 `Format` was made required while two open pull requests predated the job, and GitHub held them waiting for a check no run on their commits could produce.\n7. Build, tests, lint and format pass on the pull request."
+    },
+    {
+      "id": "P5-N032",
+      "kind": "check",
+      "title": "Verification of The view's browser checks in the pull-request checks",
+      "outcome": "P5-N031 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N031",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N005",
@@ -14091,7 +14110,7 @@
       "id": "T430",
       "node": "P5-N031",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mt4z2u2xUDr4Y4TXeE",
@@ -14100,11 +14119,11 @@
         "out": null
       },
       "opened": "2026-12-01T21:46:51Z",
-      "closed": null,
+      "closed": "2026-12-01T22:15:32Z",
       "base": "7a5a832fbb1d06e5d23e638fbcd681142678e4d4",
-      "ref": null,
-      "pr": null,
-      "summary": "Add a CI job that runs every browser-based check under src/view/preview/ against a locally served view, so a pull request fails if one breaks, without a person running the script by hand.",
+      "ref": "3c6a0a00c1b7e93c1fa71c2f981e5e1002814831",
+      "pr": "majodali/project-orchestrator-service#91",
+      "summary": "Added a 'Browser checks' job to .github/workflows/checks.yml running every src/view/preview/*Check.ts file via a new discovery script (runBrowserChecks.ts); playwright added as a dev-only dependency. Demonstrated criterion 3 with real red/green PR runs. docs/runbook.md and docs/backlog.md updated. Build, lint, format, test and the new job all pass.",
       "notes": null
     },
     {
@@ -18801,6 +18820,21 @@
       "rationale": "The owner answered in the assistant session, 2026-12-01, accepting the session's recommendation, and the session closed the decision on their words.",
       "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
       "ownerWords": "All asks as recommended. Add the node.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D320",
+      "node": "P5-N031",
+      "question": "The Browser checks job's measured time (criterion 4): three real PR runs came in at 1m41s, 53s and 3m01s. The slow run's 2m24s was almost entirely one step, 'npx playwright install-deps chromium', even on a browser-binary cache hit — apt's package-index refresh on GitHub's shared runners, not this job's design. Accept that variance, or remove it by moving the job onto the mcr.microsoft.com/playwright Docker image (bundles Chromium and its system libraries, no apt step), at the cost of a pinned container image to track?",
+      "options": [
+        "Accept the variance as-is",
+        "Move the job onto the mcr.microsoft.com/playwright Docker image"
+      ],
+      "default": "Accept the variance as-is — it is apt/network noise on GitHub's shared runners, not a design flaw in this job, and two of three real runs were well under the ~3 minute figure.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T430 at close.",
       "standing": false,
       "source": null
     }
