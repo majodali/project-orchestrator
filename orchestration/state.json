@@ -3446,7 +3446,7 @@
       "repository": null,
       "after": [],
       "hold": null,
-      "start": "approve",
+      "start": "auto",
       "docs": {
         "plan": null,
         "spec": null
