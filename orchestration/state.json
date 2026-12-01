@@ -547,10 +547,7 @@
       "parent": "P5-N011",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T352: Criterion 4 not met: `mtool ir check` over docs/proposals/w008-surface-exemption.ir.md reports 3 violations (CK-01: C9, C13, C25 use \"the same\" with no named referent), exit 1. Criteria 1, 2, 3, 5, 6 met; CI green. mtool does run here, from a read-only clone of majodali/methodology-tools: `tsx src/cli.ts ir check`."
-      },
+      "hold": null,
       "start": "auto",
       "docs": {
         "plan": "docs/plans/p5-n005-attached-assistant.md",
@@ -10955,7 +10952,7 @@
       "id": "T353",
       "node": "P5-N011",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "tokens": {
@@ -10963,11 +10960,11 @@
         "out": null
       },
       "opened": "2026-12-01T03:45:54Z",
-      "closed": null,
+      "closed": "2026-12-01T03:53:36Z",
       "base": "a354362a579acf0a6c6ecb609442cb4f62ad933a",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix 3 mtool ir check CK-01 violations (unnamed \"the same\" referents at C9, C13, C25) in docs/proposals/w008-surface-exemption.ir.md, on PR #127.",
+      "ref": "dd08b6465d705a15391cab6c4d5d32edc77c0643",
+      "pr": "majodali/project-orchestrator#127",
+      "summary": "Fixed the 3 CK-01 violations (C9, C13, C25 used \"the same\" with no named referent) in docs/proposals/w008-surface-exemption.ir.md; reworded each to name its referent. `mtool ir check` now reports 0 violations, 3 pre-existing CK-03 warnings. Updated C26 and the proposal's \"what was not done\" note to say so. All criteria met; CI green.",
       "notes": null
     },
     {

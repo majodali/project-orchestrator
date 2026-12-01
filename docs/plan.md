@@ -56,13 +56,14 @@ Gated nodes:
 
 ## In flight
 
-- The W-008 amendment proposal (P5-N011) [verifying] — T353
+None.
 
 ## In progress, children carry the work
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - The open decisions on demand (P5-N007) [majodali/project-orchestrator-service] [verifying]
+- The W-008 amendment proposal (P5-N011) [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Sequence mode (P3-N005) [broken-down]
@@ -92,7 +93,6 @@ Gated nodes:
 ## Blocked
 
 - Verification of The three ways a task is taken (P5-N015) [specified] — T354: Criterion 5 not met: CLAUDE.md in majodali/project-orchestrator-service untouched, still the pre-2026-11-19 delegation text; no task covered it. Criterion 3 not met: of five shared things only "a task before any write" names its rule; node, pull request, verification and cost name none. Criteria 1, 2, 4, 6 met; CI green at 10d60f8.
-- Verification of The W-008 amendment proposal (P5-N014) [specified] — T352: Criterion 4 not met: `mtool ir check` over docs/proposals/w008-surface-exemption.ir.md reports 3 violations (CK-01: C9, C13, C25 use "the same" with no named referent), exit 1. Criteria 1, 2, 3, 5, 6 met; CI green. mtool does run here, from a read-only clone of majodali/methodology-tools: `tsx src/cli.ts ir check`.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of Tasks started by the service through scheduled tasks (P2-N102) [specified] — T350: Criterion 9 not met: majodali/project-orchestrator-service's CLAUDE.md on main (a28139c) still reads "A session may start another session to do one task". P2-N050's fix stands unmerged on branch t332-p2-n050-retire-delegation (e2e9757). Criteria 1-8 met; 8 as recorded (RU-019, D179). Rework: land that change in the service repository.
 
@@ -189,9 +189,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A proposal is ready for the owner to carry that asks the methodology to let a report drop the parts the reader's own surface already shows, in the delivery form this project uses.
     after P5-N006 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C6 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C6. The W-008 amendment proposal". It drafts now and completes at the artifact: RU-001 allows a proposal draft before its evidencing node closes and RU-003 completes such a node at the artifact, so D230 ("join the next batch") governs when the owner carries it, not when it is drafted. The specification's C6 row says the child is gated behind the batch; it is not, and T336's pull request corrects that line. Proposal-class, so it gates at verifying by RU-005. Risk the plan records: majodali/methodology is not readable from a session in this repository, and RU-015 requires W-008's current text quoted verbatim with a provenance line, so this child runs where it can be read or asks the owner for the text with its commit. No file under it edits CLAUDE.md's cached W-008 block.
-    - check: **Verification of The W-008 amendment proposal** (P5-N014, specified, blocked: T352: Criterion 4 not met: `mtool ir check` over docs/proposals/w008-surface-exemption.ir.md reports 3 violations (CK-01: C9, C13, C25 use "the same" with no named referent), exit 1. Criteria 1, 2, 3, 5, 6 met; CI green. mtool does run here, from a read-only clone of majodali/methodology-tools: `tsx src/cli.ts ir check`.)
-      P5-N011 is verified against its outcome.
-      [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
 
 ### Project comprehension and continuous implementation (P3-N001)
 
