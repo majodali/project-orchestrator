@@ -15585,9 +15585,9 @@
         "B: leave it; each reviewer runs `npm run format` by hand and records the result in its verdict"
       ],
       "default": "B: leave it. This review ran `npm run format` on a6dfc66 and it passed ('All matched files use Prettier code style!'); the next reviewer does the same.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T369 at close.",
+      "chosen": "A: add a node for a Format job in the service repository's checks workflow, so criterion 19's format half is a check. A check that always runs is preferred to one each reviewer must remember.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The answer is the session's recommendation, which the owner accepted; it is not one of the options as written.",
       "standing": false,
       "source": null
     },
