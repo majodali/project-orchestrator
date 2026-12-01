@@ -13350,9 +13350,9 @@
         "C4 writes it and P2-N050 rebases"
       ],
       "default": "C4 waits on P2-N050, which is specified and holds the 2026-11-19 finding.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T329 at close.",
+      "chosen": "C4 waits on P2-N050",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words.",
       "standing": false,
       "source": null
     },
