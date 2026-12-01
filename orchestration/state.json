@@ -16029,9 +16029,9 @@
       "question": "Add `Format` as a fifth required status check in this repository's branch protection rule for main (Settings -> Branches -> Branch protection rules -> main -> Require status checks to pass before merging), now that a run naming it exists on PR #84.",
       "options": [],
       "default": "Add it in branch protection, as docs/runbook.md now instructs.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T387 at close.",
+      "chosen": "Done by the owner: `Format` is a required status check on main in majodali/project-orchestrator-service.",
+      "decided": "2026-12-01",
+      "rationale": "The owner answered in the assistant session, 2026-12-01, and the session closed the decision on their words. The session recommended this option.",
       "standing": false,
       "source": null
     },
