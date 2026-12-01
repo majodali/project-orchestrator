@@ -116,7 +116,7 @@ Dependencies are in the state file, not in sibling order.
       - P2-N047 [done] Fired-session trial by hand
       - P2-N048 [done] The fire in the service
       - P2-N049 [done] The owner's setup recorded
-      - P2-N050 [executing] The old orchestrator parts retired
+      - P2-N050 [verifying] The old orchestrator parts retired
       - P2-N082 [done] Recovery of a node after an acknowledged fire report
       - P2-N083 [done] Reviewer entry for the service repository in the fire settings
       - P2-N086 [done] Repository field on node_add
@@ -137,9 +137,9 @@ Dependencies are in the state file, not in sibling order.
     - P2-N074 [done] Preview dispatch from the service
     - P2-N075 [done] Verification against a preview in the process pages
     - P2-N099 [done] Three faults of the first automatic preview dispatch
-  - P2-N071 [identified] The break down step on offer to a planner
+  - P2-N071 [planned] The break down offer and the planning step's repository — plan: plans/p2-n071-break-down-and-repository.md
   - P2-N077 [done] Readable long text on the view's node page
   - P2-N080 [planned] Report of a failed deploy after the service's own merge — plan: plans/p2-n080-deploy-report.md
-  - P2-N081 [identified] Bounded size of the service's answers
+  - P2-N081 [planned] Bounded size of the service's answers — plan: plans/p2-n081-bounded-answers.md
   - P2-N091 [done] Refusal to remove a node with done children
   - P2-N095 [done] Runbook's preview section brought level with the runs
