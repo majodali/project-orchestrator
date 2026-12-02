@@ -36,13 +36,13 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The marks for what needs the owner kept current without a reload (P5-N037) [majodali/project-orchestrator-service] [verifying]
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - Watches for the attached assistant and a triager for general events (P5-N033) [specified]
 
 ## In flight
 
 - A pull request's check state in the node panel (P5-N036) [majodali/project-orchestrator-service] [verifying] — T475
+- The marks for what needs the owner kept current without a reload (P5-N037) [majodali/project-orchestrator-service] [verifying] — T477
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [executing] — T476
 
 ## In progress, children carry the work

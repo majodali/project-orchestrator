@@ -15582,6 +15582,26 @@
       "pr": null,
       "summary": "Add decision replacement: decision_open accepts `replaces`, decision_close links replacedBy, standing exclusion, check invariant, and surfacing in plan_read/open_decisions/task_open/node page.",
       "notes": null
+    },
+    {
+      "id": "T477",
+      "node": "P5-N037",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuA9d1V2GSebdgYnRB",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T00:07:50Z",
+      "closed": null,
+      "base": "45e3857c41749d87eebde389a9b798f8037202ff",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework P5-N037: fix D222 quasi-flag patching when a descendant already carries the mark, and record bytes fetched before/after in the pull request, per the failed verification on PR #98.",
+      "notes": null
     }
   ],
   "decisions": [
