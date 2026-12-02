@@ -5546,7 +5546,10 @@
       "parent": "P2-N129",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T516: Criteria 1-9 and 10's build/tests/lint/format met on #102 (49fe594): 663 tests, lint, format green here, six CI checks green. Criterion 10's second half not met: majodali/project-orchestrator's pin is still 9336861 and docs/process/state-model.md names neither replaces nor replacedBy. The pin needs #102 deployed first; see asks."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -16674,7 +16677,7 @@
       "id": "T516",
       "node": "P2-N144",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuqZwfeDtkDwZwgm22",
@@ -16683,11 +16686,11 @@
         "out": null
       },
       "opened": "2026-12-02T05:59:56Z",
-      "closed": null,
+      "closed": "2026-12-02T06:05:55Z",
       "base": "7f7644fa35dbf380ec923a804a5e1ea01f7b3363",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N129, Replacement of a closed decision, against its outcome and criteria, after the rework for criterion 7 and criterion 10's pin and docs.",
+      "summary": "Criteria 1-9 and 10's build/tests/lint/format met on #102 (49fe594): 663 tests, lint, format green here, six CI checks green. Criterion 10's second half not met: majodali/project-orchestrator's pin is still 9336861 and docs/process/state-model.md names neither replaces nor replacedBy. The pin needs #102 deployed first; see asks.",
       "notes": null
     },
     {
@@ -22233,6 +22236,53 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T513 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D377",
+      "node": "P2-N144",
+      "question": "Criterion 10's pin half cannot be done by any session yet: the pin must move to a deployed commit carrying replaces/replacedBy, but majodali/project-orchestrator-service#102 is merged only when this verification closes `closed`. This is the deadlock D373 broke on the sibling node P5-N010 by the owner merging #89 by hand. How should P2-N129 proceed?",
+      "options": [
+        "The owner merges #102 by hand, as with #89 (D373); a further execute task on P2-N129 in majodali/project-orchestrator then moves the pin and adds docs/process/state-model.md's three lines, and verification runs again",
+        "Split criterion 10's second half into its own node under P2-N001, so P2-N129 verifies closed now, the service merges and deploys #102, and the new node carries the pin and the docs lines",
+        "Treat criterion 10's second half as no longer required for P2-N129 to verify closed (D373's third option, which was not chosen there)"
+      ],
+      "default": "The owner merges #102 by hand, as with #89 (D373); a further execute task on P2-N129 in majodali/project-orchestrator then moves the pin and adds docs/process/state-model.md's three lines, and verification runs again",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T516 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D378",
+      "node": "P2-N144",
+      "question": "P2-N129's `repository` is majodali/project-orchestrator-service, so the implementer scheduled in majodali/project-orchestrator is not offered the second execute task D372 assigns there, while the service repository's implementer cannot push the pin or the docs. This is the cause D368 found on P5-N010, where the owner cleared the node's repository. Should P2-N129's repository be cleared for its last task?",
+      "options": [
+        "Clear P2-N129's repository for its last task, as D368 did for P5-N010",
+        "Leave it set and dispatch the second execute task another way",
+        "Something else"
+      ],
+      "default": "Clear P2-N129's repository for its last task, as D368 did for P5-N010",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T516 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D379",
+      "node": "P2-N144",
+      "question": "Criterion 6 asks that the journal line name both identifiers. decision_open writes `decision_open D<new>: <question>, replacing D<old>`, which names both; decision_close writes `decision_close D<new>: <chosen>`, which names only the new decision, although the old one's replacedBy is set at that moment. I read the criterion as met on the open line. Should the close line also name the replaced decision?",
+      "options": [
+        "Leave it: the open's journal line already names both, and criterion 6 is met",
+        "Add the replaced identifier to decision_close's journal note, as a further task in majodali/project-orchestrator-service"
+      ],
+      "default": "Leave it: the open's journal line already names both, and criterion 6 is met",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T516 at close.",
       "standing": false,
       "source": null
     }
