@@ -40,12 +40,12 @@ Gated nodes:
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - The watch a session sets and the mailbox it wakes (P5-N043) [majodali/project-orchestrator-service] [executing]
 - The pages and prompts for a fired session (P2-N123) [verifying]
-- Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
 - A pull request's check state in the node panel (P5-N036) [majodali/project-orchestrator-service] [verifying] — T502
 - Verification of A fire's text without a commit (P2-N151) [majodali/project-orchestrator-service] [specified] — T504
+- Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [verifying] — T505
 
 ## In progress, children carry the work
 

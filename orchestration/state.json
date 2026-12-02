@@ -16390,6 +16390,26 @@
       "pr": null,
       "summary": "Verify P2-N145 \"A fire's text without a commit\" against its criteria and outcome, at the head of its pull request in majodali/project-orchestrator-service.",
       "notes": null
+    },
+    {
+      "id": "T505",
+      "node": "P2-N129",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mt2TF37pV16fypWXt9",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T03:13:06Z",
+      "closed": null,
+      "base": "eb0af836731da567b498d5f2976919eb7d10b04f",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework P2-N129: address criterion 7 (tool description must say dependents are uncomputed, name P3-N028) and investigate the two-open-proposals-replacing-one-decision wedge finding, on PR #102.",
+      "notes": null
     }
   ],
   "decisions": [
