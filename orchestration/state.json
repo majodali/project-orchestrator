@@ -16715,6 +16715,27 @@
       "pr": "majodali/project-orchestrator#153",
       "summary": "Criterion 6: service PR#89 (taken field) merged to project-orchestrator-service main at 1d71f5f, matching the deployed build (service_identity); bumped package.json's pin from 93368616 to 1d71f5f5, lockfile updated. Criteria 3 and 4 (from T508) re-verified on #153. npm test (251 passed), lint, format, check (0 violations, 3 pre-existing warnings), typecheck and typecheck:consumer all clean.",
       "notes": null
+    },
+    {
+      "id": "T518",
+      "node": "P5-N028",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsUBXMQcwfohjxMd9y",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T06:07:42Z",
+      "closed": null,
+      "base": "084fcb2680a7f54ce3b386697aaa8b72ae2f1fbf",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N010, the way a task was taken on its record, against its criteria in docs/plans/p5-n005-attached-assistant.md, at the head of every pull request the node's tasks carry.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
