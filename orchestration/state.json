@@ -1024,10 +1024,7 @@
       "parent": "P5-N010",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T434: Criteria 1, 2, 5 met at #89 head 226eba2; build, lint, format, 547 tests reproduced, five checks green. Criterion 3 not met: task-cost.ts still measures every task from 2026-11-16, names no taken. Criterion 4 not met: no cost-window test. Criterion 6 not met: pin still e6138bb, which lacks taken. All three need D312's task in majodali/project-orchestrator (T408's precedent)."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -16700,7 +16697,7 @@
       "id": "T517",
       "node": "P5-N010",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": "claude-sonnet-5",
       "session": "session_015Vm2Mt95M1MewkVZDSaJn8",
@@ -16709,11 +16706,11 @@
         "out": null
       },
       "opened": "2026-12-02T06:00:03Z",
-      "closed": null,
+      "closed": "2026-12-02T06:06:55Z",
       "base": "e4d5546b5fa4430ce3e4227b2e1a9e525d24f137",
-      "ref": null,
-      "pr": null,
-      "summary": "Finish C5 criterion 6 (pin bump to the merged majodali/project-orchestrator-service#89 commit) now that the service PR is merged (D373); re-verify criteria 3 and 4 already done on PR#153.",
+      "ref": "ef849bff99a10d1ab5c90180a5d65c25cb340686",
+      "pr": "majodali/project-orchestrator#153",
+      "summary": "Criterion 6: service PR#89 (taken field) merged to project-orchestrator-service main at 1d71f5f, matching the deployed build (service_identity); bumped package.json's pin from 93368616 to 1d71f5f5, lockfile updated. Criteria 3 and 4 (from T508) re-verified on #153. npm test (251 passed), lint, format, check (0 violations, 3 pre-existing warnings), typecheck and typecheck:consumer all clean.",
       "notes": null
     }
   ],
