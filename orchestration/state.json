@@ -16584,6 +16584,26 @@
       "pr": null,
       "summary": "Criteria 15-20 met at head 2c57559. Spec is 300 lines; M9 reproduces exactly at T511's close (18 fires, 17 matched, 1 labelled, 0 none); my re-run at verification gives 19/18/1/0. Pin 9336861 is #92's merge commit. check, typecheck, 248 tests, lint, format, render (no diff), sync_agents all pass; CI green.",
       "notes": null
+    },
+    {
+      "id": "T513",
+      "node": "P2-N152",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuRf2U74rYE2wLVkqk",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T05:30:02Z",
+      "closed": null,
+      "base": "57702b729324f36cd294e16d0b383ce7ce3494ce",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N113, \"The node a fired session is offered\", against its criteria and outcome.",
+      "notes": null
     }
   ],
   "decisions": [
