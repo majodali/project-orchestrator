@@ -5514,7 +5514,10 @@
       "parent": "P2-N129",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T500: Criterion 7 not met: no tool description says the old decision's dependents are uncomputed, or names P3-N028. Criterion 10's second half outstanding: the pin and docs/process/state-model.md are in majodali/project-orchestrator, which this node's repository cannot push to. Criteria 1-6, 8, 9 and 10's build/tests/lint/format met. Finding: two open proposals replacing one decision wedge the second's close."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -16283,7 +16286,7 @@
       "id": "T500",
       "node": "P2-N144",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtFZ38Ud6DZ4t565L4",
@@ -16292,11 +16295,11 @@
         "out": null
       },
       "opened": "2026-12-02T03:03:48Z",
-      "closed": null,
+      "closed": "2026-12-02T03:11:56Z",
       "base": "ec5be85e342d0f8925770919d342e0fb578b7630",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N129, Replacement of a closed decision, against its outcome and criteria: check every criterion against the pull request's head, its checks and branch, and close with the verdict.",
+      "summary": "Criterion 7 not met: no tool description says the old decision's dependents are uncomputed, or names P3-N028. Criterion 10's second half outstanding: the pin and docs/process/state-model.md are in majodali/project-orchestrator, which this node's repository cannot push to. Criteria 1-6, 8, 9 and 10's build/tests/lint/format met. Finding: two open proposals replacing one decision wedge the second's close.",
       "notes": null
     },
     {
@@ -21806,6 +21809,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T503 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D372",
+      "node": "P2-N144",
+      "question": "P2-N129's criterion 7 is a one-line fix in majodali/project-orchestrator-service, but criterion 10's second half (the package.json pin and the two fields in docs/process/state-model.md) is in majodali/project-orchestrator, which a session claiming this node cannot push to — the same wall P5-N010's T440 and T501 hit, and D368's open question. How should the remaining work be carried?",
+      "options": [
+        "Two execute tasks on this node: the rework for criterion 7 in majodali/project-orchestrator-service, then a second in majodali/project-orchestrator for criterion 10's pin and docs, as D312 and D323 set for P5-N010",
+        "A separate node for criterion 10's pin and docs, raised now, leaving P2-N129's rework to the service repository alone",
+        "The owner hand-carries the pin bump and the state-model.md lines (RU-002)"
+      ],
+      "default": "Two execute tasks on this node: the rework for criterion 7 in majodali/project-orchestrator-service, then a second in majodali/project-orchestrator for criterion 10's pin and docs, as D312 and D323 set for P5-N010",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T500 at close.",
       "standing": false,
       "source": null
     }
