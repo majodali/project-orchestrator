@@ -21333,9 +21333,11 @@
         "Keep both"
       ],
       "default": "Delete the task and remove the secret: an unused fire token for a task bound to a session nobody watches is a credential with no purpose, and the design that needed it is gone",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T484 at close.",
+      "chosen": "Delete the task and remove the secret",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer. The test task was deleted by the session on 2026-12-02 at the owner's word; removing the secret from Secrets Manager is the owner's action.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Resolve it again; 2 and 3 as recommended.",
       "standing": false,
       "source": null
     },
