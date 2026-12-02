@@ -16545,6 +16545,26 @@
       "pr": "majodali/project-orchestrator#151",
       "summary": "Trimmed docs/specs/p2-n113-fired-session-node.md from 305 to 300 lines (tightened References and \"does not cover\" wrapping, no content cut) and refreshed M9: 18 fired-session lines in the window since C1's deployment, 17 matched, 1 labelled, 0 none. Build/test/lint/format/check/render(no diff) pass; CI green; PR #151 clean.",
       "notes": null
+    },
+    {
+      "id": "T512",
+      "node": "P2-N150",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MurG8M9XsMpFxve48M",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T05:23:48Z",
+      "closed": null,
+      "base": "2ece611c8b412f1df93b459216c3ccf7df27f140",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N123 (the pages and prompts for a fired session) against its criteria: re-check the 300-line bound on docs/specs/p2-n113-fired-session-node.md and the M9 measurement that blocked T509, plus criteria 15-19.",
+      "notes": null
     }
   ],
   "decisions": [
