@@ -5716,10 +5716,7 @@
       "parent": "P2-N129",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T516: Criteria 1-9 and 10's build/tests/lint/format met on #102 (49fe594): 663 tests, lint, format green here, six CI checks green. Criterion 10's second half not met: majodali/project-orchestrator's pin is still 9336861 and docs/process/state-model.md names neither replaces nor replacedBy. The pin needs #102 deployed first; see asks."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -17567,7 +17564,7 @@
       "id": "T543",
       "node": "P2-N129",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": "claude-sonnet-5",
       "session": "session_015Vm2MtzDL174G2qZeQ2tJF",
@@ -17576,11 +17573,11 @@
         "out": null
       },
       "opened": "2026-12-02T23:32:58Z",
-      "closed": null,
+      "closed": "2026-12-02T23:39:24Z",
       "base": "c699e2b546717e64243d020939457d967170681c",
-      "ref": null,
-      "pr": null,
-      "summary": "Bump this repository's pin to the deployed commit that carries replaces/replacedBy (service #102, live), and add the two fields to docs/process/state-model.md.",
+      "ref": "94339a175b7dc4fe72cbd973bd9c0ec763d25660",
+      "pr": "majodali/project-orchestrator#155",
+      "summary": "Deployed service commit confirmed (service_identity: aaf28efe, which has #102's merge 264c0f0 as ancestor). Bumped package.json/package-lock.json's pin to it; added replaces/replacedBy to docs/process/state-model.md in 3 lines. check (0 violations), 261 tests, lint, format, render (no diff) all green; CI green on PR #155.",
       "notes": null,
       "taken": "service"
     }
