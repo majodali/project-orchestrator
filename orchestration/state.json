@@ -21812,9 +21812,11 @@
         "Something else"
       ],
       "default": "Have the scheduled implementer in majodali/project-orchestrator call task_next unfiltered (or otherwise widen its candidate search) so it reaches this node per D323",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T501 at close.",
+      "chosen": "Neither as written: the node's repository is cleared for its last task, whose work is in majodali/project-orchestrator, so that repository's implementer is fired for it and finds it. The service-repository part of the node is done and merged.",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3. Clear it",
       "standing": false,
       "source": null
     },
