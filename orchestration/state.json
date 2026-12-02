@@ -15854,6 +15854,26 @@
       "pr": "majodali/project-orchestrator-service#100",
       "summary": "Fixed PR #100's rework failure: merged origin/main (P2-N133's journal rotation) in; routes.ts's failedWatchesOf now reads the current+previous month journal files via journalPathFor/previousMonth instead of the removed JOURNAL_PATH. Updated two tests' fixtures/counts accordingly. Build, 622 tests, lint, format all green; CI green at 739ef54.",
       "notes": null
+    },
+    {
+      "id": "T487",
+      "node": "P2-N143",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtjUJdsAdd3SJsKx5p",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T01:50:57Z",
+      "closed": null,
+      "base": "3ced3af58061e13364e782a40815f836b286a051",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N119, The failed merge in the view, against its seven criteria at the rework head, including the merge-with-main build that failed in T481.",
+      "notes": null
     }
   ],
   "decisions": [
