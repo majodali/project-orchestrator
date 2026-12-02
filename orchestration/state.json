@@ -20643,9 +20643,11 @@
         "C: leave the brief wording as it is; reviewers verify at the pull request head regardless"
       ],
       "default": "A: record the recurrence against D342; no new node - the verification was unaffected, because the reviewer verifies at the pull request's head.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T470 at close.",
+      "chosen": "A: record the recurrence against D342; no new node",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 and 2 as recommended; PR#92 is asking to resolve conflicts, can you do that?",
       "standing": false,
       "source": null
     },
