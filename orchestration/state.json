@@ -22120,9 +22120,11 @@
         "The owner hand-carries the pin bump and the state-model.md lines (RU-002)"
       ],
       "default": "Two execute tasks on this node: the rework for criterion 7 in majodali/project-orchestrator-service, then a second in majodali/project-orchestrator for criterion 10's pin and docs, as D312 and D323 set for P5-N010",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T500 at close.",
+      "chosen": "Two execute tasks on this node: the rework for criterion 7 in majodali/project-orchestrator-service, then a second in majodali/project-orchestrator for criterion 10's pin and docs, as D312 and D323 set for P5-N010",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02; the session recommended the default. The attached assistant clears the node's repository for the second task once the first has merged, as on P5-N010.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "#89 merged. Handle D372 as recommended.",
       "standing": false,
       "source": null
     },
