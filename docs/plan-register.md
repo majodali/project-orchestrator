@@ -193,4 +193,4 @@ Dependencies are in the state file, not in sibling order.
     - P2-N128 [specified] The reviewer's page and the process pages on a reading — plan: plans/p2-n116-preview-read-by-service.md · spec: specs/p2-n116-preview-read-by-service.md
   - P2-N129 [verifying] [blocked: T519: Nothing new to execute in this repository: criteria 1-9 and 10's first half already merged-ready on PR #102 (49fe594), verified green by T516. Criterion 10's second half (the pin bump and docs/process/state-model.md, in majodali/project-orchestrator) is already blocked by D377 and D378 on P2-N144 (the deploy-before-merge deadlock), both open and unanswered. No code changed.] Replacement of a closed decision
   - P2-N146 [done] A superseded pull request left out of a node's merge
-  - P2-N156 [specified] The service repository's copy of the cost script brought level, with a check
+  - P2-N156 [executing] The service repository's copy of the cost script brought level, with a check
