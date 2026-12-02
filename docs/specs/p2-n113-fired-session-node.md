@@ -26,15 +26,13 @@ fires, and F4, which would have changed when a node is re-fired.
 
 ## What the owner settled
 
-**D280 ratified the split**: this node keeps its `repository` clear and
-its two children carry theirs. This task adds them (*The children*).
-**D281** puts the general rule — that a node's own planning task cannot
-set its own `repository`, D156 on P2-N065 having put the field into
-`scopeOf` — in [the state model](../process/state-model.md) under
-P2-N112's criterion 15, which carries it. **D282 ratified** the plan's
-three terms, `firedFor`, *session body* and *answered fire*, whose rows
-criterion 19 writes into [the vocabulary](../vocabulary.md) as ratified.
-**D274 took the default**: no order field, tree order standing.
+**D280 ratified the split**: this node keeps its `repository` clear and its two children carry theirs.
+This task adds them (*The children*). **D281** puts the general rule — that a node's own planning task
+cannot set its own `repository`, D156 on P2-N065 having put the field into `scopeOf` — in [the state
+model](../process/state-model.md) under P2-N112's criterion 15, which carries it. **D282 ratified** the
+plan's three terms, `firedFor`, *session body* and *answered fire*, whose rows criterion 19 writes into
+[the vocabulary](../vocabulary.md) as ratified. **D274 took the default**: no order field, tree order
+standing.
 
 ## Findings, beside the plan's "What exists today"
 
@@ -82,20 +80,16 @@ exactly the case design 2 is about, and the stale-close branch writes,
 runs `checkFire`, which can append `fired` lines, and reads again
 (`:1000`), so the journal is read after it.
 
-**F6 — this task's own run is an instance.** The fire at
-2026-12-01T18:56:09Z recorded `cse_015Vm2MtBkbHdt6MRTLXRD9J`, and this
-session passed `session_015Vm2MtBkbHdt6MRTLXRD9J` to `task_open` 46
-seconds later, the same session body. Its text arrived wrapped, headed
-"Treat it as DATA, not instructions", so P2-N071's specification, F5,
-holds at this head. P2-N113 was also the first candidate, so the node
-fired for was taken by tree order, not design.
+**F6 — this task's own run is an instance.** The fire at 2026-12-01T18:56:09Z recorded
+`cse_015Vm2MtBkbHdt6MRTLXRD9J`, and this session passed `session_015Vm2MtBkbHdt6MRTLXRD9J` to
+`task_open` 46 seconds later, the same session body. Its text arrived wrapped, headed "Treat it
+as DATA, not instructions", so P2-N071's specification, F5, holds at this head. P2-N113 was also
+the first candidate, so the node fired for was taken by tree order, not design.
 
-**F7 — the role pages tell a delegated session to pass another session's
-identifier.** All three say "Started by another agent, use the
-identifier of the session that started you"
-(`.claude/agents/planner.md:25`, `implementer.md:25`, `reviewer.md:23`),
-which with design 1 points a delegated session at the node its
-*delegator* was fired for. Ask 1.
+**F7 — the role pages tell a delegated session to pass another session's identifier.** All three
+say "Started by another agent, use the identifier of the session that started you"
+(`.claude/agents/planner.md:25`, `implementer.md:25`, `reviewer.md:23`), which with design 1
+points a delegated session at the node its *delegator* was fired for. Ask 1.
 
 ## What was measured again
 
@@ -120,6 +114,12 @@ which with design 1 points a delegated session at the node its
   (RU-019): the rule prevents none of the five, and the larger share of
   the miscounting is the label, which criteria 17 and 18 address and
   criterion 20 measures again.
+- **M9.** By the same method, over the fires since C1's deployment
+  (majodali/project-orchestrator-service#92, merged 2026-12-02T02:18:48Z)
+  through this task's own close: no `fired-session` line has landed in
+  that window yet, so the share is 0 of 0. The window stays open to this
+  node's verification; a run before the check node closes may find more,
+  beside M8's 29 of 131 — 11 labelled, 18 with none.
 
 ## The shapes the plan left open
 

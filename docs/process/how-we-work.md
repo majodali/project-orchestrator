@@ -23,7 +23,11 @@ a stage, the nodes it waits for, and the documents that plan it. The
 Work on a node goes through a task, whoever asked for it.
 
 1. **Find.** `task_next` with your role answers the first node that
-   offers a step. `plan_read` shows a node you were pointed at.
+   offers a step. `plan_read` shows a node you were pointed at. A
+   session the service fired is answered that node first, as
+   `firedFor`, while it is on offer; otherwise it takes the answer's
+   `next` and names in its report the node it was fired for and the
+   `detail` given (P2-N113).
 2. **Claim.** `task_open` claims the node for one step before any
    work. It answers the node, its documents, the decisions on it and
    above it, and the standing decisions, which bind every task. If it

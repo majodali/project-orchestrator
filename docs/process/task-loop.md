@@ -73,27 +73,27 @@ done, and a check node has a parent.
 
 ### `task_next(role?)`
 
-1. Closes every open task older than the time limit, 24 hours, as
-   `stale`, with a summary saying so, in one commit, before answering.
-2. Walks the nodes in tree order and answers the first that offers a
-   step, for the role when one is given. A node offers no step when it
-   is `done` or `parked`, carries a hold, waits for approval, has an
-   open task, has an open decision, has a dependency not done, its
-   own or an ancestor's, or stands below a node that is parked or
-   held: a hold or a park pauses everything below it (owner,
-   2026-11-11), and such a node's class is `paused`.
-3. Answers the node in full: step, role, outcome, documents, the
-   ancestors' titles, and the candidates. The rest is the claim's
-   envelope, bounded: the most recent tasks and a count of the rest,
-   the ancestors' decisions leaned, and every standing decision
-   compact, never dropped by identifier. Over budget it reduces
-   further — tasks, then decisions, then the standing block's text,
-   then the standing block itself — and `shortened` names each part
-   cut and where to read it in full: `plan_read` on the node.
-4. Given a `repository`, answers only a candidate whose step's
-   repository is it: the coordinating repository for `plan`,
-   `specify` and `break down`, the node's own for `execute` and
-   `verify` (P2-N071).
+1. Closes every open task older than the time limit, 24 hours, as `stale`, with a summary
+   saying so, in one commit, before answering.
+2. Walks the nodes in tree order and answers the first that offers a step, for the role when
+   one is given. A node offers no step when it is `done` or `parked`, carries a hold, waits for
+   approval, has an open task, has an open decision, has a dependency not done, its own or an
+   ancestor's, or stands below a node that is parked or held: a hold or a park pauses
+   everything below it (owner, 2026-11-11), and such a node's class is `paused`.
+3. Answers the node in full: step, role, outcome, documents, the ancestors' titles, and the
+   candidates. The rest is the claim's envelope, bounded: the most recent tasks and a count of
+   the rest, the ancestors' decisions leaned, and every standing decision compact, never
+   dropped by identifier. Over budget it reduces further — tasks, then decisions, then the
+   standing block's text, then the standing block itself — and `shortened` names each part cut
+   and where to read it in full: `plan_read` on the node.
+4. Given a `repository`, answers only a candidate whose step's repository is it: the
+   coordinating repository for `plan`, `specify` and `break down`, the node's own for `execute`
+   and `verify` (P2-N071).
+5. When the caller's `session` has a session body matching a `fired-session` line less than six
+   hours old, the answer carries `firedFor`: `node`, `step`, `firedAt` and `status`. `offered`
+   promotes that node and step to `next` and first in `candidates`; `claimed` and `not-offered`
+   carry a `detail` sentence. The match reads the journal and the caller's own `session`, never
+   the fire's text (P2-N113).
 
 A stale close keeps the task's summary; the journal says why it
 closed.

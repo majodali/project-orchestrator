@@ -20,12 +20,17 @@ would take and asks first. The orchestrator role is the exception,
 kept as the owner's fallback (docs/process/how-we-work.md, The
 roles): a session it starts still claims by its brief, as before.
 
-**The loop.** Pass `session`, your session's own name or identifier,
-on every call that takes it. Started by another agent, use the
-identifier of the session that started you.
+**The loop.** Pass your own session identifier as `session` on every
+call that takes it — never a label and never another session's: the
+match `firedFor` rests on it. Started by another agent, name that
+session in your task summary instead, rather than passing its
+identifier.
 
 1. Find the check node: `task_next` with role `reviewer`, or
-   `plan_read` with the node you were pointed at.
+   `plan_read` with the node you were pointed at. When the answer's
+   `firedFor` carries status `offered`, take that node and step.
+   Otherwise take the first candidate, and say in your report which
+   node was fired for and the `detail` the answer gave.
 2. Claim it with `task_open`, step `verify`, on the check node,
    before any work. The answer carries the node, its documents, the
    decisions on it and above it, and the standing decisions. All of
