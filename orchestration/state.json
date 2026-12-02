@@ -16321,7 +16321,7 @@
       "id": "T503",
       "node": "P5-N043",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mqvp72L4jqK3BfB5vP",
@@ -16330,11 +16330,11 @@
         "out": null
       },
       "opened": "2026-12-02T03:07:53Z",
-      "closed": null,
+      "closed": "2026-12-02T03:08:48Z",
       "base": "1e229e9d0dfa77f49122e8d107b5deb606dcc7c4",
       "ref": null,
       "pr": null,
-      "summary": "Build the watch tools, mailbox registration, condition evaluation, journal records and view list for P5-N043, after criterion 1's pre-code evidence.",
+      "summary": "Wrote no code: criterion 1 gates P5-N043 on pre-code evidence that a GitHub-App comment on the mailbox PR is relayed to its subscribing session. Gathering it needs a one-off probe posting as the App (private key in Secrets Manager; target repo outside this session's GitHub scope) or the owner's hand. Asking which path to take.",
       "notes": null
     }
   ],
@@ -21742,6 +21742,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T496 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D371",
+      "node": "P5-N043",
+      "question": "Criterion 1 of P5-N043's specification (docs/specs/p5-n033-watches-and-triager.md, criterion 1) requires, before any code, evidence that a comment posted by the service's own GitHub App on the mailbox pull request (majodali/project-orchestrator#149) is relayed to the subscribing session. Producing it needs either a one-off probe that posts as the App — whose private key sits in AWS Secrets Manager, and whose target repository is outside this scheduled session's GitHub scope, which is restricted to majodali/project-orchestrator-service — or the owner's own hand, from an attached session already subscribed to the mailbox, watching for the relay. This session did neither: using raw AWS credentials to post into a repository outside its granted scope would bypass a boundary the environment set on purpose, and verifying a relay needs a live interactive session, not a one-shot scheduled one. How should this evidence be gathered?",
+      "options": [
+        "The owner performs the probe by hand, from an attached assistant session already subscribed to the mailbox PR, and records what happened on the node's note",
+        "The owner grants a session the cross-repo scope and explicit authorization to pull the GitHub App's private key from Secrets Manager and run the one-off probe, with an attached session confirming the relay",
+        "Treat criterion 1 as already closed by the mailbox test recorded in the plan's note and proceed straight to the proven fallback (a finished check on the mailbox) without testing the App-authored comment path"
+      ],
+      "default": "The owner performs the probe by hand, from an attached assistant session already subscribed to the mailbox PR, and records what happened on the node's note",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T503 at close.",
       "standing": false,
       "source": null
     }
