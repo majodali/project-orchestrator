@@ -17101,6 +17101,27 @@
       "summary": "All five criteria met. vendor_cost_hook.ts --check from project-orchestrator@0567b6a5 reports PR #109's copy in sync; the new test fails at drift commit 900aef0 and passes at head 13057059; only three files touched, no existing one; six CI checks and local build, test, lint and format pass. Branch t528-p2-n156-vendor-cost-check is new.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T530",
+      "node": "P5-N045",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mtg9dSujt9A9DbgrQj",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T20:17:08Z",
+      "closed": null,
+      "base": "50d34956aa49a580a45cb9b046976be27154c753",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N043, the watch a session sets and the mailbox it wakes, against its outcome and specification criteria, re-checking the three criteria T520 found unmet.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
