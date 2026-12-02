@@ -16144,6 +16144,26 @@
       "pr": null,
       "summary": "Break down P5-N033 into children at the depth the specification carries: the watch tier first, then the triager, entered identified with their outcomes, order and repositories.",
       "notes": null
+    },
+    {
+      "id": "T497",
+      "node": "P2-N149",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrP7Q8gTFPgp3bKaK5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T03:02:14Z",
+      "closed": null,
+      "base": "3505afc36ea3cac7920ce9521b666f3e80ff6877",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N080, Report of a failed deploy after the service's own merge, against its criteria and outcome, under D363 (reading A now, injected demonstration deferred to a new node).",
+      "notes": null
     }
   ],
   "decisions": [
