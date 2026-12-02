@@ -22400,9 +22400,11 @@
         "Treat criterion 10's second half as no longer required for P2-N129 to verify closed (D373's third option, which was not chosen there)"
       ],
       "default": "The owner merges #102 by hand, as with #89 (D373); a further execute task on P2-N129 in majodali/project-orchestrator then moves the pin and adds docs/process/state-model.md's three lines, and verification runs again",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T516 at close.",
+      "chosen": "The owner merges #102 by hand, as with #89 (D373); a further execute task on P2-N129 in majodali/project-orchestrator then moves the pin and adds docs/process/state-model.md's three lines, and verification runs again",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended the default. Done: the owner merged #102 and told the assistant session so.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. #102 merged. Clear it.",
       "standing": false,
       "source": null
     },
