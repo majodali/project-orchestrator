@@ -173,9 +173,9 @@ Dependencies are in the state file, not in sibling order.
       - P2-N145 [specified] A fire's text without a commit
     - P2-N130 [done] This repository's type check passing after the pin move
   - P2-N077 [done] Readable long text on the view's node page
-  - P2-N080 [broken-down] Report of a failed deploy after the service's own merge — plan: plans/p2-n080-deploy-report.md · spec: specs/p2-n080-deploy-report.md
+  - P2-N080 [verifying] Report of a failed deploy after the service's own merge — plan: plans/p2-n080-deploy-report.md · spec: specs/p2-n080-deploy-report.md
     - P2-N118 [done] The merge watch and the report
-    - P2-N119 [verifying] The failed merge in the view
+    - P2-N119 [done] The failed merge in the view
     - P2-N120 [done] The rule for a failed check after a merge
   - P2-N081 [done] Bounded size of the service's answers — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
     - P2-N103 [done] The node index and the answer budgets — plan: plans/p2-n081-bounded-answers.md · spec: specs/p2-n081-bounded-answers.md
