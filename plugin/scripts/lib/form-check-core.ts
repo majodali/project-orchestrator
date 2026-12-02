@@ -320,6 +320,18 @@ function parseCostLog(costLogPath: string, find: FindFn): string[] {
 
 // ---- Journal ---------------------------------------------------------------
 
+// This checker reads only the frozen orchestration/journal.jsonl, not
+// the monthly orchestration/journal/YYYY-MM.jsonl files P2-N133 adds
+// (P2-N141): it is a behaviour-pinned port of the retired Python tool
+// (P1-N009 decision 6, "reproduces the Python's 25 find(...) call
+// sites' findings, not a redesign of them"), no longer a CI check
+// since 2026-11-11 (CLAUDE.md), and the registers it cross-checks the
+// journal against (the Cost log, the Ruling register) are themselves
+// archived over this tree. Widening its journal source would change
+// what a frozen, by-hand tool finds over documents it already reports
+// as missing; every call here and in runFormCheck below (including
+// the `hasJournal` existsSync check passed to checkDefinitions) keeps
+// the single frozen path on purpose.
 function parseJournal(journalPath: string, find: FindFn): JournalEvent[] {
   const events: JournalEvent[] = [];
   if (!existsSync(journalPath)) return events;
@@ -366,6 +378,9 @@ function crossChecks(
   root: string,
   find: FindFn,
 ): void {
+  // The frozen path only, named at the "---- Journal ----" comment
+  // above (P2-N141): a finding here cites that file, never a monthly
+  // one.
   const journalPath = path.join(root, "orchestration", "journal.jsonl");
   const costPath = path.join(root, "docs", "cost-log.md");
   const registerPath = path.join(root, "docs", "plan-register.md");

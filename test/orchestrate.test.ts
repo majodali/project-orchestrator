@@ -28,6 +28,7 @@ import {
   parseState,
   parseTitle,
 } from "../plugin/scripts/lib/orchestrate.ts";
+import { isServiceOwnedPath } from "../plugin/scripts/lib/service-owned-paths.ts";
 
 /**
  * The decision script of the orchestrator session (P2-N030): criteria
@@ -1240,6 +1241,11 @@ describe("orchestration/orchestrator.json (criterion 5)", () => {
   });
 
   it("is not among the files CI lets only the service write", () => {
+    // The path rule moved from a literal list in this workflow's
+    // "git diff --name-only" line to one place, the service's own
+    // allowlist (P2-N141, ./lib/service-owned-paths.ts) — so this
+    // checks the guard's actual behaviour there, not the workflow's
+    // text.
     const workflow = readFileSync(
       path.join(ROOT, ".github/workflows/checks.yml"),
       "utf8",
@@ -1248,8 +1254,9 @@ describe("orchestration/orchestrator.json (criterion 5)", () => {
       .split("\n")
       .filter((l) => l.includes("git diff --name-only"));
     expect(guard).toHaveLength(1);
-    expect(guard[0]).toContain("orchestration/state.json");
-    expect(guard[0]).not.toContain("orchestrator.json");
+    expect(guard[0]).toContain("check_service_owned_files.ts");
+    expect(isServiceOwnedPath("orchestration/state.json")).toBe(true);
+    expect(isServiceOwnedPath("orchestration/orchestrator.json")).toBe(false);
   });
 });
 
