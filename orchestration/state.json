@@ -16291,9 +16291,12 @@
       "model": "claude-opus-5",
       "session": "session_015Vm2MtFZ38Ud6DZ4t565L4",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 58,
+        "out": 29777,
+        "cacheRead": 2629823,
+        "cacheWrite": 95866
       },
+      "costSource": "transcript",
       "opened": "2026-12-02T03:03:48Z",
       "closed": "2026-12-02T03:11:56Z",
       "base": "ec5be85e342d0f8925770919d342e0fb578b7630",
