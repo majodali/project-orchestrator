@@ -34,10 +34,11 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The way a task was taken on its record (P5-N010) [verifying]
+None.
 
 ## In flight
 
+- The way a task was taken on its record (P5-N010) [verifying] — T521
 - Verification of The watch a session sets and the mailbox it wakes (P5-N045) [majodali/project-orchestrator-service] [specified] — T520
 
 ## In progress, children carry the work

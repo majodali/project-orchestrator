@@ -16812,6 +16812,27 @@
       "summary": "Verify P5-N043, \"The watch a session sets and the mailbox it wakes\", against its criteria and outcome in docs/specs/p5-n033-watches-and-triager.md; report the verdict, fixing nothing.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T521",
+      "node": "P5-N010",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2Mue6dcJtoDuNVet7ev",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T06:16:49Z",
+      "closed": null,
+      "base": "d2c099215b4316b9615ba25f02b06377960583ae",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework after failed verification T518: record criterion 5's real post-deploy share/medians over tasks carrying `taken`, and fix the RU-012 drift finding in project-orchestrator-service's vendored task-cost.ts window.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
