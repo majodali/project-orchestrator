@@ -20737,9 +20737,11 @@
         "C: the owner disposes of #99 on GitHub so it merges. Not recommended: #99's head 5b669d94 conflicts with main in test/browserChecksWorkflow.test.ts and would undo P5-N039's folder-derived version (#97)."
       ],
       "default": "A, with B if the owner wants P5-N036 done today: A fixes the pattern for every future rework that cannot reuse its branch, B clears this one node.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T478 at close.",
+      "chosen": "A alone: a new node in majodali/project-orchestrator-service so the merge set skips a closed, unmerged pull request that a later execute task on the same node superseded. Not B: the owner does not edit orchestration/state.json by hand. P5-N036 waits for that node.",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The answer is the session's recommendation, which the owner accepted, and differs from the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 and 2 as recommended; PR#92 is asking to resolve conflicts, can you do that?",
       "standing": false,
       "source": null
     },
