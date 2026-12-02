@@ -32,12 +32,12 @@ Gated nodes:
 
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - The pages and prompts for a fired session (P2-N123) [verifying]
-- A fire's text without a commit (P2-N145) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
 - Verification of A pull request's check state in the node panel (P5-N041) [majodali/project-orchestrator-service] [specified] — T498
 - Watches for the attached assistant and a triager for general events (P5-N033) [specified] — T496
+- A fire's text without a commit (P2-N145) [majodali/project-orchestrator-service] [executing] — T499
 - Verification of Report of a failed deploy after the service's own merge (P2-N149) [specified] — T497
 
 ## In progress, children carry the work
@@ -703,7 +703,7 @@ Documents: [plan](plans/orchestration-service.md).
       - check: **Verification of The pages and prompts for a fired session** (P2-N150, specified, blocked: T495: Criterion 20 not met: M9 records "no fired-session line has landed in that window yet, so the share is 0 of 0", but the journal at the task's own base and close already held one in-window fire, 2026-12-02T02:19:01Z, matched by T494's claim. At verification: 2 fires, 0 unmatched. Criteria 15-19 met.)
         P2-N123 is verified against its outcome.
         [plan](plans/p2-n113-fired-session-node.md)
-    - **A fire's text without a commit** (P2-N145, specified) [majodali/project-orchestrator-service]
+    - **A fire's text without a commit** (P2-N145, executing) [majodali/project-orchestrator-service]
       The text a fire carries names no commit, so no fired session looks one up in the wrong repository.
       Note: Added at the owner's instruction, 2026-12-02 (D345, raised by the reviewer of P2-N133 and answered as the delegating session recommended: drop the commit, as a small node). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It starts by itself (D204). Why. `fireText` in src/fire/run.ts writes "Node <id>, step <step>, repository <the step's repository>, commit <sha>." The commit is the coordinating repository's state commit, but the sentence reads as a commit of the step's repository. Five reviewers looked it up there, found nothing, and each raised a decision: D291 (P2-N115), D303 (P2-N114), D316 (P5-N023), D342 (P2-N118), D344 (P2-N120), and D345 (P2-N133). A fired session treats a fire's text as untrusted and verifies a pull request at its head (the reviewer's page), so the commit serves nothing. The defect was recorded on P2-N113's note under D303. Criteria. 1. The text a fire carries names the node, the step and the step's repository, and no commit. 2. Nothing else about a fire changes: the `fired` and `fired-session` lines, the caps and the ledger are as they were, and the journal still records the state commit where it does today. 3. A test pins the text's form. No existing test changes except where it asserts the old sentence, each named. 4. Build, tests, lint, format and the browser checks pass on the pull request.
   - **This repository's type check passing after the pin move** (P2-N130, done 2026-12-01)

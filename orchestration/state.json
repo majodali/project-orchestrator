@@ -4809,7 +4809,7 @@
       "kind": "work",
       "title": "A fire's text without a commit",
       "outcome": "The text a fire carries names no commit, so no fired session looks one up in the wrong repository.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N113",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -16183,6 +16183,26 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P5-N036 against its six criteria at majodali/project-orchestrator-service#101, re-running after D357 records P2-N146 as done and deployed.",
+      "notes": null
+    },
+    {
+      "id": "T499",
+      "node": "P2-N145",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mu6myPZNe5hjsKDwZb",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T03:03:27Z",
+      "closed": null,
+      "base": "65ce4ba08c42bb0e3600b5132c3fc15fe14faeb0",
+      "ref": null,
+      "pr": null,
+      "summary": "Fix fireText so a fire's text names the node, step and the step's repository, and drops the commit sha, per P2-N145.",
       "notes": null
     }
   ],
