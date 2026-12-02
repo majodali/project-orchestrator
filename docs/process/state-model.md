@@ -108,8 +108,8 @@ Field rules:
 - `highWater` maps an identifier prefix (`P2`, `T`, `D`) to the
   highest number removed under it. Absent until something is removed.
 - A decision with `standing: true` is a precedent (today's ruling). A
-  closed decision is never edited; a new decision supersedes it and
-  names it in `rationale`.
+  closed decision is never edited; closing one with `replaces` sets
+  the named decision's `replacedBy` to it, and drops it from standing.
 - Resources, verification evidence and multi-project state are later
   schema versions, added when the view or the loop needs them.
 
