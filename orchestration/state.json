@@ -15779,7 +15779,7 @@
       "id": "T483",
       "node": "P5-N041",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mr1LiCyL7VPW91Ru8t",
@@ -15788,11 +15788,11 @@
         "out": null
       },
       "opened": "2026-12-02T01:38:50Z",
-      "closed": null,
+      "closed": "2026-12-02T01:42:52Z",
       "base": "7c374d9c6f5e15fbdfb0179c52ce7517c1d430ff",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N036 (a pull request's check state in the node panel) against its criteria at the head of its pull request, after D348 and D349 were answered.",
+      "ref": "cfaf4daddbc12f78b52644517a11cce90d4c254f",
+      "pr": "majodali/project-orchestrator-service#101",
+      "summary": "All six criteria met at #101's head cfaf4dad; no rework is needed. The close as closed is refused: #99, closed without merging, is still in P5-N036's merge set, and P2-N146, the node D348 called for, is still executing under T485. Verify closes once P2-N146 lands.",
       "notes": null
     },
     {
@@ -21016,6 +21016,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D357",
+      "node": "P5-N041",
+      "question": "P5-N036's six criteria are all met at majodali/project-orchestrator-service#101, head cfaf4dad, and nothing on the node needs rework. The close as closed is refused because #99, closed without merging, is still in P5-N036's merge set; P2-N146 (A superseded pull request left out of a node's merge), the node D348 called for, is executing now under T485. How does this verification finish?",
+      "options": [
+        "Answer this once P2-N146 is done and deployed; verify then re-runs and closes with no further work on P5-N036",
+        "Make P5-N036 wait on P2-N146 (add it to P5-N036's after), so the service re-offers verify by itself when P2-N146 is done",
+        "Something else, in your words"
+      ],
+      "default": "Answer this once P2-N146 is done and deployed; verify then re-runs and closes with no further work on P5-N036",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T483 at close.",
       "standing": false,
       "source": null
     }
