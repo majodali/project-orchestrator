@@ -15788,6 +15788,26 @@
       "pr": null,
       "summary": "Verify P5-N036 (a pull request's check state in the node panel) against its criteria at the head of its pull request, after D348 and D349 were answered.",
       "notes": null
+    },
+    {
+      "id": "T484",
+      "node": "P5-N033",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mrn3HzRqxfJK6UuxFJ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T01:39:20Z",
+      "closed": null,
+      "base": "fcc6f12d636a3b681bcb65e1d140e93e0bdcd560",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P5-N033 again over the mailbox route recorded on its note 2026-12-02: rewrite the specification's watch design and criteria for the mailbox, carry the triager tier, and cut the two children.",
+      "notes": null
     }
   ],
   "decisions": [

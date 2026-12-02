@@ -33,13 +33,13 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
-- Watches for the attached assistant and a triager for general events (P5-N033) [planned]
 - A fire's text without a commit (P2-N145) [majodali/project-orchestrator-service] [specified]
 - A superseded pull request left out of a node's merge (P2-N146) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
 - Verification of A pull request's check state in the node panel (P5-N041) [majodali/project-orchestrator-service] [specified] — T483
+- Watches for the attached assistant and a triager for general events (P5-N033) [planned] — T484
 - Verification of The service's answer to a fired session (P2-N132) [majodali/project-orchestrator-service] [specified] — T482
 - Verification of The failed merge in the view (P2-N143) [majodali/project-orchestrator-service] [specified] — T481
 
