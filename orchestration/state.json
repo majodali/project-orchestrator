@@ -999,7 +999,7 @@
       "kind": "work",
       "title": "The way a task was taken on its record",
       "outcome": "Every task opened after the change records which of the three ways took it, and its cost is measured over the window D229 sets, so the cost of the three ways can be compared from the record.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N005",
       "repository": null,
       "after": [
@@ -1012,7 +1012,7 @@
         "plan": "docs/plans/p5-n005-attached-assistant.md",
         "spec": "docs/specs/p5-n005-attached-assistant.md"
       },
-      "done": null,
+      "done": "2026-12-02",
       "note": "C5 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C5. The way a task was taken on its record\". Adds one field, taken: \"service\", \"assistant\" or \"delegated\", set at task_open. The gap, measured at commit e13e335: 212 of 317 tasks have a task_open journal entry carrying 154 distinct session strings, including a literal \"null\", and none of them is a fired session's cse_ identifier, so nothing joins a fired session to the task it opened. The cost window follows D229: from the claim for a task worked by the assistant, the window of 2026-11-16 for every other. P5-N003's X7 adds the session that ran a task to the same record; C5 adds taken and nothing else, and whichever runs second rebases.\n\nRecorded at the owner's instruction, 2026-12-02 (D368: \"Clear it\"). This node's repository is cleared for its last task. Its service-repository part is done and merged. What remains is in majodali/project-orchestrator: criterion 3 (the cost hook measures a task taken by the assistant from its claim, plugin/scripts/lib/task-cost.ts and plugin/scripts/task_cost_hook.ts), criterion 4's cost-window case, and criterion 6's pin move, as D312 and D323 assigned them, with criterion 5's count recorded as D314 settled. While the node carried majodali/project-orchestrator-service, that repository's implementer was fired for it and could not push here, and this repository's implementer was never offered it; D353's bare fires were that.\n\nA correction, by the session that wrote the note above. It said the service-repository part of this node \"is done and merged\". It was not: majodali/project-orchestrator-service#89 was open, with its task closed and its verification not yet passed. The implementer of this repository found that and stopped (D373). The session had taken a closed task for a merged pull request without reading the pull request. What happened next, 2026-12-02: #89 conflicted with main in two import lists; the attached assistant merged main into it at the owner's instruction (commit f9c7f80, six checks green), and the owner merged #89 by hand. The last task on this node moves this repository's pin to the commit that merge produced, once it is deployed, and does criterion 3 and criterion 4's cost-window case here."
     },
     {
@@ -1020,7 +1020,7 @@
       "kind": "check",
       "title": "Verification of The way a task was taken on its record",
       "outcome": "P5-N010 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N010",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -1031,7 +1031,7 @@
         "plan": "docs/plans/p5-n005-attached-assistant.md",
         "spec": "docs/specs/p5-n005-attached-assistant.md"
       },
-      "done": null,
+      "done": "2026-12-02",
       "note": null
     },
     {
@@ -16844,7 +16844,7 @@
       "id": "T522",
       "node": "P5-N028",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsqM13NHXsvmkKNnY5",
@@ -16853,11 +16853,11 @@
         "out": null
       },
       "opened": "2026-12-02T06:24:06Z",
-      "closed": null,
+      "closed": "2026-12-02T06:31:39Z",
       "base": "77261878b04d714a9b24e0de869e5e3ac2bf6394",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N010, \"The way a task was taken on its record\", against its criteria: taken on the task record, the cost hook's window for an assistant-taken task, the cost-window test, the measurement record, the journal line, and the service pin.",
+      "summary": "All six criteria met: #153 head ef849bff (check green) and service main 1d71f5f, which the deployed build matches. Reproduced 251 tests, lint, format, both typechecks, and check over the first state file carrying `taken` (0 violations, 3 pre-existing warnings); criterion 5's median recomputed exactly. Finding: the service's vendored task-cost.ts drifts (D381).",
       "notes": null,
       "taken": "service"
     }
@@ -22462,6 +22462,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T521 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D382",
+      "node": "P5-N010",
+      "question": "Closing this verification marks P5-N010 done while D381 is still open on it: the RU-012 drift in majodali/project-orchestrator-service's vendored plugin/scripts/lib/task-cost.ts, which #153 widens (the vendored copy keeps the single 2026-11-16 window and the old header) and which no test or CI step in either repository catches. How should the drift be carried now that the node is done?",
+      "options": [
+        "Answer D381 as its own default says: a node in majodali/project-orchestrator-service whose implementer runs plugin/scripts/vendor_cost_hook.ts --check there, re-vendors and pushes",
+        "Raise the drift as a node under P2 in this repository, with the push to the service repository granted for it, and close D381 as carried there",
+        "Leave D381 open on the done node and re-vendor by hand"
+      ],
+      "default": "Answer D381 as its own default says: a node in majodali/project-orchestrator-service whose implementer runs plugin/scripts/vendor_cost_hook.ts --check there, re-vendors and pushes",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T522 at close.",
       "standing": false,
       "source": null
     }

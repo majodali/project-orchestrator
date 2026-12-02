@@ -17,6 +17,7 @@ Open decisions:
 - D379 on Verification of Replacement of a closed decision (P2-N144) [majodali/project-orchestrator-service]: Criterion 6 asks that the journal line name both identifiers. decision_open writes `decision_open D<new>: <question>, replacing D<old>`, which names both; decision_close writes `decision_close D<new>: <chosen>`, which names only the new decision, although the old one's replacedBy is set at that moment. I read the criterion as met on the open line. Should the close line also name the replaced decision? Default: Leave it: the open's journal line already names both, and criterion 6 is met
 - D380 on The watch a session sets and the mailbox it wakes (P5-N043) [majodali/project-orchestrator-service]: Criterion 5's second unanswered case ("a watch whose session never calls watch_list before it expires") has no journal record of watch_list calls to check against — the specification's four journal lines don't include one. I read it as a derived sweep: any fired watch past its expiry with no watch-unanswered line yet, swept on the next write that happens to run the watch check (never a timer or a poll). Ratify this reading, or say what the owner intended instead. Default: Ratify the derived-sweep reading, implemented in src/watch/ledger.ts's expiredUnansweredFires
 - D381 on The way a task was taken on its record (P5-N010): Verification (T518) found project-orchestrator-service's vendored plugin/scripts/lib/task-cost.ts out of sync with this repository's canonical source after criterion 3's window fix (RU-012 drift). This session's GitHub scope covers only majodali/project-orchestrator and cannot push the re-vendored file to the service repository, so this is work P5-N010's criteria do not cover and outside this node's work. How should it be fixed? Default: Add a node in majodali/project-orchestrator-service for that repository's own implementer to run vendor_cost_hook.ts and push
+- D382 on The way a task was taken on its record (P5-N010): Closing this verification marks P5-N010 done while D381 is still open on it: the RU-012 drift in majodali/project-orchestrator-service's vendored plugin/scripts/lib/task-cost.ts, which #153 widens (the vendored copy keeps the single 2026-11-16 window and the old header) and which no test or CI step in either repository catches. How should the drift be carried now that the node is done? Default: Answer D381 as its own default says: a node in majodali/project-orchestrator-service whose implementer runs plugin/scripts/vendor_cost_hook.ts --check there, re-vendors and pushes
 
 Gated nodes:
 
@@ -39,14 +40,13 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service] [specified] — T522
+None.
 
 ## In progress, children carry the work
 
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
-- The way a task was taken on its record (P5-N010) [verifying]
 - Watches for the attached assistant and a triager for general events (P5-N033) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -215,13 +215,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The process pages and both CLAUDE.md files say who takes a task in each of the three ways, what is the same in all three, and what an attached assistant may not do on its own judgement.
     after P5-N006, P2-N050 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
     Note: C4 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C4. The three ways a task is taken". Waits on P2-N050 by D228, which keeps the rewrite of CLAUDE.md's "Delegated tasks" with P2-N050: this child writes its rule in place of that section as P2-N050 leaves it, and does not re-do it. Names the three by D231's words - a task run by the service, a task worked by the assistant, a task delegated by the assistant - and never as way A, B or C. It also changes CLAUDE.md in majodali/project-orchestrator-service, within approved scope by RU-016; a second task on this node carries that pull request, since a task records one.
-  - **The way a task was taken on its record** (P5-N010, verifying)
+  - **The way a task was taken on its record** (P5-N010, done 2026-12-02)
     Every task opened after the change records which of the three ways took it, and its cost is measured over the window D229 sets, so the cost of the three ways can be compared from the record.
-    after P5-N008 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md) · 1 open decision
+    after P5-N008 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md) · 2 open decisions
     Note: C5 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C5. The way a task was taken on its record". Adds one field, taken: "service", "assistant" or "delegated", set at task_open. The gap, measured at commit e13e335: 212 of 317 tasks have a task_open journal entry carrying 154 distinct session strings, including a literal "null", and none of them is a fired session's cse_ identifier, so nothing joins a fired session to the task it opened. The cost window follows D229: from the claim for a task worked by the assistant, the window of 2026-11-16 for every other. P5-N003's X7 adds the session that ran a task to the same record; C5 adds taken and nothing else, and whichever runs second rebases. Recorded at the owner's instruction, 2026-12-02 (D368: "Clear it"). This node's repository is cleared for its last task. Its service-repository part is done and merged. What remains is in majodali/project-orchestrator: criterion 3 (the cost hook measures a task taken by the assistant from its claim, plugin/scripts/lib/task-cost.ts and plugin/scripts/task_cost_hook.ts), criterion 4's cost-window case, and criterion 6's pin move, as D312 and D323 assigned them, with criterion 5's count recorded as D314 settled. While the node carried majodali/project-orchestrator-service, that repository's implementer was fired for it and could not push here, and this repository's implementer was never offered it; D353's bare fires were that. A correction, by the session that wrote the note above. It said the service-repository part of this node "is done and merged". It was not: majodali/project-orchestrator-service#89 was open, with its task closed and its verification not yet passed. The implementer of this repository found that and stopped (D373). The session had taken a closed task for a merged pull request without reading the pull request. What happened next, 2026-12-02: #89 conflicted with main in two import lists; the attached assistant merged main into it at the owner's instruction (commit f9c7f80, six checks green), and the owner merged #89 by hand. The last task on this node moves this repository's pin to the commit that merge produced, once it is deployed, and does criterion 3 and criterion 4's cost-window case here.
-    - check: **Verification of The way a task was taken on its record** (P5-N028, specified) [majodali/project-orchestrator-service]
-      P5-N010 is verified against its outcome.
-      [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
   - **The W-008 amendment proposal** (P5-N011, done 2026-12-01)
     A proposal is ready for the owner to carry that asks the methodology to let a report drop the parts the reader's own surface already shows, in the delivery form this project uses.
     after P5-N006 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
