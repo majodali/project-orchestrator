@@ -15647,6 +15647,26 @@
       "pr": "majodali/project-orchestrator-service#101",
       "summary": "All six criteria met at #101's head cfaf4dad. The close as closed was refused: #99, superseded by the rework and closed without merging, is still in P5-N036's merge set. The owner decides how #99 leaves it; verify then re-runs and closes with no further work on the node.",
       "notes": null
+    },
+    {
+      "id": "T479",
+      "node": "P2-N143",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtDZyjkk41iy5igNZN",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T00:29:04Z",
+      "closed": null,
+      "base": "7caeb4e73a6285be54dbdbeda018e7a81d39572e",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N119, The failed merge in the view, against its criteria and outcome: read its plan document, its tasks' pull requests at head, their checks and branches, and report the verdict at close.",
+      "notes": null
     }
   ],
   "decisions": [
