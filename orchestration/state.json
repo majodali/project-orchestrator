@@ -16925,6 +16925,27 @@
       "summary": "A fire whose call fails (non-429) or answers with no session identifier now writes a fire-no-session journal line (reason, status, bounded detail). A fired-session append failure is retried once and logged if it still fails. Counting unchanged. Tests and runbook updated.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T524",
+      "node": "P2-N155",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsQTnNhaDUeoumk3dT",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T07:25:50Z",
+      "closed": null,
+      "base": "30ee89b5e71cde65fd8a88cbb03cacbc980a01f3",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N154 (\"The reason a fire recorded no session\") against its outcome and criteria: the journal line a fire writes when it produces no session, and the retry or re-read of a session id the endpoint gave.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
