@@ -21319,9 +21319,11 @@
         "Something else, in your words"
       ],
       "default": "Answer this once P2-N146 is done and deployed; verify then re-runs and closes with no further work on P5-N036",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T483 at close.",
+      "chosen": "Answered now: P2-N146 is done and deployed (majodali/project-orchestrator-service#103, live as 83b2a8c on 2026-12-02), so the verification runs again and closes with no further work on P5-N036.",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Resolve it again; 2 and 3 as recommended.",
       "standing": false,
       "source": null
     },
