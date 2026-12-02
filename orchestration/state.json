@@ -22641,9 +22641,11 @@
         "C: ratify here, and when this criterion is reused word it to allow an expectation a new behaviour forces"
       ],
       "default": "A: ratify — I closed the verification as met on this reading, so without an answer P2-N154 stays done.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T526 at close.",
+      "chosen": "C: ratify here, and when this criterion is reused word it to allow an expectation a new behaviour forces",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer. This differs from the default; it is the session's recommendation, which the owner accepted. The wording from now on: no assertion is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Go with your recommendation",
       "standing": false,
       "source": null
     },
