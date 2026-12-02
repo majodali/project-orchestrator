@@ -16736,6 +16736,27 @@
       "summary": "Verify P5-N010, the way a task was taken on its record, against its criteria in docs/plans/p5-n005-attached-assistant.md, at the head of every pull request the node's tasks carry.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T519",
+      "node": "P2-N129",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2Mti5TxdMsQB4FMVDsF",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T06:09:28Z",
+      "closed": null,
+      "base": "2e379c794e22e5bdae0e35bbb5bd7f358db3e116",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: check whether criterion 10's second half (pin bump + docs/process/state-model.md in majodali/project-orchestrator) is now actionable in this repo, given D377/D378 are open and unanswered.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

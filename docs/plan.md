@@ -33,12 +33,13 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [verifying]
+None.
 
 ## In flight
 
 - Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service] [specified] — T518
 - The watch a session sets and the mailbox it wakes (P5-N043) [majodali/project-orchestrator-service] [executing] — T515
+- Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [verifying] — T519
 
 ## In progress, children carry the work
 
