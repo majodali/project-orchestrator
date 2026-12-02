@@ -15899,6 +15899,26 @@
       "pr": null,
       "summary": "Verify P2-N119, The failed merge in the view, against its seven criteria at the rework head, including the merge-with-main build that failed in T481.",
       "notes": null
+    },
+    {
+      "id": "T488",
+      "node": "P2-N148",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrXFYmoEjyHzX9Rxzf",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T01:55:21Z",
+      "closed": null,
+      "base": "cf2b795898aaec038808205ecc804b5705cc6221",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N146 (a superseded pull request left out of a node's merge) against its criteria and outcome at the named commit, read-only.",
+      "notes": null
     }
   ],
   "decisions": [

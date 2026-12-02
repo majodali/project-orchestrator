@@ -44,6 +44,7 @@ Gated nodes:
 
 - Verification of The service's answer to a fired session (P2-N132) [majodali/project-orchestrator-service] [specified] — T482
 - Verification of The failed merge in the view (P2-N143) [majodali/project-orchestrator-service] [specified] — T487
+- Verification of A superseded pull request left out of a node's merge (P2-N148) [majodali/project-orchestrator-service] [specified] — T488
 
 ## In progress, children carry the work
 
@@ -783,6 +784,8 @@ Documents: [plan](plans/orchestration-service.md).
 - **A superseded pull request left out of a node's merge** (P2-N146, verifying) [majodali/project-orchestrator-service]
   A node whose rework replaced its pull request with a new one is finished by merging the new one, and the closed, unmerged one it replaced does not stop it.
   Note: Added at the owner's instruction, 2026-12-02 (D348, raised by the reviewer of P5-N036 and answered as the delegating session recommended: option A alone). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It starts by itself (D204). P5-N036 (a pull request's check state in the node panel) waits for it: the owner declined to edit the state file by hand. Why. A node's merge set is every pull request its closed tasks name (`pullRequestsOf`). P5-N036's first execute task (T461) closed with majodali/project-orchestrator-service#99; its rework (T475) could not push to that branch, opened #101 on a new branch and closed #99 as superseded. At the verification's close `ensureMerged` refused: "#99 cannot be merged: it was closed without merging. Nothing was committed; a node is done only when its pull request is merged." The rule is right for a pull request someone closed by mistake, and wrong for one a later task on the same node replaced. Criteria. 1. At a node's merge, a pull request that is closed and unmerged is left out when a later closed execute task on the same node names a different pull request in the same repository; the node is then finished by merging the rest. 2. A closed, unmerged pull request with no later one in its repository on the node is refused as today, with today's words. 3. The task's close answer and the journal name each pull request left out and the one that replaced it, so the record shows what was merged and what was not. 4. A task's `pr` field is not rewritten: the record of what each task delivered stays as it was. 5. The view's accept-review action follows the same rule, since it calls the same merge. 6. Tests cover a superseded pull request left out, one closed with nothing after it refused, two repositories on one node each judged by its own, and the answer's naming. No existing test changes except to add. 7. Build, tests, lint, format and the browser checks pass on the pull request. After the deploy, not a criterion: the next verify task on P5-N036's check node, P5-N041, closes it, and majodali/project-orchestrator-service#101 merges.
+  - check: **Verification of A superseded pull request left out of a node's merge** (P2-N148, specified) [majodali/project-orchestrator-service]
+    P2-N146 is verified against its outcome.
 
 ## Decisions taken
 
