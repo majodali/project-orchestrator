@@ -35,14 +35,19 @@ const usage = (i: number, o: number, r = 0, w = 0) => ({
   cache_creation_input_tokens: w,
 });
 
-function claim(toolUseId: string, taskId: string, at: string) {
+function claim(
+  toolUseId: string,
+  taskId: string,
+  at: string,
+  input: Record<string, unknown> = {},
+) {
   return [
     assistant("m-open-" + toolUseId, usage(10, 5), { timestamp: at }, [
       {
         type: "tool_use",
         id: toolUseId,
         name: "mcp__project-orchestrator__task_open",
-        input: {},
+        input,
       },
     ]),
     {
@@ -181,12 +186,66 @@ describe("measureTask", () => {
     expect(findClaim(twice, "T200")).toEqual({
       index: 3,
       timestamp: "2026-11-11T12:00:00.000Z",
+      taken: null,
     });
     // No task closed before, so both claims' tokens are the task's.
     expect(measureTask(twice, "T200")).toMatchObject({
       tokensIn: 521,
       tokensOut: 511,
     });
+  });
+
+  it("reads taken from the task_open call's own input, and leaves it null when the call gave none", () => {
+    const withTaken = claim("tu1", "T200", "2026-11-11T11:00:00.000Z", {
+      taken: "delegated",
+    });
+    expect(findClaim(withTaken, "T200")).toMatchObject({ taken: "delegated" });
+    const withoutTaken = claim("tu1", "T200", "2026-11-11T11:00:00.000Z");
+    expect(findClaim(withoutTaken, "T200")).toMatchObject({ taken: null });
+  });
+
+  it('measures a task taken "assistant" from its own claim, not the previous close (D229)', () => {
+    const lines = [
+      ...claim("tu0", "T199", "2026-11-11T09:00:00.000Z"),
+      close("T199", "2026-11-11T09:30:00.000Z"),
+      // Read before this task's claim: not counted for an assistant task.
+      assistant("m-reading", usage(20, 10, 300, 0)),
+      ...claim("tu1", "T200", "2026-11-11T11:00:00.000Z", {
+        taken: "assistant",
+      }),
+      assistant("m-work", usage(100, 40, 5000, 200)),
+      close("T200", "2026-11-11T11:10:00.000Z"),
+    ];
+    expect(measureTask(lines, "T200")).toMatchObject({
+      // The claim's own usage (10, 5) plus the work after it; the
+      // reading before the claim, and T199's window, are excluded.
+      tokensIn: 10 + 100 + 2,
+      tokensOut: 5 + 40 + 1,
+    });
+  });
+
+  it('measures a task taken "service" or "delegated", or given no way, over the 2026-11-16 window, from the previous close', () => {
+    const base = (taken?: string) => [
+      ...claim("tu0", "T199", "2026-11-11T09:00:00.000Z"),
+      close("T199", "2026-11-11T09:30:00.000Z"),
+      assistant("m-reading", usage(20, 10, 300, 0)),
+      ...claim(
+        "tu1",
+        "T200",
+        "2026-11-11T11:00:00.000Z",
+        taken === undefined ? {} : { taken },
+      ),
+      assistant("m-work", usage(100, 40, 5000, 200)),
+      close("T200", "2026-11-11T11:10:00.000Z"),
+    ];
+    const expected = {
+      // From T199's close: the reading, the claim and the work.
+      tokensIn: 20 + 10 + 100 + 2,
+      tokensOut: 10 + 5 + 40 + 1,
+    };
+    expect(measureTask(base("service"), "T200")).toMatchObject(expected);
+    expect(measureTask(base("delegated"), "T200")).toMatchObject(expected);
+    expect(measureTask(base(undefined), "T200")).toMatchObject(expected);
   });
 
   it("finds a claim whose result is a list of text blocks, and one that is JSON inside a string", () => {
