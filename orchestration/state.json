@@ -16410,6 +16410,26 @@
       "pr": null,
       "summary": "Rework P2-N129: address criterion 7 (tool description must say dependents are uncomputed, name P3-N028) and investigate the two-open-proposals-replacing-one-decision wedge finding, on PR #102.",
       "notes": null
+    },
+    {
+      "id": "T506",
+      "node": "P5-N041",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mqx3mRqnSKueQeQEnj",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T03:22:21Z",
+      "closed": null,
+      "base": "51a9e7782c6bf40b04c0e3905ec074e154b86853",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N036 (a pull request's check state in the node panel) against its six criteria at the head of majodali/project-orchestrator-service#101, including whether the base-branch conflict T498 named is resolved.",
+      "notes": null
     }
   ],
   "decisions": [
