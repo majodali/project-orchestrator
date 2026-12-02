@@ -16453,6 +16453,26 @@
       "pr": null,
       "summary": "Rework: fix M9's fired-session share measurement in the C1 pin doc, which reported 0 of 0 despite an in-window fire already in the journal at T494's base and close.",
       "notes": null
+    },
+    {
+      "id": "T508",
+      "node": "P5-N010",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mr9P9SEXJMYK1fJqtc",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T05:05:54Z",
+      "closed": null,
+      "base": "e755936edb8088029b65801238084220c42ffc9f",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: criterion 3 (cost hook measures a taken:\"assistant\" task from its claim, D229) and criterion 4's cost-window test in plugin/scripts/lib/task-cost.ts. Criterion 6 (pin bump) stays unmet: PR majodali/project-orchestrator-service#89 carrying the taken field is not yet merged to that repo's main.",
+      "notes": null
     }
   ],
   "decisions": [

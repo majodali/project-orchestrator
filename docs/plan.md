@@ -29,11 +29,11 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The way a task was taken on its record (P5-N010) [verifying]
 - The watch a session sets and the mailbox it wakes (P5-N043) [majodali/project-orchestrator-service] [executing]
 
 ## In flight
 
+- The way a task was taken on its record (P5-N010) [verifying] — T508
 - The pages and prompts for a fired session (P2-N123) [verifying] — T507
 
 ## In progress, children carry the work
