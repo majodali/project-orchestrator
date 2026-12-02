@@ -11,6 +11,7 @@ its stage and its outcome. The state file holds the rest.
 Open decisions:
 
 - D372 on Verification of Replacement of a closed decision (P2-N144) [majodali/project-orchestrator-service]: P2-N129's criterion 7 is a one-line fix in majodali/project-orchestrator-service, but criterion 10's second half (the package.json pin and the two fields in docs/process/state-model.md) is in majodali/project-orchestrator, which a session claiming this node cannot push to — the same wall P5-N010's T440 and T501 hit, and D368's open question. How should the remaining work be carried? Default: Two execute tasks on this node: the rework for criterion 7 in majodali/project-orchestrator-service, then a second in majodali/project-orchestrator for criterion 10's pin and docs, as D312 and D323 set for P5-N010
+- D373 on The way a task was taken on its record (P5-N010): The node's note (D368) says "the service-repository part of the node is done and merged," but I checked majodali/project-orchestrator-service's main directly (git clone, no taken field in src/model/schema.ts) and PR majodali/project-orchestrator-service#89 (head 226eba2) is still open, not merged. Criterion 6 (pin bump) needs a deployed commit that does not exist yet. How should this proceed: merge service PR#89 first, then a further task here bumps the pin, or is there a different commit already deployed that I'm missing? Default: Merge majodali/project-orchestrator-service#89 to that repo's main, then open a further task here to bump the pin to its merge commit
 
 Gated nodes:
 
@@ -29,11 +30,10 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-None.
+- The way a task was taken on its record (P5-N010) [verifying]
 
 ## In flight
 
-- The way a task was taken on its record (P5-N010) [verifying] — T508
 - The watch a session sets and the mailbox it wakes (P5-N043) [majodali/project-orchestrator-service] [executing] — T510
 - Verification of The pages and prompts for a fired session (P2-N150) [specified] — T509
 
@@ -211,7 +211,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Note: C4 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C4. The three ways a task is taken". Waits on P2-N050 by D228, which keeps the rewrite of CLAUDE.md's "Delegated tasks" with P2-N050: this child writes its rule in place of that section as P2-N050 leaves it, and does not re-do it. Names the three by D231's words - a task run by the service, a task worked by the assistant, a task delegated by the assistant - and never as way A, B or C. It also changes CLAUDE.md in majodali/project-orchestrator-service, within approved scope by RU-016; a second task on this node carries that pull request, since a task records one.
   - **The way a task was taken on its record** (P5-N010, verifying)
     Every task opened after the change records which of the three ways took it, and its cost is measured over the window D229 sets, so the cost of the three ways can be compared from the record.
-    after P5-N008 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md)
+    after P5-N008 · [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md) · 1 open decision
     Note: C5 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section "C5. The way a task was taken on its record". Adds one field, taken: "service", "assistant" or "delegated", set at task_open. The gap, measured at commit e13e335: 212 of 317 tasks have a task_open journal entry carrying 154 distinct session strings, including a literal "null", and none of them is a fired session's cse_ identifier, so nothing joins a fired session to the task it opened. The cost window follows D229: from the claim for a task worked by the assistant, the window of 2026-11-16 for every other. P5-N003's X7 adds the session that ran a task to the same record; C5 adds taken and nothing else, and whichever runs second rebases. Recorded at the owner's instruction, 2026-12-02 (D368: "Clear it"). This node's repository is cleared for its last task. Its service-repository part is done and merged. What remains is in majodali/project-orchestrator: criterion 3 (the cost hook measures a task taken by the assistant from its claim, plugin/scripts/lib/task-cost.ts and plugin/scripts/task_cost_hook.ts), criterion 4's cost-window case, and criterion 6's pin move, as D312 and D323 assigned them, with criterion 5's count recorded as D314 settled. While the node carried majodali/project-orchestrator-service, that repository's implementer was fired for it and could not push here, and this repository's implementer was never offered it; D353's bare fires were that.
     - check: **Verification of The way a task was taken on its record** (P5-N028, specified, blocked: T434: Criteria 1, 2, 5 met at #89 head 226eba2; build, lint, format, 547 tests reproduced, five checks green. Criterion 3 not met: task-cost.ts still measures every task from 2026-11-16, names no taken. Criterion 4 not met: no cost-window test. Criterion 6 not met: pin still e6138bb, which lacks taken. All three need D312's task in majodali/project-orchestrator (T408's precedent).) [majodali/project-orchestrator-service]
       P5-N010 is verified against its outcome.

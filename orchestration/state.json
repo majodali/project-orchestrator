@@ -16458,7 +16458,7 @@
       "id": "T508",
       "node": "P5-N010",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mr9P9SEXJMYK1fJqtc",
@@ -16467,11 +16467,11 @@
         "out": null
       },
       "opened": "2026-12-02T05:05:54Z",
-      "closed": null,
+      "closed": "2026-12-02T05:08:42Z",
       "base": "e755936edb8088029b65801238084220c42ffc9f",
       "ref": null,
-      "pr": null,
-      "summary": "Rework: criterion 3 (cost hook measures a taken:\"assistant\" task from its claim, D229) and criterion 4's cost-window test in plugin/scripts/lib/task-cost.ts. Criterion 6 (pin bump) stays unmet: PR majodali/project-orchestrator-service#89 carrying the taken field is not yet merged to that repo's main.",
+      "pr": "majodali/project-orchestrator#153",
+      "summary": "Criterion 3: measureTask starts from the claim for taken:\"assistant\", else the 2026-11-16 window (D229); header states both. Criterion 4: test covers the two windows. PR majodali/project-orchestrator#153, CI green. Criterion 6 unmet: service PR#89 (226eba2, the taken field) is not merged to project-orchestrator-service's main, so no deployed commit exists to pin.",
       "notes": null
     },
     {
@@ -21967,6 +21967,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T500 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D373",
+      "node": "P5-N010",
+      "question": "The node's note (D368) says \"the service-repository part of the node is done and merged,\" but I checked majodali/project-orchestrator-service's main directly (git clone, no taken field in src/model/schema.ts) and PR majodali/project-orchestrator-service#89 (head 226eba2) is still open, not merged. Criterion 6 (pin bump) needs a deployed commit that does not exist yet. How should this proceed: merge service PR#89 first, then a further task here bumps the pin, or is there a different commit already deployed that I'm missing?",
+      "options": [
+        "Merge majodali/project-orchestrator-service#89 to that repo's main, then open a further task here to bump the pin to its merge commit",
+        "Point to a different already-deployed commit that already carries the taken field, if one exists",
+        "Treat criterion 6 as no longer required for this node to verify closed"
+      ],
+      "default": "Merge majodali/project-orchestrator-service#89 to that repo's main, then open a further task here to bump the pin to its merge commit",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T508 at close.",
       "standing": false,
       "source": null
     }
