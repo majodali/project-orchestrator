@@ -16702,9 +16702,12 @@
       "model": "claude-sonnet-5",
       "session": "session_015Vm2Mt95M1MewkVZDSaJn8",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 84,
+        "out": 14835,
+        "cacheRead": 4320135,
+        "cacheWrite": 84199
       },
+      "costSource": "transcript",
       "opened": "2026-12-02T06:00:03Z",
       "closed": "2026-12-02T06:06:55Z",
       "base": "e4d5546b5fa4430ce3e4227b2e1a9e525d24f137",
