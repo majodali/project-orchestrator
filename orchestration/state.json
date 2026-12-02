@@ -3302,7 +3302,10 @@
       "parent": "P2-N141",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T533: Criterion 4 not met: lib/form-check-core.ts still reads only orchestration/journal.jsonl (369, 602, 611), neither widened nor named as not reading it. Criterion 2 not met now: at the repository's pin 1d71f5f the service's isWritablePath does cover the monthly shape, so checks.yml's comment that it cannot be read is false. Criteria 1, 3, 5 met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -17201,7 +17204,7 @@
       "id": "T533",
       "node": "P2-N159",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuhtqVbDpodahpEaza",
@@ -17210,11 +17213,11 @@
         "out": null
       },
       "opened": "2026-12-02T21:43:22Z",
-      "closed": null,
+      "closed": "2026-12-02T21:52:08Z",
       "base": "f69da08d76cafea8f3cc032324f901042b67b7be",
-      "ref": null,
+      "ref": "9cacd22eb1d30a02555e403b9d493dc72b68c19a",
       "pr": null,
-      "summary": "Verify P2-N141, the guard on the service's files widened to the monthly journal, against its criteria and outcome. Read-only: change no file, merge nothing, report the verdict at task_close.",
+      "summary": "Criterion 4 not met: lib/form-check-core.ts still reads only orchestration/journal.jsonl (369, 602, 611), neither widened nor named as not reading it. Criterion 2 not met now: at the repository's pin 1d71f5f the service's isWritablePath does cover the monthly shape, so checks.yml's comment that it cannot be read is false. Criteria 1, 3, 5 met.",
       "notes": null,
       "taken": "service"
     },
