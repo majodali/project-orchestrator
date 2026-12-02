@@ -16164,6 +16164,26 @@
       "pr": null,
       "summary": "Verify P2-N080, Report of a failed deploy after the service's own merge, against its criteria and outcome, under D363 (reading A now, injected demonstration deferred to a new node).",
       "notes": null
+    },
+    {
+      "id": "T498",
+      "node": "P5-N041",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtPnP1kvxf6jrxGdbS",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T03:02:20Z",
+      "closed": null,
+      "base": "40880922abfbb6d000f46d97ddbb9e28ea7cdb49",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N036 against its six criteria at majodali/project-orchestrator-service#101, re-running after D357 records P2-N146 as done and deployed.",
+      "notes": null
     }
   ],
   "decisions": [
