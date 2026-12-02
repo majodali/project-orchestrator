@@ -179,3 +179,20 @@ pull request did not carry them.
 | <a id="def-answer-budget"></a>answer budget | The named maximum size of the bounded part of one tool answer, enforced by the service and measured by a test. | [the plan of P2-N081](plans/p2-n081-bounded-answers.md), Terms introduced; D237 |
 | <a id="def-claims-envelope"></a>the claim's envelope | Everything `task_next` and `task_open` answer except the claimed node's own record. | [the plan of P2-N081](plans/p2-n081-bounded-answers.md), Terms introduced; D237 |
 | <a id="def-node-index"></a>the node index | What bare `plan_read` answers: one compact line per node, with no note and no outcome. | [the plan of P2-N081](plans/p2-n081-bounded-answers.md), Terms introduced; D237 |
+
+## Ratified 2026-12-01, the node a fired session is offered
+
+Introduced by [the plan of P2-N113](plans/p2-n113-fired-session-node.md),
+T380 on node P2-N113, and ratified by the owner as **D282**, 2026-12-01,
+all three; and by [the specification of P2-N113](specs/p2-n113-fired-session-node.md),
+T393, ratified as **D307**, 2026-12-01, all four.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-firedfor"></a>`firedFor` | The field `task_next` answers, naming the node and step the calling session was fired for and whether it is still on offer. | [the plan of P2-N113](plans/p2-n113-fired-session-node.md), Terms introduced; D282 |
+| <a id="def-session-body"></a>session body | The text after the last underscore in a session identifier, by which the service matches a caller to a fire it recorded. | [the plan of P2-N113](plans/p2-n113-fired-session-node.md), Terms introduced; D282 |
+| <a id="def-answered-fire"></a>answered fire | A fire the journal ties to a session that went on to open a task, so it is not a bare attempt. | [the plan of P2-N113](plans/p2-n113-fired-session-node.md), Terms introduced; D282 |
+| <a id="def-parsetaskopens"></a>`parseTaskOpens` | The service function answering the journal's `task_open` claim lines. | [the specification of P2-N113](specs/p2-n113-fired-session-node.md), Terms introduced; D307 |
+| <a id="def-matchfiredfor"></a>`matchFiredFor` | The service function answering the latest fire within the window for a caller. | [the specification of P2-N113](specs/p2-n113-fired-session-node.md), Terms introduced; D307 |
+| <a id="def-answeredfires"></a>`answeredFires` | The service function answering a journal's answered fires. | [the specification of P2-N113](specs/p2-n113-fired-session-node.md), Terms introduced; D307 |
+| <a id="def-pairbare"></a>`pairBare` | The service function answering a candidate's fires with the answered ones dropped. | [the specification of P2-N113](specs/p2-n113-fired-session-node.md), Terms introduced; D307 |
