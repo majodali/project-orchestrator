@@ -16016,6 +16016,26 @@
       "pr": "majodali/project-orchestrator-service#92",
       "summary": "Criteria 1-14 met at b5aa900: build, 635 tests, lint, format pass locally; all six GitHub checks green; no service-owned file touched; criterion 10 re-measured independently (185/141/8/36, the same eight fires). Blocked: #92 no longer merges into main (83b2a8c) — one conflict in src/stateTools.ts's import list against 36ab72a. Rework: merge main, keeping STEP_ROLES, Candidate and supersededPullRequestsOf.",
       "notes": null
+    },
+    {
+      "id": "T492",
+      "node": "P2-N122",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MusSor1qfL8j71wXTX",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T02:07:25Z",
+      "closed": null,
+      "base": "d74bd93481aae7daa0e9520595a0c1a517e1f54e",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of PR #92: resolve merge conflict against main in src/stateTools.ts's import list, keeping STEP_ROLES, Candidate and supersededPullRequestsOf.",
+      "notes": null
     }
   ],
   "decisions": [

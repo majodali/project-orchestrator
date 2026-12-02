@@ -41,12 +41,11 @@ Gated nodes:
 
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - Watches for the attached assistant and a triager for general events (P5-N033) [specified]
-- The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [verifying]
 - A fire's text without a commit (P2-N145) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
-None.
+- The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [verifying] — T492
 
 ## In progress, children carry the work
 
