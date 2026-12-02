@@ -22898,9 +22898,11 @@
         "fire it by hand with Run now"
       ],
       "default": "acknowledge",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "chosen": "acknowledge",
+      "decided": "2026-12-02",
+      "rationale": "The owner acknowledged the report in the assistant session, 2026-12-02. The second fire did start a session, which was refused at its claim; the report was raised about 40 seconds after that fire.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D387 acknowledge",
       "standing": false,
       "source": null
     }
