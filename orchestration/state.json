@@ -728,10 +728,7 @@
       "parent": "P5-N036",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T472: Blocked. #99 conflicts with main in test/browserChecksWorkflow.test.ts: P5-N039 (#97) made that list folder-derived, so rebase onto main and drop the edit. Criterion 6: no check run at head 5b669d94 in three reads. Criterion 4: no count of the panel's reads against the view's present cost is recorded. Criteria 1-3 and 5 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -15547,7 +15544,7 @@
       "id": "T475",
       "node": "P5-N036",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqRqaN2Km3uy1E3TVm",
@@ -15556,11 +15553,11 @@
         "out": null
       },
       "opened": "2026-12-01T23:58:47Z",
-      "closed": null,
+      "closed": "2026-12-02T00:08:02Z",
       "base": "55a201b9cd8d41dc05c74bf422874e3f300e6695",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of P5-N036: rebase PR #99 onto main dropping the conflicting test edit, get checks running at head, and record the panel's GitHub reads against the view's present-cost count.",
+      "ref": "cfaf4daddbc12f78b52644517a11cce90d4c254f",
+      "pr": "majodali/project-orchestrator-service#101",
+      "summary": "Rebased onto main (dropped the stale test-file edit, kept P5-N039's folder-derived version); PR body now states the cost accounting for criterion 4 against P5-N002/D221's measured 1800 reads/hour. Rework opened on a new branch/PR (#101) since force-pushing the old branch was denied; #99 closed as superseded. All 6 checks pass at head, clean/mergeable.",
       "notes": null
     },
     {
