@@ -16433,6 +16433,26 @@
       "pr": "majodali/project-orchestrator-service#105",
       "summary": "All six criteria met at #105's head 9f083da, the rebase that resolved T498's conflict: open, mergeable, all six CI checks pass. I re-ran build, 658 tests, lint and format: pass. #99 and #101 are closed and superseded, so P2-N146's rule leaves them out of the merge.",
       "notes": null
+    },
+    {
+      "id": "T507",
+      "node": "P2-N123",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Ms4HbZL1gJccV2rxfH",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T04:56:38Z",
+      "closed": null,
+      "base": "63669de0bea1ea0339cbc62dd448d68308dc48e8",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: fix M9's fired-session share measurement in the C1 pin doc, which reported 0 of 0 despite an in-window fire already in the journal at T494's base and close.",
+      "notes": null
     }
   ],
   "decisions": [
