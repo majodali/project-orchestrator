@@ -5662,7 +5662,7 @@
       "kind": "work",
       "title": "The service repository's copy of the cost script brought level, with a check",
       "outcome": "The service repository's vendored copy of the cost script matches its source in majodali/project-orchestrator, and a check fails when the two drift.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5673,7 +5673,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-02",
       "note": "Added at the owner's instruction, 2026-12-02 (D381 and D382 on P5-N010, one question asked twice, answered with the default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It starts by itself (D204).\n\nWhy. The service repository keeps a vendored copy of plugin/scripts/lib/task-cost.ts, whose canonical source is in majodali/project-orchestrator (RU-012). P5-N010's criterion 3 changed the source there (majodali/project-orchestrator#153: a task taken by the assistant is costed from its claim); the vendored copy keeps the single 2026-11-16 window and the old header. The implementer in this repository could not push there. No test and no check in either repository catches the drift.\n\nCriteria.\n1. The vendored copy is refreshed with plugin/scripts/vendor_cost_hook.ts from majodali/project-orchestrator's main at a commit the pull request names, and `vendor_cost_hook.ts --check` reports it level.\n2. A check in the service repository's pull-request checks fails when the vendored copy differs from the source at the commit it names; the pull request shows it failing on a deliberate difference and passing when restored. If the check needs the other repository's file, the pull request says how it gets it without a credential, or says why it cannot and asks.\n3. The copy records the source commit it was taken from, in one place a reader and the check both use.\n4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request.\n5. Build, tests, lint, format and the browser checks pass on the pull request."
     },
     {
@@ -5681,7 +5681,7 @@
       "kind": "check",
       "title": "Verification of The service repository's copy of the cost script brought level, with a check",
       "outcome": "P2-N156 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N156",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5692,7 +5692,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-02",
       "note": null
     }
   ],
@@ -17085,7 +17085,7 @@
       "id": "T529",
       "node": "P2-N157",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MteoGWVnvYhuGaQ3uF",
@@ -17094,11 +17094,11 @@
         "out": null
       },
       "opened": "2026-12-02T20:01:28Z",
-      "closed": null,
+      "closed": "2026-12-02T20:06:10Z",
       "base": "d841dca50011bb61ac3c41e91433ad24e817fa83",
-      "ref": null,
+      "ref": "13057059ee79026ba809caaa0bf9cf6e4b6fea29",
       "pr": null,
-      "summary": "Verify P2-N156: the service repository's vendored copy of the cost script brought level with its source, and a check that fails on drift, against the node's five criteria.",
+      "summary": "All five criteria met. vendor_cost_hook.ts --check from project-orchestrator@0567b6a5 reports PR #109's copy in sync; the new test fails at drift commit 900aef0 and passes at head 13057059; only three files touched, no existing one; six CI checks and local build, test, lint and format pass. Branch t528-p2-n156-vendor-cost-check is new.",
       "notes": null,
       "taken": "service"
     }
@@ -22776,6 +22776,22 @@
       "source": null,
       "replaces": "D316",
       "replacedBy": null
+    },
+    {
+      "id": "D385",
+      "node": "P2-N156",
+      "question": "The service's drift check compares the vendored copy against the commit pinned in plugin/scripts/vendored-source.json, which is bumped only by hand. It therefore catches a local edit of the copy but not an advance of the source on majodali/project-orchestrator's main — the very drift that created P2-N156. Should a follow-up node close that gap?",
+      "options": [
+        "A: add a node in majodali/project-orchestrator that runs vendor_cost_hook.ts --check against a read-only checkout of the service repository, in that repository's own pull-request checks",
+        "B: change the service's check to compare against majodali/project-orchestrator's main HEAD rather than the pinned commit",
+        "C: leave it as built; the pin is enough and the owner bumps it when the source changes"
+      ],
+      "default": "A: add the node in majodali/project-orchestrator, since RU-012 puts the --check drift mode in the repository that owns the source",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T529 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "highWater": {
