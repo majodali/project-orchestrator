@@ -17580,6 +17580,27 @@
       "summary": "Deployed service commit confirmed (service_identity: aaf28efe, which has #102's merge 264c0f0 as ancestor). Bumped package.json/package-lock.json's pin to it; added replaces/replacedBy to docs/process/state-model.md in 3 lines. check (0 violations), 261 tests, lint, format, render (no diff) all green; CI green on PR #155.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T544",
+      "node": "P2-N144",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqUZnczQzudvdC6FGd",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T23:40:12Z",
+      "closed": null,
+      "base": "8445580d5dd3aa12bdd79f4bac71d209d164d7b5",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N129 \"Replacement of a closed decision\" against its criteria, after the reworks for criterion 7 and criterion 10's pin and docs.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
