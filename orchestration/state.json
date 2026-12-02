@@ -16501,7 +16501,7 @@
       "id": "T510",
       "node": "P5-N043",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2Mqxurrsmxvj1gs8Dae",
@@ -16510,11 +16510,11 @@
         "out": null
       },
       "opened": "2026-12-02T05:08:08Z",
-      "closed": null,
+      "closed": "2026-12-02T05:09:13Z",
       "base": "346ad56b4fd71d359b9267679d529ef64ac21e0f",
       "ref": null,
-      "pr": null,
-      "summary": "Build the first piece of P5-N043's watch tier: the service's ability to post a comment on a mailbox pull request via its GitHub App, and one session-callable probe tool to gather criterion 1's evidence. The rest of the node's criteria wait on that evidence.",
+      "pr": "majodali/project-orchestrator-service#106",
+      "summary": "Built the first piece only: a mailbox-comment capability over the GitHub App and a session-callable wake_mailbox_probe tool (PR #106). Criterion 1's evidence needs this deployed, then one probe comment posted and the subscribing session's receipt recorded on the node's note — deployment is an owner action; I cannot do it here.",
       "notes": null
     }
   ],
@@ -21986,6 +21986,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T508 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D374",
+      "node": "P5-N043",
+      "question": "PR #106 (majodali/project-orchestrator-service) builds the mailbox-comment capability and wake_mailbox_probe, the call the node's note names as criterion 1's test of the path. The rest of P5-N043 (the three watch tools, conditions, journal records, view list) waits on that evidence. Deploy PR #106 (merge and run scripts/deploy.sh, or deploy the branch directly), then call wake_mailbox_probe against majodali/project-orchestrator#149 with a distinct body, and record on this node's note whether the subscribed session received it, when, and how it was labelled?",
+      "options": [
+        "Deploy and run the probe as described, recording the result on the node's note",
+        "Take the proven fallback now without probing (a finished check on the mailbox) and skip the comment path entirely",
+        "Hold the node until the owner decides separately"
+      ],
+      "default": "Deploy and run the probe as described, recording the result on the node's note",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T510 at close.",
       "standing": false,
       "source": null
     }
