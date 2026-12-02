@@ -17284,6 +17284,27 @@
       "summary": "Rework: widen lib/form-check-core.ts to read the monthly journal files, and fix checks.yml's path-rule comment/logic to use the service's isWritablePath at the pinned commit.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T536",
+      "node": "P2-N160",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mqz92Ri6VRRcf4XY9e",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T21:53:25Z",
+      "closed": null,
+      "base": "695fe3f48cd16f4b08408c9415b8f89b05613bbf",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N158, the cost script's drift caught from the source's side, against its criteria and outcome: read its pull request at head, run the checks, and close with the verdict.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

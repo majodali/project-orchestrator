@@ -35,6 +35,7 @@ Gated nodes:
 
 - The triager that sorts the general events (P5-N044) [majodali/project-orchestrator-service] [executing] — T534
 - The guard on the service's files widened to the monthly journal (P2-N141) [verifying] — T535
+- Verification of The cost script's drift caught from the source's side (P2-N160) [specified] — T536
 
 ## In progress, children carry the work
 
@@ -780,6 +781,8 @@ Documents: [plan](plans/orchestration-service.md).
   A change to the cost script in this repository fails a check here until the service repository's copy is level with it, or names the node that will make it so.
   1 open decision
   Note: Added at the owner's instruction, 2026-12-02 (D385, raised by the reviewer of P2-N156 and answered with its default: a node in this repository). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository. Why. P2-N156 gave majodali/project-orchestrator-service a check that its vendored copy of plugin/scripts/lib/task-cost.ts matches the source at a commit recorded by hand in plugin/scripts/vendored-source.json. That catches an edit to the copy. It does not catch the source moving on in this repository, which is the drift that made P2-N156 necessary (majodali/project-orchestrator#153). RU-012 puts the drift check on the side that owns the source. Criteria. 1. This repository's pull-request checks run `plugin/scripts/vendor_cost_hook.ts --check` against a read-only checkout of majodali/project-orchestrator-service's main, fetched without a credential if the repository allows it; if it does not, the pull request says so and asks, and does not add a secret. 2. The check fails when the source here differs from the copy there, naming the files that differ. The pull request shows it failing on a deliberate difference and passing when restored, by running the check's own script where GitHub starts no run. 3. A pull request that changes the source on purpose is not blocked for ever: the check passes when the pull request names, in a place the check reads, the node in the service repository that will refresh the copy, and the pull request says what that place is. A check that can only be passed by a simultaneous change in two repositories is not acceptable. 4. The check is not made a required check by this node; that is the owner's action, asked at close, and only once every open pull request carries it. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. `npm run check`, `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass.
+  - check: **Verification of The cost script's drift caught from the source's side** (P2-N160, specified)
+    P2-N158 is verified against its outcome.
 
 ## Decisions taken
 
