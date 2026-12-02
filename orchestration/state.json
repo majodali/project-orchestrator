@@ -20661,9 +20661,11 @@
         "Derive the brief's commit from the pull request's head at fire time"
       ],
       "default": "Treat this as further evidence on D342 and D344 and change nothing here",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T471 at close.",
+      "chosen": "Drop the commit from the fired brief: the reviewer reads the pull request's head As a small node of its own, added the same day.",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The answer is the session's recommendation, which the owner accepted, and differs from the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 and 2 as recommended; PR#92 is asking to resolve conflicts, can you do that?",
       "standing": false,
       "source": null
     },
