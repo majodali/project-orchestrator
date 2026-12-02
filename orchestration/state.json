@@ -20719,9 +20719,11 @@
         "One standing task is kept and a watch fires it whatever session set the watch"
       ],
       "default": "The owner re-binds: it is the only option that cannot wake the wrong session, the refusal says exactly what is stale, and criterion 1's record shows what the upkeep costs before C1 builds on it.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T467 at close.",
+      "chosen": "None of the three: the question is moot. The route for a watch is the mailbox (recorded on P5-N033's note, 2026-12-02), which has no scheduled task bound to a session and no fire token. A new assistant session subscribes to its mailbox and registers it with its first watch.",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The answer is the session's recommendation, which the owner accepted, and differs from the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 and 2 as recommended; PR#92 is asking to resolve conflicts, can you do that?",
       "standing": false,
       "source": null
     },
