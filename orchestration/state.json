@@ -23252,9 +23252,11 @@
         "Not yet — wait until every open pull request's branch already carries it, then add it"
       ],
       "default": "Not yet — wait until every open pull request's branch already carries it, then add it",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T532 at close.",
+      "chosen": "Not yet — wait until every open pull request's branch already carries it, then add it",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. All as recommended.",
       "standing": false,
       "source": null
     },
