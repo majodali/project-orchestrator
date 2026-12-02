@@ -116,10 +116,15 @@ points a delegated session at the node its *delegator* was fired for. Ask 1.
   criterion 20 measures again.
 - **M9.** By the same method, over the fires since C1's deployment
   (majodali/project-orchestrator-service#92, merged 2026-12-02T02:18:48Z)
-  through this task's own close: no `fired-session` line has landed in
-  that window yet, so the share is 0 of 0. The window stays open to this
-  node's verification; a run before the check node closes may find more,
-  beside M8's 29 of 131 — 11 labelled, 18 with none.
+  through this task's own close: **16** `fired-session` lines land in
+  the window; **13** match a later `task_open` on the node fired for,
+  **one** carries a label within thirty minutes (P5-N036, T502), and
+  **two** — both from the minute before this close (P5-N010, P5-N043)
+  — carry none yet. So 3 of 16 (18.8%) are unmatched, one labelled and
+  two with none so far, beside M8's 29 of 131 — 11 labelled, 18 with
+  none. The window stays open to this round's verification; a run
+  before the check node closes may find the two pending fires claimed,
+  or more fires besides.
 
 ## The shapes the plan left open
 
