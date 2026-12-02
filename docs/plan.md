@@ -33,11 +33,10 @@ Gated nodes:
 
 - The way a task was taken on its record (P5-N010) [verifying]
 - The watch a session sets and the mailbox it wakes (P5-N043) [majodali/project-orchestrator-service] [executing]
-- The pages and prompts for a fired session (P2-N123) [verifying]
 
 ## In flight
 
-None.
+- The pages and prompts for a fired session (P2-N123) [verifying] — T511
 
 ## In progress, children carry the work
 

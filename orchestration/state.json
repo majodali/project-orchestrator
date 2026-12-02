@@ -16525,6 +16525,26 @@
       "pr": "majodali/project-orchestrator-service#106",
       "summary": "Built the first piece only: a mailbox-comment capability over the GitHub App and a session-callable wake_mailbox_probe tool (PR #106). Criterion 1's evidence needs this deployed, then one probe comment posted and the subscribing session's receipt recorded on the node's note — deployment is an owner action; I cannot do it here.",
       "notes": null
+    },
+    {
+      "id": "T511",
+      "node": "P2-N123",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mth3CyGoBwPTsPwaKy",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T05:14:33Z",
+      "closed": null,
+      "base": "1cbd13b1ebde8e788c88e07d78fbb67b1c1f742b",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: trim docs/specs/p2-n113-fired-session-node.md to 300 lines and refresh M9's measurement numbers on PR #151.",
+      "notes": null
     }
   ],
   "decisions": [
