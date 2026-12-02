@@ -68,6 +68,7 @@ Gated nodes:
 ## Waiting on a dependency
 
 - The view's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
+- The triager's first 24 hours measured (P5-N047) [specified] — after The triager that sorts the general events (P5-N044) [majodali/project-orchestrator-service]
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
 - The order of work read from the edges (P3-N029) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service], This project's nodes in the outcome-and-edge form (P3-N008)
@@ -245,6 +246,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
       - check: **Verification of The triager that sorts the general events** (P5-N046, specified, blocked: T538: Criterion 16 unmet: how-we-work.md, task-loop.md, the role pages and vocabulary.md say nothing of watch, mailbox, triager or the WA- prefix. Criterion 17's coordinating half unmet: package.json still pins 1d71f5f. how-we-work.md is 213 lines, over D358's 209. PR #110 itself passes: criteria 12, 13, 14 and 15's first measurement met.) [majodali/project-orchestrator-service]
         P5-N044 is verified against its outcome.
         [plan](plans/p5-n033-watches-and-triager.md), [spec](specs/p5-n033-watches-and-triager.md) · 2 open decisions
+    - **The triager's first 24 hours measured** (P5-N047, specified)
+      The record says what the triager did in its first 24 hours deployed: the events it was fired for, the decisions it closed, and what that cost.
+      after P5-N044
+      Note: Added at the owner's instruction, 2026-12-02 (D390, raised by the reviewer of P5-N044 and answered as the attached assistant recommended: option 1). Criterion 15's second measurement is struck from P5-N044 and carried here, because the close that merges majodali/project-orchestrator-service#110 is what deploys the triager, so the measurement cannot precede it. This node's plan needs no file (D137, standing). It waits for approval only because nothing in the service starts a node at a time: it is to be taken no earlier than 24 hours after the commit carrying the triager is deployed. The attached assistant releases it then on the owner's word. Criteria. 1. Over the first 24 hours after the deploy, from the journal: the number of triager fires by event, the decisions it closed under `mayClose` with their identifiers, the fire reports raised in the window and how many it closed, and the measured usage of its sessions. 2. The same count D391 reported (13 of 17 reports closable at d1d76cb; 7 of 17 over the one monthly journal file) is taken again at the window's end and set beside it, with P2-N161 deployed or not stated. 3. The result is recorded on P5-N033's note in at most fifteen lines, with one sentence on whether D334's allowed-close list should be re-examined; that question is asked at close as the owner's. 4. No file the service owns is touched and no code changes.
 
 ### Project comprehension and continuous implementation (P3-N001)
 
