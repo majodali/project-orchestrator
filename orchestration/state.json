@@ -16293,6 +16293,26 @@
       "pr": null,
       "summary": "Reconfirm rework status on P5-N010 (criteria 3,4,6 need D312/D323's second task in majodali/project-orchestrator); run checks on PR #89 and close consistent with precedent.",
       "notes": null
+    },
+    {
+      "id": "T502",
+      "node": "P5-N036",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "cloud-session-ec8af164-scheduled-implementer",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T03:07:22Z",
+      "closed": null,
+      "base": "7237a051a202318a493c5a1c5792e8e94826ac08",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: rebase PR #101 onto main, resolving conflicts in src/view/parts.ts and src/view/routes.ts from #92/#100/#103, then reopen for merge.",
+      "notes": null
     }
   ],
   "decisions": [

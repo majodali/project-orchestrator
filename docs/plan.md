@@ -32,12 +32,12 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- A pull request's check state in the node panel (P5-N036) [majodali/project-orchestrator-service] [verifying]
 - The watch a session sets and the mailbox it wakes (P5-N043) [majodali/project-orchestrator-service] [specified]
 - The pages and prompts for a fired session (P2-N123) [verifying]
 
 ## In flight
 
+- A pull request's check state in the node panel (P5-N036) [majodali/project-orchestrator-service] [verifying] — T502
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying] — T501
 - Watches for the attached assistant and a triager for general events (P5-N033) [broken-down] — T496
 - A fire's text without a commit (P2-N145) [majodali/project-orchestrator-service] [executing] — T499
