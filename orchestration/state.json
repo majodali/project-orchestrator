@@ -4766,7 +4766,7 @@
       "kind": "work",
       "title": "The pages and prompts for a fired session",
       "outcome": "The process pages, the three role pages and the vocabulary say how a fired session learns its node, every session passes its own identifier, the owner has the stored prompts' sentences, and the pin carries C1.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N113",
       "repository": null,
       "after": [
@@ -16055,6 +16055,26 @@
       "ref": "0d4e6b627969ed0bef31e2fb11f39a131e5be1ce",
       "pr": "majodali/project-orchestrator-service#92",
       "summary": "Criteria 1-14 met at #92 head 0d4e6b6: build, 653 tests, lint, format pass; six GitHub checks green; branch merges main cleanly, no commits after T492; criterion 10 re-measured independently (185/141/8/36, the same eight fires, none of the five reports); criterion 13's unmatched half verified live on the preview (e59c50a), matched half per D325.",
+      "notes": null
+    },
+    {
+      "id": "T494",
+      "node": "P2-N123",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2MrAoE4Pq37bwsYWiwH",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T02:24:14Z",
+      "closed": null,
+      "base": "8f6db5d7648d3389748fb404513037f850e42b69",
+      "ref": null,
+      "pr": null,
+      "summary": "Document firedFor in task-loop.md and how-we-work.md, update the three role pages for a session's own identifier (D306), add vocabulary rows for D282/D307's terms, pin the service at C1's merge commit, and re-measure the fired-session/task_open share.",
       "notes": null
     }
   ],
