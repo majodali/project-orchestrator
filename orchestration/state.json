@@ -1082,7 +1082,7 @@
       "kind": "work",
       "title": "Watches for the attached assistant and a triager for general events",
       "outcome": "A watch a session sets on a node wakes that session when its condition comes true, and a triager on a small model sorts the general events, closing only what a recorded list allows.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P5-N005",
       "repository": null,
       "after": [],
@@ -15799,7 +15799,7 @@
       "id": "T484",
       "node": "P5-N033",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mrn3HzRqxfJK6UuxFJ",
@@ -15808,11 +15808,11 @@
         "out": null
       },
       "opened": "2026-12-02T01:39:20Z",
-      "closed": null,
+      "closed": "2026-12-02T01:53:57Z",
       "base": "fcc6f12d636a3b681bcb65e1d140e93e0bdcd560",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify P5-N033 again over the mailbox route recorded on its note 2026-12-02: rewrite the specification's watch design and criteria for the mailbox, carry the triager tier, and cut the two children.",
+      "ref": "3020629",
+      "pr": "majodali/project-orchestrator#150",
+      "summary": "Specified over the mailbox route. T467's criterion 1 is closed by the test's record: the service cannot wake a session by firing (D347). Seventeen criteria; the watch tier loses its settings entry, trig, secret and bound session, the session registering its own mailbox by session body. D346 struck successor session. Plan corrected. Three asks.",
       "notes": null
     },
     {
@@ -21052,6 +21052,53 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T483 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D358",
+      "node": "P5-N033",
+      "question": "docs/process/how-we-work.md stands at 209 lines at 2177d7e, over the 200 that P2-N058's criterion 4 requires (docs/outcome-and-edge-form.md:171), and C2 must add to it. Does C2 bring the page back to 200, or keep it no longer than it found it and leave the 9-line overrun to P2-N058?",
+      "options": [
+        "C2 cuts to 200, trimming 9 lines it did not add",
+        "C2 ends no longer than 209 and P2-N058 fixes the overrun",
+        "The bound is raised, in P2-N058's criterion and here"
+      ],
+      "default": "C2 ends no longer than 209: the overrun predates this node, and the bound sits in another node's criteria where changing it is that node's work",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T484 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D359",
+      "node": "P5-N033",
+      "question": "The mailbox route needs no scheduled task for the assistant, so the test task trig_01WZ7SKcCRwbHhT1MqvygftZ and the secret agent/project-orchestrator/assistant have no use left. The node's note of 2026-12-02 says the task is deleted at the owner's word and the secret is the owner's to remove. Confirm both?",
+      "options": [
+        "Delete the task and remove the secret",
+        "Delete the task and keep the secret against a later need",
+        "Keep both"
+      ],
+      "default": "Delete the task and remove the secret: an unused fire token for a task bound to a session nobody watches is a credential with no purpose, and the design that needed it is gone",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T484 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D360",
+      "node": "P5-N033",
+      "question": "Ratify or strike the one term this specification introduces: wake comment, the comment the service posts on a mailbox carrying a watch's identifier and nothing else.",
+      "options": [
+        "Ratify it, with a row in docs/vocabulary.md",
+        "Strike it and write \"the comment the service posts on the mailbox\" in full each time"
+      ],
+      "default": "Ratify it: it is named in criteria 5, 6 and 16 and in the triager's events, and the long form is six words where one term does",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T484 at close.",
       "standing": false,
       "source": null
     }
