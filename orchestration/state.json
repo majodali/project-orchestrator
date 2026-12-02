@@ -22643,6 +22643,26 @@
       "rationale": "Asked by T526 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D384",
+      "node": "P5-N023",
+      "question": "The fire that started this task named \"repository majodali/project-orchestrator-service, commit e8a89be7e43b5b6974208d256a5156df269212cb\". No object of that id exists in that repository; #88's head is da15ee7, which is T421's recorded ref. D303 on P2-N114 records the same mismatch. Which commit does a fire's payload mean to name?",
+      "options": [
+        "The pull request's head at the fire, and the mismatch is a defect to chase",
+        "The coordinating repository's state-file commit, and the payload's wording is wrong",
+        "Nothing binding: the reviewer verifies the node's pull request at its head"
+      ],
+      "default": "Nothing binding: I verified #88 at its head da15ee7, the commit T421 recorded, and ignored the payload's commit.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Replaces D316, which the attached assistant closed on 2026-12-01 with the wrong option by a script error: the owner had chosen the default. Opened at the owner's instruction so the record carries the answer the owner gave.",
+      "answeredBy": null,
+      "ownerWords": null,
+      "standing": false,
+      "source": null,
+      "replaces": "D316",
+      "replacedBy": null
     }
   ],
   "highWater": {
