@@ -1024,10 +1024,7 @@
       "parent": "P5-N010",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T518: Criterion 5 not met: no share or medians over post-deploy tasks. Only T433's pre-deploy 0-of-417 exists, which D314 made the gate placeholder; the real numbers were due on this round (#153). Now measurable: T518, T519 carry a way. Finding: project-orchestrator-service's vendored plugin/scripts/lib/task-cost.ts keeps the old window (RU-012 drift). Criteria 1,2,3,4,6 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -16823,7 +16820,7 @@
       "id": "T521",
       "node": "P5-N010",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2Mue6dcJtoDuNVet7ev",
@@ -16832,11 +16829,11 @@
         "out": null
       },
       "opened": "2026-12-02T06:16:49Z",
-      "closed": null,
+      "closed": "2026-12-02T06:23:16Z",
       "base": "d2c099215b4316b9615ba25f02b06377960583ae",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework after failed verification T518: record criterion 5's real post-deploy share/medians over tasks carrying `taken`, and fix the RU-012 drift finding in project-orchestrator-service's vendored task-cost.ts window.",
+      "ref": "ef849bff99a10d1ab5c90180a5d65c25cb340686",
+      "pr": "majodali/project-orchestrator#153",
+      "summary": "Criterion 5: of 4 tasks opened since the deploy (T518-T521, state.json c8f03d5), all 4 carry a way (100%), all \"service\"; median total tokens by way: service 3,198,670 (n=3), beside the by-step medians (RU-019). No assistant/delegated tasks yet to compare. Criteria 1-4,6 stand from T508/T517. Ask: RU-012 drift in the service's vendored task-cost.ts is outside this repo's scope.",
       "notes": null,
       "taken": "service"
     }
@@ -22425,6 +22422,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T515 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D381",
+      "node": "P5-N010",
+      "question": "Verification (T518) found project-orchestrator-service's vendored plugin/scripts/lib/task-cost.ts out of sync with this repository's canonical source after criterion 3's window fix (RU-012 drift). This session's GitHub scope covers only majodali/project-orchestrator and cannot push the re-vendored file to the service repository, so this is work P5-N010's criteria do not cover and outside this node's work. How should it be fixed?",
+      "options": [
+        "Add a node in majodali/project-orchestrator-service for that repository's own implementer to run vendor_cost_hook.ts --check against its own checkout, then vendor and push (D204: writing to the service repo needs no owner approval)",
+        "Grant this repository's scheduled implementer push access to majodali/project-orchestrator-service so it can vendor and push directly",
+        "The owner re-vendors it by hand"
+      ],
+      "default": "Add a node in majodali/project-orchestrator-service for that repository's own implementer to run vendor_cost_hook.ts and push",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T521 at close.",
       "standing": false,
       "source": null
     }
