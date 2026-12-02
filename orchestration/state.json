@@ -17265,12 +17265,15 @@
       "step": "execute",
       "status": "closed",
       "role": "implementer",
-      "model": null,
+      "model": "claude-sonnet-5",
       "session": "session_015Vm2Ms84ZRTemmR7o8ZEYA",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 314,
+        "out": 130094,
+        "cacheRead": 44178995,
+        "cacheWrite": 351580
       },
+      "costSource": "transcript",
       "opened": "2026-12-02T21:43:37Z",
       "closed": "2026-12-02T22:10:46Z",
       "base": "758f67cf6e21a462bd560e1798c523602b612612",
