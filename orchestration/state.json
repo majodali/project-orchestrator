@@ -1136,7 +1136,7 @@
       "kind": "work",
       "title": "The triager that sorts the general events",
       "outcome": "The service fires a triager on five general events, at most once an interval, and it closes only an allowed kind of decision, leaves the rest for the owner with a reason, and notifies the owner once per batch.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N033",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -17215,6 +17215,27 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P2-N141, the guard on the service's files widened to the monthly journal, against its criteria and outcome. Read-only: change no file, merge nothing, report the verdict at task_close.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T534",
+      "node": "P5-N044",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Ms84ZRTemmR7o8ZEYA",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T21:43:37Z",
+      "closed": null,
+      "base": "758f67cf6e21a462bd560e1798c523602b612612",
+      "ref": null,
+      "pr": null,
+      "summary": "Build the triager: fire on five general events with suppression + hourly backstop, sort open decisions into the three outcomes via mayClose, notify the owner once per batch, behind triager.enabled (off).",
       "notes": null,
       "taken": "service"
     }
