@@ -4791,7 +4791,10 @@
       "parent": "P2-N123",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T495: Criterion 20 not met: M9 records \"no fired-session line has landed in that window yet, so the share is 0 of 0\", but the journal at the task's own base and close already held one in-window fire, 2026-12-02T02:19:01Z, matched by T494's claim. At verification: 2 fires, 0 unmatched. Criteria 15-19 met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -16103,7 +16106,7 @@
       "id": "T495",
       "node": "P2-N150",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsdB2DXFT1JkaZR9PW",
@@ -16112,11 +16115,11 @@
         "out": null
       },
       "opened": "2026-12-02T02:34:13Z",
-      "closed": null,
+      "closed": "2026-12-02T02:40:09Z",
       "base": "eb9b978ca643cc1f6eaf4f518cddcd5e99adaf40",
-      "ref": null,
+      "ref": "5f6753e63251828701968807a6cc70731644a21b",
       "pr": null,
-      "summary": "Verify P2-N123, the pages and prompts for a fired session, against every criterion in its specification, at the head of its pull request.",
+      "summary": "Criterion 20 not met: M9 records \"no fired-session line has landed in that window yet, so the share is 0 of 0\", but the journal at the task's own base and close already held one in-window fire, 2026-12-02T02:19:01Z, matched by T494's claim. At verification: 2 fires, 0 unmatched. Criteria 15-19 met.",
       "notes": null
     }
   ],
