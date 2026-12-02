@@ -134,3 +134,4 @@
 {"ts":"2026-12-02T02:06:40Z","event":"fired","node":"P2-N122","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","session":"session_015Vm2MrCd82PiLmNmJc4d7U"}
 {"ts":"2026-12-02T02:06:40Z","event":"fired-session","node":"P2-N122","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","sessionId":"cse_015Vm2MusSor1qfL8j71wXTX","sessionUrl":"https://claude.ai/code/cse_015Vm2MusSor1qfL8j71wXTX"}
 {"ts":"2026-12-02T02:06:52Z","event":"merge-watch-passed","repository":"majodali/project-orchestrator-service","sha":"83b2a8c1ce0c6c7ddfa94eefcbdd1c89bb5a2876"}
+{"ts":"2026-12-02T02:07:00Z","event":"state-written","task":"T491","node":"P2-N132","stage":null,"role":null,"model":null,"session":"cost hook, session b9aae0a9-2c3b-5f55-bbf1-390433d63f4d","ref":"4f20420df70ba7f8e10e7ea7dfa57cf8dc124067","note":"task_cost T491: 82 in, 19216 out, 4192351 cache read, 97984 cache write, claude-opus-5 (transcript)"}
