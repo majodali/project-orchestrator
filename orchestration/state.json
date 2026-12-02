@@ -3302,10 +3302,7 @@
       "parent": "P2-N141",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T533: Criterion 4 not met: lib/form-check-core.ts still reads only orchestration/journal.jsonl (369, 602, 611), neither widened nor named as not reading it. Criterion 2 not met now: at the repository's pin 1d71f5f the service's isWritablePath does cover the monthly shape, so checks.yml's comment that it cannot be read is false. Criteria 1, 3, 5 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -17268,7 +17265,7 @@
       "id": "T535",
       "node": "P2-N141",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mt9NTqEdWyQftwhUC9",
@@ -17277,11 +17274,11 @@
         "out": null
       },
       "opened": "2026-12-02T21:53:01Z",
-      "closed": null,
+      "closed": "2026-12-02T22:07:24Z",
       "base": "ad846598a1683f869431a0d60d5dd33eb12be3f1",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: widen lib/form-check-core.ts to read the monthly journal files, and fix checks.yml's path-rule comment/logic to use the service's isWritablePath at the pinned commit.",
+      "ref": "346668ddffce90ceee3e31907d7b0a577d586a1b",
+      "pr": "majodali/project-orchestrator#146",
+      "summary": "Fixed criterion 4 (named form-check-core.ts's three journal reads as intentionally unwidened, a retired-tool port) and criterion 2 (checks.yml now takes the path rule from the service's isWritablePath at pin 1d71f5f via a new script/module, widened by the frozen journal). Full suite green on PR #146.",
       "notes": null,
       "taken": "service"
     },
