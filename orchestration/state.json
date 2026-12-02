@@ -4751,7 +4751,10 @@
       "parent": "P2-N122",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T491: Criteria 1-14 met at b5aa900: build, 635 tests, lint, format pass locally; all six GitHub checks green; no service-owned file touched; criterion 10 re-measured independently (185/141/8/36, the same eight fires). Blocked: #92 no longer merges into main (83b2a8c) — one conflict in src/stateTools.ts's import list against 36ab72a. Rework: merge main, keeping STEP_ROLES, Candidate and supersededPullRequestsOf."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -15995,7 +15998,7 @@
       "id": "T491",
       "node": "P2-N132",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrCd82PiLmNmJc4d7U",
@@ -16004,11 +16007,11 @@
         "out": null
       },
       "opened": "2026-12-02T02:01:05Z",
-      "closed": null,
+      "closed": "2026-12-02T02:06:34Z",
       "base": "fc34b6b9e514658ee052c377f08d6ec0242f7951",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N122 against its fourteen criteria at the current head of majodali/project-orchestrator-service#92, covering the commits made since T482's close, and record the verdict.",
+      "ref": "b5aa90002ff669247cf5c3f72822037cace2e08d",
+      "pr": "majodali/project-orchestrator-service#92",
+      "summary": "Criteria 1-14 met at b5aa900: build, 635 tests, lint, format pass locally; all six GitHub checks green; no service-owned file touched; criterion 10 re-measured independently (185/141/8/36, the same eight fires). Blocked: #92 no longer merges into main (83b2a8c) — one conflict in src/stateTools.ts's import list against 36ab72a. Rework: merge main, keeping STEP_ROLES, Candidate and supersededPullRequestsOf.",
       "notes": null
     }
   ],
