@@ -194,4 +194,4 @@ Dependencies are in the state file, not in sibling order.
   - P2-N129 [verifying] Replacement of a closed decision
   - P2-N146 [done] A superseded pull request left out of a node's merge
   - P2-N156 [done] The service repository's copy of the cost script brought level, with a check
-  - P2-N158 [specified] The cost script's drift caught from the source's side
+  - P2-N158 [executing] The cost script's drift caught from the source's side
