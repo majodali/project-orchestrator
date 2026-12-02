@@ -16204,6 +16204,26 @@
       "pr": null,
       "summary": "Fix fireText so a fire's text names the node, step and the step's repository, and drops the commit sha, per P2-N145.",
       "notes": null
+    },
+    {
+      "id": "T500",
+      "node": "P2-N144",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtFZ38Ud6DZ4t565L4",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T03:03:48Z",
+      "closed": null,
+      "base": "ec5be85e342d0f8925770919d342e0fb578b7630",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N129, Replacement of a closed decision, against its outcome and criteria: check every criterion against the pull request's head, its checks and branch, and close with the verdict.",
+      "notes": null
     }
   ],
   "decisions": [
