@@ -21470,7 +21470,8 @@
       "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
       "ownerWords": "1. All as recommended.",
       "standing": false,
-      "source": null
+      "source": null,
+      "replacedBy": "D384"
     },
     {
       "id": "D317",
@@ -22654,11 +22655,11 @@
         "Nothing binding: the reviewer verifies the node's pull request at its head"
       ],
       "default": "Nothing binding: I verified #88 at its head da15ee7, the commit T421 recorded, and ignored the payload's commit.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Replaces D316, which the attached assistant closed on 2026-12-01 with the wrong option by a script error: the owner had chosen the default. Opened at the owner's instruction so the record carries the answer the owner gave.",
-      "answeredBy": null,
-      "ownerWords": null,
+      "chosen": "Nothing binding: the reviewer verifies the node's pull request at its head",
+      "decided": "2026-12-02",
+      "rationale": "The owner's answer of 2026-12-01 (\"All as recommended\", the session having recommended the default), recorded now in place of D316, which the session's script closed with the first option by mistake. No defect is chased beyond the fire text's wording, which P2-N145 removes.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. replace D316",
       "standing": false,
       "source": null,
       "replaces": "D316",
