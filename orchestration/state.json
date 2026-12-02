@@ -4964,7 +4964,10 @@
       "parent": "P2-N119",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T481: Criterion 7 not met: merging origin/main into #100 builds red — src/view/routes.ts imports JOURNAL_PATH, which store.ts no longer exports since P2-N133 (#95) rotated the journal. Criteria 1, 2 and 4 fail with it: the page must read journalPathFor's current and previous month, not the frozen journal.jsonl. 3, 5, 6 met; CI green at a71e8ec."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -15733,7 +15736,7 @@
       "id": "T481",
       "node": "P2-N143",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MubrhRWXT4VM9Aqm2i",
@@ -15742,11 +15745,11 @@
         "out": null
       },
       "opened": "2026-12-02T01:37:16Z",
-      "closed": null,
+      "closed": "2026-12-02T01:41:12Z",
       "base": "a0e6a9bff05b27aa619bf2806ee1112110f08ee6",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N119 \"The failed merge in the view\" against its criteria, continuing T479 after D350, D351 and D352 answered its three asks.",
+      "summary": "Criterion 7 not met: merging origin/main into #100 builds red — src/view/routes.ts imports JOURNAL_PATH, which store.ts no longer exports since P2-N133 (#95) rotated the journal. Criteria 1, 2 and 4 fail with it: the page must read journalPathFor's current and previous month, not the frozen journal.jsonl. 3, 5, 6 met; CI green at a71e8ec.",
       "notes": null
     },
     {

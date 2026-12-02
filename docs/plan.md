@@ -34,13 +34,13 @@ Gated nodes:
 
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - A fire's text without a commit (P2-N145) [majodali/project-orchestrator-service] [specified]
+- The failed merge in the view (P2-N119) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
 - Verification of A pull request's check state in the node panel (P5-N041) [majodali/project-orchestrator-service] [specified] — T483
 - Watches for the attached assistant and a triager for general events (P5-N033) [planned] — T484
 - Verification of The service's answer to a fired session (P2-N132) [majodali/project-orchestrator-service] [specified] — T482
-- Verification of The failed merge in the view (P2-N143) [majodali/project-orchestrator-service] [specified] — T481
 - A superseded pull request left out of a node's merge (P2-N146) [majodali/project-orchestrator-service] [executing] — T485
 
 ## In progress, children carry the work
@@ -64,7 +64,6 @@ Gated nodes:
 - The node a fired session is offered (P2-N113) [broken-down]
 - The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [verifying]
 - Report of a failed deploy after the service's own merge (P2-N080) [broken-down]
-- The failed merge in the view (P2-N119) [majodali/project-orchestrator-service] [verifying]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [verifying]
 
@@ -90,6 +89,7 @@ Gated nodes:
 - Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service] [specified] — T434: Criteria 1, 2, 5 met at #89 head 226eba2; build, lint, format, 547 tests reproduced, five checks green. Criterion 3 not met: task-cost.ts still measures every task from 2026-11-16, names no taken. Criterion 4 not met: no cost-window test. Criterion 6 not met: pin still e6138bb, which lacks taken. All three need D312's task in majodali/project-orchestrator (T408's precedent).
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459: Code and docs complete, tested, and passing CI on PR #146: the guard now covers the monthly journal directory; four scripts and five pages updated, each with a test. Criterion 1's failing-run evidence is missing: two reverted demonstration commits got no Actions run, likely because this shared repo's Actions are saturated by other sessions' very frequent main pushes.
+- Verification of The failed merge in the view (P2-N143) [majodali/project-orchestrator-service] [specified] — T481: Criterion 7 not met: merging origin/main into #100 builds red — src/view/routes.ts imports JOURNAL_PATH, which store.ts no longer exports since P2-N133 (#95) rotated the journal. Criteria 1, 2 and 4 fail with it: the page must read journalPathFor's current and previous month, not the frozen journal.jsonl. 3, 5, 6 met; CI green at a71e8ec.
 
 ## The plan
 
@@ -729,7 +729,7 @@ Documents: [plan](plans/orchestration-service.md).
     The view's landing page and the node's own page name each failed merge watch still open, with the commit, the failing checks and the node.
     after P2-N118
     Note: C2 of P2-N080. Its criteria are the seven under "C2 — the failed merge in the view" in docs/specs/p2-n080-deploy-report.md. D247: it does not wait for P5-N003; it adds a line beside the commit-check line the landing page already shows, and line P5's work may re-site it (the lists on that page are to be replaced by statuses on the tree, P5-N003's change X2). Work in majodali/project-orchestrator-service. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-    - check: **Verification of The failed merge in the view** (P2-N143, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The failed merge in the view** (P2-N143, specified, blocked: T481: Criterion 7 not met: merging origin/main into #100 builds red — src/view/routes.ts imports JOURNAL_PATH, which store.ts no longer exports since P2-N133 (#95) rotated the journal. Criteria 1, 2 and 4 fail with it: the page must read journalPathFor's current and previous month, not the frozen journal.jsonl. 3, 5, 6 met; CI green at a71e8ec.) [majodali/project-orchestrator-service]
       P2-N119 is verified against its outcome.
   - **The rule for a failed check after a merge** (P2-N120, done 2026-12-01)
     How we work says what happens when a check fails after a merge the service made: the node stays done, a decision opens on it, the view marks it, and the owner's three options.
