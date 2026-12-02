@@ -21842,9 +21842,11 @@
         "Verify P5-N044 on its other criteria and raise a separate node to record the seven-day figures"
       ],
       "default": "Narrow it to the first 24 hours: it keeps RU-019's record and the stated method intact, is the smallest change to criteria the owner has already accepted, and the caps the figures test are a fault bound rather than an expected load. Option 3 would make a third child, which the node's note does not cut.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T496 at close.",
+      "chosen": "Narrow the window to the first 24 hours after P5-N044 deploys, and verify on that record",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. All as recommended",
       "standing": false,
       "source": null
     },
