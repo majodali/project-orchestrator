@@ -16473,6 +16473,26 @@
       "pr": null,
       "summary": "Rework: criterion 3 (cost hook measures a taken:\"assistant\" task from its claim, D229) and criterion 4's cost-window test in plugin/scripts/lib/task-cost.ts. Criterion 6 (pin bump) stays unmet: PR majodali/project-orchestrator-service#89 carrying the taken field is not yet merged to that repo's main.",
       "notes": null
+    },
+    {
+      "id": "T509",
+      "node": "P2-N150",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrmzZeFrsq7HU6V34N",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T05:07:02Z",
+      "closed": null,
+      "base": "910d876fe69f88efd3c230b8ee73d0b785521ab9",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N123, the pages and prompts for a fired session, against its criteria after the rework that T495 blocked on criterion 20.",
+      "notes": null
     }
   ],
   "decisions": [
