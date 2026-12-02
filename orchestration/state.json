@@ -5426,7 +5426,7 @@
       "kind": "work",
       "title": "A superseded pull request left out of a node's merge",
       "outcome": "A node whose rework replaced its pull request with a new one is finished by merging the new one, and the closed, unmerged one it replaced does not stop it.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5439,6 +5439,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-02 (D348, raised by the reviewer of P5-N036 and answered as the delegating session recommended: option A alone). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It starts by itself (D204). P5-N036 (a pull request's check state in the node panel) waits for it: the owner declined to edit the state file by hand.\n\nWhy. A node's merge set is every pull request its closed tasks name (`pullRequestsOf`). P5-N036's first execute task (T461) closed with majodali/project-orchestrator-service#99; its rework (T475) could not push to that branch, opened #101 on a new branch and closed #99 as superseded. At the verification's close `ensureMerged` refused: \"#99 cannot be merged: it was closed without merging. Nothing was committed; a node is done only when its pull request is merged.\" The rule is right for a pull request someone closed by mistake, and wrong for one a later task on the same node replaced.\n\nCriteria.\n1. At a node's merge, a pull request that is closed and unmerged is left out when a later closed execute task on the same node names a different pull request in the same repository; the node is then finished by merging the rest.\n2. A closed, unmerged pull request with no later one in its repository on the node is refused as today, with today's words.\n3. The task's close answer and the journal name each pull request left out and the one that replaced it, so the record shows what was merged and what was not.\n4. A task's `pr` field is not rewritten: the record of what each task delivered stays as it was.\n5. The view's accept-review action follows the same rule, since it calls the same merge.\n6. Tests cover a superseded pull request left out, one closed with nothing after it refused, two repositories on one node each judged by its own, and the answer's naming. No existing test changes except to add.\n7. Build, tests, lint, format and the browser checks pass on the pull request.\n\nAfter the deploy, not a criterion: the next verify task on P5-N036's check node, P5-N041, closes it, and majodali/project-orchestrator-service#101 merges."
+    },
+    {
+      "id": "P2-N148",
+      "kind": "check",
+      "title": "Verification of A superseded pull request left out of a node's merge",
+      "outcome": "P2-N146 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N146",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     }
   ],
   "tasks": [
@@ -15822,7 +15841,7 @@
       "id": "T485",
       "node": "P2-N146",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mt28PX4HNzgc9Svj2F",
@@ -15831,11 +15850,11 @@
         "out": null
       },
       "opened": "2026-12-02T01:39:33Z",
-      "closed": null,
+      "closed": "2026-12-02T01:54:46Z",
       "base": "1fae1ff163e8e51b20486b5c96d949fc72162c6e",
-      "ref": null,
-      "pr": null,
-      "summary": "Leave a closed, superseded pull request out of a node's merge set when a later closed execute task on the same node names a different PR in the same repo; keep refusing an unmerged PR with none after it; record the substitution in the close answer and journal.",
+      "ref": "36ab72a197b6c900ecd6a235ab287112478a79cc",
+      "pr": "majodali/project-orchestrator-service#103",
+      "summary": "A superseded, closed-unmerged pull request is left out of a node's merge when a later closed execute task named a different one in the same repository; refused as before otherwise. task_close's answer and journal name the substitution.",
       "notes": null
     },
     {
