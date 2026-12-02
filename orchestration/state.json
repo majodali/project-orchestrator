@@ -16172,7 +16172,7 @@
       "id": "T496",
       "node": "P5-N033",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2Ms9kVrQpGgYrKF8inT",
@@ -16181,11 +16181,11 @@
         "out": null
       },
       "opened": "2026-12-02T03:01:27Z",
-      "closed": null,
+      "closed": "2026-12-02T03:08:36Z",
       "base": "5cacbb6ed52971c6716c539f10ba2b83660e3bb5",
-      "ref": null,
-      "pr": null,
-      "summary": "Break down P5-N033 into children at the depth the specification carries: the watch tier first, then the triager, entered identified with their outcomes, order and repositories.",
+      "ref": "cd561d0d2554d5f8f22bfd7f73afa7fb1e626286",
+      "pr": "majodali/project-orchestrator#152",
+      "summary": "Broke P5-N033 down: P5-N043 (the watch, criteria 1-11) and P5-N044 (the triager, criteria 12-16), both specified, both in the service, P5-N044 after P5-N043. The plan names each child, its criteria and two findings: no session can post as the service's App, and criterion 15's seven-day window would fail P5-N044's verification. Two asks.",
       "notes": null
     },
     {
@@ -21710,6 +21710,38 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T501 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D369",
+      "node": "P5-N033",
+      "question": "The specification's criterion 1 wants evidence, before P5-N043 writes any code, that a comment posted by the service's own GitHub App on a mailbox is relayed to the subscribing session. T496 found the service has no comment-posting path today and its App private key is held in Secrets Manager (src/githubAppConfig.ts), so no session can post as the App. How is that one comment posted?",
+      "options": [
+        "P5-N043's first task writes a throwaway probe, run with the service's own credentials in its deployed environment, that posts one comment on the mailbox and is not shipped",
+        "The owner posts the one comment with the App's credentials and the session records whether, when and how it was relayed",
+        "Adopt the proven fallback now - a check the service causes to finish on the mailbox, already shown to wake a subscribed session - and have criterion 1 record that choice instead of testing a comment"
+      ],
+      "default": "The throwaway probe: it answers exactly what the criterion asks, costs one deploy and no owner action, and ships nothing. \"Before any code\" is read as before the watch tier's shipped code, the probe being the measurement itself.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T496 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D370",
+      "node": "P5-N033",
+      "question": "Criterion 15's second measurement runs over the first seven days after P5-N044 deploys. A node sits in verifying for that week, and a reviewer closes an unmeasurable criterion blocked, so the criterion as written fails the node it belongs to. Which way?",
+      "options": [
+        "Narrow the window to the first 24 hours after P5-N044 deploys, and verify on that record",
+        "Keep seven days and let P5-N044 stay in verifying until the figures exist",
+        "Verify P5-N044 on its other criteria and raise a separate node to record the seven-day figures"
+      ],
+      "default": "Narrow it to the first 24 hours: it keeps RU-019's record and the stated method intact, is the smallest change to criteria the owner has already accepted, and the caps the figures test are a fault bound rather than an expected load. Option 3 would make a third child, which the node's note does not cut.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T496 at close.",
       "standing": false,
       "source": null
     }
