@@ -4751,10 +4751,7 @@
       "parent": "P2-N122",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T491: Criteria 1-14 met at b5aa900: build, 635 tests, lint, format pass locally; all six GitHub checks green; no service-owned file touched; criterion 10 re-measured independently (185/141/8/36, the same eight fires). Blocked: #92 no longer merges into main (83b2a8c) — one conflict in src/stateTools.ts's import list against 36ab72a. Rework: merge main, keeping STEP_ROLES, Candidate and supersededPullRequestsOf."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -16021,7 +16018,7 @@
       "id": "T492",
       "node": "P2-N122",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MusSor1qfL8j71wXTX",
@@ -16030,11 +16027,11 @@
         "out": null
       },
       "opened": "2026-12-02T02:07:25Z",
-      "closed": null,
+      "closed": "2026-12-02T02:11:32Z",
       "base": "d74bd93481aae7daa0e9520595a0c1a517e1f54e",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of PR #92: resolve merge conflict against main in src/stateTools.ts's import list, keeping STEP_ROLES, Candidate and supersededPullRequestsOf.",
+      "ref": "0d4e6b627969ed0bef31e2fb11f39a131e5be1ce",
+      "pr": "majodali/project-orchestrator-service#92",
+      "summary": "Rework resolved: merged main into #92's branch, resolving the src/stateTools.ts import-list conflict by keeping STEP_ROLES, Candidate and supersededPullRequestsOf together. Build, 653 tests (2 skipped), lint and format pass locally; all six GitHub checks green; PR #92 now mergeable_state clean. Criteria 1-14 stand as T450/T490 left them.",
       "notes": null
     }
   ],
