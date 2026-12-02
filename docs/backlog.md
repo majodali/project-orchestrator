@@ -128,6 +128,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Three faults of the first automatic preview dispatch** (P2-N099) [majodali/project-orchestrator-service] — When: 2026-11-29. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The step's repository and the break down offer in the loop** (P2-N111) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: [plan](plans/p2-n071-break-down-and-repository.md).
 - [x] **The offer rule in this repository's pages and tools** (P2-N112) — When: 2026-12-01. Status: done. Pointer: [plan](plans/p2-n071-break-down-and-repository.md).
+- [x] **The service's answer to a fired session** (P2-N122) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: [plan](plans/p2-n113-fired-session-node.md).
 - [x] **This repository's type check passing after the pin move** (P2-N130) — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Readable long text on the view's node page** (P2-N077) [majodali/project-orchestrator-service] — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The merge watch and the report** (P2-N118) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
@@ -189,8 +190,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **A preview a verification can rely on for its own pull request** (P2-N121) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **The break down offer and the planning step's repository** (P2-N071) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n071-break-down-and-repository.md), [spec](specs/p2-n071-break-down-and-repository.md).
 - [ ] **The node a fired session is offered** (P2-N113) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n113-fired-session-node.md), [spec](specs/p2-n113-fired-session-node.md).
-- [ ] **The service's answer to a fired session** (P2-N122) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p2-n113-fired-session-node.md).
-- [ ] **The pages and prompts for a fired session** (P2-N123) — When: after P2-N122. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n113-fired-session-node.md).
+- [ ] **The pages and prompts for a fired session** (P2-N123) — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p2-n113-fired-session-node.md).
 - [ ] **A fire's text without a commit** (P2-N145) [majodali/project-orchestrator-service] — When: not dated. Status: specified, ready, starts automatically. Pointer: `orchestration/state.json`.
 - [ ] **Report of a failed deploy after the service's own merge** (P2-N080) — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p2-n080-deploy-report.md), [spec](specs/p2-n080-deploy-report.md).
 - [ ] **What a reviewer needs from the preview, answered by the service** (P2-N116) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md).

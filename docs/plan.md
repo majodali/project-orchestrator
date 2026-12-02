@@ -21,6 +21,7 @@ Open decisions:
 - D361 on The failed merge in the view (P2-N119) [majodali/project-orchestrator-service]: The specification's "The journal lines" section (docs/specs/p2-n080-deploy-report.md) lists merge-watch-failed as adding only `decision`; PR #100 also writes `failing` (each failing check, named and linked) so criterion 4's journal-only read is possible. Amend the section to list `failing`? Default: A: amend the section to list `failing` on merge-watch-failed. Unanswered, the verdict stands and the section stays as written.
 - D362 on The failed merge in the view (P2-N119) [majodali/project-orchestrator-service]: D350 allowed "one cached journal read at the page's commit" and one extra round trip per new commit. P2-N133's rotation makes it two reads (previous and current month, as StateStore.readJournalAt bounds it), and a month file absent at that commit is re-read on every page load, because readOptionalAtPageSha does not cache a 404. Ratify two reads? Default: A: ratify the two bounded reads and leave the uncached 404 as it is. Unanswered, the verdict stands and nothing changes.
 - D363 on Verification of Report of a failed deploy after the service's own merge (P2-N149): P2-N080's own criterion 1 (docs/specs/p2-n080-deploy-report.md, "P2-N080's own criteria") says one failed post-merge check has reached you as an open decision, then adds that under RU-019 "the record meets this whichever way the first case falls" and that a fault injected against the preview counts where no real one occurred. The record at b61dd7f: 8 merge-watch lines, 6 merge-watch-passed, 0 merge-watch-failed, 0 none, 0 unread, 2 open; no decision whose question begins "Post-merge check" exists in orchestration/state.json; no fault was injected, and this verification injected none (it changed no file and called no deployment). The two sentences disagree on whether a passing-only record meets the criterion, and the verdict turns on it. Which reading governs? Default: A: the record so far meets criterion 1 under RU-019, and the verification closes closed on the next offer. Unanswered, nothing moves: P2-N080 stays verifying and this check node stays gated.
+- D364 on The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service]: Criterion 7 says task_next "reads the journal at most once per call". Since P2-N133's rotation, one readJournalAt fetches two monthly files, so task_next makes one journal read but two file reads (test/stateTools.test.ts asserts exactly that: one current-month read, two journal reads in all). Which reading does criterion 7 carry? Default: A: one readJournalAt call per task_next call; the criterion stands met and nothing reopens, the rotation's cost being D362's matter on P2-N119.
 
 Gated nodes:
 
@@ -41,11 +42,12 @@ Gated nodes:
 
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - Watches for the attached assistant and a triager for general events (P5-N033) [specified]
+- The pages and prompts for a fired session (P2-N123) [specified]
 - A fire's text without a commit (P2-N145) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
-- Verification of The service's answer to a fired session (P2-N132) [majodali/project-orchestrator-service] [specified] — T493
+None.
 
 ## In progress, children carry the work
 
@@ -66,7 +68,6 @@ Gated nodes:
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
 - The break down offer and the planning step's repository (P2-N071) [broken-down]
 - The node a fired session is offered (P2-N113) [broken-down]
-- The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [verifying]
 - Report of a failed deploy after the service's own merge (P2-N080) [verifying]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [verifying]
@@ -85,7 +86,6 @@ Gated nodes:
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [specified] — after The pilot on this deployment (P2-N058)
 - View trial with its measured delay (P2-N041) [majodali/project-orchestrator-service] [specified] — after Session, duration and criteria on pages (P2-N039) [majodali/project-orchestrator-service], Feedback in place and the node panel (P2-N040) [majodali/project-orchestrator-service]
 - Session field adopted in this repository (P2-N042) [specified] — after Session, duration and criteria on pages (P2-N039) [majodali/project-orchestrator-service]
-- The pages and prompts for a fired session (P2-N123) [specified] — after The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service]
 - The reviewer's page and the process pages on a reading (P2-N128) [specified] — after The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service]
 
 ## Blocked
@@ -698,13 +698,10 @@ Documents: [plan](plans/orchestration-service.md).
     A session the service fired learns from the service, not from the fire's text, the node and step it was fired for; and a fire whose session claimed another node is not counted a bare attempt against it.
     [plan](plans/p2-n113-fired-session-node.md), [spec](specs/p2-n113-fired-session-node.md)
     Note: C3 of P2-N071, added by its specify step (T374) for the third gap the node's note recorded at the owner's instruction, 2026-12-01 ("Note the cause."), after the plan step closed. Its plan step settles the note's four questions, as docs/specs/p2-n071-break-down-and-repository.md lists them: the trusted channel by which a fired session learns its node and step; what the session does when that node is no longer on offer; how a fire whose session claimed another node is counted; and the order task_next gives when nothing was fired, which is an ask of the owner at T374's close, a new field being scope. That ask's default is that no order field is added and the plan settles only the channel. The specification's F4, F5 and F6 are the evidence: the fire's text reaches the session as untrusted data, and the fired-session identifier matched the session's own in three of today's four fires. Its work is in majodali/project-orchestrator-service, but the field is left clear while the node is planned, the interim the owner set on P2-N080 and P2-N081 ("clear them", 2026-11-30), for the reason this node exists; its plan step sets it. No `after`: its work meets C1's (P2-N111) in the same two files, so its pull request is expected after C1's merge and its session rebases, which is sequencing, not a dependency (RU-018). Recorded at the owner's instruction, 2026-12-01 (D303, answered A: record it here and change nothing now). The text a fire carries names "repository <the step's repository>, commit <sha>" in one sentence (`fireText`, src/fire/run.ts), and the commit is the coordinating repository's state commit, not a commit of the step's repository. Two reviewers looked that commit up in the service repository and found none (D303 on P2-N114, D316 on P5-N023; D291 on P2-N115 met the same). A fired session treats the fire's text as untrusted and verifies a pull request at its head, so nothing went wrong; the sentence misleads. What a fired session is told is this node's subject: the plan either drops the commit from the text, or names whose commit it is. A correction, by the session that closed D316. The owner answered D316 with its default: nothing in the fire's payload is binding, and the reviewer verifies the node's pull request at its head. The session's script recorded the first option instead, "The pull request's head at the fire, and the mismatch is a defect to chase". A closed decision cannot be amended, so the owner's answer is recorded here: the default stands, and no defect is to be chased beyond the wording above.
-    - **The service's answer to a fired session** (P2-N122, verifying) [majodali/project-orchestrator-service]
+    - **The service's answer to a fired session** (P2-N122, done 2026-12-02) [majodali/project-orchestrator-service]
       `task_next` answers a session the service fired with the node and step it was fired for, matched on the session's own identifier and answered first while on offer, and the bare-attempt count ignores a fire whose session claimed anything.
-      [plan](plans/p2-n113-fired-session-node.md)
+      [plan](plans/p2-n113-fired-session-node.md) · 1 open decision
       Note: C1 of P2-N113, added by its specify step (T393) under D280, which ratified the split: criteria 1 to 14 of docs/specs/p2-n113-fired-session-node.md, the service side — `parseTaskOpens`, `sessionBody`, `matchFiredFor` with the six-hour window and `answeredFires` in `src/fire/ledger.ts`, two appended optional parameters on `decideFires`, and the `firedFor` shape beside `brief` in `src/stateTools.ts`. Entered specified: its criteria are written, so it needs no plan step. No `after` on P2-N111: its work meets P2-N111's in `src/fire/decide.ts` and `src/fire/ledger.ts`, so its pull request is expected after that merge and its session rebases, which is sequencing, not a dependency (RU-018).
-      - check: **Verification of The service's answer to a fired session** (P2-N132, specified) [majodali/project-orchestrator-service]
-        P2-N122 is verified against its outcome.
-        [plan](plans/p2-n113-fired-session-node.md)
     - **The pages and prompts for a fired session** (P2-N123, specified)
       The process pages, the three role pages and the vocabulary say how a fired session learns its node, every session passes its own identifier, the owner has the stored prompts' sentences, and the pin carries C1.
       after P2-N122 · [plan](plans/p2-n113-fired-session-node.md)
