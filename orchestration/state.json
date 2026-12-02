@@ -21350,9 +21350,11 @@
         "Strike it and write \"the comment the service posts on the mailbox\" in full each time"
       ],
       "default": "Ratify it: it is named in criteria 5, 6 and 16 and in the triager's events, and the long form is six words where one term does",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T484 at close.",
+      "chosen": "Ratify it, with a row in docs/vocabulary.md",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Resolve it again; 2 and 3 as recommended.",
       "standing": false,
       "source": null
     },
