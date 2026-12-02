@@ -33,7 +33,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N024 [done] The session on the task
     - P5-N030 [done] The view at the full width of the window
     - P5-N031 [done] The view's browser checks in the pull-request checks
-    - P5-N036 [verifying] A pull request's check state in the node panel
+    - P5-N036 [done] A pull request's check state in the node panel
     - P5-N037 [done] The marks for what needs the owner kept current without a reload
     - P5-N039 [done] The browser checks' test derived from the folder
   - P5-N005 [broken-down] The attached assistant's part in the process — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
@@ -43,7 +43,9 @@ Dependencies are in the state file, not in sibling order.
     - P5-N009 [done] The three ways a task is taken — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N010 [verifying] The way a task was taken on its record — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N011 [done] The W-008 amendment proposal — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
-    - P5-N033 [specified] Watches for the attached assistant and a triager for general events — plan: plans/p5-n033-watches-and-triager.md · spec: specs/p5-n033-watches-and-triager.md
+    - P5-N033 [broken-down] Watches for the attached assistant and a triager for general events — plan: plans/p5-n033-watches-and-triager.md · spec: specs/p5-n033-watches-and-triager.md
+      - P5-N043 [executing] The watch a session sets and the mailbox it wakes — plan: plans/p5-n033-watches-and-triager.md · spec: specs/p5-n033-watches-and-triager.md
+      - P5-N044 [specified] The triager that sorts the general events — plan: plans/p5-n033-watches-and-triager.md · spec: specs/p5-n033-watches-and-triager.md
 - P3-N001 [broken-down] Project comprehension and continuous implementation — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
   - P3-N003 [broken-down] Common risk catalogue — plan: plans/p3-n003-common-risk-catalogue.md · spec: specs/p3-n003-common-risk-catalogue.md
     - P3-N010 [done] First risk class end to end — plan: archive/plans/p3-n010-one-class-end-to-end.md · spec: specs/p3-n003-common-risk-catalogue.md
@@ -169,11 +171,11 @@ Dependencies are in the state file, not in sibling order.
     - P2-N112 [done] The offer rule in this repository's pages and tools — plan: plans/p2-n071-break-down-and-repository.md
     - P2-N113 [broken-down] The node a fired session is offered — plan: plans/p2-n113-fired-session-node.md · spec: specs/p2-n113-fired-session-node.md
       - P2-N122 [done] The service's answer to a fired session — plan: plans/p2-n113-fired-session-node.md
-      - P2-N123 [specified] The pages and prompts for a fired session — plan: plans/p2-n113-fired-session-node.md
-      - P2-N145 [specified] A fire's text without a commit
+      - P2-N123 [verifying] The pages and prompts for a fired session — plan: plans/p2-n113-fired-session-node.md
+      - P2-N145 [done] A fire's text without a commit
     - P2-N130 [done] This repository's type check passing after the pin move
   - P2-N077 [done] Readable long text on the view's node page
-  - P2-N080 [verifying] Report of a failed deploy after the service's own merge — plan: plans/p2-n080-deploy-report.md · spec: specs/p2-n080-deploy-report.md
+  - P2-N080 [done] Report of a failed deploy after the service's own merge — plan: plans/p2-n080-deploy-report.md · spec: specs/p2-n080-deploy-report.md
     - P2-N118 [done] The merge watch and the report
     - P2-N119 [done] The failed merge in the view
     - P2-N120 [done] The rule for a failed check after a merge

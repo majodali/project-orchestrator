@@ -1,7 +1,8 @@
 # Watches and a triager for general events (P5-N033)
 
-Status: specified (T484, 2026-12-02, over the mailbox route; T467 the day
-before, planned at T446). Child of
+Status: broken-down (T496, 2026-12-02: the two children of "The path" are
+entered `specified`, P5-N043 then P5-N044; specified at T484 over the mailbox
+route, T467 the day before, planned at T446). Child of
 [P5-N005](p5-n005-attached-assistant.md), added at the owner's instruction.
 Reader: the owner and the sessions that take the two children, who know [how we
 work](../process/how-we-work.md) and nothing else. The shapes, the criteria and
@@ -202,8 +203,30 @@ P5-N008's pin and T408 carried it.
 
 | Change | What changes | Repository | Judged by | Order |
 |---|---|---|---|---|
-| **C1. The watch** | Criterion 1's evidence that an App-authored comment is relayed, then the three tools, the mailbox registration, the five conditions, the journal records, the evaluation inside the write path, the session-body match, the wake comment under its daily cap, the refusal to merge or count a mailbox, the unanswered-wake record, and the view's list on a node. | the service | Tests; the measured bytes of a `task_open` answer with and without live watches; and criterion 1's record whichever way it falls. | First |
-| **C2. The triager** | The five events, the suppression interval and its hourly backstop, the allowed-close list, the three outcomes per decision, the owner's one notification, and — in a second execute task here — how-we-work.md, task-loop.md, the role pages and `docs/vocabulary.md`. | the service, then this one | Tests; the fires and events measured over seven days; the measured reach of the allowed-close list; and both process pages' line counts. | After C1 |
+| **C1. The watch** (**P5-N043**, "The watch a session sets and the mailbox it wakes") | Criterion 1's evidence that an App-authored comment is relayed, then the three tools, the mailbox registration, the five conditions, the journal records, the evaluation inside the write path, the session-body match, the wake comment under its daily cap, the refusal to merge or count a mailbox, the unanswered-wake record, and the view's list on a node. | the service | Tests; the measured bytes of a `task_open` answer with and without live watches; and criterion 1's record whichever way it falls. | First |
+| **C2. The triager** (**P5-N044**, "The triager that sorts the general events") | The five events, the suppression interval and its hourly backstop, the allowed-close list, the three outcomes per decision, the owner's one notification, and — in a second execute task here — how-we-work.md, task-loop.md, the role pages and `docs/vocabulary.md`. | the service, then this one | Tests; the fires and events measured over seven days; the measured reach of the allowed-close list; and both process pages' line counts. | After C1 |
+
+**The cut, as T496 entered it.** Both children are `specified`, their criteria
+already written, so each offers `execute` (RU-020). Each carries
+majodali/project-orchestrator-service as its repository, so the service never
+offers it under the coordinating one; a `plan`, `specify` or `break down` step is
+worked here whatever a node carries (P2-N071). P5-N044 waits on P5-N043, a real
+dependency and not sibling order (RU-018): it sets watches for the assistant and
+evaluates the `quiet` condition, both of which P5-N043 builds.
+
+| Node | The specification's criteria it carries |
+|---|---|
+| **P5-N043** | 1 to 11; the `watch.enabled` half of 14; the service half of 17 |
+| **P5-N044** | 12, 13, 15, 16; the `triager.enabled` half of 14; this repository's half of 17, in its second execute task |
+
+**Two things T496 found while cutting, each an ask at its close.** First, the
+service has no comment-posting path today and its GitHub App private key is held
+in Secrets Manager (`src/githubAppConfig.ts`), so no session can post as the App:
+criterion 1's evidence needs a one-off probe run with the service's credentials,
+or the owner's hand, and that is settled before P5-N043 writes code. Second,
+criterion 15's second measurement runs over the first seven days after P5-N044
+deploys, which would hold that node in `verifying` for a week and so fail its
+verification; the window or its placement is the owner's to set.
 
 ## Criteria
 
