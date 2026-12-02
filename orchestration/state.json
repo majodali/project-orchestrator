@@ -21792,9 +21792,11 @@
         "B: a node to read the frozen journal once for open watches, or to close that one line, so the record has no silent hole"
       ],
       "default": "A: accept it; it cannot recur and no node is entered.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T497 at close.",
+      "chosen": "A: accept it - a one-time cutover artifact that cannot recur, because isWritablePath forbids writing the frozen journal, and the service's four later merges all closed merge-watch-passed",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. All as recommended",
       "standing": false,
       "source": null
     },
