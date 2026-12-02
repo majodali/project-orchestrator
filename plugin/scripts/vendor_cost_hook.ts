@@ -18,70 +18,34 @@
  * directory, this generator never guesses a destination for a second
  * repository: the target root is a required argument.
  *
+ * `--check` is this repository's own pull-request check (P2-N158): it
+ * runs against a read-only checkout of the consumer repository and
+ * fails when the two differ, naming the files, UNLESS this
+ * repository's `plugin/scripts/vendor-drift-exception.json` names the
+ * node, in this project's own plan, that will carry the refresh
+ * (./lib/vendor-cost-hook.ts has the rule in full). `--check` never
+ * writes anything, in either repository.
+ *
  * Usage: vendor_cost_hook.ts [--check] <target-root>
- *   --check: exit 1 if the target's copy is out of sync (for an
- *            audit against a read-only checkout of the other
- *            repository), changing nothing.
+ *   --check: exit 1 if the target's copy is out of sync and not
+ *            covered by an exception (for an audit against a
+ *            read-only checkout of the other repository), changing
+ *            nothing.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
+import {
+  currentFiles,
+  driftNames,
+  expectedFiles,
+  readDriftException,
+} from "./lib/vendor-cost-hook.ts";
 import { preflightNodeOrExit } from "./lib/node-preflight.ts";
 
 preflightNodeOrExit("vendor_cost_hook");
 
-const FILES = [
-  "plugin/scripts/task_cost_hook.ts",
-  "plugin/scripts/lib/task-cost.ts",
-] as const;
-
-function header(sourcePath: string): string {
-  return (
-    `// Generated from ${sourcePath} in majodali/project-orchestrator` +
-    " by vendor_cost_hook.ts (RU-012) - do not edit here; edit the" +
-    " source and re-run.\n"
-  );
-}
-
-/** Inserts the header after a shebang line, when there is one, so the
- * vendored file still runs as a script; otherwise prepends it. */
-function withHeader(text: string, sourcePath: string): string {
-  const h = header(sourcePath);
-  if (text.startsWith("#!")) {
-    const nl = text.indexOf("\n");
-    if (nl !== -1) return text.slice(0, nl + 1) + h + text.slice(nl + 1);
-  }
-  return h + text;
-}
-
-function expectedFiles(sourceRoot: string): Map<string, string> {
-  const expected = new Map<string, string>();
-  for (const rel of FILES) {
-    const text = readFileSync(path.join(sourceRoot, rel), "utf-8");
-    expected.set(rel, withHeader(text, rel));
-  }
-  return expected;
-}
-
-function currentFiles(targetRoot: string): Map<string, string> {
-  const current = new Map<string, string>();
-  for (const rel of FILES) {
-    const file = path.join(targetRoot, rel);
-    if (existsSync(file)) current.set(rel, readFileSync(file, "utf-8"));
-  }
-  return current;
-}
-
-function driftNames(
-  expected: Map<string, string>,
-  current: Map<string, string>,
-): string[] {
-  const drift = new Set<string>();
-  for (const [rel, text] of expected) {
-    if (current.get(rel) !== text) drift.add(rel);
-  }
-  return [...drift].sort();
-}
+const REPOSITORY = "majodali/project-orchestrator";
 
 function main(): number {
   const args = process.argv.slice(2);
@@ -99,7 +63,7 @@ function main(): number {
   const sourceRoot = path.resolve(import.meta.dirname, "..", "..");
   const targetRoot = path.resolve(targetArg);
 
-  const expected = expectedFiles(sourceRoot);
+  const expected = expectedFiles(sourceRoot, REPOSITORY);
   const current = currentFiles(targetRoot);
   const drift = driftNames(expected, current);
 
@@ -109,6 +73,19 @@ function main(): number {
   }
 
   if (check) {
+    let exception;
+    try {
+      exception = readDriftException(sourceRoot);
+    } catch (err) {
+      console.log(`vendor_cost_hook: ${(err as Error).message}`);
+      return 1;
+    }
+    if (exception) {
+      console.log(
+        `vendor_cost_hook: OUT OF SYNC: ${drift.join(", ")} (exempt: ${exception.node} will refresh the copy)`,
+      );
+      return 0;
+    }
     console.log(`vendor_cost_hook: OUT OF SYNC: ${drift.join(", ")}`);
     return 1;
   }
