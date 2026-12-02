@@ -15607,7 +15607,7 @@
       "id": "T478",
       "node": "P5-N041",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqoDwzxRvJuSfK3iVg",
@@ -15616,11 +15616,11 @@
         "out": null
       },
       "opened": "2026-12-02T00:08:45Z",
-      "closed": null,
+      "closed": "2026-12-02T00:17:40Z",
       "base": "62c3f25b10eab18b76d96ae84d11a0b1bea62f5d",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N036 (a pull request's check state in the node panel) against its criteria and outcome, at the head of its pull request.",
+      "ref": "cfaf4daddbc12f78b52644517a11cce90d4c254f",
+      "pr": "majodali/project-orchestrator-service#101",
+      "summary": "All six criteria met at #101's head cfaf4dad. The close as closed was refused: #99, superseded by the rework and closed without merging, is still in P5-N036's merge set. The owner decides how #99 leaves it; verify then re-runs and closes with no further work on the node.",
       "notes": null
     }
   ],
@@ -20620,6 +20620,37 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T467 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D348",
+      "node": "P5-N041",
+      "question": "P5-N036's merge set is pullRequestsOf(P5-N036) = [majodali/project-orchestrator-service#99, #101], because T461 closed with #99 and T475 closed with #101. T475 opened #101 on a new branch (force-pushing t461-p5-n036-pr-check-state was denied) and closed #99 as superseded. ensureMerged refuses a closed, unmerged pull request, so task_close answered word for word: \"majodali/project-orchestrator-service#99 cannot be merged: it was closed without merging. Nothing was committed; a node is done only when its pull requests are merged.\" No tool a session holds can change a closed task's pr. How should #99 leave the merge set? Every criterion of P5-N036 is met at #101's head cfaf4dad, so this is the only thing between the node and done.",
+      "options": [
+        "A: a new node in majodali/project-orchestrator-service so the merge set skips a closed, unmerged pull request that a later execute task on the same node superseded, and the state records it superseded (D148: what is hard to automate goes into the service). P5-N036 stays in verifying until that node lands, then this verification re-runs and closes closed.",
+        "B: the owner clears T461's pr in orchestration/state.json by hand, as a one-off exception to the never-edit-those-five rule, then verify re-runs and closes closed at once.",
+        "C: the owner disposes of #99 on GitHub so it merges. Not recommended: #99's head 5b669d94 conflicts with main in test/browserChecksWorkflow.test.ts and would undo P5-N039's folder-derived version (#97)."
+      ],
+      "default": "A, with B if the owner wants P5-N036 done today: A fixes the pattern for every future rework that cannot reuse its branch, B clears this one node.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T478 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D349",
+      "node": "P5-N041",
+      "question": "The accept-review merge warning shows only in the node panel, not on the full node page /view/node/<id>, which offers the same accept-review button (src/view/nodePage.ts:300 -> nodeActionsSection -> nodeActionForms(node, state), with no pullRequests argument, so no words and no pull request list). The implementer chose this to keep criterion 4's no-added-read promise. P5-N036's outcome names the panel, so I did not mark criterion 2 unmet. Should the node page carry the same warning?",
+      "options": [
+        "Leave it: the outcome names the panel, and the owner accepts reviews there.",
+        "A new node that gives the node page the same read and the same words, counting its reads the way criterion 4 asks."
+      ],
+      "default": "Leave it: P5-N036's outcome names the panel, and nothing in the record says the owner accepts a review from the full node page.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T478 at close.",
       "standing": false,
       "source": null
     }
