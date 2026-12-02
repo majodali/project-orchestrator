@@ -36,13 +36,12 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
-- Watches for the attached assistant and a triager for general events (P5-N033) [specified]
 - The pages and prompts for a fired session (P2-N123) [verifying]
 - A fire's text without a commit (P2-N145) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
-None.
+- Watches for the attached assistant and a triager for general events (P5-N033) [specified] — T496
 
 ## In progress, children carry the work
 
