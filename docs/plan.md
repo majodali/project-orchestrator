@@ -34,13 +34,13 @@ Gated nodes:
 
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - A fire's text without a commit (P2-N145) [majodali/project-orchestrator-service] [specified]
-- The failed merge in the view (P2-N119) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
 - Verification of A pull request's check state in the node panel (P5-N041) [majodali/project-orchestrator-service] [specified] — T483
 - Watches for the attached assistant and a triager for general events (P5-N033) [planned] — T484
 - Verification of The service's answer to a fired session (P2-N132) [majodali/project-orchestrator-service] [specified] — T482
+- The failed merge in the view (P2-N119) [majodali/project-orchestrator-service] [verifying] — T486
 - A superseded pull request left out of a node's merge (P2-N146) [majodali/project-orchestrator-service] [executing] — T485
 
 ## In progress, children carry the work

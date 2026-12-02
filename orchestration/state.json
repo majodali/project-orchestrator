@@ -15834,6 +15834,26 @@
       "pr": null,
       "summary": "Leave a closed, superseded pull request out of a node's merge set when a later closed execute task on the same node names a different PR in the same repo; keep refusing an unmerged PR with none after it; record the substitution in the close answer and journal.",
       "notes": null
+    },
+    {
+      "id": "T486",
+      "node": "P2-N119",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "scheduled-implementer-run-20261202",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T01:42:04Z",
+      "closed": null,
+      "base": "0698d82d05a812177765c38bd2b4d082424285af",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework P2-N119: fix PR #100's criterion-7 CI failure (routes.ts importing removed JOURNAL_PATH) and criteria 1/2/4 that need the rotated journal (journalPathFor, current+previous month) instead of the frozen journal.jsonl.",
+      "notes": null
     }
   ],
   "decisions": [
