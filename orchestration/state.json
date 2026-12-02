@@ -5511,10 +5511,7 @@
       "parent": "P2-N129",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T500: Criterion 7 not met: no tool description says the old decision's dependents are uncomputed, or names P3-N028. Criterion 10's second half outstanding: the pin and docs/process/state-model.md are in majodali/project-orchestrator, which this node's repository cannot push to. Criteria 1-6, 8, 9 and 10's build/tests/lint/format met. Finding: two open proposals replacing one decision wedge the second's close."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -16395,7 +16392,7 @@
       "id": "T505",
       "node": "P2-N129",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mt2TF37pV16fypWXt9",
@@ -16404,11 +16401,11 @@
         "out": null
       },
       "opened": "2026-12-02T03:13:06Z",
-      "closed": null,
+      "closed": "2026-12-02T03:33:40Z",
       "base": "eb0af836731da567b498d5f2976919eb7d10b04f",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework P2-N129: address criterion 7 (tool description must say dependents are uncomputed, name P3-N028) and investigate the two-open-proposals-replacing-one-decision wedge finding, on PR #102.",
+      "ref": "49fe594ee0f07baefbbacbd978a76e467d5e050d",
+      "pr": "majodali/project-orchestrator-service#102",
+      "summary": "Fixed criterion 7 (decision_open's description now says nothing computes a replaced decision's dependents, naming P3-N028) and the replace-race wedge: closeDecision now refuses a close whose replaces target is already replaced by a different decision, instead of corrupting state. Merged main to resolve a conflict; build/test/lint/format and all CI checks green on PR #102.",
       "notes": null
     },
     {
