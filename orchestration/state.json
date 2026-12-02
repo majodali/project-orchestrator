@@ -3230,7 +3230,10 @@
       "parent": "P2-N025",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T459: Code and docs complete, tested, and passing CI on PR #146: the guard now covers the monthly journal directory; four scripts and five pages updated, each with a test. Criterion 1's failing-run evidence is missing: two reverted demonstration commits got no Actions run, likely because this shared repo's Actions are saturated by other sessions' very frequent main pushes."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -15194,7 +15197,7 @@
       "id": "T459",
       "node": "P2-N141",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsVYNmBKAim5afir6A",
@@ -15203,11 +15206,11 @@
         "out": null
       },
       "opened": "2026-12-01T23:24:18Z",
-      "closed": null,
+      "closed": "2026-12-02T00:01:19Z",
       "base": "6999d98cc577a73ae06d460ff9c81c34434c0874",
-      "ref": null,
-      "pr": null,
-      "summary": "Widen the service-owned-files guard and docs from the single journal.jsonl to the monthly journal/YYYY-MM.jsonl shape.",
+      "ref": "9cacd22eb1d30a02555e403b9d493dc72b68c19a",
+      "pr": "majodali/project-orchestrator#146",
+      "summary": "Code and docs complete, tested, and passing CI on PR #146: the guard now covers the monthly journal directory; four scripts and five pages updated, each with a test. Criterion 1's failing-run evidence is missing: two reverted demonstration commits got no Actions run, likely because this shared repo's Actions are saturated by other sessions' very frequent main pushes.",
       "notes": null
     },
     {

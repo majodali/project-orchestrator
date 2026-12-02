@@ -123,7 +123,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N136 [specified] The signed webhook route for pushes — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N137 [specified] The held state and its mirror — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N138 [specified] The records of where the state lives — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
-    - P2-N141 [executing] The guard on the service's files widened to the monthly journal
+    - P2-N141 [executing] [blocked: T459: Code and docs complete, tested, and passing CI on PR #146: the guard now covers the monthly journal directory; four scripts and five pages updated, each with a test. Criterion 1's failing-run evidence is missing: two reverted demonstration commits got no Actions run, likely because this shared repo's Actions are saturated by other sessions' very frequent main pushes.] The guard on the service's files widened to the monthly journal
   - P2-N026 [broken-down] Several projects and repositories in one instance — plan: plans/p2-n026-several-projects.md · spec: specs/p2-n026-several-projects.md
     - P2-N054 [done] The project on the endpoint path
     - P2-N055 [done] The repository on a node
