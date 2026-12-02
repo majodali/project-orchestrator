@@ -21741,9 +21741,11 @@
         "C: amend criterion 7's wording in docs/specs/p2-n113-fired-session-node.md to say \"one readJournalAt\", as a separate node"
       ],
       "default": "A: one readJournalAt call per task_next call; the criterion stands met and nothing reopens, the rotation's cost being D362's matter on P2-N119.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T493 at close.",
+      "chosen": "A: one readJournalAt call per task_next call — the criterion is met as verified, and the rotation's extra file read stays recorded in D362 on P2-N119",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. All as recommended",
       "standing": false,
       "source": null
     },
