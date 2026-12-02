@@ -22627,9 +22627,11 @@
         "Leave D381 open on the done node and re-vendor by hand"
       ],
       "default": "Answer D381 as its own default says: a node in majodali/project-orchestrator-service whose implementer runs plugin/scripts/vendor_cost_hook.ts --check there, re-vendors and pushes",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T522 at close.",
+      "chosen": "Answer D381 as its own default says: a node in majodali/project-orchestrator-service whose implementer runs plugin/scripts/vendor_cost_hook.ts --check there, re-vendors and pushes",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer. One node carries D381 and this.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. Both as recommended",
       "standing": false,
       "source": null
     },
