@@ -4831,10 +4831,7 @@
       "parent": "P2-N123",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T509: Blocked: docs/specs/p2-n113-fired-session-node.md is 305 lines at head 547e5d3, over how-we-work.md's 300-line bound (300 at base; the PR claims it stayed). Trim to 300. Also refresh M9: at T507's close 16 fires, 14 matched, 1 labelled, 1 none; at 05:09Z 17/15/1/1. Criteria 15-19 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -16530,7 +16527,7 @@
       "id": "T511",
       "node": "P2-N123",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mth3CyGoBwPTsPwaKy",
@@ -16539,11 +16536,11 @@
         "out": null
       },
       "opened": "2026-12-02T05:14:33Z",
-      "closed": null,
+      "closed": "2026-12-02T05:23:14Z",
       "base": "1cbd13b1ebde8e788c88e07d78fbb67b1c1f742b",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: trim docs/specs/p2-n113-fired-session-node.md to 300 lines and refresh M9's measurement numbers on PR #151.",
+      "ref": "2c57559c4f14d60f62823a09e3921080cb7c7b5c",
+      "pr": "majodali/project-orchestrator#151",
+      "summary": "Trimmed docs/specs/p2-n113-fired-session-node.md from 305 to 300 lines (tightened References and \"does not cover\" wrapping, no content cut) and refreshed M9: 18 fired-session lines in the window since C1's deployment, 17 matched, 1 labelled, 0 none. Build/test/lint/format/check/render(no diff) pass; CI green; PR #151 clean.",
       "notes": null
     }
   ],
