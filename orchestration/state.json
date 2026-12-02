@@ -22136,9 +22136,11 @@
         "Treat criterion 6 as no longer required for this node to verify closed"
       ],
       "default": "Merge majodali/project-orchestrator-service#89 to that repo's main, then open a further task here to bump the pin to its merge commit",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T508 at close.",
+      "chosen": "Merge majodali/project-orchestrator-service#89 to that repo's main, then open a further task here to bump the pin to its merge commit",
+      "decided": "2026-12-02",
+      "rationale": "Done by the owner, who merged majodali/project-orchestrator-service#89 and told the assistant session so on 2026-12-02. A further task here moves the pin to its merge commit.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "#89 merged. Handle D372 as recommended.",
       "standing": false,
       "source": null
     },
