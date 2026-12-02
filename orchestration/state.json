@@ -15964,6 +15964,26 @@
       "pr": null,
       "summary": "Verify P2-N080, Report of a failed deploy after the service's own merge, against its outcome and the criteria in its plan and specification.",
       "notes": null
+    },
+    {
+      "id": "T490",
+      "node": "P2-N122",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mu4Qbb1gcnxry6XCtG",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T01:57:49Z",
+      "closed": null,
+      "base": "4f95dc7f85e963c80078c0b710293d9ea8830878",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: cover PR #92's post-close merge commit (D340) so verification can re-check mergeability; confirm criteria 1-14 still hold at the new head.",
+      "notes": null
     }
   ],
   "decisions": [
