@@ -20594,9 +20594,11 @@
         "C: treat the red job as a failed verification and send P2-N122 back to execute"
       ],
       "default": "A: merge over it, the next verify task closing `closed`, since the red job's subject is main's own view code and all six checks pass locally on the merge commit.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T454 at close.",
+      "chosen": "B, by taking a merge of current main: the branch of majodali/project-orchestrator-service#92 conflicted with main, so the attached assistant merged main into it at the owner's instruction and resolved the conflict (commit b5aa900); the Browser checks job re-runs on that commit, and the next verify task judges it green or not.",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The answer is the session's recommendation, which the owner accepted, and differs from the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 and 2 as recommended; PR#92 is asking to resolve conflicts, can you do that?",
       "standing": false,
       "source": null
     },
