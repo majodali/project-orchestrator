@@ -21866,9 +21866,11 @@
         "Treat criterion 1 as already closed by the mailbox test recorded in the plan's note and proceed straight to the proven fallback (a finished check on the mailbox) without testing the App-authored comment path"
       ],
       "default": "The owner performs the probe by hand, from an attached assistant session already subscribed to the mailbox PR, and records what happened on the node's note",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T503 at close.",
+      "chosen": "None of the three as written. The first piece P5-N043 ships is the real path: the service's ability to post a wake comment on a mailbox. No throwaway probe is deployed and the owner posts nothing by hand. The attached assistant is subscribed to the mailbox majodali/project-orchestrator#149; when the change deploys and posts one comment there, it records whether, when and how the comment was relayed. If it is not relayed, the node switches to the proven fallback, a finished check on the mailbox. Criterion 1's \"before any code\" becomes \"before anything else is built on it\".",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "4. Go with your recommendation",
       "standing": false,
       "source": null
     },
