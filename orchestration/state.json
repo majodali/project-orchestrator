@@ -5713,7 +5713,7 @@
       "kind": "work",
       "title": "The cost script's drift caught from the source's side",
       "outcome": "A change to the cost script in this repository fails a check here until the service repository's copy is level with it, or names the node that will make it so.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N001",
       "repository": null,
       "after": [],
@@ -5726,6 +5726,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-02 (D385, raised by the reviewer of P2-N156 and answered with its default: a node in this repository). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository.\n\nWhy. P2-N156 gave majodali/project-orchestrator-service a check that its vendored copy of plugin/scripts/lib/task-cost.ts matches the source at a commit recorded by hand in plugin/scripts/vendored-source.json. That catches an edit to the copy. It does not catch the source moving on in this repository, which is the drift that made P2-N156 necessary (majodali/project-orchestrator#153). RU-012 puts the drift check on the side that owns the source.\n\nCriteria.\n1. This repository's pull-request checks run `plugin/scripts/vendor_cost_hook.ts --check` against a read-only checkout of majodali/project-orchestrator-service's main, fetched without a credential if the repository allows it; if it does not, the pull request says so and asks, and does not add a secret.\n2. The check fails when the source here differs from the copy there, naming the files that differ. The pull request shows it failing on a deliberate difference and passing when restored, by running the check's own script where GitHub starts no run.\n3. A pull request that changes the source on purpose is not blocked for ever: the check passes when the pull request names, in a place the check reads, the node in the service repository that will refresh the copy, and the pull request says what that place is. A check that can only be passed by a simultaneous change in two repositories is not acceptable.\n4. The check is not made a required check by this node; that is the owner's action, asked at close, and only once every open pull request carries it.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. `npm run check`, `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass."
+    },
+    {
+      "id": "P2-N160",
+      "kind": "check",
+      "title": "Verification of The cost script's drift caught from the source's side",
+      "outcome": "P2-N158 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N158",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     }
   ],
   "tasks": [
@@ -17183,7 +17202,7 @@
       "id": "T532",
       "node": "P2-N158",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsYYiFPjs9gazf7boX",
@@ -17192,11 +17211,11 @@
         "out": null
       },
       "opened": "2026-12-02T21:38:44Z",
-      "closed": null,
+      "closed": "2026-12-02T21:52:43Z",
       "base": "7cdc1da6adcf4eaa31f2503a40b3dee60c4270aa",
-      "ref": null,
-      "pr": null,
-      "summary": "Add a PR check in this repository that fails when plugin/scripts/lib/task-cost.ts (the vendoring source) drifts ahead of the vendored copy in majodali/project-orchestrator-service, unless the PR names a node that will refresh it.",
+      "ref": "da1f866801c9a079215d941f97cf0c61756788a7",
+      "pr": "majodali/project-orchestrator#154",
+      "summary": "Added a PR check in this repository: vendor_cost_hook.ts --check runs against an anonymous clone of the service repo's main; drift fails unless plugin/scripts/vendor-drift-exception.json names a plan node that will refresh it. CI green.",
       "notes": null,
       "taken": "service"
     },
@@ -22970,6 +22989,21 @@
       "rationale": "The owner acknowledged the report in the assistant session, 2026-12-02. The second fire did start a session, which was refused at its claim; the report was raised about 40 seconds after that fire.",
       "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
       "ownerWords": "D387 acknowledge",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D388",
+      "node": "P2-N158",
+      "question": "Make the new \"Cost hook drift (source side)\" step of the Checks workflow a required status check on main's branch protection?",
+      "options": [
+        "Yes, add it now",
+        "Not yet — wait until every open pull request's branch already carries it, then add it"
+      ],
+      "default": "Not yet — wait until every open pull request's branch already carries it, then add it",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T532 at close.",
       "standing": false,
       "source": null
     }
