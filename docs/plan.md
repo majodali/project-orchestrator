@@ -25,12 +25,11 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The watch a session sets and the mailbox it wakes (P5-N043) [majodali/project-orchestrator-service] [verifying]
 - The service repository's copy of the cost script brought level, with a check (P2-N156) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
-None.
+- The watch a session sets and the mailbox it wakes (P5-N043) [majodali/project-orchestrator-service] [verifying] — T527
 
 ## In progress, children carry the work
 
