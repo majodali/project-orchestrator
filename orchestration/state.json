@@ -15749,6 +15749,26 @@
       "pr": null,
       "summary": "Verify P2-N122, The service's answer to a fired session, against its fourteen criteria at the head of majodali/project-orchestrator-service#92, including the Browser checks job D340 sent back for a re-run on the merge commit.",
       "notes": null
+    },
+    {
+      "id": "T483",
+      "node": "P5-N041",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mr1LiCyL7VPW91Ru8t",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T01:38:50Z",
+      "closed": null,
+      "base": "7c374d9c6f5e15fbdfb0179c52ce7517c1d430ff",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N036 (a pull request's check state in the node panel) against its criteria at the head of its pull request, after D348 and D349 were answered.",
+      "notes": null
     }
   ],
   "decisions": [
