@@ -23326,9 +23326,11 @@
         "Raise a node to re-examine the triager's allowed-close list on these numbers"
       ],
       "default": "Leave D334 as it stands and record the numbers: widening or narrowing mayClose is the owner's alone (plan, O3), and the shipped settings file carries no triager section, so the list is empty until the owner's O2.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T538 at close.",
+      "chosen": "Leave D334 as it stands and record the numbers",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer. P2-N161 will change the numbers and D390's node measures again.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. All as recommended.",
       "standing": false,
       "source": null
     },
