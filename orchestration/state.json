@@ -768,10 +768,7 @@
       "parent": "P5-N037",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T474: Criterion 3 not met: a node's own D222 quasi flag is never patched in when a descendant already carries one — patchOwnQuasi's row.querySelector reaches the descendant's element. Shown in a browser against a fresh load. Criterion 4 not met: the pull request records no bytes fetched before or after. Criteria 1, 2 and 5 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -15609,7 +15606,7 @@
       "id": "T477",
       "node": "P5-N037",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuA9d1V2GSebdgYnRB",
@@ -15618,11 +15615,11 @@
         "out": null
       },
       "opened": "2026-12-02T00:07:50Z",
-      "closed": null,
+      "closed": "2026-12-02T00:34:43Z",
       "base": "45e3857c41749d87eebde389a9b798f8037202ff",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework P5-N037: fix D222 quasi-flag patching when a descendant already carries the mark, and record bytes fetched before/after in the pull request, per the failed verification on PR #98.",
+      "ref": "2dcb02b3d414d6bcf866a053b1bf4d1510a67b06",
+      "pr": "majodali/project-orchestrator-service#98",
+      "summary": "Scoped patchOwnQuasi and patchBelowFlags to each row's own body so a descendant's existing flag is never reused as the row's own (criterion 3). attentionPatchCheck.ts adds a nested-quasi case and records the skeleton update's bytes (1991, unchanged — treeSkeleton.ts untouched). All checks, including CI's browser checks, pass.",
       "notes": null
     },
     {
