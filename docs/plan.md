@@ -27,11 +27,11 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The triager that sorts the general events (P5-N044) [majodali/project-orchestrator-service] [verifying]
-- Replacement of a closed decision (P2-N129) [verifying]
 
 ## In flight
 
 - Verification of The guard on the service's files widened to the monthly journal (P2-N159) [specified] — T542
+- Replacement of a closed decision (P2-N129) [verifying] — T543
 - GitHub's own answer in a refused merge (P2-N163) [majodali/project-orchestrator-service] [executing] — T541
 
 ## In progress, children carry the work

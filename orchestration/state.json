@@ -17559,6 +17559,27 @@
       "summary": "Verify P2-N141 against its criteria at pull request #146's head: the guard widened to the monthly journal, the path rule from the service's own isWritablePath, the readers, and the suite.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T543",
+      "node": "P2-N129",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "session": "session_015Vm2MtzDL174G2qZeQ2tJF",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T23:32:58Z",
+      "closed": null,
+      "base": "c699e2b546717e64243d020939457d967170681c",
+      "ref": null,
+      "pr": null,
+      "summary": "Bump this repository's pin to the deployed commit that carries replaces/replacedBy (service #102, live), and add the two fields to docs/process/state-model.md.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
