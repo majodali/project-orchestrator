@@ -20,6 +20,7 @@ Open decisions:
 - D360 on Watches for the attached assistant and a triager for general events (P5-N033): Ratify or strike the one term this specification introduces: wake comment, the comment the service posts on a mailbox carrying a watch's identifier and nothing else. Default: Ratify it: it is named in criteria 5, 6 and 16 and in the triager's events, and the long form is six words where one term does
 - D361 on The failed merge in the view (P2-N119) [majodali/project-orchestrator-service]: The specification's "The journal lines" section (docs/specs/p2-n080-deploy-report.md) lists merge-watch-failed as adding only `decision`; PR #100 also writes `failing` (each failing check, named and linked) so criterion 4's journal-only read is possible. Amend the section to list `failing`? Default: A: amend the section to list `failing` on merge-watch-failed. Unanswered, the verdict stands and the section stays as written.
 - D362 on The failed merge in the view (P2-N119) [majodali/project-orchestrator-service]: D350 allowed "one cached journal read at the page's commit" and one extra round trip per new commit. P2-N133's rotation makes it two reads (previous and current month, as StateStore.readJournalAt bounds it), and a month file absent at that commit is re-read on every page load, because readOptionalAtPageSha does not cache a 404. Ratify two reads? Default: A: ratify the two bounded reads and leave the uncached 404 as it is. Unanswered, the verdict stands and nothing changes.
+- D363 on Verification of Report of a failed deploy after the service's own merge (P2-N149): P2-N080's own criterion 1 (docs/specs/p2-n080-deploy-report.md, "P2-N080's own criteria") says one failed post-merge check has reached you as an open decision, then adds that under RU-019 "the record meets this whichever way the first case falls" and that a fault injected against the preview counts where no real one occurred. The record at b61dd7f: 8 merge-watch lines, 6 merge-watch-passed, 0 merge-watch-failed, 0 none, 0 unread, 2 open; no decision whose question begins "Post-merge check" exists in orchestration/state.json; no fault was injected, and this verification injected none (it changed no file and called no deployment). The two sentences disagree on whether a passing-only record meets the criterion, and the verdict turns on it. Which reading governs? Default: A: the record so far meets criterion 1 under RU-019, and the verification closes closed on the next offer. Unanswered, nothing moves: P2-N080 stays verifying and this check node stays gated.
 
 Gated nodes:
 
@@ -45,7 +46,6 @@ Gated nodes:
 ## In flight
 
 - Verification of The service's answer to a fired session (P2-N132) [majodali/project-orchestrator-service] [specified] — T491
-- Verification of Report of a failed deploy after the service's own merge (P2-N149) [specified] — T489
 
 ## In progress, children carry the work
 
@@ -734,9 +734,6 @@ Documents: [plan](plans/orchestration-service.md).
     How we work says what happens when a check fails after a merge the service made: the node stays done, a decision opens on it, the view marks it, and the owner's three options.
     after P2-N118
     Note: C3 of P2-N080. Its criteria are the four under "C3 — the process rule" in docs/specs/p2-n080-deploy-report.md. Work in this repository; docs/process/task-loop.md is at its 300-line bound and gains nothing unless a line is removed. Entered by the attached assistant session at the owner's word, 2026-12-01 ("Break them down"), from the specification; the criteria are the specification's and are not restated here.
-  - check: **Verification of Report of a failed deploy after the service's own merge** (P2-N149, specified)
-    P2-N080 is verified against its outcome.
-    [plan](plans/p2-n080-deploy-report.md), [spec](specs/p2-n080-deploy-report.md)
 - **Bounded size of the service's answers** (P2-N081, done 2026-12-01)
   No answer of the service grows with the whole plan unless the caller asked for the whole plan, and a session's ordinary calls stay small as the plan grows.
   [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md)

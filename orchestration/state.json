@@ -15949,7 +15949,7 @@
       "id": "T489",
       "node": "P2-N149",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mumk21jKpieqY4sog3",
@@ -15958,11 +15958,11 @@
         "out": null
       },
       "opened": "2026-12-02T01:56:59Z",
-      "closed": null,
+      "closed": "2026-12-02T02:01:36Z",
       "base": "aa527c03b77e7ba00210e4743600b1dff8c723ae",
-      "ref": null,
+      "ref": "b61dd7f",
       "pr": null,
-      "summary": "Verify P2-N080, Report of a failed deploy after the service's own merge, against its outcome and the criteria in its plan and specification.",
+      "summary": "Criterion 2 met: no credential, permission, setting or per-merge action added; the watch reads check runs through the existing App. Criterion 1 cannot be decided: 8 merge watches, 6 passed, 0 failed, no fault injected, so no failing case has reached the owner. Asked which reading of criterion 1 governs.",
       "notes": null
     },
     {
@@ -21264,6 +21264,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T487 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D363",
+      "node": "P2-N149",
+      "question": "P2-N080's own criterion 1 (docs/specs/p2-n080-deploy-report.md, \"P2-N080's own criteria\") says one failed post-merge check has reached you as an open decision, then adds that under RU-019 \"the record meets this whichever way the first case falls\" and that a fault injected against the preview counts where no real one occurred. The record at b61dd7f: 8 merge-watch lines, 6 merge-watch-passed, 0 merge-watch-failed, 0 none, 0 unread, 2 open; no decision whose question begins \"Post-merge check\" exists in orchestration/state.json; no fault was injected, and this verification injected none (it changed no file and called no deployment). The two sentences disagree on whether a passing-only record meets the criterion, and the verdict turns on it. Which reading governs?",
+      "options": [
+        "A: the record of the cases so far meets criterion 1 under RU-019 (6 passed, 0 failed, 1 of 2 open watches still unresolved); verify is offered again and closes closed, P2-N080 done",
+        "B: a failing case must have reached you first, real or injected; verify closes blocked and P2-N080 offers execute for a demonstration - note that a session cannot schedule a real production failure, and the two nodes that give a verification a usable preview, P2-N121 and P2-N127, both wait on your approval",
+        "C: reading A now, plus a new node for the injected demonstration once P2-N121 or P2-N127 is approved, so P2-N080 completes and the failing path is still proven later"
+      ],
+      "default": "A: the record so far meets criterion 1 under RU-019, and the verification closes closed on the next offer. Unanswered, nothing moves: P2-N080 stays verifying and this check node stays gated.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T489 at close.",
       "standing": false,
       "source": null
     }
