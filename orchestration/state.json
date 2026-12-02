@@ -22439,9 +22439,11 @@
         "Add the replaced identifier to decision_close's journal note, as a further task in majodali/project-orchestrator-service"
       ],
       "default": "Leave it: the open's journal line already names both, and criterion 6 is met",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T516 at close.",
+      "chosen": "Leave it: the open's journal line already names both, and criterion 6 is met",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. All as recommended",
       "standing": false,
       "source": null
     },
