@@ -1104,7 +1104,7 @@
       "kind": "work",
       "title": "The watch a session sets and the mailbox it wakes",
       "outcome": "A session sets, lists and cancels watches on a node through the service, and a watch that comes true wakes that session with a comment on its registered mailbox, recorded in the journal and bounded by a daily cap.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N033",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -16315,6 +16315,26 @@
       "ref": null,
       "pr": null,
       "summary": "Rework: rebase PR #101 onto main, resolving conflicts in src/view/parts.ts and src/view/routes.ts from #92/#100/#103, then reopen for merge.",
+      "notes": null
+    },
+    {
+      "id": "T503",
+      "node": "P5-N043",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mqvp72L4jqK3BfB5vP",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T03:07:53Z",
+      "closed": null,
+      "base": "1e229e9d0dfa77f49122e8d107b5deb606dcc7c4",
+      "ref": null,
+      "pr": null,
+      "summary": "Build the watch tools, mailbox registration, condition evaluation, journal records and view list for P5-N043, after criterion 1's pre-code evidence.",
       "notes": null
     }
   ],
