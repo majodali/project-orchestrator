@@ -35,7 +35,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- Verification of GitHub's own answer in a refused merge (P2-N164) [majodali/project-orchestrator-service] [specified] — T545
 
 ## In progress, children carry the work
 
@@ -799,6 +799,8 @@ Documents: [plan](plans/orchestration-service.md).
 - **GitHub's own answer in a refused merge** (P2-N163, verifying) [majodali/project-orchestrator-service]
   When the service refuses or fails a merge, its answer and the journal carry what GitHub said, so the cause is read and not guessed.
   Note: Added at the owner's instruction, 2026-12-02 (D392, raised by the reviewer of P2-N141 and answered as the attached assistant recommended: option 2). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It starts by itself (D204). Why. The verification of P2-N141 passed every criterion and its `closed` close was refused twice: the service read majodali/project-orchestrator#146 as "blocked" ("branch protection is not satisfied"), while a read with the owner's token gave mergeable true and "clean". The attached assistant read #146 at 23:14 UTC the same day: one check, green, and `mergeable: null`, `mergeable_state: "unknown"`, which is GitHub not having computed the merge yet after main moved. The service's words name a cause it did not observe. Nothing in the answer or the journal says what GitHub returned. Criteria. 1. A refused merge's answer and its journal line carry GitHub's raw `mergeable` and `mergeable_state` for the pull request, and, where the merge endpoint was called, its status and a bounded part of its body. No token is written. 2. The service's own sentence about the cause is kept only where the raw answer supports it; "unknown" and null are reported as not yet computed, not as blocked. 3. A merge state of "unknown" or null is read again a bounded number of times over a bounded time before the close is refused; the pull request names both bounds and keeps the close inside the gateway's time limit. 4. The view's accept-review action shows the same answer, since it calls the same merge. 5. Tests cover blocked, unknown that becomes clean on a later read, unknown that stays unknown, and a failed merge call. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. 6. Build, tests, lint, format and the browser checks pass on the pull request.
+  - check: **Verification of GitHub's own answer in a refused merge** (P2-N164, specified) [majodali/project-orchestrator-service]
+    P2-N163 is verified against its outcome.
 
 ## Decisions taken
 
