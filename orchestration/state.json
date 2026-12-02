@@ -17080,6 +17080,27 @@
       "summary": "Refreshed plugin/scripts/lib/task-cost.ts from majodali/project-orchestrator@0567b6a5 (task_cost_hook.ts was already level); added vendored-source.json recording the commit and test/vendoredCostHook.test.ts, which fetches that commit anonymously and fails on drift. Demonstrated failing then passing on the PR.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T529",
+      "node": "P2-N157",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MteoGWVnvYhuGaQ3uF",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T20:01:28Z",
+      "closed": null,
+      "base": "d841dca50011bb61ac3c41e91433ad24e817fa83",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N156: the service repository's vendored copy of the cost script brought level with its source, and a check that fails on drift, against the node's five criteria.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
