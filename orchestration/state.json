@@ -4831,7 +4831,10 @@
       "parent": "P2-N123",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T509: Blocked: docs/specs/p2-n113-fired-session-node.md is 305 lines at head 547e5d3, over how-we-work.md's 300-line bound (300 at base; the PR claims it stayed). Trim to 300. Also refresh M9: at T507's close 16 fires, 14 matched, 1 labelled, 1 none; at 05:09Z 17/15/1/1. Criteria 15-19 met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -16481,7 +16484,7 @@
       "id": "T509",
       "node": "P2-N150",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrmzZeFrsq7HU6V34N",
@@ -16490,11 +16493,11 @@
         "out": null
       },
       "opened": "2026-12-02T05:07:02Z",
-      "closed": null,
+      "closed": "2026-12-02T05:13:50Z",
       "base": "910d876fe69f88efd3c230b8ee73d0b785521ab9",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N123, the pages and prompts for a fired session, against its criteria after the rework that T495 blocked on criterion 20.",
+      "summary": "Blocked: docs/specs/p2-n113-fired-session-node.md is 305 lines at head 547e5d3, over how-we-work.md's 300-line bound (300 at base; the PR claims it stayed). Trim to 300. Also refresh M9: at T507's close 16 fires, 14 matched, 1 labelled, 1 none; at 05:09Z 17/15/1/1. Criteria 15-19 met.",
       "notes": null
     },
     {

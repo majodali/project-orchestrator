@@ -33,10 +33,11 @@ Gated nodes:
 
 - The way a task was taken on its record (P5-N010) [verifying]
 - The watch a session sets and the mailbox it wakes (P5-N043) [majodali/project-orchestrator-service] [executing]
+- The pages and prompts for a fired session (P2-N123) [verifying]
 
 ## In flight
 
-- Verification of The pages and prompts for a fired session (P2-N150) [specified] — T509
+None.
 
 ## In progress, children carry the work
 
@@ -57,7 +58,6 @@ Gated nodes:
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
 - The break down offer and the planning step's repository (P2-N071) [broken-down]
 - The node a fired session is offered (P2-N113) [broken-down]
-- The pages and prompts for a fired session (P2-N123) [verifying]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [verifying]
 
@@ -83,6 +83,7 @@ Gated nodes:
 - Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service] [specified] — T434: Criteria 1, 2, 5 met at #89 head 226eba2; build, lint, format, 547 tests reproduced, five checks green. Criterion 3 not met: task-cost.ts still measures every task from 2026-11-16, names no taken. Criterion 4 not met: no cost-window test. Criterion 6 not met: pin still e6138bb, which lacks taken. All three need D312's task in majodali/project-orchestrator (T408's precedent).
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459: Code and docs complete, tested, and passing CI on PR #146: the guard now covers the monthly journal directory; four scripts and five pages updated, each with a test. Criterion 1's failing-run evidence is missing: two reverted demonstration commits got no Actions run, likely because this shared repo's Actions are saturated by other sessions' very frequent main pushes.
+- Verification of The pages and prompts for a fired session (P2-N150) [specified] — T509: Blocked: docs/specs/p2-n113-fired-session-node.md is 305 lines at head 547e5d3, over how-we-work.md's 300-line bound (300 at base; the PR claims it stayed). Trim to 300. Also refresh M9: at T507's close 16 fires, 14 matched, 1 labelled, 1 none; at 05:09Z 17/15/1/1. Criteria 15-19 met.
 
 ## The plan
 
@@ -704,7 +705,7 @@ Documents: [plan](plans/orchestration-service.md).
       The process pages, the three role pages and the vocabulary say how a fired session learns its node, every session passes its own identifier, the owner has the stored prompts' sentences, and the pin carries C1.
       after P2-N122 · [plan](plans/p2-n113-fired-session-node.md)
       Note: C2 of P2-N113, added by its specify step (T393) under D280: criteria 15 to 20 of docs/specs/p2-n113-fired-session-node.md, in the coordinating repository — docs/process/task-loop.md and how-we-work.md, the three role pages under .claude/agents/, docs/vocabulary.md, the service pin, the ask carrying the stored prompts' sentences to the owner (D238), and the measurement criterion 20 re-runs. Entered specified: its criteria are written, so it needs no plan step. `after` P2-N122 (C1), which it documents and pins.
-      - check: **Verification of The pages and prompts for a fired session** (P2-N150, specified)
+      - check: **Verification of The pages and prompts for a fired session** (P2-N150, specified, blocked: T509: Blocked: docs/specs/p2-n113-fired-session-node.md is 305 lines at head 547e5d3, over how-we-work.md's 300-line bound (300 at base; the PR claims it stayed). Trim to 300. Also refresh M9: at T507's close 16 fires, 14 matched, 1 labelled, 1 none; at 05:09Z 17/15/1/1. Criteria 15-19 met.)
         P2-N123 is verified against its outcome.
         [plan](plans/p2-n113-fired-session-node.md)
     - **A fire's text without a commit** (P2-N145, done 2026-12-02) [majodali/project-orchestrator-service]
