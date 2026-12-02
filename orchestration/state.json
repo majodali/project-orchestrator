@@ -16493,6 +16493,26 @@
       "pr": null,
       "summary": "Verify P2-N123, the pages and prompts for a fired session, against its criteria after the rework that T495 blocked on criterion 20.",
       "notes": null
+    },
+    {
+      "id": "T510",
+      "node": "P5-N043",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2Mqxurrsmxvj1gs8Dae",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T05:08:08Z",
+      "closed": null,
+      "base": "346ad56b4fd71d359b9267679d529ef64ac21e0f",
+      "ref": null,
+      "pr": null,
+      "summary": "Build the first piece of P5-N043's watch tier: the service's ability to post a comment on a mailbox pull request via its GitHub App, and one session-callable probe tool to gather criterion 1's evidence. The rest of the node's criteria wait on that evidence.",
+      "notes": null
     }
   ],
   "decisions": [
