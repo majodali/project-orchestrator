@@ -23311,9 +23311,11 @@
         "Keep it here, measured against the preview deployment instead of production"
       ],
       "default": "Strike it from criterion 15 and carry it on a new node that runs 24 hours after the merge: the window cannot open while the criterion gates the close that opens it, and a preview serves no real traffic to measure.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T538 at close.",
+      "chosen": "Strike it from criterion 15 and carry it on a new node that runs 24 hours after the merge",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer. The node is added the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. All as recommended.",
       "standing": false,
       "source": null
     },
