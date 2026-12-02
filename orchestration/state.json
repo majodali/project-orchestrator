@@ -16649,6 +16649,26 @@
       "pr": null,
       "summary": "P2-N071 verified against its outcome; all three clauses met at the deployed service 1e61c17: the break down offered to a planner by nextStep, a planning step resolved to the coordinating repository, and firedFor answering a fired session. This session's own task_next answered firedFor; 120 service tests pass; plan-state check 0 violations.",
       "notes": null
+    },
+    {
+      "id": "T515",
+      "node": "P5-N043",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrwCCktwwUDydLgdBf",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T05:43:18Z",
+      "closed": null,
+      "base": "f59999ac624b579ced595986a2e057dab61e0833",
+      "ref": null,
+      "pr": null,
+      "summary": "Build the watch tier: watch_set/watch_list/watch_cancel, mailbox registration, five conditions, journal records, wake comment under cap, merge/count exclusion, view listing (criteria 1-11, watch.enabled half of 14, service half of 17).",
+      "notes": null
     }
   ],
   "decisions": [
