@@ -1136,7 +1136,7 @@
       "kind": "work",
       "title": "The triager that sorts the general events",
       "outcome": "The service fires a triager on five general events, at most once an interval, and it closes only an allowed kind of decision, leaves the rest for the owner with a reason, and notifies the owner once per batch.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N033",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -1151,6 +1151,25 @@
       },
       "done": null,
       "note": "C2 of the plan's path table (docs/plans/p5-n033-watches-and-triager.md, \"The path\"), entered by T496. Its criteria are criteria 12, 13, 15 and 16 of docs/specs/p5-n033-watches-and-triager.md, plus the `triager.enabled` half of criterion 14 and this repository's half of criterion 17.\n\nWhat it builds: the five events the service fires on, the suppression interval and the hourly Schedule trigger that is the backstop and the only evaluator of the `quiet` condition (D335), the `mayClose` list of one kind (D334), the three outcomes per open decision read through `open_decisions`, the refusal of an `ownerInstruction` from it, and the owner's one notification per batch.\n\nTwo repositories, one node, as D240 settled for P5-N008 and T408 carried: the first execute task is in majodali/project-orchestrator-service, which this node names; a second execute task on this same node carries criterion 16's pages and criterion 17's pin in majodali/project-orchestrator — docs/process/how-we-work.md, docs/process/task-loop.md, the role pages under .claude/agents/ with `sync_agents.ts --check` clean, docs/vocabulary.md's rows for watch, triager, the WA- prefix, mailbox and wake comment (D337, D360), and package.json's service pin.\n\nWaits on P5-N043: it sets watches for the attached assistant and evaluates the `quiet` watches, both of which that node builds. how-we-work.md ends no longer than the 209 lines it stands at, P2-N058 fixing the overrun (D358). Ships behind `triager.enabled` false (D336). Criterion 15's second measurement is to run over the first seven days after this node deploys, which would hold the node in `verifying` for a week; T496's ask A2 puts that to the owner."
+    },
+    {
+      "id": "P5-N046",
+      "kind": "check",
+      "title": "Verification of The triager that sorts the general events",
+      "outcome": "P5-N044 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N044",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n033-watches-and-triager.md",
+        "spec": "docs/specs/p5-n033-watches-and-triager.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P3-N001",
@@ -17244,7 +17263,7 @@
       "id": "T534",
       "node": "P5-N044",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Ms84ZRTemmR7o8ZEYA",
@@ -17253,11 +17272,11 @@
         "out": null
       },
       "opened": "2026-12-02T21:43:37Z",
-      "closed": null,
+      "closed": "2026-12-02T22:10:46Z",
       "base": "758f67cf6e21a462bd560e1798c523602b612612",
-      "ref": null,
-      "pr": null,
-      "summary": "Build the triager: fire on five general events with suppression + hourly backstop, sort open decisions into the three outcomes via mayClose, notify the owner once per batch, behind triager.enabled (off).",
+      "ref": "f770ed4a1d37952e6c1a7670b6b5b6f762624a90",
+      "pr": "majodali/project-orchestrator-service#110",
+      "summary": "Built the triager's fire path (5 events, minIntervalMinutes suppression, 429/day caps) and decision_close's mayClose authority (criterion 13: verified fresh against the journal, ownerInstruction refused alongside it), plus the quiet watch condition's evaluator (new watch_check_quiet tool) for the triager's hourly run. Criterion 16 and 17's other half are the node's second execute task, in project-orchestrator; criterion 15 is the reviewer's measurement.",
       "notes": null,
       "taken": "service"
     },
@@ -23064,6 +23083,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T532 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D389",
+      "node": "P5-N044",
+      "question": "mayClose's one kind (fire-report-answered, D334) is classified and re-verified by matching the decision's own question text against the fire tier's REPORT_QUESTION_PREFIX and re-parsing its node/step out of the detail string, rather than by a structured `kind` field on Decision. It works and is tested, but a second mayClose kind later would need its own text-matching rule rather than a field to set. Keep this text-matching approach, or add a structured `kind` field to Decision for mayClose (and the fire/merge-watch reports) to use going forward?",
+      "options": [
+        "Keep text-matching for now",
+        "Add a structured `kind` field to Decision as a follow-up node"
+      ],
+      "default": "Keep text-matching for now: one kind exists, it is already testable and working, and a `kind` field is a bigger, separate change better raised as its own node if a second mayClose kind is ever proposed.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T534 at close.",
       "standing": false,
       "source": null
     }
