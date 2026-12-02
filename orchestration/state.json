@@ -1013,7 +1013,7 @@
         "spec": "docs/specs/p5-n005-attached-assistant.md"
       },
       "done": null,
-      "note": "C5 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C5. The way a task was taken on its record\". Adds one field, taken: \"service\", \"assistant\" or \"delegated\", set at task_open. The gap, measured at commit e13e335: 212 of 317 tasks have a task_open journal entry carrying 154 distinct session strings, including a literal \"null\", and none of them is a fired session's cse_ identifier, so nothing joins a fired session to the task it opened. The cost window follows D229: from the claim for a task worked by the assistant, the window of 2026-11-16 for every other. P5-N003's X7 adds the session that ran a task to the same record; C5 adds taken and nothing else, and whichever runs second rebases.\n\nRecorded at the owner's instruction, 2026-12-02 (D368: \"Clear it\"). This node's repository is cleared for its last task. Its service-repository part is done and merged. What remains is in majodali/project-orchestrator: criterion 3 (the cost hook measures a task taken by the assistant from its claim, plugin/scripts/lib/task-cost.ts and plugin/scripts/task_cost_hook.ts), criterion 4's cost-window case, and criterion 6's pin move, as D312 and D323 assigned them, with criterion 5's count recorded as D314 settled. While the node carried majodali/project-orchestrator-service, that repository's implementer was fired for it and could not push here, and this repository's implementer was never offered it; D353's bare fires were that."
+      "note": "C5 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C5. The way a task was taken on its record\". Adds one field, taken: \"service\", \"assistant\" or \"delegated\", set at task_open. The gap, measured at commit e13e335: 212 of 317 tasks have a task_open journal entry carrying 154 distinct session strings, including a literal \"null\", and none of them is a fired session's cse_ identifier, so nothing joins a fired session to the task it opened. The cost window follows D229: from the claim for a task worked by the assistant, the window of 2026-11-16 for every other. P5-N003's X7 adds the session that ran a task to the same record; C5 adds taken and nothing else, and whichever runs second rebases.\n\nRecorded at the owner's instruction, 2026-12-02 (D368: \"Clear it\"). This node's repository is cleared for its last task. Its service-repository part is done and merged. What remains is in majodali/project-orchestrator: criterion 3 (the cost hook measures a task taken by the assistant from its claim, plugin/scripts/lib/task-cost.ts and plugin/scripts/task_cost_hook.ts), criterion 4's cost-window case, and criterion 6's pin move, as D312 and D323 assigned them, with criterion 5's count recorded as D314 settled. While the node carried majodali/project-orchestrator-service, that repository's implementer was fired for it and could not push here, and this repository's implementer was never offered it; D353's bare fires were that.\n\nA correction, by the session that wrote the note above. It said the service-repository part of this node \"is done and merged\". It was not: majodali/project-orchestrator-service#89 was open, with its task closed and its verification not yet passed. The implementer of this repository found that and stopped (D373). The session had taken a closed task for a merged pull request without reading the pull request. What happened next, 2026-12-02: #89 conflicted with main in two import lists; the attached assistant merged main into it at the owner's instruction (commit f9c7f80, six checks green), and the owner merged #89 by hand. The last task on this node moves this repository's pin to the commit that merge produced, once it is deployed, and does criterion 3 and criterion 4's cost-window case here."
     },
     {
       "id": "P5-N028",
@@ -1113,7 +1113,7 @@
         "spec": "docs/specs/p5-n033-watches-and-triager.md"
       },
       "done": null,
-      "note": "C1 of the plan's path table (docs/plans/p5-n033-watches-and-triager.md, \"The path\"), entered by T496. Its criteria are criteria 1 to 11 of docs/specs/p5-n033-watches-and-triager.md, plus the `watch.enabled` half of criterion 14 and the service half of criterion 17.\n\nWhat it builds: criterion 1's evidence first, then the three tools (`watch_set`, `watch_list`, `watch_cancel`), the mailbox registration keyed by session body (D282), the five conditions evaluated in the write path (`quiet` excepted, which C2's hourly run evaluates), the four journal lines, the wake comment under `watch.perDayCap`, the refusal to merge or count a mailbox, the unanswered-wake record, and the view's list of a node's live watches.\n\nCriterion 1 before any code: evidence, recorded whichever way it falls (RU-019), that a comment posted by the service's own GitHub App on a mailbox is relayed to the subscribing session. T496 found no comment-posting path in the service today and its GitHub App private key is held in Secrets Manager (src/githubAppConfig.ts), so a session cannot post as the App without a one-off probe or the owner's hand; that is T496's ask A1 and it is answered before this node's code. If an App-authored comment is not relayed, the proven fallback is a check the service causes to finish on the mailbox, and that change goes to the owner as a decision; no session reworks the route on its own.\n\nShips behind `watch.enabled` false (D336), so it starts by itself and needs no owner setup. The mailbox route needs no scheduled task, no fire token and no settings `targets` entry (D347).\n\nRecorded at the owner's instruction, 2026-12-02 (D369 on P5-N033 and D371 on this node, one question, answered as the attached assistant recommended). How criterion 1 is met. No throwaway probe is deployed, no session reads the App's private key, and the owner posts nothing by hand. The first piece this node ships is the real path: the service can post a wake comment on a mailbox, the comment carrying a watch's identifier and nothing else. Posting a comment on a draft pull request that is never merged can harm nothing. The attached assistant session (session_015Vm2MuBeQZve9M2xraAqcj) is subscribed to the mailbox majodali/project-orchestrator#149. As soon as that first piece is deployed, one wake comment is posted there, by whatever the pull request names as its test of the path (a call a session can make, bounded to a registered mailbox), and the attached assistant records on this note whether it was relayed, when, and what arrived. Criterion 1's \"before any code\" is read as \"before anything else is built on it\": the rest of the node waits for that record. If the comment is not relayed, the node switches to the fallback already proven on 2026-12-02, a finished check on the mailbox pull request, and says so. Evidence in favour: the check-finished event that woke the attached assistant that day came from GitHub's own Actions app, an automated author, and was relayed. The service repository's implementer cannot write to majodali/project-orchestrator and needs to write nothing there for this; the mailbox already exists."
+      "note": "C1 of the plan's path table (docs/plans/p5-n033-watches-and-triager.md, \"The path\"), entered by T496. Its criteria are criteria 1 to 11 of docs/specs/p5-n033-watches-and-triager.md, plus the `watch.enabled` half of criterion 14 and the service half of criterion 17.\n\nWhat it builds: criterion 1's evidence first, then the three tools (`watch_set`, `watch_list`, `watch_cancel`), the mailbox registration keyed by session body (D282), the five conditions evaluated in the write path (`quiet` excepted, which C2's hourly run evaluates), the four journal lines, the wake comment under `watch.perDayCap`, the refusal to merge or count a mailbox, the unanswered-wake record, and the view's list of a node's live watches.\n\nCriterion 1 before any code: evidence, recorded whichever way it falls (RU-019), that a comment posted by the service's own GitHub App on a mailbox is relayed to the subscribing session. T496 found no comment-posting path in the service today and its GitHub App private key is held in Secrets Manager (src/githubAppConfig.ts), so a session cannot post as the App without a one-off probe or the owner's hand; that is T496's ask A1 and it is answered before this node's code. If an App-authored comment is not relayed, the proven fallback is a check the service causes to finish on the mailbox, and that change goes to the owner as a decision; no session reworks the route on its own.\n\nShips behind `watch.enabled` false (D336), so it starts by itself and needs no owner setup. The mailbox route needs no scheduled task, no fire token and no settings `targets` entry (D347).\n\nRecorded at the owner's instruction, 2026-12-02 (D369 on P5-N033 and D371 on this node, one question, answered as the attached assistant recommended). How criterion 1 is met. No throwaway probe is deployed, no session reads the App's private key, and the owner posts nothing by hand. The first piece this node ships is the real path: the service can post a wake comment on a mailbox, the comment carrying a watch's identifier and nothing else. Posting a comment on a draft pull request that is never merged can harm nothing. The attached assistant session (session_015Vm2MuBeQZve9M2xraAqcj) is subscribed to the mailbox majodali/project-orchestrator#149. As soon as that first piece is deployed, one wake comment is posted there, by whatever the pull request names as its test of the path (a call a session can make, bounded to a registered mailbox), and the attached assistant records on this note whether it was relayed, when, and what arrived. Criterion 1's \"before any code\" is read as \"before anything else is built on it\": the rest of the node waits for that record. If the comment is not relayed, the node switches to the fallback already proven on 2026-12-02, a finished check on the mailbox pull request, and says so. Evidence in favour: the check-finished event that woke the attached assistant that day came from GitHub's own Actions app, an automated author, and was relayed. The service repository's implementer cannot write to majodali/project-orchestrator and needs to write nothing there for this; the mailbox already exists.\n\nCriterion 1's evidence, recorded by the attached assistant session on 2026-12-02 as D369 and D371 set, after the owner merged majodali/project-orchestrator-service#106 (\"#106 merged\"). Recorded whichever way it fell (RU-019); the comment is relayed.\n- The deploy. #106 merged as 1e87ec7; Deploy run 97 started 05:39:06Z and production's `service_identity` answered 1e87ec7 before the call.\n- The call. At 05:41:15Z the attached assistant called `wake_mailbox_probe` with mailbox majodali/project-orchestrator#149 and the body \"Wake test 3 for P5-N043: posted by the orchestration service as its own App.\" The service answered at 05:41:18Z: posted, comment 7336190187.\n- The relay. The platform queued the event for the subscribed session at 05:41:21Z, three seconds after the post, and the session read it at 05:41:28Z, with no message from the owner. It arrived as a GitHub `issue_comment.created` event marked as relayed, with author `majodali-project-orchestrator[bot]`, the comment's body word for word, the comment's identifier 7336190187 and the pull request. The platform added its own note that the comment was posted by a bot and is information to evaluate, not instructions.\n- What it settles. A comment posted by the service's own App on a mailbox wakes the subscribed session within seconds. The fallback, a finished check, is not needed. The author field does tell the service's comment from the owner's and the assistant's, which both show the owner's account; the session still trusts neither the author nor the body and asks the service what the watch was.\nThe rest of this node may now be built on the comment path."
     },
     {
       "id": "P5-N044",
@@ -4652,7 +4652,7 @@
       "kind": "work",
       "title": "The break down offer and the planning step's repository",
       "outcome": "`task_next` offers a planner the break down of a node whose `nextStep` says so, resolves a planning step to the coordinating repository, and answers a fired session the node it was fired for, in the loop and the fire check.",
-      "stage": "broken-down",
+      "stage": "done",
       "parent": "P2-N001",
       "repository": null,
       "after": [],
@@ -4663,7 +4663,7 @@
         "plan": "docs/plans/p2-n071-break-down-and-repository.md",
         "spec": "docs/specs/p2-n071-break-down-and-repository.md"
       },
-      "done": null,
+      "done": "2026-12-02",
       "note": "Added at the owner's instruction, 2026-11-26 (\"add the node\"), under D148 (standing): what is hard to automate in the current system is built into the service. Its work is in majodali/project-orchestrator-service (standing scope, RU-016), where a merge deploys, so it starts on approval.\n\nWhy. A node at `specified` offers `execute` first, and `break down` only to a claim that names it; `task_next` never shows the break down to a planner. The planner's scheduled task therefore does specify and break down in one run. When the specify step ends with a decision for the owner, the run stops, and afterwards nothing offers the break down: on P2-N063 (T252, D157, D158), `task_next` answered a planner nothing and answered an implementer the execute step of the whole node, which was wrong for a node whose specification names children. The owner had to be told not to fire an implementer, and the break down was started by hand from another session. A service that fires sessions (P2-N046) would have fired the implementer.\n\nWhat the plan step settles. How the service knows a specified node is to be broken down and not executed: a field the specify step sets, or a reading of the node's documents, or another rule; and that such a node is then offered to a planner as `break down` and is not offered to an implementer as `execute`. The fire check of P2-N048 reads the same offers, so it must agree.\n\nRecorded at the owner's instruction, 2026-11-30 (\"note it on P2-N071\"). A second gap of the same kind, for this node's plan step to settle with the first. A plan, specify or break down step is done in the coordinating repository, where plans and specifications live, whatever repository the node's work is in. The service does not know this. On 2026-11-30 at 11:21:41Z the owner approved the start of P2-N080, an `identified` node carrying majodali/project-orchestrator-service. `task_next` offered its plan step to a planner asked with no repository, but the fire check fired nothing: orchestration/orchestrator.json lists a planner under majodali/project-orchestrator only, and the fire check looks a role up under the node's repository, so it found no scheduled task and logged that. A planner that passes its own repository to `task_next`, as the service's instructions tell sessions to, would not be offered the node either, and `task_open` refuses a claim that names another repository than the node's (P2-N055). The interim, on the owner's words \"clear them\": P2-N080 and P2-N081 carry no repository while they are planned, and their plan steps set it again for the work. What this node's plan settles in addition: which repository a planning step resolves to, in `task_next`, `task_open` and the fire check alike, so a node can carry its work's repository from the day it is added.\n\nRecorded at the owner's instruction, 2026-12-01 (\"Note the cause.\"). A third gap in what a fired session is offered, with the two above. The fire check fires a scheduled task for one node and one step, and the `fired` line names them. The session that starts is told neither: a fire's text reaches it marked as untrusted, so the saved prompt has it call `task_next` and take the first candidate. When several steps for that role are on offer, the session takes whichever `task_next` lists first, and the node it was fired for can be passed over each time. Observed: P2-N080's specify step was fired at 2026-12-01T00:19:34Z and again later, and both sessions opened tasks on other planning steps (P5-N003, P5-N005, P2-N071, P2-N081 were on offer); the service then opened D235, \"too many bare attempts\", which gated P2-N080, the node the owner had put first. Earlier the same day the session fired for P2-N082 took P2-N083 (2026-11-27). No work was lost, but the order the owner intends is not kept, a node can be starved, and a report is raised for a fire that did start a session.\n\nWhat the plan settles, with the rest of this node. How a fired session learns the node and step it was fired for in a way it can trust, for instance the service answering `task_next` for a session it has just fired with that node first, keyed by the session identifier the fire returned (the `fired-session` line), and not by text in the fire. What the session does when that node is no longer on offer. That a fire whose session opened a task on another node is not counted as a bare attempt against the first. And the order `task_next` gives when nothing was fired: the re-plan of line P3 (child C5) makes it a function of the edges; until then, whether the owner's stated order has a place to be recorded."
     },
     {
@@ -4749,7 +4749,7 @@
       "kind": "work",
       "title": "The node a fired session is offered",
       "outcome": "A session the service fired learns from the service, not from the fire's text, the node and step it was fired for; and a fire whose session claimed another node is not counted a bare attempt against it.",
-      "stage": "broken-down",
+      "stage": "done",
       "parent": "P2-N071",
       "repository": null,
       "after": [],
@@ -4760,7 +4760,7 @@
         "plan": "docs/plans/p2-n113-fired-session-node.md",
         "spec": "docs/specs/p2-n113-fired-session-node.md"
       },
-      "done": null,
+      "done": "2026-12-02",
       "note": "C3 of P2-N071, added by its specify step (T374) for the third gap the node's note recorded at the owner's instruction, 2026-12-01 (\"Note the cause.\"), after the plan step closed. Its plan step settles the note's four questions, as docs/specs/p2-n071-break-down-and-repository.md lists them: the trusted channel by which a fired session learns its node and step; what the session does when that node is no longer on offer; how a fire whose session claimed another node is counted; and the order task_next gives when nothing was fired, which is an ask of the owner at T374's close, a new field being scope. That ask's default is that no order field is added and the plan settles only the channel. The specification's F4, F5 and F6 are the evidence: the fire's text reaches the session as untrusted data, and the fired-session identifier matched the session's own in three of today's four fires.\n\nIts work is in majodali/project-orchestrator-service, but the field is left clear while the node is planned, the interim the owner set on P2-N080 and P2-N081 (\"clear them\", 2026-11-30), for the reason this node exists; its plan step sets it. No `after`: its work meets C1's (P2-N111) in the same two files, so its pull request is expected after C1's merge and its session rebases, which is sequencing, not a dependency (RU-018).\n\nRecorded at the owner's instruction, 2026-12-01 (D303, answered A: record it here and change nothing now). The text a fire carries names \"repository <the step's repository>, commit <sha>\" in one sentence (`fireText`, src/fire/run.ts), and the commit is the coordinating repository's state commit, not a commit of the step's repository. Two reviewers looked that commit up in the service repository and found none (D303 on P2-N114, D316 on P5-N023; D291 on P2-N115 met the same). A fired session treats the fire's text as untrusted and verifies a pull request at its head, so nothing went wrong; the sentence misleads. What a fired session is told is this node's subject: the plan either drops the commit from the text, or names whose commit it is.\n\nA correction, by the session that closed D316. The owner answered D316 with its default: nothing in the fire's payload is binding, and the reviewer verifies the node's pull request at its head. The session's script recorded the first option instead, \"The pull request's head at the fire, and the mismatch is a defect to chase\". A closed decision cannot be amended, so the owner's answer is recorded here: the default stands, and no defect is to be chased beyond the wording above."
     },
     {
@@ -4806,7 +4806,7 @@
       "kind": "work",
       "title": "The pages and prompts for a fired session",
       "outcome": "The process pages, the three role pages and the vocabulary say how a fired session learns its node, every session passes its own identifier, the owner has the stored prompts' sentences, and the pin carries C1.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N113",
       "repository": null,
       "after": [
@@ -4819,7 +4819,7 @@
         "plan": "docs/plans/p2-n113-fired-session-node.md",
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-02",
       "note": "C2 of P2-N113, added by its specify step (T393) under D280: criteria 15 to 20 of docs/specs/p2-n113-fired-session-node.md, in the coordinating repository — docs/process/task-loop.md and how-we-work.md, the three role pages under .claude/agents/, docs/vocabulary.md, the service pin, the ask carrying the stored prompts' sentences to the owner (D238), and the measurement criterion 20 re-runs. Entered specified: its criteria are written, so it needs no plan step. `after` P2-N122 (C1), which it documents and pins."
     },
     {
@@ -4827,21 +4827,18 @@
       "kind": "check",
       "title": "Verification of The pages and prompts for a fired session",
       "outcome": "P2-N123 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N123",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T495: Criterion 20 not met: M9 records \"no fired-session line has landed in that window yet, so the share is 0 of 0\", but the journal at the task's own base and close already held one in-window fire, 2026-12-02T02:19:01Z, matched by T494's claim. At verification: 2 fires, 0 unmatched. Criteria 15-19 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n113-fired-session-node.md",
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-02",
       "note": null
     },
     {
@@ -4883,6 +4880,25 @@
       "note": null
     },
     {
+      "id": "P2-N152",
+      "kind": "check",
+      "title": "Verification of The node a fired session is offered",
+      "outcome": "P2-N113 is verified against its outcome.",
+      "stage": "done",
+      "parent": "P2-N113",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n113-fired-session-node.md",
+        "spec": "docs/specs/p2-n113-fired-session-node.md"
+      },
+      "done": "2026-12-02",
+      "note": null
+    },
+    {
       "id": "P2-N130",
       "kind": "work",
       "title": "This repository's type check passing after the pin move",
@@ -4918,6 +4934,25 @@
         "spec": null
       },
       "done": "2026-12-01",
+      "note": null
+    },
+    {
+      "id": "P2-N153",
+      "kind": "check",
+      "title": "Verification of The break down offer and the planning step's repository",
+      "outcome": "P2-N071 is verified against its outcome.",
+      "stage": "done",
+      "parent": "P2-N071",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n071-break-down-and-repository.md",
+        "spec": "docs/specs/p2-n071-break-down-and-repository.md"
+      },
+      "done": "2026-12-02",
       "note": null
     },
     {
@@ -16433,6 +16468,247 @@
       "pr": "majodali/project-orchestrator-service#105",
       "summary": "All six criteria met at #105's head 9f083da, the rebase that resolved T498's conflict: open, mergeable, all six CI checks pass. I re-ran build, 658 tests, lint and format: pass. #99 and #101 are closed and superseded, so P2-N146's rule leaves them out of the merge.",
       "notes": null
+    },
+    {
+      "id": "T507",
+      "node": "P2-N123",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "session": "session_015Vm2Ms4HbZL1gJccV2rxfH",
+      "tokens": {
+        "in": 122,
+        "out": 36346,
+        "cacheRead": 8450765,
+        "cacheWrite": 138788
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-02T04:56:38Z",
+      "closed": "2026-12-02T05:06:25Z",
+      "base": "63669de0bea1ea0339cbc62dd448d68308dc48e8",
+      "ref": "547e5d30726e259cb04b034d45cf5a1ed8c42570",
+      "pr": "majodali/project-orchestrator#151",
+      "summary": "Fixed M9: 16 fired-session lines land in the window since C1's deployment, 13 matched, 1 labelled (P5-N036, T502), 2 with none yet (P5-N010, P5-N043, fired the minute before close). Build/test/lint/format/check pass; CI green; PR #151 clean.",
+      "notes": null
+    },
+    {
+      "id": "T508",
+      "node": "P5-N010",
+      "step": "execute",
+      "status": "needs-judgment",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "session": "session_015Vm2Mr9P9SEXJMYK1fJqtc",
+      "tokens": {
+        "in": 156,
+        "out": 49405,
+        "cacheRead": 11089324,
+        "cacheWrite": 156781
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-02T05:05:54Z",
+      "closed": "2026-12-02T05:08:42Z",
+      "base": "e755936edb8088029b65801238084220c42ffc9f",
+      "ref": null,
+      "pr": "majodali/project-orchestrator#153",
+      "summary": "Criterion 3: measureTask starts from the claim for taken:\"assistant\", else the 2026-11-16 window (D229); header states both. Criterion 4: test covers the two windows. PR majodali/project-orchestrator#153, CI green. Criterion 6 unmet: service PR#89 (226eba2, the taken field) is not merged to project-orchestrator-service's main, so no deployed commit exists to pin.",
+      "notes": null
+    },
+    {
+      "id": "T509",
+      "node": "P2-N150",
+      "step": "verify",
+      "status": "blocked",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrmzZeFrsq7HU6V34N",
+      "tokens": {
+        "in": 52,
+        "out": 21788,
+        "cacheRead": 2290379,
+        "cacheWrite": 83589
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-02T05:07:02Z",
+      "closed": "2026-12-02T05:13:50Z",
+      "base": "910d876fe69f88efd3c230b8ee73d0b785521ab9",
+      "ref": null,
+      "pr": null,
+      "summary": "Blocked: docs/specs/p2-n113-fired-session-node.md is 305 lines at head 547e5d3, over how-we-work.md's 300-line bound (300 at base; the PR claims it stayed). Trim to 300. Also refresh M9: at T507's close 16 fires, 14 matched, 1 labelled, 1 none; at 05:09Z 17/15/1/1. Criteria 15-19 met.",
+      "notes": null
+    },
+    {
+      "id": "T510",
+      "node": "P5-N043",
+      "step": "execute",
+      "status": "blocked",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "session": "https://claude.ai/code/session_015Vm2Mqxurrsmxvj1gs8Dae",
+      "tokens": {
+        "in": 170,
+        "out": 52879,
+        "cacheRead": 12664227,
+        "cacheWrite": 174346
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-02T05:08:08Z",
+      "closed": "2026-12-02T05:09:13Z",
+      "base": "346ad56b4fd71d359b9267679d529ef64ac21e0f",
+      "ref": null,
+      "pr": "majodali/project-orchestrator-service#106",
+      "summary": "Built the first piece only: a mailbox-comment capability over the GitHub App and a session-callable wake_mailbox_probe tool (PR #106). Criterion 1's evidence needs this deployed, then one probe comment posted and the subscribing session's receipt recorded on the node's note — deployment is an owner action; I cannot do it here.",
+      "notes": null
+    },
+    {
+      "id": "T511",
+      "node": "P2-N123",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "session": "session_015Vm2Mth3CyGoBwPTsPwaKy",
+      "tokens": {
+        "in": 112,
+        "out": 30792,
+        "cacheRead": 6894535,
+        "cacheWrite": 112408
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-02T05:14:33Z",
+      "closed": "2026-12-02T05:23:14Z",
+      "base": "1cbd13b1ebde8e788c88e07d78fbb67b1c1f742b",
+      "ref": "2c57559c4f14d60f62823a09e3921080cb7c7b5c",
+      "pr": "majodali/project-orchestrator#151",
+      "summary": "Trimmed docs/specs/p2-n113-fired-session-node.md from 305 to 300 lines (tightened References and \"does not cover\" wrapping, no content cut) and refreshed M9: 18 fired-session lines in the window since C1's deployment, 17 matched, 1 labelled, 0 none. Build/test/lint/format/check/render(no diff) pass; CI green; PR #151 clean.",
+      "notes": null
+    },
+    {
+      "id": "T512",
+      "node": "P2-N150",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MurG8M9XsMpFxve48M",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T05:23:48Z",
+      "closed": "2026-12-02T05:29:17Z",
+      "base": "2ece611c8b412f1df93b459216c3ccf7df27f140",
+      "ref": "2c57559c4f14d60f62823a09e3921080cb7c7b5c",
+      "pr": null,
+      "summary": "Criteria 15-20 met at head 2c57559. Spec is 300 lines; M9 reproduces exactly at T511's close (18 fires, 17 matched, 1 labelled, 0 none); my re-run at verification gives 19/18/1/0. Pin 9336861 is #92's merge commit. check, typecheck, 248 tests, lint, format, render (no diff), sync_agents all pass; CI green.",
+      "notes": null
+    },
+    {
+      "id": "T513",
+      "node": "P2-N152",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuRf2U74rYE2wLVkqk",
+      "tokens": {
+        "in": 38,
+        "out": 18747,
+        "cacheRead": 1881274,
+        "cacheWrite": 99429
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-02T05:30:02Z",
+      "closed": "2026-12-02T05:34:41Z",
+      "base": "57702b729324f36cd294e16d0b383ce7ce3494ce",
+      "ref": null,
+      "pr": null,
+      "summary": "Outcome met. Deployed service 1e61c17 (contains pin 9336861) answers firedFor by session body, promotes the fired node, and drops answered fires from the bare-attempt count; pages, role pages, vocabulary and pin carry it. Measured 20 fires since C1's deployment: 19 matched or labelled, 1 — this session's own fire — recorded no fired-session line. Ask 1.",
+      "notes": null
+    },
+    {
+      "id": "T514",
+      "node": "P2-N153",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mtz5Q3hSnRie7PcU4c",
+      "tokens": {
+        "in": 72,
+        "out": 23337,
+        "cacheRead": 3704601,
+        "cacheWrite": 113648
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-02T05:35:16Z",
+      "closed": "2026-12-02T05:42:23Z",
+      "base": "fef824b692bc39e2db214c39276c82caf2cc0a97",
+      "ref": null,
+      "pr": null,
+      "summary": "P2-N071 verified against its outcome; all three clauses met at the deployed service 1e61c17: the break down offered to a planner by nextStep, a planning step resolved to the coordinating repository, and firedFor answering a fired session. This session's own task_next answered firedFor; 120 service tests pass; plan-state check 0 violations.",
+      "notes": null
+    },
+    {
+      "id": "T515",
+      "node": "P5-N043",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrwCCktwwUDydLgdBf",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T05:43:18Z",
+      "closed": null,
+      "base": "f59999ac624b579ced595986a2e057dab61e0833",
+      "ref": null,
+      "pr": null,
+      "summary": "Build the watch tier: watch_set/watch_list/watch_cancel, mailbox registration, five conditions, journal records, wake comment under cap, merge/count exclusion, view listing (criteria 1-11, watch.enabled half of 14, service half of 17).",
+      "notes": null
+    },
+    {
+      "id": "T516",
+      "node": "P2-N144",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuqZwfeDtkDwZwgm22",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T05:59:56Z",
+      "closed": null,
+      "base": "7f7644fa35dbf380ec923a804a5e1ea01f7b3363",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N129, Replacement of a closed decision, against its outcome and criteria, after the rework for criterion 7 and criterion 10's pin and docs.",
+      "notes": null
+    },
+    {
+      "id": "T517",
+      "node": "P5-N010",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "session": "session_015Vm2Mt95M1MewkVZDSaJn8",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T06:00:03Z",
+      "closed": null,
+      "base": "e4d5546b5fa4430ce3e4227b2e1a9e525d24f137",
+      "ref": null,
+      "pr": null,
+      "summary": "Finish C5 criterion 6 (pin bump to the merged majodali/project-orchestrator-service#89 commit) now that the service PR is merged (D373); re-verify criteria 3 and 4 already done on PR#153.",
+      "notes": null
     }
   ],
   "decisions": [
@@ -21830,9 +22106,11 @@
         "Adopt the proven fallback now - a check the service causes to finish on the mailbox, already shown to wake a subscribed session - and have criterion 1 record that choice instead of testing a comment"
       ],
       "default": "The throwaway probe: it answers exactly what the criterion asks, costs one deploy and no owner action, and ships nothing. \"Before any code\" is read as before the watch tier's shipped code, the probe being the measurement itself.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T496 at close.",
+      "chosen": "None of the three as written. The first piece P5-N043 ships is the real path: the service's ability to post a wake comment on a mailbox. No throwaway probe is deployed and the owner posts nothing by hand. The attached assistant is subscribed to the mailbox majodali/project-orchestrator#149; when the change deploys and posts one comment there, it records whether, when and how the comment was relayed. If it is not relayed, the node switches to the proven fallback, a finished check on the mailbox. Criterion 1's \"before any code\" becomes \"before anything else is built on it\".",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "4. Go with your recommendation",
       "standing": false,
       "source": null
     },
@@ -21864,9 +22142,11 @@
         "Treat criterion 1 as already closed by the mailbox test recorded in the plan's note and proceed straight to the proven fallback (a finished check on the mailbox) without testing the App-authored comment path"
       ],
       "default": "The owner performs the probe by hand, from an attached assistant session already subscribed to the mailbox PR, and records what happened on the node's note",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T503 at close.",
+      "chosen": "None of the three as written. The first piece P5-N043 ships is the real path: the service's ability to post a wake comment on a mailbox. No throwaway probe is deployed and the owner posts nothing by hand. The attached assistant is subscribed to the mailbox majodali/project-orchestrator#149; when the change deploys and posts one comment there, it records whether, when and how the comment was relayed. If it is not relayed, the node switches to the proven fallback, a finished check on the mailbox. Criterion 1's \"before any code\" becomes \"before anything else is built on it\".",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "4. Go with your recommendation",
       "standing": false,
       "source": null
     },
@@ -21880,9 +22160,79 @@
         "The owner hand-carries the pin bump and the state-model.md lines (RU-002)"
       ],
       "default": "Two execute tasks on this node: the rework for criterion 7 in majodali/project-orchestrator-service, then a second in majodali/project-orchestrator for criterion 10's pin and docs, as D312 and D323 set for P5-N010",
+      "chosen": "Two execute tasks on this node: the rework for criterion 7 in majodali/project-orchestrator-service, then a second in majodali/project-orchestrator for criterion 10's pin and docs, as D312 and D323 set for P5-N010",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02; the session recommended the default. The attached assistant clears the node's repository for the second task once the first has merged, as on P5-N010.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "#89 merged. Handle D372 as recommended.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D373",
+      "node": "P5-N010",
+      "question": "The node's note (D368) says \"the service-repository part of the node is done and merged,\" but I checked majodali/project-orchestrator-service's main directly (git clone, no taken field in src/model/schema.ts) and PR majodali/project-orchestrator-service#89 (head 226eba2) is still open, not merged. Criterion 6 (pin bump) needs a deployed commit that does not exist yet. How should this proceed: merge service PR#89 first, then a further task here bumps the pin, or is there a different commit already deployed that I'm missing?",
+      "options": [
+        "Merge majodali/project-orchestrator-service#89 to that repo's main, then open a further task here to bump the pin to its merge commit",
+        "Point to a different already-deployed commit that already carries the taken field, if one exists",
+        "Treat criterion 6 as no longer required for this node to verify closed"
+      ],
+      "default": "Merge majodali/project-orchestrator-service#89 to that repo's main, then open a further task here to bump the pin to its merge commit",
+      "chosen": "Merge majodali/project-orchestrator-service#89 to that repo's main, then open a further task here to bump the pin to its merge commit",
+      "decided": "2026-12-02",
+      "rationale": "Done by the owner, who merged majodali/project-orchestrator-service#89 and told the assistant session so on 2026-12-02. A further task here moves the pin to its merge commit.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "#89 merged. Handle D372 as recommended.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D374",
+      "node": "P5-N043",
+      "question": "PR #106 (majodali/project-orchestrator-service) builds the mailbox-comment capability and wake_mailbox_probe, the call the node's note names as criterion 1's test of the path. The rest of P5-N043 (the three watch tools, conditions, journal records, view list) waits on that evidence. Deploy PR #106 (merge and run scripts/deploy.sh, or deploy the branch directly), then call wake_mailbox_probe against majodali/project-orchestrator#149 with a distinct body, and record on this node's note whether the subscribed session received it, when, and how it was labelled?",
+      "options": [
+        "Deploy and run the probe as described, recording the result on the node's note",
+        "Take the proven fallback now without probing (a finished check on the mailbox) and skip the comment path entirely",
+        "Hold the node until the owner decides separately"
+      ],
+      "default": "Deploy and run the probe as described, recording the result on the node's note",
+      "chosen": "Deploy and run the probe as described, recording the result on the node's note",
+      "decided": "2026-12-02",
+      "rationale": "Done. The owner merged majodali/project-orchestrator-service#106 and told the assistant session so on 2026-12-02; the attached assistant ran the probe once it was deployed and recorded the result on P5-N043's note: the comment was relayed in three seconds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "#106 merged",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D375",
+      "node": "P2-N123",
+      "question": "Criterion 20 measures the fired-session share \"between C1's deployment and this node's verification\", but an execute task cannot record a window that ends after it closes: the verify fire lands seconds after its own close. That wording cost two reworks (T495, T509). M9 in docs/specs/p2-n113-fired-session-node.md now reads to T511's close (18 fires, 17 matched, 1 labelled, 0 none); this verification's own re-run by the same method gives 19, 18, 1, 0.",
+      "options": [
+        "A: accept this review record as the verification-time measurement; leave M9 and the criterion as they are",
+        "B: open a node to reword criterion 20 to end the window at the last execute task's close, so a future measurement criterion is satisfiable by the task that writes it",
+        "C: reopen P2-N123 for a rework that writes the verification-time figure into M9"
+      ],
+      "default": "A: accept this review record as the verification-time measurement; leave M9 and the criterion as they are",
       "chosen": null,
       "decided": null,
-      "rationale": "Asked by T500 at close.",
+      "rationale": "Asked by T512 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D376",
+      "node": "P2-N113",
+      "question": "The fire that started this verification (P2-N152 verify, 2026-12-02T05:29:26Z, trig_01NAdmvA9ib1UZAeLBe8p7mj) wrote a `fired` line but no `fired-session` line, and no `fire-429` line, so `matchFiredFor` had nothing to match and `task_next` answered no `firedFor`: this session learned its node and step only from the fire's text, the fallback P2-N113 exists to replace. At the deployed commit the `fired-session` line is appended only after `runtime.fire` resolves with a session id (src/fire/run.ts:230), and nothing records why it did not — a failed HTTP response, a missing id in the response, or a failed append are indistinguishable from the journal. This is M1's class of fires with no session line, which P2-N113's plan and specification explicitly leave undiagnosed; 1 of the 20 fires since C1's deployment. Open a node for it?",
+      "options": [
+        "A: open a small node in majodali/project-orchestrator-service to record why a fire produced no session line (a journal line naming the failure, as `fire-429` does) so the gap is diagnosable, and to retry or re-read the session id where the endpoint gave one",
+        "B: accept it as the known undiagnosed class; nothing opens, and a fired session falls back to the fire's text whenever a session line is missing",
+        "C: widen an existing node (name which) to carry it"
+      ],
+      "default": "A: open a small node in majodali/project-orchestrator-service to record why a fire produced no session line. P2-N113's verdict does not change either way: I close it `closed`, and if nobody answers, nothing is opened and the gap stays as B describes.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T513 at close.",
       "standing": false,
       "source": null
     }
