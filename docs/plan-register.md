@@ -187,4 +187,4 @@ Dependencies are in the state file, not in sibling order.
   - P2-N116 [broken-down] What a reviewer needs from the preview, answered by the service — plan: plans/p2-n116-preview-read-by-service.md · spec: specs/p2-n116-preview-read-by-service.md
     - P2-N127 [specified] The service's reading of a preview through preview_read — plan: plans/p2-n116-preview-read-by-service.md · spec: specs/p2-n116-preview-read-by-service.md
     - P2-N128 [specified] The reviewer's page and the process pages on a reading — plan: plans/p2-n116-preview-read-by-service.md · spec: specs/p2-n116-preview-read-by-service.md
-  - P2-N129 [specified] Replacement of a closed decision
+  - P2-N129 [executing] Replacement of a closed decision
