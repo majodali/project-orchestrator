@@ -5014,7 +5014,7 @@
       "kind": "work",
       "title": "A fire report that waits for the latest fire's session",
       "outcome": "A \"too many bare attempts\" report is raised only once the latest fire's session has had its waiting time to open a task, so a report never refuses the session that would have answered it.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N113",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -17411,6 +17411,27 @@
       "ref": "f770ed4a1d37952e6c1a7670b6b5b6f762624a90",
       "pr": "majodali/project-orchestrator-service#110",
       "summary": "Criterion 16 unmet: how-we-work.md, task-loop.md, the role pages and vocabulary.md say nothing of watch, mailbox, triager or the WA- prefix. Criterion 17's coordinating half unmet: package.json still pins 1d71f5f. how-we-work.md is 213 lines, over D358's 209. PR #110 itself passes: criteria 12, 13, 14 and 15's first measurement met.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T539",
+      "node": "P2-N161",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mt8Y6khfVdYrDaQ9VU",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T23:13:33Z",
+      "closed": null,
+      "base": "88a7027f2c7a5a1211dce221952ea5fa779835b0",
+      "ref": null,
+      "pr": null,
+      "summary": "Delay the \"too many bare attempts\" fire report until checkAfterMinutes have passed since each fire with no task opened, per P2-N161's criteria.",
       "notes": null,
       "taken": "service"
     }
