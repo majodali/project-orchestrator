@@ -41,6 +41,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of A pull request's check state in the node panel (P5-N041) [majodali/project-orchestrator-service] [specified] — T478
 - The marks for what needs the owner kept current without a reload (P5-N037) [majodali/project-orchestrator-service] [verifying] — T477
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [executing] — T476
 
@@ -191,6 +192,8 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Where the owner accepts a review, the panel shows each pull request of the node with whether its checks passed and whether it can be merged.
     after P5-N021
     Note: Added at the owner's instruction, 2026-12-01 (D322, raised by the reviewer of P5-N019 and answered as the delegating session recommended: restore it as a new child). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service, after P5-N021 (an action answered by a fragment), which is changing the same panel now. Why. The Plan page's review row showed a held node's pull request with its check-run state (P2-N037, criterion 10). P5-N019 removed the lists; src/view/nodePanel.ts links a task's pull request and shows no check state, and `reviewInfoOf` is gone from src/view/routes.ts. On 2026-12-01 the owner accepted the review of P2-N111 while majodali/project-orchestrator-service#83 could not be merged: a required check had never run on its head commit, and the panel said nothing of it. Criteria. 1. In the node panel's tasks section, each pull request the node's closed tasks name shows: open, merged or closed; whether it can be merged and, when not, why in words (a conflict with main, a required check missing or failing); and each check's name and result at its head. 2. The same shows beside the action that accepts a review, and when a pull request cannot be merged the action says so before the owner presses it. The action is not removed: the owner may still accept, and the service's refusal is then shown in words. 3. The state is read as P2-N087 reads it for a verify claim's answer, through the App, and a failure to read it shows "could not be read" and never breaks the panel. 4. No GitHub read is added to a page that shows no pull request, and the panel's reads are counted in the pull request against the view's present cost (the owner wants the view's reads of GitHub ended, P5-N022; this node adds none per poll). 5. A test covers a pull request with all checks passed, one with a failing check, one with a required check that never ran, one in conflict, and one that cannot be read; a browser check under src/view/preview/ shows the words beside the action. 6. Build, tests, lint, format and the browser checks pass on the pull request.
+    - check: **Verification of A pull request's check state in the node panel** (P5-N041, specified) [majodali/project-orchestrator-service]
+      P5-N036 is verified against its outcome.
   - **The marks for what needs the owner kept current without a reload** (P5-N037, verifying) [majodali/project-orchestrator-service]
     When the plan changes, the tree's marks for a node that needs the owner and its ancestors' counts change with it, with no reload.
     after P5-N021
