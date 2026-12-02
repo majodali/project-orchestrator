@@ -1001,7 +1001,7 @@
       "outcome": "Every task opened after the change records which of the three ways took it, and its cost is measured over the window D229 sets, so the cost of the three ways can be compared from the record.",
       "stage": "verifying",
       "parent": "P5-N005",
-      "repository": "majodali/project-orchestrator-service",
+      "repository": null,
       "after": [
         "P5-N008"
       ],
@@ -1013,7 +1013,7 @@
         "spec": "docs/specs/p5-n005-attached-assistant.md"
       },
       "done": null,
-      "note": "C5 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C5. The way a task was taken on its record\". Adds one field, taken: \"service\", \"assistant\" or \"delegated\", set at task_open. The gap, measured at commit e13e335: 212 of 317 tasks have a task_open journal entry carrying 154 distinct session strings, including a literal \"null\", and none of them is a fired session's cse_ identifier, so nothing joins a fired session to the task it opened. The cost window follows D229: from the claim for a task worked by the assistant, the window of 2026-11-16 for every other. P5-N003's X7 adds the session that ran a task to the same record; C5 adds taken and nothing else, and whichever runs second rebases."
+      "note": "C5 of the specification; its six criteria are in docs/specs/p5-n005-attached-assistant.md, section \"C5. The way a task was taken on its record\". Adds one field, taken: \"service\", \"assistant\" or \"delegated\", set at task_open. The gap, measured at commit e13e335: 212 of 317 tasks have a task_open journal entry carrying 154 distinct session strings, including a literal \"null\", and none of them is a fired session's cse_ identifier, so nothing joins a fired session to the task it opened. The cost window follows D229: from the claim for a task worked by the assistant, the window of 2026-11-16 for every other. P5-N003's X7 adds the session that ran a task to the same record; C5 adds taken and nothing else, and whichever runs second rebases.\n\nRecorded at the owner's instruction, 2026-12-02 (D368: \"Clear it\"). This node's repository is cleared for its last task. Its service-repository part is done and merged. What remains is in majodali/project-orchestrator: criterion 3 (the cost hook measures a task taken by the assistant from its claim, plugin/scripts/lib/task-cost.ts and plugin/scripts/task_cost_hook.ts), criterion 4's cost-window case, and criterion 6's pin move, as D312 and D323 assigned them, with criterion 5's count recorded as D314 settled. While the node carried majodali/project-orchestrator-service, that repository's implementer was fired for it and could not push here, and this repository's implementer was never offered it; D353's bare fires were that."
     },
     {
       "id": "P5-N028",
