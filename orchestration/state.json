@@ -5010,6 +5010,25 @@
       "note": null
     },
     {
+      "id": "P2-N161",
+      "kind": "work",
+      "title": "A fire report that waits for the latest fire's session",
+      "outcome": "A \"too many bare attempts\" report is raised only once the latest fire's session has had its waiting time to open a task, so a report never refuses the session that would have answered it.",
+      "stage": "specified",
+      "parent": "P2-N113",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-02 (\"add the node\", after D387). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It starts by itself (D204).\n\nWhy. P5-N044's execute step was fired at 2026-12-02T20:24:03Z; that fire recorded no session and no task opened. It was fired again at 21:36:04Z and that fire started session cse_015Vm2MuqMJfYM2YrHyr2Mee. About 40 seconds later the next write's fire check counted two bare fires and opened D387. An open decision gates its node, so when the session claimed, it was refused (\"P5-N044 offers no step: decision D387 is open on it\") and ended with nothing done, at about $0.86. The owner acknowledged D387; the next fire's session opened T534 within 75 seconds. In `decideFires` (src/fire/decide.ts) the report is decided on `pairBare.length >= 2` before the delay rule reads `checkAfterMinutes` (45 by default), so a fire is counted bare the moment it is made.\n\nCriteria.\n1. A fire counts toward the report only once `checkAfterMinutes` have passed since it with no task opened by its session. Until then the pair neither reports nor fires again.\n2. Two fires that are both older than that and both bare report as today, with today's words and answers.\n3. A fire that recorded why it started no session (P2-N154's line) may count at once; the pull request says which it chose and why.\n4. The restart after an acknowledged report (P2-N082) and the hand-off rule are unchanged.\n5. Tests cover: a second fire younger than the waiting time raises no report and no third fire; the same pair after the waiting time reports; a session that opens a task inside the waiting time leaves no report. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request.\n6. docs/runbook.md's section on firing says when a report is raised.\n7. Build, tests, lint, format and the browser checks pass on the pull request."
+    },
+    {
       "id": "P2-N130",
       "kind": "work",
       "title": "This repository's type check passing after the pin move",
