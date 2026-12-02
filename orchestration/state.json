@@ -1116,6 +1116,27 @@
       "note": "C1 of the plan's path table (docs/plans/p5-n033-watches-and-triager.md, \"The path\"), entered by T496. Its criteria are criteria 1 to 11 of docs/specs/p5-n033-watches-and-triager.md, plus the `watch.enabled` half of criterion 14 and the service half of criterion 17.\n\nWhat it builds: criterion 1's evidence first, then the three tools (`watch_set`, `watch_list`, `watch_cancel`), the mailbox registration keyed by session body (D282), the five conditions evaluated in the write path (`quiet` excepted, which C2's hourly run evaluates), the four journal lines, the wake comment under `watch.perDayCap`, the refusal to merge or count a mailbox, the unanswered-wake record, and the view's list of a node's live watches.\n\nCriterion 1 before any code: evidence, recorded whichever way it falls (RU-019), that a comment posted by the service's own GitHub App on a mailbox is relayed to the subscribing session. T496 found no comment-posting path in the service today and its GitHub App private key is held in Secrets Manager (src/githubAppConfig.ts), so a session cannot post as the App without a one-off probe or the owner's hand; that is T496's ask A1 and it is answered before this node's code. If an App-authored comment is not relayed, the proven fallback is a check the service causes to finish on the mailbox, and that change goes to the owner as a decision; no session reworks the route on its own.\n\nShips behind `watch.enabled` false (D336), so it starts by itself and needs no owner setup. The mailbox route needs no scheduled task, no fire token and no settings `targets` entry (D347)."
     },
     {
+      "id": "P5-N044",
+      "kind": "work",
+      "title": "The triager that sorts the general events",
+      "outcome": "The service fires a triager on five general events, at most once an interval, and it closes only an allowed kind of decision, leaves the rest for the owner with a reason, and notifies the owner once per batch.",
+      "stage": "specified",
+      "parent": "P5-N033",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P5-N043"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n033-watches-and-triager.md",
+        "spec": "docs/specs/p5-n033-watches-and-triager.md"
+      },
+      "done": null,
+      "note": "C2 of the plan's path table (docs/plans/p5-n033-watches-and-triager.md, \"The path\"), entered by T496. Its criteria are criteria 12, 13, 15 and 16 of docs/specs/p5-n033-watches-and-triager.md, plus the `triager.enabled` half of criterion 14 and this repository's half of criterion 17.\n\nWhat it builds: the five events the service fires on, the suppression interval and the hourly Schedule trigger that is the backstop and the only evaluator of the `quiet` condition (D335), the `mayClose` list of one kind (D334), the three outcomes per open decision read through `open_decisions`, the refusal of an `ownerInstruction` from it, and the owner's one notification per batch.\n\nTwo repositories, one node, as D240 settled for P5-N008 and T408 carried: the first execute task is in majodali/project-orchestrator-service, which this node names; a second execute task on this same node carries criterion 16's pages and criterion 17's pin in majodali/project-orchestrator — docs/process/how-we-work.md, docs/process/task-loop.md, the role pages under .claude/agents/ with `sync_agents.ts --check` clean, docs/vocabulary.md's rows for watch, triager, the WA- prefix, mailbox and wake comment (D337, D360), and package.json's service pin.\n\nWaits on P5-N043: it sets watches for the attached assistant and evaluates the `quiet` watches, both of which that node builds. how-we-work.md ends no longer than the 209 lines it stands at, P2-N058 fixing the overrun (D358). Ships behind `triager.enabled` false (D336). Criterion 15's second measurement is to run over the first seven days after this node deploys, which would hold the node in `verifying` for a week; T496's ask A2 puts that to the owner."
+    },
+    {
       "id": "P3-N001",
       "kind": "work",
       "title": "Project comprehension and continuous implementation",
