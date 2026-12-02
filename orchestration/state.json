@@ -23346,9 +23346,11 @@
         "Merge #146 yourself, against CLAUDE.md's rule that no pull request a task carries is merged by hand, and let a new verify task close the node"
       ],
       "default": "Check the App installation's permissions and view of #146 on this repository, then re-fire the verification: a new verify task retries the merge",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T537 at close.",
+      "chosen": "Open a node to make the service report GitHub's raw mergeable_state and the merge endpoint's status and body, so the next refusal names its cause",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer. The node is added the same day. The session read majodali/project-orchestrator#146 at 23:14 UTC: its one check green and GitHub's merge state \"unknown\", not yet computed, which it takes to be the likelier cause than the App's permissions. A new verify task retries the merge either way.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. All as recommended.",
       "standing": false,
       "source": null
     },
