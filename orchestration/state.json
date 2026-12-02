@@ -16952,6 +16952,27 @@
       "summary": "Criterion 6 not met: npm run format (prettier --check) fails on docs/runbook.md — the new fire-no-session paragraph breaks the inline code span `reason: \"no-session-id\"` across lines. The PR's Format check is red. Criteria 1-5 met; build, lint, tests (690 pass) and browser checks pass. Run prettier --write on docs/runbook.md.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T525",
+      "node": "P2-N154",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mr1Uu3EERnozSnSUG1",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T07:30:50Z",
+      "closed": null,
+      "base": "74e81b61abaeef3308c4d6870da24afaa5b05ac3",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: fix prettier formatting in docs/runbook.md on PR #108 so the Format check passes.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

@@ -32,11 +32,10 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The watch a session sets and the mailbox it wakes (P5-N043) [majodali/project-orchestrator-service] [verifying]
-- The reason a fire recorded no session (P2-N154) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
-None.
+- The reason a fire recorded no session (P2-N154) [majodali/project-orchestrator-service] [verifying] — T525
 
 ## In progress, children carry the work
 
