@@ -22129,9 +22129,11 @@
         "Hold the node until the owner decides separately"
       ],
       "default": "Deploy and run the probe as described, recording the result on the node's note",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T510 at close.",
+      "chosen": "Deploy and run the probe as described, recording the result on the node's note",
+      "decided": "2026-12-02",
+      "rationale": "Done. The owner merged majodali/project-orchestrator-service#106 and told the assistant session so on 2026-12-02; the attached assistant ran the probe once it was deployed and recorded the result on P5-N043's note: the comment was relayed in three seconds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "#106 merged",
       "standing": false,
       "source": null
     },
