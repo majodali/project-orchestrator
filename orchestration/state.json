@@ -15667,6 +15667,26 @@
       "pr": null,
       "summary": "Criteria 1 (content), 2, 3, 5 and 7 met; build, 617 tests, lint and format pass at a71e8ec, CI green. Three asks: the journal read is new, adding one GitHub call per page load (criterion 4); two existing view tests changed beyond adding (criterion 6); D247 chose a line, not the section rendered (criterion 1).",
       "notes": null
+    },
+    {
+      "id": "T480",
+      "node": "P5-N042",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Msnb4Parrg61km4aLw",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T00:35:20Z",
+      "closed": null,
+      "base": "5e8e84d26ef9a694c0512e653ad29ce44334d69e",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N037 against its criteria: the marks for what needs the owner kept current without a reload, at the pull request's head.",
+      "notes": null
     }
   ],
   "decisions": [
