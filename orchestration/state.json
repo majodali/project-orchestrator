@@ -728,10 +728,7 @@
       "parent": "P5-N036",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T498: Blocked: #101 conflicts with its base branch, so the close as closed is refused. Rebase cfaf4dad onto main and resolve src/view/parts.ts and src/view/routes.ts, which #92, #100 and #103 changed after base 27e039f. All six criteria are met at cfaf4dad otherwise; build, test (613 passed), lint, format and all six CI checks pass."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -16332,7 +16329,7 @@
       "id": "T502",
       "node": "P5-N036",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "cloud-session-ec8af164-scheduled-implementer",
@@ -16341,11 +16338,11 @@
         "out": null
       },
       "opened": "2026-12-02T03:07:22Z",
-      "closed": null,
+      "closed": "2026-12-02T03:21:28Z",
       "base": "7237a051a202318a493c5a1c5792e8e94826ac08",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: rebase PR #101 onto main, resolving conflicts in src/view/parts.ts and src/view/routes.ts from #92/#100/#103, then reopen for merge.",
+      "ref": "9f083da352089271679aeb3ec596fb3eaa600bb0",
+      "pr": "majodali/project-orchestrator-service#105",
+      "summary": "Rebased cfaf4dad onto main, merging src/view/parts.ts's two independent additions and src/view/routes.ts's two independent import sets (#92/#100/#103 vs this node). Force-push to #101's branch was denied; opened #105 on a new branch, closed #101 as superseded. All six criteria hold; build, 658 tests, lint, format and all six CI checks pass clean.",
       "notes": null
     },
     {
