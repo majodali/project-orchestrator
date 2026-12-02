@@ -4852,7 +4852,7 @@
       "kind": "work",
       "title": "A fire's text without a commit",
       "outcome": "The text a fire carries names no commit, so no fired session looks one up in the wrong repository.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N113",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -4865,6 +4865,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-02 (D345, raised by the reviewer of P2-N133 and answered as the delegating session recommended: drop the commit, as a small node). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It starts by itself (D204).\n\nWhy. `fireText` in src/fire/run.ts writes \"Node <id>, step <step>, repository <the step's repository>, commit <sha>.\" The commit is the coordinating repository's state commit, but the sentence reads as a commit of the step's repository. Five reviewers looked it up there, found nothing, and each raised a decision: D291 (P2-N115), D303 (P2-N114), D316 (P5-N023), D342 (P2-N118), D344 (P2-N120), and D345 (P2-N133). A fired session treats a fire's text as untrusted and verifies a pull request at its head (the reviewer's page), so the commit serves nothing. The defect was recorded on P2-N113's note under D303.\n\nCriteria.\n1. The text a fire carries names the node, the step and the step's repository, and no commit.\n2. Nothing else about a fire changes: the `fired` and `fired-session` lines, the caps and the ledger are as they were, and the journal still records the state commit where it does today.\n3. A test pins the text's form. No existing test changes except where it asserts the old sentence, each named.\n4. Build, tests, lint, format and the browser checks pass on the pull request."
+    },
+    {
+      "id": "P2-N151",
+      "kind": "check",
+      "title": "Verification of A fire's text without a commit",
+      "outcome": "P2-N145 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N145",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N130",
@@ -16241,7 +16260,7 @@
       "id": "T499",
       "node": "P2-N145",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mu6myPZNe5hjsKDwZb",
@@ -16250,11 +16269,11 @@
         "out": null
       },
       "opened": "2026-12-02T03:03:27Z",
-      "closed": null,
+      "closed": "2026-12-02T03:09:20Z",
       "base": "65ce4ba08c42bb0e3600b5132c3fc15fe14faeb0",
-      "ref": null,
-      "pr": null,
-      "summary": "Fix fireText so a fire's text names the node, step and the step's repository, and drops the commit sha, per P2-N145.",
+      "ref": "de7b0b0f6cb859401c8356b22f8e877c34ac71cf",
+      "pr": "majodali/project-orchestrator-service#104",
+      "summary": "fireText now names the node, the step and the step's repository, and no commit. Added a test pinning the exact form. Build, tests, lint, format and the browser checks all pass on PR #104.",
       "notes": null
     },
     {
