@@ -16098,6 +16098,26 @@
       "pr": "majodali/project-orchestrator#151",
       "summary": "task-loop.md, how-we-work.md and the three role pages document firedFor and the own-identifier rule (D306); vocabulary ratifies D282/D307's terms; package.json pins C1's merge commit; M9 re-measures the fired-session share since C1's deployment (0 of 0 so far, window open to verification).",
       "notes": null
+    },
+    {
+      "id": "T495",
+      "node": "P2-N150",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsdB2DXFT1JkaZR9PW",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T02:34:13Z",
+      "closed": null,
+      "base": "eb9b978ca643cc1f6eaf4f518cddcd5e99adaf40",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N123, the pages and prompts for a fired session, against every criterion in its specification, at the head of its pull request.",
+      "notes": null
     }
   ],
   "decisions": [

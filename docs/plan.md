@@ -47,7 +47,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- Verification of The pages and prompts for a fired session (P2-N150) [specified] — T495
 
 ## In progress, children carry the work
 
@@ -707,6 +707,9 @@ Documents: [plan](plans/orchestration-service.md).
       The process pages, the three role pages and the vocabulary say how a fired session learns its node, every session passes its own identifier, the owner has the stored prompts' sentences, and the pin carries C1.
       after P2-N122 · [plan](plans/p2-n113-fired-session-node.md) · 1 open decision
       Note: C2 of P2-N113, added by its specify step (T393) under D280: criteria 15 to 20 of docs/specs/p2-n113-fired-session-node.md, in the coordinating repository — docs/process/task-loop.md and how-we-work.md, the three role pages under .claude/agents/, docs/vocabulary.md, the service pin, the ask carrying the stored prompts' sentences to the owner (D238), and the measurement criterion 20 re-runs. Entered specified: its criteria are written, so it needs no plan step. `after` P2-N122 (C1), which it documents and pins.
+      - check: **Verification of The pages and prompts for a fired session** (P2-N150, specified)
+        P2-N123 is verified against its outcome.
+        [plan](plans/p2-n113-fired-session-node.md)
     - **A fire's text without a commit** (P2-N145, specified) [majodali/project-orchestrator-service]
       The text a fire carries names no commit, so no fired session looks one up in the wrong repository.
       2 open decisions
