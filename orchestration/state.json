@@ -16364,6 +16364,26 @@
       "pr": null,
       "summary": "Wrote no code: criterion 1 gates P5-N043 on pre-code evidence that a GitHub-App comment on the mailbox PR is relayed to its subscribing session. Gathering it needs a one-off probe posting as the App (private key in Secrets Manager; target repo outside this session's GitHub scope) or the owner's hand. Asking which path to take.",
       "notes": null
+    },
+    {
+      "id": "T504",
+      "node": "P2-N151",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Ms3Eb4puYmdsvSfqJQ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T03:10:04Z",
+      "closed": null,
+      "base": "101aaba945ac9208b4aac8d5a66f068f5d67ed11",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N145 \"A fire's text without a commit\" against its criteria and outcome, at the head of its pull request in majodali/project-orchestrator-service.",
+      "notes": null
     }
   ],
   "decisions": [
