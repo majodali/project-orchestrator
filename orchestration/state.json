@@ -16669,6 +16669,26 @@
       "pr": null,
       "summary": "Build the watch tier: watch_set/watch_list/watch_cancel, mailbox registration, five conditions, journal records, wake comment under cap, merge/count exclusion, view listing (criteria 1-11, watch.enabled half of 14, service half of 17).",
       "notes": null
+    },
+    {
+      "id": "T516",
+      "node": "P2-N144",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuqZwfeDtkDwZwgm22",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T05:59:56Z",
+      "closed": null,
+      "base": "7f7644fa35dbf380ec923a804a5e1ea01f7b3363",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N129, Replacement of a closed decision, against its outcome and criteria, after the rework for criterion 7 and criterion 10's pin and docs.",
+      "notes": null
     }
   ],
   "decisions": [
