@@ -22368,9 +22368,11 @@
         "C: reopen P2-N123 for a rework that writes the verification-time figure into M9"
       ],
       "default": "A: accept this review record as the verification-time measurement; leave M9 and the criterion as they are",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T512 at close.",
+      "chosen": "A: accept this review record as the verification-time measurement; leave M9 and the criterion as they are",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. All as recommended",
       "standing": false,
       "source": null
     },
