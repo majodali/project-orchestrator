@@ -22823,9 +22823,11 @@
         "C: leave it as built; the pin is enough and the owner bumps it when the source changes"
       ],
       "default": "A: add the node in majodali/project-orchestrator, since RU-012 puts the --check drift mode in the repository that owns the source",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T529 at close.",
+      "chosen": "A: add a node in majodali/project-orchestrator that runs vendor_cost_hook.ts --check against a read-only checkout of the service repository, in that repository's own pull-request checks",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended the default. The node is added the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 & 2 - go with the defaults.",
       "standing": false,
       "source": null
     },
