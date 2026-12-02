@@ -32,10 +32,11 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The watch a session sets and the mailbox it wakes (P5-N043) [majodali/project-orchestrator-service] [verifying]
+- The reason a fire recorded no session (P2-N154) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
-- Verification of The reason a fire recorded no session (P2-N155) [majodali/project-orchestrator-service] [specified] — T524
+None.
 
 ## In progress, children carry the work
 
@@ -54,7 +55,6 @@ Gated nodes:
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
-- The reason a fire recorded no session (P2-N154) [majodali/project-orchestrator-service] [verifying]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 
 ## Waiting on a dependency
@@ -79,6 +79,7 @@ Gated nodes:
 - Verification of The watch a session sets and the mailbox it wakes (P5-N045) [majodali/project-orchestrator-service] [specified] — T520: Verification failed at #107's head b67c529. Criterion 17: the Test check fails in CI (build, lint, format, SAM, browser green; four local runs pass, log unreadable here). Criterion 5: no test covers a crash before the GitHub call, nor the fired-line ordering. Criterion 7: the task_open byte-identical measurement is unrecorded. Criteria 1-4, 6, 8-11, 14 met.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459: Code and docs complete, tested, and passing CI on PR #146: the guard now covers the monthly journal directory; four scripts and five pages updated, each with a test. Criterion 1's failing-run evidence is missing: two reverted demonstration commits got no Actions run, likely because this shared repo's Actions are saturated by other sessions' very frequent main pushes.
+- Verification of The reason a fire recorded no session (P2-N155) [majodali/project-orchestrator-service] [specified] — T524: Criterion 6 not met: npm run format (prettier --check) fails on docs/runbook.md — the new fire-no-session paragraph breaks the inline code span `reason: "no-session-id"` across lines. The PR's Format check is red. Criteria 1-5 met; build, lint, tests (690 pass) and browser checks pass. Run prettier --write on docs/runbook.md.
 - Replacement of a closed decision (P2-N129) [verifying] — T519: Nothing new to execute in this repository: criteria 1-9 and 10's first half already merged-ready on PR #102 (49fe594), verified green by T516. Criterion 10's second half (the pin bump and docs/process/state-model.md, in majodali/project-orchestrator) is already blocked by D377 and D378 on P2-N144 (the deploy-before-merge deadlock), both open and unanswered. No code changed.
 
 ## Paused by a hold or a park above
@@ -711,7 +712,7 @@ Documents: [plan](plans/orchestration-service.md).
     - **The reason a fire recorded no session** (P2-N154, verifying) [majodali/project-orchestrator-service]
       When a fire writes no line naming the session it started, the journal says why, and a session identifier the endpoint did give is not lost.
       Note: Added at the owner's instruction, 2026-12-02 (D376, raised by the reviewer of P2-N113 and answered with its default: open a small node). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It starts by itself (D204). Why. The service answers a fired session with the node it was fired for by matching the session to a `fired-session` line (P2-N122). The fire for P2-N152's verify step at 2026-12-02T05:29:26Z wrote a `fired` line and no `fired-session` line and no `fire-429` line, so that session was told nothing by the service and fell back to the fire's text. The `fired-session` line is appended only after the fire call answers with a session identifier (src/fire/run.ts), and nothing records why it did not: a failed response, an answer with no identifier, and a failed journal append look the same. One fire in twenty since P2-N122 was deployed (18 matched, 1 labelled, this 1), and it is the class P2-N113's plan left undiagnosed (its M1). Criteria. 1. A fire whose call fails, or answers without a session identifier, writes one journal line saying which, with the status and a bounded reason, in the manner of `fire-429`. No token and no response body beyond the bound is written. 2. A fire whose call answered a session identifier but whose `fired-session` append failed is retried once, and if it still fails the failure is logged with the identifier so it can be recovered; the pull request says what a later `task_next` from that session is answered. 3. The fire check's counting is unchanged for a fire that did start a session: it is an answered fire once its session opens a task (P2-N122). A fire that started no session counts as a bare attempt as today, and the new line is what tells the two apart in the record. 4. Tests cover a failed call, an answer with no identifier, a failed append that succeeds on retry and one that does not. No existing test changes except to add. 5. docs/runbook.md's section on firing names the new line and what to do when it appears. 6. Build, tests, lint, format and the browser checks pass on the pull request.
-      - check: **Verification of The reason a fire recorded no session** (P2-N155, specified) [majodali/project-orchestrator-service]
+      - check: **Verification of The reason a fire recorded no session** (P2-N155, specified, blocked: T524: Criterion 6 not met: npm run format (prettier --check) fails on docs/runbook.md — the new fire-no-session paragraph breaks the inline code span `reason: "no-session-id"` across lines. The PR's Format check is red. Criteria 1-5 met; build, lint, tests (690 pass) and browser checks pass. Run prettier --write on docs/runbook.md.) [majodali/project-orchestrator-service]
         P2-N154 is verified against its outcome.
   - **This repository's type check passing after the pin move** (P2-N130, done 2026-12-01)
     `npm run typecheck` passes in this repository, and a pull request that breaks it fails a check.

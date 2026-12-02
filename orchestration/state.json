@@ -4945,7 +4945,10 @@
       "parent": "P2-N154",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T524: Criterion 6 not met: npm run format (prettier --check) fails on docs/runbook.md — the new fire-no-session paragraph breaks the inline code span `reason: \"no-session-id\"` across lines. The PR's Format check is red. Criteria 1-5 met; build, lint, tests (690 pass) and browser checks pass. Run prettier --write on docs/runbook.md."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -16930,7 +16933,7 @@
       "id": "T524",
       "node": "P2-N155",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsQTnNhaDUeoumk3dT",
@@ -16939,11 +16942,11 @@
         "out": null
       },
       "opened": "2026-12-02T07:25:50Z",
-      "closed": null,
+      "closed": "2026-12-02T07:29:53Z",
       "base": "30ee89b5e71cde65fd8a88cbb03cacbc980a01f3",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N154 (\"The reason a fire recorded no session\") against its outcome and criteria: the journal line a fire writes when it produces no session, and the retry or re-read of a session id the endpoint gave.",
+      "summary": "Criterion 6 not met: npm run format (prettier --check) fails on docs/runbook.md — the new fire-no-session paragraph breaks the inline code span `reason: \"no-session-id\"` across lines. The PR's Format check is red. Criteria 1-5 met; build, lint, tests (690 pass) and browser checks pass. Run prettier --write on docs/runbook.md.",
       "notes": null,
       "taken": "service"
     }
