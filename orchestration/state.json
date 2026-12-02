@@ -4922,7 +4922,7 @@
       "kind": "work",
       "title": "The reason a fire recorded no session",
       "outcome": "When a fire writes no line naming the session it started, the journal says why, and a session identifier the endpoint did give is not lost.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N113",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -4933,7 +4933,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-02",
       "note": "Added at the owner's instruction, 2026-12-02 (D376, raised by the reviewer of P2-N113 and answered with its default: open a small node). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It starts by itself (D204).\n\nWhy. The service answers a fired session with the node it was fired for by matching the session to a `fired-session` line (P2-N122). The fire for P2-N152's verify step at 2026-12-02T05:29:26Z wrote a `fired` line and no `fired-session` line and no `fire-429` line, so that session was told nothing by the service and fell back to the fire's text. The `fired-session` line is appended only after the fire call answers with a session identifier (src/fire/run.ts), and nothing records why it did not: a failed response, an answer with no identifier, and a failed journal append look the same. One fire in twenty since P2-N122 was deployed (18 matched, 1 labelled, this 1), and it is the class P2-N113's plan left undiagnosed (its M1).\n\nCriteria.\n1. A fire whose call fails, or answers without a session identifier, writes one journal line saying which, with the status and a bounded reason, in the manner of `fire-429`. No token and no response body beyond the bound is written.\n2. A fire whose call answered a session identifier but whose `fired-session` append failed is retried once, and if it still fails the failure is logged with the identifier so it can be recovered; the pull request says what a later `task_next` from that session is answered.\n3. The fire check's counting is unchanged for a fire that did start a session: it is an answered fire once its session opens a task (P2-N122). A fire that started no session counts as a bare attempt as today, and the new line is what tells the two apart in the record.\n4. Tests cover a failed call, an answer with no identifier, a failed append that succeeds on retry and one that does not. No existing test changes except to add.\n5. docs/runbook.md's section on firing names the new line and what to do when it appears.\n6. Build, tests, lint, format and the browser checks pass on the pull request."
     },
     {
@@ -4941,7 +4941,7 @@
       "kind": "check",
       "title": "Verification of The reason a fire recorded no session",
       "outcome": "P2-N154 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N154",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -4952,7 +4952,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-02",
       "note": null
     },
     {
@@ -16978,7 +16978,7 @@
       "id": "T526",
       "node": "P2-N155",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsqWvdYaceGT7wipwY",
@@ -16987,11 +16987,11 @@
         "out": null
       },
       "opened": "2026-12-02T07:36:52Z",
-      "closed": null,
+      "closed": "2026-12-02T07:52:38Z",
       "base": "7b4a907fd0ceacf87bf92a7f0a5c7ac4b29c4858",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N154 against its outcome and criteria, re-checking the format failure T524 reported and every other criterion at the pull request's head.",
+      "summary": "All six criteria met at e7cd8fe. fire-no-session line, bounded detail, no token; append retried once then logged; counting untouched; four cases tested; runbook updated. Build, lint, format and 690 tests green locally, all six PR checks green. One ask: criterion 4's wording versus the one expectation updated in test/viewFireCheck.test.ts.",
       "notes": null,
       "taken": "service"
     }
@@ -22622,6 +22622,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T522 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D383",
+      "node": "P2-N154",
+      "question": "Criterion 4 of P2-N154 says \"No existing test changes except to add\", but criterion 1's new behaviour makes test/viewFireCheck.test.ts's existing token-failure case write a third commit, so `expect(repo.commits).toHaveLength(2)` had to become `(3)`. No assertion was removed or weakened and four were added. Criteria 4 and 6 cannot both hold literally. Ratify this reading, or read criterion 4 strictly?",
+      "options": [
+        "A: ratify — an existing test's expectation updated to the behaviour another criterion mandates, with no assertion removed or weakened, is inside \"except to add\"",
+        "B: read criterion 4 strictly — this verification fails and the rework must satisfy criterion 6 another way",
+        "C: ratify here, and when this criterion is reused word it to allow an expectation a new behaviour forces"
+      ],
+      "default": "A: ratify — I closed the verification as met on this reading, so without an answer P2-N154 stays done.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T526 at close.",
       "standing": false,
       "source": null
     }
