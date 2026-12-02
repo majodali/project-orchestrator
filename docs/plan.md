@@ -22,6 +22,7 @@ Open decisions:
 - D362 on The failed merge in the view (P2-N119) [majodali/project-orchestrator-service]: D350 allowed "one cached journal read at the page's commit" and one extra round trip per new commit. P2-N133's rotation makes it two reads (previous and current month, as StateStore.readJournalAt bounds it), and a month file absent at that commit is re-read on every page load, because readOptionalAtPageSha does not cache a 404. Ratify two reads? Default: A: ratify the two bounded reads and leave the uncached 404 as it is. Unanswered, the verdict stands and nothing changes.
 - D363 on Verification of Report of a failed deploy after the service's own merge (P2-N149): P2-N080's own criterion 1 (docs/specs/p2-n080-deploy-report.md, "P2-N080's own criteria") says one failed post-merge check has reached you as an open decision, then adds that under RU-019 "the record meets this whichever way the first case falls" and that a fault injected against the preview counts where no real one occurred. The record at b61dd7f: 8 merge-watch lines, 6 merge-watch-passed, 0 merge-watch-failed, 0 none, 0 unread, 2 open; no decision whose question begins "Post-merge check" exists in orchestration/state.json; no fault was injected, and this verification injected none (it changed no file and called no deployment). The two sentences disagree on whether a passing-only record meets the criterion, and the verdict turns on it. Which reading governs? Default: A: the record so far meets criterion 1 under RU-019, and the verification closes closed on the next offer. Unanswered, nothing moves: P2-N080 stays verifying and this check node stays gated.
 - D364 on The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service]: Criterion 7 says task_next "reads the journal at most once per call". Since P2-N133's rotation, one readJournalAt fetches two monthly files, so task_next makes one journal read but two file reads (test/stateTools.test.ts asserts exactly that: one current-month read, two journal reads in all). Which reading does criterion 7 carry? Default: A: one readJournalAt call per task_next call; the criterion stands met and nothing reopens, the rotation's cost being D362's matter on P2-N119.
+- D365 on The pages and prompts for a fired session (P2-N123): Criterion 18: the three stored prompts (the planner's, implementer's and reviewer's scheduled firing prompts) need this text added so a fired session passes its own identifier and follows firedFor — editing them is yours (D238). One text for all three (this task read only the planner's, the prompt that fired it): "Pass your own session identifier as `session` on every call that takes it — this session's own, never a label and never another session's.\n\nWhen `task_next`'s answer carries `firedFor` with status `offered`, take that node and step. Otherwise take the first candidate, and say in your report which node was fired for and the `detail` the answer gave." Default: Add this text to all three stored prompts, as given
 
 Gated nodes:
 
@@ -46,7 +47,7 @@ Gated nodes:
 
 ## In flight
 
-- The pages and prompts for a fired session (P2-N123) [executing] — T494
+None.
 
 ## In progress, children carry the work
 
@@ -67,6 +68,7 @@ Gated nodes:
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
 - The break down offer and the planning step's repository (P2-N071) [broken-down]
 - The node a fired session is offered (P2-N113) [broken-down]
+- The pages and prompts for a fired session (P2-N123) [verifying]
 - Report of a failed deploy after the service's own merge (P2-N080) [verifying]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 - Replacement of a closed decision (P2-N129) [majodali/project-orchestrator-service] [verifying]
@@ -701,9 +703,9 @@ Documents: [plan](plans/orchestration-service.md).
       `task_next` answers a session the service fired with the node and step it was fired for, matched on the session's own identifier and answered first while on offer, and the bare-attempt count ignores a fire whose session claimed anything.
       [plan](plans/p2-n113-fired-session-node.md) · 1 open decision
       Note: C1 of P2-N113, added by its specify step (T393) under D280, which ratified the split: criteria 1 to 14 of docs/specs/p2-n113-fired-session-node.md, the service side — `parseTaskOpens`, `sessionBody`, `matchFiredFor` with the six-hour window and `answeredFires` in `src/fire/ledger.ts`, two appended optional parameters on `decideFires`, and the `firedFor` shape beside `brief` in `src/stateTools.ts`. Entered specified: its criteria are written, so it needs no plan step. No `after` on P2-N111: its work meets P2-N111's in `src/fire/decide.ts` and `src/fire/ledger.ts`, so its pull request is expected after that merge and its session rebases, which is sequencing, not a dependency (RU-018).
-    - **The pages and prompts for a fired session** (P2-N123, executing)
+    - **The pages and prompts for a fired session** (P2-N123, verifying)
       The process pages, the three role pages and the vocabulary say how a fired session learns its node, every session passes its own identifier, the owner has the stored prompts' sentences, and the pin carries C1.
-      after P2-N122 · [plan](plans/p2-n113-fired-session-node.md)
+      after P2-N122 · [plan](plans/p2-n113-fired-session-node.md) · 1 open decision
       Note: C2 of P2-N113, added by its specify step (T393) under D280: criteria 15 to 20 of docs/specs/p2-n113-fired-session-node.md, in the coordinating repository — docs/process/task-loop.md and how-we-work.md, the three role pages under .claude/agents/, docs/vocabulary.md, the service pin, the ask carrying the stored prompts' sentences to the owner (D238), and the measurement criterion 20 re-runs. Entered specified: its criteria are written, so it needs no plan step. `after` P2-N122 (C1), which it documents and pins.
     - **A fire's text without a commit** (P2-N145, specified) [majodali/project-orchestrator-service]
       The text a fire carries names no commit, so no fired session looks one up in the wrong repository.

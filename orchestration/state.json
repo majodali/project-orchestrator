@@ -4766,7 +4766,7 @@
       "kind": "work",
       "title": "The pages and prompts for a fired session",
       "outcome": "The process pages, the three role pages and the vocabulary say how a fired session learns its node, every session passes its own identifier, the owner has the stored prompts' sentences, and the pin carries C1.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N113",
       "repository": null,
       "after": [
@@ -4781,6 +4781,25 @@
       },
       "done": null,
       "note": "C2 of P2-N113, added by its specify step (T393) under D280: criteria 15 to 20 of docs/specs/p2-n113-fired-session-node.md, in the coordinating repository — docs/process/task-loop.md and how-we-work.md, the three role pages under .claude/agents/, docs/vocabulary.md, the service pin, the ask carrying the stored prompts' sentences to the owner (D238), and the measurement criterion 20 re-runs. Entered specified: its criteria are written, so it needs no plan step. `after` P2-N122 (C1), which it documents and pins."
+    },
+    {
+      "id": "P2-N150",
+      "kind": "check",
+      "title": "Verification of The pages and prompts for a fired session",
+      "outcome": "P2-N123 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N123",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n113-fired-session-node.md",
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N145",
@@ -16061,7 +16080,7 @@
       "id": "T494",
       "node": "P2-N123",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2MrAoE4Pq37bwsYWiwH",
@@ -16070,11 +16089,11 @@
         "out": null
       },
       "opened": "2026-12-02T02:24:14Z",
-      "closed": null,
+      "closed": "2026-12-02T02:33:37Z",
       "base": "8f6db5d7648d3389748fb404513037f850e42b69",
-      "ref": null,
-      "pr": null,
-      "summary": "Document firedFor in task-loop.md and how-we-work.md, update the three role pages for a session's own identifier (D306), add vocabulary rows for D282/D307's terms, pin the service at C1's merge commit, and re-measure the fired-session/task_open share.",
+      "ref": "5f6753e63251828701968807a6cc70731644a21b",
+      "pr": "majodali/project-orchestrator#151",
+      "summary": "task-loop.md, how-we-work.md and the three role pages document firedFor and the own-identifier rule (D306); vocabulary ratifies D282/D307's terms; package.json pins C1's merge commit; M9 re-measures the fired-session share since C1's deployment (0 of 0 so far, window open to verification).",
       "notes": null
     }
   ],
@@ -21365,6 +21384,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T493 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D365",
+      "node": "P2-N123",
+      "question": "Criterion 18: the three stored prompts (the planner's, implementer's and reviewer's scheduled firing prompts) need this text added so a fired session passes its own identifier and follows firedFor — editing them is yours (D238). One text for all three (this task read only the planner's, the prompt that fired it): \"Pass your own session identifier as `session` on every call that takes it — this session's own, never a label and never another session's.\\n\\nWhen `task_next`'s answer carries `firedFor` with status `offered`, take that node and step. Otherwise take the first candidate, and say in your report which node was fired for and the `detail` the answer gave.\"",
+      "options": [
+        "Add this text to all three stored prompts, as given",
+        "Add it with changes, naming them",
+        "Hold off"
+      ],
+      "default": "Add this text to all three stored prompts, as given",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T494 at close.",
       "standing": false,
       "source": null
     }
