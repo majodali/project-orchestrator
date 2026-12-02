@@ -5693,7 +5693,7 @@
       "kind": "work",
       "title": "Replacement of a closed decision",
       "outcome": "A closed decision can be replaced by a new one that names it, the old one stays in the record marked replaced, and every reader is given the one that governs.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N001",
       "repository": null,
       "after": [],
@@ -5704,7 +5704,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-02",
       "note": "Added at the owner's instruction, 2026-12-01 (\"Add the node\"). The interim the owner approved ahead of the model in which a decision is a kind of node (recorded on P3-N027's note). \"Replaced decision\" is ratified by the owner, 2026-12-01: a closed decision that a later decision names as superseding it; it stays in the record and no longer governs. This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service, with the pin and page changes in this repository as the last criterion says.\n\nWhy. A closed decision cannot be changed. On 2026-12-01 D316 was closed with the wrong option by a script and the owner's real answer could only be put in a note on another node; D176 was reversed by a later conversation; a clause was added to D149 by a note (2026-11-23). A reader of the record meets the old answer first and has to find the correction by luck. The owner: \"it will happen from time to time we need to change an old decision.\"\n\nCriteria.\n1. `decision_open` accepts `replaces`, the identifier of one closed decision. The new decision is opened on the same node as the old unless a node is given, and carries the old question unless a question is given.\n2. A decision that replaces another is closed like any other. From its close the old decision carries `replacedBy` and the new one `replaces`; neither is otherwise altered, and the old decision's chosen text, date and rationale stay as they were.\n3. A decision may be replaced only once at a time: replacing an already replaced decision is refused, naming the one that governs. Replacing an open decision is refused.\n4. A standing decision that is replaced is no longer handed to a task as standing; its replacement is, if it is closed as standing.\n5. Every answer that carries a decision says so when it is replaced and names what replaced it: `plan_read`, `open_decisions`, the claim's answer at `task_open`, and the view's node page, where a replaced decision is shown as such with a link to the one that governs.\n6. Authority is unchanged: opening and closing a replacement needs what any decision needs (an open task or the owner's words), and the journal line names both identifiers.\n7. Nothing is computed about what the old decision's dependents are; that is line P3's work (P3-N028). The pull request says so in the tool's description.\n8. `plan-state check` enforces the pair: `replaces` names an existing closed decision, `replacedBy` mirrors it, and there is no cycle.\n9. Tests cover each refusal, the standing case, and each answer that shows the mark. No existing test changes except to add the fields where a fixture lists a decision's fields.\n10. Build, tests, lint and format pass on the pull request. After the deploy, this repository's pin moves so its check knows the two fields, as a second task on this node; docs/process/state-model.md gains the two fields in at most three lines.\n\nRecorded at the owner's instruction, 2026-12-02 (D377 and D378: \"#102 merged. Clear it.\"). The owner merged majodali/project-orchestrator-service#102 by hand, because this repository's pin can move only to a deployed commit and the service merges a node's pull request only when the whole node verifies (the bind D373 broke on P5-N010). The attached assistant read #102 before that merge: six checks green and a clean merge with main. This node's repository is cleared for its last task, which is in majodali/project-orchestrator (D372): the pin moves to the commit #102's merge produced, once deployed, and docs/process/state-model.md gains the two fields `replaces` and `replacedBy` in at most three lines (criterion 10's second half).\n\nThe owner lifted this node's hold in the assistant session, 2026-12-02 (\"Lift the holds\"). The hold was left by T519, which the service implementer closed `blocked` because nothing remained for it in majodali/project-orchestrator-service. What remains is the last task, in this repository: the pin moves to the deployed commit that carries `replaces` and `replacedBy` (majodali/project-orchestrator-service#102, merged by the owner, live as 264c0f0 or later), and docs/process/state-model.md gains the two fields in at most three lines."
     },
     {
@@ -5712,7 +5712,7 @@
       "kind": "check",
       "title": "Verification of Replacement of a closed decision",
       "outcome": "P2-N129 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N129",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5723,7 +5723,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-02",
       "note": null
     },
     {
@@ -17585,7 +17585,7 @@
       "id": "T544",
       "node": "P2-N144",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqUZnczQzudvdC6FGd",
@@ -17594,11 +17594,11 @@
         "out": null
       },
       "opened": "2026-12-02T23:40:12Z",
-      "closed": null,
+      "closed": "2026-12-02T23:45:06Z",
       "base": "8445580d5dd3aa12bdd79f4bac71d209d164d7b5",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N129 \"Replacement of a closed decision\" against its criteria, after the reworks for criterion 7 and criterion 10's pin and docs.",
+      "summary": "All ten criteria met. Read #102 at 49fe594 in a clone: build, 663 tests, lint, format pass here, six CI checks green. #155 at 94339a1: pin moved to the live commit aaf28efe (service_identity; contains #102's merge 264c0f0), state-model.md gains both fields in 2 lines; check 0 violations, 261 tests, lint, format, render clean.",
       "notes": null,
       "taken": "service"
     }

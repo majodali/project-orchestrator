@@ -152,6 +152,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Refusal to remove a node with done children** (P2-N091) [majodali/project-orchestrator-service] — When: 2026-11-29. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Runbook's preview section brought level with the runs** (P2-N095) [majodali/project-orchestrator-service] — When: 2026-11-29. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Format check in the service repository's pull-request checks** (P2-N115) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
+- [x] **Replacement of a closed decision** (P2-N129) — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A superseded pull request left out of a node's merge** (P2-N146) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The service repository's copy of the cost script brought level, with a check** (P2-N156) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The cost script's drift caught from the source's side** (P2-N158) — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
@@ -204,5 +205,4 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **What a reviewer needs from the preview, answered by the service** (P2-N116) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md).
 - [ ] **The service's reading of a preview through preview_read** (P2-N127) [majodali/project-orchestrator-service] — When: not dated. Status: specified, waiting on the owner. Pointer: [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md).
 - [ ] **The reviewer's page and the process pages on a reading** (P2-N128) — When: after P2-N127. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md).
-- [ ] **Replacement of a closed decision** (P2-N129) — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **GitHub's own answer in a refused merge** (P2-N163) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
