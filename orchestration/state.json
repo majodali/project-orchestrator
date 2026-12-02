@@ -21404,9 +21404,11 @@
         "C: reading A now, plus a new node for the injected demonstration once P2-N121 or P2-N127 is approved, so P2-N080 completes and the failing path is still proven later"
       ],
       "default": "A: the record so far meets criterion 1 under RU-019, and the verification closes closed on the next offer. Unanswered, nothing moves: P2-N080 stays verifying and this check node stays gated.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T489 at close.",
+      "chosen": "C: reading A now, plus a new node for the injected demonstration once P2-N121 or P2-N127 is approved, so P2-N080 completes and the failing path is still proven later",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer. This differs from the default; it is the session's recommendation, which the owner accepted. The node for the injected demonstration is added when a preview can be pinned to a pull request (P2-N121).",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Resolve it again; 2 and 3 as recommended.",
       "standing": false,
       "source": null
     },
