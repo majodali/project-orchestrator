@@ -29,12 +29,12 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The guard on the service's files widened to the monthly journal (P2-N141) [verifying]
 - Replacement of a closed decision (P2-N129) [verifying]
 
 ## In flight
 
 - The triager that sorts the general events (P5-N044) [majodali/project-orchestrator-service] [executing] — T534
+- The guard on the service's files widened to the monthly journal (P2-N141) [verifying] — T535
 
 ## In progress, children carry the work
 
