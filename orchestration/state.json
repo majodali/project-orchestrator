@@ -1121,10 +1121,7 @@
       "parent": "P5-N043",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T520: Verification failed at #107's head b67c529. Criterion 17: the Test check fails in CI (build, lint, format, SAM, browser green; four local runs pass, log unreadable here). Criterion 5: no test covers a crash before the GitHub call, nor the fired-line ordering. Criterion 7: the task_open byte-identical measurement is unrecorded. Criteria 1-4, 6, 8-11, 14 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -17040,7 +17037,7 @@
       "id": "T527",
       "node": "P5-N043",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuGsgNXCBWRHVBaarZ",
@@ -17049,11 +17046,11 @@
         "out": null
       },
       "opened": "2026-12-02T19:42:35Z",
-      "closed": null,
+      "closed": "2026-12-02T20:16:20Z",
       "base": "0567b6a5693dc4aa2073a9067e205dde635a6bc3",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of T520's failed verification on P5-N043: fix the CI Test check failure, add tests for a pre-call crash and fired-line ordering (criterion 5), and record the task_open byte-identical measurement (criterion 7), on PR #107.",
+      "ref": "c19da914a1ed53cf82c7598af17414e6bb195c3b",
+      "pr": "majodali/project-orchestrator-service#107",
+      "summary": "Fixed the rework's three findings on PR #107. Criterion 5: tests for a crash before the GitHub call losing the wake rather than retrying, and the fired line preceding the call. Criterion 7: task_open's answer is byte-identical with three live watches as with none. Criterion 17: main had moved past this branch's fork (P5-N010's `taken` requirement); merged and satisfied it.",
       "notes": null,
       "taken": "service"
     },
