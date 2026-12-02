@@ -22609,9 +22609,11 @@
         "The owner re-vendors it by hand"
       ],
       "default": "Add a node in majodali/project-orchestrator-service for that repository's own implementer to run vendor_cost_hook.ts and push",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T521 at close.",
+      "chosen": "Add a node in majodali/project-orchestrator-service for that repository's own implementer to run vendor_cost_hook.ts --check against its own checkout, then vendor and push (D204: writing to the service repo needs no owner approval)",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer. The node is added the same day, with a criterion that a check catches the drift next time.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. Both as recommended",
       "standing": false,
       "source": null
     },
