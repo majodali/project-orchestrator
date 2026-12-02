@@ -21368,9 +21368,11 @@
         "C: strike `failing` and have the view read the failing checks another way"
       ],
       "default": "A: amend the section to list `failing` on merge-watch-failed. Unanswered, the verdict stands and the section stays as written.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T487 at close.",
+      "chosen": "A: amend the section to list `failing` on merge-watch-failed, recorded under P2-N119",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Resolve it again; 2 and 3 as recommended.",
       "standing": false,
       "source": null
     },
