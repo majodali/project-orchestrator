@@ -17332,7 +17332,7 @@
       "id": "T537",
       "node": "P2-N159",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mr1Gk4fER2Gr8p5BWr",
@@ -17341,11 +17341,11 @@
         "out": null
       },
       "opened": "2026-12-02T22:08:06Z",
-      "closed": null,
+      "closed": "2026-12-02T22:20:20Z",
       "base": "54dc06d3c09aaaf0e9fc8e408110e5928bc103c3",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N141, the guard on the service's files widened to the monthly journal, against its criteria and outcome, after the rework that followed T533's blocked verification.",
+      "ref": "346668ddffce90ceee3e31907d7b0a577d586a1b",
+      "pr": "majodali/project-orchestrator#146",
+      "summary": "Every criterion met at #146 head 346668d: guard step run on both deliberate commits (exit 1) and the fix commit (exit 0), path rule now from the service's isWritablePath at pin 1d71f5f, pages and four readers done, suite green, no service-owned file touched. The close is refused: GitHub tells the service #146 is blocked.",
       "notes": null,
       "taken": "service"
     },
@@ -23159,6 +23159,38 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T538 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D392",
+      "node": "P2-N159",
+      "question": "P2-N141 passes every criterion, but the `closed` close is refused twice: the service reads GitHub's mergeable_state for #146 as \"blocked\" (its words: branch protection is not satisfied, a required check or review missing), while the owner's own token reads mergeable=true, mergeable_state=\"clean\". main has no legacy branch protection; the only ruleset, MainProtection, unchanged since 2026-10-26, rules only deletion and non-fast-forward; there is no CODEOWNERS and no unresolved review thread; #146's one check run, \"Tests, state check\", is success; and the App merged #154, which also changed .github/workflows/checks.yml, at 22:00. I cannot tell an App-permission cause from a GitHub-side one. How should the merge be unblocked?",
+      "options": [
+        "Check the App installation's permissions and view of #146 on this repository, then re-fire the verification: a new verify task retries the merge",
+        "Open a node to make the service report GitHub's raw mergeable_state and the merge endpoint's status and body, so the next refusal names its cause",
+        "Merge #146 yourself, against CLAUDE.md's rule that no pull request a task carries is merged by hand, and let a new verify task close the node"
+      ],
+      "default": "Check the App installation's permissions and view of #146 on this repository, then re-fire the verification: a new verify task retries the merge",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T537 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D393",
+      "node": "P2-N159",
+      "question": "Five live pages (CLAUDE.md, README.md, docs/process/how-we-work.md and the three role pages under .claude/agents/) now name the monthly journal as owned \"once the monthly bound ships\", but P2-N133 is done (2026-12-01) and the service has written orchestration/journal/2026-12.jsonl since 2026-12-02, so the conditional is false. Correct the tense?",
+      "options": [
+        "A small node under P2-N025 that drops the conditional on all five pages and their plugin copies, and on docs/classification.md line 68, which still names orchestration/journal.jsonl alone as the Run journal instance",
+        "The next task that touches these pages corrects it, with no node of its own",
+        "Leave the wording as it is: it names both shapes, so the ownership statement stays true"
+      ],
+      "default": "The next task that touches these pages corrects it, with no node of its own",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T537 at close.",
       "standing": false,
       "source": null
     }
