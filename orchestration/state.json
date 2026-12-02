@@ -15690,6 +15690,26 @@
       "pr": null,
       "summary": "P5-N037 verified at majodali/project-orchestrator-service#98 head 2dcb02b. All five criteria met: I ran attentionPatchCheck.ts in a browser (10 of 10 pass, including the nested quasi case T474 failed), measured 1991 bytes on one update, and ran build, tests (603), lint and format. CI green, including Browser checks. Diff touches three files only.",
       "notes": null
+    },
+    {
+      "id": "T481",
+      "node": "P2-N143",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MubrhRWXT4VM9Aqm2i",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T01:37:16Z",
+      "closed": null,
+      "base": "a0e6a9bff05b27aa619bf2806ee1112110f08ee6",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N119 \"The failed merge in the view\" against its criteria, continuing T479 after D350, D351 and D352 answered its three asks.",
+      "notes": null
     }
   ],
   "decisions": [
