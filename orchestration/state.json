@@ -4831,10 +4831,7 @@
       "parent": "P2-N123",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T495: Criterion 20 not met: M9 records \"no fired-session line has landed in that window yet, so the share is 0 of 0\", but the journal at the task's own base and close already held one in-window fire, 2026-12-02T02:19:01Z, matched by T494's claim. At verification: 2 fires, 0 unmatched. Criteria 15-19 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -16438,7 +16435,7 @@
       "id": "T507",
       "node": "P2-N123",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Ms4HbZL1gJccV2rxfH",
@@ -16447,11 +16444,11 @@
         "out": null
       },
       "opened": "2026-12-02T04:56:38Z",
-      "closed": null,
+      "closed": "2026-12-02T05:06:25Z",
       "base": "63669de0bea1ea0339cbc62dd448d68308dc48e8",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix M9's fired-session share measurement in the C1 pin doc, which reported 0 of 0 despite an in-window fire already in the journal at T494's base and close.",
+      "ref": "547e5d30726e259cb04b034d45cf5a1ed8c42570",
+      "pr": "majodali/project-orchestrator#151",
+      "summary": "Fixed M9: 16 fired-session lines land in the window since C1's deployment, 13 matched, 1 labelled (P5-N036, T502), 2 with none yet (P5-N010, P5-N043, fired the minute before close). Build/test/lint/format/check pass; CI green; PR #151 clean.",
       "notes": null
     },
     {
