@@ -16746,12 +16746,15 @@
       "step": "execute",
       "status": "blocked",
       "role": "implementer",
-      "model": null,
+      "model": "claude-sonnet-5",
       "session": "https://claude.ai/code/session_015Vm2Mti5TxdMsQB4FMVDsF",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 30,
+        "out": 19909,
+        "cacheRead": 1151543,
+        "cacheWrite": 75267
       },
+      "costSource": "transcript",
       "opened": "2026-12-02T06:09:28Z",
       "closed": "2026-12-02T06:10:37Z",
       "base": "2e379c794e22e5bdae0e35bbb5bd7f358db3e116",
