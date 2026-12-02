@@ -38,11 +38,11 @@ Gated nodes:
 
 - The way a task was taken on its record (P5-N010) [majodali/project-orchestrator-service] [verifying]
 - Watches for the attached assistant and a triager for general events (P5-N033) [specified]
+- The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [verifying]
 - A fire's text without a commit (P2-N145) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
-- Verification of The service's answer to a fired session (P2-N132) [majodali/project-orchestrator-service] [specified] — T482
 - Verification of The failed merge in the view (P2-N143) [majodali/project-orchestrator-service] [specified] — T487
 - Verification of A superseded pull request left out of a node's merge (P2-N148) [majodali/project-orchestrator-service] [specified] — T488
 
@@ -65,7 +65,6 @@ Gated nodes:
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
 - The break down offer and the planning step's repository (P2-N071) [broken-down]
 - The node a fired session is offered (P2-N113) [broken-down]
-- The service's answer to a fired session (P2-N122) [majodali/project-orchestrator-service] [verifying]
 - Report of a failed deploy after the service's own merge (P2-N080) [broken-down]
 - The failed merge in the view (P2-N119) [majodali/project-orchestrator-service] [verifying]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
@@ -94,6 +93,7 @@ Gated nodes:
 - Verification of The way a task was taken on its record (P5-N028) [majodali/project-orchestrator-service] [specified] — T434: Criteria 1, 2, 5 met at #89 head 226eba2; build, lint, format, 547 tests reproduced, five checks green. Criterion 3 not met: task-cost.ts still measures every task from 2026-11-16, names no taken. Criterion 4 not met: no cost-window test. Criterion 6 not met: pin still e6138bb, which lacks taken. All three need D312's task in majodali/project-orchestrator (T408's precedent).
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - The guard on the service's files widened to the monthly journal (P2-N141) [executing] — T459: Code and docs complete, tested, and passing CI on PR #146: the guard now covers the monthly journal directory; four scripts and five pages updated, each with a test. Criterion 1's failing-run evidence is missing: two reverted demonstration commits got no Actions run, likely because this shared repo's Actions are saturated by other sessions' very frequent main pushes.
+- Verification of The service's answer to a fired session (P2-N132) [majodali/project-orchestrator-service] [specified] — T482: Not mergeable: #92 has commits after T450 closed (head b5aa900, 3a249f4 at that close) — D340's merge of main at the owner's instruction. Criteria 1-14 are otherwise met at b5aa900: all six checks green, local build, tests, lint, format and route check pass, criterion 10 re-measured independently. The rework's close covers the merge commit.
 
 ## The plan
 
@@ -703,7 +703,7 @@ Documents: [plan](plans/orchestration-service.md).
       `task_next` answers a session the service fired with the node and step it was fired for, matched on the session's own identifier and answered first while on offer, and the bare-attempt count ignores a fire whose session claimed anything.
       [plan](plans/p2-n113-fired-session-node.md)
       Note: C1 of P2-N113, added by its specify step (T393) under D280, which ratified the split: criteria 1 to 14 of docs/specs/p2-n113-fired-session-node.md, the service side — `parseTaskOpens`, `sessionBody`, `matchFiredFor` with the six-hour window and `answeredFires` in `src/fire/ledger.ts`, two appended optional parameters on `decideFires`, and the `firedFor` shape beside `brief` in `src/stateTools.ts`. Entered specified: its criteria are written, so it needs no plan step. No `after` on P2-N111: its work meets P2-N111's in `src/fire/decide.ts` and `src/fire/ledger.ts`, so its pull request is expected after that merge and its session rebases, which is sequencing, not a dependency (RU-018).
-      - check: **Verification of The service's answer to a fired session** (P2-N132, specified) [majodali/project-orchestrator-service]
+      - check: **Verification of The service's answer to a fired session** (P2-N132, specified, blocked: T482: Not mergeable: #92 has commits after T450 closed (head b5aa900, 3a249f4 at that close) — D340's merge of main at the owner's instruction. Criteria 1-14 are otherwise met at b5aa900: all six checks green, local build, tests, lint, format and route check pass, criterion 10 re-measured independently. The rework's close covers the merge commit.) [majodali/project-orchestrator-service]
         P2-N122 is verified against its outcome.
         [plan](plans/p2-n113-fired-session-node.md)
     - **The pages and prompts for a fired session** (P2-N123, specified)
