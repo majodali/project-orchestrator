@@ -20775,9 +20775,11 @@
         "B: amend D247 to allow the section as rendered, leaving P5-N003 to re-site it"
       ],
       "default": "A — I report criterion 1 not met in form and send C2 back for the rework to a line",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T479 at close.",
+      "chosen": "B: amend D247 to allow the section as rendered, leaving P5-N003 to re-site it",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The answer is the session's recommendation, which the owner accepted, and differs from the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 and 2 as recommended; PR#92 is asking to resolve conflicts, can you do that?",
       "standing": false,
       "source": null
     },
