@@ -20673,9 +20673,11 @@
         "Hold it again until criterion 1's second half is recorded"
       ],
       "default": "Strike it: the fallback is one sentence of the design rather than a mechanism of its own, and an unanswered watch is reported rather than retried (criterion 4).",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T467 at close.",
+      "chosen": "Strike it, and name that case in full where it arises",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 and 2 as recommended; PR#92 is asking to resolve conflicts, can you do that?",
       "standing": false,
       "source": null
     },
