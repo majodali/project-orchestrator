@@ -16689,6 +16689,26 @@
       "pr": null,
       "summary": "Verify P2-N129, Replacement of a closed decision, against its outcome and criteria, after the rework for criterion 7 and criterion 10's pin and docs.",
       "notes": null
+    },
+    {
+      "id": "T517",
+      "node": "P5-N010",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "session": "session_015Vm2Mt95M1MewkVZDSaJn8",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T06:00:03Z",
+      "closed": null,
+      "base": "e4d5546b5fa4430ce3e4227b2e1a9e525d24f137",
+      "ref": null,
+      "pr": null,
+      "summary": "Finish C5 criterion 6 (pin bump to the merged majodali/project-orchestrator-service#89 commit) now that the service PR is merged (D373); re-verify criteria 3 and 4 already done on PR#153.",
+      "notes": null
     }
   ],
   "decisions": [
