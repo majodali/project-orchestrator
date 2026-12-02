@@ -17453,6 +17453,27 @@
       "summary": "decideFires now counts a bare fire toward the too-many-attempts report only once checkAfterMinutes have passed since it, except a fire-no-session fire, which counts at once. Updated tests and docs/runbook.md.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T540",
+      "node": "P2-N162",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrCzw77yp9aU1JrpBp",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T23:24:36Z",
+      "closed": null,
+      "base": "0c75374ee869723c5bffe346de282882c1708b84",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N161 (\"A fire report that waits for the latest fire's session\") against its outcome and criteria: check every criterion against the pull request's head diff, its checks and branch, and close with the verdict.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
