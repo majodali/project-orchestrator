@@ -4964,10 +4964,7 @@
       "parent": "P2-N119",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T481: Criterion 7 not met: merging origin/main into #100 builds red — src/view/routes.ts imports JOURNAL_PATH, which store.ts no longer exports since P2-N133 (#95) rotated the journal. Criteria 1, 2 and 4 fail with it: the page must read journalPathFor's current and previous month, not the frozen journal.jsonl. 3, 5, 6 met; CI green at a71e8ec."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -15842,7 +15839,7 @@
       "id": "T486",
       "node": "P2-N119",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "scheduled-implementer-run-20261202",
@@ -15851,11 +15848,11 @@
         "out": null
       },
       "opened": "2026-12-02T01:42:04Z",
-      "closed": null,
+      "closed": "2026-12-02T01:50:16Z",
       "base": "0698d82d05a812177765c38bd2b4d082424285af",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework P2-N119: fix PR #100's criterion-7 CI failure (routes.ts importing removed JOURNAL_PATH) and criteria 1/2/4 that need the rotated journal (journalPathFor, current+previous month) instead of the frozen journal.jsonl.",
+      "ref": "739ef54d747143ea04469386403edb3f03121e87",
+      "pr": "majodali/project-orchestrator-service#100",
+      "summary": "Fixed PR #100's rework failure: merged origin/main (P2-N133's journal rotation) in; routes.ts's failedWatchesOf now reads the current+previous month journal files via journalPathFor/previousMonth instead of the removed JOURNAL_PATH. Updated two tests' fixtures/counts accordingly. Build, 622 tests, lint, format all green; CI green at 739ef54.",
       "notes": null
     }
   ],
