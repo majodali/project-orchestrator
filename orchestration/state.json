@@ -771,7 +771,10 @@
       "parent": "P5-N037",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T474: Criterion 3 not met: a node's own D222 quasi flag is never patched in when a descendant already carries one — patchOwnQuasi's row.querySelector reaches the descendant's element. Shown in a browser against a fresh load. Criterion 4 not met: the pull request records no bytes fetched before or after. Criteria 1, 2 and 5 met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -15521,7 +15524,7 @@
       "id": "T474",
       "node": "P5-N042",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqrSBhiyKAsuVBK8Px",
@@ -15530,11 +15533,11 @@
         "out": null
       },
       "opened": "2026-12-01T23:57:15Z",
-      "closed": null,
+      "closed": "2026-12-02T00:06:59Z",
       "base": "d1bfec7d2ee36eedfd6b8cdfabb4b5f830c38fba",
-      "ref": null,
+      "ref": "fac200400335bd628895c03a9339ca1ef6c6fc22",
       "pr": null,
-      "summary": "Verify P5-N037 (the marks for what needs the owner kept current without a reload) against its outcome and criteria, at the commit the fired brief names.",
+      "summary": "Criterion 3 not met: a node's own D222 quasi flag is never patched in when a descendant already carries one — patchOwnQuasi's row.querySelector reaches the descendant's element. Shown in a browser against a fresh load. Criterion 4 not met: the pull request records no bytes fetched before or after. Criteria 1, 2 and 5 met.",
       "notes": null
     },
     {
