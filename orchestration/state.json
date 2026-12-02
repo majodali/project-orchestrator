@@ -22418,9 +22418,11 @@
         "Something else"
       ],
       "default": "Clear P2-N129's repository for its last task, as D368 did for P5-N010",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T516 at close.",
+      "chosen": "Clear P2-N129's repository for its last task, as D368 did for P5-N010",
+      "decided": "2026-12-02",
+      "rationale": "The owner answered in the assistant session, 2026-12-02, and the session closed the decision on their words. The session recommended the default. Done by the attached assistant on the owner's word.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. #102 merged. Clear it.",
       "standing": false,
       "source": null
     },
