@@ -4833,7 +4833,7 @@
       "after": [],
       "hold": {
         "kind": "blocked",
-        "reason": "T495: Criterion 20 not met: M9 records \"no fired-session line has landed in that window yet, so the share is 0 of 0\", but the journal at the task's own base and close already held one in-window fire, 2026-12-02T02:19:01Z, matched by T494's claim. At verification: 2 fires, 0 unmatched. Criteria 15-19 met."
+        "reason": "T509: Blocked: docs/specs/p2-n113-fired-session-node.md is 305 lines at head 547e5d3, over how-we-work.md's 300-line bound (300 at base; the PR claims it stayed). Trim to 300. Also refresh M9: at T507's close 16 fires, 14 matched, 1 labelled, 1 none; at 05:09Z 17/15/1/1. Criteria 15-19 met."
       },
       "start": "auto",
       "nextStep": "execute",
@@ -16438,20 +16438,112 @@
       "id": "T507",
       "node": "P2-N123",
       "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "session": "session_015Vm2Ms4HbZL1gJccV2rxfH",
+      "tokens": {
+        "in": 122,
+        "out": 36346,
+        "cacheRead": 8450765,
+        "cacheWrite": 138788
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-02T04:56:38Z",
+      "closed": "2026-12-02T05:06:25Z",
+      "base": "63669de0bea1ea0339cbc62dd448d68308dc48e8",
+      "ref": "547e5d30726e259cb04b034d45cf5a1ed8c42570",
+      "pr": "majodali/project-orchestrator#151",
+      "summary": "Fixed M9: 16 fired-session lines land in the window since C1's deployment, 13 matched, 1 labelled (P5-N036, T502), 2 with none yet (P5-N010, P5-N043, fired the minute before close). Build/test/lint/format/check pass; CI green; PR #151 clean.",
+      "notes": null
+    },
+    {
+      "id": "T508",
+      "node": "P5-N010",
+      "step": "execute",
+      "status": "needs-judgment",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "session": "session_015Vm2Mr9P9SEXJMYK1fJqtc",
+      "tokens": {
+        "in": 156,
+        "out": 49405,
+        "cacheRead": 11089324,
+        "cacheWrite": 156781
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-02T05:05:54Z",
+      "closed": "2026-12-02T05:08:42Z",
+      "base": "e755936edb8088029b65801238084220c42ffc9f",
+      "ref": null,
+      "pr": "majodali/project-orchestrator#153",
+      "summary": "Criterion 3: measureTask starts from the claim for taken:\"assistant\", else the 2026-11-16 window (D229); header states both. Criterion 4: test covers the two windows. PR majodali/project-orchestrator#153, CI green. Criterion 6 unmet: service PR#89 (226eba2, the taken field) is not merged to project-orchestrator-service's main, so no deployed commit exists to pin.",
+      "notes": null
+    },
+    {
+      "id": "T509",
+      "node": "P2-N150",
+      "step": "verify",
+      "status": "blocked",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrmzZeFrsq7HU6V34N",
+      "tokens": {
+        "in": 52,
+        "out": 21788,
+        "cacheRead": 2290379,
+        "cacheWrite": 83589
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-02T05:07:02Z",
+      "closed": "2026-12-02T05:13:50Z",
+      "base": "910d876fe69f88efd3c230b8ee73d0b785521ab9",
+      "ref": null,
+      "pr": null,
+      "summary": "Blocked: docs/specs/p2-n113-fired-session-node.md is 305 lines at head 547e5d3, over how-we-work.md's 300-line bound (300 at base; the PR claims it stayed). Trim to 300. Also refresh M9: at T507's close 16 fires, 14 matched, 1 labelled, 1 none; at 05:09Z 17/15/1/1. Criteria 15-19 met.",
+      "notes": null
+    },
+    {
+      "id": "T510",
+      "node": "P5-N043",
+      "step": "execute",
+      "status": "blocked",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "session": "https://claude.ai/code/session_015Vm2Mqxurrsmxvj1gs8Dae",
+      "tokens": {
+        "in": 170,
+        "out": 52879,
+        "cacheRead": 12664227,
+        "cacheWrite": 174346
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-02T05:08:08Z",
+      "closed": "2026-12-02T05:09:13Z",
+      "base": "346ad56b4fd71d359b9267679d529ef64ac21e0f",
+      "ref": null,
+      "pr": "majodali/project-orchestrator-service#106",
+      "summary": "Built the first piece only: a mailbox-comment capability over the GitHub App and a session-callable wake_mailbox_probe tool (PR #106). Criterion 1's evidence needs this deployed, then one probe comment posted and the subscribing session's receipt recorded on the node's note — deployment is an owner action; I cannot do it here.",
+      "notes": null
+    },
+    {
+      "id": "T511",
+      "node": "P2-N123",
+      "step": "execute",
       "status": "open",
       "role": "implementer",
       "model": null,
-      "session": "session_015Vm2Ms4HbZL1gJccV2rxfH",
+      "session": "session_015Vm2Mth3CyGoBwPTsPwaKy",
       "tokens": {
         "in": null,
         "out": null
       },
-      "opened": "2026-12-02T04:56:38Z",
+      "opened": "2026-12-02T05:14:33Z",
       "closed": null,
-      "base": "63669de0bea1ea0339cbc62dd448d68308dc48e8",
+      "base": "1cbd13b1ebde8e788c88e07d78fbb67b1c1f742b",
       "ref": null,
       "pr": null,
-      "summary": "Rework: fix M9's fired-session share measurement in the C1 pin doc, which reported 0 of 0 despite an in-window fire already in the journal at T494's base and close.",
+      "summary": "Rework: trim docs/specs/p2-n113-fired-session-node.md to 300 lines and refresh M9's measurement numbers on PR #151.",
       "notes": null
     }
   ],
@@ -21907,6 +21999,38 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T500 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D373",
+      "node": "P5-N010",
+      "question": "The node's note (D368) says \"the service-repository part of the node is done and merged,\" but I checked majodali/project-orchestrator-service's main directly (git clone, no taken field in src/model/schema.ts) and PR majodali/project-orchestrator-service#89 (head 226eba2) is still open, not merged. Criterion 6 (pin bump) needs a deployed commit that does not exist yet. How should this proceed: merge service PR#89 first, then a further task here bumps the pin, or is there a different commit already deployed that I'm missing?",
+      "options": [
+        "Merge majodali/project-orchestrator-service#89 to that repo's main, then open a further task here to bump the pin to its merge commit",
+        "Point to a different already-deployed commit that already carries the taken field, if one exists",
+        "Treat criterion 6 as no longer required for this node to verify closed"
+      ],
+      "default": "Merge majodali/project-orchestrator-service#89 to that repo's main, then open a further task here to bump the pin to its merge commit",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T508 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D374",
+      "node": "P5-N043",
+      "question": "PR #106 (majodali/project-orchestrator-service) builds the mailbox-comment capability and wake_mailbox_probe, the call the node's note names as criterion 1's test of the path. The rest of P5-N043 (the three watch tools, conditions, journal records, view list) waits on that evidence. Deploy PR #106 (merge and run scripts/deploy.sh, or deploy the branch directly), then call wake_mailbox_probe against majodali/project-orchestrator#149 with a distinct body, and record on this node's note whether the subscribed session received it, when, and how it was labelled?",
+      "options": [
+        "Deploy and run the probe as described, recording the result on the node's note",
+        "Take the proven fallback now without probing (a finished check on the mailbox) and skip the comment path entirely",
+        "Hold the node until the owner decides separately"
+      ],
+      "default": "Deploy and run the probe as described, recording the result on the node's note",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T510 at close.",
       "standing": false,
       "source": null
     }
