@@ -16278,7 +16278,7 @@
       "id": "T501",
       "node": "P5-N010",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqNWQeJZ1sVNoFiECK",
@@ -16287,11 +16287,11 @@
         "out": null
       },
       "opened": "2026-12-02T03:05:06Z",
-      "closed": null,
+      "closed": "2026-12-02T03:07:28Z",
       "base": "7eabcceb3703c08244ea0cc6e41238f06c1b0313",
       "ref": null,
-      "pr": null,
-      "summary": "Reconfirm rework status on P5-N010 (criteria 3,4,6 need D312/D323's second task in majodali/project-orchestrator); run checks on PR #89 and close consistent with precedent.",
+      "pr": "majodali/project-orchestrator-service#89",
+      "summary": "Reconfirmed: nothing executable here since T440. Criteria 1,2,4 stand on #89 (226eba2); build, lint, format, and all 547 tests reproduced green. Criteria 3 (cost-hook window), 4's cost-window test, and 6's pin bump still need D312/D323's second task in majodali/project-orchestrator (RU-012, vendored code).",
       "notes": null
     },
     {
@@ -21671,6 +21671,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T497 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D368",
+      "node": "P5-N010",
+      "question": "D323 assigns P5-N010's remaining criteria to the scheduled implementer in majodali/project-orchestrator, found there by task_next. This session's own brief has it filter candidates to nodes whose work is in its own repository; if that repo's implementer routine does the same, it would never see this node (its repository field reads project-orchestrator-service), which could explain D353's bare fires — unverified, since this session cannot see that repo's routine or its runs. Should the other repo's scheduled session call task_next without a repository filter for this node, or should something else be changed so it is found?",
+      "options": [
+        "Have the scheduled implementer in majodali/project-orchestrator call task_next unfiltered (or otherwise widen its candidate search) so it reaches this node per D323",
+        "Give this node a second repository marker so a same-repository filter still finds it",
+        "Something else"
+      ],
+      "default": "Have the scheduled implementer in majodali/project-orchestrator call task_next unfiltered (or otherwise widen its candidate search) so it reaches this node per D323",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T501 at close.",
       "standing": false,
       "source": null
     }
