@@ -4922,7 +4922,7 @@
       "kind": "work",
       "title": "The reason a fire recorded no session",
       "outcome": "When a fire writes no line naming the session it started, the journal says why, and a session identifier the endpoint did give is not lost.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N113",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -16880,6 +16880,27 @@
       "ref": null,
       "pr": null,
       "summary": "All six criteria met: #153 head ef849bff (check green) and service main 1d71f5f, which the deployed build matches. Reproduced 251 tests, lint, format, both typechecks, and check over the first state file carrying `taken` (0 violations, 3 pre-existing warnings); criterion 5's median recomputed exactly. Finding: the service's vendored task-cost.ts drifts (D381).",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T523",
+      "node": "P2-N154",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MutgikSnHzrKCFZ8tC",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T07:15:20Z",
+      "closed": null,
+      "base": "4c616fa4710280b0554461818d9b9e97083d94f0",
+      "ref": null,
+      "pr": null,
+      "summary": "Add a journal line (fire-429-style) when a fire's call fails or answers without a session id, and retry-and-log when the fired-session append itself fails.",
       "notes": null,
       "taken": "service"
     }
