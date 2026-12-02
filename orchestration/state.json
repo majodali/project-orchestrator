@@ -16839,6 +16839,27 @@
       "summary": "Criterion 5: of 4 tasks opened since the deploy (T518-T521, state.json c8f03d5), all 4 carry a way (100%), all \"service\"; median total tokens by way: service 3,198,670 (n=3), beside the by-step medians (RU-019). No assistant/delegated tasks yet to compare. Criteria 1-4,6 stand from T508/T517. Ask: RU-012 drift in the service's vendored task-cost.ts is outside this repo's scope.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T522",
+      "node": "P5-N028",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsqM13NHXsvmkKNnY5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-02T06:24:06Z",
+      "closed": null,
+      "base": "77261878b04d714a9b24e0de869e5e3ac2bf6394",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N010, \"The way a task was taken on its record\", against its criteria: taken on the task record, the cost hook's window for an assistant-taken task, the cost-window test, the measurement record, the journal line, and the service pin.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
