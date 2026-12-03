@@ -20,8 +20,6 @@ block).
 
 - **It stops no step.** `task_next` and `task_open` ignore a node's
   open parked decisions; an open gating one still stops every step.
-  `open_decisions` answers a parked one with the rest, carrying
-  `parked`.
 - **It blocks the done move.** A verification closed `closed` on a
   node with one open merges no pull request and marks nothing `done`:
   the service records the task, holds the check node `gated` with
