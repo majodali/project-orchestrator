@@ -3055,7 +3055,7 @@
       "kind": "work",
       "title": "methodology-tools' Binding block at the pinned methodology version",
       "outcome": "methodology-tools' CLAUDE.md Binding block names methodology v1.6.0, the version its docs/classification.md pins, in one pull request the owner merges, and `mtool audit form` over that change reports no violation.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P4-N027",
       "repository": null,
       "after": [],
@@ -20314,6 +20314,27 @@
       "ref": null,
       "pr": null,
       "summary": "Add check 5 to scripts/smoke-test.sh: a write (task_open/task_close stale) against the fixture project's P1-N002, wired before deploy.yml's promote step.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T630",
+      "node": "P4-N059",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "cse_015Vm2MrFQJ7i6C2yt4XALur",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:44:52Z",
+      "closed": null,
+      "base": "20dc88b2b4a67224a495fd1da1f63fc16dce4947",
+      "ref": null,
+      "pr": null,
+      "summary": "Fix the one-token version pin in methodology-tools' CLAUDE.md Binding block (v1.5.0 -> v1.6.0) per the spec, open a PR there, verify with mtool audit form and links check.",
       "notes": null,
       "taken": "service"
     }
