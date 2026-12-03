@@ -636,7 +636,7 @@
       "kind": "work",
       "title": "A budget's stop that holds while its decision is open",
       "outcome": "Once a budget is reached, nothing further is fired under its node until the owner answers, whatever the record of the run's start says.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N010",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -649,6 +649,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-03 (D432, raised by the reviewer of P6-N014 and answered with its default: a follow-up node under P6-N010). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service.\n\nWhy. After a run-ended line written with startedAt null (criterion 10 of P6-N014, the run whose start cannot be read), the next fire check counts pull requests from that end's own timestamp, so the count reads zero and the stop lapses while the budget's one decision is still open. The specification's \"Reached\" gives no floor for that case.\n\nCriteria.\n1. While the decision a reached budget opened is open, the fire check fires nothing under that node, without recomputing the count.\n2. A run with no readable start is counted from the earliest record the journal holds for a fire under the node, and the pull request says what it does when there is none.\n3. Answering the decision is the only thing that lifts the stop, as P6-N014 specifies.\n4. Tests cover the lapse as T584 named it and as D432 describes it. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+    },
+    {
+      "id": "P6-N022",
+      "kind": "check",
+      "title": "Verification of A budget's stop that holds while its decision is open",
+      "outcome": "P6-N018 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N018",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N011",
@@ -19338,7 +19357,7 @@
       "id": "T595",
       "node": "P6-N018",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtKdr3oki9yqNU1EoV",
@@ -19347,11 +19366,11 @@
         "out": null
       },
       "opened": "2026-12-03T17:29:45Z",
-      "closed": null,
+      "closed": "2026-12-03T17:43:58Z",
       "base": "176d26c8d80779547a5e390a63023273fe7a3242",
-      "ref": null,
-      "pr": null,
-      "summary": "Make the fire check's budget stop hold while its reached-budget decision is open, and count a run with no readable start from the earliest journal record for the node.",
+      "ref": "db47f2f521942252f728c2489f11d0128a982b8c",
+      "pr": "majodali/project-orchestrator-service#116",
+      "summary": "Fixed D432's lapse: resolveRun no longer recomputes the count once a run has ended with the decision unanswered or not yet raised (criterion 1); a further run with an unreadable start counts pull requests from the earliest fired record after the raise, not the raise itself (criterion 2). Added two tests reproducing both.",
       "notes": null,
       "taken": "service"
     },
