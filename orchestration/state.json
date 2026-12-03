@@ -2149,7 +2149,10 @@
       "parent": "P5-N068",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T716: Criterion met at 9b620cc: my own browser check, build, 1032 tests, lint, format and all six CI checks pass. Close refused — PR #135 conflicts with main again after P5-N065's merge (90aaf3a). Rework: merge origin/main into t682-p5-n068-owners-queue, resolve src/view/treePage.ts (the \"does NOT build\" comment, the imports); also make ownerQueueCheck.ts wait for data-node-panel-for, not data-selected, which races."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -23256,7 +23259,7 @@
       "id": "T716",
       "node": "P5-N073",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrwkSohmnu22MkC4Ea",
@@ -23265,11 +23268,11 @@
         "out": null
       },
       "opened": "2026-12-03T23:19:24Z",
-      "closed": null,
+      "closed": "2026-12-03T23:37:26Z",
       "base": "5c1dfb947f4708b06a6a817504531ffa721d13f6",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N068, the owner's queue in the empty panel, against its criteria at PR #135's head; check the conflict the last two verifications were refused for is resolved.",
+      "summary": "Criterion met at 9b620cc: my own browser check, build, 1032 tests, lint, format and all six CI checks pass. Close refused — PR #135 conflicts with main again after P5-N065's merge (90aaf3a). Rework: merge origin/main into t682-p5-n068-owners-queue, resolve src/view/treePage.ts (the \"does NOT build\" comment, the imports); also make ownerQueueCheck.ts wait for data-node-panel-for, not data-selected, which races.",
       "notes": null,
       "taken": "service"
     },

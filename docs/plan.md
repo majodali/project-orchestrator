@@ -22,6 +22,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- The owner's queue in the empty panel (P5-N068) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 - The deploy role's permissions for the plan state bucket (P2-N188) [majodali/project-orchestrator-service] [specified]
@@ -33,7 +34,6 @@ Gated nodes:
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
 - Search that reaches any node in two actions (P5-N067) [majodali/project-orchestrator-service] [verifying] — T704
-- Verification of The owner's queue in the empty panel (P5-N073) [majodali/project-orchestrator-service] [specified] — T716
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
@@ -56,7 +56,6 @@ Gated nodes:
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Watches for the attached assistant and a triager for general events (P5-N033) [broken-down]
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [broken-down]
-- The owner's queue in the empty panel (P5-N068) [majodali/project-orchestrator-service] [verifying]
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -102,6 +101,7 @@ Gated nodes:
 
 - Verification of The merge rule in the service and the view (P6-N029) [majodali/project-orchestrator-service] [specified] — T640: Criterion 5: the deferred verify close answers no stop. 2 and 6: the view's updateNode and nodeActions get no resolved setting, so a setting-only node's gated hold is offered and lifted; no lift test. 7: closed-unmerged and no-pull-request cases untested. 8, 10, 13: no test for an already-merged verify close, the answer's bytes, or the accept path's journal line.
 - Verification of Search that reaches any node in two actions (P5-N072) [majodali/project-orchestrator-service] [specified] — T689: All three C5 criteria met at 8d3425d3; searchCheck.ts (20 checks) and all 17 browser checks pass, six CI checks green. The close was refused: #136 now conflicts with main in src/view/treePage.ts's docstring, after #134 (P5-N064, C2) merged during this verification. Rework: merge main, resolve that docstring, re-run the browser checks.
+- Verification of The owner's queue in the empty panel (P5-N073) [majodali/project-orchestrator-service] [specified] — T716: Criterion met at 9b620cc: my own browser check, build, 1032 tests, lint, format and all six CI checks pass. Close refused — PR #135 conflicts with main again after P5-N065's merge (90aaf3a). Rework: merge origin/main into t682-p5-n068-owners-queue, resolve src/view/treePage.ts (the "does NOT build" comment, the imports); also make ownerQueueCheck.ts wait for data-node-panel-for, not data-selected, which races.
 - Verification of Re-plan, prune and hand back (P4-N079) [specified] — T654: Four outcome clauses met (nodes re-planned, documents pruned, three proposals in one batch, pilot started; PRs 39, 44, 45 green, each on its own branch, rebuild.md only). Not met: M6's acceptance line still asks the orientation test for both repositories and the word count under 100,000. Rework: amend it per D460, strike the clause per D461.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The signed webhook route for pushes (P2-N187) [majodali/project-orchestrator-service] [specified] — T696: Failed. 18a, 18b, 18d, 18e met; six CI checks green at 499c399. 18c not met: the safety poll is removed, but no requests-per-hour figure is restated anywhere, and the only in-tree statement, routes.ts's "120 an hour", is deleted. Restate it, counting the S3 marker read every /view/version answer now makes, cache hits included.
@@ -398,7 +398,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     With no node selected the panel is what the owner has to act on: every open decision, every start waiting on approval and every held node, each a link that selects its node.
     after P5-N063 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
     Note: Child C6 of P5-N050, the answer to the owner's words about knowing what needs attention. Criteria: the one item under C6 in docs/specs/p5-n050-view-redesign.md, The children; the content is that document's section The panel, first paragraph. This is what the present counts line gestures at without being actionable (the plan, The panel). The check asserts the counts match the fixture's. Waits for P5-N063, which builds band 3's panel pane. Work in majodali/project-orchestrator-service, src/view/nodePanel.ts; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031). It rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy).
-    - check: **Verification of The owner's queue in the empty panel** (P5-N073, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The owner's queue in the empty panel** (P5-N073, specified, blocked: T716: Criterion met at 9b620cc: my own browser check, build, 1032 tests, lint, format and all six CI checks pass. Close refused — PR #135 conflicts with main again after P5-N065's merge (90aaf3a). Rework: merge origin/main into t682-p5-n068-owners-queue, resolve src/view/treePage.ts (the "does NOT build" comment, the imports); also make ownerQueueCheck.ts wait for data-node-panel-for, not data-selected, which races.) [majodali/project-orchestrator-service]
       P5-N068 is verified against its outcome.
       [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
   - **A node panel that leads with what needs you** (P5-N069, done 2026-12-03) [majodali/project-orchestrator-service]
