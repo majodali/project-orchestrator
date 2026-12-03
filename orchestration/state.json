@@ -4865,7 +4865,10 @@
       "parent": "P2-N059",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T671: Criterion 3 not met: .github/workflows/preview.yml's smoke-test step sets no MCP_PROJECT, so the script's new preflight exits before check 1 and the preview never promotes; set it from vars.PREVIEW_MCP_PROJECTS as its lines 281 and 299 do. Criteria 1 and 4 await project-orchestrator#186, recorded on no task, so nothing merges it. Criterion 2 met live; six checks green."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -21847,7 +21850,7 @@
       "id": "T671",
       "node": "P2-N178",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mun8pxuEKcQFnFnvXV",
@@ -21856,11 +21859,11 @@
         "out": null
       },
       "opened": "2026-12-03T21:35:11Z",
-      "closed": null,
+      "closed": "2026-12-03T21:43:21Z",
       "base": "1da7b6470898672fb6c5ed066076beb2fd49989a",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N059 \"The bare endpoint path retired\" against its criteria, re-checking criterion 4 (this repository's own .mcp.json path) which T661 found unmet.",
+      "summary": "Criterion 3 not met: .github/workflows/preview.yml's smoke-test step sets no MCP_PROJECT, so the script's new preflight exits before check 1 and the preview never promotes; set it from vars.PREVIEW_MCP_PROJECTS as its lines 281 and 299 do. Criteria 1 and 4 await project-orchestrator#186, recorded on no task, so nothing merges it. Criterion 2 met live; six checks green.",
       "notes": null,
       "taken": "service"
     },
