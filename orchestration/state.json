@@ -21300,6 +21300,27 @@
       "summary": "Rework: amend M6's acceptance line in rebuild.md per D460 (second repository's orientation test carried by P2-N006) and D461 (strike the word-count clause).",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T658",
+      "node": "P5-N061",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtLwivmxQieRmSAdkD",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T20:31:24Z",
+      "closed": null,
+      "base": "973b402f9e9ff65fc3aba4543b97551384491521",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N057, a node's work shown as iterations with the latest first, against its criteria after the rework that followed T633's failed verification.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
