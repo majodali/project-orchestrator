@@ -49,8 +49,12 @@ identifier.
 
 **The plan step delivers**, at `task_close`:
 
-- `title`: a noun phrase of at least two words that names the thing.
-  Never an identifier or a number. Keep a title that already fits.
+- `title`: a noun phrase of at least two words that names what the
+  node delivers, in the plain words the owner uses. It reads clearly
+  beside its siblings without the note, and carries no identifier,
+  decision number or internal label — not "G1" or "C3", which once
+  collided with the classification tier C2 on P6-N001's children. A
+  check node's title is "Verification of \<title\>".
 - `outcome`: one sentence of at most 40 words, saying what is true
   when the node is done.
 - A revised plan document, named in `docs.plan`. Revise the plan the
@@ -74,9 +78,10 @@ naming your task as `task`:
 
 - Cut by feature first. A broad breakdown leads with a thin slice
   that runs end to end.
-- Each child gets a title, an outcome and its criteria list in the
-  plan document. Enter a child `specified` when its criteria are
-  already written, `identified` when it still needs planning.
+- Each child gets a title (the rule above), an outcome and its
+  criteria list in the plan document. Enter a child `specified` when
+  its criteria are already written, `identified` when it still needs
+  planning.
 - `after` lists only real dependencies. Sibling order means nothing.
 - A child that writes to another repository says which, in the plan.
   Pass that repository as `repository` in the same `node_add` call,
