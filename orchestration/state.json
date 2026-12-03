@@ -27787,9 +27787,11 @@
         "Send P2-N028 back for rework now, to build the task duration and carry the criteria text on the node page"
       ],
       "default": "Amend the outcome to what is built - a plan change shown within a minute without a reload, the four statuses on the nodes, and the task's session on the pages - and accept P2-N028; the duration and the criteria in their own place stay with P5-N050 (V4, V5)",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T631 at close.",
+      "chosen": "Amend the outcome to what is built - a plan change shown within a minute without a reload, the four statuses on the nodes, and the task's session on the pages - and accept P2-N028; the duration and the criteria in their own place stay with P5-N050 (V4, V5)",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. All as recommended",
       "standing": false,
       "source": null
     },
