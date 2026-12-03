@@ -22589,6 +22589,27 @@
       "summary": "Reorder the node panel into the specified six-section order (needs, criteria, showcase, tasks, dependencies, note), fold sections 3-6 shut, and move the pull-request check state into the outcome-and-criteria section.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T701",
+      "node": "P2-N127",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtkSM67NunspRcEkDe",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T22:53:18Z",
+      "closed": null,
+      "base": "7a6d392dd937fad8a8fb3d12d036dcabbb8c592a",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: merge main into PR #123 to resolve conflicts and rerun checks; criterion 12 already closed per the node's note.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
