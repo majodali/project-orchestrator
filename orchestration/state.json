@@ -7107,10 +7107,7 @@
       "parent": "P2-N127",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T636: Criteria 5, 8, 12 not met. C5: no test for the refusal \"the verified node has no pull request\" (stateTools.ts:994); 8 of 9 cases covered. C8: no test asserts a claim reading within ANSWER_BUDGETS.claimReading — nothing in test/ names it. C12: no record; the preview's fixture carries no check node, so no verify task can be open there."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -22653,7 +22650,7 @@
       "id": "T701",
       "node": "P2-N127",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtkSM67NunspRcEkDe",
@@ -22662,11 +22659,11 @@
         "out": null
       },
       "opened": "2026-12-03T22:53:18Z",
-      "closed": null,
+      "closed": "2026-12-03T23:01:40Z",
       "base": "7a6d392dd937fad8a8fb3d12d036dcabbb8c592a",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: merge main into PR #123 to resolve conflicts and rerun checks; criterion 12 already closed per the node's note.",
+      "ref": "722772b06809d4f836c06bf083df1a8e9827f9e5",
+      "pr": "majodali/project-orchestrator-service#123",
+      "summary": "Merged main into PR #123: 2 additive conflicts resolved (stateTools.ts options, template.yaml IAM statements). Fixed a silent merge artifact: a hardcoded tools/list count test said 20 on both sides (main's highlights_set and this branch's preview_read each independently bumped 19→20); now correctly 21. 1067 tests, build, lint, format pass; all 6 PR checks green on 722772b.",
       "notes": null,
       "taken": "service"
     },
