@@ -27634,9 +27634,11 @@
         "a planning task corrects it under a new node: strike section 3, child 3 in the forcing order and O2, and update the two D424 mentions"
       ],
       "default": "leave the document as it stands; the reviewer changes nothing and the contradiction is recorded in this decision",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T637 at close.",
+      "chosen": "leave the document as it stands: the state file is the progress truth (RU-021) and no work remains in it",
+      "decided": "2026-12-03",
+      "rationale": "Closed by the attached assistant under D423 (standing), closure 12 of the trial of twenty. Its recommendation is the default. The state file is the progress truth and no work remains in that document. A later decision or merge can undo it; it adds no term, rule, dependency or setting and changes no test condition.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null,
       "parked": true
