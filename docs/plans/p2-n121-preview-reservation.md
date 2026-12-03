@@ -165,17 +165,17 @@ actions are none**: no IAM change, no secret, no repository variable,
 nothing per pull request, since `RESETTABLE_PROJECTS` comes from a
 variable the preview already reads.
 
-- **C1 — The reservation**, in
-  **majodali/project-orchestrator-service** (RU-016, standing):
-  criteria 1 to 7. The thin slice that runs end to end, and the fix on
-  its own.
-- **C2 — The fixture restored by every deploy**, same repository:
-  criteria 8 to 11. Independent of C1 (RU-018), so it may be
-  dispatched alongside it.
-- **C3 — The pages, and the demonstration**, here: criteria 12 to 15,
-  after C1 and C2.
+- **C1 — P2-N194, the preview reservation and the tool that takes
+  it**, in **majodali/project-orchestrator-service** (RU-016): the
+  specification's criteria 1 to 8, the thin slice that runs end to end.
+- **C2 — P2-N196, the fixture restored by every preview deploy**, same
+  repository: criteria 9 to 13, independent of P2-N194 (RU-018).
+- **C3 — P2-N198, the reviewer's page and the process pages on the
+  reservation**, here: criteria 14 to 17, after both.
 
 ## Verification criteria
+
+Superseded by the specification's list, which keeps this C1/C2/C3 split.
 
 1. (C1) A stack is reserved when the journal's latest
    `preview-reserved` line for that repository names a task still open
