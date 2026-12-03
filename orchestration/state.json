@@ -25443,9 +25443,11 @@
         "carry roles in the schema and enforce nothing until a second role's close is checked, dropping criterion 6 of child A2"
       ],
       "default": "a fence binds the close of a task whose role is in its roles, and a node may not name a fence whose roles omit implementer (criterion 6 of child A2)",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T579 at close.",
+      "chosen": "a fence binds the close of a task whose role is in its roles, and a node may not name a fence whose roles omit implementer (criterion 6 of child A2)",
+      "decided": "2026-12-03",
+      "rationale": "Closed by the attached assistant under D423 (standing), closure 5 of the trial of twenty. Its recommendation is the default. A repeat of a question the owner answered the same day: the owner confirmed that a fence's role is that of the session taking the node's task (\"Both confirmed\"), which is this default. A later decision can undo it; it adds no term, rule, dependency or setting and changes no test condition.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
