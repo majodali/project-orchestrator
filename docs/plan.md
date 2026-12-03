@@ -33,7 +33,6 @@ Gated nodes:
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
 - The vendoring generator widened to both hooks (P2-N180) [verifying] — T676
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
-- The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [verifying] — T675
 - A preview a verification can rely on for its own pull request (P2-N121) [identified] — T677
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 
@@ -59,6 +58,7 @@ Gated nodes:
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
+- The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [verifying]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 - A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service] [verifying]
 
@@ -101,7 +101,6 @@ Gated nodes:
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The vendoring generator widened to both hooks (P2-N185) [specified] — T673: Criterion 7 not met: the pull request does not show the drift check failing on a deliberate difference. Its body records only the exempt exit-0 run and says no run without the exception was made, and the CLI test now accepts exit 0 or 1 where it asserted 1. Criteria 1-6 and 8 met.
 - Verification of The version marker the browser polls (P2-N177) [majodali/project-orchestrator-service] [specified] — T659: Failed. PR #129 cannot be merged: conflicts with main in src/stateTools.ts, src/view/routes.ts, test/support/view.ts. Criterion 6's record claims a flat 120 requests an hour however many tabs; the safety poll is per-tab in appScript, so it scales with tabs (D265 names the service's own poll). test/viewSource.test.ts narrows V6/V17 unnamed by the plan. Criteria 7, 8 met.
-- Verification of The bare endpoint path retired (P2-N178) [majodali/project-orchestrator-service] [specified] — T671: Criterion 3 not met: .github/workflows/preview.yml's smoke-test step sets no MCP_PROJECT, so the script's new preflight exits before check 1 and the preview never promotes; set it from vars.PREVIEW_MCP_PROJECTS as its lines 281 and 299 do. Criteria 1 and 4 await project-orchestrator#186, recorded on no task, so nothing merges it. Criterion 2 met live; six checks green.
 - The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [verifying] — T665: C5, C8 confirmed fixed (T639): 973 tests pass; PR #123 head (dd1fb79) green on Build, Lint, Format, Test, SAM validate --lint, Browser checks. C12 still open: needs a live preview_read call against a check node with an open verify task in fixture repo majodali/orchestrator-preview, outside this session's scope. D466 assigns that to an attached assistant session; not yet done.
 
 ## Paused by a hold or a park above
@@ -774,8 +773,6 @@ Documents: [plan](plans/orchestration-service.md).
     No enlisted repository names the bare endpoint any more, the route that served the first project without a project segment is gone, and the smoke test calls a project path.
     after P2-N058
     Note: Child 6 of P2-N026. Criteria: docs/specs/p2-n026-several-projects.md, "The children", child 6, and this note. It closes the compatibility the first child kept: criterion 5 there has /mcp with no project segment serve the list's first project, and this child removes it. A separate node because the service change must wait on this repository's .mcp.json being merged first, which is the plan's own rule on a second commit. Writes to majodali/project-orchestrator-service (standing scope, RU-016), with an accompanying pull request in majodali/project-orchestrator, so it starts on approval. After P2-N058, so that no enlisted repository is left on the bare path. Criteria. (1) This repository's .mcp.json names /mcp/majodali/project-orchestrator, merged before the service change. (2) The /mcp route with no project segment is gone, and a call to it is refused naming that a project path is required. (3) scripts/smoke-test.sh calls a project path and its four checks pass against the deployed commit; it posts to ${BASE_URL}/mcp today (the specification's finding F9). (4) No enlisted .mcp.json names the bare path, and docs/mcp-enlistment.template.json carries a project path. (5) The owner merges the pull request and that merge deploys. This child closes the plan's risk "a session reaching the wrong project": until it is done, a repository whose .mcp.json still names the bare path reads and writes the first project's plan, bounded by service_identity answering the resolved project and by the enlistment step checking it. The specification's C-a, C-b and C-c bind this child as well as its own list.
-    - check: **Verification of The bare endpoint path retired** (P2-N178, specified, blocked: T671: Criterion 3 not met: .github/workflows/preview.yml's smoke-test step sets no MCP_PROJECT, so the script's new preflight exits before check 1 and the preview never promotes; set it from vars.PREVIEW_MCP_PROJECTS as its lines 281 and 299 do. Criteria 1 and 4 await project-orchestrator#186, recorded on no task, so nothing merges it. Criterion 2 met live; six checks green.) [majodali/project-orchestrator-service]
-      P2-N059 is verified against its outcome.
   - **The repository field on node_update, and the README's settings table** (P2-N065, done 2026-11-24)
     `node_update` sets and clears a node's repository under a task or the owner's instruction, and the service's README lists the deployment's settings as they now are.
     after P2-N055
