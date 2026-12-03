@@ -38,7 +38,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The fence registry and its narrowing rule (P6-N019) [majodali/project-orchestrator-service] [verifying]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [specified]
 - Node titles that read as the plan (P5-N049) [executing]
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [planned]
@@ -47,6 +46,7 @@ Gated nodes:
 ## In flight
 
 - This project promoted to C2 (P6-N003) [executing] — T569
+- The fence registry and its narrowing rule (P6-N019) [majodali/project-orchestrator-service] [verifying] — T608
 
 ## In progress, children carry the work
 
