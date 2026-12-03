@@ -105,14 +105,14 @@ plugin/scripts/sync_agents.ts`; `--check` flags a stale copy.
 A repository is enlisted when a session there can call the service: the
 service serves it (owner deploys one, installs the GitHub App, per its
 [runbook](https://github.com/majodali/project-orchestrator-service/blob/main/docs/runbook.md));
-`.mcp.json` at its root names the instance — type `http`, endpoint
-`url`, header `"Authorization": "Bearer ${MCP_AUTH_TOKEN}"`, `timeout`
-30000, the token never committed, pasted or logged;
-`.claude/settings.json` sets `enableAllProjectMcpServers` true,
-registers `plugin/scripts/task_cost_hook.ts` after `task_close` and
+`.mcp.json` at its root names its own project path, `/mcp/<owner>/<repo>`
+— type `http`, header `"Authorization": "Bearer ${MCP_AUTH_TOKEN}"`,
+`timeout` 30000, the token never committed, pasted or logged;
+`.claude/settings.json` sets `enableAllProjectMcpServers` true, registers
+`plugin/scripts/task_cost_hook.ts` after `task_close` and
 `plugin/scripts/session_start.ts` at session start, carrying its own
-`orchestration/state.json`; and `MCP_AUTH_TOKEN` is set where the
-session starts.
+`orchestration/state.json`; and `MCP_AUTH_TOKEN` is set where the session
+starts.
 
 The state file first arrives by one pull request, written by `plan-state
 import` from the project's Backlog. To confirm an enlistment, call
