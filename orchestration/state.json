@@ -1744,7 +1744,7 @@
       "kind": "work",
       "title": "A highlights panel with the latest account of progress",
       "outcome": "The view shows the most recent short account of how the project is progressing, with when it was written, so the owner does not have to ask.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -1757,6 +1757,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-03 (\"add the nodes\"), from the items the owner gave that day, recorded verbatim on P5-N001's note (item the last). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. The owner's words: \"Perhaps we should have a small \\\"highlights\\\" panel that has the most recent \\\"how is the project progressing\\\" summary, so I don't need to ask.\"\n\nThe service runs no model (a standing constraint), so a session writes the account and the service stores and shows it.\n\nCriteria.\n1. A tool, highlights_set, takes a text bounded to 1,200 characters and the session, and stores it in the state file with its time and session; it replaces the previous one, and the journal keeps each. It needs no open task and no ownerInstruction, and changes nothing else.\n2. The view shows the panel at the top of a project's tree: the text, how long ago it was written and by which kind of session. Older than 24 hours, it is marked stale.\n3. Beside the text the panel shows figures the service computes itself at each read, so they are never stale: work nodes done against total, nodes finished in the last 24 hours and the last 7 days, tasks open, decisions open, nodes waiting on the owner.\n4. The triager's events gain one that wakes the attached assistant through the mailbox when the highlights are older than 24 hours and the plan has changed since they were written; it fires at most once a day.\n5. The text is shown as text: no markup in it is rendered.\n6. Tests cover a set, a replace, the bound, the stale mark and the computed figures; a browser check covers the panel. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+    },
+    {
+      "id": "P5-N053",
+      "kind": "check",
+      "title": "Verification of A highlights panel with the latest account of progress",
+      "outcome": "P5-N052 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N052",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P3-N001",
@@ -19421,7 +19440,7 @@
       "id": "T597",
       "node": "P5-N052",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtuZnTG1DHcxSYybeo",
@@ -19430,11 +19449,11 @@
         "out": null
       },
       "opened": "2026-12-03T17:30:19Z",
-      "closed": null,
+      "closed": "2026-12-03T17:57:41Z",
       "base": "73a6504231675f46e0541b212b19aa56875dc998",
-      "ref": null,
-      "pr": null,
-      "summary": "Add highlights_set tool and highlights panel in the view: latest progress summary with age/staleness, computed figures, triager wake event, and tests.",
+      "ref": "ca5d3038272efd5b6ef2096b12819883214ad6f5",
+      "pr": "majodali/project-orchestrator-service#120",
+      "summary": "Added highlights_set (no task needed), state.highlights (text/time/session/sha), the view's top-of-tree panel (text escaped, age, stale mark, computed figures), and a sixth triager event, highlights-stale, capped at once a day.",
       "notes": null,
       "taken": "service"
     },
