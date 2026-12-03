@@ -59,6 +59,9 @@ Read in this repository's process pages at `eb965c6`.
   character other than `/`, `**` across segments, and a pattern
   ending in `/` matches that directory and everything under it. A
   pattern beginning with `!` excludes. Matching is case-sensitive.
+  The matcher is `picomatch` (D413), configured and called as [the
+  specification](../specs/p6-n005-fence-on-a-node.md) (The matcher)
+  fixes it, which also fixes the syntax the schema admits.
 - **Inside the fence** means at least one including pattern matches
   and no excluding pattern does. Order does not matter. A fence of
   only exclusions includes nothing and is refused.
@@ -144,10 +147,12 @@ which is `after` this node.
 1. The schema takes `fence`: null, or 1 to 100 non-empty patterns,
    each without a leading `/`, a `\` or a `..` segment; a fence of
    only excluding patterns is refused. A test covers each refusal.
-2. The matcher implements the syntax above, case-sensitive, under the
-   inside-the-fence rule. A table-driven test covers `*`, `?`, `**`, a
-   trailing `/`, a plain path and an excluding pattern, each with a
-   path inside and a path outside.
+2. The matcher is `picomatch`, configured and called as [the
+   specification](../specs/p6-n005-fence-on-a-node.md)'s amendment A2
+   fixes it (D413), under the inside-the-fence rule, with the
+   table-driven test that amendment names. A2 replaces this
+   criterion's earlier text, which had the matcher written in the
+   service.
 3. `task_close` on a `specify` step takes `fence` and applies it at
    status `closed`; a test shows the node's record carrying the list.
 4. `node_add` takes `fence`, and `node_update` sets or clears it,
@@ -241,9 +246,13 @@ Read at this node's own check node, after both children.
    `orchestration/orchestrator.json`, and no node of this project is
    held for want of a fence.
 
-## Asks
+## Asks, answered
 
-1. **The matcher.** Matching a path against a pattern needs either a
+Both were answered by the owner on 2026-12-03, after this plan
+closed. [The specification](../specs/p6-n005-fence-on-a-node.md)
+carries both: The matcher, and the amendments A1, A2 and B9.
+
+1. **The matcher.** Answered: D413, add `picomatch`. Matching a path against a pattern needs either a
    matcher written in the service, about thirty lines with the test
    of criterion 2, or a dependency new to the service
    (`picomatch`, `minimatch`). A new dependency is the owner's.
@@ -251,7 +260,8 @@ Read at this node's own check node, after both children.
    `minimatch`; use Node's experimental `path.matchesGlob`. Default:
    write the matcher in the service, so the syntax is this project's
    and no dependency is added.
-2. **The term `fenceRequired`.** Ratify the project setting named
+2. **The term `fenceRequired`.** Answered: D414, ratify it with this
+   document's wording and a vocabulary row. Ratify the project setting named
    above, or strike it and let each project's fences rest on the
    planner's discipline alone. Options: ratify it, with this
    document's wording and a vocabulary row; strike it, and drop
@@ -262,8 +272,8 @@ Read at this node's own check node, after both children.
 ## Terms introduced
 
 - **`fenceRequired`**: the project setting, false by default, that
-  refuses to leave a node `specified` without a fence. Ask 2 asks for
-  its ratification or its striking.
+  refuses to leave a node `specified` without a fence. Ratified by
+  D414, with this document's wording and a vocabulary row.
 
 No other term is new: **fence** has its vocabulary row, ratified by
 the owner on 2026-12-03.
