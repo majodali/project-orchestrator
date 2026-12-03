@@ -65,7 +65,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N048 [executing] A project select at the top of the view
   - P5-N049 [executing] Node titles that read as the plan
   - P5-N050 [identified] The view redesigned for comprehension, attention, progress and reach
-  - P5-N051 [specified] An open decision in the node panel, with its context or a call to the assistant
+  - P5-N051 [executing] An open decision in the node panel, with its context or a call to the assistant
   - P5-N052 [specified] A highlights panel with the latest account of progress
 - P3-N001 [broken-down] Project comprehension and continuous implementation — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
   - P3-N003 [broken-down] Common risk catalogue — plan: plans/p3-n003-common-risk-catalogue.md · spec: specs/p3-n003-common-risk-catalogue.md
