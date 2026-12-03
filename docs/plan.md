@@ -15,12 +15,12 @@ Gated nodes:
 - This project's nodes in the outcome-and-edge form (P3-N008): owner review of the plan
 - View that updates itself and leads with what matters (P2-N028): T668: Scope changed during T668: the node's title, outcome, parent, repository, dependencies or documents differ from its base commit. Given status closed: Amended P2-N028's outcome via node_update to D455's three clauses. Amended docs/plans/view-that-leads-and-updates.md (D456) to what stands: the four lists superseded by per-node statuses (P5-N019), P2-N039 to P2-N042 removed and accounted for. Built nothing.
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
-- A preview a verification can rely on for its own pull request (P2-N121): start needs the owner's approval
 
 ## Ready, starting automatically when the loop runs
 
 - Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools] [specified]
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [verifying]
+- A preview a verification can rely on for its own pull request (P2-N121) [identified]
 
 ## In flight
 
