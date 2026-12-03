@@ -24685,9 +24685,11 @@
         "carry the question upstream as an Article 8 matter, batched behind P3-N012 (D214, one batch in flight), and hold P6-N003 until it is answered"
       ],
       "default": "declare the reading that the clause governs the content of a human PR review where one happens, with the reviewer's verify following the traceability links of each changed document against the branch's rendered tree",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T560 at close.",
+      "chosen": "declare the reading that the clause governs the content of a human PR review where one happens, with the reviewer's verify following the traceability links of each changed document against the branch's rendered tree",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 all as recommended",
       "standing": false,
       "source": null
     },
