@@ -22010,6 +22010,27 @@
       "summary": "Rework T659: resolve PR #129 merge conflicts in src/stateTools.ts, src/view/routes.ts, test/support/view.ts; fix the safety poll so it is the service's own single poll (D265) rather than per-tab, keeping the flat 120 requests/hour claim true; and fix test/viewSource.test.ts so it does not narrow V6/V17 beyond what the plan names.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T679",
+      "node": "P5-N055",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mr8Jv4dWj2hCfnHe6m",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T21:53:00Z",
+      "closed": null,
+      "base": "afe9c317236a39687be9aaf07f0d0a9ce0e38c88",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N051 (open decision in the node panel, with its context or a call to the assistant) against its criteria at PR #118's head, third round after T605 and T660 both failed on mergeability.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
