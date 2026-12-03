@@ -16,12 +16,22 @@ import {
 } from "../plugin/scripts/lib/vendor-cost-hook.ts";
 
 /**
- * The drift logic behind `vendor_cost_hook.ts --check` (P2-N158): the
- * same check this repository's own pull-request checks run against a
- * read-only checkout of majodali/project-orchestrator-service.
+ * The drift logic behind `vendor_cost_hook.ts --check` (P2-N158,
+ * widened to a second consumer at P2-N180): the same check this
+ * repository's own pull-request checks run against a read-only
+ * checkout of majodali/project-orchestrator-service and of
+ * majodali/methodology-tools.
  */
 
-const REPO = "majodali/project-orchestrator";
+const SOURCE_REPO = "majodali/project-orchestrator";
+const SERVICE_REPO = "majodali/project-orchestrator-service";
+const MTOOL_REPO = "majodali/methodology-tools";
+
+function filesFor(repository: string): readonly string[] {
+  const files = VENDORED_FILES[repository];
+  if (!files) throw new Error(`no VENDORED_FILES entry for ${repository}`);
+  return files;
+}
 const SOURCE_ROOT = path.resolve(fileURLToPath(import.meta.url), "..", "..");
 const SCRIPT = path.join(
   SOURCE_ROOT,
@@ -44,24 +54,27 @@ afterEach(() => {
 describe("expectedFiles / currentFiles / driftNames", () => {
   it("reports no drift when the target carries exactly the vendored copy", () => {
     const target = tempDir();
-    const expected = expectedFiles(SOURCE_ROOT, REPO);
+    const files = filesFor(SERVICE_REPO);
+    const expected = expectedFiles(SOURCE_ROOT, SOURCE_REPO, files);
     for (const [rel, text] of expected) {
       const dest = path.join(target, rel);
       mkdirSync(path.dirname(dest), { recursive: true });
       writeFileSync(dest, text);
     }
-    expect(driftNames(expected, currentFiles(target))).toEqual([]);
+    expect(driftNames(expected, currentFiles(target, files))).toEqual([]);
   });
 
   it("names the file a missing or differing target drifts on", () => {
     const target = tempDir();
-    const expected = expectedFiles(SOURCE_ROOT, REPO);
-    expect(driftNames(expected, currentFiles(target))).toEqual(
-      [...VENDORED_FILES].sort(),
+    const files = filesFor(SERVICE_REPO);
+    const expected = expectedFiles(SOURCE_ROOT, SOURCE_REPO, files);
+    expect(driftNames(expected, currentFiles(target, files))).toEqual(
+      [...files].sort(),
     );
 
     // One file vendored correctly, the other edited by hand.
-    const [first, second] = VENDORED_FILES;
+    const first = files[0] ?? "";
+    const second = files[1] ?? "";
     const firstDest = path.join(target, first);
     mkdirSync(path.dirname(firstDest), { recursive: true });
     writeFileSync(firstDest, expected.get(first) ?? "");
@@ -69,15 +82,43 @@ describe("expectedFiles / currentFiles / driftNames", () => {
     mkdirSync(path.dirname(secondDest), { recursive: true });
     writeFileSync(secondDest, `${expected.get(second) ?? ""}\n// edited\n`);
 
-    expect(driftNames(expected, currentFiles(target))).toEqual([second]);
+    expect(driftNames(expected, currentFiles(target, files))).toEqual([second]);
+  });
+
+  it("vendors the methodology-tools list, which carries both role pages and both hooks", () => {
+    const target = tempDir();
+    const files = filesFor(MTOOL_REPO);
+    expect(files).toContain("plugin/scripts/task_cost_hook.ts");
+    expect(files).toContain("plugin/scripts/session_start.ts");
+    expect(files).toContain(".claude/agents/planner.md");
+    expect(files).toContain(".claude/agents/implementer.md");
+    expect(files).toContain(".claude/agents/reviewer.md");
+
+    const expected = expectedFiles(SOURCE_ROOT, SOURCE_REPO, files);
+    for (const [rel, text] of expected) {
+      const dest = path.join(target, rel);
+      mkdirSync(path.dirname(dest), { recursive: true });
+      writeFileSync(dest, text);
+    }
+    expect(driftNames(expected, currentFiles(target, files))).toEqual([]);
   });
 
   it("inserts the header after a shebang line, otherwise prepends it", () => {
-    expect(withHeader("#!/usr/bin/env node\nbody\n", "a.ts", REPO)).toBe(
-      `#!/usr/bin/env node\n// Generated from a.ts in ${REPO} by vendor_cost_hook.ts (RU-012) - do not edit here; edit the source and re-run.\nbody\n`,
+    expect(withHeader("#!/usr/bin/env node\nbody\n", "a.ts", SOURCE_REPO)).toBe(
+      `#!/usr/bin/env node\n// Generated from a.ts in ${SOURCE_REPO} by vendor_cost_hook.ts (RU-012) - do not edit here; edit the source and re-run.\nbody\n`,
     );
-    expect(withHeader("body\n", "a.ts", REPO)).toBe(
-      `// Generated from a.ts in ${REPO} by vendor_cost_hook.ts (RU-012) - do not edit here; edit the source and re-run.\nbody\n`,
+    expect(withHeader("body\n", "a.ts", SOURCE_REPO)).toBe(
+      `// Generated from a.ts in ${SOURCE_REPO} by vendor_cost_hook.ts (RU-012) - do not edit here; edit the source and re-run.\nbody\n`,
+    );
+  });
+
+  it("inserts a .md header as an HTML comment after the frontmatter, otherwise prepends it", () => {
+    const withFrontmatter = "---\nname: a\n---\nbody\n";
+    expect(withHeader(withFrontmatter, "a.md", SOURCE_REPO)).toBe(
+      `---\nname: a\n---\n<!-- Generated from a.md in ${SOURCE_REPO} by vendor_cost_hook.ts (RU-012) - do not edit here; edit the source and re-run. -->\nbody\n`,
+    );
+    expect(withHeader("body\n", "a.md", SOURCE_REPO)).toBe(
+      `<!-- Generated from a.md in ${SOURCE_REPO} by vendor_cost_hook.ts (RU-012) - do not edit here; edit the source and re-run. -->\nbody\n`,
     );
   });
 });
@@ -132,11 +173,16 @@ describe("readDriftException", () => {
 });
 
 describe("vendor_cost_hook.ts --check (CLI)", () => {
-  function run(targetRoot: string): { status: number; stdout: string } {
+  function run(
+    consumer: string,
+    targetRoot: string,
+  ): { status: number; stdout: string } {
     try {
-      const stdout = execFileSync("node", [SCRIPT, "--check", targetRoot], {
-        encoding: "utf8",
-      });
+      const stdout = execFileSync(
+        "node",
+        [SCRIPT, "--check", consumer, targetRoot],
+        { encoding: "utf8" },
+      );
       return { status: 0, stdout };
     } catch (err) {
       const e = err as { status: number; stdout: string };
@@ -144,23 +190,45 @@ describe("vendor_cost_hook.ts --check (CLI)", () => {
     }
   }
 
-  it("fails and names the files when a target has none of the vendored copy", () => {
+  it("names the files when a target has none of the vendored copy, and fails unless this repository's own exception file exempts it", () => {
+    // The CLI reads this repository's real
+    // plugin/scripts/vendor-drift-exception.json (the script resolves
+    // its own source root, which cannot be faked here): status 1
+    // ordinarily, or 0 while an exception is active (P2-N180 adds one
+    // for P2-N182, the node that lands methodology-tools' copy).
+    // Either way the drift report must name every file.
     const target = tempDir();
-    const result = run(target);
-    expect(result.status).toBe(1);
+    const result = run(SERVICE_REPO, target);
+    expect([0, 1]).toContain(result.status);
     expect(result.stdout).toContain("OUT OF SYNC");
-    for (const rel of VENDORED_FILES) expect(result.stdout).toContain(rel);
+    for (const rel of filesFor(SERVICE_REPO))
+      expect(result.stdout).toContain(rel);
   });
 
   it("passes when the target carries exactly the vendored copy", () => {
     const target = tempDir();
-    const expected = expectedFiles(SOURCE_ROOT, REPO);
+    const files = filesFor(SERVICE_REPO);
+    const expected = expectedFiles(SOURCE_ROOT, SOURCE_REPO, files);
     for (const [rel, text] of expected) {
       const dest = path.join(target, rel);
       mkdirSync(path.dirname(dest), { recursive: true });
       writeFileSync(dest, text);
     }
-    const result = run(target);
+    const result = run(SERVICE_REPO, target);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain("in sync");
+  });
+
+  it("passes for the methodology-tools list when the target carries exactly that copy", () => {
+    const target = tempDir();
+    const files = filesFor(MTOOL_REPO);
+    const expected = expectedFiles(SOURCE_ROOT, SOURCE_REPO, files);
+    for (const [rel, text] of expected) {
+      const dest = path.join(target, rel);
+      mkdirSync(path.dirname(dest), { recursive: true });
+      writeFileSync(dest, text);
+    }
+    const result = run(MTOOL_REPO, target);
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("in sync");
   });
@@ -177,5 +245,13 @@ describe("vendor_cost_hook.ts --check (CLI)", () => {
     })();
     expect(result.status).toBe(1);
     expect(result.stdout).toContain("usage");
+  });
+
+  it("fails with a message naming the unknown consumer when it is not a known repository", () => {
+    const target = tempDir();
+    const result = run("majodali/no-such-repo", target);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("unknown consumer repository");
+    expect(result.stdout).toContain("majodali/no-such-repo");
   });
 });

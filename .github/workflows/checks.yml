@@ -15,20 +15,22 @@ name: Checks
 # validity rule; the form checker stays runnable by hand over the
 # frozen documents.
 #
-# "Cost hook drift" (P2-N158, RU-012) catches this repository's cost
-# hook (plugin/scripts/task_cost_hook.ts,
-# plugin/scripts/lib/task-cost.ts — the source, owned here) moving
-# ahead of its vendored copy in majodali/project-orchestrator-service.
-# That repository is public, so the checkout is a plain, anonymous
-# clone of its main branch: no credential, no secret. A pull request
-# that changes the source on purpose is not blocked on a second,
-# simultaneous pull request there: plugin/scripts/vendor_cost_hook.ts
-# --check reads this repository's own
+# "Cost hook drift" (P2-N158, RU-012; widened to a second consumer at
+# P2-N180) catches this repository's vendored files (per consumer,
+# plugin/scripts/lib/vendor-cost-hook.ts's VENDORED_FILES — the
+# source, owned here) moving ahead of their vendored copy in a
+# consumer repository: majodali/project-orchestrator-service, and
+# majodali/methodology-tools. Both repositories are public, so each
+# checkout is a plain, anonymous clone of its main branch: no
+# credential, no secret. A pull request that changes the source on
+# purpose is not blocked on a second, simultaneous pull request in a
+# consumer repository: plugin/scripts/vendor_cost_hook.ts --check
+# reads this repository's own
 # plugin/scripts/vendor-drift-exception.json, and when that names the
 # node (in this project's own plan) that will carry the refresh, the
-# drift is reported but does not fail the job. Not a required check
-# yet (criterion 4): that is the owner's action, asked at this node's
-# close.
+# drift is reported but does not fail the job, for either consumer.
+# Not a required check yet (criterion 4): that is the owner's action,
+# asked at this node's close.
 
 "on":
   pull_request:
@@ -89,5 +91,10 @@ jobs:
       - name: Checkout the service repository's main (read-only, anonymous)
         run: |
           git clone --depth 1 https://github.com/majodali/project-orchestrator-service /tmp/project-orchestrator-service
-      - name: Cost hook drift (source side)
-        run: node plugin/scripts/vendor_cost_hook.ts --check /tmp/project-orchestrator-service
+      - name: Cost hook drift (project-orchestrator-service)
+        run: node plugin/scripts/vendor_cost_hook.ts --check majodali/project-orchestrator-service /tmp/project-orchestrator-service
+      - name: Checkout methodology-tools' main (read-only, anonymous)
+        run: |
+          git clone --depth 1 https://github.com/majodali/methodology-tools /tmp/methodology-tools
+      - name: Cost hook drift (methodology-tools)
+        run: node plugin/scripts/vendor_cost_hook.ts --check majodali/methodology-tools /tmp/methodology-tools
