@@ -182,7 +182,6 @@ Dependencies are in the state file, not in sibling order.
     - P2-N037 [done] Tree page that updates itself
     - P2-N038 [done] Four lists ahead of the tree
     - P2-N039 [specified] Session, duration and criteria on pages
-    - P2-N040 [specified] Feedback in place and the node panel
     - P2-N041 [specified] View trial with its measured delay
     - P2-N042 [specified] Session field adopted in this repository
   - P2-N029 [done] Rework cost measured against the reviews it replaces — plan: plans/p2-n029-rework-cost.md
