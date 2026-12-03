@@ -2111,7 +2111,10 @@
       "parent": "P5-N068",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T691: Criterion met, but the close is refused: PR #135 now conflicts with main (mergeable false, dirty) after #134 (P5-N064) merged during this verification. Rework: merge origin/main into t682-p5-n068-owners-queue, resolve src/view/treePage.ts and test/viewPages.test.ts, re-run the checks. No criterion failed; verification found nothing else."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -22330,7 +22333,7 @@
       "id": "T691",
       "node": "P5-N073",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsFH8mh1PSSDzyuh3f",
@@ -22339,11 +22342,11 @@
         "out": null
       },
       "opened": "2026-12-03T22:26:28Z",
-      "closed": null,
+      "closed": "2026-12-03T22:40:09Z",
       "base": "16f99785da1a1b921ebbfd929c57aedebb28bd08",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N068, The owner's queue in the empty panel, against its outcome and criteria in the P5-N050 specification.",
+      "summary": "Criterion met, but the close is refused: PR #135 now conflicts with main (mergeable false, dirty) after #134 (P5-N064) merged during this verification. Rework: merge origin/main into t682-p5-n068-owners-queue, resolve src/view/treePage.ts and test/viewPages.test.ts, re-run the checks. No criterion failed; verification found nothing else.",
       "notes": null,
       "taken": "service"
     },
