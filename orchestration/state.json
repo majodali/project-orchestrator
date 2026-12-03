@@ -516,7 +516,7 @@
       "kind": "work",
       "title": "The merge rule on a node",
       "outcome": "Every node carries a merge rule of two values with a project default; under owner approves the verification's pass leaves the node for the owner, whose accept or hand merge finishes it.",
-      "stage": "specified",
+      "stage": "broken-down",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -531,6 +531,46 @@
       },
       "done": null,
       "note": "Slot C4 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of gate 3, who merges (\"Agreed\").\n\nGate 3 of the owner's three. Allegro's project default is \"owner approves\"; the rule is on the node, not the task, because the service merges a node's pull requests together. Waits for P2-N057, the view over several projects, which gives Allegro's project a view to accept in: D404 chose to approve P2-N057's start and let this node wait for it. Changes docs/process/task-loop.md and the view as well as the service, so its plan step cuts one child per repository. Independent of P6-N005 and P6-N006 (RU-018). Criteria are written at this node's own plan step. Entered by the break down step, T559."
+    },
+    {
+      "id": "P6-N027",
+      "kind": "work",
+      "title": "The merge rule in the service and the view",
+      "outcome": "The service resolves a node's merge rule from the node and the project, defers the done move under owner approves, and finishes the node at the owner's accept, a noticed hand merge or the owner's instruction, recording which.",
+      "stage": "executing",
+      "parent": "P6-N008",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n008-merge-rule-on-a-node.md",
+        "spec": "docs/specs/p6-n008-merge-rule-on-a-node.md"
+      },
+      "done": null,
+      "note": "Child A of P6-N008, from its plan (docs/plans/p6-n008-merge-rule-on-a-node.md, The children) and its specification (docs/specs/p6-n008-merge-rule-on-a-node.md, Entered by the break down step). Entered specified by the break down step, T617, so it offers execute and needs no planning step of its own.\n\nIts criteria are the specification's fourteen, \"Criteria of child A (the service and the view)\", read against majodali/project-orchestrator-service at c4a143f. They superseded the plan's thirteen, which T617 replaced with a pointer, so the specification's list is the only one: its 2 splits out the settings read, 3 carries D433, 6 follows F2 and F3, 9 follows F4, 12 follows F5, and 13 is named separately. The shapes of the field, the setting, effectiveMergeRule, deferredCauses, what a pass does and its stop, the merge-rule-finished journal line, merge_rule_check and the claim's answer are in the specification's \"The shapes\". D433 settles who may set the field (any session may set owner-approves, the owner alone on-green), D440 who may clear it (the owner alone), D434 where the process page goes, and D441 that merge_rule_check is a tool the triager session calls on its hourly run, as watch_check_quiet is (D335).\n\nWrites majodali/project-orchestrator-service, in the project's permanently approved scope (RU-016). No dependency: independent of P6-N005 to P6-N007 and P6-N009 to P6-N011, touching neither the fence, the acceptance check, the tool points nor the review rules (RU-018), and composing with P6-N014 where both defer the same done move. Child B, P6-N028, waits on this node because it describes what this node enforces."
+    },
+    {
+      "id": "P6-N028",
+      "kind": "work",
+      "title": "The merge rule in the process pages",
+      "outcome": "This repository's process pages, role pages and vocabulary carry the merge rule: the field, its resolution, what a pass does under owner approves, and the three paths that finish the node.",
+      "stage": "specified",
+      "parent": "P6-N008",
+      "repository": null,
+      "after": [
+        "P6-N027"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n008-merge-rule-on-a-node.md",
+        "spec": "docs/specs/p6-n008-merge-rule-on-a-node.md"
+      },
+      "done": null,
+      "note": "Child B of P6-N008, from its plan (docs/plans/p6-n008-merge-rule-on-a-node.md, The children) and its specification (docs/specs/p6-n008-merge-rule-on-a-node.md, Entered by the break down step). Entered specified by the break down step, T617, so it offers execute and needs no planning step of its own.\n\nIts criteria are the eight of the plan, \"Criteria of child B (P6-N028)\", which T617 revised to carry the specification's amendments in place, so that list is read on its own: 1 names who may set each value and who may clear it (D433, D440), 2 is the new page docs/process/merging.md with a reader line and four sections (D434), 4 adds that a session may only raise the rule, 5 is the vocabulary row as its own requirement, 6 the checks, 7 that no page claims a behaviour child A did not build, and 8, added by T617, that the triager's description on docs/process/how-we-work.md and docs/process/task-loop.md names merge_rule_check as part of its hourly run (D441). The triager's stored prompt is not this child's: editing it is the owner's alone (D238), carried as the parked decision on P6-N008.\n\nWrites majodali/project-orchestrator, this repository, in the project's permanently approved scope (RU-016). Waits on P6-N027, child A, because it describes what child A enforces; no page may claim a behaviour child A did not build (criterion 7). Independent of P6-N005 to P6-N007 and P6-N009 to P6-N011 (RU-018)."
     },
     {
       "id": "P6-N009",
@@ -558,7 +598,7 @@
       "kind": "work",
       "title": "Parked decisions, the budget and the run",
       "outcome": "A parked decision stops no step and blocks only its node's merge, a budget on a parent stops further fires and opens one decision, and a run's end wakes the attached assistant.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -569,7 +609,7 @@
         "plan": "docs/plans/p6-n010-parked-decisions-and-runs.md",
         "spec": "docs/specs/p6-n010-parked-decisions-and-runs.md"
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": "Slot C6 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of rulings that park, the budget and the run (\"1 to 3 agreed; both terms ratified\").\n\nThree mechanisms: the parked decision as a second kind of decision, which stops no step and blocks only the node's merge, a decision the work cannot pass staying a gating one as today; the budget on a parent node, in pull requests, a date or both, which stops further fires under it and opens exactly one decision to the owner, open tasks finishing uncut, a budget in usage waiting for the measurement gap; and the run, whose end wakes the attached assistant through the mailbox (P5-N033) to write the four-part report, the parked decisions as its asks. Independent of P6-N005, P6-N006 and P6-N008 (RU-018). Changes docs/process/state-model.md and docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559."
     },
     {
@@ -693,7 +733,7 @@
       "kind": "check",
       "title": "Verification of Parked decisions, the budget and the run",
       "outcome": "P6-N010 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N010",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -704,7 +744,7 @@
         "plan": "docs/plans/p6-n010-parked-decisions-and-runs.md",
         "spec": "docs/specs/p6-n010-parked-decisions-and-runs.md"
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": null
     },
     {
@@ -782,7 +822,7 @@
       "kind": "work",
       "title": "This repository's pin moved past the parked decision",
       "outcome": "This repository's pinned service version knows a decision's parked field, so `npm run check` reports the state file as canonical and a render keeps the field.",
-      "stage": "executing",
+      "stage": "done",
       "parent": "P6-N001",
       "repository": null,
       "after": [],
@@ -793,8 +833,27 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": "Added at the owner's instruction, 2026-12-03 (D446, raised by the reviewer of P6-N010 and answered with its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository.\n\nWhy. package.json pins majodali/project-orchestrator-service at cdd03fa, which predates P6-N014's merge (c4a143f). The pinned CLI does not know a decision's parked field: `npm run check` adds the warning \"orchestration/state.json is not in the canonical format\", and `npm run render` would strip parked: true from the decisions that carry it.\n\nCriteria.\n1. The pin moves to a commit of majodali/project-orchestrator-service that is deployed at the time and is c4a143f or later; the pull request names it and how it was read as deployed (service_identity).\n2. `npm run check` reports no canonical-format warning for the state file, and `npm run render` leaves every parked field in place; the pull request shows both.\n3. docs/process/state-model.md names the parked field if it does not already, in at most three lines.\n4. `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is committed."
+    },
+    {
+      "id": "P6-N026",
+      "kind": "check",
+      "title": "Verification of This repository's pin moved past the parked decision",
+      "outcome": "P6-N025 is verified against its outcome.",
+      "stage": "done",
+      "parent": "P6-N025",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": "2026-12-03",
+      "note": null
     },
     {
       "id": "P5-N001",
@@ -1546,7 +1605,7 @@
     {
       "id": "P5-N011",
       "kind": "work",
-      "title": "The W-008 amendment proposal",
+      "title": "The report's surface-exemption proposal",
       "outcome": "A proposal is ready for the owner to carry that asks the methodology to let a report drop the parts the reader's own surface already shows, in the delivery form this project uses.",
       "stage": "done",
       "parent": "P5-N005",
@@ -1567,7 +1626,7 @@
     {
       "id": "P5-N014",
       "kind": "check",
-      "title": "Verification of The W-008 amendment proposal",
+      "title": "Verification of The report's surface-exemption proposal",
       "outcome": "P5-N011 is verified against its outcome.",
       "stage": "done",
       "parent": "P5-N011",
@@ -1744,7 +1803,7 @@
       "kind": "work",
       "title": "Node titles that read as the plan",
       "outcome": "A parent's list of child titles tells the owner, accurately and simply, what will deliver the parent; no title needs its note to be understood.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N001",
       "repository": null,
       "after": [],
@@ -1757,6 +1816,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-03 (\"add the nodes\"), from the items the owner gave that day, recorded verbatim on P5-N001's note (item 3). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository and one set of title changes through the service. The owner's words: \"Node names should make navigation and comprehension absolutely clear, in many cases they do not. A list of child node titles should give an accurate and simple understanding of what the plan is to deliver their parent node.\"\n\nCriteria.\n1. The planner's role page states a rule for a title in at most six lines: it names what the node delivers, in plain words the owner uses; it is understood beside its siblings without the note; it carries no identifier, no decision number and no internal label (the plan of P6-N001 called its children G1 and C1 to C8, which collided with the classification tier C2); a check node keeps the form \"Verification of <title>\". The plugin's copy is regenerated.\n2. Every node that is not done, and every parent with a child that is not done, is read against the rule. The pull request holds a table of each title changed, old and new, and names each title read and left.\n3. The changes are made with node_update under this node's task, titles only: no outcome, stage, note or order changes. A check node's title follows its parent's.\n4. Done nodes under done parents are not renamed.\n5. Before the changes are made, the table is put to the owner as one decision at the task's close, default to apply it; the changes follow the answer under a second task.\n6. `npm run check`, `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is edited by hand."
+    },
+    {
+      "id": "P5-N060",
+      "kind": "check",
+      "title": "Verification of Node titles that read as the plan",
+      "outcome": "P5-N049 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N049",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N050",
@@ -1899,7 +1977,7 @@
       "kind": "work",
       "title": "The role pages on a decision's summary and a task's showcase",
       "outcome": "A session raising a decision writes its short summary, and a session closing a task with something to show names its showcase, because its role page says so.",
-      "stage": "executing",
+      "stage": "done",
       "parent": "P5-N001",
       "repository": null,
       "after": [],
@@ -1910,8 +1988,27 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": "Added at the owner's instruction, 2026-12-03 (D443, raised by the implementer of P5-N051, whose criterion 6 is in this repository and outside a service session's reach; answered as the attached assistant recommended, a small node here). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository.\n\nCriteria.\n1. The planner's, implementer's and reviewer's pages under .claude/agents/ each say, in one sentence where they speak of raising a decision, that decision_open carries a summary of at most 200 characters: a plain sentence of what is asked, readable without the node's note.\n2. Once the showcase node (\"A node's showcase, opened from the node panel\") has merged, the same pages say in one sentence when a task names a showcase; if it has not merged when this node is worked, that sentence is left out and named at close.\n3. The plugin's copies are regenerated with `node plugin/scripts/sync_agents.ts`. docs/process/how-we-work.md and docs/process/task-loop.md stay inside their line and word bounds.\n4. `npm run check`, `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is touched."
+    },
+    {
+      "id": "P5-N059",
+      "kind": "check",
+      "title": "Verification of The role pages on a decision's summary and a task's showcase",
+      "outcome": "P5-N058 is verified against its outcome.",
+      "stage": "done",
+      "parent": "P5-N058",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": "2026-12-03",
+      "note": null
     },
     {
       "id": "P3-N001",
@@ -2232,7 +2329,7 @@
     {
       "id": "P3-N007",
       "kind": "work",
-      "title": "Project model type and K-003 amendment draft",
+      "title": "Project model type and progress-truth amendment draft",
       "outcome": "The Project model becomes a declared type of this repository, and the K-003 (the Backlog is the single source of progress truth) amendment exists as a reviewed proposal ready for the owner to carry.",
       "stage": "done",
       "parent": "P3-N002",
@@ -2957,20 +3054,20 @@
       "id": "P4-N059",
       "kind": "work",
       "title": "methodology-tools' Binding block at the pinned methodology version",
-      "outcome": "methodology-tools' CLAUDE.md Binding block names methodology v1.6.0, the version its docs/classification.md pins, and `mtool audit form` over methodology-tools reports no violation for it.",
-      "stage": "identified",
+      "outcome": "methodology-tools' CLAUDE.md Binding block names methodology v1.6.0, the version its docs/classification.md pins, in one pull request the owner merges, and `mtool audit form` over that change reports no violation.",
+      "stage": "planned",
       "parent": "P4-N027",
       "repository": null,
       "after": [],
       "hold": null,
-      "start": "approve",
+      "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": null,
         "spec": null
       },
       "done": null,
-      "note": "Raised by the reviewer of P4-N045 (T204) as D116, after D112 left the finding for a separate node. `mtool audit form` over majodali/methodology-tools reports one violation that predates the import: CLAUDE.md's Binding block names methodology v1.5.0 while docs/classification.md pins 1.6.0. Writes to majodali/methodology-tools (granted by D065 for P4-N027), where the owner merges, so it starts on approval. A session in this repository cannot push there, and a helper session in methodology-tools has needed the owner's go-ahead inside it (P4-N045, T194). Not yet established: whether the block is a cache the methodology says to refresh by a set procedure."
+      "note": "Raised by the reviewer of P4-N045 (T204) as D116, after D112 left the finding for a separate node. Child 6 of P4-N027, the pilot enlistment of methodology-tools (docs/plans/pilot-enlistment-methodology-tools.md); its merge follows that plan's O4.\n\nReleased to start by itself at the owner's instruction, 2026-12-03 (\"Apply D204 to any nodes that are ready and safe to start.\"). It needs no repository or grant new to the project, no credential or setting only the owner holds, and no spending. Write access to majodali/methodology-tools is D065's grant for P4-N027 (RU-016); the repository is not new to the project.\n\nThis node's plan needs no file (D137, standing): the criteria below are its plan. Planned by T620, 2026-12-03.\n\nMeasured, over methodology-tools at 3a6c276 and majodali/methodology at 4c7b1dd: `mtool audit form` reports exactly one violation, \"Article 4 (declaration accuracy); K-002 - Binding block says v1.5.0 but the Classification pins 1.6.0 [CLAUDE.md]\". Changing that one string to v1.6.0 and re-running the audit gives \"no findings\"; `mtool links check` is clean before and after (14 markdown files, 20 relative links). majodali/methodology's latest release is v1.6.0 (docs/releases.md), so the pin is current and no Article 8 version-lag warning is expected. The fix is one line of text.\n\nWhat this step establishes, the question the note left open: the Binding block is not a cache, and no procedure other than the migration PR refreshes it. The methodology marks one block of the Agent bootstrap as a cache, W-008's reporting block (\"do not edit here\"; \"amend it upstream, never here\"), and mtool checks that one for drift against the rule's own copy (`checkBootstrapCache`, `corpusW008Block`, methodology-tools src/audit.ts). The Binding block is a pointer the project writes (K-002, methodology docs/rules/knowledge.md), templated once from the corpus skeleton (skeletons/CLAUDE.md, `v<VERSION>`) and checked for accuracy against docs/classification.md by `checkBindingConsistency` in the same file. The one procedure that touches it is the migration PR (methodology docs/release-process.md, \"Adopted: per project, at its own pace\"), which moves the pin and adopts each changed rule: methodology-tools' migration to 1.6.0 (docs/classification.md, 2026-10-28) carried v1.6.0's one duty, the W-008 block, and left the Binding block's version string behind. `mtool classify` is no route - it never overwrites an existing CLAUDE.md (\"exists - classify never overwrites\", src/classify.ts). So the work is a correction of the project's own text, by hand.\n\nCriteria.\n1. methodology-tools' CLAUDE.md Binding block reads \"This project follows majodali/methodology v1.6.0 as declared in docs/classification.md\". Nothing else in that block, and no other line of the file, changes.\n2. No other file in methodology-tools changes: no hook, no .claude/settings.json, no .mcp.json, no write to its state file or journal (RU-017; adoption of the loop there is P2-N006).\n3. `mtool audit form --repo <methodology-tools> --corpus <majodali/methodology checkout>` over the change reports zero violations and no finding naming the Binding block. The command, the two commits it ran over, and its full output including the version-lag line are recorded in the pull request, whichever way they fall (RU-019).\n4. `mtool links check` over methodology-tools reports no dangling link.\n5. The change is one pull request in majodali/methodology-tools, opened by the execute task and never merged by it; the owner merges it (P4-N027's plan, O4; RU-009).\n6. The execute task closes with no pull request in this repository and names methodology-tools' pull request in its summary - the pattern P4-N045 and P4-N047 followed. No file in this repository changes.\n7. The close records how the session reached methodology-tools with write access, whichever way it fell. If push access cannot be had, the task closes `blocked` and delivers the change in RU-015's form in this repository instead - final normative text, the current upstream text quoted verbatim beside it, and a provenance line naming the version, the commit and the date - for the owner to carry.\n8. The verification runs criterion 3's command itself over the pull request's head: the merge is the owner's and comes after (RU-003, a node completes at the artifact)."
     },
     {
       "id": "P4-N031",
@@ -3360,7 +3457,7 @@
     {
       "id": "P4-N042",
       "kind": "work",
-      "title": "Pin migrated to the release with the K-003 amendment",
+      "title": "Pin migrated to the release that retires the Backlog-as-truth deviation",
       "outcome": "This repository pins the methodology release that carries the K-003 amendment, declares the state file as its planning/execution model, ends the K-003 deviation, and adopts or deviates from each other amendment in that release.",
       "stage": "identified",
       "parent": "P4-N001",
@@ -3963,14 +4060,14 @@
       "repository": "majodali/project-orchestrator-service",
       "after": [],
       "hold": null,
-      "start": "approve",
+      "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
       },
       "done": null,
-      "note": "Part C2 of P2-N025. Criteria 4 and 5 of docs/plans/p2-n025-service-state-store.md; docs/specs/p2-n025-held-state.md, \"C2 — a write check in the deploy\".\n\nscripts/smoke-test.sh gains check 5: task_open on a named node and step of the fixture project majodali/orchestrator-preview, then task_close with status `stale`, which advances nothing, so the fixture converges back but for the task record and two journal lines. The check names the node and step it expects and fails naming both when the fixture does not offer them (RU-013). It runs after checks 1 to 4 and before .github/workflows/deploy.yml's \"Promote — repoint live\", and needs the endpoint path /mcp/majodali/orchestrator-preview, which exists only once the fixture is in MCP_PROJECTS (src/projects.ts).\n\nOwner action O-N025-2 — add majodali/orchestrator-preview to the deployment's MCP_PROJECTS repository variable — is a setting only the owner holds, so the node starts on approval (D204).\n\nCriterion 5 is proven by two Deploy runs on main and a revert, D264's answer: one deliberate pull request that reddens a Deploy run with its revert behind it. The owner, 2026-12-01, on when: \"The quiet moment for D264 is now.\" Across all runs this repository's orchestration/state.json stays unchanged on main, because the write only ever addresses the fixture's endpoint path.\n\nWanted now with C1 (D245)."
+      "note": "Part C2 of P2-N025. Criteria 4 and 5 of docs/plans/p2-n025-service-state-store.md; docs/specs/p2-n025-held-state.md, \"C2 — a write check in the deploy\".\n\nscripts/smoke-test.sh gains check 5: task_open on a named node and step of the fixture project majodali/orchestrator-preview, then task_close with status `stale`, which advances nothing, so the fixture converges back but for the task record and two journal lines. The check names the node and step it expects and fails naming both when the fixture does not offer them (RU-013). It runs after checks 1 to 4 and before .github/workflows/deploy.yml's \"Promote — repoint live\", and needs the endpoint path /mcp/majodali/orchestrator-preview, which exists only once the fixture is in MCP_PROJECTS (src/projects.ts).\n\nOwner action O-N025-2 — add majodali/orchestrator-preview to the deployment's MCP_PROJECTS repository variable — is a setting only the owner holds, so the node starts on approval (D204).\n\nCriterion 5 is proven by two Deploy runs on main and a revert, D264's answer: one deliberate pull request that reddens a Deploy run with its revert behind it. The owner, 2026-12-01, on when: \"The quiet moment for D264 is now.\" Across all runs this repository's orchestration/state.json stays unchanged on main, because the write only ever addresses the fixture's endpoint path.\n\nWanted now with C1 (D245).\n\nReleased to start by itself at the owner's instruction, 2026-12-03 (\"Apply D204 to any nodes that are ready and safe to start.\"). It needs no repository or grant new to the project, no credential or setting only the owner holds, and no spending."
     },
     {
       "id": "P2-N135",
@@ -4314,7 +4411,7 @@
     {
       "id": "P2-N066",
       "kind": "check",
-      "title": "Verification of Repository set through node_update, and the README's settings corrected",
+      "title": "Verification of The repository field on node_update, and the README's settings table",
       "outcome": "P2-N065 is verified against its outcome.",
       "stage": "done",
       "parent": "P2-N065",
@@ -5079,50 +5176,6 @@
       },
       "done": null,
       "note": "Slice C of docs/plans/view-that-leads-and-updates.md: sections 6 and 7, criteria 12 to 15 and 18. Waits for P2-N038, whose \"Running\" row shows the session. Writes to majodali/project-orchestrator-service (RU-016); the owner merges there by hand and a merge deploys. May run beside the panel slice: it edits the schema, nodePage.ts and taskPage.ts. Links no plan document because it edits none here."
-    },
-    {
-      "id": "P2-N040",
-      "kind": "work",
-      "title": "Feedback in place and the node panel",
-      "outcome": "A submitted form shows its result on the page without a reload, the tab's title counts what needs the owner, and on a wide window a node opens in a panel beside the tree.",
-      "stage": "specified",
-      "parent": "P2-N028",
-      "repository": "majodali/project-orchestrator-service",
-      "after": [
-        "P2-N037",
-        "P2-N038"
-      ],
-      "hold": null,
-      "start": "approve",
-      "nextStep": "execute",
-      "docs": {
-        "plan": null,
-        "spec": null
-      },
-      "done": null,
-      "note": "Slice D of docs/plans/view-that-leads-and-updates.md: sections 4 and 5, criteria 5, 16 and 17. Waits for P2-N037, whose script it extends, and P2-N038, whose rows it counts and opens. Writes to majodali/project-orchestrator-service (RU-016); the owner merges there by hand and a merge deploys. May run beside the session slice: it edits the script and src/view/html.ts. Links no plan document because it edits none here."
-    },
-    {
-      "id": "P2-N041",
-      "kind": "work",
-      "title": "View trial with its measured delay",
-      "outcome": "A record in the service's runbook gives, for five plan changes on the deployed view, the time from commit to shown, and the number of GitHub reads one open tab causes in an hour.",
-      "stage": "specified",
-      "parent": "P2-N028",
-      "repository": "majodali/project-orchestrator-service",
-      "after": [
-        "P2-N039",
-        "P2-N040"
-      ],
-      "hold": null,
-      "start": "approve",
-      "nextStep": "execute",
-      "docs": {
-        "plan": null,
-        "spec": null
-      },
-      "done": null,
-      "note": "Slice E of docs/plans/view-that-leads-and-updates.md: criteria 19 and 20, each met by its record (RU-019). Needs the four slices before it merged and deployed. Writes docs/runbook.md in majodali/project-orchestrator-service (RU-016); the owner merges there by hand. D086 is decided again from this record. Links no plan document because it edits none here."
     },
     {
       "id": "P2-N042",
@@ -6409,19 +6462,19 @@
       "kind": "work",
       "title": "The service's reading of a preview through preview_read",
       "outcome": "The service reads a pull request's preview for a reviewer — /health, the commit it serves against the pull request's expected commit, and one named call — through preview_read and inside each verify claim's preview entry.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N116",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
       "hold": null,
-      "start": "approve",
+      "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n116-preview-read-by-service.md",
         "spec": "docs/specs/p2-n116-preview-read-by-service.md"
       },
       "done": null,
-      "note": "C1 of P2-N116, added by its break down step, T432. Criteria 1 to 13 of docs/specs/p2-n116-preview-read-by-service.md: the configuration pair on a PREVIEW_DEPLOYS item, the token read at run time (D298), a reading's fields, preview_read and its refusals, the named call (D297), the reading nested in each verify claim's preview entry carrying an endpoint, and the end-to-end record.\n\nStarts on the owner's approval (D204): O-n116-1 extends the PREVIEW_DEPLOYS repository variable, which only the owner sets, and the secret's name must fall under what criterion 2's statement covers (F4 of the specification)."
+      "note": "C1 of P2-N116, added by its break down step, T432. Criteria 1 to 13 of docs/specs/p2-n116-preview-read-by-service.md: the configuration pair on a PREVIEW_DEPLOYS item, the token read at run time (D298), a reading's fields, preview_read and its refusals, the named call (D297), the reading nested in each verify claim's preview entry carrying an endpoint, and the end-to-end record.\n\nStarts on the owner's approval (D204): O-n116-1 extends the PREVIEW_DEPLOYS repository variable, which only the owner sets, and the secret's name must fall under what criterion 2's statement covers (F4 of the specification).\n\nReleased to start by itself at the owner's instruction, 2026-12-03 (\"Apply D204 to any nodes that are ready and safe to start.\"). It needs no repository or grant new to the project, no credential or setting only the owner holds, and no spending."
     },
     {
       "id": "P2-N128",
@@ -19955,7 +20008,7 @@
       "id": "T614",
       "node": "P5-N058",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuuLusN16D6KNpwTxd",
@@ -19964,11 +20017,11 @@
         "out": null
       },
       "opened": "2026-12-03T19:19:10Z",
-      "closed": null,
+      "closed": "2026-12-03T19:26:04Z",
       "base": "bb4a508054c33354371f61d9dc0ecd4d31a6d0f3",
-      "ref": null,
-      "pr": null,
-      "summary": "Add decision_open summary-length sentence (and showcase sentence, if merged) to the role pages under .claude/agents/, regenerate plugin copies, keep how-we-work.md/task-loop.md within bounds.",
+      "ref": "eac6721905747eb50aa08eb3ba384a5eb9e25a1f",
+      "pr": "majodali/project-orchestrator#177",
+      "summary": "Added one sentence to each of the planner's, implementer's and reviewer's pages where they speak of raising a decision: decision_open carries a summary of at most 200 characters, readable without the node's note. Showcase sentence (criterion 2) left out: P5-N056 not merged yet. Plugin copies regenerated.",
       "notes": null,
       "taken": "service"
     },
@@ -19976,7 +20029,7 @@
       "id": "T615",
       "node": "P6-N025",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mt1fNNqawu5ZVkF3Tv",
@@ -19985,11 +20038,11 @@
         "out": null
       },
       "opened": "2026-12-03T19:19:27Z",
-      "closed": null,
+      "closed": "2026-12-03T19:27:18Z",
       "base": "abdb92cb0b7af757ee336f245693152a0bd000cd",
-      "ref": null,
-      "pr": null,
-      "summary": "Move the service CLI pin past c4a143f so npm run check reports no canonical-format warning and npm run render keeps decisions' parked field.",
+      "ref": "bc7d5255f52b033d7a3b7fa47fb7ca797487abb0",
+      "pr": "majodali/project-orchestrator#178",
+      "summary": "Pinned project-orchestrator-service to 659edbce08, the commit service_identity reports as live, confirmed a descendant of c4a143f. npm run check no longer warns on canonical format; npm run render leaves both parked decisions untouched. state-model.md already documents parked (lines 119-122). Tests, typecheck, lint, format all pass. PR #178, CI green.",
       "notes": null,
       "taken": "service"
     },
@@ -19997,7 +20050,7 @@
       "id": "T616",
       "node": "P5-N049",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mqprvj72Ymez3bpDTp",
@@ -20006,11 +20059,11 @@
         "out": null
       },
       "opened": "2026-12-03T19:21:33Z",
-      "closed": null,
+      "closed": "2026-12-03T19:26:23Z",
       "base": "257e3d1e5c9a619e95cc646a5ed9176b2300d45d",
-      "ref": null,
-      "pr": null,
-      "summary": "Apply the 6 title renames from PR #173's table, titles only, per D435's answer, via node_update under this task.",
+      "ref": "2ce5f6441ebba63e2e86b002d0aaa5a8265e1565",
+      "pr": "majodali/project-orchestrator#173",
+      "summary": "Applied D435's 6 title renames (P2-N065/066, P3-N007, P4-N042, P5-N011/014) via node_update under this task, titles only. PR #173 (unmerged, criteria 1-2, checks green) carries the rule and the table; node_update commits land directly on main per the service's model.",
       "notes": null,
       "taken": "service"
     },
@@ -20032,6 +20085,237 @@
       "ref": null,
       "pr": null,
       "summary": "Break down P6-N008 into its children, one per repository as the node's note asks, each with a title, an outcome and its criteria in the plan document.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T618",
+      "node": "P6-N023",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Msqp2rNXx3v63jLUsc",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:23:08Z",
+      "closed": "2026-12-03T19:31:57Z",
+      "base": "06557a95ee62cc37e4150640fffae57719a4080b",
+      "ref": null,
+      "pr": null,
+      "summary": "All four criteria of P6-N010 met on majodali/project-orchestrator-service#121 at b7e5d5f: children P6-N014, P6-N015 and P6-N018 done and merged; plan-state check 0 violations at c6b0b2f; 887 tests pass covering the seven behaviours; run_read answers no run, read as met per D445; scope clean. One ask.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T619",
+      "node": "P5-N051",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrFKaqvELJssskVQ7g",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:24:59Z",
+      "closed": null,
+      "base": "29dfed6c8fe045f47aa3ebcffe511fe452a4ff67",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: merge main into t594-p5-n051-decision-context to resolve the conflict in test/viewDeployWiring.test.ts (route-key regex) that #117 introduced, keeping the discuss route, then close PR #118.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T620",
+      "node": "P4-N059",
+      "step": "plan",
+      "status": "closed",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MunFGieuWUcQBKTJiR",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:26:44Z",
+      "closed": "2026-12-03T19:33:14Z",
+      "base": "f5910a3120c1fd3430d210ae39d87fe4d5e9d15e",
+      "ref": null,
+      "pr": null,
+      "summary": "Planned in the node's note (D137), no file changed, so no pull request. Established: the Binding block is a pointer, not a cache; only the migration PR refreshes it, and 2026-10-28's left the version string behind. Measured one violation, cleared by changing v1.5.0 to v1.6.0. Eight criteria.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T621",
+      "node": "P5-N059",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsGpfHSCBZsx32iomj",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:26:53Z",
+      "closed": "2026-12-03T19:31:31Z",
+      "base": "6fa05ad01abe49bc79a425827bc4035ca81247aa",
+      "ref": null,
+      "pr": null,
+      "summary": "P5-N058 verified at PR #177 head eac6721. All four criteria met: the sentence on decision_open's 200-character summary is in the planner's, implementer's and reviewer's pages where each raises a decision; criterion 2's showcase sentence correctly left out (P5-N056 still executing) and named at close; plugin copies in sync; check, test, typecheck, lint, format pass; no service-owned file touched.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T622",
+      "node": "P5-N060",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrPgNzAif9tBXf7FSm",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:27:08Z",
+      "closed": null,
+      "base": "95ad487ac620ec575b398a6c266c5b419a899d97",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N049 \"Node titles that read as the plan\" against its outcome and criteria: check each criterion itself against the pull requests at their heads, their checks and branches, and close with the verdict.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T623",
+      "node": "P6-N026",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrNnJnRQUG5itqMwof",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:28:09Z",
+      "closed": "2026-12-03T19:33:58Z",
+      "base": "457d59779220cdae27717a1a846cf91cbd6a2d27",
+      "ref": "bc7d5255f52b033d7a3b7fa47fb7ca797487abb0",
+      "pr": "majodali/project-orchestrator#178",
+      "summary": "P6-N025 verified. All four criteria met on PR #178 at bc7d525: pin is 659edbce, which service_identity reports live and which has c4a143f as an ancestor; check shows no canonical-format warning (the old pin does, same state file); render byte-identical, both parked fields kept; state-model.md already names parked; test, typecheck, lint, format pass; only package files changed.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T624",
+      "node": "P5-N050",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mu7Qv7WiAubYrZFYhi",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:29:12Z",
+      "closed": null,
+      "base": "c8e2b3319afe93d1aaa1744fcef9d029b9bd09ef",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify the approved view redesign to the depth the work needs: the nine-to-six status mapping, the DOM contract each browser check asserts, the seven children with their dependencies, and the criteria list.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T625",
+      "node": "P6-N027",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mtn5Ztvt53YjsihoqZ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:29:22Z",
+      "closed": null,
+      "base": "f5a83c49df1ef6588ffad4ad54b2f5941014db16",
+      "ref": null,
+      "pr": null,
+      "summary": null,
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T626",
+      "node": "P2-N127",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsbcGESNofNnMKvEH6",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:30:35Z",
+      "closed": null,
+      "base": "f0d821275ea5c8801174cc41f2f944f2df6101cf",
+      "ref": null,
+      "pr": null,
+      "summary": "Build preview_read, the token read from Secrets Manager, and a reading nested in the verify claim's preview[] entries (criteria 1-11, 13 of P2-N127).",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T627",
+      "node": "P6-N011",
+      "step": "plan",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtyFHqQZYzjK1v811d",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:32:52Z",
+      "closed": null,
+      "base": "cff852848540258c6e5b949f4c9b25859bd54c18",
+      "ref": null,
+      "pr": null,
+      "summary": "Plan step for P6-N011, What a run measures: deliver title, outcome, a plan document with a criteria list of at most 20 items, and one child per repository for the breakdown, per the node's note.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T628",
+      "node": "P4-N059",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Muv6JpRVonPqfoQxvs",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:34:09Z",
+      "closed": null,
+      "base": "be0c3ccbc74bf565c35f2725f637df2f31432d97",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P4-N059: turn the planned criteria for methodology-tools' CLAUDE.md Binding block version pin into an executable specification an implementer can follow without re-deriving the measurement.",
       "notes": null,
       "taken": "service"
     }
@@ -26630,9 +26914,11 @@
         "record it in docs/open-risks.md instead of the plan"
       ],
       "default": "open a small node in majodali/project-orchestrator-service, so a write that commits never answers an error",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T599 at close.",
+      "chosen": "open a small node in majodali/project-orchestrator-service, so a write that commits never answers an error",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer. The node is added the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D435, D436, D437, D438, D440, D441, D443, D445, D446 - approve all as recommended.",
       "standing": false,
       "source": null,
       "parked": true
@@ -26648,9 +26934,11 @@
         "redesign on points I will name"
       ],
       "default": "approve as shown",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T593 at close.",
+      "chosen": "approve as shown",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer. With one correction the owner accepted with the recommendation: the row beside a decision's summary carries \"Context\" and \"Ask the assistant\" and no \"Answer\", since P5-N051's criterion 2 shows the answer buttons only after the context. Recorded on P5-N050's note.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D435, D436, D437, D438, D440, D441, D443, D445, D446 - approve all as recommended.",
       "standing": false,
       "source": null
     },
@@ -26751,9 +27039,11 @@
         "Leave it for now; the owner will raise it later."
       ],
       "default": "Fire or dispatch an implementer session in majodali/project-orchestrator for it.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T594 at close.",
+      "chosen": "Fire or dispatch an implementer session in majodali/project-orchestrator for it.",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer. Done as a small node in majodali/project-orchestrator, added the same day, which that repository's implementer is fired for.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D435, D436, D437, D438, D440, D441, D443, D445, D446 - approve all as recommended.",
       "standing": false,
       "source": null
     },
@@ -26827,6 +27117,22 @@
       "rationale": "Closed by the attached assistant under D423 (standing), closure 9 of the trial of twenty. Its recommendation is the default. The criterion does not ask for the assertion, and the next change to that test file corrects it. A later decision or merge can undo it; it adds no term, rule, dependency or setting and changes no test condition.",
       "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
       "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D448",
+      "node": "P6-N010",
+      "question": "D447 defers the stale no-decision assertion in test/budgetRun.test.ts to \"the next pull request that touches test/budgetRun.test.ts\". Merging #121 completes P6-N010, so no planned pull request now carries that fix. Track it?",
+      "options": [
+        "Leave it to D447 as written: the next service pull request that touches the file carries it, whenever one comes.",
+        "Add a node under P6-N001 for the one-line test fix.",
+        "Fold it into P6-N018's or another open service node's next pull request."
+      ],
+      "default": "Leave it to D447 as written: the next service pull request that touches the file carries it, whenever one comes.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T618 at close.",
       "standing": false,
       "source": null
     }

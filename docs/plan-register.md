@@ -31,16 +31,18 @@ Dependencies are in the state file, not in sibling order.
     - P6-N021 [specified] The fence in the process pages — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-on-a-node.md
   - P6-N006 [identified] The acceptance check on a node
   - P6-N007 [identified] The tool points on a node
-  - P6-N008 [specified] The merge rule on a node — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
+  - P6-N008 [broken-down] The merge rule on a node — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
+    - P6-N027 [executing] The merge rule in the service and the view — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
+    - P6-N028 [specified] The merge rule in the process pages — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
   - P6-N009 [identified] The review rules
-  - P6-N010 [verifying] Parked decisions, the budget and the run — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
+  - P6-N010 [done] Parked decisions, the budget and the run — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
     - P6-N014 [done] The parked decision, the budget and the run in the service — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
     - P6-N015 [done] The parked decision, the budget and the run in the process pages — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
     - P6-N018 [done] A budget's stop that holds while its decision is open
   - P6-N011 [identified] What a run measures
   - P6-N012 [identified] Allegro's first budgeted run
   - P6-N013 [identified] Allegro's migration to the orchestrator's model
-  - P6-N025 [executing] This repository's pin moved past the parked decision
+  - P6-N025 [done] This repository's pin moved past the parked decision
 - P5-N001 [broken-down] The view and the owner's experience
   - P5-N002 [done] A responsive view: changes shown within seconds and actions acknowledged at once
   - P5-N003 [broken-down] Analysis of the view's layout, comprehensibility and workflows — plan: plans/p5-n003-view-faults.md · spec: specs/p5-n003-view-target-form.md
@@ -62,19 +64,19 @@ Dependencies are in the state file, not in sibling order.
     - P5-N008 [done] The answerer and the owner's words on a decision — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N009 [done] The three ways a task is taken — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N010 [done] The way a task was taken on its record — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
-    - P5-N011 [done] The W-008 amendment proposal — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
+    - P5-N011 [done] The report's surface-exemption proposal — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N033 [broken-down] Watches for the attached assistant and a triager for general events — plan: plans/p5-n033-watches-and-triager.md · spec: specs/p5-n033-watches-and-triager.md
       - P5-N043 [done] The watch a session sets and the mailbox it wakes — plan: plans/p5-n033-watches-and-triager.md · spec: specs/p5-n033-watches-and-triager.md
       - P5-N044 [done] The triager that sorts the general events — plan: plans/p5-n033-watches-and-triager.md · spec: specs/p5-n033-watches-and-triager.md
       - P5-N047 [specified] The triager's first 24 hours measured
   - P5-N048 [done] A project select at the top of the view
-  - P5-N049 [executing] Node titles that read as the plan
+  - P5-N049 [verifying] Node titles that read as the plan
   - P5-N050 [planned] The view redesigned for comprehension, attention, progress and reach — plan: plans/p5-n050-view-redesign.md
   - P5-N051 [verifying] An open decision in the node panel, with its context or a call to the assistant
   - P5-N052 [verifying] A highlights panel with the latest account of progress
   - P5-N056 [executing] A node's showcase, opened from the node panel
   - P5-N057 [executing] A node's work shown as iterations, the latest first
-  - P5-N058 [executing] The role pages on a decision's summary and a task's showcase
+  - P5-N058 [done] The role pages on a decision's summary and a task's showcase
 - P3-N001 [broken-down] Project comprehension and continuous implementation — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
   - P3-N003 [broken-down] Common risk catalogue — plan: plans/p3-n003-common-risk-catalogue.md · spec: specs/p3-n003-common-risk-catalogue.md
     - P3-N010 [done] First risk class end to end — plan: archive/plans/p3-n010-one-class-end-to-end.md · spec: specs/p3-n003-common-risk-catalogue.md
@@ -89,7 +91,7 @@ Dependencies are in the state file, not in sibling order.
     - P3-N024 [done] Checker extension-point proposal ready to carry — plan: plans/p3-n015-sequence-demonstration.md
   - P3-N002 [broken-down] Comprehension model — plan: plans/p3-n002-comprehension-model.md · spec: specs/p3-n002-comprehension-model.md
     - P3-N006 [done] Thin end-to-end slice of the model — plan: archive/plans/p3-n006-thin-end-to-end-slice.md · spec: specs/p3-n002-comprehension-model.md
-    - P3-N007 [done] Project model type and K-003 amendment draft — plan: archive/plans/p3-n007-type-declared-amendment-drafted.md · spec: specs/p3-n002-comprehension-model.md
+    - P3-N007 [done] Project model type and progress-truth amendment draft — plan: archive/plans/p3-n007-type-declared-amendment-drafted.md · spec: specs/p3-n002-comprehension-model.md
     - P3-N008 [planned] [gated: owner review of the plan] This project's nodes in the outcome-and-edge form — plan: plans/p3-n008-instance-over-this-repository.md · spec: specs/p3-n025-outcomes-and-dependencies.md
   - P3-N025 [broken-down] Re-plan of the comprehension line around outcomes and dependencies — plan: plans/p3-n025-outcomes-and-dependencies.md · spec: specs/p3-n025-outcomes-and-dependencies.md
     - P3-N026 [done] The outcome-and-edge form on one subtree — spec: specs/p3-n025-outcomes-and-dependencies.md
@@ -114,7 +116,7 @@ Dependencies are in the state file, not in sibling order.
       - P4-N049 [done] State directory created by the importer
       - P4-N045 [done] methodology-tools' plan as a state file
       - P4-N047 [done] The pilot's first task through its own instance
-      - P4-N059 [identified] methodology-tools' Binding block at the pinned methodology version
+      - P4-N059 [planned] methodology-tools' Binding block at the pinned methodology version
     - P4-N031 [done] Document paths changed through the service — plan: plans/rebuild.md
     - P4-N032 [done] Linked plans and specs archived — plan: plans/rebuild.md
   - P4-N010 [done] Task cost capture — plan: plans/rebuild.md
@@ -125,7 +127,7 @@ Dependencies are in the state file, not in sibling order.
   - P4-N020 [done] Session start summary and the offer to act — plan: plans/rebuild.md
   - P4-N034 [done] Delegated tasks claimed without asking — plan: plans/rebuild.md
   - P4-N038 [done] One branch for each pull request — plan: plans/rebuild.md
-  - P4-N042 [identified] [blocked: Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.] Pin migrated to the release with the K-003 amendment
+  - P4-N042 [identified] [blocked: Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.] Pin migrated to the release that retires the Backlog-as-truth deviation
   - P4-N050 [done] Plan rendering that survives a decision on a hidden check node — plan: plans/rebuild.md
   - P4-N051 [done] README enlistment item matching the conditional hook rule
   - P4-N054 [done] State file kept in canonical form by every service write
@@ -182,8 +184,6 @@ Dependencies are in the state file, not in sibling order.
     - P2-N037 [done] Tree page that updates itself
     - P2-N038 [done] Four lists ahead of the tree
     - P2-N039 [specified] Session, duration and criteria on pages
-    - P2-N040 [specified] Feedback in place and the node panel
-    - P2-N041 [specified] View trial with its measured delay
     - P2-N042 [specified] Session field adopted in this repository
   - P2-N029 [done] Rework cost measured against the reviews it replaces — plan: plans/p2-n029-rework-cost.md
   - P2-N051 [planned] [gated: Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes] Scratch project that compares review regimes — plan: plans/p2-n051-review-regimes.md
@@ -219,7 +219,7 @@ Dependencies are in the state file, not in sibling order.
   - P2-N095 [done] Runbook's preview section brought level with the runs
   - P2-N115 [done] Format check in the service repository's pull-request checks
   - P2-N116 [broken-down] What a reviewer needs from the preview, answered by the service — plan: plans/p2-n116-preview-read-by-service.md · spec: specs/p2-n116-preview-read-by-service.md
-    - P2-N127 [specified] The service's reading of a preview through preview_read — plan: plans/p2-n116-preview-read-by-service.md · spec: specs/p2-n116-preview-read-by-service.md
+    - P2-N127 [executing] The service's reading of a preview through preview_read — plan: plans/p2-n116-preview-read-by-service.md · spec: specs/p2-n116-preview-read-by-service.md
     - P2-N128 [specified] The reviewer's page and the process pages on a reading — plan: plans/p2-n116-preview-read-by-service.md · spec: specs/p2-n116-preview-read-by-service.md
   - P2-N129 [done] Replacement of a closed decision
   - P2-N146 [done] A superseded pull request left out of a node's merge

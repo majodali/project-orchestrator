@@ -116,8 +116,10 @@ identifier.
   once the owner answers.
 - A question for the owner that does not change the verdict goes in
   `asks` on the `closed` close, with a default.
-- Every ask's default says what you will do if nobody answers; an
-  answer outside the options is expected and is recorded verbatim,
+- Every ask's default says what you will do if nobody answers.
+  `decision_open` carries a summary of at most 200 characters, a
+  plain sentence of what is asked, readable without the node's note.
+  An answer outside the options is expected and is recorded verbatim,
   as `ownerInstruction`, not picked from the options as written. An
   ask may carry `parked: true` only on a `closed` close, never on
   `needs-judgment` or on a `done` node (docs/process/runs.md).
