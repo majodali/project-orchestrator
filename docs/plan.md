@@ -35,7 +35,6 @@ Gated nodes:
 
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [specified]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [planned]
-- The view redesigned for comprehension, attention, progress and reach (P5-N050) [identified]
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -44,6 +43,7 @@ Gated nodes:
 - The parked decision, the budget and the run in the process pages (P6-N015) [verifying] — T590
 - A project select at the top of the view (P5-N048) [majodali/project-orchestrator-service] [executing] — T591
 - Node titles that read as the plan (P5-N049) [executing] — T592
+- The view redesigned for comprehension, attention, progress and reach (P5-N050) [identified] — T593
 
 ## In progress, children carry the work
 
