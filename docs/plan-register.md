@@ -237,4 +237,4 @@ Dependencies are in the state file, not in sibling order.
   - P2-N166 [done] The two process pages rewrapped inside their bounds
   - P2-N171 [verifying] A write that commits never answers an error
   - P2-N175 [specified] The role pages on resending a write and on a task's showcase
-  - P2-N176 [specified] A write that waits its turn when the plan is busy
+  - P2-N176 [executing] A write that waits its turn when the plan is busy
