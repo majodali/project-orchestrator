@@ -1,5 +1,12 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  renameSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -190,19 +197,71 @@ describe("vendor_cost_hook.ts --check (CLI)", () => {
     }
   }
 
-  it("names the files when a target has none of the vendored copy, and fails unless this repository's own exception file exempts it", () => {
+  it("names the files when a target has none of the vendored copy, exempted while this repository's own exception file names a node", () => {
     // The CLI reads this repository's real
     // plugin/scripts/vendor-drift-exception.json (the script resolves
-    // its own source root, which cannot be faked here): status 1
-    // ordinarily, or 0 while an exception is active (P2-N180 adds one
-    // for P2-N182, the node that lands methodology-tools' copy).
-    // Either way the drift report must name every file.
+    // its own source root, which cannot be faked here). Check which
+    // state actually holds and assert the one status and message it
+    // implies — never both, which would let either branch regress
+    // unnoticed. The next test below exercises both branches
+    // directly, regardless of this file's state.
     const target = tempDir();
     const result = run(SERVICE_REPO, target);
-    expect([0, 1]).toContain(result.status);
+    const exception = readDriftException(SOURCE_ROOT);
     expect(result.stdout).toContain("OUT OF SYNC");
     for (const rel of filesFor(SERVICE_REPO))
       expect(result.stdout).toContain(rel);
+    if (exception) {
+      expect(result.status).toBe(0);
+      expect(result.stdout).toContain(`exempt: ${exception.node}`);
+    } else {
+      expect(result.status).toBe(1);
+    }
+  });
+
+  it("fails on a deliberate difference when no exception is active, and passes once restored (criterion 7)", () => {
+    // Demonstrates the drift check's fail/pass shape directly, not by
+    // narrating a one-off manual run in the pull request: temporarily
+    // moves this repository's own exception file aside (restored in
+    // `finally`, even on assertion failure) so the CLI's hard-coded
+    // source root reads no exception, whatever this file currently
+    // holds on main.
+    const exceptionPath = path.join(SOURCE_ROOT, DRIFT_EXCEPTION_FILE);
+    const backupPath = `${exceptionPath}.vendor-cost-hook-test-backup`;
+    const hadException = existsSync(exceptionPath);
+    if (hadException) renameSync(exceptionPath, backupPath);
+    try {
+      expect(readDriftException(SOURCE_ROOT)).toBeNull();
+
+      const target = tempDir();
+      const files = filesFor(SERVICE_REPO);
+      const expected = expectedFiles(SOURCE_ROOT, SOURCE_REPO, files);
+      for (const [rel, text] of expected) {
+        const dest = path.join(target, rel);
+        mkdirSync(path.dirname(dest), { recursive: true });
+        writeFileSync(dest, text);
+      }
+      const first = files[0] ?? "";
+
+      // Deliberate difference: edit one vendored file by hand.
+      writeFileSync(
+        path.join(target, first),
+        `${expected.get(first)}\n// drift\n`,
+      );
+      const failing = run(SERVICE_REPO, target);
+      expect(failing.status).toBe(1);
+      expect(failing.stdout).toContain("OUT OF SYNC");
+      expect(failing.stdout).toContain(first);
+      expect(failing.stdout).not.toContain("exempt");
+
+      // Restored: passes again.
+      writeFileSync(path.join(target, first), expected.get(first) ?? "");
+      const passing = run(SERVICE_REPO, target);
+      expect(passing.status).toBe(0);
+      expect(passing.stdout).toContain("in sync");
+    } finally {
+      if (hadException) renameSync(backupPath, exceptionPath);
+    }
   });
 
   it("passes when the target carries exactly the vendored copy", () => {
