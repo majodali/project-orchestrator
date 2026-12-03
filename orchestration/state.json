@@ -1980,6 +1980,27 @@
       "note": "Child C3 of P5-N050, the answer to the owner's words that a parent's row should convey progress toward the parent's outcome. Criteria: the three items under C3 in docs/specs/p5-n050-view-redesign.md, The children; the shape is that document's section The children's bar. The bar counts a node's descendants, not its children, because a parent whose one child is itself the parent of thirty says nothing; countBelow in src/view/treePage.ts already sums a subtree. It renders folded or open, so a folded parent still answers the question; its accessible name is the counts in words; no descendants, no bar.\n\nWaits for P5-N063 (the one-line row it sits in) and P5-N064 (it uses the six colours in their fixed order). Work in majodali/project-orchestrator-service, src/view/; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031).\n\nIt rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy)."
     },
     {
+      "id": "P5-N066",
+      "kind": "work",
+      "title": "The progress and velocity strip",
+      "outcome": "The first screen carries the project's done count against its total and by plan line, the nodes and tasks finished lately, and a chart of nodes done per day over the last 14 days.",
+      "stage": "specified",
+      "parent": "P5-N050",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P5-N063"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n050-view-redesign.md",
+        "spec": "docs/specs/p5-n050-view-redesign.md"
+      },
+      "done": null,
+      "note": "Child C4 of P5-N050, band 2's left and middle. Criteria: the three items under C4 in docs/specs/p5-n050-view-redesign.md, The children. Every figure is computed from the state the view already holds, by that document's table Where each figure comes from, and adds none of the six calls the target form names (docs/specs/p5-n003-view-target-form.md). Nodes done before the service recorded dates carry no done date: the velocity figures count only nodes with one, and the strip says so. C4.2 is a measurement criterion, met by the figures being shown and correct whichever way they fall (RU-019).\n\nBand 2's right-hand two lines are P5-N052's highlights panel, not this child's: a given that has not merged leaves its place empty (D439).\n\nWaits for P5-N063, which builds the three bands this strip sits in. Work in majodali/project-orchestrator-service, src/view/; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031).\n\nIt rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy)."
+    },
+    {
       "id": "P5-N051",
       "kind": "work",
       "title": "An open decision in the node panel, with its context or a call to the assistant",

@@ -77,6 +77,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N063 [executing] The landing page that fits one screen — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N064 [specified] Six statuses, each a colour and a glyph — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N065 [specified] A parent row that shows its children's progress — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
+    - P5-N066 [specified] The progress and velocity strip — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
   - P5-N051 [verifying] An open decision in the node panel, with its context or a call to the assistant
   - P5-N052 [verifying] A highlights panel with the latest account of progress
   - P5-N056 [verifying] A node's showcase, opened from the node panel
