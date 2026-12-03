@@ -117,9 +117,9 @@ below, each `specified`, `nextStep` `execute`, `start` `auto`, and
 
 | Slot | Title | `after` | `repository` | `docs.spec` |
 | --- | --- | --- | --- | --- |
-| A1 | The fence registry and its narrowing rule | — | majodali/project-orchestrator-service | `p6-n005-fence-in-the-service.md` |
-| A2 | A node's fence and the execute close's refusals | A1 | majodali/project-orchestrator-service | `p6-n005-fence-in-the-service.md` |
-| B | The fence in the process pages | A2 | null | this document |
+| A1, P6-N019 | The fence registry and its narrowing rule | — | majodali/project-orchestrator-service | `p6-n005-fence-in-the-service.md` |
+| A2, P6-N020 | A node's fence and the execute close's refusals | A1 | majodali/project-orchestrator-service | `p6-n005-fence-in-the-service.md` |
+| B, P6-N021 | The fence in the process pages | A2 | null | this document |
 
 - **A1**: The state file carries named fences, each a root fence the
   owner approved or one derived from another and narrower by
@@ -220,11 +220,16 @@ Read at this node's own check node, after all three children.
 10. No page of this repository says a session may widen its own
     fence.
 
-## Asks
+## Asks, answered
 
-1. **What a fence's role names do.** D421 says a fence "may be given
-   role names, and can only be used in nodes with those roles". A
-   node has no role; a task does. Options: a fence binds the close of
+All four were answered on 2026-12-03, after this document closed:
+D427, D428, D429 and D430, each taking the ask's default. The
+children's notes carry what each answer binds.
+
+1. **What a fence's role names do.** Answered: D427, the first
+   option. D421 says a fence "may be given role names, and can only
+   be used in nodes with those roles". A node has no role; a task
+   does. Options: a fence binds the close of
    a task whose role is in its roles, and a node may not name a fence
    whose roles omit `implementer`, only the execute close being
    checked today (criterion 6 of child A2); the roles name instead
@@ -232,7 +237,8 @@ Read at this node's own check node, after all three children.
    enforce nothing until a second role's close is checked, dropping
    that criterion. Default: the first, the reading the node's note
    records for confirmation.
-2. **How an approved widening reaches a fired session.** Options:
+2. **How an approved widening reaches a fired session.** Answered:
+   D428, `approvedBy`. Options:
    `approvedBy`, a closed decision's identifier, beside
    `ownerInstruction` ([the service's specification](p6-n005-fence-in-the-service.md),
    *Approval*); `ownerInstruction` only, so only a session the owner
@@ -240,7 +246,9 @@ Read at this node's own check node, after all three children.
    in `orchestration/orchestrator.json`, which only the owner edits.
    Default: the first, because most of this project's work is done by
    sessions a schedule fired, which never hold the owner's words.
-3. **This project's first root fence.** Name `orchestrator-repo`,
+3. **This project's first root fence.** Answered: D429, these
+   patterns, so child B's criterion 11 adds the fence rather than
+   resting on child A1's tests. Name `orchestrator-repo`,
    patterns `docs/`, `.claude/`, `plugin/`, `test/`, `package.json`,
    `package-lock.json`, `README.md`, `CLAUDE.md`, `!docs/plan.md`,
    `!docs/plan-register.md`, `!docs/backlog.md` — the rendered files
@@ -249,13 +257,14 @@ Read at this node's own check node, after all three children.
    The answer is the approval child B cites. Options: these patterns;
    these without `CLAUDE.md`; a list the owner gives; none yet, this
    project adopting no fence until P6-N010. Default: these patterns.
-4. **The terms.** Ratify **root fence**, **derived fence**,
-   **narrowing** and **registry** with this document's wording and a
-   vocabulary row each, or strike any. Options: ratify all four;
-   ratify some and strike the rest, the pages then saying what a
-   struck term said; strike all four and let the pages describe the
-   two record kinds without naming them. Default: ratify all four, as
-   D411 and D414 ratified this line's other terms.
+4. **The terms.** Answered: D430, ratify all four. Ratify **root
+   fence**, **derived fence**, **narrowing** and **registry** with
+   this document's wording and a vocabulary row each, or strike any.
+   Options: ratify all four; ratify some and strike the rest, the
+   pages then saying what a struck term said; strike all four and let
+   the pages describe the two record kinds without naming them.
+   Default: ratify all four, as D411 and D414 ratified this line's
+   other terms.
 
 ## Terms introduced
 
