@@ -417,10 +417,7 @@
       "parent": "P6-N019",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T603: Failed. Criterion 3: the matcher table omits a plain-path pattern entirely, and the outside case for the excluding and dot-segment patterns; the behaviour itself is correct. Criterion 10: only three of the four invariants are checked; the fourth is D442's open question. The other eleven criteria are met; tests, lint, format, build and CI green."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -19737,7 +19734,7 @@
       "id": "T608",
       "node": "P6-N019",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuMZxtjEDRUGGRj6XN",
@@ -19746,11 +19743,11 @@
         "out": null
       },
       "opened": "2026-12-03T18:32:51Z",
-      "closed": null,
+      "closed": "2026-12-03T18:38:10Z",
       "base": "66fc8b791202550818e5ce15f9707d9ddd613026",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T603: fix criterion 3 (matcher table coverage) and address criterion 10 per D442 (fourth invariant deferred to child A2).",
+      "ref": "29a39b5a63c306e3e1221159dda9f29c890e9997",
+      "pr": "majodali/project-orchestrator-service#119",
+      "summary": "Rework of T603: added the matcher table's missing plain-path pattern and the missing outside case for the excluding and dot-segment patterns (criterion 3). Named D442 on the comment deferring invariant 12 to child A2 (criterion 10, now settled). All other eleven criteria stood met. Build, tests, lint, format and CI green.",
       "notes": null,
       "taken": "service"
     }

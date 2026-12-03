@@ -45,12 +45,12 @@ Gated nodes:
 ## In flight
 
 - This project promoted to C2 (P6-N003) [executing] — T569
-- The fence registry and its narrowing rule (P6-N019) [majodali/project-orchestrator-service] [verifying] — T608
 
 ## In progress, children carry the work
 
 - Adoption by Allegro (P6-N001) [broken-down]
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [broken-down]
+- The fence registry and its narrowing rule (P6-N019) [majodali/project-orchestrator-service] [verifying]
 - Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
@@ -96,7 +96,6 @@ Gated nodes:
 
 ## Blocked
 
-- Verification of The fence registry and its narrowing rule (P6-N024) [majodali/project-orchestrator-service] [specified] — T603: Failed. Criterion 3: the matcher table omits a plain-path pattern entirely, and the outside case for the excluding and dot-segment patterns; the behaviour itself is correct. Criterion 10: only three of the four invariants are checked; the fourth is D442's open question. The other eleven criteria are met; tests, lint, format, build and CI green.
 - Verification of An open decision in the node panel, with its context or a call to the assistant (P5-N055) [majodali/project-orchestrator-service] [specified] — T605: All seven criteria are met on content (verified at d9dd7b9; build, tests, lint, format and ten browser checks pass). The close is refused: since task_open, #117 (P5-N048) merged and #118 now conflicts with main. Rework: merge origin/main into t594-p5-n051-decision-context, resolving the route-key regex in test/viewDeployWiring.test.ts, keeping the discuss route.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
@@ -177,9 +176,6 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     The state file carries named fences, each a root fence the owner approved or one derived from another and narrower by construction, added by fence_add and held by four invariants.
     [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-in-the-service.md)
     Note: Slot A1 of P6-N005's specification (docs/specs/p6-n005-fence-on-a-node.md, The children as field values). Its criteria are the thirteen of docs/specs/p6-n005-fence-in-the-service.md, Criteria of child A1; what a fence is — the registry, the resolution, the admission rule, the roles, the approval and the matcher — is that document's first half. Entered specified by the break down step, T599, so it needs no plan or specify step of its own and offers execute. Two decisions taken after the specification closed bind this child. D428 answers its ask 2: approvedBy, a closed decision's identifier, stands beside ownerInstruction as the second path by which adding a root fence carries approval, so criterion 8 is built as written. D430 ratifies root fence, derived fence, narrowing and registry with the specification's wording, so this child's terms need no further ratification; their vocabulary rows are child B's criterion 9. Carries no fence itself: the field does not exist until child A2.
-    - check: **Verification of The fence registry and its narrowing rule** (P6-N024, specified, blocked: T603: Failed. Criterion 3: the matcher table omits a plain-path pattern entirely, and the outside case for the excluding and dot-segment patterns; the behaviour itself is correct. Criterion 10: only three of the four invariants are checked; the fourth is D442's open question. The other eleven criteria are met; tests, lint, format, build and CI green.) [majodali/project-orchestrator-service]
-      P6-N019 is verified against its outcome.
-      [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-in-the-service.md)
   - **A node's fence and the execute close's refusals** (P6-N020, specified) [majodali/project-orchestrator-service]
     A node names its fence, written at its specify close, and an execute close reads its pull request's changed files and its base and refuses what the fence or the default branch forbids, naming it.
     after P6-N019 · [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-in-the-service.md)
