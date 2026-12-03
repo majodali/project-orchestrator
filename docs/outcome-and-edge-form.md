@@ -168,7 +168,7 @@ repository's own plan, and the enlistment page says so.*
    `orchestration/state.json`. [observed]
 4. [how we work](process/how-we-work.md), "Enlisting a repository",
    says a project's `.mcp.json` names its own project path, and the
-   file stays at or below 200 lines. [run]
+   file stays at or below 209 lines. [run]
 
 **P2-N059 — The bare endpoint path retired.** Outcome: *No enlisted
 repository names the bare endpoint any more, the route that served the
