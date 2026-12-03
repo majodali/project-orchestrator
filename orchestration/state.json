@@ -795,7 +795,7 @@
       "kind": "work",
       "title": "What a run measures, in the service",
       "outcome": "The service answers every figure of a run through run_read, each with its source and its label, carries findings by kind on a verify close against the project's set, and records the three lines the view writes.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P6-N011",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -20980,6 +20980,27 @@
       "ref": null,
       "pr": null,
       "summary": "Fix check-node rework T633: pair each execute task's iteration with the verify task that actually judged it, instead of positional pairing, so a re-offered needs-judgment or stale verify doesn't shift/drop pairings.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T651",
+      "node": "P6-N030",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuGsS7YymZ79MzQdDy",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T20:16:33Z",
+      "closed": null,
+      "base": "443bb1c6723345436d8b78bdfed3cac552b1fb86",
+      "ref": null,
+      "pr": null,
+      "summary": "Implement what a run measures (child A): WriteEvent kind, run_read figures (actions by kind, focus, attention, PR counts, findings, usage/role, answer budget), focus/attention/reverted routes, findings on task_close, the measure settings section.",
       "notes": null,
       "taken": "service"
     }
