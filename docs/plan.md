@@ -36,6 +36,7 @@ Gated nodes:
 ## In flight
 
 - This project promoted to C2 (P6-N003) [executing] — T569
+- Verification of The pilot's first task through its own instance (P4-N076) [specified] — T578
 - The view over several projects (P2-N057) [majodali/project-orchestrator-service] [verifying] — T576
 
 ## In progress, children carry the work
@@ -455,6 +456,8 @@ Note: Six milestones ratified as one sequence by the owner on 2026-11-09
       A session started in methodology-tools reaches the pilot instance, `task_next` answers a node of methodology-tools, and one write commits there as the GitHub App with its journal line.
       after P2-N058 · 1 open decision
       Note: Child 4 of P4-N027. Criteria: docs/plans/pilot-enlistment-methodology-tools.md, section 4. Writes .mcp.json and .claude/settings.json to majodali/methodology-tools (D065) and the enlistment corrections to this repository's docs/process/how-we-work.md, so it starts on approval; the owner sets MCP_AUTH_TOKEN in that repository's cloud environment first (O3). Waits for P4-N046: .mcp.json names an endpoint the second instance's first deploy creates. The two hooks stay with P2-N006 (RU-017). Re-pointed by D140, answered A by the owner on 2026-11-22: the pilot joins this deployment as its second project, P4-N046 is removed, and this node is re-pointed at a project path here. It now waits for P2-N058 (The pilot on this deployment), which makes majodali/methodology-tools reachable on its own project path. This node's title, its outcome and section 4 of docs/plans/pilot-enlistment-methodology-tools.md still speak of the pilot's own instance and of a second instance's endpoint; they have not been rewritten, and a planning step should do so, saying what of this node remains once P2-N058 exists. Owner action O2, the deploy role's wider policy, falls away with P4-N046.
+      - check: **Verification of The pilot's first task through its own instance** (P4-N076, specified)
+        P4-N047 is verified against its outcome.
     - **methodology-tools' Binding block at the pinned methodology version** (P4-N059, identified)
       methodology-tools' CLAUDE.md Binding block names methodology v1.6.0, the version its docs/classification.md pins, and `mtool audit form` over methodology-tools reports no violation for it.
       Note: Raised by the reviewer of P4-N045 (T204) as D116, after D112 left the finding for a separate node. `mtool audit form` over majodali/methodology-tools reports one violation that predates the import: CLAUDE.md's Binding block names methodology v1.5.0 while docs/classification.md pins 1.6.0. Writes to majodali/methodology-tools (granted by D065 for P4-N027), where the owner merges, so it starts on approval. A session in this repository cannot push there, and a helper session in methodology-tools has needed the owner's go-ahead inside it (P4-N045, T194). Not yet established: whether the block is a cache the methodology says to refresh by a set procedure.

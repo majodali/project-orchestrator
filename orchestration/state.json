@@ -18720,6 +18720,27 @@
       "summary": "Ran the pilot trial: a helper session rooted in a methodology-tools clone reached the service on its project path; service_identity, task_next, task_open, task_close all succeeded, two commits landed there with journal lines. Section 4's criteria ticked and recorded.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T578",
+      "node": "P4-N076",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsMiqFHRvKQ8Ydfkwe",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T10:27:11Z",
+      "closed": null,
+      "base": "2d82df96937b595dffe907ece0a708a2f9c17f4b",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P4-N047, the pilot's first task through its own instance, against its outcome and criteria: check each criterion against the pull requests at their heads, the files as they are, and the pull requests' checks.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
