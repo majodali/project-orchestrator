@@ -23801,9 +23801,11 @@
         "Leave it: the evidence is in the pull request by another route"
       ],
       "default": "Add a line to the implementer page in the next task that touches it, with no node of its own",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T549 at close.",
+      "chosen": "Add a line to the implementer page saying a comment body is passed as text, never as an @path, in the next task that touches it",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All as recommended",
       "standing": false,
       "source": null
     },
