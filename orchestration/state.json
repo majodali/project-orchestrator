@@ -4461,7 +4461,7 @@
       "kind": "work",
       "title": "Methodology-tools' instructions on the task loop",
       "outcome": "Methodology-tools' own instructions name the task loop and the files only the service writes, its classification records the state file as its progress truth, and its service pin is no older than this repository's.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N006",
       "repository": "majodali/methodology-tools",
       "after": [],
@@ -22694,6 +22694,27 @@
       "summary": "Rework: resolve main-merge conflict in treePage.ts docstring on PR #136 and re-run browser checks for C5 search.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T705",
+      "node": "P2-N181",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T22:57:44Z",
+      "closed": null,
+      "base": "1be4ae1f7ed651a65239d73041cfa8c7eaa58238",
+      "ref": null,
+      "pr": null,
+      "summary": null,
+      "notes": null,
+      "taken": "assistant"
     }
   ],
   "decisions": [
