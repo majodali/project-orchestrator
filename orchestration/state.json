@@ -20821,7 +20821,7 @@
       "id": "T639",
       "node": "P2-N127",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrNtkAKVyHcnzXhvCw",
@@ -20830,11 +20830,11 @@
         "out": null
       },
       "opened": "2026-12-03T20:01:05Z",
-      "closed": null,
+      "closed": "2026-12-03T20:21:54Z",
       "base": "47eb5aff25acaa125965d28f84d98d73318ce572",
       "ref": null,
-      "pr": null,
-      "summary": "Rework of T636: add missing tests/record for criteria 5, 8, 12 of the preview_read spec on PR #123.",
+      "pr": "majodali/project-orchestrator-service#123",
+      "summary": "Criteria 5 and 8 fixed, with tests (971→973 passing). Criterion 12 attempted live against this PR's own preview (confirmed running this commit) but stopped: closing the fixture task needs a real pull request in majodali/orchestrator-preview, and opening one there was refused as an unauthorized cross-repo write. T001 left open on the fixture; it stale-closes in 24h.",
       "notes": null,
       "taken": "service"
     },
@@ -28229,6 +28229,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D466",
+      "node": "P2-N127",
+      "question": "Criterion 12's live demonstration needs one real pull request opened in the fixture repository majodali/orchestrator-preview, so a fixture task close can read its head. Opening one there was refused to this service-fired implementer session as an unauthorized write outside majodali/project-orchestrator-service. How should that pull request get made?",
+      "options": [
+        "An attached assistant session already authorized for majodali/orchestrator-preview opens it and finishes the preview_read call for the record",
+        "The owner opens it by hand",
+        "Accept the record as it stands — the refusal chain and the preview's own unset PREVIEW_DEPLOYS env are already confirmed by unit tests and by this task's live checks up to that point — without a further live call"
+      ],
+      "default": "An attached assistant session already authorized for majodali/orchestrator-preview opens it and finishes the preview_read call for the record",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T639 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "highWater": {

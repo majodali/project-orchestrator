@@ -16,6 +16,7 @@ Open decisions:
 - D463 on Methodology-tools' own sessions on the task loop (P2-N006): D065 granted write access to majodali/methodology-tools for the pilot node P4-N027 only, so this node's children need the grant extended; and the node's note says it "starts on approval" while its state says start: auto. How should both stand? Default: Extend the grant to P2-N006 and its children, leaving start auto
 - D464 on Methodology-tools' own sessions on the task loop (P2-N006): How much of methodology-tools' own plan does the pilot run through the loop before P6-N001's gate 1 is satisfied? Default: One node end to end: plan, specify, execute and verify
 - D465 on Methodology-tools' own sessions on the task loop (P2-N006): Does the service fire sessions in methodology-tools as part of this node? Default: No: firing is a later node, after the adoption record exists
+- D466 on The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service]: Criterion 12's live demonstration needs one real pull request opened in the fixture repository majodali/orchestrator-preview, so a fixture task close can read its head. Opening one there was refused to this service-fired implementer session as an unauthorized write outside majodali/project-orchestrator-service. How should that pull request get made? Default: An attached assistant session already authorized for majodali/orchestrator-preview opens it and finishes the preview_read call for the record
 
 Gated nodes:
 
@@ -30,6 +31,7 @@ Gated nodes:
 
 - A node's showcase, opened from the node panel (P5-N056) [majodali/project-orchestrator-service] [verifying]
 - Methodology-tools' own sessions on the task loop (P2-N006) [planned]
+- The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
@@ -44,7 +46,6 @@ Gated nodes:
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [executing] — T641
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [executing] — T646
-- The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [verifying] — T639
 
 ## In progress, children carry the work
 
@@ -926,7 +927,7 @@ Documents: [plan](plans/orchestration-service.md).
   Note: Added at the owner's instruction, 2026-12-01 (D269, raised by the reviewer of P5-N007 and answered as the delegating session recommended), under D148 (standing). The owner asked for it as a later node: it waits for the owner to approve its start. It carries no repository while it is planned; its work will be in majodali/project-orchestrator-service. Why. A fired reviewer's call to the preview's endpoint was refused by its session's permission check on 2026-12-01 ("Reason: [Unauthorized Access]"), though P2-N075 wrote into the reviewer's page that a criterion needing a running deployment is verified by calling the preview with `PREVIEW_MCP_AUTH_TOKEN`. Earlier fired sessions were allowed the same call (T303, T306), so the check is not consistent. The owner will not widen the session's permissions for it: the test of 2026-11-19 found the repository's permission rules are not applied in these sessions, and widening a session's permissions is what the check guards. Until this node is done, a node with such a criterion is verified from an attached assistant session. What the plan settles. What the service reads from the preview on a reviewer's behalf and when: at least that the preview serves the pull request's own commit (`service_identity`) and answers `/health`, and whether a criterion's own call (a tool's answer, a page of the view) can be named in the node and made by the service; how that answer is carried in the verify claim's answer beside the pull request's description and checks (P2-N087) and the preview's dispatch (P2-N074) without overwriting either; that the service holds the preview's token and never puts it in an answer; what the reviewer's page then says in place of P2-N075's text; and what stays impossible this way, said plainly.
   - **The service's reading of a preview through preview_read** (P2-N127, verifying) [majodali/project-orchestrator-service]
     The service reads a pull request's preview for a reviewer — /health, the commit it serves against the pull request's expected commit, and one named call — through preview_read and inside each verify claim's preview entry.
-    [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md)
+    [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md) · 1 open decision
     Note: C1 of P2-N116, added by its break down step, T432. Criteria 1 to 13 of docs/specs/p2-n116-preview-read-by-service.md: the configuration pair on a PREVIEW_DEPLOYS item, the token read at run time (D298), a reading's fields, preview_read and its refusals, the named call (D297), the reading nested in each verify claim's preview entry carrying an endpoint, and the end-to-end record. Starts on the owner's approval (D204): O-n116-1 extends the PREVIEW_DEPLOYS repository variable, which only the owner sets, and the secret's name must fall under what criterion 2's statement covers (F4 of the specification). Released to start by itself at the owner's instruction, 2026-12-03 ("Apply D204 to any nodes that are ready and safe to start."). It needs no repository or grant new to the project, no credential or setting only the owner holds, and no spending.
     - check: **Verification of The service's reading of a preview through preview_read** (P2-N174, specified, blocked: T636: Criteria 5, 8, 12 not met. C5: no test for the refusal "the verified node has no pull request" (stateTools.ts:994); 8 of 9 cases covered. C8: no test asserts a claim reading within ANSWER_BUDGETS.claimReading — nothing in test/ names it. C12: no record; the preview's fixture carries no check node, so no verify task can be open there.) [majodali/project-orchestrator-service]
       P2-N127 is verified against its outcome.
