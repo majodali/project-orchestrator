@@ -2479,7 +2479,7 @@
         "P2-N058"
       ],
       "hold": null,
-      "start": "approve",
+      "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": null,
