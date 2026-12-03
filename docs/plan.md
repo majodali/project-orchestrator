@@ -11,6 +11,7 @@ its stage and its outcome. The state file holds the rest.
 Open decisions:
 
 - D421 on The fence on a node (P6-N005) [majodali/project-orchestrator-service]: Who widens a node's fence — a change that adds a path the fence did not include — and is the term "widening" ratified? A node_update of fence naming an open execute task on that same node is refused, and every write to a node needs an open task, so today only the owner's own words, as ownerInstruction, can widen one. Default: keep it the owner's, by ownerInstruction, and ratify the term widening, which adds nothing to build
+- D424 on The pilot on this deployment (P2-N058): docs/process/how-we-work.md's "Enlisting a repository" defines an enlisted repository as one whose .claude/settings.json also registers task_cost_hook.ts and session_start.ts. majodali/methodology-tools' settings.json (methodology-tools#25) sets only enableAllProjectMcpServers; the hooks are deferred to P2-N006 (RU-017). Should the page distinguish a repository the service serves from one whose sessions run the task loop, or does P2-N006 carry it with no page change? Default: No page change: P2-N058's criteria name only .mcp.json and the two calls, both met, and P2-N006 already owns the hooks under RU-017. I record this as a finding and change nothing.
 
 Gated nodes:
 
@@ -20,6 +21,7 @@ Gated nodes:
 - methodology-tools' Binding block at the pinned methodology version (P4-N059): start needs the owner's approval
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service]: start needs the owner's approval
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service]: start needs the owner's approval
+- The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service]: start needs the owner's approval
 - Session, duration and criteria on pages (P2-N039) [majodali/project-orchestrator-service]: start needs the owner's approval
 - Feedback in place and the node panel (P2-N040) [majodali/project-orchestrator-service]: start needs the owner's approval
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
@@ -30,12 +32,12 @@ Gated nodes:
 
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [specified]
 - Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [specified]
+- The pilot's first task through its own instance (P4-N047) [specified]
 - The view over several projects (P2-N057) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
 - This project promoted to C2 (P6-N003) [executing] — T569
-- Verification of The pilot on this deployment (P2-N169) [specified] — T575
 
 ## In progress, children carry the work
 
@@ -54,13 +56,12 @@ Gated nodes:
 - Orchestration service (P2-N001) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
-- The pilot on this deployment (P2-N058) [verifying]
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 
 ## Waiting on a dependency
 
-- The pilot's real tasks recorded (P6-N002) [identified] — after The pilot's first task through its own instance (P4-N047), The pilot on this deployment (P2-N058), Pilot on methodology-tools: sessions on the task loop (P2-N006)
+- The pilot's real tasks recorded (P6-N002) [identified] — after The pilot's first task through its own instance (P4-N047), Pilot on methodology-tools: sessions on the task loop (P2-N006)
 - Allegro's plan state in its own repository (P6-N004) [identified] — after The pilot's real tasks recorded (P6-N002), This project promoted to C2 (P6-N003)
 - The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service] [identified] — after The fence on a node (P6-N005) [majodali/project-orchestrator-service]
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [identified] — after The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service]
@@ -73,12 +74,10 @@ Gated nodes:
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
 - The order of work read from the edges (P3-N029) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service], This project's nodes in the outcome-and-edge form (P3-N008)
-- The pilot's first task through its own instance (P4-N047) [specified] — after The pilot on this deployment (P2-N058)
 - Pilot on methodology-tools: sessions on the task loop (P2-N006) [identified] — after Pilot enlistment of methodology-tools (P4-N027)
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [specified] — after The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [specified] — after The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service]
 - The records of where the state lives (P2-N138) [specified] — after The held state and its mirror (P2-N137) [majodali/project-orchestrator-service]
-- The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [specified] — after The pilot on this deployment (P2-N058)
 - View trial with its measured delay (P2-N041) [majodali/project-orchestrator-service] [specified] — after Session, duration and criteria on pages (P2-N039) [majodali/project-orchestrator-service], Feedback in place and the node panel (P2-N040) [majodali/project-orchestrator-service]
 - Session field adopted in this repository (P2-N042) [specified] — after Session, duration and criteria on pages (P2-N039) [majodali/project-orchestrator-service]
 - The reviewer's page and the process pages on a reading (P2-N128) [specified] — after The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service]
@@ -147,7 +146,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
 
 - **The pilot's real tasks recorded** (P6-N002, identified)
   A document in this repository names every real task the methodology-tools pilot ran through its own project path, each with its identifier, date, cost and what failed.
-  after P4-N047, P2-N058, P2-N006
+  after P4-N047, P2-N006
   Note: Slot G1 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md, The children as field values). Read both before planning this node; P6-N001's note holds the owner's words verbatim. Gate 1 of the owner's three: a record, not a design, delivered as a new document here. Criteria are written at this node's own plan step. P4-N027 is not in `after`: it is broken-down, and its two remaining work children are what P4-N047 and P2-N006 wait for (the specification, Notes on the fields). Entered by the break down step, T559.
 - **This project promoted to C2** (P6-N003, executing)
   docs/classification.md declares C-tier C2, every obligation methodology v1.6.0 attaches to C2 is met or its omission declared, and the owner's ratification of the declaration is recorded.
@@ -612,12 +611,10 @@ Documents: [plan](plans/orchestration-service.md).
     Note: Child 4 of P2-N026. Criteria: docs/specs/p2-n026-several-projects.md, "The children", child 4, and this note. It builds design 4 of docs/plans/p2-n026-several-projects.md. Writes to majodali/project-orchestrator-service (standing scope, RU-016), where the owner merges and a merge deploys, so it starts on approval. After P2-N054, and after nothing else: the plan makes this child wait for P2-N037, which is already done, so that dependency and the risk naming it are both spent (the specification's finding F6). Criteria. (1) /view indexes the deployment's projects, one row each with its offered, in-flight and waiting-on-the-owner counts and a link to its tree. (2) /view/<owner>/<repo> and its node, task and form paths serve each project, and acceptsPost's two regexes (src/view/routes.ts:130-131) match at the new depth. (3) The old /view, /view/node/:id and /view/task/:id redirect to the first project's paths. (4) One view cookie covers every project, with no change to how it is issued: it is already sent with Path=/view (src/view/viewAuth.ts:105) and isViewPath already matches every path under /view/ (src/view/routes.ts:141). (5) A decision answered or a hold lifted in one project's view commits to that project's repository alone, with its journal line there. (6) The owner merges the pull request and that merge deploys. The specification's C-a, C-b and C-c bind this child as well as its own list. PREVIEW_REPO in src/view/fixtureReader.ts is a project literal in preview and test wiring, not the request path (finding F1): criterion C-a is met by naming it and the reason it stays, or by parameterising it.
     - check: **Verification of The view over several projects** (P2-N170, specified, blocked: T573: Blocked: the repository's Browser checks job fails at head 356d94a. All 9 hand-run checks under src/view/preview/ fail there and all 9 pass at origin/main e4dc309 in the same clone: they drive the old single-project /view tree and set no MCP_PROJECTS, so the index answers 500. Criteria 1-5 and C-a/b/c otherwise met.) [majodali/project-orchestrator-service]
       P2-N057 is verified against its outcome.
-  - **The pilot on this deployment** (P2-N058, verifying)
+  - **The pilot on this deployment** (P2-N058, done 2026-12-03)
     majodali/methodology-tools reaches this deployment on its own project path, a session there confirms it by service_identity and reads that repository's own plan, and the enlistment page says so.
-    after P2-N054
+    after P2-N054 · 1 open decision
     Note: Child 5 of P2-N026. Criteria: docs/specs/p2-n026-several-projects.md, "The children", child 5, and this note. It carries the owner's D140, answer A: the pilot joins this deployment as its second project instead of taking its own instance, which makes P4-N046 unnecessary as written and re-points P4-N047 at a project path here. Writes to majodali/methodology-tools, which carries its state file already (P4-N045, done) and is not new to the project, and to docs/process/how-we-work.md in majodali/project-orchestrator: two pull requests under one task, neither waiting on the other. Starts on approval, because it writes to another repository. After P2-N054. Criteria. (1) .mcp.json in majodali/methodology-tools names /mcp/majodali/methodology-tools, with the bearer header and the 30000 timeout unchanged and no token in the file. (2) A session started in that repository calls service_identity and it answers majodali/methodology-tools. (3) plan_read there answers that repository's own orchestration/state.json. (4) docs/process/how-we-work.md, "Enlisting a repository", says a project's .mcp.json names its own project path, and the file stays at or below 209 lines. Criterion 4's ceiling was 200 lines at the specification's finding F8; D420 raises it to 209, matching D358/D407's settlement of this page after P2-N166's rewrap, so the sentence replaces a line there rather than being added to one. This node does not carry adoption of the task loop by methodology-tools' own sessions, which is P2-N006 (RU-017). The specification's C-a, C-b and C-c bind this child as well as its own list, insofar as they reach it. Recorded at the owner's instruction, 2026-12-03 (D417; D420 on this node, the same answer). Criterion 4's bound on docs/process/how-we-work.md is 209 lines, D358's bound, not 200; the page was rewrapped at 72 columns by P2-N166 and stands at 209. This node's task also corrects the figure where docs/outcome-and-edge-form.md states 200 for this criterion, now fixed at docs/outcome-and-edge-form.md:171. D407's word bound, about 1,750 words, stands beside it.
-    - check: **Verification of The pilot on this deployment** (P2-N169, specified)
-      P2-N058 is verified against its outcome.
   - **The bare endpoint path retired** (P2-N059, specified) [majodali/project-orchestrator-service]
     No enlisted repository names the bare endpoint any more, the route that served the first project without a project segment is gone, and the smoke test calls a project path.
     after P2-N058
