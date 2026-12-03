@@ -165,7 +165,7 @@ mailbox in the last six hours, as `watch_list` does.
 sections, one per mechanism; its content and its links are child B's
 criteria 1 to 4.
 
-## Criteria of child A — the service
+## Criteria of child A (P6-N014) — the service
 
 These supersede the plan's nine: 3 splits in two (F2), 6 moves the
 nesting rule from the schema to the write, 9 names the follow-up line
@@ -225,7 +225,7 @@ nesting rule from the schema to the write, 9 names the follow-up line
     P2-N081's answer budget, the size recorded whichever way it falls
     (RU-019), and the service's own checks and tests pass.
 
-## Criteria of child B — the process pages
+## Criteria of child B (P6-N015) — the process pages
 
 These supersede the plan's four: 2 names D418's page and its links,
 3 fixes each page's figure.
@@ -269,11 +269,11 @@ children.
 Both children enter `specified` with `nextStep: execute`,
 `start: auto`, this specification and the plan as their documents, and
 the titles and outcomes the plan's *The children* gives: A, the
-service, `repository` majodali/project-orchestrator-service, `after`
-nothing; B, the process pages, `repository` null, `after` A. Both
-repositories are in the project's approved scope (RU-016). Only
-P6-N011 waits on this node; the work is independent of P6-N005 to
-P6-N009 (RU-018).
+service, P6-N014, `repository` majodali/project-orchestrator-service,
+`after` nothing; B, the process pages, P6-N015, `repository` null,
+`after` P6-N014. Both repositories are in the project's approved scope
+(RU-016). Only P6-N011 waits on this node; the work is independent of
+P6-N005 to P6-N009 (RU-018). Entered by T581, 2026-12-03.
 
 ## Asks
 
