@@ -23622,9 +23622,11 @@
         "The owner merges #146 by hand once and re-fires verify, as a named exception to CLAUDE.md's rule that a task's pull request is merged only by the service"
       ],
       "default": "Add the service's App installation as a bypass actor on MainProtection and re-fire P2-N159 verify: it is one owner action, it is the only cause consistent with the two reads, and re-firing tests it directly",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T547 at close.",
+      "chosen": "The owner merges #146 by hand once and re-fires verify, as a named exception to CLAUDE.md's rule that a task's pull request is merged only by the service",
+      "decided": "2026-12-03",
+      "rationale": "The owner merged majodali/project-orchestrator#146 by hand (merge commit 29b55eb) and told the assistant session so, 2026-12-03. The session had recommended the merge. The reviewer's finding stands unexplained in one respect: the App merged majodali/project-orchestrator#154 the day before under the same ruleset.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "#146 merged.",
       "standing": false,
       "source": null
     }
