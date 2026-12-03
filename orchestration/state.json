@@ -20297,6 +20297,27 @@
       "summary": "Plan step for P6-N011, What a run measures: deliver title, outcome, a plan document with a criteria list of at most 20 items, and one child per repository for the breakdown, per the node's note.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T628",
+      "node": "P4-N059",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Muv6JpRVonPqfoQxvs",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:34:09Z",
+      "closed": null,
+      "base": "be0c3ccbc74bf565c35f2725f637df2f31432d97",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P4-N059: turn the planned criteria for methodology-tools' CLAUDE.md Binding block version pin into an executable specification an implementer can follow without re-deriving the measurement.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
