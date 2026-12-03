@@ -4855,6 +4855,29 @@
       "note": "Rule 3 of docs/plans/p2-n025-service-state-store.md, nothing irreversible against an unmirrored version: criterion 13, at the depth docs/specs/p2-n025-held-state.md, \"C4 — the held state\", gives it.\n\nWhat a reviewer checks:\n1. (criterion 13) task_close's merge step and its pull-request step read mirroredVersion and refuse, naming the pending version, while the record is behind.\n2. Any answer that cites a commit does the same, and every answer names its version and whether it is mirrored.\n3. The refusal names the version, not a bare failure: the session is told which version is pending and stops, as it stops today when the service cannot be reached.\n4. A version pending past its retries is already the divergence report of criterion 12's dead-letter queue; the refusal still names it rather than falling silent.\n\nAfter the store and the mirror, whose mirroredVersion it reads. Independent of criteria 15 and 16's child (RU-018). It lands before the immediate answer because under mirror today's git write keeps the record level and nothing is ever pending, while under on it can be."
     },
     {
+      "id": "P2-N195",
+      "kind": "work",
+      "title": "The answer from the held state, and the cutover",
+      "outcome": "With the setting on, a write tool validates, versions and answers from the store with no GitHub round trip in the answer path, and turning the setting back restores today's path.",
+      "stage": "specified",
+      "parent": "P2-N137",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P2-N190",
+        "P2-N192",
+        "P2-N193"
+      ],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n025-service-state-store.md",
+        "spec": "docs/specs/p2-n025-held-state.md"
+      },
+      "done": null,
+      "note": "The target form, and the only child here that changes what an answer is made of: criteria 9 and 17 of docs/plans/p2-n025-service-state-store.md, at the depth docs/specs/p2-n025-held-state.md, \"C4 — the held state\", gives them.\n\nWhat a reviewer checks:\n1. (criterion 9) A write tool answers with no GitHub round trip in the answer path: round trips per call counted before and after by the method of test/viewActionLatency.test.ts, against today's 16 for an action that fires a task, and recorded whichever way the number falls (RU-019).\n2. (criterion 17) The cutover leaves no window in which neither copy is trustworthy: the first deployment mirrors before answering, on is turned on once the mirror is proven, and turning the setting back restores today's path.\n3. Every read the answer path uses reads the held state, so a read straight after a write cannot miss it.\n4. That the mirror works is not argued here: it is the verified work of the three children before this one.\n\nIts start is the owner's. This is the moment the live service stops reading the record to answer, and D245 shows the owner places this change; one setting turned back undoes it, so nothing else under P2-N137 waits on a person. D204's test is met by the dependencies, not by a second approval: no new repository, grant or credential, and the spending is D243's.\n\nAfter the store and the mirror (criteria 10 to 14), the divergence report (15, 16) and the pending version's refusal (13), because R10's mitigation and the plan's rule 3 are what make on safe."
+    },
+    {
       "id": "P2-N138",
       "kind": "work",
       "title": "The records of where the state lives",
