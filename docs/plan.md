@@ -43,12 +43,12 @@ Gated nodes:
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [specified]
 - Node titles that read as the plan (P5-N049) [executing]
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [planned]
+- An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
 - This project promoted to C2 (P6-N003) [executing] — T569
 - Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [verifying] — T606
-- Verification of An open decision in the node panel, with its context or a call to the assistant (P5-N055) [majodali/project-orchestrator-service] [specified] — T605
 
 ## In progress, children carry the work
 
@@ -59,7 +59,6 @@ Gated nodes:
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Watches for the attached assistant and a triager for general events (P5-N033) [broken-down]
 - A project select at the top of the view (P5-N048) [majodali/project-orchestrator-service] [verifying]
-- An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying]
 - A highlights panel with the latest account of progress (P5-N052) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -102,6 +101,7 @@ Gated nodes:
 
 - Verification of The fence registry and its narrowing rule (P6-N024) [majodali/project-orchestrator-service] [specified] — T603: Failed. Criterion 3: the matcher table omits a plain-path pattern entirely, and the outside case for the excluding and dot-segment patterns; the behaviour itself is correct. Criterion 10: only three of the four invariants are checked; the fourth is D442's open question. The other eleven criteria are met; tests, lint, format, build and CI green.
 - Verification of Parked decisions, the budget and the run (P6-N023) [majodali/project-orchestrator-service] [specified] — T602: Criterion 2 not met. The service's tests at d6f196b carry no wake comment for a run's end: every runBudgetFireCheck test runs tier-off with mailbox null and getMailboxComments is never passed. None writes run-started (fixture input only) or exercises runDoneEndCheck, so the done end and the written pair of journal lines are untested. Criteria 1, 3, 4 met.
+- Verification of An open decision in the node panel, with its context or a call to the assistant (P5-N055) [majodali/project-orchestrator-service] [specified] — T605: All seven criteria are met on content (verified at d9dd7b9; build, tests, lint, format and ten browser checks pass). The close is refused: since task_open, #117 (P5-N048) merged and #118 now conflicts with main. Rework: merge origin/main into t594-p5-n051-decision-context, resolving the route-key regex in test/viewDeployWiring.test.ts, keeping the discuss route.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -360,7 +360,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   For each open decision on a node the owner sees a short summary and can either read enough to answer it in the view or call the attached assistant to discuss it.
   1 open decision
   Note: Added at the owner's instruction, 2026-12-03 ("add the nodes"), from the items the owner gave that day, recorded verbatim on P5-N001's note (item 4). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. The owner's words: "Some decisions can be closed in the view, but they don't have the context to make the decision there. Open decisions in the node detail should be listed with a brief comprehensible summary and give the option to either view context in order to make the decision in the view or trigger a message to the assistant session (via the Github PR comment mechanism) to open a discussion there." Criteria. 1. decision_open takes an optional summary, bounded to 200 characters, a plain sentence of what is being asked. The node panel lists each open decision by its summary; where there is none it shows the question's first sentence, cut at the bound. 2. "View context" opens, in the panel, the full question, each option, the default, the rationale, the task that asked with its close summary, and the node's pull requests with their check state. The answer buttons are shown only there, after the context, never beside the summary alone. 3. "Discuss with the assistant" posts one wake comment to the mailbox a session has registered (P5-N043, src/wake/), naming the decision's identifier and nothing else of its content. The button says when no mailbox is registered and posts nothing. A second press within ten minutes for the same decision posts nothing and says a call is already made. 4. The call is recorded in the journal with the decision and the time. It does not close, change or gate anything. 5. The tree no longer prints a decision's full text in a node's row: it shows the count of open decisions on the node, as a mark the redesign may restyle. 6. The role pages' sentence on raising a decision asks for the summary; that page change is in majodali/project-orchestrator and is named at close for the node that carries it, not made here. 7. Tests cover a decision with and without a summary, the context, a call with and without a mailbox, and the repeat within ten minutes; a browser check covers the two choices. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.
-  - check: **Verification of An open decision in the node panel, with its context or a call to the assistant** (P5-N055, specified) [majodali/project-orchestrator-service]
+  - check: **Verification of An open decision in the node panel, with its context or a call to the assistant** (P5-N055, specified, blocked: T605: All seven criteria are met on content (verified at d9dd7b9; build, tests, lint, format and ten browser checks pass). The close is refused: since task_open, #117 (P5-N048) merged and #118 now conflicts with main. Rework: merge origin/main into t594-p5-n051-decision-context, resolving the route-key regex in test/viewDeployWiring.test.ts, keeping the discuss route.) [majodali/project-orchestrator-service]
     P5-N051 is verified against its outcome.
 - **A highlights panel with the latest account of progress** (P5-N052, verifying) [majodali/project-orchestrator-service]
   The view shows the most recent short account of how the project is progressing, with when it was written, so the owner does not have to ask.

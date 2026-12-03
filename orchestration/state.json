@@ -1795,7 +1795,10 @@
       "parent": "P5-N051",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T605: All seven criteria are met on content (verified at d9dd7b9; build, tests, lint, format and ten browser checks pass). The close is refused: since task_open, #117 (P5-N048) merged and #118 now conflicts with main. Rework: merge origin/main into t594-p5-n051-decision-context, resolving the route-key regex in test/viewDeployWiring.test.ts, keeping the discuss route."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -19674,7 +19677,7 @@
       "id": "T605",
       "node": "P5-N055",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mrrj4vYxTMdrTotSVE",
@@ -19683,11 +19686,11 @@
         "out": null
       },
       "opened": "2026-12-03T18:01:42Z",
-      "closed": null,
+      "closed": "2026-12-03T18:17:55Z",
       "base": "998000f00a15c09a8135bcd073175f2d9d918a7f",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N051 (an open decision in the node panel, with its context or a call to the assistant) against its outcome and criteria, judging each criterion against the pull request at its head.",
+      "ref": "d9dd7b9eb9a450778b801fc41d0acb5bfdfd14a7",
+      "pr": "majodali/project-orchestrator-service#118",
+      "summary": "All seven criteria are met on content (verified at d9dd7b9; build, tests, lint, format and ten browser checks pass). The close is refused: since task_open, #117 (P5-N048) merged and #118 now conflicts with main. Rework: merge origin/main into t594-p5-n051-decision-context, resolving the route-key regex in test/viewDeployWiring.test.ts, keeping the discuss route.",
       "notes": null,
       "taken": "service"
     },
