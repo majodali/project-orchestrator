@@ -5874,6 +5874,25 @@
       },
       "done": "2026-12-02",
       "note": null
+    },
+    {
+      "id": "P2-N165",
+      "kind": "work",
+      "title": "The rule GitHub names when the service's merge is blocked",
+      "outcome": "When GitHub reads a pull request as blocked for the service's own identity, the record names the rule that blocks it, so the cause is observed before any setting changes.",
+      "stage": "specified",
+      "parent": "P2-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-03 (\"add the node\", after D398). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It starts by itself (D204).\n\nWhy. The service refused to merge majodali/project-orchestrator#146 four times. With P2-N163 deployed the refusal carried GitHub's answer for the App: mergeable true, mergeable_state \"blocked\", no merge call made. The owner's token read \"clean\" 13 times of 14 in the same window (T547). main has no branch protection; its one ruleset, MainProtection (id 25900544), has the rules deletion and non_fast_forward and one bypass actor, the admin repository role, which the owner holds and the App does not. So the readings differ by who asks. That does not explain why the App merged majodali/project-orchestrator#154 on 2026-12-02 under the same ruleset, a pull request that changed the same workflow file. The owner merged #146 by hand (D398). No setting is changed by this node.\n\nCriteria.\n1. When a merge is refused on a \"blocked\" reading, the answer and the `merge-refused` journal line also carry what GitHub's rules evaluation says for the App's identity on the base branch: each rule that applies, its ruleset, and whether the App can bypass it, bounded. No token is written. If the App's permissions do not allow that read, the pull request says which permission is missing and asks; it does not widen the App itself.\n2. The pull request states, from GitHub's documentation and from what the service observes, whether \"blocked\" is a state in which the merge call can still succeed. If it can, the service attempts the merge once and reports the call's status and bounded body instead of refusing unasked; if it cannot, the refusal stays.\n3. The pull request records what the new reading shows for one open pull request in majodali/project-orchestrator at the time, and the attached assistant's two observations above are either explained or named as still open.\n4. Tests cover a blocked reading with a rule named, one with no rule found, and a rules read that fails. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request.\n5. Build, tests, lint, format and the browser checks pass on the pull request."
     }
   ],
   "tasks": [
