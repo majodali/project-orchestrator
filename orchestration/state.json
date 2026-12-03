@@ -1903,7 +1903,7 @@
       "kind": "work",
       "title": "The view redesigned for comprehension, attention, progress and reach",
       "outcome": "The view's landing page fills one screen: one-line node rows with status in colour, each parent showing its children's progress, the project's progress and velocity, the owner's queue, and any node reached in two actions.",
-      "stage": "specified",
+      "stage": "broken-down",
       "parent": "P5-N001",
       "repository": null,
       "after": [],
@@ -1916,6 +1916,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-03 (\"add the nodes\"), from the items the owner gave that day, recorded verbatim on P5-N001's note (item 2). The owner's words: \"The view is way too crowded, chaotic and difficult for the eye to navigate. We need to focus on some high priority UX outcomes, such as easy comprehension; knowing what issues require attention; a sense of overall progress and velocity; clear and simple ways to find, navigate or drill down to needed detail in few steps; etc.\" And, of nodes: \"The child nodes' statuses, displayed non-textually (through color, style, etc) should convey the status of progress toward delivering the parent's outcomes.\" And: \"There are more similar items, related to e.g. the node detail view and contents, outcomes satisfied and not, target features, passing and failing functional tests, etc.\"\n\nThis node is planned first and built after. Its plan comes to the owner before anything is built: the plan step closes with a gating decision asking the owner to approve the design, with pictures of the proposed layout the owner can open, and no child is entered before that answer.\n\nWhat the attached assistant saw on 2026-12-03, rendering the view locally over the real plan at 1600 pixels wide (`npm run view:preview` with VIEW_FIXTURE_DIR set to a checkout of this repository): the header spends two full-width rows on the repository, ref, commit and fetch time; one summary line carries seven counts of equal weight; nine legend pills sit above the tree; a node row carries up to five text badges besides its title, identifier, stage and outcome sentence; an open decision's full question and default are printed inside the tree, three decisions filling a third of the screen; the page is about ten screens tall with the default fold.\n\nWhat the plan must settle, each against the owner's four outcomes. (a) What the first screen shows and what it leaves for one step further. (b) Status carried by colour and style, with text only where colour cannot say it, and how a parent shows its children's progress toward its outcome. (c) Where a sense of progress and velocity comes from: done against total by line, and what finished in the last day and week. (d) How the owner finds a node: search, or filter, and how many steps reach any node's detail. (e) What the node panel holds and in what order, including outcomes satisfied and not, and where passing and failing checks would show; the owner has said more items of this kind will follow, so the layout leaves room. (f) What is removed from the page. The plan measures the present view on each point first, as P5-N003's analysis did, and states each criterion so a browser check or a count can decide it.\n\nThe other four nodes added the same day (the project select, node titles, decisions with context, the highlights panel) stand on their own and do not wait for this one; the plan places them in its layout.\n\nRecorded at the owner's instruction, 2026-12-03 (D437 and D438, answered as the attached assistant recommended; the owner had read the three pictures: \"they do look good\"). The layout is approved as shown with one correction: the row beside a decision's summary in the panel carries \"Context\" and \"Ask the assistant\" and no \"Answer\"; the answer buttons appear only after the context (P5-N051, criterion 2). The tree shows six status marks (D438). Two sections are to be placed in the panel when their nodes merge, both added the same day under P5-N001: a Showcase section, and iterations in place of the flat Tasks list. The owner found the title pass of P5-N049 thin (six renames of 147 read); where this node's children touch how a title reads in a row, they may propose clearer titles for the owner to approve."
+    },
+    {
+      "id": "P5-N063",
+      "kind": "work",
+      "title": "The landing page that fits one screen",
+      "outcome": "The landing page is three bands that do not scroll, its tree rows one line each, its tree and its panel scrolling within the page.",
+      "stage": "specified",
+      "parent": "P5-N050",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n050-view-redesign.md",
+        "spec": "docs/specs/p5-n050-view-redesign.md"
+      },
+      "done": null,
+      "note": "Child C1 of P5-N050, the thin slice: it touches all three bands, so the page is seen whole before the rest is built. Criteria: the seven items under C1 in docs/specs/p5-n050-view-redesign.md, The children. Read with them: The contract in the page (the bands' data attributes), Nine classes six marks (D438), The panel, and What is removed from the page in docs/plans/p5-n050-view-redesign.md.\n\nWork in majodali/project-orchestrator-service, src/view/ (treePage.ts renders bands 1 and 3, nodePanel.ts the panel, appScript.ts the filtering and selecting); the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031).\n\nThis child also refreshes the plan fixture: src/view/preview/fixtureSet.ts to a commit of majodali/project-orchestrator carrying at least one open decision and at least one parked node, so C1.6 and the parked filter exercise something, recording that commit and its row count in the pull request (the specification, How a criterion is decided).\n\nIt rewrites only the assertions its own change invalidates — the stage word, the outcome sentence, the \"N … below\" flags and the decision block in the tree — and records in that commit where the lost coverage now lives (D451, RU-014 by analogy). A given that has not merged leaves its place empty: the child never waits for it and never builds it (D439).\n\nIf the slice proves too wide for one review, C1.4 and C1.5 land in commits of their own, separate from C1.1 to C1.3 and C1.7, on the one pull request (the specification, Risks)."
     },
     {
       "id": "P5-N051",
