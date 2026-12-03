@@ -25508,9 +25508,11 @@
         "Correct only section 4's stale 200-line figure under an existing documentation node"
       ],
       "default": "Leave it: the trial record says plainly what ran, the superseding decisions D140 and D420 are recorded on P4-N047 and P2-N058, and nothing downstream reads the stale wording. If nobody answers, no node is opened.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T583 at close.",
+      "chosen": "Leave it: the completed node's record is historical, and the trial record states what actually ran",
+      "decided": "2026-12-03",
+      "rationale": "Closed by the attached assistant under D423 (standing), closure 3 of the trial of twenty. Its recommendation is the default. Leaving a completed node's stale wording changes nothing downstream; the trial record says what ran. A later decision can undo it; it adds no term, rule, dependency or setting and changes no test condition.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
