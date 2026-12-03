@@ -21383,6 +21383,27 @@
       "summary": "Failed. PR #129 cannot be merged: conflicts with main in src/stateTools.ts, src/view/routes.ts, test/support/view.ts. Criterion 6's record claims a flat 120 requests an hour however many tabs; the safety poll is per-tab in appScript, so it scales with tabs (D265 names the service's own poll). test/viewSource.test.ts narrows V6/V17 unnamed by the plan. Criteria 7, 8 met.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T660",
+      "node": "P5-N055",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrEGqZ7sDgsQocgw3d",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T21:05:34Z",
+      "closed": null,
+      "base": "56fa24049de67c5e39c29bfe971464b6c9f9455d",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N051 (an open decision in the node panel, with its context or a call to the assistant) against its seven criteria, after the rework that followed T605's conflict refusal.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
