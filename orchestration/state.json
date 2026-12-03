@@ -375,7 +375,7 @@
       "kind": "work",
       "title": "The fence on a node",
       "outcome": "A node carries a fence, written when it is specified, and an execute close is refused when its pull request touches a file outside the fence or its base is not the default branch.",
-      "stage": "specified",
+      "stage": "planned",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],

@@ -25,7 +25,7 @@ Dependencies are in the state file, not in sibling order.
   - P6-N002 [identified] The pilot's real tasks recorded
   - P6-N003 [executing] This project promoted to C2 — plan: plans/p6-n003-promotion-to-c2.md · spec: specs/p6-n003-promotion-to-c2.md
   - P6-N004 [identified] Allegro's plan state in its own repository
-  - P6-N005 [specified] The fence on a node — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-on-a-node.md
+  - P6-N005 [planned] The fence on a node — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-on-a-node.md
   - P6-N006 [identified] The acceptance check on a node
   - P6-N007 [identified] The tool points on a node
   - P6-N008 [identified] The merge rule on a node
