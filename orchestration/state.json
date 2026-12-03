@@ -2110,7 +2110,10 @@
       "parent": "P5-N051",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T679: Criteria 1-7 met at head 1737cc5: build, 1011 tests, lint, format and the ten decisionContextCheck browser checks pass locally; all six CI checks green. Fails on mergeability only, third round: main f7fe2da (#132, #133) conflicts in src/view/treePage.ts, test/viewActions.test.ts, test/viewPages.test.ts. Rework: merge main, take main's dcount badge and its three count assertions, keep P5-N051 elsewhere."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -6016,7 +6019,7 @@
         "spec": null
       },
       "done": null,
-      "note": "Added at the owner's instruction, 2026-12-01 (D294, raised by the reviewer of P2-N111 in T388 and answered A). It carries no repository while it is planned; its work will be in majodali/project-orchestrator-service. It waits for the owner to approve its start.\n\nWhy. There is one preview stack, under one concurrency group, and the service dispatches a preview run at task_open of every verify step on a node that carries a pull request in the previewed repository (P2-N074). With the service firing verifications minutes apart, one verification's deploy overwrites another's. On 2026-12-01 the preview answered #83's merge commit 508794e at 10:54:36Z and from 10:57Z to 11:12Z answered another pull request's build, after #84 merged at 10:56:48Z; the reviewer could not exercise P2-N111's criterion 12, and the criterion was later exercised from an attached assistant session in a quiet moment. A reviewer today can only compare `service_identity` before and after, and stop if it changed.\n\nWhat the plan settles. Whether the answer is a stack per pull request (with what that costs, how many may exist, and how each is torn down, given the preview deploy role's names and R19), a queue that gives one verification the stack until it closes, or a claim on the stack the service records and honours; what `PREVIEW_DEPLOYS` and the endpoint in a claim's answer become; how the fixture project is kept from one exercise spoiling the next (D293: a preview exercise left the fixture's one leaf held; the fixture was reset by hand); and how it fits P2-N116, where the service answers what a reviewer needs from the preview.\n\nEvidence of 2026-12-03, from the attached assistant, recorded when the owner approved this node's start. Preview deploys by sessions ran every few minutes from 19:52 to 21:06 UTC (runs 47189842895 to 47203078931 of preview.yml). The stack deployed for majodali/project-orchestrator-service#123 at 20:12 answered #125's merge commit 351d47b by 20:36 and another pull request's, 291679c, by 21:10. Two of the runs (47197358378, 47203078931) failed at the step \"Smoke test — preview Function URL\"; the cause was not read. The assistant made P2-N127's criterion 12 call in a gap, reading `service_identity` before and after. That exercise also left the fixture with an open verify task (T002) and an open pull request (majodali/orchestrator-preview#1), one more case of an exercise changing the fixture for the next."
+      "note": "Added at the owner's instruction, 2026-12-01 (D294, raised by the reviewer of P2-N111 in T388 and answered A). It carries no repository while it is planned; its work will be in majodali/project-orchestrator-service. It starts by itself: D204 (standing) keeps the owner's approval for a repository, grant, credential or spending new to the project, and the plan this node now carries needs none of those.\n\nWhy. There is one preview stack, under one concurrency group, and the service dispatches a preview run at task_open of every verify step on a node that carries a pull request in the previewed repository (P2-N074). With the service firing verifications minutes apart, one verification's deploy overwrites another's. On 2026-12-01 the preview answered #83's merge commit 508794e at 10:54:36Z and from 10:57Z to 11:12Z answered another pull request's build, after #84 merged at 10:56:48Z; the reviewer could not exercise P2-N111's criterion 12, and the criterion was later exercised from an attached assistant session in a quiet moment. A reviewer today can only compare `service_identity` before and after, and stop if it changed.\n\nWhat the plan settles, in docs/plans/p2-n121-preview-reservation.md (T677): a preview reservation, the one open task that holds a previewed repository's preview stack, derived from a pair of journal lines; the dispatch moved out of the verify claim into a tool the reviewer calls, `preview_reserve`, which also re-dispatches and releases early; why not a stack per pull request (the preview deploy role's one stack name, the 64-character name cut, the endpoint that stops being configuration, R19); that `PREVIEW_DEPLOYS` and the endpoint are unchanged; the fixture restored to a baseline by every preview deploy (D293); and how it fits P2-N116. Three children, 15 criteria, no owner action."
     },
     {
       "id": "P2-N071",
@@ -22012,7 +22015,7 @@
       "id": "T679",
       "node": "P5-N055",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mr8Jv4dWj2hCfnHe6m",
@@ -22021,11 +22024,11 @@
         "out": null
       },
       "opened": "2026-12-03T21:53:00Z",
-      "closed": null,
+      "closed": "2026-12-03T22:09:28Z",
       "base": "afe9c317236a39687be9aaf07f0d0a9ce0e38c88",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N051 (open decision in the node panel, with its context or a call to the assistant) against its criteria at PR #118's head, third round after T605 and T660 both failed on mergeability.",
+      "ref": "1737cc501448985467122f0ab263f1e92022f942",
+      "pr": "majodali/project-orchestrator-service#118",
+      "summary": "Criteria 1-7 met at head 1737cc5: build, 1011 tests, lint, format and the ten decisionContextCheck browser checks pass locally; all six CI checks green. Fails on mergeability only, third round: main f7fe2da (#132, #133) conflicts in src/view/treePage.ts, test/viewActions.test.ts, test/viewPages.test.ts. Rework: merge main, take main's dcount badge and its three count assertions, keep P5-N051 elsewhere.",
       "notes": null,
       "taken": "service"
     },
