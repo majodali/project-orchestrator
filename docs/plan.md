@@ -24,7 +24,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The owner's queue in the empty panel (P5-N068) [majodali/project-orchestrator-service] [verifying]
 - The deploy role's permissions for the plan state bucket (P2-N188) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -35,6 +34,7 @@ Gated nodes:
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
 - A parent row that shows its children's progress (P5-N065) [majodali/project-orchestrator-service] [executing] — T699
 - Search that reaches any node in two actions (P5-N067) [majodali/project-orchestrator-service] [verifying] — T704
+- The owner's queue in the empty panel (P5-N068) [majodali/project-orchestrator-service] [verifying] — T711
 - Verification of A node panel that leads with what needs you (P5-N076) [majodali/project-orchestrator-service] [specified] — T707
 - Verification of An open decision in the node panel, with its context or a call to the assistant (P5-N055) [majodali/project-orchestrator-service] [specified] — T709
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
