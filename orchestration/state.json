@@ -18593,6 +18593,27 @@
       "summary": "Verify P2-N058, The pilot on this deployment, against its outcome and criteria: check every criterion myself against the pull requests at their heads, their checks and branches, and the files as they stand.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T573",
+      "node": "P2-N170",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MucCHJsygKgnRXMHDr",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T09:55:38Z",
+      "closed": null,
+      "base": "b58d4435da493cfa3b0ab4dc9c9cdc38c8edca99",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N057, The view over several projects, against its outcome and criteria: check each criterion on the pull request's head, its checks and branch, and close with the verdict.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
