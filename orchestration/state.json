@@ -26620,9 +26620,11 @@
         "six plus parked as a seventh"
       ],
       "default": "six as shown: in progress is read from the children's bar, paused above shows as waiting, parked sits behind a filter",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T593 at close.",
+      "chosen": "six as shown: in progress is read from the children's bar, paused above shows as waiting, parked sits behind a filter",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D435, D436, D437, D438, D440, D441, D443, D445, D446 - approve all as recommended.",
       "standing": false,
       "source": null
     },
