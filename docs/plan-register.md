@@ -207,7 +207,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N074 [done] Preview dispatch from the service
     - P2-N075 [done] Verification against a preview in the process pages
     - P2-N099 [done] Three faults of the first automatic preview dispatch
-    - P2-N121 [planned] A preview a verification can rely on for its own pull request — plan: plans/p2-n121-preview-reservation.md
+    - P2-N121 [specified] A preview a verification can rely on for its own pull request — plan: plans/p2-n121-preview-reservation.md · spec: specs/p2-n121-preview-reservation.md
   - P2-N071 [done] The break down offer and the planning step's repository — plan: plans/p2-n071-break-down-and-repository.md · spec: specs/p2-n071-break-down-and-repository.md
     - P2-N111 [done] The step's repository and the break down offer in the loop — plan: plans/p2-n071-break-down-and-repository.md
     - P2-N112 [done] The offer rule in this repository's pages and tools — plan: plans/p2-n071-break-down-and-repository.md
