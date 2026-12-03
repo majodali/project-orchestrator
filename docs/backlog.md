@@ -142,6 +142,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Reviewer entry for the service repository in the fire settings** (P2-N083) — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Repository field on node_add** (P2-N086) [majodali/project-orchestrator-service] — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Pull request description and checks in the verify claim's answer** (P2-N087) [majodali/project-orchestrator-service] — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
+- [x] **View that updates itself and leads with what matters** (P2-N028) — When: 2026-12-03. Status: done. Pointer: [plan](plans/view-that-leads-and-updates.md).
 - [x] **Tree page that updates itself** (P2-N037) [majodali/project-orchestrator-service] — When: 2026-11-22. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Four lists ahead of the tree** (P2-N038) [majodali/project-orchestrator-service] — When: 2026-11-23. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Rework cost measured against the reviews it replaces** (P2-N029) — When: 2026-11-23. Status: done. Pointer: [plan](plans/p2-n029-rework-cost.md).
@@ -243,7 +244,6 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The records of where the state lives** (P2-N138) — When: after P2-N137. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
 - [ ] **Several projects and repositories in one instance** (P2-N026) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n026-several-projects.md), [spec](specs/p2-n026-several-projects.md).
 - [ ] **The bare endpoint path retired** (P2-N059) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
-- [ ] **View that updates itself and leads with what matters** (P2-N028) — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/view-that-leads-and-updates.md).
 - [ ] **Scratch project that compares review regimes** (P2-N051) — When: not dated. Status: planned, waiting on the owner. Pointer: [plan](plans/p2-n051-review-regimes.md).
 - [ ] **A preview a verification can rely on for its own pull request** (P2-N121) — When: not dated. Status: planned, in flight. Pointer: [plan](plans/p2-n121-preview-reservation.md).
 - [ ] **What a reviewer needs from the preview, answered by the service** (P2-N116) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md).
