@@ -4297,7 +4297,7 @@
         "spec": "docs/specs/p2-n006-pilot-adoption.md"
       },
       "done": null,
-      "note": "Re-planned by T131 (P4-N022). The migration onto the service is delivered by the rebuild, and the enlistment and import by P4-N027. What remains is the adoption that P4-N027 leaves to a separate node (RU-017). It writes to majodali/methodology-tools, which needs a new grant (D065 covers P4-N027 only), so it starts on approval."
+      "note": "Re-planned by T131 (P4-N022). The migration onto the service is delivered by the rebuild, and the enlistment and import by P4-N027. What remains is the adoption that P4-N027 leaves to a separate node (RU-017). It writes to majodali/methodology-tools, and D463 extends D065's grant from P4-N027 to this node and its children, leaving start auto: the clause that said it starts on approval is spent.\n\nBroken down by T667 into the five children its specification carries (docs/specs/p2-n006-pilot-adoption.md), each entered specified with that document's criteria list: P2-N180 the vendoring generator here, P2-N181 methodology-tools' instructions and pin, P2-N182 both hooks and the role pages there, P2-N183 the service-owned guard there, P2-N184 the run and the adoption record here. The slice that runs end to end is P2-N180 → P2-N181 → P2-N182 → P2-N184, with P2-N183 joining late. The specification's O1 — methodology-tools in the claiming session's repository scope, with git write access — is due before P2-N181 works, and no child's start waits on it."
     },
     {
       "id": "P2-N180",
