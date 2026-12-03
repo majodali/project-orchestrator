@@ -25535,9 +25535,11 @@
         "a section of docs/process/runs.md"
       ],
       "default": "a new page, docs/process/merging.md, linked from the task loop, as D418 placed P6-N010's mechanisms on docs/process/runs.md",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T587 at close.",
+      "chosen": "a new page, docs/process/merging.md, linked from the task loop, as D418 placed P6-N010's mechanisms on docs/process/runs.md",
+      "decided": "2026-12-03",
+      "rationale": "Closed by the attached assistant under D423 (standing), closure 4 of the trial of twenty. Its recommendation is the default. The same placement D418 gave P6-N010's mechanisms; the task loop page is at its bound. A later decision can undo it; it adds no term, rule, dependency or setting and changes no test condition.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     }
