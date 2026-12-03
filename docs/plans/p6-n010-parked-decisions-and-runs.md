@@ -139,27 +139,27 @@ fields). The break down step enters both `specified`, with this
 document as each child's `docs.plan`; their criteria are below, so
 each offers `execute` and needs no planning step of its own.
 
-**A. The parked decision, the budget and the run in the service.**
+**A (P6-N014). The parked decision, the budget and the run in the service.**
 `repository`: majodali/project-orchestrator-service. `after`: none.
 Outcome: The service carries the decision's `parked` field, a node's
 `budget`, the run's journal lines, its wake and `run_read`, with
-every refusal and the one decision above.
+every refusal and the one decision its specification fixes.
 
-**B. The parked decision, the budget and the run in the process
-pages.** `repository`: null, this repository. `after`: A, because it
-describes what A enforces. Outcome: This repository's process and
-role pages carry the two fields, the deferred done move, the fires a
-budget stops, the one decision, the run's records and `run_read`, at
-the place ask 1 settles.
+**B (P6-N015). The parked decision, the budget and the run in the
+process pages.** `repository`: null, this repository. `after`: A
+(P6-N014), because it describes what A enforces. Outcome: This
+repository's process and role pages carry the two fields, the
+deferred done move, the fires a budget stops, the one decision, the
+run's records and `run_read`, on `docs/process/runs.md` (D418).
 
-Order: A, then B. Only C7 (P6-N011) waits on this node; the work is
-independent of C2, C3, C3a, C4 and C5 (P6-N005 to P6-N009), touching
-neither the fence, the acceptance check, the tool points, the merge
-rule nor the review rules (RU-018). **Repository access** (RU-016):
-child A writes majodali/project-orchestrator-service, child B this
-repository, both in the project's approved scope.
+Order: A (P6-N014), then B (P6-N015). Only C7 (P6-N011) waits on this
+node; the work is independent of C2, C3, C3a, C4 and C5 (P6-N005 to
+P6-N009), touching neither the fence, the acceptance check, the tool
+points, the merge rule nor the review rules (RU-018). **Repository
+access** (RU-016): child A writes majodali/project-orchestrator-service,
+child B this repository, both in the project's approved scope.
 
-## Criteria of child A
+## Criteria of child A (P6-N014)
 
 Every refusal and behaviour below carries a test of its own.
 
@@ -209,7 +209,7 @@ Every refusal and behaviour below carries a test of its own.
    P2-N081's answer budget, the size recorded whichever way it falls
    (RU-019), and the service's own checks and tests pass.
 
-## Criteria of child B
+## Criteria of child B (P6-N015)
 
 1. [The state model](../process/state-model.md) lists `parked` in the
    decision fields and `budget` in the node fields, each with its
