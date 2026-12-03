@@ -84,7 +84,6 @@ Gated nodes:
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [specified] — after The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [specified] — after The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service]
 - The records of where the state lives (P2-N138) [specified] — after The held state and its mirror (P2-N137) [majodali/project-orchestrator-service]
-- View trial with its measured delay (P2-N041) [majodali/project-orchestrator-service] [specified] — after Session, duration and criteria on pages (P2-N039) [majodali/project-orchestrator-service]
 - Session field adopted in this repository (P2-N042) [specified] — after Session, duration and criteria on pages (P2-N039) [majodali/project-orchestrator-service]
 - The reviewer's page and the process pages on a reading (P2-N128) [specified] — after The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service]
 
@@ -762,10 +761,6 @@ Documents: [plan](plans/orchestration-service.md).
     A task records the session that opened it, and the view shows each task's session and duration, each node's criteria from its documents, and the other nodes that link the same documents.
     after P2-N038
     Note: Slice C of docs/plans/view-that-leads-and-updates.md: sections 6 and 7, criteria 12 to 15 and 18. Waits for P2-N038, whose "Running" row shows the session. Writes to majodali/project-orchestrator-service (RU-016); the owner merges there by hand and a merge deploys. May run beside the panel slice: it edits the schema, nodePage.ts and taskPage.ts. Links no plan document because it edits none here.
-  - **View trial with its measured delay** (P2-N041, specified) [majodali/project-orchestrator-service]
-    A record in the service's runbook gives, for five plan changes on the deployed view, the time from commit to shown, and the number of GitHub reads one open tab causes in an hour.
-    after P2-N039
-    Note: Slice E of docs/plans/view-that-leads-and-updates.md: criteria 19 and 20, each met by its record (RU-019). Needs the four slices before it merged and deployed. Writes docs/runbook.md in majodali/project-orchestrator-service (RU-016); the owner merges there by hand. D086 is decided again from this record. Links no plan document because it edits none here.
   - **Session field adopted in this repository** (P2-N042, specified)
     This repository's pinned service version knows the task's session field, and docs/process/state-model.md describes it, so plan-state check accepts a state file that carries it.
     after P2-N039
