@@ -19353,6 +19353,27 @@
       "summary": "Specify P6-N008, the merge rule on a node: write docs/specs/p6-n008-merge-rule-on-a-node.md from the plan, and enter the children the plan names, one per repository.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T599",
+      "node": "P6-N005",
+      "step": "break down",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mrr2uCDDVHJbBa28fM",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T17:32:17Z",
+      "closed": null,
+      "base": "1748ffb717999073bb97497eb133626fc459036b",
+      "ref": null,
+      "pr": null,
+      "summary": "Break down P6-N005 into its children per the revised specification: the fence registry and node field, the service's refusals at an execute close, and the process pages, one child per repository.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

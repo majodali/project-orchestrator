@@ -172,7 +172,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The pilot's real tasks recorded** (P6-N002) — When: after P2-N006. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **This project promoted to C2** (P6-N003) — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p6-n003-promotion-to-c2.md), [spec](specs/p6-n003-promotion-to-c2.md).
 - [ ] **Allegro's plan state in its own repository** (P6-N004) — When: after P6-N002, P6-N003. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
-- [ ] **The fence on a node** (P6-N005) [majodali/project-orchestrator-service] — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-on-a-node.md).
+- [ ] **The fence on a node** (P6-N005) [majodali/project-orchestrator-service] — When: not dated. Status: specified, in flight. Pointer: [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-on-a-node.md).
 - [ ] **The acceptance check on a node** (P6-N006) [majodali/project-orchestrator-service] — When: after P6-N005. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **The tool points on a node** (P6-N007) [majodali/project-orchestrator-service] — When: after P6-N006. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **The merge rule on a node** (P6-N008) [majodali/project-orchestrator-service] — When: not dated. Status: planned, in flight. Pointer: [plan](plans/p6-n008-merge-rule-on-a-node.md).

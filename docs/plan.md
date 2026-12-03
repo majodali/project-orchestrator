@@ -25,11 +25,12 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The fence on a node (P6-N005) [majodali/project-orchestrator-service] [specified]
+None.
 
 ## In flight
 
 - This project promoted to C2 (P6-N003) [executing] — T569
+- The fence on a node (P6-N005) [majodali/project-orchestrator-service] [specified] — T599
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [planned] — T598
 - Verification of The parked decision, the budget and the run in the process pages (P6-N017) [specified] — T596
 - A budget's stop that holds while its decision is open (P6-N018) [majodali/project-orchestrator-service] [executing] — T595
