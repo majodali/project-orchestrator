@@ -28723,9 +28723,11 @@
         "Investigate treeSkeletonCheck.ts's flakiness as its own node before verifying this one."
       ],
       "default": "Re-run the job once before verifying; treat a repeat of either as a pre-existing flake to track separately, not a block on this node.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T646 at close.",
+      "chosen": "Re-run the job once before verifying; treat a repeat of either as a pre-existing flake to track separately, not a block on this node.",
+      "decided": "2026-12-03",
+      "rationale": "Closed by the attached assistant under D423 (standing), closure 18 of 20. Its recommendation is the decision's default; a re-run changes no test condition and a later decision can undo it; it is none of D423's excluded kinds. A repeat of either failure is tracked as its own question, not decided here.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     }
