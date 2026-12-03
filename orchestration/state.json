@@ -2232,7 +2232,7 @@
     {
       "id": "P3-N007",
       "kind": "work",
-      "title": "Project model type and K-003 amendment draft",
+      "title": "Project model type and progress-truth amendment draft",
       "outcome": "The Project model becomes a declared type of this repository, and the K-003 (the Backlog is the single source of progress truth) amendment exists as a reviewed proposal ready for the owner to carry.",
       "stage": "done",
       "parent": "P3-N002",

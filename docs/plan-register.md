@@ -89,7 +89,7 @@ Dependencies are in the state file, not in sibling order.
     - P3-N024 [done] Checker extension-point proposal ready to carry — plan: plans/p3-n015-sequence-demonstration.md
   - P3-N002 [broken-down] Comprehension model — plan: plans/p3-n002-comprehension-model.md · spec: specs/p3-n002-comprehension-model.md
     - P3-N006 [done] Thin end-to-end slice of the model — plan: archive/plans/p3-n006-thin-end-to-end-slice.md · spec: specs/p3-n002-comprehension-model.md
-    - P3-N007 [done] Project model type and K-003 amendment draft — plan: archive/plans/p3-n007-type-declared-amendment-drafted.md · spec: specs/p3-n002-comprehension-model.md
+    - P3-N007 [done] Project model type and progress-truth amendment draft — plan: archive/plans/p3-n007-type-declared-amendment-drafted.md · spec: specs/p3-n002-comprehension-model.md
     - P3-N008 [planned] [gated: owner review of the plan] This project's nodes in the outcome-and-edge form — plan: plans/p3-n008-instance-over-this-repository.md · spec: specs/p3-n025-outcomes-and-dependencies.md
   - P3-N025 [broken-down] Re-plan of the comprehension line around outcomes and dependencies — plan: plans/p3-n025-outcomes-and-dependencies.md · spec: specs/p3-n025-outcomes-and-dependencies.md
     - P3-N026 [done] The outcome-and-edge form on one subtree — spec: specs/p3-n025-outcomes-and-dependencies.md
