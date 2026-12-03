@@ -108,7 +108,7 @@ reviewer records which task held the stack and closes `blocked` naming
 the criterion it could not exercise: the rework path, not an owner
 question.
 
-### 4. The fixture's baseline, restored by every deploy
+### 4. The fixture's reset state, restored by every deploy
 
 `project_reset` takes a project repository and a complete state
 document, validates it with the model's own check, and writes it as
@@ -120,13 +120,13 @@ setting, `RESETTABLE_PROJECTS`, read the way `PREVIEW_DEPLOYS` is
 `vars.PREVIEW_MCP_PROJECTS`; `deploy.yml` sets nothing, so production's
 list is empty and every call there is refused by name. Both workflow
 files are always `main`'s own, so a pull request cannot make
-production resettable. The baseline is a file in the service
+production resettable. The reset state is a file in the service
 repository, beside the scripts that exercise the preview, and
 `preview.yml` posts it to the preview's endpoint after `live` is
 promoted, with the token it already reads. So every preview deploy
-leaves the fixture at its baseline, D293's repair by hand is not needed
-again, and neither the fixture repository nor the preview App gains
-anything.
+leaves the fixture at its reset state, D293's repair by hand is not
+needed again, and neither the fixture repository nor the preview App
+gains anything.
 
 ## How it fits P2-N116
 
@@ -217,7 +217,7 @@ variable the preview already reads.
    `vars.PREVIEW_MCP_PROJECTS` and `deploy.yml` sets it not at all, so
    a production deployment refuses every call by name, shown by a test
    over an empty list.
-10. (C2) The fixture's baseline is a file in the service repository,
+10. (C2) The fixture's reset state is a file in the service repository,
     which `preview.yml` posts to the preview endpoint after `live` is
     promoted, with the token read at run time the way
     `scripts/preview-endpoint-check.sh` reads it, and no token value
@@ -247,10 +247,10 @@ variable the preview already reads.
     the route check pass; and no pull request changes one of the five
     files the service owns.
 
-## Decisions for the gate
+## Decisions, answered at the gate
 
-Three, each with its options and default in the view; this plan is
-written to the defaults.
+Three, answered 2026-12-03 — **D473** A, **D474** A, **D475** B, which
+strikes *baseline*. The options as put, and this plan's defaults:
 
 1. **Where the preview is deployed from.** Default: move the dispatch
    out of the `verify` claim into `preview_reserve`, superseding
@@ -285,7 +285,8 @@ written to the defaults.
    one open task that holds a previewed repository's preview stack;
    *the reserving task*, the task that holds it; *a baseline*, the
    state document a reset writes a fixture project back to. Default:
-   ratify all three.
+   ratify all three. Answered B: *baseline* struck for Allegro's own
+   meaning, the document named **the reset state** above.
 
 ## References
 
