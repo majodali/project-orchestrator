@@ -2963,14 +2963,14 @@
       "repository": null,
       "after": [],
       "hold": null,
-      "start": "approve",
+      "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": null,
         "spec": null
       },
       "done": null,
-      "note": "Raised by the reviewer of P4-N045 (T204) as D116, after D112 left the finding for a separate node. `mtool audit form` over majodali/methodology-tools reports one violation that predates the import: CLAUDE.md's Binding block names methodology v1.5.0 while docs/classification.md pins 1.6.0. Writes to majodali/methodology-tools (granted by D065 for P4-N027), where the owner merges, so it starts on approval. A session in this repository cannot push there, and a helper session in methodology-tools has needed the owner's go-ahead inside it (P4-N045, T194). Not yet established: whether the block is a cache the methodology says to refresh by a set procedure."
+      "note": "Raised by the reviewer of P4-N045 (T204) as D116, after D112 left the finding for a separate node. `mtool audit form` over majodali/methodology-tools reports one violation that predates the import: CLAUDE.md's Binding block names methodology v1.5.0 while docs/classification.md pins 1.6.0. Writes to majodali/methodology-tools (granted by D065 for P4-N027), where the owner merges, so it starts on approval. A session in this repository cannot push there, and a helper session in methodology-tools has needed the owner's go-ahead inside it (P4-N045, T194). Not yet established: whether the block is a cache the methodology says to refresh by a set procedure.\n\nReleased to start by itself at the owner's instruction, 2026-12-03 (\"Apply D204 to any nodes that are ready and safe to start.\"). It needs no repository or grant new to the project, no credential or setting only the owner holds, and no spending."
     },
     {
       "id": "P4-N031",
