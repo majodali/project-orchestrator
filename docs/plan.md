@@ -35,7 +35,6 @@ Gated nodes:
 
 - This project promoted to C2 (P6-N003) [executing] — T569
 - Verification of The view over several projects (P2-N170) [majodali/project-orchestrator-service] [specified] — T573
-- The pilot on this deployment (P2-N058) [verifying] — T574
 
 ## In progress, children carry the work
 
@@ -55,6 +54,7 @@ Gated nodes:
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
 - The view over several projects (P2-N057) [majodali/project-orchestrator-service] [verifying]
+- The pilot on this deployment (P2-N058) [verifying]
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 
@@ -86,7 +86,6 @@ Gated nodes:
 ## Blocked
 
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
-- Verification of The pilot on this deployment (P2-N169) [specified] — T572: Criteria 1 and 4 met (methodology-tools#25 head 5ea2ade; how-we-work.md 209 lines, project-path sentence; CI green). Criteria 2 and 3 not met: no record of a session started in methodology-tools calling service_identity or plan_read, and no .claude/settings.json there enabling the server. Also methodology-tools#25 is recorded on no task, so nothing merges it.
 
 ## The plan
 
@@ -616,8 +615,6 @@ Documents: [plan](plans/orchestration-service.md).
     majodali/methodology-tools reaches this deployment on its own project path, a session there confirms it by service_identity and reads that repository's own plan, and the enlistment page says so.
     after P2-N054
     Note: Child 5 of P2-N026. Criteria: docs/specs/p2-n026-several-projects.md, "The children", child 5, and this note. It carries the owner's D140, answer A: the pilot joins this deployment as its second project instead of taking its own instance, which makes P4-N046 unnecessary as written and re-points P4-N047 at a project path here. Writes to majodali/methodology-tools, which carries its state file already (P4-N045, done) and is not new to the project, and to docs/process/how-we-work.md in majodali/project-orchestrator: two pull requests under one task, neither waiting on the other. Starts on approval, because it writes to another repository. After P2-N054. Criteria. (1) .mcp.json in majodali/methodology-tools names /mcp/majodali/methodology-tools, with the bearer header and the 30000 timeout unchanged and no token in the file. (2) A session started in that repository calls service_identity and it answers majodali/methodology-tools. (3) plan_read there answers that repository's own orchestration/state.json. (4) docs/process/how-we-work.md, "Enlisting a repository", says a project's .mcp.json names its own project path, and the file stays at or below 209 lines. Criterion 4's ceiling was 200 lines at the specification's finding F8; D420 raises it to 209, matching D358/D407's settlement of this page after P2-N166's rewrap, so the sentence replaces a line there rather than being added to one. This node does not carry adoption of the task loop by methodology-tools' own sessions, which is P2-N006 (RU-017). The specification's C-a, C-b and C-c bind this child as well as its own list, insofar as they reach it. Recorded at the owner's instruction, 2026-12-03 (D417; D420 on this node, the same answer). Criterion 4's bound on docs/process/how-we-work.md is 209 lines, D358's bound, not 200; the page was rewrapped at 72 columns by P2-N166 and stands at 209. This node's task also corrects the figure where docs/outcome-and-edge-form.md states 200 for this criterion, now fixed at docs/outcome-and-edge-form.md:171. D407's word bound, about 1,750 words, stands beside it.
-    - check: **Verification of The pilot on this deployment** (P2-N169, specified, blocked: T572: Criteria 1 and 4 met (methodology-tools#25 head 5ea2ade; how-we-work.md 209 lines, project-path sentence; CI green). Criteria 2 and 3 not met: no record of a session started in methodology-tools calling service_identity or plan_read, and no .claude/settings.json there enabling the server. Also methodology-tools#25 is recorded on no task, so nothing merges it.)
-      P2-N058 is verified against its outcome.
   - **The bare endpoint path retired** (P2-N059, specified) [majodali/project-orchestrator-service]
     No enlisted repository names the bare endpoint any more, the route that served the first project without a project segment is gone, and the smoke test calls a project path.
     after P2-N058

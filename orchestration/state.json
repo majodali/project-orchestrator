@@ -3794,10 +3794,7 @@
       "parent": "P2-N058",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T572: Criteria 1 and 4 met (methodology-tools#25 head 5ea2ade; how-we-work.md 209 lines, project-path sentence; CI green). Criteria 2 and 3 not met: no record of a session started in methodology-tools calling service_identity or plan_read, and no .claude/settings.json there enabling the server. Also methodology-tools#25 is recorded on no task, so nothing merges it."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -18622,7 +18619,7 @@
       "id": "T574",
       "node": "P2-N058",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrYSyv2icJgTbqhyoa",
@@ -18631,11 +18628,11 @@
         "out": null
       },
       "opened": "2026-12-03T10:01:03Z",
-      "closed": null,
+      "closed": "2026-12-03T10:09:43Z",
       "base": "0a7cc508d151181017824abf4785222d08ce3394",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework P2-N058: fix criteria 2 and 3 (methodology-tools session confirms service_identity and plan_read against this deployment) and link methodology-tools#25 to this task.",
+      "ref": "d64f4e4ff13b13db14c1ca9ff3233701a284f670",
+      "pr": "majodali/methodology-tools#25",
+      "summary": "Added methodology-tools' .claude/settings.json: enableAllProjectMcpServers only (hooks deferred to P2-N006/RU-017). Verified with a session started in methodology-tools: service_identity answers majodali/methodology-tools; plan_read answers its own orchestration/state.json. Criteria 1 and 4 already stood (PR164, T570). methodology-tools#25 now carries a task.",
       "notes": null,
       "taken": "service"
     }
