@@ -2022,6 +2022,27 @@
       "note": "Child C5 of P5-N050, the answer to the owner's words about finding and drilling down in few steps. Criteria: the three items under C5 in docs/specs/p5-n050-view-redesign.md, The children; the behaviour is that document's section Search, and reach in two actions. A node shows when it matches, when an ancestor matches, or when a descendant matches, so every match is reachable and no branch shows whose subtree holds no match; ancestor paths are dimmed and matched text marked. Clearing the box restores the fold state the owner had before typing. The box sits in the row above the tree with the \"Next needing you\" control, \"Collapse all\" and the count shown of the total; the four fold presets go (the plan, What is removed from the page).\n\nWaits for P5-N063, which builds the row the box sits in. Work in majodali/project-orchestrator-service, src/view/appScript.ts and treePage.ts; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031).\n\nIt rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy)."
     },
     {
+      "id": "P5-N068",
+      "kind": "work",
+      "title": "The owner's queue in the empty panel",
+      "outcome": "With no node selected the panel is what the owner has to act on: every open decision, every start waiting on approval and every held node, each a link that selects its node.",
+      "stage": "specified",
+      "parent": "P5-N050",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P5-N063"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n050-view-redesign.md",
+        "spec": "docs/specs/p5-n050-view-redesign.md"
+      },
+      "done": null,
+      "note": "Child C6 of P5-N050, the answer to the owner's words about knowing what needs attention. Criteria: the one item under C6 in docs/specs/p5-n050-view-redesign.md, The children; the content is that document's section The panel, first paragraph. This is what the present counts line gestures at without being actionable (the plan, The panel). The check asserts the counts match the fixture's.\n\nWaits for P5-N063, which builds band 3's panel pane. Work in majodali/project-orchestrator-service, src/view/nodePanel.ts; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031).\n\nIt rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy)."
+    },
+    {
       "id": "P5-N051",
       "kind": "work",
       "title": "An open decision in the node panel, with its context or a call to the assistant",
