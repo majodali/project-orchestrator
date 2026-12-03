@@ -1,7 +1,8 @@
 # Methodology-tools' own sessions on the task loop
 
-Status: active (planned on 2026-12-03, task T643 on P2-N006). The
-grant question below gates the node until the owner answers it.
+Status: active (planned on 2026-12-03, task T643 on P2-N006;
+specified by T666 and broken down by T667, which entered the five
+children below). The grant question below is answered: D463.
 
 Reader: the owner, and any session doing this node or one of the
 children proposed at the end. It assumes this repository's README and
@@ -130,13 +131,13 @@ available the moment D001 is answered.
 Repositories: majodali/methodology-tools (write) and this one. RU-016
 asks the owner only for a repository new to the project, and
 methodology-tools is no longer new — D065 granted it, and P4-N045,
-P4-N047 and P2-N058 wrote there. But D065 granted it "for the pilot
-node only", which is P4-N027, so the extension to this node is the
-owner's to confirm: ask 1.
+P4-N047 and P2-N058 wrote there. D065 granted it "for the pilot
+node only", which is P4-N027, so the extension was ask 1, and D463
+answered it: the grant extends to this node and its children.
 
-The node's own record says it "starts on approval" while its `start`
-is `auto`. Ask 1 settles that too. Until it is answered the node
-offers no step, so nothing turns on the flag today.
+D463 settled the flag in the same answer. `start` stays `auto` for
+this node and for every child, and the record's "starts on approval"
+clause is spent; T667 struck it from the node's note.
 
 Each pull request in methodology-tools is opened by the session and
 merged by the service when the task is accepted; the owner merges
@@ -152,7 +153,8 @@ action O1.
 - **O1. methodology-tools in the claiming session's repository
   scope, with write access.** The P4-N047 trial wrote there only as
   the GitHub App, through the service; the children below push
-  branches and open pull requests. Needed before child 1 works.
+  branches and open pull requests. Needed before P2-N181, the first
+  child that pushes a branch there, works.
 - **O2. D001 answered in methodology-tools' view** (its default
   lifts the hold). Needed before its `task_next` can offer P1-N016;
   the other three open nodes are unaffected.
@@ -240,27 +242,30 @@ by the record, whichever way the number falls (RU-019).
     `npm run check`, `npm test`, `npm run lint` and `npm run format`
     pass on every pull request of this node.
 
-## Proposed children
+## The children, as entered
 
-A recommendation for this node's specify step, not yet entered. Cut by
-feature, with the thin end-to-end slice first.
+Entered by the break down step, T667, from
+[the specification](../specs/p2-n006-pilot-adoption.md), which cut
+five where this plan proposed four: a node carries one `repository`,
+so the generator here and the copies in methodology-tools are two
+nodes, not one. Each child is `specified`, carrying the criteria list
+that document wrote for it under the heading named below, so each
+offers `execute` and needs no planning step of its own.
 
-1. **The two hooks and the role pages in methodology-tools** —
-   criteria 1 to 7. One pull request in methodology-tools for the
-   copies and the settings, one here for the generator and the
-   `--check` step. Depends on nothing.
-2. **Methodology-tools' instructions on the loop** — criteria 8 to
-   10. One pull request there: `CLAUDE.md`,
-   `docs/classification.md` and the pin. Independent of child 1
-   (RU-018).
-3. **The service-owned files guarded in methodology-tools** —
-   criterion 11. One pull request there adding the first workflow and
-   the guard. Independent of children 1 and 2.
-4. **The pilot's first real tasks and the adoption record** —
-   criteria 12 to 17. After children 1 and 2: the hooks and the
-   instructions are what the run exercises.
+| Child | Node | Repository | Waits for | Criteria here |
+|---|---|---|---|---|
+| C1, the vendoring generator | P2-N180 | this one | nothing | 3, 4, 18 |
+| C3, methodology-tools' instructions and pin | P2-N181 | methodology-tools | nothing | 8, 9, 10 |
+| C2, both hooks and the role pages | P2-N182 | methodology-tools | P2-N180, P2-N181 | 1, 2, 5, 6, 7 |
+| C4, the service-owned guard | P2-N183 | methodology-tools | P2-N180, P2-N181 | 11 |
+| C5, the run and the adoption record | P2-N184 | this one | P2-N182 | 12 to 17 |
 
-Criterion 18 is every child's.
+The slice that runs end to end is P2-N180 → P2-N181 → P2-N182 →
+P2-N184; P2-N183 joins it late because it ships vendored files too.
+Dependencies are real, not sibling order (RU-018), and the
+specification says why each one holds: P2-N182 and P2-N183 need the
+copies P2-N180 writes and the pin P2-N181 moves, and P2-N184
+exercises what P2-N182 installs. Criterion 18 is every child's.
 
 ## What this plan does not cover
 

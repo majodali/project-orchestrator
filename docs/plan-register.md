@@ -74,7 +74,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N048 [done] A project select at the top of the view
   - P5-N049 [done] Node titles that read as the plan
   - P5-N050 [broken-down] The view redesigned for comprehension, attention, progress and reach — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
-    - P5-N063 [executing] The landing page that fits one screen — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
+    - P5-N063 [verifying] The landing page that fits one screen — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N064 [specified] Six statuses, each a colour and a glyph — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N065 [specified] A parent row that shows its children's progress — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N066 [specified] The progress and velocity strip — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
@@ -158,7 +158,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N021 [done] Web view v1 — spec: archive/specs/p2-n003-owner-questions-and-plan-view.md
     - P2-N023 [done] Web view UX refinement — plan: archive/plans/p2-n023-web-view-ux-refinement.md
   - P2-N006 [broken-down] Methodology-tools' own sessions on the task loop — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
-    - P2-N180 [executing] The vendoring generator widened to both hooks — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
+    - P2-N180 [verifying] The vendoring generator widened to both hooks — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
     - P2-N181 [specified] Methodology-tools' instructions on the task loop — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
     - P2-N182 [specified] Both hooks and the role pages in methodology-tools — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
     - P2-N183 [specified] A check that guards methodology-tools' service-owned files — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
@@ -194,7 +194,7 @@ Dependencies are in the state file, not in sibling order.
       - P2-N083 [done] Reviewer entry for the service repository in the fire settings
       - P2-N086 [done] Repository field on node_add
       - P2-N087 [done] Pull request description and checks in the verify claim's answer
-  - P2-N028 [verifying] View that updates itself and leads with what matters — plan: plans/view-that-leads-and-updates.md
+  - P2-N028 [verifying] [gated: T668: Scope changed during T668: the node's title, outcome, parent, repository, dependencies or documents differ from its base commit. Given status closed: Amended P2-N028's outcome via node_update to D455's three clauses. Amended docs/plans/view-that-leads-and-updates.md (D456) to what stands: the four lists superseded by per-node statuses (P5-N019), P2-N039 to P2-N042 removed and accounted for. Built nothing.] View that updates itself and leads with what matters — plan: plans/view-that-leads-and-updates.md
     - P2-N037 [done] Tree page that updates itself
     - P2-N038 [done] Four lists ahead of the tree
   - P2-N029 [done] Rework cost measured against the reviews it replaces — plan: plans/p2-n029-rework-cost.md
@@ -243,4 +243,4 @@ Dependencies are in the state file, not in sibling order.
   - P2-N171 [verifying] A write that commits never answers an error
   - P2-N175 [specified] The role pages on resending a write and on a task's showcase
   - P2-N176 [executing] A write that waits its turn when the plan is busy
-  - P2-N179 [executing] A busy hour that stays inside GitHub's limit
+  - P2-N179 [verifying] A busy hour that stays inside GitHub's limit

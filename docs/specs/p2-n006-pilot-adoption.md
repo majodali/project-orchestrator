@@ -58,7 +58,7 @@ pull request body there, and C5 copies it into the adoption record
 with the task identifier: the record is a file in this repository, and
 a session claiming a methodology-tools node cannot write it.
 
-## C1 — The vendoring generator widened to both hooks
+## C1 (P2-N180) — The vendoring generator widened to both hooks
 
 Repository: majodali/project-orchestrator. After: nothing.
 
@@ -109,7 +109,7 @@ Carries the plan's criteria 3, 4 and 18.
    and `npm run format` pass, and the pull request changes no file
    the service owns (the plan's criterion 18).
 
-## C2 — Both hooks and the role pages in methodology-tools
+## C2 (P2-N182) — Both hooks and the role pages in methodology-tools
 
 Repository: majodali/methodology-tools. After: C1, C3.
 
@@ -152,7 +152,7 @@ Carries the plan's criteria 1, 2, 5, 6 and 7.
    methodology-tools, and `plan-state check` there reports no
    violation at its head.
 
-## C3 — Methodology-tools' instructions on the task loop
+## C3 (P2-N181) — Methodology-tools' instructions on the task loop
 
 Repository: majodali/methodology-tools. After: nothing.
 
@@ -190,7 +190,7 @@ Carries the plan's criteria 8, 9 and 10.
 7. The pull request changes no file the service owns in
    methodology-tools.
 
-## C4 — A check that guards methodology-tools' service-owned files
+## C4 (P2-N183) — A check that guards methodology-tools' service-owned files
 
 Repository: majodali/methodology-tools. After: C1, C3.
 
@@ -218,7 +218,7 @@ Carries the plan's criterion 11.
 5. Whether the check is a required check is the owner's setting, and
    the pull request body says so rather than claiming it.
 
-## C5 — The pilot's first real tasks and the adoption record
+## C5 (P2-N184) — The pilot's first real tasks and the adoption record
 
 Repository: majodali/project-orchestrator. After: C2.
 
@@ -262,11 +262,11 @@ Carries the plan's criteria 12 to 17.
 
 | Plan criteria | Child |
 |---|---|
-| 1, 2, 5, 6, 7 | C2 |
-| 3, 4 | C1 |
-| 8, 9, 10 | C3 |
-| 11 | C4 |
-| 12, 13, 14, 15, 16, 17 | C5 |
+| 1, 2, 5, 6, 7 | C2 (P2-N182) |
+| 3, 4 | C1 (P2-N180) |
+| 8, 9, 10 | C3 (P2-N181) |
+| 11 | C4 (P2-N183) |
+| 12, 13, 14, 15, 16, 17 | C5 (P2-N184) |
 | 18 | C1 and C5, and as "no service-owned file changed" in C2, C3, C4 |
 
 ## What the owner does
