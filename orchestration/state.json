@@ -28208,9 +28208,11 @@
         "struck: M6's line meant this repository alone"
       ],
       "default": "carried by P2-N006; amend M6's acceptance line to say so",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T642 at close.",
+      "chosen": "carried by P2-N006; amend M6's acceptance line to say so",
+      "decided": "2026-12-03",
+      "rationale": "Closed by the attached assistant under D423 (standing), closure 14 of the trial of twenty. Its recommendation is the default. P2-N006 is where methodology-tools adopts the loop, so its orientation test belongs there. A later decision or merge can undo it; it adds no term, rule, dependency or setting and changes no test condition.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
