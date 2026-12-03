@@ -1394,3 +1394,4 @@
 {"ts":"2026-12-03T22:52:12Z","event":"fired","node":"P2-N127","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
 {"ts":"2026-12-03T22:52:12Z","event":"fired-session","node":"P2-N127","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","sessionId":"cse_015Vm2MtkSM67NunspRcEkDe","sessionUrl":"https://claude.ai/code/cse_015Vm2MtkSM67NunspRcEkDe"}
 {"ts":"2026-12-03T22:52:22Z","event":"merge-watch-failed","repository":"majodali/project-orchestrator-service","sha":"b607decdb0cc488503f99ec2324c08ad4d155517"}
+{"ts":"2026-12-03T22:52:32Z","event":"state-written","task":"T699","node":"P5-N065","stage":null,"role":null,"model":null,"session":"session_015Vm2MsPC8d4sBD9S4sFdGC","ref":"dfebc77423f95f951484fd5a7cac9b81a8009a5b","note":"task_open T699 on P5-N065, execute (P5-N065 executing): Add a segmented progress bar to a parent node's row, summarizing its descendants by status in fixed order, per spec C3."}

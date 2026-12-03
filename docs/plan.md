@@ -30,7 +30,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- A parent row that shows its children's progress (P5-N065) [majodali/project-orchestrator-service] [specified]
 - Search that reaches any node in two actions (P5-N067) [majodali/project-orchestrator-service] [verifying]
 - A node panel that leads with what needs you (P5-N069) [majodali/project-orchestrator-service] [specified]
 - Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools] [specified]
@@ -45,6 +44,7 @@ Gated nodes:
 - A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [executing] — T610
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
+- A parent row that shows its children's progress (P5-N065) [majodali/project-orchestrator-service] [executing] — T699
 - Verification of The owner's queue in the empty panel (P5-N073) [majodali/project-orchestrator-service] [specified] — T697
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T686
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
@@ -389,7 +389,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The page carries one status vocabulary of six: each a colour and a glyph with an accessible name, used alike by the gutter marks, band 1's chips and the children's bars.
     after P5-N063 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md) · 2 open decisions
     Note: Child C2 of P5-N050. Criteria: the three items under C2 in docs/specs/p5-n050-view-redesign.md, The children. The nine-to-six mapping it implements is that document's table in Nine classes, six marks, the answer D438 gave: in-progress carries no mark (the children's bar carries it), paused shows as waiting, parked is not rendered until the parked filter is on. The green left edge of a node whose task closed within 24 hours is D222's quasi-status and not one of the six. Waits for P5-N063 only because the six marks sit in the row that child builds. Work in majodali/project-orchestrator-service, src/view/; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031). C2.3 needs a hand-built fixture carrying all nine NodeClass values. It rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy).
-  - **A parent row that shows its children's progress** (P5-N065, specified) [majodali/project-orchestrator-service]
+  - **A parent row that shows its children's progress** (P5-N065, executing) [majodali/project-orchestrator-service]
     Every node with descendants carries on its own row a segmented bar of those descendants by status, in the six statuses' fixed order, folded or open.
     after P5-N063, P5-N064 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
     Note: Child C3 of P5-N050, the answer to the owner's words that a parent's row should convey progress toward the parent's outcome. Criteria: the three items under C3 in docs/specs/p5-n050-view-redesign.md, The children; the shape is that document's section The children's bar. The bar counts a node's descendants, not its children, because a parent whose one child is itself the parent of thirty says nothing; countBelow in src/view/treePage.ts already sums a subtree. It renders folded or open, so a folded parent still answers the question; its accessible name is the counts in words; no descendants, no bar. Waits for P5-N063 (the one-line row it sits in) and P5-N064 (it uses the six colours in their fixed order). Work in majodali/project-orchestrator-service, src/view/; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031). It rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy).
