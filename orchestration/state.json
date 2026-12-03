@@ -26378,9 +26378,11 @@
         "yes: the redesign starts only after all three merge"
       ],
       "default": "no: each is independent, and the redesign takes whatever has merged",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T593 at close.",
+      "chosen": "no: each is independent, and the redesign takes whatever has merged",
+      "decided": "2026-12-03",
+      "rationale": "Closed by the attached assistant under D423 (standing), closure 6 of the trial of twenty. Its recommendation is the default. The three nodes need nothing from the redesign, and waiting would only delay them. A later decision or merge can undo it; it adds no term, rule, dependency or setting and changes no test condition.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
