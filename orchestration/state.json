@@ -375,7 +375,7 @@
       "kind": "work",
       "title": "The fence on a node",
       "outcome": "A node carries a fence, written when it is specified, and an execute close is refused when its pull request touches a file outside the fence or its base is not the default branch.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -384,7 +384,7 @@
       "nextStep": "break down",
       "docs": {
         "plan": "docs/plans/p6-n005-fence-on-a-node.md",
-        "spec": null
+        "spec": "docs/specs/p6-n005-fence-on-a-node.md"
       },
       "done": null,
       "note": "Slot C2 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of the fence (\"A fence on each node, agreed\"; \"1 and 3 agreed\").\n\nImplements the fence, and the base refusal of the plan's section \"What the settlements did not cover\": never a rebase or a forced push, and no task cut from a task not yet merged, both carried by refusing an execute close whose pull request's base is not the project's default branch, naming the base. Changes docs/process/state-model.md and docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository (the specification, Notes on the fields). Waits for no sibling: it is the first of the three things the core holds. Criteria are written at this node's own plan step. Entered by the break down step, T559."
@@ -18413,7 +18413,7 @@
       "id": "T566",
       "node": "P6-N005",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2Ms2BbWXSpZNJ9PiHEA",
@@ -18422,11 +18422,11 @@
         "out": null
       },
       "opened": "2026-12-03T09:15:45Z",
-      "closed": null,
+      "closed": "2026-12-03T09:24:29Z",
       "base": "9be39133134a2cba5a6d03318483924b2c6c0706",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify P6-N005, the fence on a node: carry D413 (picomatch) and D414 (fenceRequired ratified) into the criteria of both children, fix the pattern syntax against picomatch's real behaviour, and name the next step.",
+      "ref": "179572b0269cd98d24f6a29d7d8489f50ce4a3e5",
+      "pr": "majodali/project-orchestrator#165",
+      "summary": "The specification of P6-N005, docs/specs/p6-n005-fence-on-a-node.md: picomatch's options and the three things the service does around it, the field in the state file, the order of the three checks at an execute close, the GitHub reads, the two children as field values, eight amendments to the plan's criteria, and one ask.",
       "notes": null,
       "taken": "service"
     },
@@ -24781,6 +24781,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T565 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D421",
+      "node": "P6-N005",
+      "question": "Who widens a node's fence — a change that adds a path the fence did not include — and is the term \"widening\" ratified? A node_update of fence naming an open execute task on that same node is refused, and every write to a node needs an open task, so today only the owner's own words, as ownerInstruction, can widen one.",
+      "options": [
+        "keep it the owner's, by ownerInstruction, and ratify the term widening",
+        "have the service offer the specify step again when a fence refusal gates the node, so the planner widens it under that task, and add one criterion to child A",
+        "keep it the owner's but strike the term and say \"a change that adds a path\""
+      ],
+      "default": "keep it the owner's, by ownerInstruction, and ratify the term widening, which adds nothing to build",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T566 at close.",
       "standing": false,
       "source": null
     }
