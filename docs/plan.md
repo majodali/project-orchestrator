@@ -14,6 +14,9 @@ Open decisions:
 - D460 on Verification of Re-plan, prune and hand back (P4-N079): M6 asks the orientation test to pass for both repositories; only this repository's is recorded (D070, 2026-11-16). Is the second carried by P2-N006, with M6's acceptance line amended, or does it hold P4-N008? Default: carried by P2-N006; amend M6's acceptance line to say so
 - D461 on Verification of Re-plan, prune and hand back (P4-N079): M6 wants docs/ under 100,000 words excluding docs/archive/. Child 3's method gives 331,600 now (76,401 on 2026-11-17); service-rendered docs/plan.md is 102,984 of it. Does the target stand? Default: struck: it was M6's one-time pruning measure, met by its 2026-11-17 record (RU-019)
 - D462 on A highlights panel with the latest account of progress (P5-N052) [majodali/project-orchestrator-service]: Nothing yet writes the highlights, so the panel stays empty until some session calls highlights_set. Who writes the account, and when? Default: Leave it: any session writes one when it has something to say, and the panel stays empty until then.
+- D463 on Methodology-tools' own sessions on the task loop (P2-N006): D065 granted write access to majodali/methodology-tools for the pilot node P4-N027 only, so this node's children need the grant extended; and the node's note says it "starts on approval" while its state says start: auto. How should both stand? Default: Extend the grant to P2-N006 and its children, leaving start auto
+- D464 on Methodology-tools' own sessions on the task loop (P2-N006): How much of methodology-tools' own plan does the pilot run through the loop before P6-N001's gate 1 is satisfied? Default: One node end to end: plan, specify, execute and verify
+- D465 on Methodology-tools' own sessions on the task loop (P2-N006): Does the service fire sessions in methodology-tools as part of this node? Default: No: firing is a later node, after the adoption record exists
 
 Gated nodes:
 
@@ -28,6 +31,7 @@ Gated nodes:
 
 - The landing page that fits one screen (P5-N063) [majodali/project-orchestrator-service] [specified]
 - A node's showcase, opened from the node panel (P5-N056) [majodali/project-orchestrator-service] [verifying]
+- Methodology-tools' own sessions on the task loop (P2-N006) [planned]
 
 ## In flight
 
@@ -38,7 +42,6 @@ Gated nodes:
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [broken-down] — T649
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying] — T650
-- Pilot on methodology-tools: sessions on the task loop (P2-N006) [identified] — T643
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [executing] — T641
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [executing] — T646
@@ -70,7 +73,7 @@ Gated nodes:
 
 ## Waiting on a dependency
 
-- The pilot's real tasks recorded (P6-N002) [identified] — after Pilot on methodology-tools: sessions on the task loop (P2-N006)
+- The pilot's real tasks recorded (P6-N002) [identified] — after Methodology-tools' own sessions on the task loop (P2-N006)
 - Allegro's plan state in its own repository (P6-N004) [identified] — after The pilot's real tasks recorded (P6-N002), This project promoted to C2 (P6-N003)
 - The fence in the process pages (P6-N021) [specified] — after A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service]
 - The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service] [identified] — after The fence on a node (P6-N005) [majodali/project-orchestrator-service]
@@ -653,9 +656,9 @@ Documents: [plan](plans/orchestration-service.md).
     At V30 the owner decided that the web view does not replace docs/plan.md yet.
     after P2-N021 · [plan](archive/plans/p2-n023-web-view-ux-refinement.md)
     Note: Iterations 1 to 3 accepted 2026-11-03; the owner ended the loop on 2026-11-07, and the rebuild's milestone 2 superseded the view (owner, 2026-11-10)
-- **Pilot on methodology-tools: sessions on the task loop** (P2-N006, identified)
-  Sessions on methodology-tools take and close their work through the task loop, with the session start hook and the task-cost hook installed there.
-  after P4-N027
+- **Methodology-tools' own sessions on the task loop** (P2-N006, planned)
+  Sessions started in methodology-tools run the task loop with both hooks installed, its own instructions name its state file as the progress truth, and one node of its plan has gone from identified to done through the loop.
+  after P4-N027 · [plan](plans/p2-n006-pilot-adoption.md) · 3 open decisions
   Note: Re-planned by T131 (P4-N022). The migration onto the service is delivered by the rebuild, and the enlistment and import by P4-N027. What remains is the adoption that P4-N027 leaves to a separate node (RU-017). It writes to majodali/methodology-tools, which needs a new grant (D065 covers P4-N027 only), so it starts on approval.
 - **The service's state store, a bounded journal and a deploy write test** (P2-N025, broken-down)
   The service answers and writes from state it holds, mirrors every change to GitHub with retries and reports divergence, keeps the journal bounded, serves the view without a GitHub read, and proves a write in the deploy check.
