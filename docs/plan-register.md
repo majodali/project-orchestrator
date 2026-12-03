@@ -31,6 +31,7 @@ Dependencies are in the state file, not in sibling order.
   - P6-N008 [identified] The merge rule on a node
   - P6-N009 [identified] The review rules
   - P6-N010 [identified] Parked decisions, the budget and the run
+  - P6-N011 [identified] What a run measures
 - P5-N001 [broken-down] The view and the owner's experience
   - P5-N002 [done] A responsive view: changes shown within seconds and actions acknowledged at once
   - P5-N003 [broken-down] Analysis of the view's layout, comprehensibility and workflows — plan: plans/p5-n003-view-faults.md · spec: specs/p5-n003-view-target-form.md

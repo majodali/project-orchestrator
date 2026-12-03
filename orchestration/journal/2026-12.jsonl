@@ -596,3 +596,4 @@
 {"ts":"2026-12-03T08:11:56Z","event":"state-written","task":"T559","node":"P6-N010","stage":null,"role":null,"model":null,"session":"session_015Vm2MqmZUotBaMMMvfQ8JQ","ref":"0116622611917d2a6a3e85f225f584bf80f48902","note":"node_add P6-N010 under P6-N001: Parked decisions, the budget and the run"}
 {"ts":"2026-12-03T08:12:02Z","event":"fired","node":"P6-N010","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"session_015Vm2MqmZUotBaMMMvfQ8JQ"}
 {"ts":"2026-12-03T08:12:02Z","event":"fired-session","node":"P6-N010","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2MstzH9Ra3MVnqipJfb","sessionUrl":"https://claude.ai/code/cse_015Vm2MstzH9Ra3MVnqipJfb"}
+{"ts":"2026-12-03T08:12:31Z","event":"state-written","task":"T559","node":"P6-N011","stage":null,"role":null,"model":null,"session":"session_015Vm2MqmZUotBaMMMvfQ8JQ","ref":"0bdeeb00175b48fad7afae1439bb0913b79c7708","note":"node_add P6-N011 under P6-N001: What a run measures"}
