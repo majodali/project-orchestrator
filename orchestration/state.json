@@ -4283,7 +4283,7 @@
       "kind": "work",
       "title": "Methodology-tools' own sessions on the task loop",
       "outcome": "Sessions started in methodology-tools run the task loop with both hooks installed, its own instructions name its state file as the progress truth, and one node of its plan has gone from identified to done through the loop.",
-      "stage": "specified",
+      "stage": "broken-down",
       "parent": "P2-N001",
       "repository": null,
       "after": [
@@ -4298,6 +4298,25 @@
       },
       "done": null,
       "note": "Re-planned by T131 (P4-N022). The migration onto the service is delivered by the rebuild, and the enlistment and import by P4-N027. What remains is the adoption that P4-N027 leaves to a separate node (RU-017). It writes to majodali/methodology-tools, which needs a new grant (D065 covers P4-N027 only), so it starts on approval."
+    },
+    {
+      "id": "P2-N180",
+      "kind": "work",
+      "title": "The vendoring generator widened to both hooks",
+      "outcome": "One generator writes both hooks' files and the role pages outward to each consumer repository, and this repository's checks fail when a copy drifts without a node named to refresh it.",
+      "stage": "specified",
+      "parent": "P2-N006",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n006-pilot-adoption.md",
+        "spec": "docs/specs/p2-n006-pilot-adoption.md"
+      },
+      "done": null,
+      "note": "Child C1 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, \"C1 — The vendoring generator widened to both hooks\"). Its criteria are that section's eight, carrying the plan's criteria 3, 4 and 18. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own.\n\nWork is in this repository, so repository is null. RU-012 is the rule it extends: one canonical copy, vendored outward by a generator with a --check drift mode, the consumer never editing its copy. The file list per consumer is the specification's criteria 1 and 2; criterion 4 holds majodali/project-orchestrator-service's two vendored copies byte for byte, so only the methodology-tools list is new. Criterion 3 places a copied .md file's header as an HTML comment after the frontmatter, as plugin/scripts/sync_agents.ts does.\n\nWaits for nothing (RU-018): it touches only this repository's generator, its checks and plugin/scripts/vendor-drift-exception.json. If the drift check's anonymous clone of methodology-tools' default branch is refused, criterion 6 says to record that, close needs-judgment with the refusal quoted and ask the owner for a read-only credential or for the repository to be made public (the specification's O5); it adds no secret itself."
     },
     {
       "id": "P2-N025",
