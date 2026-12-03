@@ -41,6 +41,7 @@ Gated nodes:
 - This project promoted to C2 (P6-N003) [executing] — T569
 - The fence registry and its narrowing rule (P6-N019) [majodali/project-orchestrator-service] [executing] — T600
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [planned] — T598
+- Verification of A budget's stop that holds while its decision is open (P6-N022) [majodali/project-orchestrator-service] [specified] — T601
 - A project select at the top of the view (P5-N048) [majodali/project-orchestrator-service] [executing] — T591
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [executing] — T594
 - A highlights panel with the latest account of progress (P5-N052) [majodali/project-orchestrator-service] [executing] — T597
@@ -212,6 +213,8 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   - **A budget's stop that holds while its decision is open** (P6-N018, verifying) [majodali/project-orchestrator-service]
     Once a budget is reached, nothing further is fired under its node until the owner answers, whatever the record of the run's start says.
     Note: Added at the owner's instruction, 2026-12-03 (D432, raised by the reviewer of P6-N014 and answered with its default: a follow-up node under P6-N010). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. Why. After a run-ended line written with startedAt null (criterion 10 of P6-N014, the run whose start cannot be read), the next fire check counts pull requests from that end's own timestamp, so the count reads zero and the stop lapses while the budget's one decision is still open. The specification's "Reached" gives no floor for that case. Criteria. 1. While the decision a reached budget opened is open, the fire check fires nothing under that node, without recomputing the count. 2. A run with no readable start is counted from the earliest record the journal holds for a fire under the node, and the pull request says what it does when there is none. 3. Answering the decision is the only thing that lifts the stop, as P6-N014 specifies. 4. Tests cover the lapse as T584 named it and as D432 describes it. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.
+    - check: **Verification of A budget's stop that holds while its decision is open** (P6-N022, specified) [majodali/project-orchestrator-service]
+      P6-N018 is verified against its outcome.
 - **What a run measures** (P6-N011, identified) [majodali/project-orchestrator-service]
   A run's end report carries the owner's attention in three figures, the pull request and review counts, findings by kind, and usage by pull request and by role, each traced to its source.
   after P6-N010
