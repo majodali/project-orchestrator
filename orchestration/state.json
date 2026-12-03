@@ -4724,7 +4724,10 @@
       "parent": "P2-N059",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T661: Criterion 4 not met: at #128's head 3976b6f this repository's own .mcp.json still names the bare /mcp path, so the deploy would 404 its own sessions; point it at /mcp/majodali/project-orchestrator. Criteria 1, 3, 5 await the owner's merge of #128 and project-orchestrator#186 and the deploy. Criteria 2, C-a, C-b, C-c met; six checks green."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -21431,7 +21434,7 @@
       "id": "T661",
       "node": "P2-N178",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqHvap6gtsGqWgmmoq",
@@ -21440,11 +21443,11 @@
         "out": null
       },
       "opened": "2026-12-03T21:06:23Z",
-      "closed": null,
+      "closed": "2026-12-03T21:10:03Z",
       "base": "abe4b36769761f21e08a724480926ab9215cfc69",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N059, The bare endpoint path retired, against its criteria and outcome: read its pull requests at head, its checks, and the state as it is. Report, fix nothing.",
+      "summary": "Criterion 4 not met: at #128's head 3976b6f this repository's own .mcp.json still names the bare /mcp path, so the deploy would 404 its own sessions; point it at /mcp/majodali/project-orchestrator. Criteria 1, 3, 5 await the owner's merge of #128 and project-orchestrator#186 and the deploy. Criteria 2, C-a, C-b, C-c met; six checks green.",
       "notes": null,
       "taken": "service"
     },
