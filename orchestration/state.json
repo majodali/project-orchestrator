@@ -30760,6 +30760,26 @@
       "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D486",
+      "node": "P5-N005",
+      "question": "The D423 trial reached its twenty closures on 2026-12-03 with none reversed. Does it continue, and to what limit?",
+      "options": [
+        "Continue, and stop to ask again after fifty closures in all or the first one the owner reverses",
+        "Continue with another twenty",
+        "End the trial: the attached assistant asks on every decision again"
+      ],
+      "default": "Continue with another twenty",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Opened by the attached assistant to record the owner's answer in the assistant session. Closures 1 to 20: D422, D426, D434, D431, D427, D439, D442, D444, D447, D448, D449, D457, D458, D461, D460, D462, D465, D468, D469, D470.",
+      "answeredBy": null,
+      "ownerWords": null,
+      "standing": false,
+      "source": null,
+      "replaces": null,
+      "replacedBy": null
     }
   ],
   "highWater": {
