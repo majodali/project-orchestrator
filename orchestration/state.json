@@ -1180,10 +1180,7 @@
       "parent": "P5-N044",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T546: Criterion 16 wholly unmet: how-we-work.md, task-loop.md, the role pages and vocabulary.md still say nothing of watch, mailbox, triager, the WA- prefix or wake comment, and how-we-work.md is 213 lines, over D358's 209. Criterion 17's coordinating half unmet: no pull request, package.json pins aaf28efe. Service PR #110 passes: criteria 12, 13, 14, 15."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -17739,7 +17736,7 @@
       "id": "T550",
       "node": "P5-N044",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MraPZNuPEjaoTdWFFY",
@@ -17748,11 +17745,11 @@
         "out": null
       },
       "opened": "2026-12-03T00:28:08Z",
-      "closed": null,
+      "closed": "2026-12-03T00:45:05Z",
       "base": "6eab1a610341690432d74178379ece127ec42b88",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: land criterion 16 (how-we-work.md, task-loop.md, role pages, vocabulary.md on watch/triager/WA-/mailbox/wake comment) and criterion 17's coordinating half (service pin bump) in this repository.",
+      "ref": "349b2612e4a4af6a6f6460d074e3e2bcf092d121",
+      "pr": "majodali/project-orchestrator#156",
+      "summary": "Landed criterion 16 in this repository: how-we-work.md and task-loop.md now say what a watch/mailbox/triager are (within their 209/300-line bounds, met by trimming, not cutting content); all four role pages note watch_set/watch_list/watch_cancel, sync_agents.ts --check clean; vocabulary.md rows added for watch, triager, WA-, mailbox, wake comment. Criterion 17: package.json/package-lock.json pinned to cdd03fa (deployed). check/test/lint/format/render all pass.",
       "notes": null,
       "taken": "service"
     }

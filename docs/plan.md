@@ -35,7 +35,7 @@ None.
 
 ## In flight
 
-- The triager that sorts the general events (P5-N044) [verifying] — T550
+None.
 
 ## In progress, children carry the work
 
@@ -43,6 +43,7 @@ None.
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Watches for the attached assistant and a triager for general events (P5-N033) [broken-down]
+- The triager that sorts the general events (P5-N044) [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -75,7 +76,6 @@ None.
 
 ## Blocked
 
-- Verification of The triager that sorts the general events (P5-N046) [majodali/project-orchestrator-service] [specified] — T546: Criterion 16 wholly unmet: how-we-work.md, task-loop.md, the role pages and vocabulary.md still say nothing of watch, mailbox, triager, the WA- prefix or wake comment, and how-we-work.md is 213 lines, over D358's 209. Criterion 17's coordinating half unmet: no pull request, package.json pins aaf28efe. Service PR #110 passes: criteria 12, 13, 14, 15.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -233,9 +233,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
       The service fires a triager on five general events, at most once an interval, and it closes only an allowed kind of decision, leaves the rest for the owner with a reason, and notifies the owner once per batch.
       after P5-N043 · [plan](plans/p5-n033-watches-and-triager.md), [spec](specs/p5-n033-watches-and-triager.md)
       Note: C2 of the plan's path table (docs/plans/p5-n033-watches-and-triager.md, "The path"), entered by T496. Its criteria are criteria 12, 13, 15 and 16 of docs/specs/p5-n033-watches-and-triager.md, plus the `triager.enabled` half of criterion 14 and this repository's half of criterion 17. What it builds: the five events the service fires on, the suppression interval and the hourly Schedule trigger that is the backstop and the only evaluator of the `quiet` condition (D335), the `mayClose` list of one kind (D334), the three outcomes per open decision read through `open_decisions`, the refusal of an `ownerInstruction` from it, and the owner's one notification per batch. Two repositories, one node, as D240 settled for P5-N008 and T408 carried: the first execute task is in majodali/project-orchestrator-service, which this node names; a second execute task on this same node carries criterion 16's pages and criterion 17's pin in majodali/project-orchestrator — docs/process/how-we-work.md, docs/process/task-loop.md, the role pages under .claude/agents/ with `sync_agents.ts --check` clean, docs/vocabulary.md's rows for watch, triager, the WA- prefix, mailbox and wake comment (D337, D360), and package.json's service pin. Waits on P5-N043: it sets watches for the attached assistant and evaluates the `quiet` watches, both of which that node builds. how-we-work.md ends no longer than the 209 lines it stands at, P2-N058 fixing the overrun (D358). Ships behind `triager.enabled` false (D336). Criterion 15's second measurement is to run over the first seven days after this node deploys, which would hold the node in `verifying` for a week; T496's ask A2 puts that to the owner. Recorded at the owner's instruction, 2026-12-02 (D389, D390, D391). Criterion 15's second measurement, the first 24 hours deployed, is struck from this node and carried on a node of its own under P5-N033, added the same day. The first measurement stands as the reviewer reported it (D391) and is recorded, with no change to D334. The fire report is recognised by its question text, with no `kind` field (D389). Recorded at the owner's instruction, 2026-12-03 ("#110 merged; clear it.", and D397). The owner merged majodali/project-orchestrator-service#110 by hand (merge commit cdd03fa, deployed), as with #102 on P2-N129 (D377, D378): this repository's pin can move only to a deployed commit, and the service merges a node's pull request only when the whole node verifies. The reviewer passed everything in #110 twice (T538, T546). This node's repository is cleared for its last task, in majodali/project-orchestrator: criterion 16 (docs/process/how-we-work.md within D358's 209 lines, docs/process/task-loop.md, the role pages with the plugin's copies regenerated, and the vocabulary, on watch, mailbox, triager, the WA- prefix and wake comment) and criterion 17's coordinating half (the service pin in package.json moved to cdd03fa or a later deployed commit). T548, a service-repository session, closed `blocked` because it could not write there.
-      - check: **Verification of The triager that sorts the general events** (P5-N046, specified, blocked: T546: Criterion 16 wholly unmet: how-we-work.md, task-loop.md, the role pages and vocabulary.md still say nothing of watch, mailbox, triager, the WA- prefix or wake comment, and how-we-work.md is 213 lines, over D358's 209. Criterion 17's coordinating half unmet: no pull request, package.json pins aaf28efe. Service PR #110 passes: criteria 12, 13, 14, 15.) [majodali/project-orchestrator-service]
-        P5-N044 is verified against its outcome.
-        [plan](plans/p5-n033-watches-and-triager.md), [spec](specs/p5-n033-watches-and-triager.md)
     - **The triager's first 24 hours measured** (P5-N047, specified)
       The record says what the triager did in its first 24 hours deployed: the events it was fired for, the decisions it closed, and what that cost.
       after P5-N044
