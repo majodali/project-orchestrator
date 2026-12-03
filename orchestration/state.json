@@ -1960,7 +1960,7 @@
       "kind": "work",
       "title": "Six statuses, each a colour and a glyph",
       "outcome": "The page carries one status vocabulary of six: each a colour and a glyph with an accessible name, used alike by the gutter marks, band 1's chips and the children's bars.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N050",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -1975,6 +1975,25 @@
       },
       "done": null,
       "note": "Child C2 of P5-N050. Criteria: the three items under C2 in docs/specs/p5-n050-view-redesign.md, The children. The nine-to-six mapping it implements is that document's table in Nine classes, six marks, the answer D438 gave: in-progress carries no mark (the children's bar carries it), paused shows as waiting, parked is not rendered until the parked filter is on. The green left edge of a node whose task closed within 24 hours is D222's quasi-status and not one of the six.\n\nWaits for P5-N063 only because the six marks sit in the row that child builds. Work in majodali/project-orchestrator-service, src/view/; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031). C2.3 needs a hand-built fixture carrying all nine NodeClass values.\n\nIt rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy)."
+    },
+    {
+      "id": "P5-N071",
+      "kind": "check",
+      "title": "Verification of Six statuses, each a colour and a glyph",
+      "outcome": "P5-N064 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N064",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n050-view-redesign.md",
+        "spec": "docs/specs/p5-n050-view-redesign.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N065",
@@ -22042,7 +22061,7 @@
       "id": "T680",
       "node": "P5-N064",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mti5iyBZ66AxXFUZPN",
@@ -22051,11 +22070,11 @@
         "out": null
       },
       "opened": "2026-12-03T21:56:13Z",
-      "closed": null,
+      "closed": "2026-12-03T22:18:45Z",
       "base": "ba0301d79674c445da59fdcf8647109e0d4b5abd",
-      "ref": null,
-      "pr": null,
-      "summary": "Implement the six-status vocabulary (colour + glyph + accessible name) for the view: gutter marks, band 1 chips, children's bars, per docs/specs/p5-n050-view-redesign.md child C2.",
+      "ref": "37646c4eaaf86a26b171967c9f463f24da04b0da",
+      "pr": "majodali/project-orchestrator-service#134",
+      "summary": "Built the six-mark status vocabulary (colour, glyph, accessible name) in gutterMark/markForClass, wired the tree row to it, mirrored it in appScript.ts's background patch, and added the browser check for all three C2 criteria. Rewrote the one invalidated unit test (D451).",
       "notes": null,
       "taken": "service"
     },
