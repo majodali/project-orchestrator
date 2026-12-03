@@ -7035,10 +7035,7 @@
       "parent": "P2-N116",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T665: C5, C8 confirmed fixed (T639): 973 tests pass; PR #123 head (dd1fb79) green on Build, Lint, Format, Test, SAM validate --lint, Browser checks. C12 still open: needs a live preview_read call against a check node with an open verify task in fixture repo majodali/orchestrator-preview, outside this session's scope. D466 assigns that to an attached assistant session; not yet done."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
