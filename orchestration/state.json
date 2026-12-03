@@ -4343,10 +4343,7 @@
       "parent": "P2-N180",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T673: Criterion 7 not met: the pull request does not show the drift check failing on a deliberate difference. Its body records only the exempt exit-0 run and says no run without the exception was made, and the CLI test now accepts exit 0 or 1 where it asserted 1. Criteria 1-6 and 8 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -21952,7 +21949,7 @@
       "id": "T676",
       "node": "P2-N180",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsDuHNozQ8ZjM5vzUN",
@@ -21961,11 +21958,11 @@
         "out": null
       },
       "opened": "2026-12-03T21:48:36Z",
-      "closed": null,
+      "closed": "2026-12-03T21:55:38Z",
       "base": "2ac8ec334b0524e2ab9b0c88fc457e01cdda4b29",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: demonstrate the drift check failing on a deliberate difference (criterion 7) and restore the CLI test's exit-1 assertion, on PR #192.",
+      "ref": "5dbddcd931b90f95675618ac937c0a5402de980e",
+      "pr": "majodali/project-orchestrator#192",
+      "summary": "Rework for T673's failed verification: criterion 7 now demonstrated automatically (test temporarily removes the exception file, shows --check fail then pass) rather than narrated once in the PR body; the loosened [0,1] CLI assertion now checks the exact exempt state. Merged main; all checks pass.",
       "notes": null,
       "taken": "service"
     },

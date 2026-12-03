@@ -38,7 +38,6 @@ Gated nodes:
 - Verification of An open decision in the node panel, with its context or a call to the assistant (P5-N055) [majodali/project-orchestrator-service] [specified] — T679
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
-- The vendoring generator widened to both hooks (P2-N180) [verifying] — T676
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [verifying] — T678
 - A preview a verification can rely on for its own pull request (P2-N121) [identified] — T677
@@ -64,6 +63,7 @@ Gated nodes:
 - Rebuild: the orchestrator runs on a checked data model (P4-N001) [broken-down]
 - Orchestration service (P2-N001) [broken-down]
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
+- The vendoring generator widened to both hooks (P2-N180) [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [verifying]
@@ -101,7 +101,6 @@ Gated nodes:
 - Verification of The merge rule in the service and the view (P6-N029) [majodali/project-orchestrator-service] [specified] — T640: Criterion 5: the deferred verify close answers no stop. 2 and 6: the view's updateNode and nodeActions get no resolved setting, so a setting-only node's gated hold is offered and lifted; no lift test. 7: closed-unmerged and no-pull-request cases untested. 8, 10, 13: no test for an already-merged verify close, the answer's bytes, or the accept path's journal line.
 - Verification of Re-plan, prune and hand back (P4-N079) [specified] — T654: Four outcome clauses met (nodes re-planned, documents pruned, three proposals in one batch, pilot started; PRs 39, 44, 45 green, each on its own branch, rebuild.md only). Not met: M6's acceptance line still asks the orientation test for both repositories and the word count under 100,000. Rework: amend it per D460, strike the clause per D461.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
-- Verification of The vendoring generator widened to both hooks (P2-N185) [specified] — T673: Criterion 7 not met: the pull request does not show the drift check failing on a deliberate difference. Its body records only the exempt exit-0 run and says no run without the exception was made, and the CLI test now accepts exit 0 or 1 where it asserted 1. Criteria 1-6 and 8 met.
 - Verification of The version marker the browser polls (P2-N177) [majodali/project-orchestrator-service] [specified] — T659: Failed. PR #129 cannot be merged: conflicts with main in src/stateTools.ts, src/view/routes.ts, test/support/view.ts. Criterion 6's record claims a flat 120 requests an hour however many tabs; the safety poll is per-tab in appScript, so it scales with tabs (D265 names the service's own poll). test/viewSource.test.ts narrows V6/V17 unnamed by the plan. Criteria 7, 8 met.
 - The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [verifying] — T665: C5, C8 confirmed fixed (T639): 973 tests pass; PR #123 head (dd1fb79) green on Build, Lint, Format, Test, SAM validate --lint, Browser checks. C12 still open: needs a live preview_read call against a check node with an open verify task in fixture repo majodali/orchestrator-preview, outside this session's scope. D466 assigns that to an attached assistant session; not yet done.
 
@@ -699,9 +698,6 @@ Documents: [plan](plans/orchestration-service.md).
     One generator writes both hooks' files and the role pages outward to each consumer repository, and this repository's checks fail when a copy drifts without a node named to refresh it.
     [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
     Note: Child C1 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, "C1 — The vendoring generator widened to both hooks"). Its criteria are that section's eight, carrying the plan's criteria 3, 4 and 18. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own. Work is in this repository, so repository is null. RU-012 is the rule it extends: one canonical copy, vendored outward by a generator with a --check drift mode, the consumer never editing its copy. The file list per consumer is the specification's criteria 1 and 2; criterion 4 holds majodali/project-orchestrator-service's two vendored copies byte for byte, so only the methodology-tools list is new. Criterion 3 places a copied .md file's header as an HTML comment after the frontmatter, as plugin/scripts/sync_agents.ts does. Waits for nothing (RU-018): it touches only this repository's generator, its checks and plugin/scripts/vendor-drift-exception.json. If the drift check's anonymous clone of methodology-tools' default branch is refused, criterion 6 says to record that, close needs-judgment with the refusal quoted and ask the owner for a read-only credential or for the repository to be made public (the specification's O5); it adds no secret itself.
-    - check: **Verification of The vendoring generator widened to both hooks** (P2-N185, specified, blocked: T673: Criterion 7 not met: the pull request does not show the drift check failing on a deliberate difference. Its body records only the exempt exit-0 run and says no run without the exception was made, and the CLI test now accepts exit 0 or 1 where it asserted 1. Criteria 1-6 and 8 met.)
-      P2-N180 is verified against its outcome.
-      [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
   - **Methodology-tools' instructions on the task loop** (P2-N181, specified) [majodali/methodology-tools]
     Methodology-tools' own instructions name the task loop and the files only the service writes, its classification records the state file as its progress truth, and its service pin is no older than this repository's.
     [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
