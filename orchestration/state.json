@@ -571,6 +571,25 @@
       "note": null
     },
     {
+      "id": "P6-N018",
+      "kind": "work",
+      "title": "A budget's stop that holds while its decision is open",
+      "outcome": "Once a budget is reached, nothing further is fired under its node until the owner answers, whatever the record of the run's start says.",
+      "stage": "specified",
+      "parent": "P6-N010",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-03 (D432, raised by the reviewer of P6-N014 and answered with its default: a follow-up node under P6-N010). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service.\n\nWhy. After a run-ended line written with startedAt null (criterion 10 of P6-N014, the run whose start cannot be read), the next fire check counts pull requests from that end's own timestamp, so the count reads zero and the stop lapses while the budget's one decision is still open. The specification's \"Reached\" gives no floor for that case.\n\nCriteria.\n1. While the decision a reached budget opened is open, the fire check fires nothing under that node, without recomputing the count.\n2. A run with no readable start is counted from the earliest record the journal holds for a fire under the node, and the pull request says what it does when there is none.\n3. Answering the decision is the only thing that lifts the stop, as P6-N014 specifies.\n4. Tests cover the lapse as T584 named it and as D432 describes it. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+    },
+    {
       "id": "P6-N011",
       "kind": "work",
       "title": "What a run measures",
