@@ -29880,9 +29880,11 @@
         "B: no: keep it out of the service and have the preview workflow mint an installation token from the preview App's key on the runner and write the fixture over GitHub's contents API"
       ],
       "default": "A: accept it on that bound. It reuses the App client the service already has, needs no key on a runner, and production's list is empty, so every call there is refused by name.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T677 at close.",
+      "chosen": "A: accept it on that bound — configuration-gated, schema-checked, one commit, journalled",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "add the node for the fix; lift both; 3 to 8 as recommended; take it",
       "standing": false,
       "source": null
     },
