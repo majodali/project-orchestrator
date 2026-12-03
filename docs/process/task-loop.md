@@ -1,13 +1,6 @@
 # The task loop and the close-out
 
-Reader: a session about to take a task, and the owner checking what
-the service does. This specifies the orchestration service's loop
-(`src/model/loop.ts` in majodali/project-orchestrator-service). The
-code enforces it; where the two differ, the code is what runs and this
-page has a defect. For the short version, read
-[how we work](how-we-work.md). A decision or a milestone cited by
-number is the rebuild plan's, recorded in
-[the rebuild record](../archive/plans/rebuild-record.md).
+Reader: a session about to take a task, and the owner checking what the service does. This specifies the orchestration service's loop (`src/model/loop.ts` in majodali/project-orchestrator-service). The code enforces it; where the two differ, the code is what runs and this page has a defect. For the short version, read [how we work](how-we-work.md). A decision or milestone cited by number is the rebuild plan's, in [the rebuild record](../archive/plans/rebuild-record.md).
 
 The loop is three tools, `task_next`, `task_open` and `task_close`,
 over the state file. Every move is one commit by the service, and the
@@ -66,8 +59,8 @@ the owner, and the parent offers no rework.
 The view and the renderings hide a check node unless it carries a
 hold (it failed), has an open task (it is in flight, so the flags
 above it add up) or is selected: its own page, and its parent's page,
-always show it. Check nodes count in no total. The owner's
-accept-review action marks the node's open check nodes done with it.
+always show it, and it counts in no total. The owner's accept-review
+action marks the node's open check nodes done with it.
 Invariant 11: a node at `verifying` has exactly one check node not
 done, and a check node has a parent.
 
@@ -195,9 +188,9 @@ A hold or a park is for work that will resume.
 ### Cost capture
 
 A task's cost is measured, never estimated by the session (decision
-13; owner, 2026-11-11). The measure is tokens by type (input, output,
-cache read, cache write) and the model, not money: sessions bill to
-the subscription.
+13; owner, 2026-11-11): tokens by type (input, output, cache read,
+cache write) and the model, not money — sessions bill to the
+subscription.
 
 - The service's `task_cost(taskId, tokens…, model, source)` records it
   on an open or a closed task; a later record replaces an earlier one.
@@ -208,14 +201,13 @@ the subscription.
   the session's start, subagents included, each model message once,
   and calls `task_cost` with source `transcript`. It never fails the
   session: when it cannot measure, the task has no measured cost.
-- Until 2026-11-16 it counted from the task's `task_open`, which
-  left what a session read before its claim in no task's cost. Now
-  every token of a session is in exactly one task; a task opened
-  inside another takes what came before its own close.
+- Since 2026-11-16, every token of a session is in exactly one task
+  (before, it counted from `task_open`, leaving pre-claim reading
+  uncosted); a task opened inside another takes what came before its
+  own close.
 - A headless run, one task per run, calls `task_cost` with its
-  result's usage and source `headless`, the one to prefer once a
-  script drives the loop. Tokens a session gives at `task_close` are
-  kept and marked `reported`.
+  result's usage and source `headless`. Tokens a session gives at
+  `task_close` are kept and marked `reported`.
 
 Limits, so nobody trusts the figure further than it goes: the transcript's format is internal to Claude Code and
 undocumented, so the hook reads it tolerantly and may break on a release; it is written a moment behind the
@@ -230,11 +222,10 @@ A session start hook in this repository (`.claude/settings.json`,
 2026-11-12).
 
 - It fetches `origin/main` and fast-forwards the main checkout when
-  that is on `main` with nothing uncommitted: Claude Code reads the
-  repository's hooks and settings from there, and a stale one ran a
-  session without them. It never changes a work branch or discards
-  anything, and says what it could not bring up to date; a checkout
-  that predates the hook needs its first pull by hand.
+  that is on `main` with nothing uncommitted, since Claude Code reads
+  the repository's hooks and settings from there and a stale one ran
+  a session without them. It never changes a work branch or discards
+  anything, and says what it could not bring up to date.
 - In a cloud session, and only there, it installs this repository's
   dependencies with `npm ci` when they are missing
   (`plugin/scripts/lib/cloud-install.ts`): the clone is fresh, and
@@ -245,22 +236,18 @@ A session start hook in this repository (`.claude/settings.json`,
   tasks on offer, what is in flight, and what waits on the owner. The
   agent does not restate it; in its first reply it names the task it
   would take and asks before it claims anything.
-- A task is taken one of three ways: run by the service, worked by
-  the attached assistant, or delegated by it. A session a scheduled
-  task fires claims unasked what `task_next` answers: the fire is the
-  owner's instruction. The orchestrator role is the fallback: a
-  session it starts claims by its brief (CLAUDE.md, Delegated tasks).
+- A task is taken one of three ways, named in [how we
+  work](how-we-work.md#the-three-ways-a-task-is-taken) (CLAUDE.md,
+  Delegated tasks).
 - It shows the person a few lines as `systemMessage`: the commit,
   what is on offer, what is in flight, how much waits on them. Nothing
-  lets the agent speak first, so this is how the person learns the
-  state before typing. After a resume or a compaction it shows
-  something only if the checkout could not be brought up to date.
+  lets the agent speak first; a resume or a compaction shows the same,
+  only if the checkout could not be brought up to date.
 
-The repository's two hooks are Node scripts, started as `node
-"${CLAUDE_PROJECT_DIR}/…"`, because the owner works on Windows, where
-a hook's shell varies and a shell script can carry CRLF line endings.
-They need only `node` and `git` on the path. The plugin, where
-enabled, adds a shell hook, `plugin/scripts/billing_check.sh`.
+The repository's two hooks are Node scripts (`node
+"${CLAUDE_PROJECT_DIR}/…"`), portable to the owner's Windows, needing
+only `node` and `git` on the path. The plugin, where enabled, adds a
+shell hook, `plugin/scripts/billing_check.sh`.
 
 ### A session's write needs a task
 
@@ -269,17 +256,14 @@ The service refuses a session's write to a node or a decision
 `decision_close`) unless the call names the open task it is part of
 (owner, 2026-11-12). The one exception is a change the owner dictated
 to the session, which carries the owner's words as `ownerInstruction`;
-being asked to work on a node is not that. The commit message and the
-journal event say which it was. The loop's own tools and the view's
-actions, which are the owner's, are unchanged.
+being asked to work on a node is not that. The loop's own tools and
+the view's actions, which are the owner's, are unchanged.
 
-A pull request that changes one of the files the service owns
-fails this repository's checks. Document paths change, and a linked
-file moves, as [the state model](state-model.md#changing-and-moving-a-nodes-documents) says.
+A pull request that changes one of the files the service owns fails this repository's checks; a linked file moves only as [the state model](state-model.md#changing-and-moving-a-nodes-documents) says.
 
 What this does not do: every caller holds the same token, so
-`ownerInstruction` rests on the session's honesty, not a credential.
-A separate owner credential would close that and is not built.
+`ownerInstruction` rests on the session's honesty, not a credential
+— a separate one is not built.
 
 ### What a session is told
 
@@ -287,6 +271,21 @@ The service's MCP instructions carry the protocol to every session
 that connects: go through a task, what each close status does, never
 edit the files the service writes, never merge a task's pull
 request, remove what is obsolete, name yourself in `session`.
+
+### Watches, the mailbox and the triager
+
+A **watch** (`watch_set`, given a node, a condition, a reason and an
+expiry, minted `WA-001` upward) wakes the session that set it when the
+condition comes true; `watch_list` answers what fired. The wake is a
+comment, carrying only the watch's identifier, on the setting
+session's **mailbox** — a draft pull request it subscribes to, never
+merged — which the session treats as a signal and reads only through
+`watch_list`, never the comment's text. The hourly **triager** closes
+an open decision only when its kind is on `triager.mayClose`; one it
+may not close it leaves with a reason or sets a watch for the
+assistant, notifying the owner once a batch. [The specification of
+P5-N033](../specs/p5-n033-watches-and-triager.md) has the tools, the
+five conditions and the records.
 
 ### `node_add` and `open_decisions`
 

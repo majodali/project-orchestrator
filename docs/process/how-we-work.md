@@ -1,24 +1,12 @@
 # How we work
 
-Reader: a fresh session in a repository the orchestrator manages, and
-the owner. It assumes nothing but this repository's README. It is the
-one page on the process; the code enforces the rest.
+Reader: a fresh session in a repository the orchestrator manages, and the owner. It assumes nothing but this repository's README. It is the one page on the process; the code enforces the rest.
 
 ## The plan and its one writer
 
-A project's plan is one file, `orchestration/state.json`: nodes, tasks
-and decisions. The orchestration service is its only writer, one commit
-per change on `main`. It also writes the journal
-(`orchestration/journal.jsonl`, or, once the monthly bound ships, the
-files under `orchestration/journal/`), `docs/plan.md`,
-`docs/plan-register.md` and `docs/backlog.md`; the last three are
-renderings of the state file. Nobody edits these by hand, and a pull
-request that changes one fails the checks. Git is the only source of
-truth: the service holds no state of its own.
+A project's plan is one file, `orchestration/state.json`: nodes, tasks and decisions. The orchestration service is its only writer, one commit per change on `main`. It also writes the journal (`orchestration/journal.jsonl`, or, once the monthly bound ships, the files under `orchestration/journal/`), `docs/plan.md`, `docs/plan-register.md` and `docs/backlog.md`; the last three are renderings of the state file. Nobody edits these by hand, and a pull request that changes one fails the checks. Git is the only source of truth: the service holds no state of its own.
 
-A node is a piece of work with a title, an outcome of one sentence,
-a stage, the nodes it waits for, and the documents that plan it. The
-[state model](state-model.md) gives the fields and the invariants.
+A node is a piece of work with a title, an outcome of one sentence, a stage, the nodes it waits for, and the documents that plan it. The [state model](state-model.md) gives the fields and the invariants.
 
 ## The task loop
 
@@ -64,15 +52,7 @@ A node's stage decides the step on offer:
 | `verifying` | `verify`, on its check node | reviewer | `done` |
 | `verifying`, verification failed | `execute`, the rework | implementer | `verifying`, a new round |
 
-Verification runs on a check node, a hidden child added for the step.
-Closing it `closed` merges the node's pull requests and marks it
-done (a criterion needing a running deployment is verified against a
-preview first, so no merge waits on the owner); a planning step's
-pull request merges at its own close instead. Closing it `blocked`
-names each unmet criterion and sends the node back to offer `execute`
-again, the rework, with no owner action; a fix after a close is
-always a rework task. [The task loop](task-loop.md#the-check-node)
-has the detail.
+Verification runs on a check node, a hidden child added for the step. Closing it `closed` merges the node's pull requests and marks it done (a criterion needing a running deployment is verified against a preview first, so no merge waits on the owner); a planning step's pull request merges at its own close instead. Closing it `blocked` names each unmet criterion and sends the node back to offer `execute` again, the rework, with no owner action; a fix after a close is always a rework task. [The task loop](task-loop.md#the-check-node) has the detail.
 
 A node offers no step while it is held or parked, waits for a dependency
 or for approval, has an open task or an open decision, or stands below a
@@ -194,6 +174,20 @@ and a default; the node offers no step until it is answered.
 A report to the owner has four parts, in order: the asks, what was
 settled, what changed with a pointer to each place, and the terms
 introduced. An empty part is stated, never dropped.
+
+## Watches and the triager
+
+A **watch** wakes the session that set it when a stated condition on
+a node comes true — a stage, a task, a decision, a pull request, or
+quiet. `watch_set` registers it against the caller's **mailbox**, a
+draft pull request that session subscribes to; the service wakes it
+with a comment carrying only the watch's identifier, which the
+session treats as a signal and reads from `watch_list`, never the
+comment's text. The hourly **triager** closes a decision only when its
+kind is on `mayClose`, otherwise leaves it with a reason or sets a
+watch for the assistant, and notifies the owner once a batch. [The
+task loop](task-loop.md#watches-the-mailbox-and-the-triager) has the
+detail.
 
 ## A failed check after a merge
 
