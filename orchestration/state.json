@@ -20795,7 +20795,7 @@
       "id": "T642",
       "node": "P4-N079",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtqWStpznDxJ6M42sU",
@@ -20804,11 +20804,11 @@
         "out": null
       },
       "opened": "2026-12-03T20:08:42Z",
-      "closed": null,
+      "closed": "2026-12-03T20:17:05Z",
       "base": "16ed77fde1acfe41e0d0b6fe461599797e0dae65",
       "ref": null,
       "pr": null,
-      "summary": "Verify P4-N008 \"Re-plan, prune and hand back\" against its outcome and criteria in docs/plans/rebuild.md, and report the verdict at close.",
+      "summary": "Four outcome clauses met: nodes re-planned, documents pruned, three proposals ready, pilot started (methodology-tools' imported state file passes check; commits 25a4853, 3a6c276). Acceptance: no node outside the P3 line holds; word count 331,600, over 100,000 (RU-019 record); no orientation test recorded for a second repository. Two asks.",
       "notes": null,
       "taken": "service"
     },
@@ -28011,6 +28011,38 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T611 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D460",
+      "node": "P4-N079",
+      "question": "M6 asks the orientation test to pass for both repositories; only this repository's is recorded (D070, 2026-11-16). Is the second carried by P2-N006, with M6's acceptance line amended, or does it hold P4-N008?",
+      "options": [
+        "carried by P2-N006; amend M6's acceptance line to say so",
+        "it holds P4-N008: rework records an orientation test over methodology-tools",
+        "struck: M6's line meant this repository alone"
+      ],
+      "default": "carried by P2-N006; amend M6's acceptance line to say so",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T642 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D461",
+      "node": "P4-N079",
+      "question": "M6 wants docs/ under 100,000 words excluding docs/archive/. Child 3's method gives 331,600 now (76,401 on 2026-11-17); service-rendered docs/plan.md is 102,984 of it. Does the target stand?",
+      "options": [
+        "struck: it was M6's one-time pruning measure, met by its 2026-11-17 record (RU-019)",
+        "stands, with service-rendered files excluded from the method",
+        "stands as written: a new node under P2-N001 prunes docs/ back under 100,000"
+      ],
+      "default": "struck: it was M6's one-time pruning measure, met by its 2026-11-17 record (RU-019)",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T642 at close.",
       "standing": false,
       "source": null
     }

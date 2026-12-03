@@ -11,6 +11,8 @@ its stage and its outcome. The state file holds the rest.
 Open decisions:
 
 - D459 on A node's showcase, opened from the node panel (P5-N056) [majodali/project-orchestrator-service]: Criterion 7 names a sentence for the role pages (what to showcase) that belongs in majodali/project-orchestrator, out of this repository's scope. Should the owner fire or dispatch an implementer session there to add it? Default: Fire or dispatch an implementer session in majodali/project-orchestrator to add the role pages' sentence on what to showcase.
+- D460 on Verification of Re-plan, prune and hand back (P4-N079): M6 asks the orientation test to pass for both repositories; only this repository's is recorded (D070, 2026-11-16). Is the second carried by P2-N006, with M6's acceptance line amended, or does it hold P4-N008? Default: carried by P2-N006; amend M6's acceptance line to say so
+- D461 on Verification of Re-plan, prune and hand back (P4-N079): M6 wants docs/ under 100,000 words excluding docs/archive/. Child 3's method gives 331,600 now (76,401 on 2026-11-17); service-rendered docs/plan.md is 102,984 of it. Does the target stand? Default: struck: it was M6's one-time pruning measure, met by its 2026-11-17 record (RU-019)
 
 Gated nodes:
 
@@ -35,7 +37,6 @@ None.
 - Verification of A highlights panel with the latest account of progress (P5-N053) [majodali/project-orchestrator-service] [specified] — T648
 - Verification of A node's showcase, opened from the node panel (P5-N062) [majodali/project-orchestrator-service] [specified] — T645
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying] — T650
-- Verification of Re-plan, prune and hand back (P4-N079) [specified] — T642
 - Pilot on methodology-tools: sessions on the task loop (P2-N006) [identified] — T643
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [executing] — T641
@@ -553,9 +554,6 @@ Note: Six milestones ratified as one sequence by the owner on 2026-11-09
     The superseded plans and specs the state file links are in docs/archive/ with a status line each, the state file names their new paths, and the word count and the 300-line bound are measured.
     after P4-N031, P4-N024 · [plan](plans/rebuild.md)
     Note: Split from P4-N024 by the owner, 2026-11-15: it carries the three criteria P4-N024 could not meet. Criteria: docs/plans/rebuild.md, child 8.
-  - check: **Verification of Re-plan, prune and hand back** (P4-N079, specified)
-    P4-N008 is verified against its outcome.
-    [plan](plans/rebuild.md)
 - **Task cost capture** (P4-N010, done 2026-11-11)
   A task's tokens by type and its model are measured and recorded when the task closes, without the session estimating them.
   [plan](plans/rebuild.md)
