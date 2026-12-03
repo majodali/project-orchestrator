@@ -8,6 +8,10 @@ its stage and its outcome. The state file holds the rest.
 
 ## Waiting on the owner
 
+Open decisions:
+
+- D469 on Verification of A write that commits never answers an error (P2-N173) [majodali/project-orchestrator-service]: Fire: too many bare attempts: P2-N173 verify has been fired twice since its last close with no task opened by the sessions those fires started. Default: acknowledge
+
 Gated nodes:
 
 - The triager's first 24 hours measured (P5-N047): start needs the owner's approval
