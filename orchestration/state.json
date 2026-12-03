@@ -4314,7 +4314,7 @@
     {
       "id": "P2-N066",
       "kind": "check",
-      "title": "Verification of Repository set through node_update, and the README's settings corrected",
+      "title": "Verification of The repository field on node_update, and the README's settings table",
       "outcome": "P2-N065 is verified against its outcome.",
       "stage": "done",
       "parent": "P2-N065",
