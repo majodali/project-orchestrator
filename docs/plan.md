@@ -32,7 +32,6 @@ Gated nodes:
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T663
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
-- The vendoring generator widened to both hooks (P2-N180) [executing] — T669
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - Verification of The bare endpoint path retired (P2-N178) [majodali/project-orchestrator-service] [specified] — T671
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
@@ -58,6 +57,7 @@ Gated nodes:
 - Rebuild: the orchestrator runs on a checked data model (P4-N001) [broken-down]
 - Orchestration service (P2-N001) [broken-down]
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
+- The vendoring generator widened to both hooks (P2-N180) [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [verifying]
@@ -694,7 +694,7 @@ Documents: [plan](plans/orchestration-service.md).
   Sessions started in methodology-tools run the task loop with both hooks installed, its own instructions name its state file as the progress truth, and one node of its plan has gone from identified to done through the loop.
   after P4-N027 · [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
   Note: Re-planned by T131 (P4-N022). The migration onto the service is delivered by the rebuild, and the enlistment and import by P4-N027. What remains is the adoption that P4-N027 leaves to a separate node (RU-017). It writes to majodali/methodology-tools, and D463 extends D065's grant from P4-N027 to this node and its children, leaving start auto: the clause that said it starts on approval is spent. Broken down by T667 into the five children its specification carries (docs/specs/p2-n006-pilot-adoption.md), each entered specified with that document's criteria list: P2-N180 the vendoring generator here, P2-N181 methodology-tools' instructions and pin, P2-N182 both hooks and the role pages there, P2-N183 the service-owned guard there, P2-N184 the run and the adoption record here. The slice that runs end to end is P2-N180 → P2-N181 → P2-N182 → P2-N184, with P2-N183 joining late. The specification's O1 — methodology-tools in the claiming session's repository scope, with git write access — is due before P2-N181 works, and no child's start waits on it.
-  - **The vendoring generator widened to both hooks** (P2-N180, executing)
+  - **The vendoring generator widened to both hooks** (P2-N180, verifying)
     One generator writes both hooks' files and the role pages outward to each consumer repository, and this repository's checks fail when a copy drifts without a node named to refresh it.
     [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
     Note: Child C1 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, "C1 — The vendoring generator widened to both hooks"). Its criteria are that section's eight, carrying the plan's criteria 3, 4 and 18. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own. Work is in this repository, so repository is null. RU-012 is the rule it extends: one canonical copy, vendored outward by a generator with a --check drift mode, the consumer never editing its copy. The file list per consumer is the specification's criteria 1 and 2; criterion 4 holds majodali/project-orchestrator-service's two vendored copies byte for byte, so only the methodology-tools list is new. Criterion 3 places a copied .md file's header as an HTML comment after the frontmatter, as plugin/scripts/sync_agents.ts does. Waits for nothing (RU-018): it touches only this repository's generator, its checks and plugin/scripts/vendor-drift-exception.json. If the drift check's anonymous clone of methodology-tools' default branch is refused, criterion 6 says to record that, close needs-judgment with the refusal quoted and ask the owner for a read-only credential or for the repository to be made public (the specification's O5); it adds no secret itself.

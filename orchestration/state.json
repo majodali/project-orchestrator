@@ -4323,7 +4323,7 @@
       "kind": "work",
       "title": "The vendoring generator widened to both hooks",
       "outcome": "One generator writes both hooks' files and the role pages outward to each consumer repository, and this repository's checks fail when a copy drifts without a node named to refresh it.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N006",
       "repository": null,
       "after": [],
@@ -4336,6 +4336,25 @@
       },
       "done": null,
       "note": "Child C1 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, \"C1 — The vendoring generator widened to both hooks\"). Its criteria are that section's eight, carrying the plan's criteria 3, 4 and 18. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own.\n\nWork is in this repository, so repository is null. RU-012 is the rule it extends: one canonical copy, vendored outward by a generator with a --check drift mode, the consumer never editing its copy. The file list per consumer is the specification's criteria 1 and 2; criterion 4 holds majodali/project-orchestrator-service's two vendored copies byte for byte, so only the methodology-tools list is new. Criterion 3 places a copied .md file's header as an HTML comment after the frontmatter, as plugin/scripts/sync_agents.ts does.\n\nWaits for nothing (RU-018): it touches only this repository's generator, its checks and plugin/scripts/vendor-drift-exception.json. If the drift check's anonymous clone of methodology-tools' default branch is refused, criterion 6 says to record that, close needs-judgment with the refusal quoted and ask the owner for a read-only credential or for the repository to be made public (the specification's O5); it adds no secret itself."
+    },
+    {
+      "id": "P2-N185",
+      "kind": "check",
+      "title": "Verification of The vendoring generator widened to both hooks",
+      "outcome": "P2-N180 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N180",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n006-pilot-adoption.md",
+        "spec": "docs/specs/p2-n006-pilot-adoption.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N181",
@@ -21749,7 +21768,7 @@
       "id": "T669",
       "node": "P2-N180",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mu1duaDYVM3Bjr5Hsf",
@@ -21758,13 +21777,31 @@
         "out": null
       },
       "opened": "2026-12-03T21:25:54Z",
-      "closed": null,
+      "closed": "2026-12-03T21:40:46Z",
       "base": "ac477c9b895cfb57b661432a85bf6bf559a789fa",
-      "ref": null,
-      "pr": null,
-      "summary": "Widen the vendoring generator (RU-012) so it writes both hooks' files and the role pages outward to methodology-tools, with a --check drift mode that fails CI on drift, per the spec's section C1.",
+      "ref": "0942d7687c046a17a1f281e2bab41d31f48d6f90",
+      "pr": "majodali/project-orchestrator#192",
+      "summary": "Widened vendor_cost_hook.ts: VENDORED_FILES is per-consumer; methodology-tools gets both hooks' files, the service-owned-files guard and the three role pages; .md headers are HTML comments after frontmatter. checks.yml now checks drift against both consumers. project-orchestrator-service's copy stays byte for byte (verified). Exception names P2-N182 until it lands methodology-tools' copy.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The per-consumer vendoring logic",
+          "path": "plugin/scripts/lib/vendor-cost-hook.ts"
+        },
+        {
+          "title": "The widened CLI",
+          "path": "plugin/scripts/vendor_cost_hook.ts"
+        },
+        {
+          "title": "Both consumers checked in CI",
+          "path": ".github/workflows/checks.yml"
+        },
+        {
+          "title": "The exception naming P2-N182",
+          "path": "plugin/scripts/vendor-drift-exception.json"
+        }
+      ]
     },
     {
       "id": "T670",
