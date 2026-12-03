@@ -7324,7 +7324,7 @@
       "kind": "work",
       "title": "The reviewer's page and the process pages on a reading",
       "outcome": "The reviewer's page and the process pages say the service reads the preview on a reviewer's behalf and that a reviewer session calls it not at all, with the three terms of D299 ratified in the vocabulary.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N116",
       "repository": null,
       "after": [
@@ -7339,6 +7339,25 @@
       },
       "done": null,
       "note": "C2 of P2-N116, added by its break down step, T432. Criteria 14 to 16 of docs/specs/p2-n116-preview-read-by-service.md: .claude/agents/reviewer.md in place of P2-N075's text, the two process pages, the vocabulary rows D299 ratified, and the service pin at C1's merge commit. After C1, P2-N127, which the pin needs."
+    },
+    {
+      "id": "P2-N199",
+      "kind": "check",
+      "title": "Verification of The reviewer's page and the process pages on a reading",
+      "outcome": "P2-N128 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N128",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n116-preview-read-by-service.md",
+        "spec": "docs/specs/p2-n116-preview-read-by-service.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N129",
@@ -23172,7 +23191,7 @@
       "id": "T715",
       "node": "P2-N128",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MszgKwfKUqEeQA6wja",
@@ -23181,11 +23200,11 @@
         "out": null
       },
       "opened": "2026-12-03T23:17:58Z",
-      "closed": null,
+      "closed": "2026-12-03T23:31:37Z",
       "base": "56e33e4a5ba734189b993e1a924b5114d9db400a",
-      "ref": null,
-      "pr": null,
-      "summary": "Update reviewer.md, task-loop.md, how-we-work.md, vocabulary.md and the service pin for the preview-read-by-service reviewer page (P2-N116 C2, criteria 14-16).",
+      "ref": "76fbc43e4e79790f9d177d5c2c6b9cbb876ee031",
+      "pr": "majodali/project-orchestrator#197",
+      "summary": "reviewer.md (mirrored to plugin/) drops PREVIEW_MCP_AUTH_TOKEN: reviewer reads preview_read on its check node, records endpoint/project path/expected commit/answered commit. task-loop.md and how-we-work.md say the service reads the preview on the reviewer's behalf. vocabulary.md ratifies D299's three terms. package.json pins service at a216631 (C1's merge commit).",
       "notes": null,
       "taken": "service"
     },
