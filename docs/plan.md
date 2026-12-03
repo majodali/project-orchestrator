@@ -23,7 +23,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [planned]
-- methodology-tools' Binding block at the pinned methodology version (P4-N059) [identified]
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [specified]
 - The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [specified]
 
@@ -37,6 +36,7 @@ Gated nodes:
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T619
 - A node's showcase, opened from the node panel (P5-N056) [majodali/project-orchestrator-service] [executing] — T611
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [executing] — T612
+- methodology-tools' Binding block at the pinned methodology version (P4-N059) [identified] — T620
 - A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service] [executing] — T613
 
 ## In progress, children carry the work
