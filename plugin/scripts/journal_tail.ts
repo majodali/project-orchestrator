@@ -14,10 +14,15 @@
  * (./lib/plan-register.ts); it carries no grammar of its own (D1).
  *
  * Usage: journal_tail.ts [N] [project-root]   (defaults: 10, cwd)
+ *
+ * Reads `orchestration/journal.jsonl` and, once the service bounds
+ * the journal by month (P2-N133), every `orchestration/journal/*.jsonl`
+ * file after it, in filename order (P2-N141).
  */
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
+import { readJournalTextAt } from "./lib/journal-files.ts";
 import { preflightNodeOrExit } from "./lib/node-preflight.ts";
 import { parseRegister } from "./lib/plan-register.ts";
 
@@ -64,15 +69,16 @@ function main(): number {
         : process.cwd();
 
   const journalPath = path.join(root, "orchestration", "journal.jsonl");
-  if (!existsSync(journalPath)) {
-    console.log("journal_tail: no orchestration/journal.jsonl here.");
+  const journalText = readJournalTextAt(journalPath);
+  if (journalText === null) {
+    console.log(
+      "journal_tail: no orchestration/journal.jsonl or orchestration/journal/ here.",
+    );
     return 1;
   }
 
   const names = nodeNames(root);
-  const lines = readFileSync(journalPath, "utf-8")
-    .split("\n")
-    .filter((l) => l.trim() !== "");
+  const lines = journalText.split("\n").filter((l) => l.trim() !== "");
 
   for (const line of lines.slice(-n)) {
     let e: Record<string, unknown>;

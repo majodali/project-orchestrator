@@ -28,6 +28,7 @@ import {
   parseState,
   parseTitle,
 } from "../plugin/scripts/lib/orchestrate.ts";
+import { isServiceOwnedPath } from "../plugin/scripts/lib/service-owned-paths.ts";
 
 /**
  * The decision script of the orchestrator session (P2-N030): criteria
@@ -1240,6 +1241,11 @@ describe("orchestration/orchestrator.json (criterion 5)", () => {
   });
 
   it("is not among the files CI lets only the service write", () => {
+    // The path rule moved from a literal list in this workflow's
+    // "git diff --name-only" line to one place, the service's own
+    // allowlist (P2-N141, ./lib/service-owned-paths.ts) — so this
+    // checks the guard's actual behaviour there, not the workflow's
+    // text.
     const workflow = readFileSync(
       path.join(ROOT, ".github/workflows/checks.yml"),
       "utf8",
@@ -1248,8 +1254,9 @@ describe("orchestration/orchestrator.json (criterion 5)", () => {
       .split("\n")
       .filter((l) => l.includes("git diff --name-only"));
     expect(guard).toHaveLength(1);
-    expect(guard[0]).toContain("orchestration/state.json");
-    expect(guard[0]).not.toContain("orchestrator.json");
+    expect(guard[0]).toContain("check_service_owned_files.ts");
+    expect(isServiceOwnedPath("orchestration/state.json")).toBe(true);
+    expect(isServiceOwnedPath("orchestration/orchestrator.json")).toBe(false);
   });
 });
 
@@ -1774,6 +1781,7 @@ describe("orchestrate_next.ts (criterion 1)", () => {
     const allowed = [
       "node:fs",
       "node:path",
+      "./lib/journal-files.ts",
       "./lib/node-preflight.ts",
       "./lib/orchestrate.ts",
       "project-orchestrator-service/dist/model/check.js",
@@ -1795,6 +1803,81 @@ describe("orchestrate_next.ts (criterion 1)", () => {
         /\bfetch\(|child_process|\bgit\s+(fetch|show)/,
       );
     }
+  });
+
+  it("reads a monthly-only journal directory at its default path (P2-N141)", () => {
+    const mdir = mkdtempSync(path.join(tmpdir(), "orchestrate-monthly-"));
+    const write = (name: string, text: string) => {
+      const file = path.join(mdir, name);
+      mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(file, text);
+      return file;
+    };
+    write(
+      "orchestration/state.json",
+      JSON.stringify(
+        state(
+          [node({ id: "P1-N010", title: "Executing", stage: "executing" })],
+          [
+            task({
+              id: "T010",
+              node: "P1-N010",
+              step: "execute",
+              opened: "2026-11-17T11:00:00Z",
+            }),
+          ],
+        ),
+      ),
+    );
+    // No orchestration/journal.jsonl: only the monthly file exists.
+    write(
+      "orchestration/journal/2026-11.jsonl",
+      JSON.stringify(opened("T010", "P1-N010", "session_old")) + "\n",
+    );
+    write("orchestration/orchestrator.json", JSON.stringify(SETTINGS));
+    for (const [role, model] of Object.entries(MODELS)) {
+      write(
+        `.claude/agents/${role}.md`,
+        `---\nname: ${role}\nmodel: ${model}\n---\n`,
+      );
+    }
+    const sessionsFile = write(
+      "sessions.json",
+      JSON.stringify([
+        // Named by the monthly file's task_open line: the one the
+        // check action must name.
+        session({
+          id: "session_old",
+          title: "P1-N010 execute",
+          created: "2026-11-17T10:00:00Z",
+        }),
+        // Titled the same but created later: what a title-only
+        // fallback would wrongly pick were the monthly file not read.
+        session({
+          id: "session_new",
+          title: "P1-N010 execute",
+          created: "2026-11-17T11:30:00Z",
+        }),
+      ]),
+    );
+    const out = spawnSync(
+      process.execPath,
+      [
+        script,
+        "--sessions",
+        sessionsFile,
+        "--self",
+        "session_orchestrator",
+        "--now",
+        NOW,
+      ],
+      { cwd: mdir, encoding: "utf8" },
+    );
+    expect(out.status).toBe(0);
+    const printed = JSON.parse(out.stdout) as { actions: Action[] };
+    const check = printed.actions.find((a) => a.kind === "check") as
+      { session: string } | undefined;
+    expect(check?.session).toBe("session_old");
   });
 });
 

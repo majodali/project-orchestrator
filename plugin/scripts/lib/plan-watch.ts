@@ -4,11 +4,13 @@
  *
  * The decision stays `decide` in ./orchestrate.ts, which makes no git
  * call. The git calls are here: a fetch of `origin/main`, and
- * `git show` for each file read at that commit. The state file, the
- * journal, the settings and the role agents are all read at the same
- * commit, so a replacement orchestrator session prints the same keys
- * from the same commit (criterion 17) whatever its own checkout holds.
- * The session snapshot and the acted file are local files.
+ * `git show` for each file read at that commit (the journal's monthly
+ * files, once the service bounds it by month, with `git ls-tree`
+ * first to find them, P2-N141). The state file, the journal, the
+ * settings and the role agents are all read at the same commit, so a
+ * replacement orchestrator session prints the same keys from the same
+ * commit (criterion 17) whatever its own checkout holds. The session
+ * snapshot and the acted file are local files.
  */
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -82,6 +84,41 @@ export function showAtMain(cwd: string, file: string): string | null {
   return git(cwd, ["show", `${WATCHED_REF}:${file.replace(/^\.\//, "")}`]);
 }
 
+/** The journal's text at `origin/main`: `journalPath` (the frozen
+ * file) read first if it is there, then every monthly file under the
+ * sibling `journal/` directory, in filename order, once the service
+ * bounds the journal by month (P2-N133, P2-N141). `null` when neither
+ * is there. */
+export function showJournalAtMain(
+  cwd: string,
+  journalPath: string,
+): string | null {
+  const parts: string[] = [];
+  const frozen = showAtMain(cwd, journalPath);
+  if (frozen !== null) parts.push(frozen);
+  const slashed = journalPath.replace(/^\.\//, "").replace(/\\/g, "/");
+  const monthlyDir = `${slashed.split("/").slice(0, -1).join("/")}/journal`;
+  const listing = git(cwd, [
+    "ls-tree",
+    "-r",
+    "--name-only",
+    WATCHED_REF,
+    "--",
+    monthlyDir,
+  ]);
+  if (listing !== null) {
+    for (const name of listing
+      .split("\n")
+      .map((l) => l.trim())
+      .filter((l) => l.endsWith(".jsonl"))
+      .sort()) {
+      const text = showAtMain(cwd, name);
+      if (text !== null) parts.push(text);
+    }
+  }
+  return parts.length === 0 ? null : parts.join("\n");
+}
+
 function readLocal(file: string | null): string | null {
   if (file === null) return null;
   try {
@@ -123,7 +160,7 @@ export function poll(
 ): WatchResult {
   const { actions } = decide({
     state: parseState(showAtMain(cwd, paths.state)),
-    journal: parseJournal(showAtMain(cwd, paths.journal)),
+    journal: parseJournal(showJournalAtMain(cwd, paths.journal)),
     settings: parseSettings(showAtMain(cwd, paths.settings)),
     models: parseModels(
       Object.fromEntries(

@@ -273,7 +273,7 @@ being asked to work on a node is not that. The commit message and the
 journal event say which it was. The loop's own tools and the view's
 actions, which are the owner's, are unchanged.
 
-A pull request that changes one of the five files the service owns
+A pull request that changes one of the files the service owns
 fails this repository's checks. Document paths change, and a linked
 file moves, as [the state model](state-model.md#changing-and-moving-a-nodes-documents) says.
 
@@ -285,7 +285,7 @@ A separate owner credential would close that and is not built.
 
 The service's MCP instructions carry the protocol to every session
 that connects: go through a task, what each close status does, never
-edit the five files the service writes, never merge a task's pull
+edit the files the service writes, never merge a task's pull
 request, remove what is obsolete, name yourself in `session`.
 
 ### `node_add` and `open_decisions`
