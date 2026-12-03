@@ -30743,9 +30743,11 @@
         "Run mirror on the fixture project only, never on the live project, and move the live project from off to on"
       ],
       "default": "Verify and skip: the worker runs its whole path on real traffic and commits only when the record is behind, its commit path proven by test and on the fixture project",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T710 at close.",
+      "chosen": "Verify and skip: the worker runs its whole path on real traffic and commits only when the record is behind, its commit path proven by test and on the fixture project",
+      "decided": "2026-12-03",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to fifty by the owner on 2026-12-03), closure 24 of 50. Its recommendation is the decision's default: the worker verifies and skips, so the live project never takes two commits for one write, and a later decision can move the commit to the worker. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null,
       "parked": true
