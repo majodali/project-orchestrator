@@ -6764,7 +6764,7 @@
       "kind": "work",
       "title": "A write that commits never answers an error",
       "outcome": "A session that sends a write learns whether it committed from the answer itself, however long the work after the commit takes.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -6777,6 +6777,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-03 (D436, raised by the planner breaking down P6-N005 and answered with its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service.\n\nWhy. A write that commits and then runs the fire check, the triager check and the merge watch can pass the gateway's time limit (29 seconds in template.yaml); the gateway then answers {\"message\":\"Internal Server Error\"} though the commit, the journal line and the fires are all correct. The attached assistant met this more than twenty times on 2026-12-03, on node_add, node_update, decision_open and decision_close; D436 records one on node_add (P6-N019, commit 9c8100b). A session that obeys the rule never to resend stops with its work half done; one that retries adds a duplicate, as happened twice before (P5-N018, P2-N147).\n\nCriteria.\n1. The answer to a write is produced once the commit is made and is not held for the checks that follow it. The pull request says how the checks then run within the function's lifetime, and proves by a test that a slow check cannot turn a committed write's answer into an error.\n2. If the checks after a commit fail or run out of time, the failure is logged and journaled where the next write's checks pick it up; no fire is lost for good, and the pull request shows which line records it.\n3. Each write accepts an optional idempotency key from the caller; a repeat of a key within ten minutes answers the first write's result and commits nothing. node_add with a repeated key adds no second node.\n4. The planner's and implementer's pages' rule on a lost answer is named at close for a node in majodali/project-orchestrator: with criterion 3 a session may resend with the same key.\n5. Tests cover a slow fire check, a failed one, and a repeated key on node_add and decision_close. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+    },
+    {
+      "id": "P2-N173",
+      "kind": "check",
+      "title": "Verification of A write that commits never answers an error",
+      "outcome": "P2-N171 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N171",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     }
   ],
   "tasks": [
@@ -19983,7 +20002,7 @@
       "id": "T613",
       "node": "P2-N171",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsvXYG1R7MXFcco4kD",
@@ -19992,11 +20011,11 @@
         "out": null
       },
       "opened": "2026-12-03T19:19:01Z",
-      "closed": null,
+      "closed": "2026-12-03T19:48:48Z",
       "base": "4c1d437d7571e402edc3441086f490a95a9dacd4",
-      "ref": null,
-      "pr": null,
-      "summary": "Make a plan-state write answer once committed, not held for post-commit checks; log/journal late checks; idempotency key for writes.",
+      "ref": "8f7769e31bf8db9b86ff1f6f5f1eccb99980903d",
+      "pr": "majodali/project-orchestrator-service#124",
+      "summary": "A write answers once committed, never held for fire/watch/run-done/triager checks (checkBudget.ts, Lambda remaining-time budget). What a check can't finish or that fails is journaled (checks-deferred/checks-resumed); the next write resumes it. Every write tool takes idempotencyKey (idempotency.ts). PR #124, CI green.",
       "notes": null,
       "taken": "service"
     },
@@ -27277,6 +27296,21 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D454",
+      "node": "P2-N171",
+      "question": "Criterion 4: the planner's and implementer's pages (in majodali/project-orchestrator) should name the new rule this node adds — once a write carries idempotencyKey (P2-N171), a session whose answer was lost may resend with the same key, rather than stopping with its work half done or risking a duplicate by retrying with none. This repository's own scope is majodali/project-orchestrator-service, so that documentation change needs its own node in the coordinating repository.",
+      "options": [
+        "add a node in majodali/project-orchestrator to update .claude/agents/planner.md and .claude/agents/implementer.md with this rule",
+        "fold it into an existing pending node instead"
+      ],
+      "default": "add a node in majodali/project-orchestrator to update .claude/agents/planner.md and .claude/agents/implementer.md with this rule",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T613 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "highWater": {
