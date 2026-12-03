@@ -160,7 +160,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N023 [done] Web view UX refinement — plan: archive/plans/p2-n023-web-view-ux-refinement.md
   - P2-N006 [broken-down] Methodology-tools' own sessions on the task loop — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
     - P2-N180 [done] The vendoring generator widened to both hooks — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
-    - P2-N181 [verifying] Methodology-tools' instructions on the task loop — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
+    - P2-N181 [done] Methodology-tools' instructions on the task loop — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
     - P2-N182 [specified] Both hooks and the role pages in methodology-tools — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
     - P2-N183 [specified] A check that guards methodology-tools' service-owned files — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
     - P2-N184 [specified] The pilot's first real tasks and the adoption record — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md

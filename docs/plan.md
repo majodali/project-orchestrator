@@ -23,6 +23,8 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
+- A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 - The fixture restored by every preview deploy (P2-N196) [majodali/project-orchestrator-service] [specified]
 - The deploy role's permissions for the plan state bucket (P2-N188) [majodali/project-orchestrator-service] [specified]
 
@@ -36,7 +38,6 @@ Gated nodes:
 - Verification of The owner's queue in the empty panel (P5-N073) [majodali/project-orchestrator-service] [specified] — T716
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
-- Verification of Methodology-tools' instructions on the task loop (P2-N189) [majodali/methodology-tools] [specified] — T720
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T698
 - The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [executing] — T713
@@ -66,7 +67,6 @@ Gated nodes:
 - Rebuild: the orchestrator runs on a checked data model (P4-N001) [broken-down]
 - Orchestration service (P2-N001) [broken-down]
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
-- Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools] [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
@@ -92,8 +92,6 @@ Gated nodes:
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
 - The order of work read from the edges (P3-N029) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service], This project's nodes in the outcome-and-edge form (P3-N008)
-- Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified] — after Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools]
-- A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified] — after Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools]
 - The pilot's first real tasks and the adoption record (P2-N184) [specified] — after Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools]
 - The store's cost and what a read at a commit means (P2-N191) [majodali/project-orchestrator-service] [specified] — after The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service]
 - The divergence the mirror reports (P2-N192) [majodali/project-orchestrator-service] [specified] — after The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service]
@@ -707,20 +705,17 @@ Documents: [plan](plans/orchestration-service.md).
     One generator writes both hooks' files and the role pages outward to each consumer repository, and this repository's checks fail when a copy drifts without a node named to refresh it.
     [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
     Note: Child C1 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, "C1 — The vendoring generator widened to both hooks"). Its criteria are that section's eight, carrying the plan's criteria 3, 4 and 18. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own. Work is in this repository, so repository is null. RU-012 is the rule it extends: one canonical copy, vendored outward by a generator with a --check drift mode, the consumer never editing its copy. The file list per consumer is the specification's criteria 1 and 2; criterion 4 holds majodali/project-orchestrator-service's two vendored copies byte for byte, so only the methodology-tools list is new. Criterion 3 places a copied .md file's header as an HTML comment after the frontmatter, as plugin/scripts/sync_agents.ts does. Waits for nothing (RU-018): it touches only this repository's generator, its checks and plugin/scripts/vendor-drift-exception.json. If the drift check's anonymous clone of methodology-tools' default branch is refused, criterion 6 says to record that, close needs-judgment with the refusal quoted and ask the owner for a read-only credential or for the repository to be made public (the specification's O5); it adds no secret itself.
-  - **Methodology-tools' instructions on the task loop** (P2-N181, verifying) [majodali/methodology-tools]
+  - **Methodology-tools' instructions on the task loop** (P2-N181, done 2026-12-03) [majodali/methodology-tools]
     Methodology-tools' own instructions name the task loop and the files only the service writes, its classification records the state file as its progress truth, and its service pin is no older than this repository's.
     [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
     Note: Child C3 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, "C3 — Methodology-tools' instructions on the task loop"). Its criteria are that section's seven, carrying the plan's criteria 8, 9 and 10. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own. Writes majodali/methodology-tools, so its pull request is opened there: D463 extends D065's grant from P4-N027 to P2-N006 and its children and leaves start auto, and RU-016 asks the owner only for a repository new to the project. Waits for nothing (RU-018): CLAUDE.md, docs/classification.md and the service pin need nothing C1 (P2-N180) produces. It is the first child that pushes a branch to methodology-tools, so the specification's O1 is due before it works — that repository in the claiming session's repository scope, with git write access, which the P4-N047 trial never needed because it wrote there only as the GitHub App. A session that finds it cannot push closes needs-judgment with the refusal quoted and does not work around it. Criterion 3 amends K-003 there for an orchestrated project (RU-021). Criterion 4 moves the pin, which D458 settled; criterion 6's canonical-format warning is a measurement met by the recorded number whichever way it falls (RU-019). Criterion 5 commits nothing from either plan-state run.
-    - check: **Verification of Methodology-tools' instructions on the task loop** (P2-N189, specified) [majodali/methodology-tools]
-      P2-N181 is verified against its outcome.
-      [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
   - **Both hooks and the role pages in methodology-tools** (P2-N182, specified) [majodali/methodology-tools]
     A session started in methodology-tools shows the checkout summary and the plan's brief, and has the three role pages.
-    after P2-N181 · [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
+    after P2-N180, P2-N181 · [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
     Note: Child C2 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, "C2 — Both hooks and the role pages in methodology-tools"). Its criteria are that section's seven, carrying the plan's criteria 1, 2, 5, 6 and 7. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own. The settings lines criterion 1 installs are quoted verbatim there. Writes majodali/methodology-tools under D463, which extends D065's grant to this node's children and leaves start auto. The specification's O1 is due before it works, as for C3 (P2-N181): that repository in the claiming session's repository scope, with git write access. A session that finds it cannot push closes needs-judgment with the refusal quoted. Two real dependencies, not sibling order (RU-018). It waits for C1 (P2-N180) because every copy it installs is what that generator writes, and no copy may be hand-edited (criterion 3). It waits for C3 (P2-N181) because plugin/scripts/lib/session-brief.ts imports dist/model/check.js and dist/model/loop.js from the project-orchestrator-service package pinned in methodology-tools' package.json, so that pin must be level with this repository's before the brief is measured, and C3 moves it. Criterion 4 quotes the session's own systemMessage summary and additionalContext brief with the node it offered. Criterion 5 quotes a Node preflight refusal with what was required and what was found (RU-013). Criterion 6 records how the role pages were reached, the plugin loading from checked-in settings or the vendored copies, and either answer meets it (RU-019).
   - **A check that guards methodology-tools' service-owned files** (P2-N183, specified) [majodali/methodology-tools]
     A pull request in methodology-tools that hand-edits a file the service owns fails a check there.
-    after P2-N181 · [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
+    after P2-N180, P2-N181 · [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
     Note: Child C4 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, "C4 — A check that guards methodology-tools' service-owned files"). Its criteria are that section's five, carrying the plan's criterion 11. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own. Writes majodali/methodology-tools under D463, adding that repository's first .github/workflows file. The specification's O1 is due before it works, as for C3 (P2-N181) and C2 (P2-N182). Waits for C1 (P2-N180) because criterion 2 runs the guard from the vendored copies that generator ships, not a second source, and for C3 (P2-N181) because criterion 4's plan-state check reads the pin C3 moves. Both are real dependencies (RU-018); it is independent of C2 (P2-N182) and joins the slice late only because it ships vendored files too. Criterion 1 fixes the workflow's shape — pull_request, permissions contents: read, checkout at fetch-depth 2, and the difference to the merge commit's first parent — and says why. Criterion 3 shows the check failing on a deliberate edit to orchestration/state.json and passing when restored. Criterion 5 leaves whether the check is a required check to the owner's setting, and the pull request body says so rather than claiming it.
   - **The pilot's first real tasks and the adoption record** (P2-N184, specified)
     One node of methodology-tools' plan is done through the loop, and this repository carries the record of every task it took, with each task's measured cost.

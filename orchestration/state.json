@@ -4496,7 +4496,7 @@
       "kind": "work",
       "title": "Methodology-tools' instructions on the task loop",
       "outcome": "Methodology-tools' own instructions name the task loop and the files only the service writes, its classification records the state file as its progress truth, and its service pin is no older than this repository's.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N006",
       "repository": "majodali/methodology-tools",
       "after": [],
@@ -4507,7 +4507,7 @@
         "plan": "docs/plans/p2-n006-pilot-adoption.md",
         "spec": "docs/specs/p2-n006-pilot-adoption.md"
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": "Child C3 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, \"C3 — Methodology-tools' instructions on the task loop\"). Its criteria are that section's seven, carrying the plan's criteria 8, 9 and 10. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own.\n\nWrites majodali/methodology-tools, so its pull request is opened there: D463 extends D065's grant from P4-N027 to P2-N006 and its children and leaves start auto, and RU-016 asks the owner only for a repository new to the project.\n\nWaits for nothing (RU-018): CLAUDE.md, docs/classification.md and the service pin need nothing C1 (P2-N180) produces. It is the first child that pushes a branch to methodology-tools, so the specification's O1 is due before it works — that repository in the claiming session's repository scope, with git write access, which the P4-N047 trial never needed because it wrote there only as the GitHub App. A session that finds it cannot push closes needs-judgment with the refusal quoted and does not work around it.\n\nCriterion 3 amends K-003 there for an orchestrated project (RU-021). Criterion 4 moves the pin, which D458 settled; criterion 6's canonical-format warning is a measurement met by the recorded number whichever way it falls (RU-019). Criterion 5 commits nothing from either plan-state run."
     },
     {
@@ -4515,7 +4515,7 @@
       "kind": "check",
       "title": "Verification of Methodology-tools' instructions on the task loop",
       "outcome": "P2-N181 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N181",
       "repository": "majodali/methodology-tools",
       "after": [],
@@ -4526,7 +4526,7 @@
         "plan": "docs/plans/p2-n006-pilot-adoption.md",
         "spec": "docs/specs/p2-n006-pilot-adoption.md"
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": null
     },
     {
@@ -23277,7 +23277,7 @@
       "id": "T720",
       "node": "P2-N189",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": null,
       "session": "session_015Vm2Mufmaq4gjb2TFKxCBf",
@@ -23286,11 +23286,11 @@
         "out": null
       },
       "opened": "2026-12-03T23:29:36Z",
-      "closed": null,
+      "closed": "2026-12-03T23:31:12Z",
       "base": "ec4c113fa211011765afb680a1cfc32fcb605b13",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify majodali/methodology-tools#27 against the seven C3 criteria of docs/specs/p2-n006-pilot-adoption.md and P2-N181's outcome. Report only.",
+      "ref": "dd27d29bb07f95419281e3145d7a56a679868a7a",
+      "pr": "majodali/methodology-tools#27",
+      "summary": "All seven C3 criteria met at dd27d29. CLAUDE.md and K-003 read as specified; pin equals the coordinating 659edbc; reviewer's own npm ci, check (0 violations, 0 warnings) and scratch render (no diff) pass; 70 tests pass; four files changed, none the service's. Coordinating check same day: 2 warnings, canonical-format one present.",
       "notes": null,
       "taken": "delegated"
     }
