@@ -2068,7 +2068,10 @@
       "parent": "P5-N067",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T689: All three C5 criteria met at 8d3425d3; searchCheck.ts (20 checks) and all 17 browser checks pass, six CI checks green. The close was refused: #136 now conflicts with main in src/view/treePage.ts's docstring, after #134 (P5-N064, C2) merged during this verification. Rework: merge main, resolve that docstring, re-run the browser checks."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -22288,7 +22291,7 @@
       "id": "T689",
       "node": "P5-N072",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuUfMgq6rE25Lyc9cP",
@@ -22297,11 +22300,11 @@
         "out": null
       },
       "opened": "2026-12-03T22:22:10Z",
-      "closed": null,
+      "closed": "2026-12-03T22:36:21Z",
       "base": "3d49c1c949813cc141717b43b2ce3e04c9f34a68",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N067, Search that reaches any node in two actions, against its criteria and outcome in the P5-N050 plan and specification; report the verdict at close.",
+      "ref": "8d3425d35385dc3325783b96a3cfc1f5caca2fd1",
+      "pr": "majodali/project-orchestrator-service#136",
+      "summary": "All three C5 criteria met at 8d3425d3; searchCheck.ts (20 checks) and all 17 browser checks pass, six CI checks green. The close was refused: #136 now conflicts with main in src/view/treePage.ts's docstring, after #134 (P5-N064, C2) merged during this verification. Rework: merge main, resolve that docstring, re-run the browser checks.",
       "notes": null,
       "taken": "service"
     },
