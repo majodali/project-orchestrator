@@ -62,7 +62,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N008 [done] The answerer and the owner's words on a decision — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N009 [done] The three ways a task is taken — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N010 [done] The way a task was taken on its record — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
-    - P5-N011 [done] The W-008 amendment proposal — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
+    - P5-N011 [done] The report's surface-exemption proposal — plan: plans/p5-n005-attached-assistant.md · spec: specs/p5-n005-attached-assistant.md
     - P5-N033 [broken-down] Watches for the attached assistant and a triager for general events — plan: plans/p5-n033-watches-and-triager.md · spec: specs/p5-n033-watches-and-triager.md
       - P5-N043 [done] The watch a session sets and the mailbox it wakes — plan: plans/p5-n033-watches-and-triager.md · spec: specs/p5-n033-watches-and-triager.md
       - P5-N044 [done] The triager that sorts the general events — plan: plans/p5-n033-watches-and-triager.md · spec: specs/p5-n033-watches-and-triager.md

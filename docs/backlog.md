@@ -46,7 +46,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The answerer and the owner's words on a decision** (P5-N008) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md).
 - [x] **The three ways a task is taken** (P5-N009) — When: 2026-12-01. Status: done. Pointer: [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md).
 - [x] **The way a task was taken on its record** (P5-N010) — When: 2026-12-02. Status: done. Pointer: [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md).
-- [x] **The W-008 amendment proposal** (P5-N011) — When: 2026-12-01. Status: done. Pointer: [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md).
+- [x] **The report's surface-exemption proposal** (P5-N011) — When: 2026-12-01. Status: done. Pointer: [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md).
 - [x] **The watch a session sets and the mailbox it wakes** (P5-N043) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: [plan](plans/p5-n033-watches-and-triager.md), [spec](specs/p5-n033-watches-and-triager.md).
 - [x] **The triager that sorts the general events** (P5-N044) — When: 2026-12-03. Status: done. Pointer: [plan](plans/p5-n033-watches-and-triager.md), [spec](specs/p5-n033-watches-and-triager.md).
 - [x] **A project select at the top of the view** (P5-N048) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
