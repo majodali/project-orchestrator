@@ -25280,9 +25280,11 @@
         "No: hold P4-N047 until D424 is answered, then rework the page to match that answer"
       ],
       "default": "Yes, the record meets them: the one gap the trial found is the question D424 already asks, RU-017 already assigns the two hooks to P2-N006, and when verify is offered again I close it closed on that basis with no page edit.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T578 at close.",
+      "chosen": "Yes: the record meets criteria 9 and 10; the page edit belongs to D424 and P2-N006",
+      "decided": "2026-12-03",
+      "rationale": "Closed by the attached assistant under D423 (standing), closure 2 of the trial of twenty. Its recommendation is the default, and the answer follows from the owner's answer to D424 and D425 the same day: no page change, P2-N006 carries the hooks. A later decision can undo it; it adds no term, rule, dependency or setting and changes no test condition.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     }
