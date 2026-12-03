@@ -23485,6 +23485,27 @@
       "summary": "Rework of PR #135: resolve main-merge conflict in t682-p5-n068-owners-queue again, and fix ownerQueueCheck.ts to wait on data-node-panel-for instead of the racing data-selected attribute.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T727",
+      "node": "P2-N201",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuT9pNLggrf6yn6xHU",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T23:38:31Z",
+      "closed": null,
+      "base": "b2008243c260b32e92b332ea1aff78a36b86b412",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N116, what a reviewer needs from the preview answered by the service, against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
