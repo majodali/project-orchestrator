@@ -27762,9 +27762,11 @@
         "no: carry the present row and the new one behind a flag until a separate node retires the old assertions"
       ],
       "default": "yes: each child rewrites only the assertions its own change invalidates, in its own pull request, and records in that commit where the lost coverage now lives (RU-014's rule, applied by analogy); C1's child moves the fixture and records the commit it took",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T624 at close.",
+      "chosen": "yes: each child rewrites only the assertions its own change invalidates, in its own pull request, and records in that commit where the lost coverage now lives (RU-014's rule, applied by analogy); C1's child moves the fixture and records the commit it took",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. All as recommended",
       "standing": false,
       "source": null
     },
