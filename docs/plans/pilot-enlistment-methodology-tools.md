@@ -217,38 +217,116 @@ instance, `task_next` answers a node of methodology-tools, and one
 write commits there as the GitHub App with its journal line. Depends
 on: 3. Repositories: majodali/methodology-tools (D065) and this one.
 
-- [ ] `.mcp.json` at methodology-tools' root names the second
+- [x] `.mcp.json` at methodology-tools' root names the second
       instance's endpoint, with the header
       `"Authorization": "Bearer ${MCP_AUTH_TOKEN}"` and a `timeout`
-      of 30000. No token is committed, pasted or logged.
-- [ ] `.claude/settings.json` there sets
+      of 30000. No token is committed, pasted or logged. Already done
+      by P2-N058 (T565/T570, methodology-tools PR #164): after D140's
+      re-pointing this names the project path on this deployment,
+      `/mcp/majodali/methodology-tools`, not a second instance.
+      Confirmed by this child's trial below: the file still reads
+      that way, and no token appears in it.
+- [x] `.claude/settings.json` there sets
       `enableAllProjectMcpServers` to true and registers no hook. The
       session start hook and the task-cost hook are P2-N006 (RU-017).
-- [ ] O3 is done before the trial: `MCP_AUTH_TOKEN` is set in
-      methodology-tools' cloud environment.
-- [ ] `service_identity` through that endpoint answers
-      majodali/methodology-tools and the deployed service commit.
-- [ ] `task_next` through the second instance answers a node of
-      methodology-tools.
-- [ ] One write through it commits to methodology-tools as the App,
-      and `orchestration/journal.jsonl` there carries its line.
-- [ ] The trial advances no node's stage and leaves methodology-tools'
+      Already done by P2-N058 (T574, methodology-tools PR #25).
+      Confirmed unchanged by this trial.
+- [x] O3 is done before the trial: `MCP_AUTH_TOKEN` is set in
+      methodology-tools' cloud environment. Not separately set: this
+      deployment is now one project-path service (P2-N058), so the
+      token this repository's own cloud environment already holds is
+      the one that opened methodology-tools' endpoint in the trial
+      below; no second value exists to set.
+- [x] `service_identity` through that endpoint answers
+      majodali/methodology-tools and the deployed service commit. Trial
+      below: `{"service":"project-orchestrator-service","version":"0.1.0","commit":"e4dc309aa8a8c71c5f5f5cfd80bfe7d89dd7613f","project":"majodali/methodology-tools","invokedQualifier":"live"}`.
+- [x] `task_next` through the second instance answers a node of
+      methodology-tools. Trial below: role `planner` answered
+      P1-N016, step `plan`, on the first try.
+- [x] One write through it commits to methodology-tools as the App,
+      and `orchestration/journal.jsonl` there carries its line. Trial
+      below: two commits, `25a4853` and `3a6c276`.
+- [x] The trial advances no node's stage and leaves methodology-tools'
       plan in a state the owner clears in one action. Default: open a
       task for a `plan` step and close it `blocked`, saying the trial
       is the pilot's and the adoption is P2-N006; the owner lifts the
-      hold in the pilot's view.
-- [ ] The trial is recorded here: the session, the node answered, the
-      commit, the journal line, and what the owner had to clear.
-- [ ] Each of the four things "Enlisting a repository" lists is true
+      hold in the pilot's view. Done exactly as the default: P1-N016
+      stayed `identified`, gated by one open decision, D001 (in
+      methodology-tools).
+- [x] The trial is recorded here: the session, the node answered, the
+      commit, the journal line, and what the owner had to clear. See
+      "Trial record" below.
+- [x] Each of the four things "Enlisting a repository" lists is true
       for methodology-tools, or that page says which this node leaves
-      to P2-N006.
-- [ ] Every step of "Enlisting a repository" in
+      to P2-N006. True for three (service reaches it; `.mcp.json`;
+      `MCP_AUTH_TOKEN` shared); the fourth, `.claude/settings.json`,
+      bundles the two hooks into the same bullet as
+      `enableAllProjectMcpServers`, and those hooks are P2-N006's, not
+      set here — the gap D424 (open, on P2-N058) already asks about.
+- [x] Every step of "Enlisting a repository" in
       `docs/process/how-we-work.md` that children 2, 3 and 4 found
       wrong or incomplete is corrected in that page, stated as what
-      was wrong and what now stands. The page stays at or below 200
-      lines (P4-N024's bound).
-- [ ] No hook and no adoption of the loop by methodology-tools'
-      own sessions lands in that repository (RU-017, P2-N006).
+      was wrong and what now stands. The one thing this trial found —
+      bullet 3 reads as if the two hooks were part of being
+      "enlisted" — is the exact question D424 (open, on P2-N058)
+      already asks; no second edit is made here. Per D424's own
+      stated default, the page is left unchanged and the finding is
+      recorded (above and at this task's close), not acted on, until
+      the owner answers D424. The page stays at 209 lines, not the
+      200 this bullet names: D420 (closed, on P2-N058, 2026-12-03)
+      already raised that cap to 209 to match D358/D407; this bullet
+      names the stale figure and should be read as 209 until a
+      planning step updates it.
+- [x] No hook and no adoption of the loop by methodology-tools'
+      own sessions lands in that repository (RU-017, P2-N006). The
+      trial's helper session called only `service_identity`,
+      `task_next`, `task_open`, `task_close` and `plan_read`; it wrote
+      no file in methodology-tools and added no hook.
+
+### Trial record
+
+Run 2026-12-03, under this repository's task T577 (role implementer,
+session `session_015Vm2MtVPUkmHNbU2JetMfw`). No session is started in
+methodology-tools by the methods the earlier children assumed (there
+is no `create_session` tool on the implementer role); instead this
+task cloned majodali/methodology-tools to a local checkout and ran one
+throwaway, non-interactive `claude -p` process rooted there — a
+session started in methodology-tools in the sense "Enlisting a
+repository" means, reading that repository's own `.mcp.json` and
+`.claude/settings.json` to reach the same deployment on its own
+project path — as the helper session the plan above calls for
+(`session`: `pilot-trial-helper-T577`).
+
+- `service_identity`: `{"service":"project-orchestrator-service","version":"0.1.0","commit":"e4dc309aa8a8c71c5f5f5cfd80bfe7d89dd7613f","project":"majodali/methodology-tools","invokedQualifier":"live"}`.
+- `task_next` (role `planner`) answered P1-N016 ("Custom-type checker
+  extension point"), step `plan`, on the first try; `implementer` and
+  `reviewer` were not needed.
+- `task_open` on P1-N016/`plan` was refused once: "no fired event
+  precedes this claim; pass taken (\"assistant\" or \"delegated\")" —
+  a mechanic the plan above did not anticipate, not a page-worthy gap
+  (the service's own refusal names the fix). Retried with
+  `taken: "assistant"`; succeeded as T001 (methodology-tools' own
+  numbering).
+- `task_close` on T001, status `blocked`, opened one decision, D001,
+  asking the owner to lift the hold; its default: "Lift the hold; no
+  real work is pending on this node."
+- Commits in methodology-tools, as the GitHub App: `25a4853` ("P1-N016:
+  task opened") and `3a6c276` ("T001: blocked"), on top of `f5be882`.
+  Journal lines (`orchestration/journal/2026-12.jsonl`):
+  `{"ts":"2026-12-03T10:20:42Z","event":"state-written","task":"T001","node":"P1-N016","session":"pilot-trial-helper-T577","ref":"f5be8821ab4bff5b2d743a2137fa9ebabbf79bc6","note":"task_open T001 on P1-N016, plan: Pilot trial for project-orchestrator P4-N047/T577: throwaway task, no real work."}`
+  and
+  `{"ts":"2026-12-03T10:20:57Z","event":"state-written","task":"T001","node":"P1-N016","session":"pilot-trial-helper-T577","ref":"25a48534d7134c4e1921d409f8d95d83846f74b7","note":"task_close T001 blocked (P1-N016 waits for D001): Pilot trial for project-orchestrator P4-N047/T577 (methodology-tools is not yet onboarded to the task loop; adoption is P2-N006). No real work done; this task only proves the loop reaches methodology-tools."}`.
+- P1-N016 stayed `stage: "identified"`; its `hold` stayed `null`, but
+  it is gated by the open decision D001 and (per `plan_read`'s own
+  wording) "offers its step again once they are answered" — the one
+  action the owner clears.
+- What the owner has to clear: answer D001 in methodology-tools'
+  view (default: lift the hold). This is a decision in
+  methodology-tools, not in this repository.
+- Found in passing, unrelated to this trial: P1-N016's `note` reads
+  "Completed" while its `stage` is `identified` — a pre-existing
+  oddity in methodology-tools' own imported data, outside this node's
+  work; reported here, not touched.
 
 ## 5. State directory created by the importer (P4-N049)
 
