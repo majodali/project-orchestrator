@@ -27485,9 +27485,11 @@
         "Fold it into P6-N018's or another open service node's next pull request."
       ],
       "default": "Leave it to D447 as written: the next service pull request that touches the file carries it, whenever one comes.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T618 at close.",
+      "chosen": "Leave it to D447 as written: the next service pull request that touches the file carries it, whenever one comes.",
+      "decided": "2026-12-03",
+      "rationale": "Closed by the attached assistant under D423 (standing), closure 10 of the trial of twenty. Its recommendation is the default. D447 already carries the fix to the next change of that file; a node for one line is not worth its cost. A later decision or merge can undo it; it adds no term, rule, dependency or setting and changes no test condition.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
