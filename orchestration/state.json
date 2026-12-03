@@ -2183,7 +2183,7 @@
     {
       "id": "P5-N075",
       "kind": "work",
-      "title": "\"Collapse all\" and the count shown, in the row above the tree",
+      "title": "The fold-everything control and the shown count above the tree",
       "outcome": "The row above the tree carries \"Collapse all\" and how many nodes are shown of the total, as the approved layout places them.",
       "stage": "specified",
       "parent": "P5-N050",
