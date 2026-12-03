@@ -24,7 +24,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [specified]
-- A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
@@ -36,6 +35,7 @@ Gated nodes:
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T619
 - Verification of A highlights panel with the latest account of progress (P5-N053) [majodali/project-orchestrator-service] [specified] — T648
 - Verification of A node's showcase, opened from the node panel (P5-N062) [majodali/project-orchestrator-service] [specified] — T645
+- A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying] — T650
 - Verification of Re-plan, prune and hand back (P4-N079) [specified] — T642
 - Pilot on methodology-tools: sessions on the task loop (P2-N006) [identified] — T643
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629

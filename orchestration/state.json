@@ -20940,6 +20940,27 @@
       "summary": "Break down P5-N050 into the children the specification names, each with a title, outcome and criteria in the plan document, and real dependencies only.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T650",
+      "node": "P5-N057",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrMRwxerGsjfWVsFjM",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T20:15:59Z",
+      "closed": null,
+      "base": "abbaf08063ad411750426451e611fbc1fc97c5b8",
+      "ref": null,
+      "pr": null,
+      "summary": "Fix check-node rework T633: pair each execute task's iteration with the verify task that actually judged it, instead of positional pairing, so a re-offered needs-judgment or stale verify doesn't shift/drop pairings.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
