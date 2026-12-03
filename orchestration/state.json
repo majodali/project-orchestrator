@@ -25262,9 +25262,11 @@
         "Leave methodology-tools marked not-yet-enlisted until P2-N006 lands"
       ],
       "default": "No page change: P2-N058's and this node's criteria name only .mcp.json and the four calls, all confirmed reachable; P2-N006 already owns the hooks under RU-017.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T577 at close.",
+      "chosen": "No page change: apply D424's own default",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer: the page is at its line bound and the gap closes when P2-N006 lands. The same question as D424, answered together.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Both confirmed",
       "standing": false,
       "source": null
     },
