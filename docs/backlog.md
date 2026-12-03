@@ -193,7 +193,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Watches for the attached assistant and a triager for general events** (P5-N033) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p5-n033-watches-and-triager.md), [spec](specs/p5-n033-watches-and-triager.md).
 - [ ] **The triager's first 24 hours measured** (P5-N047) — When: not dated. Status: specified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **A project select at the top of the view** (P5-N048) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
-- [ ] **Node titles that read as the plan** (P5-N049) — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
+- [ ] **Node titles that read as the plan** (P5-N049) — When: not dated. Status: executing, ready, starts automatically. Pointer: `orchestration/state.json`.
 - [ ] **The view redesigned for comprehension, attention, progress and reach** (P5-N050) — When: not dated. Status: identified, in flight. Pointer: `orchestration/state.json`.
 - [ ] **An open decision in the node panel, with its context or a call to the assistant** (P5-N051) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
 - [ ] **A highlights panel with the latest account of progress** (P5-N052) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.

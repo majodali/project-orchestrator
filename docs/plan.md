@@ -8,6 +8,10 @@ its stage and its outcome. The state file holds the rest.
 
 ## Waiting on the owner
 
+Open decisions:
+
+- D435 on Node titles that read as the plan (P5-N049): Apply these 6 title renames (titles only, via node_update under a second task), per PR #173: P2-N065 "Repository set through node_update, and the README's settings corrected" -> "The repository field on node_update, and the README's settings table"; P2-N066 (its check node) -> "Verification of The repository field on node_update, and the README's settings table"; P3-N007 "Project model type and K-003 amendment draft" -> "Project model type and progress-truth amendment draft"; P4-N042 "Pin migrated to the release with the K-003 amendment" -> "Pin migrated to the release that retires the Backlog-as-truth deviation"; P5-N011 "The W-008 amendment proposal" -> "The report's surface-exemption proposal"; P5-N014 (its check node) -> "Verification of The report's surface-exemption proposal". The other 141 titles read were left unchanged (listed in PR #173). Default: Apply all six renames as shown
+
 Gated nodes:
 
 - The triager's first 24 hours measured (P5-N047): start needs the owner's approval
@@ -25,7 +29,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-None.
+- Node titles that read as the plan (P5-N049) [executing]
 
 ## In flight
 
@@ -35,7 +39,6 @@ None.
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [planned] — T598
 - A budget's stop that holds while its decision is open (P6-N018) [majodali/project-orchestrator-service] [executing] — T595
 - A project select at the top of the view (P5-N048) [majodali/project-orchestrator-service] [executing] — T591
-- Node titles that read as the plan (P5-N049) [executing] — T592
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [identified] — T593
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [executing] — T594
 - A highlights panel with the latest account of progress (P5-N052) [majodali/project-orchestrator-service] [executing] — T597
@@ -326,6 +329,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   Note: Added at the owner's instruction, 2026-12-03 ("add the nodes"), from the items the owner gave that day, recorded verbatim on P5-N001's note (item 1). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. The owner's words: "Now we have multiple projects per service instance, we need a way to navigate between projects in the view. A select at the top of the view will work for now." Criteria. 1. Every page of the view carries a select at its top listing the deployment's projects, the current one selected. Choosing another opens that project's tree. 2. With one project the select is still shown, so its place does not move when a second is added. 3. It works without a full page of script: a plain form that submits on change, with a button when script is off. 4. The index of projects at /view stays as D422 settled it. 5. A browser check covers moving from one project's tree to another's and back. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.
 - **Node titles that read as the plan** (P5-N049, executing)
   A parent's list of child titles tells the owner, accurately and simply, what will deliver the parent; no title needs its note to be understood.
+  1 open decision
   Note: Added at the owner's instruction, 2026-12-03 ("add the nodes"), from the items the owner gave that day, recorded verbatim on P5-N001's note (item 3). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository and one set of title changes through the service. The owner's words: "Node names should make navigation and comprehension absolutely clear, in many cases they do not. A list of child node titles should give an accurate and simple understanding of what the plan is to deliver their parent node." Criteria. 1. The planner's role page states a rule for a title in at most six lines: it names what the node delivers, in plain words the owner uses; it is understood beside its siblings without the note; it carries no identifier, no decision number and no internal label (the plan of P6-N001 called its children G1 and C1 to C8, which collided with the classification tier C2); a check node keeps the form "Verification of <title>". The plugin's copy is regenerated. 2. Every node that is not done, and every parent with a child that is not done, is read against the rule. The pull request holds a table of each title changed, old and new, and names each title read and left. 3. The changes are made with node_update under this node's task, titles only: no outcome, stage, note or order changes. A check node's title follows its parent's. 4. Done nodes under done parents are not renamed. 5. Before the changes are made, the table is put to the owner as one decision at the task's close, default to apply it; the changes follow the answer under a second task. 6. `npm run check`, `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is edited by hand.
 - **The view redesigned for comprehension, attention, progress and reach** (P5-N050, identified)
   The owner reads the view at a glance: what the plan is, what needs them, how far and how fast the project is moving, and any detail in a few steps.

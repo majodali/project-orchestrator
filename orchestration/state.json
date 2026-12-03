@@ -19272,7 +19272,7 @@
       "id": "T592",
       "node": "P5-N049",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrCQyAwNRy88Du1ja2",
@@ -19281,11 +19281,11 @@
         "out": null
       },
       "opened": "2026-12-03T17:27:50Z",
-      "closed": null,
+      "closed": "2026-12-03T17:40:16Z",
       "base": "204889a12c90aefb0ce8323801da311fa0a84460",
       "ref": null,
-      "pr": null,
-      "summary": "Add a title rule to the planner's role page, read every not-done node and parent-with-not-done-child title against it, and table the proposed renames for the owner's decision.",
+      "pr": "majodali/project-orchestrator#173",
+      "summary": "Stated the title rule on the planner's role page (6 lines) and regenerated the plugin copy. Read all 147 in-scope titles against it; PR #173 holds the full read-and-left list and a 6-row table of proposed renames, titles only. No node_update made yet — the renames are a second task once this is answered.",
       "notes": null,
       "taken": "service"
     },
@@ -26024,6 +26024,22 @@
       "rationale": "Closed by the attached assistant under D423 (standing), closure 4 of the trial of twenty. Its recommendation is the default. The same placement D418 gave P6-N010's mechanisms; the task loop page is at its bound. A later decision can undo it; it adds no term, rule, dependency or setting and changes no test condition.",
       "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
       "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D435",
+      "node": "P5-N049",
+      "question": "Apply these 6 title renames (titles only, via node_update under a second task), per PR #173: P2-N065 \"Repository set through node_update, and the README's settings corrected\" -> \"The repository field on node_update, and the README's settings table\"; P2-N066 (its check node) -> \"Verification of The repository field on node_update, and the README's settings table\"; P3-N007 \"Project model type and K-003 amendment draft\" -> \"Project model type and progress-truth amendment draft\"; P4-N042 \"Pin migrated to the release with the K-003 amendment\" -> \"Pin migrated to the release that retires the Backlog-as-truth deviation\"; P5-N011 \"The W-008 amendment proposal\" -> \"The report's surface-exemption proposal\"; P5-N014 (its check node) -> \"Verification of The report's surface-exemption proposal\". The other 141 titles read were left unchanged (listed in PR #173).",
+      "options": [
+        "Apply all six renames as shown",
+        "Apply only some of the six (name which) and leave the rest as they are",
+        "Apply none; leave all six titles as they are"
+      ],
+      "default": "Apply all six renames as shown",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T592 at close.",
       "standing": false,
       "source": null
     }
