@@ -180,6 +180,23 @@ pull request did not carry them.
 | <a id="def-claims-envelope"></a>the claim's envelope | Everything `task_next` and `task_open` answer except the claimed node's own record. | [the plan of P2-N081](plans/p2-n081-bounded-answers.md), Terms introduced; D237 |
 | <a id="def-node-index"></a>the node index | What bare `plan_read` answers: one compact line per node, with no note and no outcome. | [the plan of P2-N081](plans/p2-n081-bounded-answers.md), Terms introduced; D237 |
 
+## Ratified 2026-12-01/02, watches and the triager
+
+Introduced by [the specification of P5-N033](specs/p5-n033-watches-and-triager.md),
+T484 on node P5-N033; *watch*, *triager* and the `WA-` prefix ratified
+by the owner as **D337**, 2026-12-01; *mailbox* ratified by the owner,
+2026-12-02; *wake comment* ratified by the owner as **D360**,
+2026-12-02. *Successor session*, which the same specification raised,
+was struck by **D346** and has no row.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-watch"></a>watch | A request that a stated condition on a node — a stage, a task, a decision, a pull request or quiet — wake the session that set it with a comment on its mailbox; unlike a [merge watch](#def-merge-watch), which the service tracks itself with no session to wake. | [specification of P5-N033](specs/p5-n033-watches-and-triager.md), The three tools; D337 |
+| <a id="def-triager"></a>triager | The hourly session that sorts the five general events: it closes an open decision only when its kind is on `mayClose`, otherwise leaves it with a reason or sets a watch for the assistant, and notifies the owner once a batch. | [specification of P5-N033](specs/p5-n033-watches-and-triager.md), The triager's three outcomes; D337 |
+| <a id="def-wa-prefix"></a>`WA-` prefix | The identifier prefix a watch is minted with, `WA-001` upward, distinct from `W-`, the methodology's rule prefix. | [specification of P5-N033](specs/p5-n033-watches-and-triager.md), The three tools; D337 |
+| <a id="def-mailbox"></a>mailbox | A draft pull request, never merged, that one attached assistant session subscribes to and on which the service posts a wake comment. | [specification of P5-N033](specs/p5-n033-watches-and-triager.md), The mailbox; the owner, 2026-12-02 |
+| <a id="def-wake-comment"></a>wake comment | The comment the service posts on a mailbox when a watch fires, carrying the watch's identifier and nothing else. | [specification of P5-N033](specs/p5-n033-watches-and-triager.md), The mailbox; D360 |
+
 ## Ratified 2026-12-01, the node a fired session is offered
 
 Introduced by [the plan of P2-N113](plans/p2-n113-fired-session-node.md),
