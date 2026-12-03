@@ -23621,7 +23621,7 @@
       "id": "T731",
       "node": "P2-N203",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mu1bAxknpy5RgKLYtC",
@@ -23630,13 +23630,27 @@
         "out": null
       },
       "opened": "2026-12-03T23:51:17Z",
-      "closed": null,
+      "closed": "2026-12-03T23:57:05Z",
       "base": "f30240269c60c7223063215d1d64f36763c65ca2",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N188, the deploy role's permissions for the plan state bucket, against its criteria and outcome.",
+      "summary": "Criteria 1-4 and 6 met: both policy pages carry PlanStateBucketManagement (10 actions, prefix-scoped, failed runs quoted, valid JSON), runbook O7-amended, the template.yaml rule, D493's owner ask. Criterion 5 undecidable: build and tests fail at head from panelLeadsCheck.ts TS2322, pre-existing on main 2f0782e; no P2-N188 rework can fix it.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Production deploy role: PlanStateBucketManagement",
+          "path": "docs/deploy-role-permissions.md"
+        },
+        {
+          "title": "Preview deploy role: PlanStateBucketManagement",
+          "path": "docs/deploy-role-permissions-preview.md"
+        },
+        {
+          "title": "Runbook: O7, amended",
+          "path": "docs/runbook.md"
+        }
+      ]
     },
     {
       "id": "T732",
@@ -31267,6 +31281,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T725 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D495",
+      "node": "P2-N203",
+      "question": "Criterion 5 of P2-N188 requires build, tests, lint and format to pass. At PR #145's head (79fb71f) lint and format pass, but tsc fails and 17 tests fail — from the panelLeadsCheck.ts TS2322 (a PullRequestDetail fixture missing mergeCommitSha) that I reproduced identically on the PR's parent, main's tip 2f0782e, and that this docs-only diff does not touch (src/, template.yaml, package.json and package-lock.json are byte-identical across the diff). It also fails npm ci's prepare script, which is why all six CI checks but SAM validate --lint are red. The same defect is already recorded in D492 (P2-N171) and D494 (this node). No rework of P2-N188 can fix it: criterion 5's own first sentence forbids a code change. How should criterion 5 be read here?",
+      "options": [
+        "Read criterion 5 as \"this change introduces no new failure\" and pass P2-N188 now, merging the docs-only pull request while CI is red for the pre-existing cause",
+        "Hold this verification until the panelLeadsCheck.ts defect is fixed on main and PR #145's checks re-run green, then verify P2-N188 again"
+      ],
+      "default": "Hold this verification until the panelLeadsCheck.ts defect is fixed on main and PR #145's checks re-run green, then verify again. If nobody answers, P2-N188 stays in verifying and D494's fix node is the unblocking work; I pass no work whose checks fail.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T731 at close.",
       "standing": false,
       "source": null
     }
