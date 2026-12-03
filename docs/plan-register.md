@@ -243,4 +243,4 @@ Dependencies are in the state file, not in sibling order.
   - P2-N171 [verifying] A write that commits never answers an error
   - P2-N175 [specified] The role pages on resending a write and on a task's showcase
   - P2-N176 [executing] A write that waits its turn when the plan is busy
-  - P2-N179 [verifying] A busy hour that stays inside GitHub's limit
+  - P2-N179 [done] A busy hour that stays inside GitHub's limit

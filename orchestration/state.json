@@ -7348,7 +7348,7 @@
       "kind": "work",
       "title": "A busy hour that stays inside GitHub's limit",
       "outcome": "The service makes few enough GitHub calls for each write that a busy hour stays inside the App's hourly limit, and when the limit is near or reached it says so and when it clears.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -7359,7 +7359,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": "Added at the owner's instruction, 2026-12-03 (\"add the node\"). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It starts by itself (D204).\n\nWhy. At about 20:35 UTC on 2026-12-03 every read and write was refused: \"could not resolve majodali/project-orchestrator's default branch (HTTP 403): API rate limit exceeded for installation ID 157610856\". The plan had taken 211 commits in the hour before, with about twelve sessions writing, and each committing write also runs the fire, triager and merge-watch checks, which read GitHub again. The service stayed stopped until the hour's window reset. Nothing in src/ reads GitHub's rate-limit headers. The held state (P2-N137) will take the plan's reads and writes off GitHub for most calls; this node is needed before it and for what stays on GitHub after it (pull requests, checks, merges, the mirror).\n\nCriteria.\n1. Measured first, in the pull request: the GitHub calls one plan_read, one committing write with its after-commit checks, and one view page make today, by kind, counted in a test with a counting client.\n2. The calls for each are cut and the pull request states the new counts. Candidates, the implementer choosing by the measurement: one resolution of the default branch and head for an invocation; conditional requests with ETags, which do not count against the limit when unchanged; reading open pull requests once for an invocation instead of once for a check; skipping an after-commit check whose inputs the write did not change.\n3. Every GitHub answer's rate-limit headers are read. When the remaining allowance falls below a share the pull request names, the after-commit checks and the view's background reads are skipped first, so writes by sessions and the owner keep going; a skipped check is journalled and runs on a later write.\n4. A refusal by the limit tells the caller in plain words that GitHub's hourly limit is reached and the time it resets, in an MCP answer and in the view, and is never retried before that time (P2-N176's retries do not apply to it).\n5. The health or identity answer carries the remaining allowance and its reset time as last seen, so the attached assistant can read it without a GitHub call.\n6. Tests cover the counts of criterion 1 after the change, the low-allowance order of criterion 3, and the refusal of criterion 4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
     },
     {
@@ -7367,7 +7367,7 @@
       "kind": "check",
       "title": "Verification of A busy hour that stays inside GitHub's limit",
       "outcome": "P2-N179 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N179",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -7378,7 +7378,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": null
     }
   ],
@@ -21916,7 +21916,7 @@
       "id": "T674",
       "node": "P2-N186",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtxVPqDg3ChT2FacAg",
@@ -21925,11 +21925,11 @@
         "out": null
       },
       "opened": "2026-12-03T21:43:47Z",
-      "closed": null,
+      "closed": "2026-12-03T21:50:50Z",
       "base": "77fad1a650cbca3bf26bce4dc96a127e9178f436",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N179, a busy hour that stays inside GitHub's limit, against its outcome and criteria: check every criterion against the pull request at its head, its checks and branch, and close with the verdict.",
+      "summary": "All six criteria met at PR #133 head e2f7843. Counts measured and cut (13→9, 21→17), headers read, low-allowance skip journalled and batched, refusal never retried before reset, health and identity carry the last-seen allowance. Six CI checks pass; I ran test, lint, format and build in a read-only clone.",
       "notes": null,
       "taken": "service"
     },

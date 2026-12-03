@@ -177,6 +177,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **GitHub's own answer in a refused merge** (P2-N163) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The rule GitHub names when the service's merge is blocked** (P2-N165) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The two process pages rewrapped inside their bounds** (P2-N166) — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
+- [x] **A busy hour that stays inside GitHub's limit** (P2-N179) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 
 ## Upcoming
 
@@ -250,4 +251,3 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **A write that commits never answers an error** (P2-N171) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **The role pages on resending a write and on a task's showcase** (P2-N175) — When: after P2-N171. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **A write that waits its turn when the plan is busy** (P2-N176) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
-- [ ] **A busy hour that stays inside GitHub's limit** (P2-N179) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
