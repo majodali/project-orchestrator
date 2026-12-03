@@ -42,6 +42,7 @@ Gated nodes:
 - Verification of Six statuses, each a colour and a glyph (P5-N071) [majodali/project-orchestrator-service] [specified] — T687
 - The progress and velocity strip (P5-N066) [majodali/project-orchestrator-service] [executing] — T681
 - Verification of Search that reaches any node in two actions (P5-N072) [majodali/project-orchestrator-service] [specified] — T689
+- Verification of The owner's queue in the empty panel (P5-N073) [majodali/project-orchestrator-service] [specified] — T691
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T686
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
@@ -409,6 +410,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     With no node selected the panel is what the owner has to act on: every open decision, every start waiting on approval and every held node, each a link that selects its node.
     after P5-N063 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
     Note: Child C6 of P5-N050, the answer to the owner's words about knowing what needs attention. Criteria: the one item under C6 in docs/specs/p5-n050-view-redesign.md, The children; the content is that document's section The panel, first paragraph. This is what the present counts line gestures at without being actionable (the plan, The panel). The check asserts the counts match the fixture's. Waits for P5-N063, which builds band 3's panel pane. Work in majodali/project-orchestrator-service, src/view/nodePanel.ts; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031). It rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy).
+    - check: **Verification of The owner's queue in the empty panel** (P5-N073, specified) [majodali/project-orchestrator-service]
+      P5-N068 is verified against its outcome.
+      [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
   - **A node panel that leads with what needs you** (P5-N069, specified) [majodali/project-orchestrator-service]
     A selected node's panel leads with its decisions and its outcome and criteria, and folds the rest: six sections in a fixed order, with room at the end for the items still to come.
     after P5-N063 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
