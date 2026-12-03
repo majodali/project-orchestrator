@@ -6386,7 +6386,10 @@
       "parent": "P2-N196",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T728: Criteria 9-12 met: resetState, project_reset's refusals, template/deploy.sh/preview.yml wiring, the reset state and its step, with tests; build, test, lint, format pass in a clean clone at 56c66e0. Not met: criterion 13, no end-to-end run recorded; and five of six pull-request checks report failure at that head."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -23539,7 +23542,7 @@
       "id": "T728",
       "node": "P2-N202",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mu6gGfg9anMMw9iuwF",
@@ -23548,11 +23551,11 @@
         "out": null
       },
       "opened": "2026-12-03T23:39:47Z",
-      "closed": null,
+      "closed": "2026-12-03T23:45:10Z",
       "base": "81c7e43857ebe3430cd0148d1ed912d134c5673d",
-      "ref": null,
+      "ref": "56c66e00169966e616b3c4e2ee5084ac7738765a",
       "pr": null,
-      "summary": "Verify P2-N196, the fixture restored by every preview deploy, against its criteria and outcome; read the work in a read-only clone; change nothing and merge nothing.",
+      "summary": "Criteria 9-12 met: resetState, project_reset's refusals, template/deploy.sh/preview.yml wiring, the reset state and its step, with tests; build, test, lint, format pass in a clean clone at 56c66e0. Not met: criterion 13, no end-to-end run recorded; and five of six pull-request checks report failure at that head.",
       "notes": null,
       "taken": "service"
     }

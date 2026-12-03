@@ -27,6 +27,7 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
+- The fixture restored by every preview deploy (P2-N196) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
@@ -42,7 +43,6 @@ Gated nodes:
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T698
 - The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [executing] — T713
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing] — T717
-- Verification of The fixture restored by every preview deploy (P2-N202) [majodali/project-orchestrator-service] [specified] — T728
 - A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service] [verifying] — T722
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 - The deploy role's permissions for the plan state bucket (P2-N188) [majodali/project-orchestrator-service] [executing] — T725
@@ -70,7 +70,6 @@ Gated nodes:
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - Several projects and repositories in one instance (P2-N026) [verifying]
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
-- The fixture restored by every preview deploy (P2-N196) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
 
@@ -107,6 +106,7 @@ Gated nodes:
 - Verification of Re-plan, prune and hand back (P4-N079) [specified] — T654: Four outcome clauses met (nodes re-planned, documents pruned, three proposals in one batch, pilot started; PRs 39, 44, 45 green, each on its own branch, rebuild.md only). Not met: M6's acceptance line still asks the orientation test for both repositories and the word count under 100,000. Rework: amend it per D460, strike the clause per D461.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The signed webhook route for pushes (P2-N187) [majodali/project-orchestrator-service] [specified] — T696: Failed. 18a, 18b, 18d, 18e met; six CI checks green at 499c399. 18c not met: the safety poll is removed, but no requests-per-hour figure is restated anywhere, and the only in-tree statement, routes.ts's "120 an hour", is deleted. Restate it, counting the S3 marker read every /view/version answer now makes, cache hits included.
+- Verification of The fixture restored by every preview deploy (P2-N202) [majodali/project-orchestrator-service] [specified] — T728: Criteria 9-12 met: resetState, project_reset's refusals, template/deploy.sh/preview.yml wiring, the reset state and its step, with tests; build, test, lint, format pass in a clean clone at 56c66e0. Not met: criterion 13, no end-to-end run recorded; and five of six pull-request checks report failure at that head.
 - Verification of A write that commits never answers an error (P2-N173) [majodali/project-orchestrator-service] [specified] — T718: Criteria 1-5 all met at 674328f (code read in a clone; build, 1042 tests, lint, format pass; CI green). Failed only on landing, as T688 did: "cannot be merged: it conflicts with its base branch ... mergeable false, mergeable_state dirty" — src/stateTools.ts against main 90689b4. Rework: merge main, resolve that file, change nothing else.
 
 ## The plan
@@ -922,7 +922,7 @@ Documents: [plan](plans/orchestration-service.md).
       Every preview deploy writes the fixture project back to its reset state in one commit, through project_reset, which refuses any project a deployment's RESETTABLE_PROJECTS does not name.
       [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md) · 1 open decision
       Note: Criteria 9 to 13 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. project_reset on its own store entry point (F5: store.write can neither clear a journal nor write over a base state that does not parse, which is D293's case), RESETTABLE_PROJECTS as configuration and never code (D067), template.yaml's empty default rather than a deploy.yml line (F6), and the preview.yml step that posts the reset state after the endpoint and firedFor checks (F7). Independent of the reservation, P2-N194 (RU-018), so it may be dispatched alongside it. Starts by itself (D204); the owner's actions are none, RESETTABLE_PROJECTS coming from a variable the preview already reads. D474 answered A: project_reset may ship in the production function on its configuration bound.
-      - check: **Verification of The fixture restored by every preview deploy** (P2-N202, specified) [majodali/project-orchestrator-service]
+      - check: **Verification of The fixture restored by every preview deploy** (P2-N202, specified, blocked: T728: Criteria 9-12 met: resetState, project_reset's refusals, template/deploy.sh/preview.yml wiring, the reset state and its step, with tests; build, test, lint, format pass in a clean clone at 56c66e0. Not met: criterion 13, no end-to-end run recorded; and five of six pull-request checks report failure at that head.) [majodali/project-orchestrator-service]
         P2-N196 is verified against its outcome.
         [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
     - **The reviewer's page and the process pages on the reservation** (P2-N198, specified)
