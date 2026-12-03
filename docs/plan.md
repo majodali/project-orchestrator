@@ -8,10 +8,6 @@ its stage and its outcome. The state file holds the rest.
 
 ## Waiting on the owner
 
-Open decisions:
-
-- D409 on Adoption by Allegro (P6-N001): C1 and C8 write to majodali/allegro and majodali/allegro-plan, two repositories new to the project. RU-016 asks the owner when a repository is new, and D402 named the state repository without granting it. How is the grant given? Default: grant both at C1's start and record the grant
-
 Gated nodes:
 
 - The triager's first 24 hours measured (P5-N047): start needs the owner's approval
@@ -1196,5 +1192,6 @@ Documents: [plan](plans/orchestration-service.md).
 - D406 on P2-N165 (2026-12-03): The missing-permission wording in a blocked refusal's rules evaluation ("the GitHub App needs `Metadata: Read-only` to read the branch's rules / a ruleset's bypass answer") is taken from GitHub's docs, never seen against a real 403 from this App. Keep it as written, or change it once a real 403 is observed? Chosen: Keep it as written
 - D407 on P2-N166 (2026-12-03): Should a word bound stand beside or replace the line bound for these two pages, to keep a future rewrap from meeting the line count by widening lines again? Chosen: Add a word bound: ~1750 words for how-we-work.md, ~2750 for task-loop.md, alongside the existing line bounds
 - D408 on P2-N165 (2026-12-03): The App's own `current_user_can_bypass` on majodali/project-orchestrator's main has still never been read: the live reading in #113 was made under the owner's identity (answered "always"), and the App's "never" is inferred from MainProtection's one bypass actor, not observed. Should a node capture the App's own reading, or is the next blocked refusal carrying it by itself enough? Chosen: No new node: the next blocked refusal records the App's own reading by itself
+- D409 on P6-N001 (2026-12-03): C1 and C8 write to majodali/allegro and majodali/allegro-plan, two repositories new to the project. RU-016 asks the owner when a repository is new, and D402 named the state repository without granting it. How is the grant given? Chosen: grant both at C1's start and record the grant
 - D410 on P6-N001 (2026-12-03): C1 executes a real node of majodali/allegro before C4 builds the merge rule, so the service would merge its pull request on the reviewer's pass alone and gate 3 would not hold for it. How does gate 3 hold for C1? Chosen: branch protection on majodali/allegro's default branch requiring the owner's approving review, in force before C1's first execute
 - D411 on P6-N001 (2026-12-03): The plan's Terms introduced asked the owner to ratify "gate" and "end report". No decision was opened for either and the vocabulary has no row. Ratify or strike them? Chosen: ratify both, with the plan's wording

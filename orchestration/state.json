@@ -24113,9 +24113,11 @@
         "grant majodali/allegro-plan only, and majodali/allegro at C8"
       ],
       "default": "grant both at C1's start and record the grant",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T557 at close.",
+      "chosen": "grant both at C1's start and record the grant",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer. The grant itself is the owner's, given at that child's start.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2 all as recommended",
       "standing": false,
       "source": null
     },
