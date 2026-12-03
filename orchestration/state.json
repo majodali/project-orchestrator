@@ -18865,6 +18865,27 @@
       "summary": "Implement the parked decision field, node budget, run journal lines, wake and run_read per the P6-N010 spec's child A criteria.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T583",
+      "node": "P4-N076",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrP7eC1FX2Apa3gRSM",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T10:45:31Z",
+      "closed": null,
+      "base": "bc8142bd4a637cadb5aae9334a1450fc3d7406ad",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P4-N047, the pilot's first task through its own methodology-tools instance, against its eleven criteria, now that D425 and D426 answer the two criteria T578 left to the owner.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
