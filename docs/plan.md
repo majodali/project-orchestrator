@@ -26,13 +26,14 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [identified]
+None.
 
 ## In flight
 
 - Adoption by Allegro (P6-N001) [broken-down] — T559
 - This project promoted to C2 (P6-N003) [identified] — T560
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [identified] — T561
+- Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [identified] — T562
 - The two process pages rewrapped inside their bounds (P2-N166) [verifying] — T558
 
 ## In progress, children carry the work
