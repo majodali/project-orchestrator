@@ -5519,7 +5519,10 @@
       "parent": "P2-N001",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "T668: Scope changed during T668: the node's title, outcome, parent, repository, dependencies or documents differ from its base commit. Given status closed: Amended P2-N028's outcome via node_update to D455's three clauses. Amended docs/plans/view-that-leads-and-updates.md (D456) to what stands: the four lists superseded by per-node statuses (P5-N019), P2-N039 to P2-N042 removed and accounted for. Built nothing."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -21699,7 +21702,7 @@
       "id": "T668",
       "node": "P2-N028",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mr6xoEKQbcSyug5HDw",
@@ -21708,11 +21711,11 @@
         "out": null
       },
       "opened": "2026-12-03T21:23:14Z",
-      "closed": null,
+      "closed": "2026-12-03T21:29:59Z",
       "base": "443073da3746a4a8579077dee5007c3a598922a8",
-      "ref": null,
-      "pr": null,
-      "summary": "Documentary rework per D455/D456: amend P2-N028's outcome to what is built, and amend docs/plans/view-that-leads-and-updates.md to what stands. Build nothing.",
+      "ref": "f6ddce2a6a3b92624f6c84081464ef97045ffe30",
+      "pr": "majodali/project-orchestrator#190",
+      "summary": "Scope changed during T668: the node's title, outcome, parent, repository, dependencies or documents differ from its base commit. Given status closed: Amended P2-N028's outcome via node_update to D455's three clauses. Amended docs/plans/view-that-leads-and-updates.md (D456) to what stands: the four lists superseded by per-node statuses (P5-N019), P2-N039 to P2-N042 removed and accounted for. Built nothing.",
       "notes": null,
       "taken": "service"
     },
