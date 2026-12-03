@@ -3729,7 +3729,7 @@
       "kind": "work",
       "title": "The view over several projects",
       "outcome": "The view's first page indexes the deployment's projects with their counts, each project's tree, node, task and form pages serve it under its own path, and the old paths redirect.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N026",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -3744,6 +3744,25 @@
       },
       "done": null,
       "note": "Child 4 of P2-N026. Criteria: docs/specs/p2-n026-several-projects.md, \"The children\", child 4, and this note. It builds design 4 of docs/plans/p2-n026-several-projects.md. Writes to majodali/project-orchestrator-service (standing scope, RU-016), where the owner merges and a merge deploys, so it starts on approval. After P2-N054, and after nothing else: the plan makes this child wait for P2-N037, which is already done, so that dependency and the risk naming it are both spent (the specification's finding F6).\n\nCriteria. (1) /view indexes the deployment's projects, one row each with its offered, in-flight and waiting-on-the-owner counts and a link to its tree. (2) /view/<owner>/<repo> and its node, task and form paths serve each project, and acceptsPost's two regexes (src/view/routes.ts:130-131) match at the new depth. (3) The old /view, /view/node/:id and /view/task/:id redirect to the first project's paths. (4) One view cookie covers every project, with no change to how it is issued: it is already sent with Path=/view (src/view/viewAuth.ts:105) and isViewPath already matches every path under /view/ (src/view/routes.ts:141). (5) A decision answered or a hold lifted in one project's view commits to that project's repository alone, with its journal line there. (6) The owner merges the pull request and that merge deploys.\n\nThe specification's C-a, C-b and C-c bind this child as well as its own list. PREVIEW_REPO in src/view/fixtureReader.ts is a project literal in preview and test wiring, not the request path (finding F1): criterion C-a is met by naming it and the reason it stays, or by parameterising it."
+    },
+    {
+      "id": "P2-N170",
+      "kind": "check",
+      "title": "Verification of The view over several projects",
+      "outcome": "P2-N057 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N057",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N058",
@@ -18537,7 +18556,7 @@
       "id": "T571",
       "node": "P2-N057",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsVkXfJ4DaxMwR6VpB",
@@ -18546,11 +18565,11 @@
         "out": null
       },
       "opened": "2026-12-03T09:51:26Z",
-      "closed": null,
+      "closed": "2026-12-03T09:54:50Z",
       "base": "95571f36268777cee91a022c70a5b84ce0784f4c",
-      "ref": null,
-      "pr": null,
-      "summary": "Resume the view-over-several-projects work on PR #114 now that D422 (bare /view is the index, not a redirect) is ratified; finish any remaining criteria and close.",
+      "ref": "356d94a0d9acc7e2836cb7f036728476bbd2ba15",
+      "pr": "majodali/project-orchestrator-service#114",
+      "summary": "D422 ratified the existing implementation unchanged: bare /view is the index (criterion 1), and only /view/node/:id and /view/task/:id redirect (criterion 3). No code change needed. Verified: build, 854 tests, lint and format all green on PR #114, unchanged since T564.",
       "notes": null,
       "taken": "service"
     }
