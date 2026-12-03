@@ -86,7 +86,6 @@ Gated nodes:
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [specified] — after The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [specified] — after The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service]
 - The records of where the state lives (P2-N138) [specified] — after The held state and its mirror (P2-N137) [majodali/project-orchestrator-service]
-- Session field adopted in this repository (P2-N042) [specified] — after Session, duration and criteria on pages (P2-N039) [majodali/project-orchestrator-service]
 - The reviewer's page and the process pages on a reading (P2-N128) [specified] — after The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service]
 
 ## Blocked
@@ -766,10 +765,6 @@ Documents: [plan](plans/orchestration-service.md).
     A task records the session that opened it, and the view shows each task's session and duration, each node's criteria from its documents, and the other nodes that link the same documents.
     after P2-N038
     Note: Slice C of docs/plans/view-that-leads-and-updates.md: sections 6 and 7, criteria 12 to 15 and 18. Waits for P2-N038, whose "Running" row shows the session. Writes to majodali/project-orchestrator-service (RU-016); the owner merges there by hand and a merge deploys. May run beside the panel slice: it edits the schema, nodePage.ts and taskPage.ts. Links no plan document because it edits none here.
-  - **Session field adopted in this repository** (P2-N042, specified)
-    This repository's pinned service version knows the task's session field, and docs/process/state-model.md describes it, so plan-state check accepts a state file that carries it.
-    after P2-N039
-    Note: Child F of docs/plans/view-that-leads-and-updates.md, Where the work happens. Writes here only: package.json and its lock file for the pin, and one line in docs/process/state-model.md. Criteria: npm run check and npm test pass on the new pin; state-model.md names the field and says who writes it. Needs P2-N039 merged in the service repository.
 - **Rework cost measured against the reviews it replaces** (P2-N029, done 2026-11-23)
   The cost of each rework is set against the verifications and owner reviews it replaced, from the tasks' measured costs, so the owner sees whether longer runs of work without review pay.
   [plan](plans/p2-n029-rework-cost.md)

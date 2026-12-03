@@ -5178,27 +5178,6 @@
       "note": "Slice C of docs/plans/view-that-leads-and-updates.md: sections 6 and 7, criteria 12 to 15 and 18. Waits for P2-N038, whose \"Running\" row shows the session. Writes to majodali/project-orchestrator-service (RU-016); the owner merges there by hand and a merge deploys. May run beside the panel slice: it edits the schema, nodePage.ts and taskPage.ts. Links no plan document because it edits none here."
     },
     {
-      "id": "P2-N042",
-      "kind": "work",
-      "title": "Session field adopted in this repository",
-      "outcome": "This repository's pinned service version knows the task's session field, and docs/process/state-model.md describes it, so plan-state check accepts a state file that carries it.",
-      "stage": "specified",
-      "parent": "P2-N028",
-      "repository": null,
-      "after": [
-        "P2-N039"
-      ],
-      "hold": null,
-      "start": "auto",
-      "nextStep": "execute",
-      "docs": {
-        "plan": null,
-        "spec": null
-      },
-      "done": null,
-      "note": "Child F of docs/plans/view-that-leads-and-updates.md, Where the work happens. Writes here only: package.json and its lock file for the pin, and one line in docs/process/state-model.md. Criteria: npm run check and npm test pass on the new pin; state-model.md names the field and says who writes it. Needs P2-N039 merged in the service repository."
-    },
-    {
       "id": "P2-N029",
       "kind": "work",
       "title": "Rework cost measured against the reviews it replaces",
