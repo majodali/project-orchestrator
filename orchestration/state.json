@@ -4400,7 +4400,10 @@
       "parent": "P2-N135",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T659: Failed. PR #129 cannot be merged: conflicts with main in src/stateTools.ts, src/view/routes.ts, test/support/view.ts. Criterion 6's record claims a flat 120 requests an hour however many tabs; the safety poll is per-tab in appScript, so it scales with tabs (D265 names the service's own poll). test/viewSource.test.ts narrows V6/V17 unnamed by the plan. Criteria 7, 8 met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -21364,7 +21367,7 @@
       "id": "T659",
       "node": "P2-N177",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Ms8TNVsWVE8Q4cqBFe",
@@ -21373,11 +21376,11 @@
         "out": null
       },
       "opened": "2026-12-03T20:34:12Z",
-      "closed": null,
+      "closed": "2026-12-03T21:04:46Z",
       "base": "7407bff52bf8eea5f90d1dbbc71bea6dd32a8955",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N135, the version marker the browser polls, against its criteria and outcome: read the pull request at its head, check each criterion and the checks, and close with the verdict.",
+      "summary": "Failed. PR #129 cannot be merged: conflicts with main in src/stateTools.ts, src/view/routes.ts, test/support/view.ts. Criterion 6's record claims a flat 120 requests an hour however many tabs; the safety poll is per-tab in appScript, so it scales with tabs (D265 names the service's own poll). test/viewSource.test.ts narrows V6/V17 unnamed by the plan. Criteria 7, 8 met.",
       "notes": null,
       "taken": "service"
     }
