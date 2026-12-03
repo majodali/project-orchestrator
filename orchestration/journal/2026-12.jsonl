@@ -756,3 +756,4 @@
 {"ts":"2026-12-03T11:44:22Z","event":"fired","node":"P6-N008","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"session_015Vm2Mr9rBQN2hUWG9TFpZP"}
 {"ts":"2026-12-03T11:44:22Z","event":"fired-session","node":"P6-N008","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2MsemWCdGruQdDpkAVq","sessionUrl":"https://claude.ai/code/cse_015Vm2MsemWCdGruQdDpkAVq"}
 {"ts":"2026-12-03T11:44:22Z","event":"fired","node":"P6-N016","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2Mr9rBQN2hUWG9TFpZP"}
+{"ts":"2026-12-03T11:45:08Z","event":"state-written","task":"T586","node":"P6-N016","stage":null,"role":null,"model":null,"session":"session_015Vm2MqGyHPK7bGxkJ6TN1N","ref":"2ee0aff313e41c5f74c8d5b0f2848ba1cddca298","note":"task_open T586 on P6-N016, verify: Verify P6-N014, the parked decision, the budget and the run in the service, against its criteria and outcome; report the verdict at close."}
