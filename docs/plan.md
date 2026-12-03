@@ -32,11 +32,11 @@ Gated nodes:
 
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [specified]
 - Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [specified]
-- The pilot's first task through its own instance (P4-N047) [specified]
 
 ## In flight
 
 - This project promoted to C2 (P6-N003) [executing] — T569
+- The pilot's first task through its own instance (P4-N047) [executing] — T577
 - The view over several projects (P2-N057) [majodali/project-orchestrator-service] [verifying] — T576
 
 ## In progress, children carry the work
@@ -451,7 +451,7 @@ Note: Six milestones ratified as one sequence by the owner on 2026-11-09
       methodology-tools carries orchestration/state.json, imported from its Backlog by `plan-state import` and passing `plan-state check`, with its hand-written Backlog archived and the K-003 deviation recorded.
       after P4-N044, P4-N049
       Note: Child 2 of P4-N027. Criteria: docs/plans/pilot-enlistment-methodology-tools.md, section 2. Writes to majodali/methodology-tools, new to this project and granted by D065 for P4-N027 only, so it starts on approval; the owner adds that repository to the GitHub App's installation (O1) and merges there after reviewing the import record. Waits for P4-N044: the importer cannot read a Backlog until then. Imported and merged as majodali/methodology-tools#24 (merge commit 9b98c0ae), verified against main: plan-state check 0 violations; mtool links check clean (0 findings to record); mtool audit form's one finding — CLAUDE.md's Binding block names methodology v1.5.0 against the Classification's pinned 1.6.0 — predates this import and is dispositioned by D112 ("leave it for a separate node"), not fixed here. package-lock.json differs from a from-scratch run only in one unpinned transitive devDependency (object-inspect 1.13.4→1.14.0, pulled in beneath project-orchestrator-service's own exact pin at 24639d8); that is npm's ordinary lockfile drift under a floating upstream range, not a hand change to methodology-tools' own files, so it does not violate "nothing else changes."
-    - **The pilot's first task through its own instance** (P4-N047, specified)
+    - **The pilot's first task through its own instance** (P4-N047, executing)
       A session started in methodology-tools reaches the pilot instance, `task_next` answers a node of methodology-tools, and one write commits there as the GitHub App with its journal line.
       after P2-N058
       Note: Child 4 of P4-N027. Criteria: docs/plans/pilot-enlistment-methodology-tools.md, section 4. Writes .mcp.json and .claude/settings.json to majodali/methodology-tools (D065) and the enlistment corrections to this repository's docs/process/how-we-work.md, so it starts on approval; the owner sets MCP_AUTH_TOKEN in that repository's cloud environment first (O3). Waits for P4-N046: .mcp.json names an endpoint the second instance's first deploy creates. The two hooks stay with P2-N006 (RU-017). Re-pointed by D140, answered A by the owner on 2026-11-22: the pilot joins this deployment as its second project, P4-N046 is removed, and this node is re-pointed at a project path here. It now waits for P2-N058 (The pilot on this deployment), which makes majodali/methodology-tools reachable on its own project path. This node's title, its outcome and section 4 of docs/plans/pilot-enlistment-methodology-tools.md still speak of the pilot's own instance and of a second instance's endpoint; they have not been rewritten, and a planning step should do so, saying what of this node remains once P2-N058 exists. Owner action O2, the deploy role's wider policy, falls away with P4-N046.
