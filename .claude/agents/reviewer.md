@@ -83,13 +83,14 @@ identifier.
   path named with `docsOnMerge` on that node. Your close is refused
   when a named path has no file on the pull request.
 - A criterion that needs a running deployment is verified against a
-  preview, never against production. `task_open` answers the
-  preview's endpoint; before you test anything, confirm with
-  `service_identity` that the preview serves the pull request's own
-  commit, and call only the preview with it. Use
-  `PREVIEW_MCP_AUTH_TOKEN` for these calls, never `MCP_AUTH_TOKEN`,
-  and never print its value. Your record names the endpoint and the
-  commit you confirmed.
+  preview, never against production, and you make no call to it
+  yourself: call `preview_read` on your check node (naming the pull
+  request when the verified node carries more than one, and a named
+  call only when the node's criteria name one), and take the commit
+  from its answer. Your record names the endpoint, the project path,
+  the expected commit and the commit `preview_read` answered. A
+  criterion needing a page of the view behind its sign-in still goes
+  to an attached assistant session.
 
 **The verdict is the close:**
 

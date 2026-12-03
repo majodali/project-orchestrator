@@ -36,8 +36,7 @@ Work on a node goes through a task, whoever asked for it.
 4. **Close.** `task_close` records the status, a summary of at most
    sixty words, the pull request, and the owner's questions as `asks`. A
    hook measures cost; give no token counts.
-5. **Stop.** On `stop`, or no answer from `task_next`, return to the
-   person.
+5. **Stop.** On `stop`, or no answer from `task_next`, return to the person.
 
 The status says what happens next:
 
@@ -90,7 +89,9 @@ Four role agents live in `.claude/agents/`, each a page to follow:
 - **Implementer**: the `execute` step, doing the work against the node's
   criteria and opening the pull request.
 - **Reviewer**: the `verify` step, checking every criterion itself and
-  reporting; it never fixes.
+  reporting; it never fixes. A criterion needing a live deployment is
+  read from a preview by the service, on the reviewer's behalf; a
+  reviewer session calls it not at all.
 - **Orchestrator**: takes no task. The owner starts one session and
   names the role; a script says which to start or message, and a
   watcher wakes it on a new action or due check, returning it to the
@@ -205,5 +206,4 @@ fix, or accepts the commit isn't live — rerunning by default (P2-N080).
 - A document that no longer describes what we do moves to
   `docs/archive/`, opening with a status line that says why and what
   replaced it. Archived files are records: nothing loads them.
-- All sessions bill to the owner's Claude subscription, never to API
-  credits.
+- All sessions bill to the owner's Claude subscription, never to API credits.

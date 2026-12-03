@@ -153,9 +153,11 @@ tool's answer saying why:
 A node is done only when its pull requests are merged, and the service
 merges them itself when the done decision is taken, so no merge waits on
 a person (owner, 2026-11-11): a criterion needing a live deployment is
-verified against a preview first. A session opens a pull request and
-never merges it. A parked decision defers the merge; a reached
-budget stops a fire, not a merge due ([the run](runs.md)).
+verified against a preview first, read by the service itself on the
+reviewer's behalf through `preview_read`, never by a reviewer session.
+A session opens a pull request and never merges it. A parked decision
+defers the merge; a reached budget stops a fire, not a merge due
+([the run](runs.md)).
 
 - A planning step (`plan`, `specify`, `break down`) has no verification:
   its pull request merges at its `closed` close. An `execute` step's
@@ -203,10 +205,9 @@ write) and the model, not money — sessions bill to the subscription.
   task-close, or its start, subagents included, each model message once,
   and calling `task_cost` with source `transcript`. It never fails the
   session: when it cannot measure, there is no measured cost.
-- Since 2026-11-16, every token of a session is in exactly one task
-  (before, it counted from `task_open`, leaving pre-claim reading
-  uncosted); a task opened inside another takes what came before its
-  close.
+- Since 2026-11-16, every token of a session is in exactly one task (before,
+  it counted from `task_open`, leaving pre-claim reading uncosted); a task
+  opened inside another takes what came before its close.
 - A headless run, one task per run, calls `task_cost` with its result's
   usage and source `headless`. Tokens a session gives at `task_close`
   are kept and marked `reported`.
@@ -226,10 +227,9 @@ A session start hook in this repository (`.claude/settings.json`,
 2026-11-12).
 
 - It fetches `origin/main` and fast-forwards the main checkout when on
-  `main` and clean, since Claude Code reads hooks and settings from
-  there and a stale checkout ran a session without them; it never
-  touches a work branch or discards anything, and says what it could not
-  update.
+  `main` and clean, since Claude Code reads hooks and settings from there
+  and a stale checkout ran a session without them; it never touches a work
+  branch or discards anything, and says what it could not update.
 - In a cloud session only, it installs this repository's dependencies
   with `npm ci` when missing (`plugin/scripts/lib/cloud-install.ts`):
   the clone is fresh, and without them the plan could not be read.

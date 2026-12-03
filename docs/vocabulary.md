@@ -214,6 +214,18 @@ T393, ratified as **D307**, 2026-12-01, all four.
 | <a id="def-answeredfires"></a>`answeredFires` | The service function answering a journal's answered fires. | [the specification of P2-N113](specs/p2-n113-fired-session-node.md), Terms introduced; D307 |
 | <a id="def-pairbare"></a>`pairBare` | The service function answering a candidate's fires with the answered ones dropped. | [the specification of P2-N113](specs/p2-n113-fired-session-node.md), Terms introduced; D307 |
 
+## Ratified 2026-12-01, the reading of a preview
+
+Introduced by [the plan of P2-N116](plans/p2-n116-preview-read-by-service.md),
+T390 on node P2-N116, and ratified by the owner as **D299**, 2026-12-01,
+all three.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-a-reading"></a>a reading | What the service answers about a preview at one moment: its endpoint and project path, `GET /health`'s status, `service_identity`'s commit, the expected commit, and whether they agree. | [the plan of P2-N116](plans/p2-n116-preview-read-by-service.md), §1; D299 |
+| <a id="def-expected-commit"></a>the expected commit | The pull request's current `merge_commit_sha`, what `preview.yml` deploys, read again at every reading rather than carried from the claim. | [the plan of P2-N116](plans/p2-n116-preview-read-by-service.md), §1; D299 |
+| <a id="def-named-call"></a>a named call | One preview tool call a node's criteria name and the service makes, answered under a named answer budget ([P2-N081](#def-answer-budget)). | [the plan of P2-N116](plans/p2-n116-preview-read-by-service.md), §2; D299 |
+
 ## Ratified 2026-12-02/03, the adoption by Allegro
 
 Introduced by [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md),
