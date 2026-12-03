@@ -32,12 +32,11 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Adoption by Allegro (P6-N001) [planned]
 - The two process pages rewrapped inside their bounds (P2-N166) [verifying]
 
 ## In flight
 
-None.
+- Adoption by Allegro (P6-N001) [planned] — T557
 
 ## In progress, children carry the work
 
@@ -128,7 +127,7 @@ Documents: [plan](plans/orchestrator-v1.md).
 
 ### Adoption by Allegro (P6-N001)
 
-Stage: planned, ready, starts automatically.
+Stage: planned, in flight.
 
 Allegro's work runs on the orchestrator: the three gates are passed, the service holds every capability the owner's requirements name, and one budgeted run in majodali/allegro has ended with its four-part report.
 
