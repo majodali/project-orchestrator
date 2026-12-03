@@ -23558,6 +23558,27 @@
       "summary": "Criteria 9-12 met: resetState, project_reset's refusals, template/deploy.sh/preview.yml wiring, the reset state and its step, with tests; build, test, lint, format pass in a clean clone at 56c66e0. Not met: criterion 13, no end-to-end run recorded; and five of six pull-request checks report failure at that head.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T729",
+      "node": "P5-N072",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqKfzbPsXj3EFphYCZ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T23:47:11Z",
+      "closed": null,
+      "base": "854fda44f82e669c0dcbcb499163593926ff3378",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N067, Search that reaches any node in two actions, against C5's criteria at pull request #136's head, including the rework for the main conflict T689 reported.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
