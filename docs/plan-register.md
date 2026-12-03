@@ -162,7 +162,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N055 [done] The repository on a node
     - P2-N057 [done] The view over several projects
     - P2-N058 [done] The pilot on this deployment
-    - P2-N059 [specified] The bare endpoint path retired
+    - P2-N059 [executing] The bare endpoint path retired
     - P2-N065 [done] The repository field on node_update, and the README's settings table
     - P2-N056 [done] The node's repository in this project
   - P2-N027 [done] Orchestrator session that keeps work moving — plan: plans/orchestrator-session.md · spec: specs/orchestrator-session.md

@@ -4491,7 +4491,7 @@
       "kind": "work",
       "title": "The bare endpoint path retired",
       "outcome": "No enlisted repository names the bare endpoint any more, the route that served the first project without a project segment is gone, and the smoke test calls a project path.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N026",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -20835,6 +20835,27 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P5-N056, a node's showcase opened from the node panel, against its outcome and criteria: read its plan document and the head of each pull request, check each criterion, and close with the verdict.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T646",
+      "node": "P2-N059",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqtDLfH4PAKPPCbCJh",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T20:12:56Z",
+      "closed": null,
+      "base": "a0dc3ea0d8589e8428a3e652735249452ffe70ed",
+      "ref": null,
+      "pr": null,
+      "summary": "Retire the bare /mcp endpoint path: remove the no-project-segment route, update smoke-test.sh and the enlistment template to a project path, and fix project-orchestrator's own .mcp.json.",
       "notes": null,
       "taken": "service"
     }
