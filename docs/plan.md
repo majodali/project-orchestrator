@@ -25,7 +25,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [planned]
-- An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying]
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -36,6 +35,7 @@ Gated nodes:
 - Verification of Parked decisions, the budget and the run (P6-N023) [majodali/project-orchestrator-service] [specified] — T618
 - This repository's pin moved past the parked decision (P6-N025) [executing] — T615
 - Node titles that read as the plan (P5-N049) [executing] — T616
+- An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T619
 - A node's showcase, opened from the node panel (P5-N056) [majodali/project-orchestrator-service] [executing] — T611
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [executing] — T612
 - The role pages on a decision's summary and a task's showcase (P5-N058) [executing] — T614
