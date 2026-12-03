@@ -394,7 +394,7 @@
       "kind": "work",
       "title": "The fence registry and its narrowing rule",
       "outcome": "The state file carries named fences, each a root fence the owner approved or one derived from another and narrower by construction, added by fence_add and held by four invariants.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P6-N005",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -19412,6 +19412,27 @@
       "ref": null,
       "pr": null,
       "summary": "Break down P6-N005 into its children per the revised specification: the fence registry and node field, the service's refusals at an execute close, and the process pages, one child per repository.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T600",
+      "node": "P6-N019",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrsM2kM5Azw7zhLjk3",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T17:36:08Z",
+      "closed": null,
+      "base": "9b3956abdfe90d1be544a8be935c32ede3bc2999",
+      "ref": null,
+      "pr": null,
+      "summary": "Build the fences registry: schema, picomatch matcher, resolution/admission rule, roles, fence_add tool, invariants, plan_read, journal.",
       "notes": null,
       "taken": "service"
     }
