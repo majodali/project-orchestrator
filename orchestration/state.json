@@ -24853,9 +24853,11 @@
         "Redirect bare /view to the first project's tree instead, and move the index to a different path."
       ],
       "default": "Ratify: /view is the index per criterion 1; criterion 3 is satisfied for /view/node/:id and /view/task/:id only.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T564 at close.",
+      "chosen": "Ratify: /view is the index per criterion 1; criterion 3 is satisfied for /view/node/:id and /view/task/:id only.",
+      "decided": "2026-12-03",
+      "rationale": "Closed by the attached assistant under D423 (standing, 2026-12-03), closure 1 of the trial of twenty. Its recommendation is the default: the plan's own Design section makes /view the index and names only the node, task and form paths as redirecting. A later decision can undo it; it adds no term, rule, dependency or setting and is not an action only the owner can take.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
