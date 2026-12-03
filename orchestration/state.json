@@ -30623,9 +30623,11 @@
         "Add a node for the companion-pull-request gap first, and hold P2-N059 until it lands."
       ],
       "default": "Merge project-orchestrator#186 now; verify is re-offered and closes closed once main carries it, and the service then merges service#128, so criterion 1's ordering holds.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T693 at close.",
+      "chosen": "Merge project-orchestrator#186 now; verify is re-offered and closes closed once main carries it, and the service then merges service#128, so criterion 1's ordering holds.",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer. The owner merged majodali/project-orchestrator#186 by hand.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3. Merged",
       "standing": false,
       "source": null
     },
