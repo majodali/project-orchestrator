@@ -23806,9 +23806,11 @@
         "Keep merging each task's pull request by hand when the close is refused"
       ],
       "default": "Add the service's GitHub App installation as a bypass actor on MainProtection, then let the next verification's close test it: one owner action, and the next close tests the cause directly",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T549 at close.",
+      "chosen": "Open a node to have the service read and report GitHub's rules evaluation for its own identity (which rule names it, and current_user_can_bypass) before any setting changes",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer. The node exists already as P2-N165, executing under T552; no setting changes until it reports.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All as recommended",
       "standing": false,
       "source": null
     },
