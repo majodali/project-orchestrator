@@ -70,12 +70,13 @@ name. A derived fence under a parent with roles gives a non-empty
 subset of them, and inherits them when it gives none; under a parent
 with `null` it may give any.
 
-What roles do is ask 1 of the node's specification. Its default, and
-the reading the node's note records for confirmation: **a fence binds
-the close of a task whose role is in its roles.** Today the only
-close checked against a fence is the `execute` close, whose role is
-`implementer`, so setting on a node a fence whose resolved roles omit
-`implementer` is refused (that refusal is child A2's). A fence whose
+What roles do was ask 1 of the node's specification, answered by D427,
+which took its default — the reading the node's note records for
+confirmation: **a fence binds the close of a task whose role is in its
+roles.** Today the only close checked against a fence is the `execute`
+close, whose role is `implementer`, so setting on a node a fence whose
+resolved roles omit `implementer` is refused (that refusal is child
+A2's). A fence whose
 roles bind no checked close would bind nothing, and a node whose
 fence is unenforced is worse than a node with none. When a later node
 checks a planning close, a fence with `roles: ["planner"]` begins to
@@ -99,10 +100,10 @@ fence is refused unless it carries one of:
 `approvedBy` exists because a session a schedule fired never holds
 the owner's words, and most of this project's work is fired; without
 it, an approved widening could not be written by the session that
-asked for it. Ask 2 of the node's specification offers to drop it.
-The service checks that the decision is closed, not that its text
-approves these patterns: the decision, the journal and the commit are
-the record a reviewer reads.
+asked for it. Ask 2 of the node's specification offered to drop it;
+D428 kept it. The service checks that the decision is closed, not that
+its text approves these patterns: the decision, the journal and the
+commit are the record a reviewer reads.
 
 **The tool.** `fence_add(name, …)` adds a fence and commits, like
 `node_add`. It names its open task as `task` and is refused without
@@ -246,8 +247,8 @@ order of the checks at an execute close*, *The GitHub reads*.
 5. `node_update` of `fence` naming an open `execute` task on that
    same node is refused, naming the task, nothing committed.
 6. Setting on a node a fence whose resolved `roles` omit
-   `implementer` is refused, naming the roles, by whichever path ask
-   1 settles. A test shows it.
+   `implementer` is refused, naming the roles, by the path D427
+   settles. A test shows it.
 7. At an execute close at `closed` on a node with a fence, the
    service reads the pull request's changed files and refuses the
    close when any lies outside, naming up to ten and counting the

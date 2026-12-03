@@ -1,7 +1,7 @@
 # The fence on a node (P6-N005)
 
 Reader: the session that specifies or breaks this node down, the
-session that executes either of its two children, and the reviewer of
+session that executes any of its three children, and the reviewer of
 their check nodes. Node P6-N005, slot C2 of
 [P6-N001](p6-n001-adoption-by-allegro.md). Written by the plan step,
 T561, 2026-12-03, from the node's note, P6-N001's
@@ -13,8 +13,8 @@ this repository's process pages at `eb965c6`.
 The owner settled the fence in the assistant session, 2026-12-03 ("A
 fence on each node, agreed"; "1 and 3 agreed"), and P6-N001's plan
 settled the base refusal as mechanism. This document reopens neither.
-It fixes the field's shape, the two refusals, the two children and
-their criteria.
+It fixes the field's shape and the two refusals; the specification
+re-cut the children and replaced the three criteria lists.
 
 ## Outcome
 
@@ -121,130 +121,60 @@ Also:
 
 ## The children
 
-Two, one per repository: a node carries one repository, so this node's
-work cannot reach across (the specification, Notes on the fields). The
-break down step enters both `specified`, with this document as each
-child's `docs.plan`. Their criteria are below, so neither needs a plan
-or a specify step of its own, and each offers `execute`.
+**Re-cut from two to three.** [The
+specification](../specs/p6-n005-fence-on-a-node.md) (The children as
+field values) re-cut this section's two children into three, because
+D421 added the registry, the narrowing rule, the roles rule, the
+approval refusal and a tool, and one service child carrying all of
+that with the node's field and both close refusals would be too large
+for one pull request. The one-repository-per-child cut survives: a
+node carries one repository, so this node's work cannot reach across
+(the specification, Notes on the fields).
 
-**A. The fence field and the execute close's refusals.** `repository`:
-majodali/project-orchestrator-service. `after`: none. Outcome: The
-state file carries a node's fence, written at its specify close, and
-an execute close reads its pull request's changed files and its base
-and refuses what the fence or the default branch forbids, naming it.
+The break down step, T599, entered all three `specified`, with this
+document as each child's `docs.plan`, so none needs a plan or a
+specify step of its own and each offers `execute`.
 
-**B. The fence in the process pages.** `repository`: null, this
-repository. `after`: A, because it describes what A enforces. Outcome:
-This repository's process pages and role pages carry the fence: the
-field and its syntax, which step writes it, and the two refusals at an
-execute close.
+- **P6-N019**, slot A1, the fence registry and its narrowing rule.
+  `repository`: majodali/project-orchestrator-service. `after`: none.
+- **P6-N020**, slot A2, a node's fence and the execute close's
+  refusals. `repository`: majodali/project-orchestrator-service.
+  `after`: P6-N019, a node being unable to name a fence before fences
+  exist.
+- **P6-N021**, slot B, the fence in the process pages. `repository`:
+  null, this repository. `after`: P6-N020, because it describes what
+  A1 and A2 enforce.
 
-Order: A, then B. Nothing else of P6-N001 waits on either, beyond C3,
-which is `after` this node.
+Each child's outcome and criteria are where the specification put
+them: A1's and A2's in [the fence in the
+service](../specs/p6-n005-fence-in-the-service.md), B's in the node's
+specification. Nothing else of P6-N001 waits on any of them, beyond
+C3, which is `after` this node.
 
-## Criteria of child A
+## Criteria of child A, superseded
 
-1. The schema takes `fence`: null, or 1 to 100 non-empty patterns,
-   each without a leading `/`, a `\` or a `..` segment; a fence of
-   only excluding patterns is refused. A test covers each refusal.
-2. The matcher is `picomatch`, configured and called as [the
-   specification](../specs/p6-n005-fence-on-a-node.md)'s amendment A2
-   fixes it (D413), under the inside-the-fence rule, with the
-   table-driven test that amendment names. A2 replaces this
-   criterion's earlier text, which had the matcher written in the
-   service.
-3. `task_close` on a `specify` step takes `fence` and applies it at
-   status `closed`; a test shows the node's record carrying the list.
-4. `node_add` takes `fence`, and `node_update` sets or clears it,
-   counting as the node's scope. Tests show both.
-5. `node_update` of `fence` naming an open `execute` task on that same
-   node is refused, naming the task, with nothing committed.
-6. A fence that differs from an execute task's `base` at its close
-   closes that task `needs-judgment` and gates the node, as the other
-   scope fields do. A test shows it.
-7. At an execute close with status `closed` on a node with a fence,
-   the service reads the pull request's changed files from GitHub and
-   refuses the close when any lies outside, naming up to ten and
-   counting the rest, with nothing committed.
-8. A rename is refused on either of its two paths, and a deletion
-   outside the fence is refused. Tests show both.
-9. At status `blocked` or `needs-judgment` the close is recorded and
-   the files outside the fence are named in the answer. A test shows
-   it.
-10. An execute close with status `closed` is refused when the pull
-    request's base is not the default branch of its repository,
-    naming the base and the default branch, with nothing committed,
-    whether or not the node has a fence.
-11. A node with no fence takes an execute close as before: a test
-    shows one closing with files no fence covers.
-12. A `plan`, `specify` or `break down` close is checked against no
-    fence. A test shows one closing with files outside its node's
-    fence.
-13. When GitHub cannot be read, or reports more than 3000 changed
-    files, the close is refused naming the reason, and no close
-    passes for want of an answer. Tests show both.
-14. `fenceRequired` true in a project's `orchestration/orchestrator.json`
-    refuses a `specify` close at status `closed` and a `node_add` at
-    stage `specified` that leave the node without a fence; false, the
-    default, refuses neither. Tests show all four.
-15. `task_open` for `execute` and `verify` answers the node's fence
-    within P2-N081's budget. A test shows it.
-16. The service's own checks, tests, lint and format pass, and
-    `plan-state check` passes over a state file carrying a fence.
+Child A became P6-N019 and P6-N020, and this list is re-cut into
+A1's thirteen criteria and A2's seventeen, both in [the fence in the
+service](../specs/p6-n005-fence-in-the-service.md). That document
+carries the specification's amendments to this list, picomatch's
+configuration among them (D413). Read it, not this section; git holds
+the superseded list.
 
-## Criteria of child B
+## Criteria of child B, superseded
 
-1. [The state model](../process/state-model.md) lists `fence` in its
-   field rules: the shape, the pattern syntax, the inside-the-fence
-   rule, the step that writes it, and that it counts as the node's
-   scope.
-2. The state model records that `fenceRequired` is a write-time
-   refusal and not an invariant, and the invariants gain none.
-3. [The task loop](../process/task-loop.md) describes both refusals in
-   `task_close` and under Pull requests and done, each naming what the
-   answer carries.
-4. The task loop records the three cases that are not refused: a
-   `blocked` or `needs-judgment` close, a planning close, and a node
-   with no fence.
-5. [How we work](../process/how-we-work.md) names the fence where it
-   lists what a node carries, in no more than two sentences.
-6. `.claude/agents/planner.md` says the specify step delivers the
-   fence; `.claude/agents/implementer.md` says the fence is not the
-   executing session's to change and that the close reads the pull
-   request's files.
-7. `node plugin/scripts/sync_agents.ts --check` reports the plugin's
-   copies current, and `npm run check`, `npm test`, `npm run lint` and
-   `npm run format` pass.
-8. No page claims a behaviour child A did not build: each sentence
-   this child adds names the refusal, field or test it describes.
-9. The vocabulary carries what ask 2 decided — a row for
-   `fenceRequired`, or no row where the term is struck and the pages
-   say "the project setting" in its place.
+Child B became P6-N021, and this list is re-cut into the thirteen
+criteria of [the specification](../specs/p6-n005-fence-on-a-node.md),
+Criteria of child B, which add the registry, the four invariants, the
+approval rule, the `fence_add` tool and the service pin. Read that
+list, not this section.
 
-## Criteria of P6-N005
+## Criteria of P6-N005, superseded
 
-Read at this node's own check node, after both children.
-
-1. Both children are done, and the pull request of each merged.
-2. One node of this project's state file carries a fence, and
-   `plan-state check` passes over the file at the verification's
-   commit.
-3. The service's test output, read at that commit, carries a refused
-   execute close naming a file outside the fence, and one naming a
-   base that is not the default branch.
-4. The service's test output carries an execute close that passed both
-   checks, so neither refusal is unconditional.
-5. The process pages describe the field and both refusals, and no
-   sentence of them contradicts the service's tests.
-6. The ratified meaning of **fence** in the vocabulary matches the
-   field the service built: one list of paths, exclusion patterns
-   allowed, everything unlisted forbidden, checked at the execute
-   close.
-7. Asks 1 and 2 are answered, and what the children built matches the
-   answers.
-8. The `fenceRequired` default is false in this project's
-   `orchestration/orchestrator.json`, and no node of this project is
-   held for want of a fence.
+This node's check node reads the ten criteria of [the
+specification](../specs/p6-n005-fence-on-a-node.md), Criteria of
+P6-N005, which cover all three children, the derived fence accepted
+without approval and the root fence refused for want of it. Read that
+list, not this section.
 
 ## Asks, answered
 
