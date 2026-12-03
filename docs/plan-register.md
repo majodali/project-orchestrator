@@ -116,7 +116,7 @@ Dependencies are in the state file, not in sibling order.
       - P4-N049 [done] State directory created by the importer
       - P4-N045 [done] methodology-tools' plan as a state file
       - P4-N047 [done] The pilot's first task through its own instance
-      - P4-N059 [identified] methodology-tools' Binding block at the pinned methodology version
+      - P4-N059 [planned] methodology-tools' Binding block at the pinned methodology version
     - P4-N031 [done] Document paths changed through the service — plan: plans/rebuild.md
     - P4-N032 [done] Linked plans and specs archived — plan: plans/rebuild.md
   - P4-N010 [done] Task cost capture — plan: plans/rebuild.md
