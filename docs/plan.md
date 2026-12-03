@@ -25,7 +25,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [specified]
-- The view redesigned for comprehension, attention, progress and reach (P5-N050) [specified]
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
@@ -34,6 +33,7 @@ Gated nodes:
 - A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [executing] — T610
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
 - What a run measures (P6-N011) [majodali/project-orchestrator-service] [broken-down] — T647
+- The view redesigned for comprehension, attention, progress and reach (P5-N050) [specified] — T649
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T619
 - Verification of A highlights panel with the latest account of progress (P5-N053) [majodali/project-orchestrator-service] [specified] — T648
 - Verification of A node's showcase, opened from the node panel (P5-N062) [majodali/project-orchestrator-service] [specified] — T645

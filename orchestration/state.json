@@ -20919,6 +20919,27 @@
       "summary": "Re-verify P5-N052, the highlights panel, against its outcome and criteria after the rework that followed T635's failure (unmergeable PR #120, criterion 2's session kind missing).",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T649",
+      "node": "P5-N050",
+      "step": "break down",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtNZDTt5HiAmFTZBEk",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T20:15:43Z",
+      "closed": null,
+      "base": "988ba5b03af0a56fb3a7a06020086d768049c6e6",
+      "ref": null,
+      "pr": null,
+      "summary": "Break down P5-N050 into the children the specification names, each with a title, outcome and criteria in the plan document, and real dependencies only.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
