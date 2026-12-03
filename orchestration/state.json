@@ -7181,7 +7181,7 @@
       "kind": "work",
       "title": "The reviewer's page and the process pages on a reading",
       "outcome": "The reviewer's page and the process pages say the service reads the preview on a reviewer's behalf and that a reviewer session calls it not at all, with the three terms of D299 ratified in the vocabulary.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N116",
       "repository": null,
       "after": [
@@ -23012,6 +23012,27 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P5-N065, a parent row that shows its children's progress, against its outcome and the specification's criteria.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T715",
+      "node": "P2-N128",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MszgKwfKUqEeQA6wja",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T23:17:58Z",
+      "closed": null,
+      "base": "56e33e4a5ba734189b993e1a924b5114d9db400a",
+      "ref": null,
+      "pr": null,
+      "summary": "Update reviewer.md, task-loop.md, how-we-work.md, vocabulary.md and the service pin for the preview-read-by-service reviewer page (P2-N116 C2, criteria 14-16).",
       "notes": null,
       "taken": "service"
     }
