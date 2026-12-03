@@ -4597,7 +4597,7 @@
       "kind": "work",
       "title": "The signed webhook route for pushes",
       "outcome": "A push to the default branch reaches the service's own signed route, a wrongly signed delivery is refused, an unexpected commit shows in the view as an alert when its push arrives, and the safety poll is removed.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N025",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -22280,6 +22280,27 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P5-N067, Search that reaches any node in two actions, against its criteria and outcome in the P5-N050 plan and specification; report the verdict at close.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T690",
+      "node": "P2-N136",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsBDJptn2TjZLfJrsi",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T22:24:00Z",
+      "closed": null,
+      "base": "e8791257b53e4b7ea7e1263e9d3cc6f2018ebb54",
+      "ref": null,
+      "pr": null,
+      "summary": "Build the signed /github/webhook route: verify X-Hub-Signature-256, detect an unexpected push to the five owned files and write it into the version marker, remove C3's safety poll, update the runbook.",
       "notes": null,
       "taken": "service"
     }
