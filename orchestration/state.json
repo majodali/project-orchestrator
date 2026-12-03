@@ -4641,7 +4641,7 @@
       "kind": "work",
       "title": "The signed webhook route for pushes",
       "outcome": "A push to the default branch reaches the service's own signed route, a wrongly signed delivery is refused, an unexpected commit shows in the view as an alert when its push arrives, and the safety poll is removed.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N025",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -4656,6 +4656,25 @@
       },
       "done": null,
       "note": "Part C5 of P2-N025, placed after C3 and before C4 by D262, so the owner's alert mitigation arrives with the view's marker rather than after the held state. Criterion 18 of docs/plans/p2-n025-service-state-store.md, at depth as (a) to (e) in docs/specs/p2-n025-held-state.md, \"C5 — GitHub's notifications\".\n\nRoute POST /github/webhook on the HTTP API, authenticated not by the bearer token but by X-Hub-Signature-256: HMAC-SHA256 over the raw body with the App's webhook secret, compared with timingSafeEqual. An unsigned delivery and one signed with the wrong secret are refused 401 with nothing read or written. The secret is a Secrets Manager secret named under agent/project-orchestrator, which the function's existing IAM statement covers.\n\nThe owner's mitigation, their words in P2-N025's note, 2026-12-01: \"An additional mitigation we could adopt against divergence is to listen for changes on Github, so unexpected commits are noted and alerted to the user before they become a conflict.\" So a push touching one of the five owned files whose head commit the service did not make is recorded as an unexpected commit (D265) and written into C3's marker, so an open page shows it as an alert on its next poll, before any write of the service's meets it. A push the service made raises no alert, proven over both payloads. Detection needs no held state: the push payload's sender is the App's bot and the marker records the last SHA the service wrote.\n\nC3's safety poll is removed here and the requests-per-hour figure restated without it. docs/runbook.md Step 3's \"No webhook is needed\" is replaced by the route, the event (push on the default branch) and the secret.\n\nOwner action O-N025-3 — create the webhook with its secret and point it at the route — is a credential only the owner holds, so the node starts on approval (D204)."
+    },
+    {
+      "id": "P2-N187",
+      "kind": "check",
+      "title": "Verification of The signed webhook route for pushes",
+      "outcome": "P2-N136 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N136",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n025-service-state-store.md",
+        "spec": "docs/specs/p2-n025-held-state.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N137",
@@ -22331,7 +22350,7 @@
       "id": "T690",
       "node": "P2-N136",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsBDJptn2TjZLfJrsi",
@@ -22340,11 +22359,11 @@
         "out": null
       },
       "opened": "2026-12-03T22:24:00Z",
-      "closed": null,
+      "closed": "2026-12-03T22:43:53Z",
       "base": "e8791257b53e4b7ea7e1263e9d3cc6f2018ebb54",
-      "ref": null,
-      "pr": null,
-      "summary": "Build the signed /github/webhook route: verify X-Hub-Signature-256, detect an unexpected push to the five owned files and write it into the version marker, remove C3's safety poll, update the runbook.",
+      "ref": "499c399f0d121230a8e5a68bc2d5f099610cd8fb",
+      "pr": "majodali/project-orchestrator-service#138",
+      "summary": "POST /github/webhook, signed by X-Hub-Signature-256; bad signatures refuse 401, nothing read or written. A non-service push touching an owned path writes an unexpected-commit alert into the version marker, shown by the existing poll. Removed C3's now-redundant safety poll. Secret read at runtime under agent/project-orchestrator. Added the route to template.yaml and the runbook. Build, lint, tests, format all green.",
       "notes": null,
       "taken": "service"
     },
