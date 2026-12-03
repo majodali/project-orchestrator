@@ -143,11 +143,10 @@ tool's answer saying why:
 - A failed check of the state file: the write is refused with the
   violations and nothing committed; a changed scope: the close above.
 - An open decision on the node: `task_next` passes the node by and
-  `task_open` refuses it, naming the decision.
+  `task_open` refuses it, naming the decision — a parked one excepted,
+  which stops no step ([the run](runs.md)).
 - An ask at close: the decisions opened at close; a hold with no ask:
   the owner lifts it in the view.
-
-A failed verification is not a stop: the loop goes on to the rework.
 
 ### Pull requests and done
 
@@ -155,7 +154,8 @@ A node is done only when its pull requests are merged, and the service
 merges them itself when the done decision is taken, so no merge waits on
 a person (owner, 2026-11-11): a criterion needing a live deployment is
 verified against a preview first. A session opens a pull request and
-never merges it.
+never merges it. A parked decision defers the merge; a reached
+budget stops a fire, not a merge due ([the run](runs.md)).
 
 - A planning step (`plan`, `specify`, `break down`) has no verification:
   its pull request merges at its `closed` close. An `execute` step's

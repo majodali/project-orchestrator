@@ -69,7 +69,11 @@ the setting session treats as a signal and reads only through
 **You stop and ask:** each question in `asks` carries a default —
 what you will do if nobody answers — and an answer outside the
 options is expected and is recorded verbatim, as `ownerInstruction`,
-not picked from the options as written.
+not picked from the options as written. An ask may carry `parked:
+true` only on a `closed` close, never on `needs-judgment` or
+`blocked` (those already gate the node) and never on a node already
+`done`: park a question that the owner should answer but that should
+hold only the node's own merge, not this step (docs/process/runs.md).
 
 - The criteria are ambiguous, two documents conflict, or a criterion
   cannot be met without the owner. Do not pick a reading and press
