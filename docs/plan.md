@@ -24,7 +24,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Re-plan, prune and hand back (P4-N008) [verifying]
 - Methodology-tools' own sessions on the task loop (P2-N006) [planned]
 - The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [verifying]
 
@@ -36,6 +35,7 @@ Gated nodes:
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
 - The landing page that fits one screen (P5-N063) [majodali/project-orchestrator-service] [executing] — T652
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying] — T650
+- Re-plan, prune and hand back (P4-N008) [verifying] — T657
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [executing] — T641
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [executing] — T646

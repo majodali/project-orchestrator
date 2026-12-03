@@ -21282,6 +21282,27 @@
       "summary": "Add retry-on-conflict for compare-and-set writes and route the view's actions through it, so a losing write retries instead of refusing outright.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T657",
+      "node": "P4-N008",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqHexaBhKLJS7qdPB8",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T20:30:06Z",
+      "closed": null,
+      "base": "555ba5206152005be12137da2ea4207eedc021ba",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: amend M6's acceptance line in rebuild.md per D460 (second repository's orientation test carried by P2-N006) and D461 (strike the word-count clause).",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
