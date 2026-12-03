@@ -598,7 +598,7 @@
       "kind": "work",
       "title": "Parked decisions, the budget and the run",
       "outcome": "A parked decision stops no step and blocks only its node's merge, a budget on a parent stops further fires and opens one decision, and a run's end wakes the attached assistant.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -609,7 +609,7 @@
         "plan": "docs/plans/p6-n010-parked-decisions-and-runs.md",
         "spec": "docs/specs/p6-n010-parked-decisions-and-runs.md"
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": "Slot C6 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of rulings that park, the budget and the run (\"1 to 3 agreed; both terms ratified\").\n\nThree mechanisms: the parked decision as a second kind of decision, which stops no step and blocks only the node's merge, a decision the work cannot pass staying a gating one as today; the budget on a parent node, in pull requests, a date or both, which stops further fires under it and opens exactly one decision to the owner, open tasks finishing uncut, a budget in usage waiting for the measurement gap; and the run, whose end wakes the attached assistant through the mailbox (P5-N033) to write the four-part report, the parked decisions as its asks. Independent of P6-N005, P6-N006 and P6-N008 (RU-018). Changes docs/process/state-model.md and docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559."
     },
     {
@@ -733,7 +733,7 @@
       "kind": "check",
       "title": "Verification of Parked decisions, the budget and the run",
       "outcome": "P6-N010 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N010",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -744,7 +744,7 @@
         "plan": "docs/plans/p6-n010-parked-decisions-and-runs.md",
         "spec": "docs/specs/p6-n010-parked-decisions-and-runs.md"
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": null
     },
     {
@@ -20092,7 +20092,7 @@
       "id": "T618",
       "node": "P6-N023",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Msqp2rNXx3v63jLUsc",
@@ -20101,11 +20101,11 @@
         "out": null
       },
       "opened": "2026-12-03T19:23:08Z",
-      "closed": null,
+      "closed": "2026-12-03T19:31:57Z",
       "base": "06557a95ee62cc37e4150640fffae57719a4080b",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N010 (parked decisions, the budget and the run) against its criteria on majodali/project-orchestrator-service#121, re-offered after D445, D446 and D447 answered T607's asks.",
+      "summary": "All four criteria of P6-N010 met on majodali/project-orchestrator-service#121 at b7e5d5f: children P6-N014, P6-N015 and P6-N018 done and merged; plan-state check 0 violations at c6b0b2f; 887 tests pass covering the seven behaviours; run_read answers no run, read as met per D445; scope clean. One ask.",
       "notes": null,
       "taken": "service"
     },
@@ -27075,6 +27075,22 @@
       "rationale": "Closed by the attached assistant under D423 (standing), closure 9 of the trial of twenty. Its recommendation is the default. The criterion does not ask for the assertion, and the next change to that test file corrects it. A later decision or merge can undo it; it adds no term, rule, dependency or setting and changes no test condition.",
       "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
       "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D448",
+      "node": "P6-N010",
+      "question": "D447 defers the stale no-decision assertion in test/budgetRun.test.ts to \"the next pull request that touches test/budgetRun.test.ts\". Merging #121 completes P6-N010, so no planned pull request now carries that fix. Track it?",
+      "options": [
+        "Leave it to D447 as written: the next service pull request that touches the file carries it, whenever one comes.",
+        "Add a node under P6-N001 for the one-line test fix.",
+        "Fold it into P6-N018's or another open service node's next pull request."
+      ],
+      "default": "Leave it to D447 as written: the next service pull request that touches the file carries it, whenever one comes.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T618 at close.",
       "standing": false,
       "source": null
     }

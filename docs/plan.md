@@ -8,6 +8,10 @@ its stage and its outcome. The state file holds the rest.
 
 ## Waiting on the owner
 
+Open decisions:
+
+- D448 on Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service]: D447 defers the stale no-decision assertion in test/budgetRun.test.ts to "the next pull request that touches test/budgetRun.test.ts". Merging #121 completes P6-N010, so no planned pull request now carries that fix. Track it? Default: Leave it to D447 as written: the next service pull request that touches the file carries it, whenever one comes.
+
 Gated nodes:
 
 - The triager's first 24 hours measured (P5-N047): start needs the owner's approval
@@ -21,6 +25,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- What a run measures (P6-N011) [majodali/project-orchestrator-service] [identified]
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -29,7 +34,6 @@ Gated nodes:
 - A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [executing] — T610
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down] — T617
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [executing] — T625
-- Verification of Parked decisions, the budget and the run (P6-N023) [majodali/project-orchestrator-service] [specified] — T618
 - Verification of This repository's pin moved past the parked decision (P6-N026) [specified] — T623
 - Verification of Node titles that read as the plan (P5-N060) [specified] — T622
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [planned] — T624
@@ -44,7 +48,6 @@ Gated nodes:
 
 - Adoption by Allegro (P6-N001) [broken-down]
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [broken-down]
-- Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [verifying]
 - This repository's pin moved past the parked decision (P6-N025) [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
@@ -74,8 +77,7 @@ Gated nodes:
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [identified] — after The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service]
 - The merge rule in the process pages (P6-N028) [specified] — after The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service]
 - The review rules (P6-N009) [majodali/project-orchestrator-service] [identified] — after The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service]
-- What a run measures (P6-N011) [majodali/project-orchestrator-service] [identified] — after Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service]
-- Allegro's first budgeted run (P6-N012) [majodali/allegro-plan] [identified] — after Allegro's plan state in its own repository (P6-N004), The fence on a node (P6-N005) [majodali/project-orchestrator-service], The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service], The tool points on a node (P6-N007) [majodali/project-orchestrator-service], The merge rule on a node (P6-N008) [majodali/project-orchestrator-service], The review rules (P6-N009) [majodali/project-orchestrator-service], Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service], What a run measures (P6-N011) [majodali/project-orchestrator-service]
+- Allegro's first budgeted run (P6-N012) [majodali/allegro-plan] [identified] — after Allegro's plan state in its own repository (P6-N004), The fence on a node (P6-N005) [majodali/project-orchestrator-service], The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service], The tool points on a node (P6-N007) [majodali/project-orchestrator-service], The merge rule on a node (P6-N008) [majodali/project-orchestrator-service], The review rules (P6-N009) [majodali/project-orchestrator-service], What a run measures (P6-N011) [majodali/project-orchestrator-service]
 - Allegro's migration to the orchestrator's model (P6-N013) [majodali/allegro] [identified] — after Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]
 - The view's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
@@ -202,9 +204,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   A verify claim can withhold the worker's account, a verify is refused to the session that closed the previous one, a parent is verified against its specification's questions, and every round is kept as a file.
   after P6-N006
   Note: Slot C5 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of the review rules, 1 to 6 ("4 all agreed"). Four mechanisms: the project setting that gives a verify claim the diff, the criteria, the acceptance check and the check results and omits the pull request's description and the worker's close summary, on for Allegro and off here (P2-N087 gave this project's reviewers the description on purpose, and P2-N051 can compare the two); the refusal of a verify from the session that closed the node's previous verify; the parent's check node verified after its children on its own scheduled task, against the questions its specification fixes; and every review round written as a file in the state repository and linked from the node in the view. Rule 4, that the session handing out the work writes no code, needs no mechanism: the service hands out the work and writes none, and for Allegro each pull request and each conflict becomes a node. Waits for P6-N006, the acceptance check, which a withholding verify claim must carry. Changes docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559.
-- **Parked decisions, the budget and the run** (P6-N010, verifying) [majodali/project-orchestrator-service]
+- **Parked decisions, the budget and the run** (P6-N010, done 2026-12-03) [majodali/project-orchestrator-service]
   A parked decision stops no step and blocks only its node's merge, a budget on a parent stops further fires and opens one decision, and a run's end wakes the attached assistant.
-  [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md)
+  [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md) · 1 open decision
   Note: Slot C6 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of rulings that park, the budget and the run ("1 to 3 agreed; both terms ratified"). Three mechanisms: the parked decision as a second kind of decision, which stops no step and blocks only the node's merge, a decision the work cannot pass staying a gating one as today; the budget on a parent node, in pull requests, a date or both, which stops further fires under it and opens exactly one decision to the owner, open tasks finishing uncut, a budget in usage waiting for the measurement gap; and the run, whose end wakes the attached assistant through the mailbox (P5-N033) to write the four-part report, the parked decisions as its asks. Independent of P6-N005, P6-N006 and P6-N008 (RU-018). Changes docs/process/state-model.md and docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559.
   - **The parked decision, the budget and the run in the service** (P6-N014, done 2026-12-03) [majodali/project-orchestrator-service]
     The service carries the decision's parked field, a node's budget, the run's journal lines, its wake and run_read, with every refusal and the one decision its specification fixes.
@@ -217,16 +219,13 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   - **A budget's stop that holds while its decision is open** (P6-N018, done 2026-12-03) [majodali/project-orchestrator-service]
     Once a budget is reached, nothing further is fired under its node until the owner answers, whatever the record of the run's start says.
     Note: Added at the owner's instruction, 2026-12-03 (D432, raised by the reviewer of P6-N014 and answered with its default: a follow-up node under P6-N010). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. Why. After a run-ended line written with startedAt null (criterion 10 of P6-N014, the run whose start cannot be read), the next fire check counts pull requests from that end's own timestamp, so the count reads zero and the stop lapses while the budget's one decision is still open. The specification's "Reached" gives no floor for that case. Criteria. 1. While the decision a reached budget opened is open, the fire check fires nothing under that node, without recomputing the count. 2. A run with no readable start is counted from the earliest record the journal holds for a fire under the node, and the pull request says what it does when there is none. 3. Answering the decision is the only thing that lifts the stop, as P6-N014 specifies. 4. Tests cover the lapse as T584 named it and as D432 describes it. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.
-  - check: **Verification of Parked decisions, the budget and the run** (P6-N023, specified) [majodali/project-orchestrator-service]
-    P6-N010 is verified against its outcome.
-    [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md)
 - **What a run measures** (P6-N011, identified) [majodali/project-orchestrator-service]
   A run's end report carries the owner's attention in three figures, the pull request and review counts, findings by kind, and usage by pull request and by role, each traced to its source.
   after P6-N010
   Note: Slot C7 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of what is measured, 1 to 4 ("3 all agreed. For 3a we can also add a manual estimate for user attention in minutes."). Four measures: the owner's attention in three figures for each run — the owner's actions counted by kind (decisions, approvals, merges), the time the view was in focus, and the owner's own estimate in minutes entered by hand, the first two labelled as estimates; pull requests opened, merged, held and reverted, review rounds and rework from the state and the journal, with findings by kind carried on a verify close from a set the project fixes; usage for each pull request and each role summed from the tokens and model the cost hook records for each task (P4-N010), sessions that open no task counted by number only; and a model for each role in no file of the repository, set on the owner's scheduled tasks and recorded on the cost line, this project's role pages under .claude/agents/ naming models while Allegro's copies omit them. Waits for P6-N010, which defines the run the report closes. Changes docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559.
 - **Allegro's first budgeted run** (P6-N012, identified) [majodali/allegro-plan]
   One budgeted parent node in Allegro's plan has been worked end to end under the capabilities C1 to C7 built, and its end report is written.
-  after P6-N004, P6-N005, P6-N006, P6-N007, P6-N008, P6-N009, P6-N010, P6-N011
+  after P6-N004, P6-N005, P6-N006, P6-N007, P6-N008, P6-N009, P6-N011
   Note: Slot C8 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim. This is the node P6-N001's own twenty criteria are checked against. Its work is a run in Allegro's own plan, held in a second state file in majodali/allegro-plan; the node here carries the run's budget, its records and its end report. `start: approve` under D204: it needs the scheduled tasks, their models and the spending that runs them, which are the owner's. `after` carries P6-N007, the tool points, as well as the specification's C1 to C7: Allegro's baselines and its test-weakening check are custom tools, so the run cannot exercise them before P6-N007 is done (P6-N001's note, the custom-tools settlement). Criteria are written at this node's own plan step, where the budget — pull requests, a date, or both — is also set. Entered by the break down step, T559.
 - **Allegro's migration to the orchestrator's model** (P6-N013, identified) [majodali/allegro]
   Allegro's progress is recorded in its state file alone: its lane and stream-plan checks read what replaces backlog identifiers, the kernel stream has somewhere to record, and the owner's ruling in Allegro is carried.
