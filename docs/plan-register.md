@@ -28,7 +28,7 @@ Dependencies are in the state file, not in sibling order.
   - P6-N005 [specified] The fence on a node — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-on-a-node.md
   - P6-N006 [identified] The acceptance check on a node
   - P6-N007 [identified] The tool points on a node
-  - P6-N008 [identified] The merge rule on a node
+  - P6-N008 [planned] The merge rule on a node — plan: plans/p6-n008-merge-rule-on-a-node.md
   - P6-N009 [identified] The review rules
   - P6-N010 [broken-down] Parked decisions, the budget and the run — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
     - P6-N014 [done] The parked decision, the budget and the run in the service — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md

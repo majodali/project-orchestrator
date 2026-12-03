@@ -436,7 +436,7 @@
       "kind": "work",
       "title": "The merge rule on a node",
       "outcome": "Every node carries a merge rule of two values with a project default; under owner approves the verification's pass leaves the node for the owner, whose accept or hand merge finishes it.",
-      "stage": "identified",
+      "stage": "planned",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -446,7 +446,7 @@
       "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p6-n008-merge-rule-on-a-node.md",
         "spec": null
       },
       "done": null,
@@ -18973,7 +18973,7 @@
       "id": "T587",
       "node": "P6-N008",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsemWCdGruQdDpkAVq",
@@ -18982,11 +18982,11 @@
         "out": null
       },
       "opened": "2026-12-03T11:45:18Z",
-      "closed": null,
+      "closed": "2026-12-03T12:03:19Z",
       "base": "ed5cf3c68be168acc4dd942b6e1b934ee900e345",
-      "ref": null,
-      "pr": null,
-      "summary": "Plan P6-N008, the merge rule on a node: the two values, the project default, what the owner-approves path does at a verification's pass, the accept in the view and the hand merge noticed, with one child per repository and a criteria list.",
+      "ref": "8c224fd",
+      "pr": "majodali/project-orchestrator#171",
+      "summary": "The plan of P6-N008: the mergeRule field and project setting, the effective rule, P6-N014's deferred done move with the merge rule as cause, the three paths that finish such a node (accept, noticed hand merge, owner's instruction), composition with a parked decision, two children one per repository, 13/6/7 criteria, two asks.",
       "notes": null,
       "taken": "service"
     }
@@ -25506,6 +25506,38 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T586 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D433",
+      "node": "P6-N008",
+      "question": "Who may set a node's mergeRule? Gate 3 is the owner's condition, so a field any planning session could set to on-green would not hold it.",
+      "options": [
+        "the owner alone, by ownerInstruction or the view, a session's write refused and the project default applying",
+        "any session under an open task, as the fence is written at the specify step",
+        "the owner alone for on-green and any session for owner-approves, so a session may only raise the bar"
+      ],
+      "default": "the owner alone, by ownerInstruction or the view, a session's write refused and the project default applying",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T587 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D434",
+      "node": "P6-N008",
+      "question": "Where does this node's process page go? P6-N001's specification puts it at docs/process/task-loop.md, which is 300 lines against the 300-line bound how we work states, and C3a, C5 and C7 each add to it too.",
+      "options": [
+        "a new page, docs/process/merging.md, linked from the task loop, as D418 placed P6-N010's mechanisms on docs/process/runs.md",
+        "a section in the task loop, that page compressed to stay inside its bound",
+        "a section of docs/process/runs.md"
+      ],
+      "default": "a new page, docs/process/merging.md, linked from the task loop, as D418 placed P6-N010's mechanisms on docs/process/runs.md",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T587 at close.",
       "standing": false,
       "source": null
     }
