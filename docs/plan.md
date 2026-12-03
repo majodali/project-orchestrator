@@ -32,11 +32,11 @@ Gated nodes:
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [specified]
 - Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [specified]
 - The view over several projects (P2-N057) [majodali/project-orchestrator-service] [executing]
-- The pilot on this deployment (P2-N058) [executing]
 
 ## In flight
 
 - This project promoted to C2 (P6-N003) [executing] — T569
+- The pilot on this deployment (P2-N058) [executing] — T570
 
 ## In progress, children carry the work
 

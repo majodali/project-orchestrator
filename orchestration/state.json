@@ -18492,6 +18492,27 @@
       "summary": "Execute P6-N003: amend docs/classification.md to declare C2, meet or declare the six newly-attached rules and the two K-005/K-006 deviations per T568's spec, record the owner's ratification ask.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T570",
+      "node": "P2-N058",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mt2GadZNEbKc6bRwYH",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T09:49:49Z",
+      "closed": null,
+      "base": "1208261c9521364184a7cc410bd6a4456e78afc9",
+      "ref": null,
+      "pr": null,
+      "summary": "Resolve criterion 4's line bound per D420 (raise to 209) and confirm PR #164's other work still holds; finish the pilot node's execute step.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
