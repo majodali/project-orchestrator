@@ -29863,9 +29863,11 @@
         "C: a stack per pull request, which needs the preview deploy role's CloudFormation scope widened by hand in the IAM console, runs into the 64-character name cut, and makes the endpoint something only the run knows"
       ],
       "default": "A: move the dispatch into preview_reserve. It fixes the overwrite and stops the service deploying for verifications that never needed a deployment; B leaves a docs-only verification holding the stack, and C is the owner's hand in the console plus a wider R19.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T677 at close.",
+      "chosen": "A: move the dispatch out of the verify claim into preview_reserve, which one verification holds until its task closes, superseding P2-N074's criterion 13",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "add the node for the fix; lift both; 3 to 8 as recommended; take it",
       "standing": false,
       "source": null
     },
