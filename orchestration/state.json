@@ -28442,9 +28442,11 @@
         "Do not extend the grant: the node stops and the pilot's adoption waits"
       ],
       "default": "Extend the grant to P2-N006 and its children, leaving start auto",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T643 at close.",
+      "chosen": "Extend the grant to P2-N006 and its children, leaving start auto (RU-016 asks the owner only for a repository new to the project, and methodology-tools is not new)",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 3 all as recommended; P2-N138 approved",
       "standing": false,
       "source": null
     },
