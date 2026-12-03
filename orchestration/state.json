@@ -21591,6 +21591,27 @@
       "summary": "Break down P2-N006 into the children its specification carries: the vendoring generator widened, methodology-tools' instructions and pin, both hooks and the role pages, the service-owned guard, and one node taken end to end through the loop.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T668",
+      "node": "P2-N028",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mr6xoEKQbcSyug5HDw",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T21:23:14Z",
+      "closed": null,
+      "base": "443073da3746a4a8579077dee5007c3a598922a8",
+      "ref": null,
+      "pr": null,
+      "summary": "Documentary rework per D455/D456: amend P2-N028's outcome to what is built, and amend docs/plans/view-that-leads-and-updates.md to what stands. Build nothing.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
