@@ -37,13 +37,13 @@ None.
 
 - This project promoted to C2 (P6-N003) [executing] — T569
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [planned] — T579
-- Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [broken-down] — T581
 - The parked decision, the budget and the run in the service (P6-N014) [majodali/project-orchestrator-service] [executing] — T582
 - Verification of The view over several projects (P2-N170) [majodali/project-orchestrator-service] [specified] — T580
 
 ## In progress, children carry the work
 
 - Adoption by Allegro (P6-N001) [broken-down]
+- Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [broken-down]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
