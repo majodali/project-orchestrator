@@ -27772,9 +27772,11 @@
         "fold it into an existing pending node instead"
       ],
       "default": "add a node in majodali/project-orchestrator to update .claude/agents/planner.md and .claude/agents/implementer.md with this rule",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T613 at close.",
+      "chosen": "add a node in majodali/project-orchestrator to update .claude/agents/planner.md and .claude/agents/implementer.md with this rule",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended the default. The node is added the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. All as recommended",
       "standing": false,
       "source": null
     },
