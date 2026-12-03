@@ -7809,7 +7809,7 @@
       "kind": "work",
       "title": "The deploy role's permissions for the plan state bucket",
       "outcome": "The deploy role's permissions page names what creating and managing the plan state bucket needs, for production and the preview, so the owner can apply it and production deploys again.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -7822,6 +7822,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-03 (D477: \"add the node for the fix\"). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204): the pull request changes documents only; applying the statement in AWS is the owner's action and is asked at close.\n\nWhy. majodali/project-orchestrator-service#129 (P2-N135) added `PlanStateBucket`, an AWS::S3::Bucket, to template.yaml. The deploy of its merge commit 5448428 failed (run 47214781659): CREATE_FAILED on PlanStateBucket with code 403, and the stack rolled back, so production still serves f7fe2da. docs/deploy-role-permissions.md allows the deploy role S3 actions only on `aws-sam-cli-managed-default-*`, and #129 did not change that page or name an owner action. Every later merge fails the same way until the role is widened. A rerun before then fails again.\n\nCriteria.\n1. docs/deploy-role-permissions.md gains a statement, written out in full, for the bucket CloudFormation creates for `PlanStateBucket` in the service's stack: the actions its creation, update, tagging, encryption, public access block and deletion need, and the lifecycle configuration P2-N137 will add, on the narrowest resource the generated name allows. The pull request quotes the failed run's own event for the denied action, or says that the log does not carry it and how the list was derived.\n2. docs/deploy-role-permissions-preview.md is checked the same way for the preview stack, and the pull request says whether the preview role needs the same statement, citing a preview run on a commit that carries the bucket.\n3. docs/runbook.md gains an owner action for it, in the form of the others there, with the console steps and the check that it took.\n4. The page says in one sentence that a pull request adding a resource type to template.yaml updates this page and names the owner action before it merges; the implementer's role page is not changed here.\n5. No code and no template change. No file the service owns is touched. Build, tests, lint and format pass.\n6. At close the session asks the owner, as an owner action, to apply the statement and then repeat the failed deploy; it applies nothing itself."
+    },
+    {
+      "id": "P2-N203",
+      "kind": "check",
+      "title": "Verification of The deploy role's permissions for the plan state bucket",
+      "outcome": "P2-N188 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N188",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     }
   ],
   "tasks": [
@@ -23470,7 +23489,7 @@
       "id": "T725",
       "node": "P2-N188",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Ms5mdsySh6f7cph1c7",
@@ -23479,11 +23498,11 @@
         "out": null
       },
       "opened": "2026-12-03T23:37:41Z",
-      "closed": null,
+      "closed": "2026-12-03T23:50:34Z",
       "base": "150d3ab8017d76d97f561a05617e7f36a8de074f",
-      "ref": null,
-      "pr": null,
-      "summary": "Add the deploy role a statement for the PlanStateBucket S3 bucket in docs/deploy-role-permissions.md, check the preview page, add a runbook owner action, and note the update-on-template-change rule.",
+      "ref": "79fb71fe94e97a8bd62cba5070413a726d52ccf0",
+      "pr": "majodali/project-orchestrator-service#145",
+      "summary": "Added PlanStateBucketManagement to both deploy-role docs (create/update/tag/encrypt/public-access-block/delete + P2-N137's coming lifecycle rule), quoting the failed production and preview runs' own CREATE_FAILED events; added runbook \"O7, amended\" with console steps; added the one-sentence template.yaml-change rule. Docs only.",
       "notes": null,
       "taken": "service"
     },
@@ -31182,6 +31201,30 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T722 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D493",
+      "node": "P2-N188",
+      "question": "Apply the two IAM policy edits this PR documents (PlanStateBucketManagement, in both docs/deploy-role-permissions.md and docs/deploy-role-permissions-preview.md) to the live project-orchestrator-service-deploy and project-orchestrator-service-preview-deploy roles via docs/runbook.md's new \"O7, amended\" steps, then repeat the failed deploy (re-run 47214781659 or push a new commit) and re-run preview.yml to confirm PlanStateBucket now creates.",
+      "options": [],
+      "default": "Apply both policy edits per the runbook steps, then re-run the failed deploy and a preview dispatch to confirm.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T725 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D494",
+      "node": "P2-N188",
+      "question": "Every check on this PR (Format, Lint, Build, Test, Browser checks) failed in CI, all for one unrelated, pre-existing cause: `npm ci`'s own `prepare` script (scripts/prepare.mjs) fails with a TypeScript error in src/view/preview/panelLeadsCheck.ts (a PullRequestDetail missing mergeCommitSha), confirmed present on main's current HEAD (2f0782e) with no relation to this PR's doc-only diff. This currently blocks every PR's CI, not only this one. Add a node to fix it?",
+      "options": [],
+      "default": "add a node for the fix, highest priority (every PR's CI is currently red)",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T725 at close.",
       "standing": false,
       "source": null
     }
