@@ -5941,7 +5941,10 @@
       "parent": "P2-N166",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T556: Criterion 1 not met: both pages wrap to 79, not the ~72 the files use (86/168 and 136/245 prose lines at 73-79). Criterion 2's room came from width, not words: the text rewrapped at 72 is 214 lines (bound 209) and ~305 (bound 300). Criteria 3-5 met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -17941,7 +17944,7 @@
       "id": "T556",
       "node": "P2-N168",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsXB6ywr5kAmXyz54g",
@@ -17950,11 +17953,11 @@
         "out": null
       },
       "opened": "2026-12-03T01:36:39Z",
-      "closed": null,
+      "closed": "2026-12-03T01:42:01Z",
       "base": "6355c94dc55d24865ecb8ad6ecc7aecb346abe15",
-      "ref": null,
+      "ref": "4e3df2bbc5e4b6d6aaa9effc0d2e22799bd78346",
       "pr": null,
-      "summary": "Verify P2-N166, the two process pages rewrapped inside their bounds, against its outcome and criteria.",
+      "summary": "Criterion 1 not met: both pages wrap to 79, not the ~72 the files use (86/168 and 136/245 prose lines at 73-79). Criterion 2's room came from width, not words: the text rewrapped at 72 is 214 lines (bound 209) and ~305 (bound 300). Criteria 3-5 met.",
       "notes": null,
       "taken": "service"
     }
