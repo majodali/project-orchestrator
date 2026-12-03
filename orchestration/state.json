@@ -7653,7 +7653,10 @@
       "parent": "P2-N171",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T718: Criteria 1-5 all met at 674328f (code read in a clone; build, 1042 tests, lint, format pass; CI green). Failed only on landing, as T688 did: \"cannot be merged: it conflicts with its base branch ... mergeable false, mergeable_state dirty\" — src/stateTools.ts against main 90689b4. Rework: merge main, resolve that file, change nothing else."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -23257,7 +23260,7 @@
       "id": "T718",
       "node": "P2-N173",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Muxg6EhTFPWvas3muS",
@@ -23266,11 +23269,11 @@
         "out": null
       },
       "opened": "2026-12-03T23:27:06Z",
-      "closed": null,
+      "closed": "2026-12-03T23:32:30Z",
       "base": "5de893718006e77f9dc47719c5602ea2dea5ca02",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N171, \"A write that commits never answers an error\", against its outcome and criteria, after T688 found criteria 1-5 met but the pull request conflicting with main.",
+      "ref": "674328f722a77ae6470414e35655e136fc856049",
+      "pr": "majodali/project-orchestrator-service#124",
+      "summary": "Criteria 1-5 all met at 674328f (code read in a clone; build, 1042 tests, lint, format pass; CI green). Failed only on landing, as T688 did: \"cannot be merged: it conflicts with its base branch ... mergeable false, mergeable_state dirty\" — src/stateTools.ts against main 90689b4. Rework: merge main, resolve that file, change nothing else.",
       "notes": null,
       "taken": "service"
     },

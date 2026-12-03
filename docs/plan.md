@@ -24,6 +24,7 @@ Gated nodes:
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 - The fixture restored by every preview deploy (P2-N196) [majodali/project-orchestrator-service] [specified]
+- A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service] [verifying]
 - The deploy role's permissions for the plan state bucket (P2-N188) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -42,7 +43,6 @@ Gated nodes:
 - Verification of The bare endpoint path retired (P2-N178) [majodali/project-orchestrator-service] [specified] — T719
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing] — T717
 - Verification of The reviewer's page and the process pages on a reading (P2-N199) [specified] — T721
-- Verification of A write that commits never answers an error (P2-N173) [majodali/project-orchestrator-service] [specified] — T718
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 
 ## In progress, children carry the work
@@ -72,7 +72,6 @@ Gated nodes:
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 - The reviewer's page and the process pages on a reading (P2-N128) [verifying]
-- A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
 
@@ -108,6 +107,7 @@ Gated nodes:
 - Verification of Re-plan, prune and hand back (P4-N079) [specified] — T654: Four outcome clauses met (nodes re-planned, documents pruned, three proposals in one batch, pilot started; PRs 39, 44, 45 green, each on its own branch, rebuild.md only). Not met: M6's acceptance line still asks the orientation test for both repositories and the word count under 100,000. Rework: amend it per D460, strike the clause per D461.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The signed webhook route for pushes (P2-N187) [majodali/project-orchestrator-service] [specified] — T696: Failed. 18a, 18b, 18d, 18e met; six CI checks green at 499c399. 18c not met: the safety poll is removed, but no requests-per-hour figure is restated anywhere, and the only in-tree statement, routes.ts's "120 an hour", is deleted. Restate it, counting the S3 marker read every /view/version answer now makes, cache hits included.
+- Verification of A write that commits never answers an error (P2-N173) [majodali/project-orchestrator-service] [specified] — T718: Criteria 1-5 all met at 674328f (code read in a clone; build, 1042 tests, lint, format pass; CI green). Failed only on landing, as T688 did: "cannot be merged: it conflicts with its base branch ... mergeable false, mergeable_state dirty" — src/stateTools.ts against main 90689b4. Rework: merge main, resolve that file, change nothing else.
 
 ## The plan
 
@@ -1047,7 +1047,7 @@ Documents: [plan](plans/orchestration-service.md).
 - **A write that commits never answers an error** (P2-N171, verifying) [majodali/project-orchestrator-service]
   A session that sends a write learns whether it committed from the answer itself, however long the work after the commit takes.
   Note: Added at the owner's instruction, 2026-12-03 (D436, raised by the planner breaking down P6-N005 and answered with its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. Why. A write that commits and then runs the fire check, the triager check and the merge watch can pass the gateway's time limit (29 seconds in template.yaml); the gateway then answers {"message":"Internal Server Error"} though the commit, the journal line and the fires are all correct. The attached assistant met this more than twenty times on 2026-12-03, on node_add, node_update, decision_open and decision_close; D436 records one on node_add (P6-N019, commit 9c8100b). A session that obeys the rule never to resend stops with its work half done; one that retries adds a duplicate, as happened twice before (P5-N018, P2-N147). Criteria. 1. The answer to a write is produced once the commit is made and is not held for the checks that follow it. The pull request says how the checks then run within the function's lifetime, and proves by a test that a slow check cannot turn a committed write's answer into an error. 2. If the checks after a commit fail or run out of time, the failure is logged and journaled where the next write's checks pick it up; no fire is lost for good, and the pull request shows which line records it. 3. Each write accepts an optional idempotency key from the caller; a repeat of a key within ten minutes answers the first write's result and commits nothing. node_add with a repeated key adds no second node. 4. The planner's and implementer's pages' rule on a lost answer is named at close for a node in majodali/project-orchestrator: with criterion 3 a session may resend with the same key. 5. Tests cover a slow fire check, a failed one, and a repeated key on node_add and decision_close. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.
-  - check: **Verification of A write that commits never answers an error** (P2-N173, specified) [majodali/project-orchestrator-service]
+  - check: **Verification of A write that commits never answers an error** (P2-N173, specified, blocked: T718: Criteria 1-5 all met at 674328f (code read in a clone; build, 1042 tests, lint, format pass; CI green). Failed only on landing, as T688 did: "cannot be merged: it conflicts with its base branch ... mergeable false, mergeable_state dirty" — src/stateTools.ts against main 90689b4. Rework: merge main, resolve that file, change nothing else.) [majodali/project-orchestrator-service]
     P2-N171 is verified against its outcome.
 - **The role pages on resending a write and on a task's showcase** (P2-N175, specified)
   From its role page a session knows it may resend an unanswered write only with the same idempotency key, and names a showcase when its task has something to show.
