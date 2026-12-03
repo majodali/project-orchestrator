@@ -18391,12 +18391,15 @@
       "step": "execute",
       "status": "needs-judgment",
       "role": "implementer",
-      "model": null,
+      "model": "claude-sonnet-5",
       "session": "session_015Vm2MuwXsYhRnE76ycMAsH",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 98,
+        "out": 39179,
+        "cacheRead": 6843061,
+        "cacheWrite": 150421
       },
+      "costSource": "transcript",
       "opened": "2026-12-03T08:49:52Z",
       "closed": "2026-12-03T08:55:34Z",
       "base": "d91fc54c4f5a2b26786257d42dd1bb57f5c458f1",
