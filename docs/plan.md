@@ -22,7 +22,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Search that reaches any node in two actions (P5-N067) [majodali/project-orchestrator-service] [specified]
 - A node panel that leads with what needs you (P5-N069) [majodali/project-orchestrator-service] [specified]
 - Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools] [specified]
 
@@ -34,6 +33,7 @@ Gated nodes:
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
 - Six statuses, each a colour and a glyph (P5-N064) [majodali/project-orchestrator-service] [executing] — T680
 - The progress and velocity strip (P5-N066) [majodali/project-orchestrator-service] [executing] — T681
+- Search that reaches any node in two actions (P5-N067) [majodali/project-orchestrator-service] [executing] — T684
 - The owner's queue in the empty panel (P5-N068) [majodali/project-orchestrator-service] [executing] — T682
 - Verification of An open decision in the node panel, with its context or a call to the assistant (P5-N055) [majodali/project-orchestrator-service] [specified] — T679
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
@@ -393,7 +393,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The first screen carries the project's done count against its total and by plan line, the nodes and tasks finished lately, and a chart of nodes done per day over the last 14 days.
     after P5-N063 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
     Note: Child C4 of P5-N050, band 2's left and middle. Criteria: the three items under C4 in docs/specs/p5-n050-view-redesign.md, The children. Every figure is computed from the state the view already holds, by that document's table Where each figure comes from, and adds none of the six calls the target form names (docs/specs/p5-n003-view-target-form.md). Nodes done before the service recorded dates carry no done date: the velocity figures count only nodes with one, and the strip says so. C4.2 is a measurement criterion, met by the figures being shown and correct whichever way they fall (RU-019). Band 2's right-hand two lines are P5-N052's highlights panel, not this child's: a given that has not merged leaves its place empty (D439). Waits for P5-N063, which builds the three bands this strip sits in. Work in majodali/project-orchestrator-service, src/view/; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031). It rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy).
-  - **Search that reaches any node in two actions** (P5-N067, specified) [majodali/project-orchestrator-service]
+  - **Search that reaches any node in two actions** (P5-N067, executing) [majodali/project-orchestrator-service]
     A search box filters the tree as the owner types, over title, identifier and outcome, and clicking a match selects that node, unfolds its path and opens its panel: two actions to any node.
     after P5-N063 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
     Note: Child C5 of P5-N050, the answer to the owner's words about finding and drilling down in few steps. Criteria: the three items under C5 in docs/specs/p5-n050-view-redesign.md, The children; the behaviour is that document's section Search, and reach in two actions. A node shows when it matches, when an ancestor matches, or when a descendant matches, so every match is reachable and no branch shows whose subtree holds no match; ancestor paths are dimmed and matched text marked. Clearing the box restores the fold state the owner had before typing. The box sits in the row above the tree with the "Next needing you" control, "Collapse all" and the count shown of the total; the four fold presets go (the plan, What is removed from the page). Waits for P5-N063, which builds the row the box sits in. Work in majodali/project-orchestrator-service, src/view/appScript.ts and treePage.ts; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031). It rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy).
