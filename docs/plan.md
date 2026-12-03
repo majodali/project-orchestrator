@@ -28,6 +28,7 @@ Gated nodes:
 - A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [executing] — T610
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
+- Verification of The landing page that fits one screen (P5-N070) [majodali/project-orchestrator-service] [specified] — T672
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T663
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
@@ -376,6 +377,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The landing page is three bands that do not scroll, its tree rows one line each, its tree and its panel scrolling within the page.
     [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
     Note: Child C1 of P5-N050, the thin slice: it touches all three bands, so the page is seen whole before the rest is built. Criteria: the seven items under C1 in docs/specs/p5-n050-view-redesign.md, The children. Read with them: The contract in the page (the bands' data attributes), Nine classes six marks (D438), The panel, and What is removed from the page in docs/plans/p5-n050-view-redesign.md. Work in majodali/project-orchestrator-service, src/view/ (treePage.ts renders bands 1 and 3, nodePanel.ts the panel, appScript.ts the filtering and selecting); the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031). This child also refreshes the plan fixture: src/view/preview/fixtureSet.ts to a commit of majodali/project-orchestrator carrying at least one open decision and at least one parked node, so C1.6 and the parked filter exercise something, recording that commit and its row count in the pull request (the specification, How a criterion is decided). It rewrites only the assertions its own change invalidates — the stage word, the outcome sentence, the "N … below" flags and the decision block in the tree — and records in that commit where the lost coverage now lives (D451, RU-014 by analogy). A given that has not merged leaves its place empty: the child never waits for it and never builds it (D439). If the slice proves too wide for one review, C1.4 and C1.5 land in commits of their own, separate from C1.1 to C1.3 and C1.7, on the one pull request (the specification, Risks).
+    - check: **Verification of The landing page that fits one screen** (P5-N070, specified) [majodali/project-orchestrator-service]
+      P5-N063 is verified against its outcome.
+      [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
   - **Six statuses, each a colour and a glyph** (P5-N064, specified) [majodali/project-orchestrator-service]
     The page carries one status vocabulary of six: each a colour and a glyph with an accessible name, used alike by the gutter marks, band 1's chips and the children's bars.
     after P5-N063 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
