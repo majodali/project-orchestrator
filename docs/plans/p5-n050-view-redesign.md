@@ -180,8 +180,9 @@ highlights panel, is the right of band 2.
 
 ## The children this plan proposes
 
-Entered at the break down step, after the owner answers A1, not
-before. Each is work in majodali/project-orchestrator-service,
+Entered by T649, 2026-12-03, after the owner answered A1, in the
+order below: P5-N063, P5-N064, P5-N065, P5-N066, P5-N067, P5-N068,
+P5-N069. Each is work in majodali/project-orchestrator-service,
 `src/view/`, a repository already in this project's approved scope
 (RU-016), so none needs the owner's approval to start (D204).
 
