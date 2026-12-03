@@ -29832,9 +29832,11 @@
         "Yes: C1.4 is unmet and P5-N063 reworks now to drop or compress the pill"
       ],
       "default": "No: the pill is the row's status mark, which C2 replaces; C1.4 is met as verified",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T672 at close.",
+      "chosen": "No: the pill is the row's status mark, which the specification's contract lists as a row item and C2 replaces; C1.4 is met as verified",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "add the node for the fix; lift both; 3 to 8 as recommended; take it",
       "standing": false,
       "source": null
     },
