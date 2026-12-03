@@ -778,6 +778,25 @@
       "note": "Slot C9, added by the break down step, T559, under D405: \"a node of this line added after C8\". The specification's table of ten children does not carry it, because D405 was answered after that table was written; the decision places it here.\n\nRead P6-N001's note before planning this node, with docs/plans/p6-n001-adoption-by-allegro.md and docs/specs/p6-n001-adoption-by-allegro.md. The owner's direction, 2026-12-02: \"Agreed as an interim, but I think Allegro should migrate to the orchestrator model and any extra detail can go in separate plan documents\" — the state as the one record of progress, and whatever detail Allegro's backlog carries beyond that moved into separate plan documents. Until this node is done the interim rule stands: the orchestrator never writes Allegro's backlog, and each work node names the Allegro backlog item it serves.\n\nTwo conditions the owner set on this node, 2026-12-03 (\"1 agreed\"), which its plan step must answer before the ruling: what Allegro's lane check and its stream-plan check read in place of backlog identifiers, both reading them today; and where Allegro's kernel stream, which the orchestrator does not run, records its progress. The migration itself is a ruling in Allegro and so the owner's: its plan step opens that ruling as a gating decision on this node, not as a start approval, since the repositories are already granted at P6-N004 (D409). RU-021 is the precedent for the state becoming the source of progress truth, project by project. Criteria are written at this node's own plan step. Entered by the break down step, T559."
     },
     {
+      "id": "P6-N025",
+      "kind": "work",
+      "title": "This repository's pin moved past the parked decision",
+      "outcome": "This repository's pinned service version knows a decision's parked field, so `npm run check` reports the state file as canonical and a render keeps the field.",
+      "stage": "specified",
+      "parent": "P6-N001",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-03 (D446, raised by the reviewer of P6-N010 and answered with its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository.\n\nWhy. package.json pins majodali/project-orchestrator-service at cdd03fa, which predates P6-N014's merge (c4a143f). The pinned CLI does not know a decision's parked field: `npm run check` adds the warning \"orchestration/state.json is not in the canonical format\", and `npm run render` would strip parked: true from the decisions that carry it.\n\nCriteria.\n1. The pin moves to a commit of majodali/project-orchestrator-service that is deployed at the time and is c4a143f or later; the pull request names it and how it was read as deployed (service_identity).\n2. `npm run check` reports no canonical-format warning for the state file, and `npm run render` leaves every parked field in place; the pull request shows both.\n3. docs/process/state-model.md names the parked field if it does not already, in at most three lines.\n4. `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is committed."
+    },
+    {
       "id": "P5-N001",
       "kind": "work",
       "title": "The view and the owner's experience",
