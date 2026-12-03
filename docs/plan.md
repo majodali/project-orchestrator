@@ -34,7 +34,6 @@ Gated nodes:
 - Search that reaches any node in two actions (P5-N067) [majodali/project-orchestrator-service] [verifying]
 - A node panel that leads with what needs you (P5-N069) [majodali/project-orchestrator-service] [specified]
 - Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools] [specified]
-- The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [specified]
 - A preview a verification can rely on for its own pull request (P2-N121) [planned]
 - The deploy role's permissions for the plan state bucket (P2-N188) [majodali/project-orchestrator-service] [specified]
@@ -50,6 +49,7 @@ Gated nodes:
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
+- The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T698
 - Verification of The bare endpoint path retired (P2-N178) [majodali/project-orchestrator-service] [specified] — T693
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 

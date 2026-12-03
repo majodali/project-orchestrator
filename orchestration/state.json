@@ -22532,6 +22532,27 @@
       "summary": "Verify P5-N068, The owner's queue in the empty panel, against its outcome and C-criteria, at the head of its pull request.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T698",
+      "node": "P2-N136",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MubJhmrcjpLhRMLWKh",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T22:51:30Z",
+      "closed": null,
+      "base": "a085106075cff58a98b7defc465e05e1928f132c",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of T696: restate the requests-per-hour figure for criterion 18c, counting the S3 marker read every /view/version answer makes, cache hits included.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
