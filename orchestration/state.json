@@ -7716,10 +7716,7 @@
       "parent": "P2-N171",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T718: Criteria 1-5 all met at 674328f (code read in a clone; build, 1042 tests, lint, format pass; CI green). Failed only on landing, as T688 did: \"cannot be merged: it conflicts with its base branch ... mergeable false, mergeable_state dirty\" — src/stateTools.ts against main 90689b4. Rework: merge main, resolve that file, change nothing else."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -23407,7 +23404,7 @@
       "id": "T722",
       "node": "P2-N171",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtWcAHPZ2z3bxX2LTW",
@@ -23416,11 +23413,11 @@
         "out": null
       },
       "opened": "2026-12-03T23:33:41Z",
-      "closed": null,
+      "closed": "2026-12-03T23:49:03Z",
       "base": "411730f4b9ea29e4063f857b91e7adb3a853b005",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of P2-N171: merge main into t613-p2-n171-deferred-checks and resolve the src/stateTools.ts conflict blocking PR #124 from merging, changing nothing else.",
+      "ref": "98c296bd909b50e3500bc6417362eee2353903c4",
+      "pr": "majodali/project-orchestrator-service#124",
+      "summary": "Merged main into t613-p2-n171-deferred-checks, resolved the stateTools.ts decision_open conflict (keep idempotency wrapper, add main's summary field). Merging also surfaced a main-only tsc break (P5-N069/P2-N127 fixture) and 4 tests still calling the P2-N059-retired bare /mcp; fixed both. CI green, mergeable clean.",
       "notes": null,
       "taken": "service"
     },
@@ -31151,6 +31148,21 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D492",
+      "node": "P2-N171",
+      "question": "main's tip (2f0782e) failed tsc --noEmit outright: P5-N069's panelLeadsCheck.ts fixture predates P2-N127's required mergeCommitSha field. checks.yml runs on pull requests only, never on push to main, so no CI caught this post-merge break; I fixed the fixture in this PR as unrelated fallout. Should a node be added to run the build/test/lint/format checks on push to main too, so a future post-merge semantic conflict is caught before the next PR inherits it?",
+      "options": [
+        "add a node to run Checks on push to main",
+        "leave it: the next PR that merges main will surface it, as this one did"
+      ],
+      "default": "add a node in this repository to run Checks on push to main (or via workflow_run after Deploy), alerting without deploying",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T722 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "highWater": {
