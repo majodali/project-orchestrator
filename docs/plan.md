@@ -23,7 +23,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Search that reaches any node in two actions (P5-N067) [majodali/project-orchestrator-service] [verifying]
 - Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools] [specified]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [specified]
 - The deploy role's permissions for the plan state bucket (P2-N188) [majodali/project-orchestrator-service] [specified]
@@ -35,6 +34,7 @@ Gated nodes:
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
 - A parent row that shows its children's progress (P5-N065) [majodali/project-orchestrator-service] [executing] — T699
+- Search that reaches any node in two actions (P5-N067) [majodali/project-orchestrator-service] [verifying] — T704
 - Verification of The owner's queue in the empty panel (P5-N073) [majodali/project-orchestrator-service] [specified] — T697
 - A node panel that leads with what needs you (P5-N069) [majodali/project-orchestrator-service] [executing] — T700
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T686
