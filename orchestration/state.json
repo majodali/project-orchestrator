@@ -1744,7 +1744,7 @@
       "kind": "work",
       "title": "Node titles that read as the plan",
       "outcome": "A parent's list of child titles tells the owner, accurately and simply, what will deliver the parent; no title needs its note to be understood.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N001",
       "repository": null,
       "after": [],
@@ -1757,6 +1757,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-03 (\"add the nodes\"), from the items the owner gave that day, recorded verbatim on P5-N001's note (item 3). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository and one set of title changes through the service. The owner's words: \"Node names should make navigation and comprehension absolutely clear, in many cases they do not. A list of child node titles should give an accurate and simple understanding of what the plan is to deliver their parent node.\"\n\nCriteria.\n1. The planner's role page states a rule for a title in at most six lines: it names what the node delivers, in plain words the owner uses; it is understood beside its siblings without the note; it carries no identifier, no decision number and no internal label (the plan of P6-N001 called its children G1 and C1 to C8, which collided with the classification tier C2); a check node keeps the form \"Verification of <title>\". The plugin's copy is regenerated.\n2. Every node that is not done, and every parent with a child that is not done, is read against the rule. The pull request holds a table of each title changed, old and new, and names each title read and left.\n3. The changes are made with node_update under this node's task, titles only: no outcome, stage, note or order changes. A check node's title follows its parent's.\n4. Done nodes under done parents are not renamed.\n5. Before the changes are made, the table is put to the owner as one decision at the task's close, default to apply it; the changes follow the answer under a second task.\n6. `npm run check`, `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is edited by hand."
+    },
+    {
+      "id": "P5-N060",
+      "kind": "check",
+      "title": "Verification of Node titles that read as the plan",
+      "outcome": "P5-N049 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N049",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N050",
@@ -20016,7 +20035,7 @@
       "id": "T616",
       "node": "P5-N049",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mqprvj72Ymez3bpDTp",
@@ -20025,11 +20044,11 @@
         "out": null
       },
       "opened": "2026-12-03T19:21:33Z",
-      "closed": null,
+      "closed": "2026-12-03T19:26:23Z",
       "base": "257e3d1e5c9a619e95cc646a5ed9176b2300d45d",
-      "ref": null,
-      "pr": null,
-      "summary": "Apply the 6 title renames from PR #173's table, titles only, per D435's answer, via node_update under this task.",
+      "ref": "2ce5f6441ebba63e2e86b002d0aaa5a8265e1565",
+      "pr": "majodali/project-orchestrator#173",
+      "summary": "Applied D435's 6 title renames (P2-N065/066, P3-N007, P4-N042, P5-N011/014) via node_update under this task, titles only. PR #173 (unmerged, criteria 1-2, checks green) carries the rule and the table; node_update commits land directly on main per the service's model.",
       "notes": null,
       "taken": "service"
     },
