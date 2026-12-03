@@ -26671,9 +26671,11 @@
         "redesign on points I will name"
       ],
       "default": "approve as shown",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T593 at close.",
+      "chosen": "approve as shown",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer. With one correction the owner accepted with the recommendation: the row beside a decision's summary carries \"Context\" and \"Ask the assistant\" and no \"Answer\", since P5-N051's criterion 2 shows the answer buttons only after the context. Recorded on P5-N050's note.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D435, D436, D437, D438, D440, D441, D443, D445, D446 - approve all as recommended.",
       "standing": false,
       "source": null
     },
