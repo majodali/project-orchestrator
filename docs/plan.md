@@ -24,6 +24,7 @@ Gated nodes:
 
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [verifying]
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [verifying]
+- View that updates itself and leads with what matters (P2-N028) [verifying]
 
 ## In flight
 
@@ -37,7 +38,6 @@ Gated nodes:
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
 - Methodology-tools' own sessions on the task loop (P2-N006) [planned] — T666
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
-- Verification of View that updates itself and leads with what matters (P2-N172) [specified] — T662
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 - A busy hour that stays inside GitHub's limit (P2-N179) [majodali/project-orchestrator-service] [executing] — T664
 
@@ -61,7 +61,6 @@ Gated nodes:
 - Orchestration service (P2-N001) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
-- View that updates itself and leads with what matters (P2-N028) [verifying]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 - A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service] [verifying]
 
@@ -101,6 +100,7 @@ Gated nodes:
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The version marker the browser polls (P2-N177) [majodali/project-orchestrator-service] [specified] — T659: Failed. PR #129 cannot be merged: conflicts with main in src/stateTools.ts, src/view/routes.ts, test/support/view.ts. Criterion 6's record claims a flat 120 requests an hour however many tabs; the safety poll is per-tab in appScript, so it scales with tabs (D265 names the service's own poll). test/viewSource.test.ts narrows V6/V17 unnamed by the plan. Criteria 7, 8 met.
 - Verification of The bare endpoint path retired (P2-N178) [majodali/project-orchestrator-service] [specified] — T661: Criterion 4 not met: at #128's head 3976b6f this repository's own .mcp.json still names the bare /mcp path, so the deploy would 404 its own sessions; point it at /mcp/majodali/project-orchestrator. Criteria 1, 3, 5 await the owner's merge of #128 and project-orchestrator#186 and the deploy. Criteria 2, C-a, C-b, C-c met; six checks green.
+- Verification of View that updates itself and leads with what matters (P2-N172) [specified] — T662: Against P2-N028's outcome as recorded, clauses 2 and 3 are not met: the four lists were removed (P5-N019) and no duration or criteria text is built. The rework is documentary only, per D455 and D456: amend the outcome to D455's three clauses, and amend docs/plans/view-that-leads-and-updates.md to what stands. Build nothing.
 - The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [verifying] — T665: C5, C8 confirmed fixed (T639): 973 tests pass; PR #123 head (dd1fb79) green on Build, Lint, Format, Test, SAM validate --lint, Browser checks. C12 still open: needs a live preview_read call against a check node with an open verify task in fixture repo majodali/orchestrator-preview, outside this session's scope. D466 assigns that to an attached assistant session; not yet done.
 
 ## Paused by a hold or a park above
@@ -823,7 +823,7 @@ Documents: [plan](plans/orchestration-service.md).
     The view opens with what needs the owner, what is ready, what is running and what just finished, each decision answerable in its row, and every action button says what its click changes.
     after P2-N032
     Note: Slice B of docs/plans/view-that-leads-and-updates.md: sections 1 and 2, criteria 7 to 11. Writes to majodali/project-orchestrator-service (RU-016); the owner merges there by hand and a merge deploys. May run beside P2-N037; both edit src/view/html.ts and test/viewPages.test.ts, in different places. Links no plan document because it edits none here.
-  - check: **Verification of View that updates itself and leads with what matters** (P2-N172, specified)
+  - check: **Verification of View that updates itself and leads with what matters** (P2-N172, specified, blocked: T662: Against P2-N028's outcome as recorded, clauses 2 and 3 are not met: the four lists were removed (P5-N019) and no duration or criteria text is built. The rework is documentary only, per D455 and D456: amend the outcome to D455's three clauses, and amend docs/plans/view-that-leads-and-updates.md to what stands. Build nothing.)
     P2-N028 is verified against its outcome.
     [plan](plans/view-that-leads-and-updates.md)
 - **Rework cost measured against the reviews it replaces** (P2-N029, done 2026-11-23)

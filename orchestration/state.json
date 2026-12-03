@@ -5515,7 +5515,10 @@
       "parent": "P2-N028",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T662: Against P2-N028's outcome as recorded, clauses 2 and 3 are not met: the four lists were removed (P5-N019) and no duration or criteria text is built. The rework is documentary only, per D455 and D456: amend the outcome to D455's three clauses, and amend docs/plans/view-that-leads-and-updates.md to what stands. Build nothing."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -21458,7 +21461,7 @@
       "id": "T662",
       "node": "P2-N172",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Msbjgw25enPZ37ehaz",
@@ -21467,11 +21470,11 @@
         "out": null
       },
       "opened": "2026-12-03T21:07:12Z",
-      "closed": null,
+      "closed": "2026-12-03T21:21:07Z",
       "base": "ec5efa049f6f853ed5f1833b12f35cde5d8bd9cb",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N028 against its outcome, as amended by D455, and confirm D456's amendment of docs/plans/view-that-leads-and-updates.md.",
+      "summary": "Against P2-N028's outcome as recorded, clauses 2 and 3 are not met: the four lists were removed (P5-N019) and no duration or criteria text is built. The rework is documentary only, per D455 and D456: amend the outcome to D455's three clauses, and amend docs/plans/view-that-leads-and-updates.md to what stands. Build nothing.",
       "notes": null,
       "taken": "service"
     },
