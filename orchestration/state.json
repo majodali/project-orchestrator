@@ -18513,6 +18513,27 @@
       "summary": "Resolve criterion 4's line bound per D420 (raise to 209) and confirm PR #164's other work still holds; finish the pilot node's execute step.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T571",
+      "node": "P2-N057",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsVkXfJ4DaxMwR6VpB",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T09:51:26Z",
+      "closed": null,
+      "base": "95571f36268777cee91a022c70a5b84ce0784f4c",
+      "ref": null,
+      "pr": null,
+      "summary": "Resume the view-over-several-projects work on PR #114 now that D422 (bare /view is the index, not a redirect) is ratified; finish any remaining criteria and close.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
