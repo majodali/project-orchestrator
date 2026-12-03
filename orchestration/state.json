@@ -18266,7 +18266,7 @@
       "id": "T559",
       "node": "P6-N001",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqmZUotBaMMMvfQ8JQ",
@@ -18275,11 +18275,11 @@
         "out": null
       },
       "opened": "2026-12-03T08:04:01Z",
-      "closed": null,
+      "closed": "2026-12-03T08:18:19Z",
       "base": "7919628adb95021b04a8af0e759c14c248ed0abc",
-      "ref": null,
-      "pr": null,
-      "summary": "Break down P6-N001 into the ten children the specification names as field values, in the owner's ratified order, plus the migration node D405 places after C8, each entered at the stage its criteria support.",
+      "ref": "683348fb70942f8a2ef9cb83adcef9dee01aa07c",
+      "pr": "majodali/project-orchestrator#160",
+      "summary": "Twelve children entered: the specification's ten, plus the tool points (P6-N007), which P6-N001's note's custom-tools settlement puts in the core and its table omits, and Allegro's migration (P6-N013) per D405. Pull request 160 records the slot map and adds four vocabulary rows (D411; custom tool, tool point).",
       "notes": null,
       "taken": "service"
     },
@@ -24494,6 +24494,22 @@
       "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer. \"Gate\": a condition of the owner's that must hold before Allegro adopts the orchestrator. \"End report\": the four-part report that closes a run.",
       "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
       "ownerWords": "2 all as recommended",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D412",
+      "node": "P6-N001",
+      "question": "P6-N001's twenty criteria cover the fence, the acceptance check and the ten settlements, but not the tool points, which its note settled after the plan step wrote them; the list is at its cap of twenty and only a plan step may change it. How do the tool points reach P6-N001's own verification?",
+      "options": [
+        "P6-N007's own criteria and its check node carry them, and P6-N001's twenty stand unchanged",
+        "reopen P6-N001's plan step to replace one of the twenty with a criterion for the tool points",
+        "let P6-N001 carry a twenty-first criterion, as a declared deviation from the at-most-twenty bound"
+      ],
+      "default": "P6-N007's own criteria and its check node carry them, and P6-N001's twenty stand unchanged",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T559 at close.",
       "standing": false,
       "source": null
     }

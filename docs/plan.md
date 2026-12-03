@@ -8,6 +8,10 @@ its stage and its outcome. The state file holds the rest.
 
 ## Waiting on the owner
 
+Open decisions:
+
+- D412 on Adoption by Allegro (P6-N001): P6-N001's twenty criteria cover the fence, the acceptance check and the ten settlements, but not the tool points, which its note settled after the plan step wrote them; the list is at its cap of twenty and only a plan step may change it. How do the tool points reach P6-N001's own verification? Default: P6-N007's own criteria and its check node carry them, and P6-N001's twenty stand unchanged
+
 Gated nodes:
 
 - The triager's first 24 hours measured (P5-N047): start needs the owner's approval
@@ -30,7 +34,6 @@ None.
 
 ## In flight
 
-- Adoption by Allegro (P6-N001) [broken-down] — T559
 - This project promoted to C2 (P6-N003) [identified] — T560
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [identified] — T561
 - Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [identified] — T562
@@ -38,6 +41,7 @@ None.
 
 ## In progress, children carry the work
 
+- Adoption by Allegro (P6-N001) [broken-down]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
@@ -134,7 +138,7 @@ Documents: [plan](plans/orchestrator-v1.md).
 
 ### Adoption by Allegro (P6-N001)
 
-Stage: broken-down, in flight.
+Stage: broken-down, in progress, its children carry the work.
 
 Allegro's work runs on the orchestrator: the three gates are passed, the service holds every capability the owner's requirements name, and one budgeted run in majodali/allegro has ended with its four-part report.
 

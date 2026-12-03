@@ -163,7 +163,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 
 ## Upcoming
 
-- [ ] **Adoption by Allegro** (P6-N001) — When: not dated. Status: broken-down, in flight. Pointer: [plan](plans/p6-n001-adoption-by-allegro.md), [spec](specs/p6-n001-adoption-by-allegro.md).
+- [ ] **Adoption by Allegro** (P6-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p6-n001-adoption-by-allegro.md), [spec](specs/p6-n001-adoption-by-allegro.md).
 - [ ] **The pilot's real tasks recorded** (P6-N002) — When: after P4-N047, P2-N058, P2-N006. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **This project promoted to C2** (P6-N003) — When: not dated. Status: identified, in flight. Pointer: `orchestration/state.json`.
 - [ ] **Allegro's plan state in its own repository** (P6-N004) — When: after P6-N002, P6-N003. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
