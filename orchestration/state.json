@@ -25244,9 +25244,11 @@
         "Treat the pilot as not yet enlisted until P2-N006 lands, and say so where the page or P2-N059 relies on it"
       ],
       "default": "No page change: P2-N058's criteria name only .mcp.json and the two calls, both met, and P2-N006 already owns the hooks under RU-017. I record this as a finding and change nothing.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T575 at close.",
+      "chosen": "No page change: P2-N006 carries the hooks, and the pilot is enlisted in the sense P2-N058 needed",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer: the page is at its line bound and the gap closes when P2-N006 lands.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Both confirmed",
       "standing": false,
       "source": null
     },
