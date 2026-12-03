@@ -38,11 +38,11 @@ Gated nodes:
 - This project promoted to C2 (P6-N003) [planned]
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [planned]
 - Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [planned]
-- The pilot on this deployment (P2-N058) [specified]
 
 ## In flight
 
 - The view over several projects (P2-N057) [majodali/project-orchestrator-service] [executing] — T564
+- The pilot on this deployment (P2-N058) [executing] — T565
 
 ## In progress, children carry the work
 
@@ -615,7 +615,7 @@ Documents: [plan](plans/orchestration-service.md).
     The view's first page indexes the deployment's projects with their counts, each project's tree, node, task and form pages serve it under its own path, and the old paths redirect.
     after P2-N054
     Note: Child 4 of P2-N026. Criteria: docs/specs/p2-n026-several-projects.md, "The children", child 4, and this note. It builds design 4 of docs/plans/p2-n026-several-projects.md. Writes to majodali/project-orchestrator-service (standing scope, RU-016), where the owner merges and a merge deploys, so it starts on approval. After P2-N054, and after nothing else: the plan makes this child wait for P2-N037, which is already done, so that dependency and the risk naming it are both spent (the specification's finding F6). Criteria. (1) /view indexes the deployment's projects, one row each with its offered, in-flight and waiting-on-the-owner counts and a link to its tree. (2) /view/<owner>/<repo> and its node, task and form paths serve each project, and acceptsPost's two regexes (src/view/routes.ts:130-131) match at the new depth. (3) The old /view, /view/node/:id and /view/task/:id redirect to the first project's paths. (4) One view cookie covers every project, with no change to how it is issued: it is already sent with Path=/view (src/view/viewAuth.ts:105) and isViewPath already matches every path under /view/ (src/view/routes.ts:141). (5) A decision answered or a hold lifted in one project's view commits to that project's repository alone, with its journal line there. (6) The owner merges the pull request and that merge deploys. The specification's C-a, C-b and C-c bind this child as well as its own list. PREVIEW_REPO in src/view/fixtureReader.ts is a project literal in preview and test wiring, not the request path (finding F1): criterion C-a is met by naming it and the reason it stays, or by parameterising it.
-  - **The pilot on this deployment** (P2-N058, specified)
+  - **The pilot on this deployment** (P2-N058, executing)
     majodali/methodology-tools reaches this deployment on its own project path, a session there confirms it by service_identity and reads that repository's own plan, and the enlistment page says so.
     after P2-N054
     Note: Child 5 of P2-N026. Criteria: docs/specs/p2-n026-several-projects.md, "The children", child 5, and this note. It carries the owner's D140, answer A: the pilot joins this deployment as its second project instead of taking its own instance, which makes P4-N046 unnecessary as written and re-points P4-N047 at a project path here. Writes to majodali/methodology-tools, which carries its state file already (P4-N045, done) and is not new to the project, and to docs/process/how-we-work.md in majodali/project-orchestrator: two pull requests under one task, neither waiting on the other. Starts on approval, because it writes to another repository. After P2-N054. Criteria. (1) .mcp.json in majodali/methodology-tools names /mcp/majodali/methodology-tools, with the bearer header and the 30000 timeout unchanged and no token in the file. (2) A session started in that repository calls service_identity and it answers majodali/methodology-tools. (3) plan_read there answers that repository's own orchestration/state.json. (4) docs/process/how-we-work.md, "Enlisting a repository", says a project's .mcp.json names its own project path, and the file stays at or below 200 lines. Criterion 4's ceiling is already reached: how-we-work.md stands at exactly 200 lines (the specification's finding F8), so the sentence replaces a line there rather than being added to one. This node does not carry adoption of the task loop by methodology-tools' own sessions, which is P2-N006 (RU-017). The specification's C-a, C-b and C-c bind this child as well as its own list, insofar as they reach it.
