@@ -239,4 +239,4 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The service's reading of a preview through preview_read** (P2-N127) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in flight. Pointer: [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md).
 - [ ] **The reviewer's page and the process pages on a reading** (P2-N128) — When: after P2-N127. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md).
 - [ ] **A write that commits never answers an error** (P2-N171) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
-- [ ] **The role pages on resending a write with its key** (P2-N175) — When: after P2-N171. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
+- [ ] **The role pages on resending a write and on a task's showcase** (P2-N175) — When: after P2-N171. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.

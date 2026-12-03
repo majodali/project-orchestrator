@@ -232,4 +232,4 @@ Dependencies are in the state file, not in sibling order.
   - P2-N165 [done] The rule GitHub names when the service's merge is blocked
   - P2-N166 [done] The two process pages rewrapped inside their bounds
   - P2-N171 [verifying] A write that commits never answers an error
-  - P2-N175 [specified] The role pages on resending a write with its key
+  - P2-N175 [specified] The role pages on resending a write and on a task's showcase
