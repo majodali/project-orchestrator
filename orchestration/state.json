@@ -20561,6 +20561,27 @@
       "summary": "Verify P2-N127, the service's reading of a preview through preview_read, against its criteria and outcome.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T637",
+      "node": "P4-N078",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrfBn3rRUe5hdUufAF",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:55:35Z",
+      "closed": null,
+      "base": "863f38f30018bbd6a0450dd5fbbe258452501755",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P4-N027 (Pilot enlistment of methodology-tools) against its outcome and criteria, reading any work in another repository read-only. Report the verdict at task_close.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
