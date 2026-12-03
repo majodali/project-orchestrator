@@ -32,7 +32,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [specified]
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [planned]
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying]
 
@@ -40,6 +39,7 @@ Gated nodes:
 
 - This project promoted to C2 (P6-N003) [executing] — T569
 - A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [executing] — T610
+- The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [specified] — T617
 - This repository's pin moved past the parked decision (P6-N025) [executing] — T615
 - Node titles that read as the plan (P5-N049) [executing] — T616
 - A node's showcase, opened from the node panel (P5-N056) [majodali/project-orchestrator-service] [executing] — T611
