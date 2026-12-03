@@ -6197,10 +6197,7 @@
       "parent": "P2-N166",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T556: Criterion 1 not met: both pages wrap to 79, not the ~72 the files use (86/168 and 136/245 prose lines at 73-79). Criterion 2's room came from width, not words: the text rewrapped at 72 is 214 lines (bound 209) and ~305 (bound 300). Criteria 3-5 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -18245,7 +18242,7 @@
       "id": "T558",
       "node": "P2-N166",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Murp7PpV4UUgKJH5ie",
@@ -18254,11 +18251,11 @@
         "out": null
       },
       "opened": "2026-12-03T08:03:14Z",
-      "closed": null,
+      "closed": "2026-12-03T08:25:24Z",
       "base": "8225dbf086ea75ee8af3375f9324ff6559205bc5",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix the rewrap of how-we-work.md and task-loop.md so both wrap at the files' own ~72-char width and still meet the 209/300 line bounds, cutting words as needed on PR #158.",
+      "ref": "13d6a9a775f4827fb20740bca78120fd8becbd36",
+      "pr": "majodali/project-orchestrator#158",
+      "summary": "Rewrapped both pages at their own ~72-char width and cut words to meet the 209/300 line bounds (how-we-work.md: 1738→1684 words, 209 lines; task-loop.md: 2698→2480 words, 300 lines). All checks pass; no fact lost, D407's word bound already covers criterion 3.",
       "notes": null,
       "taken": "service"
     },
