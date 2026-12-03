@@ -32,7 +32,6 @@ Gated nodes:
 - Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools] [specified]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [specified]
 - A preview a verification can rely on for its own pull request (P2-N121) [planned]
-- A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
@@ -49,6 +48,7 @@ Gated nodes:
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [executing] — T690
+- A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service] [verifying] — T692
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 
 ## In progress, children carry the work
