@@ -1946,10 +1946,7 @@
       "parent": "P5-N052",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T635: Failed. PR majodali/project-orchestrator-service#120 (head ca5d503) no longer merges: conflicts in src/model/schema.ts, src/stateTools.ts, src/view/html.ts against main e7712e2 (#119, #117 landed after its base); rebase needed. Criterion 2's \"by which kind of session\" unmet: the panel shows the raw session identifier, no kind. Criteria 1, 3-6 met; all checks pass."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -20674,7 +20671,7 @@
       "id": "T638",
       "node": "P5-N052",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrvGeJoQJhQTz1dc64",
@@ -20683,11 +20680,11 @@
         "out": null
       },
       "opened": "2026-12-03T19:56:33Z",
-      "closed": null,
+      "closed": "2026-12-03T20:13:18Z",
       "base": "e2b63ca57408054008287446bde972bb3fee3030",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework P5-N052: rebase PR #120 onto main and fix criterion 2 (panel should show session kind, not raw session identifier)",
+      "ref": "8d78ca2bc6dfc28e1003e91b3f82a42e85a73bc7",
+      "pr": "majodali/project-orchestrator-service#120",
+      "summary": "Rebased PR #120 onto main past #119/#117 (merge, not rebase, to avoid a force-push): resolved conflicts in schema.ts, stateTools.ts, html.ts. Fixed criterion 2: the panel names the session's kind (owner, or a Claude session, linked) instead of its raw identifier (sessionKindLine, parts.ts). Updated two forced test expectations; build/lint/format/tests/browser checks all pass on the PR.",
       "notes": null,
       "taken": "service"
     },
