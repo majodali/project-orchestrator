@@ -36,6 +36,7 @@ Gated nodes:
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T619
 - A node's showcase, opened from the node panel (P5-N056) [majodali/project-orchestrator-service] [executing] — T611
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [executing] — T612
+- Verification of The role pages on a decision's summary and a task's showcase (P5-N059) [specified] — T621
 - methodology-tools' Binding block at the pinned methodology version (P4-N059) [identified] — T620
 - A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service] [executing] — T613
 
@@ -357,6 +358,8 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 - **The role pages on a decision's summary and a task's showcase** (P5-N058, verifying)
   A session raising a decision writes its short summary, and a session closing a task with something to show names its showcase, because its role page says so.
   Note: Added at the owner's instruction, 2026-12-03 (D443, raised by the implementer of P5-N051, whose criterion 6 is in this repository and outside a service session's reach; answered as the attached assistant recommended, a small node here). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository. Criteria. 1. The planner's, implementer's and reviewer's pages under .claude/agents/ each say, in one sentence where they speak of raising a decision, that decision_open carries a summary of at most 200 characters: a plain sentence of what is asked, readable without the node's note. 2. Once the showcase node ("A node's showcase, opened from the node panel") has merged, the same pages say in one sentence when a task names a showcase; if it has not merged when this node is worked, that sentence is left out and named at close. 3. The plugin's copies are regenerated with `node plugin/scripts/sync_agents.ts`. docs/process/how-we-work.md and docs/process/task-loop.md stay inside their line and word bounds. 4. `npm run check`, `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is touched.
+  - check: **Verification of The role pages on a decision's summary and a task's showcase** (P5-N059, specified)
+    P5-N058 is verified against its outcome.
 
 ### Project comprehension and continuous implementation (P3-N001)
 
