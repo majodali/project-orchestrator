@@ -24,7 +24,6 @@ Gated nodes:
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 - The fixture restored by every preview deploy (P2-N196) [majodali/project-orchestrator-service] [specified]
-- A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service] [verifying]
 - The deploy role's permissions for the plan state bucket (P2-N188) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -42,6 +41,7 @@ Gated nodes:
 - The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [executing] — T713
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing] — T717
 - Verification of The reviewer's page and the process pages on a reading (P2-N199) [specified] — T721
+- A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service] [verifying] — T722
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 
 ## In progress, children carry the work

@@ -23358,6 +23358,27 @@
       "summary": "Verify P2-N128, the reviewer's page and the process pages on a reading, against its criteria and outcome.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T722",
+      "node": "P2-N171",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtWcAHPZ2z3bxX2LTW",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T23:33:41Z",
+      "closed": null,
+      "base": "411730f4b9ea29e4063f857b91e7adb3a853b005",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of P2-N171: merge main into t613-p2-n171-deferred-checks and resolve the src/stateTools.ts conflict blocking PR #124 from merging, changing nothing else.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
