@@ -24675,9 +24675,11 @@
         "the owner raises the task loop's line bound"
       ],
       "default": "a new page, docs/process/runs.md, holding the three mechanisms and linked from the task loop and how we work, the two fields staying in the state model",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T562 at close.",
+      "chosen": "a new page, docs/process/runs.md, holding the three mechanisms and linked from the task loop and how we work, the two fields staying in the state model",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 all as recommended",
       "standing": false,
       "source": null
     },
