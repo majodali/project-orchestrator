@@ -3119,7 +3119,10 @@
       "parent": "P4-N027",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "parked decision(s) D457, D458 open on P4-N027"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -20569,7 +20572,7 @@
       "id": "T637",
       "node": "P4-N078",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrfBn3rRUe5hdUufAF",
@@ -20578,11 +20581,11 @@
         "out": null
       },
       "opened": "2026-12-03T19:55:35Z",
-      "closed": null,
+      "closed": "2026-12-03T20:02:00Z",
       "base": "863f38f30018bbd6a0450dd5fbbe258452501755",
       "ref": null,
       "pr": null,
-      "summary": "Verify P4-N027 (Pilot enlistment of methodology-tools) against its outcome and criteria, reading any work in another repository read-only. Report the verdict at task_close.",
+      "summary": "Verified P4-N027 against its outcome. methodology-tools is enlisted: .mcp.json names /mcp/majodali/methodology-tools, and the App committed 25a4853 and 3a6c276 there with journal lines. Its state file is plan-state import's output from 21 Backlog rows; plan-state check: 0 violations. Two parked asks: the plan document still carries removed P4-N046, and the service pin is stale.",
       "notes": null,
       "taken": "service"
     },
@@ -27574,6 +27577,38 @@
       "rationale": "Asked by T631 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D457",
+      "node": "P4-N027",
+      "question": "docs/plans/pilot-enlistment-methodology-tools.md still carries removed node P4-N046 as \"child 3\" with its full criteria list (section 3), names it in the chain that forces the order, ties owner action O2 (widening the deploy role's policy) to its merge, and says .mcp.json's endpoint does not exist until child 3 — all struck by D140 (2026-11-22), which removed P4-N046. It also twice calls D424 open, though D424 closed 2026-12-03. Correct the document, or leave it as the historical record?",
+      "options": [
+        "leave the document as it stands: the state file is the progress truth (RU-021) and no work remains in it",
+        "a planning task corrects it under a new node: strike section 3, child 3 in the forcing order and O2, and update the two D424 mentions"
+      ],
+      "default": "leave the document as it stands; the reviewer changes nothing and the contradiction is recorded in this decision",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T637 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D458",
+      "node": "P4-N027",
+      "question": "methodology-tools pins project-orchestrator-service at 24639d8, older than the service that now writes its state file. Measured over methodology-tools at 3a6c276: plan-state check from that pin reports 0 violations and 1 warning (\"invariant 1 orchestration/state.json is not in the canonical format\"), while this repository's pin 659edbce reports 0 and 0; render --write from the old pin strips repository and nextStep from all 21 nodes. Move the pin forward?",
+      "options": [
+        "no change now: the pin moves when P2-N006 adopts the loop in methodology-tools, and the service is that file's only writer",
+        "a node now to move methodology-tools' pin to a current service commit and re-run its check and render"
+      ],
+      "default": "no change now; the pin moves with P2-N006, and this decision records the measurement",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T637 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "highWater": {
