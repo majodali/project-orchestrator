@@ -217,7 +217,7 @@ Dependencies are in the state file, not in sibling order.
   - P2-N095 [done] Runbook's preview section brought level with the runs
   - P2-N115 [done] Format check in the service repository's pull-request checks
   - P2-N116 [broken-down] What a reviewer needs from the preview, answered by the service — plan: plans/p2-n116-preview-read-by-service.md · spec: specs/p2-n116-preview-read-by-service.md
-    - P2-N127 [executing] The service's reading of a preview through preview_read — plan: plans/p2-n116-preview-read-by-service.md · spec: specs/p2-n116-preview-read-by-service.md
+    - P2-N127 [verifying] The service's reading of a preview through preview_read — plan: plans/p2-n116-preview-read-by-service.md · spec: specs/p2-n116-preview-read-by-service.md
     - P2-N128 [specified] The reviewer's page and the process pages on a reading — plan: plans/p2-n116-preview-read-by-service.md · spec: specs/p2-n116-preview-read-by-service.md
   - P2-N129 [done] Replacement of a closed decision
   - P2-N146 [done] A superseded pull request left out of a node's merge
