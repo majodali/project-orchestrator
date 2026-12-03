@@ -2106,10 +2106,7 @@
       "parent": "P5-N067",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T689: All three C5 criteria met at 8d3425d3; searchCheck.ts (20 checks) and all 17 browser checks pass, six CI checks green. The close was refused: #136 now conflicts with main in src/view/treePage.ts's docstring, after #134 (P5-N064, C2) merged during this verification. Rework: merge main, resolve that docstring, re-run the browser checks."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -23013,7 +23010,7 @@
       "id": "T704",
       "node": "P5-N067",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuuKRnSmfzcZxAYMmj",
@@ -23022,11 +23019,11 @@
         "out": null
       },
       "opened": "2026-12-03T22:57:27Z",
-      "closed": null,
+      "closed": "2026-12-03T23:46:22Z",
       "base": "bb53ba1b7c060f82c5de019d846487c29fac9180",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: resolve main-merge conflict in treePage.ts docstring on PR #136 and re-run browser checks for C5 search.",
+      "ref": "5c426991bda9f3af44226d8c4cd401e56f428cf8",
+      "pr": "majodali/project-orchestrator-service#136",
+      "summary": "Merged main into #136, resolving the treePage.ts docstring conflict by combining both sides' descriptions (C2's gutterMark now built, C5's search box replacing the fold-preset links). Build, tests, lint, format and all 6 CI checks (including browser checks) pass on 5c42699.",
       "notes": null,
       "taken": "service"
     },
