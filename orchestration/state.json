@@ -3757,7 +3757,7 @@
         "P2-N054"
       ],
       "hold": null,
-      "start": "approve",
+      "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": null,

@@ -27,7 +27,6 @@ Gated nodes:
 - methodology-tools' Binding block at the pinned methodology version (P4-N059): start needs the owner's approval
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service]: start needs the owner's approval
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service]: start needs the owner's approval
-- The pilot on this deployment (P2-N058): start needs the owner's approval
 - Session, duration and criteria on pages (P2-N039) [majodali/project-orchestrator-service]: start needs the owner's approval
 - Feedback in place and the node panel (P2-N040) [majodali/project-orchestrator-service]: start needs the owner's approval
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
@@ -40,6 +39,7 @@ Gated nodes:
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [planned]
 - Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [planned]
 - The view over several projects (P2-N057) [majodali/project-orchestrator-service] [specified]
+- The pilot on this deployment (P2-N058) [specified]
 
 ## In flight
 
