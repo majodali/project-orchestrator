@@ -23949,9 +23949,11 @@
         "keep the state in majodali/allegro behind path-filtered checks"
       ],
       "default": "majodali/allegro-plan",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T553 at close.",
+      "chosen": "majodali/allegro-plan",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended the default. Creating the repository and installing the service's App on it remain the owner's actions.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "I agree with your recommendations on the decisions in ask 1.",
       "standing": false,
       "source": null
     },
