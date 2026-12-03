@@ -57,6 +57,7 @@ Gated nodes:
 
 - The pilot's real tasks recorded (P6-N002) [identified] — after The pilot's first task through its own instance (P4-N047), The pilot on this deployment (P2-N058), Pilot on methodology-tools: sessions on the task loop (P2-N006)
 - Allegro's plan state in its own repository (P6-N004) [identified] — after The pilot's real tasks recorded (P6-N002), This project promoted to C2 (P6-N003)
+- The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service] [identified] — after The fence on a node (P6-N005) [majodali/project-orchestrator-service]
 - The view's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
@@ -147,6 +148,10 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
 - **The fence on a node** (P6-N005, identified) [majodali/project-orchestrator-service]
   A node carries a fence, written when it is specified, and an execute close is refused when its pull request touches a file outside the fence or its base is not the default branch.
   Note: Slot C2 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of the fence ("A fence on each node, agreed"; "1 and 3 agreed"). Implements the fence, and the base refusal of the plan's section "What the settlements did not cover": never a rebase or a forced push, and no task cut from a task not yet merged, both carried by refusing an execute close whose pull request's base is not the project's default branch, naming the base. Changes docs/process/state-model.md and docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository (the specification, Notes on the fields). Waits for no sibling: it is the first of the three things the core holds. Criteria are written at this node's own plan step. Entered by the break down step, T559.
+- **The acceptance check on a node** (P6-N006, identified) [majodali/project-orchestrator-service]
+  A node names its acceptance check as paths plus a command; the service refuses paths inside the node's own fence, an execute close that touches one, and a verify close that carries no output.
+  after P6-N005
+  Note: Slot C3 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of the acceptance check, the orchestrator's word for Allegro's oracle. The owner's note there: an acceptance check may be any command that shows a metric moving the right way, a ratchet included, not only a test suite, and that flexibility is wanted. Waits for P6-N005, the fence: the acceptance check is defined against it. Changes docs/process/state-model.md and docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository (the specification, Notes on the fields). Criteria are written at this node's own plan step. Entered by the break down step, T559.
 
 ### The view and the owner's experience (P5-N001)
 

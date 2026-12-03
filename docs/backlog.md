@@ -168,6 +168,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **This project promoted to C2** (P6-N003) — When: not dated. Status: identified, in flight. Pointer: `orchestration/state.json`.
 - [ ] **Allegro's plan state in its own repository** (P6-N004) — When: after P6-N002, P6-N003. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **The fence on a node** (P6-N005) [majodali/project-orchestrator-service] — When: not dated. Status: identified, ready, starts automatically. Pointer: `orchestration/state.json`.
+- [ ] **The acceptance check on a node** (P6-N006) [majodali/project-orchestrator-service] — When: after P6-N005. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **The view and the owner's experience** (P5-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **Analysis of the view's layout, comprehensibility and workflows** (P5-N003) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p5-n003-view-faults.md), [spec](specs/p5-n003-view-target-form.md).
 - [ ] **The view's reads served without a read of GitHub** (P5-N022) [majodali/project-orchestrator-service] — When: after P2-N025. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
