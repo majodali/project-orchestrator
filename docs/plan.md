@@ -32,7 +32,6 @@ Gated nodes:
 
 - A parent row that shows its children's progress (P5-N065) [majodali/project-orchestrator-service] [specified]
 - Search that reaches any node in two actions (P5-N067) [majodali/project-orchestrator-service] [verifying]
-- The owner's queue in the empty panel (P5-N068) [majodali/project-orchestrator-service] [verifying]
 - A node panel that leads with what needs you (P5-N069) [majodali/project-orchestrator-service] [specified]
 - Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools] [specified]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [specified]
@@ -44,6 +43,7 @@ Gated nodes:
 - A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [executing] — T610
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
+- The owner's queue in the empty panel (P5-N068) [majodali/project-orchestrator-service] [verifying] — T694
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T686
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
