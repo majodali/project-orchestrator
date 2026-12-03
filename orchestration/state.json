@@ -28739,9 +28739,9 @@
     "P5": 18
   },
   "highlights": {
-    "text": "3 December. The state store is under way: its tables and import are being built (P2-N134, P2-N135), and the mirror and cutover follow by themselves. Production now serves the fixture project. Two fixes for busy days are in hand: a write that commits never answers an error (P2-N171, in verification) and a write that waits its turn when main moves (P2-N176, started). Allegro: the adoption line is broken down; three decisions wait on the owner (D463, D464, D466).",
-    "at": "2026-12-03T20:27:42Z",
+    "text": "3 December, 21:20 UTC. The service stopped for about half an hour from 20:35: its GitHub App used up the hourly allowance of calls after 211 commits in an hour. It answers again. P2-N179 will cut the calls each write makes and warn before the limit; P2-N176 will carry a write through when main moves; P2-N171 (in verification) stops a committed write answering an error. The state store is being built (P2-N134, P2-N135). No decision waits on the owner.",
+    "at": "2026-12-03T21:16:10Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "7666935977a4650d974820e26b40f1ea6ff663d7"
+    "sha": "23e03e0c12b3d5dd5e4aa38898e496d9b7a1bdf5"
   }
 }
