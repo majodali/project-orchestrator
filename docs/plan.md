@@ -17,6 +17,8 @@ Open decisions:
 - D452 on What a run measures (P6-N011) [majodali/project-orchestrator-service]: The set of finding kinds a verify close may draw from, which the project's settings fix (the owner settled that the project fixes the set; the set itself is a rule). Default: the six: criterion-unmet, defect, test-gap, process, documentation, cost
 - D453 on What a run measures (P6-N011) [majodali/project-orchestrator-service]: How a reverted pull request is counted, since nothing in the service reverts a merge and no read of GitHub tells it one happened. Default: the owner marks it in the view, the figure labelled their mark
 - D454 on A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service]: Criterion 4: the planner's and implementer's pages (in majodali/project-orchestrator) should name the new rule this node adds — once a write carries idempotencyKey (P2-N171), a session whose answer was lost may resend with the same key, rather than stopping with its work half done or risking a duplicate by retrying with none. This repository's own scope is majodali/project-orchestrator-service, so that documentation change needs its own node in the coordinating repository. Default: add a node in majodali/project-orchestrator to update .claude/agents/planner.md and .claude/agents/implementer.md with this rule
+- D455 on Verification of View that updates itself and leads with what matters (P2-N172): P2-N028's outcome has three clauses. Clause 1, a plan change shown within a minute without a reload, is met (POLL_MS 3000 plus VERSION_CACHE_MS 2000 in the service's src/view/appScript.ts and src/view/routes.ts). Clause 2's four lists ahead of the tree were deliberately removed at P5-N019 (done 2026-12-01, X2 of docs/specs/p5-n003-view-target-form.md), the four statuses now showing on the nodes themselves; the information is surfaced, the form the outcome names is not. Clause 3 is part met: the session shows on the node and task pages, the criteria show only as a link to the criteria document, and a task duration is rendered nowhere in src/view. D205 moved the duration and the criteria to P5-N050's V4 and V5, which is specified and not started, and the node that carried clause 3, P2-N039, was removed on 2026-12-03. How should P2-N028 be disposed? Default: Amend the outcome to what is built - a plan change shown within a minute without a reload, the four statuses on the nodes, and the task's session on the pages - and accept P2-N028; the duration and the criteria in their own place stay with P5-N050 (V4, V5)
+- D456 on Verification of View that updates itself and leads with what matters (P2-N172): docs/plans/view-that-leads-and-updates.md, which both P2-N028 and this check node link, still names children P2-N039 to P2-N042, all removed on 2026-12-03, and criteria 5 and 12 to 20 that no node now carries. Should it be amended to what stands, or archived with a status line naming P5-N050 as its replacement (how we work, Documents)? Default: Amend it under the task that carries the answer to the first ask
 
 Gated nodes:
 
@@ -41,7 +43,6 @@ Gated nodes:
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T619
 - A node's showcase, opened from the node panel (P5-N056) [majodali/project-orchestrator-service] [executing] — T611
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
-- Verification of View that updates itself and leads with what matters (P2-N172) [specified] — T631
 - The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [executing] — T626
 
 ## In progress, children carry the work
@@ -764,9 +765,6 @@ Documents: [plan](plans/orchestration-service.md).
     The view opens with what needs the owner, what is ready, what is running and what just finished, each decision answerable in its row, and every action button says what its click changes.
     after P2-N032
     Note: Slice B of docs/plans/view-that-leads-and-updates.md: sections 1 and 2, criteria 7 to 11. Writes to majodali/project-orchestrator-service (RU-016); the owner merges there by hand and a merge deploys. May run beside P2-N037; both edit src/view/html.ts and test/viewPages.test.ts, in different places. Links no plan document because it edits none here.
-  - check: **Verification of View that updates itself and leads with what matters** (P2-N172, specified)
-    P2-N028 is verified against its outcome.
-    [plan](plans/view-that-leads-and-updates.md)
 - **Rework cost measured against the reviews it replaces** (P2-N029, done 2026-11-23)
   The cost of each rework is set against the verifications and owner reviews it replaced, from the tasks' measured costs, so the owner sees whether longer runs of work without review pay.
   [plan](plans/p2-n029-rework-cost.md)
