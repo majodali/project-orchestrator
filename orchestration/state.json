@@ -2110,10 +2110,7 @@
       "parent": "P5-N051",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T660: Criteria 1-7 met at head 3f7406c, all six checks green. Fails on mergeability only: since T619 closed, #120 and #127 merged, and #118 now conflicts with main 5f41437 in src/view/nodePanel.ts, src/view/routes.ts, template.yaml, test/viewDeployWiring.test.ts. Rework: merge origin/main again, keeping both sides of each hunk."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -21645,7 +21642,7 @@
       "id": "T663",
       "node": "P5-N051",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mt8dp8RuwkYczjjiC8",
@@ -21654,11 +21651,11 @@
         "out": null
       },
       "opened": "2026-12-03T21:10:12Z",
-      "closed": null,
+      "closed": "2026-12-03T21:52:17Z",
       "base": "92b9a0c0bb2bbe2dcf7b3aeca74b07a56084db44",
-      "ref": null,
-      "pr": null,
-      "summary": null,
+      "ref": "1737cc501448985467122f0ab263f1e92022f942",
+      "pr": "majodali/project-orchestrator-service#118",
+      "summary": "Rework: merged origin/main into t594-p5-n051-decision-context. Resolved conflicts in nodePanel.ts (composed P5-N051's decision context/discuss with P5-N056's showcase), routes.ts, template.yaml and viewDeployWiring.test.ts (combined route regexes). Fixed viewNodePanel.test.ts's li-boundary extraction, broken by the merged structure's nested pull-request li. Build, 1011 tests, lint, format and all CI checks green; PR #118 clean, mergeable.",
       "notes": null,
       "taken": "service"
     },
