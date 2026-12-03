@@ -20844,12 +20844,15 @@
       "step": "execute",
       "status": "blocked",
       "role": "implementer",
-      "model": null,
+      "model": "claude-sonnet-5",
       "session": "session_015Vm2MrNtkAKVyHcnzXhvCw",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 246,
+        "out": 72068,
+        "cacheRead": 20723235,
+        "cacheWrite": 201997
       },
+      "costSource": "transcript",
       "opened": "2026-12-03T20:01:05Z",
       "closed": "2026-12-03T20:21:54Z",
       "base": "47eb5aff25acaa125965d28f84d98d73318ce572",
