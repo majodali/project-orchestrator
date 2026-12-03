@@ -1180,10 +1180,7 @@
       "parent": "P5-N044",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T538: Criterion 16 unmet: how-we-work.md, task-loop.md, the role pages and vocabulary.md say nothing of watch, mailbox, triager or the WA- prefix. Criterion 17's coordinating half unmet: package.json still pins 1d71f5f. how-we-work.md is 213 lines, over D358's 209. PR #110 itself passes: criteria 12, 13, 14 and 15's first measurement met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
