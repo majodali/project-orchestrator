@@ -23818,9 +23818,11 @@
         "Raise a node to rewrap both pages at the files' own wrap and re-fit the line bounds, with P2-N058's 200-line bound"
       ],
       "default": "It stands: D199 answered the same question on the same two files, and no criterion names a wrap width, so the verdict does not turn on it.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T551 at close.",
+      "chosen": "Raise a node to rewrap both pages at the files' own wrap and re-fit the line bounds, with P2-N058's 200-line bound",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer. The node is added the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All as recommended",
       "standing": false,
       "source": null
     }
