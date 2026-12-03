@@ -43,7 +43,6 @@ Gated nodes:
 - A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [executing] — T610
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
-- Verification of The progress and velocity strip (P5-N074) [majodali/project-orchestrator-service] [specified] — T695
 - Verification of The owner's queue in the empty panel (P5-N073) [majodali/project-orchestrator-service] [specified] — T697
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T686
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
@@ -64,7 +63,6 @@ Gated nodes:
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Watches for the attached assistant and a triager for general events (P5-N033) [broken-down]
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [broken-down]
-- The progress and velocity strip (P5-N066) [majodali/project-orchestrator-service] [verifying]
 - The owner's queue in the empty panel (P5-N068) [majodali/project-orchestrator-service] [verifying]
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
@@ -394,13 +392,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Every node with descendants carries on its own row a segmented bar of those descendants by status, in the six statuses' fixed order, folded or open.
     after P5-N063, P5-N064 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
     Note: Child C3 of P5-N050, the answer to the owner's words that a parent's row should convey progress toward the parent's outcome. Criteria: the three items under C3 in docs/specs/p5-n050-view-redesign.md, The children; the shape is that document's section The children's bar. The bar counts a node's descendants, not its children, because a parent whose one child is itself the parent of thirty says nothing; countBelow in src/view/treePage.ts already sums a subtree. It renders folded or open, so a folded parent still answers the question; its accessible name is the counts in words; no descendants, no bar. Waits for P5-N063 (the one-line row it sits in) and P5-N064 (it uses the six colours in their fixed order). Work in majodali/project-orchestrator-service, src/view/; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031). It rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy).
-  - **The progress and velocity strip** (P5-N066, verifying) [majodali/project-orchestrator-service]
+  - **The progress and velocity strip** (P5-N066, done 2026-12-03) [majodali/project-orchestrator-service]
     The first screen carries the project's done count against its total and by plan line, the nodes and tasks finished lately, and a chart of nodes done per day over the last 14 days.
     after P5-N063 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
     Note: Child C4 of P5-N050, band 2's left and middle. Criteria: the three items under C4 in docs/specs/p5-n050-view-redesign.md, The children. Every figure is computed from the state the view already holds, by that document's table Where each figure comes from, and adds none of the six calls the target form names (docs/specs/p5-n003-view-target-form.md). Nodes done before the service recorded dates carry no done date: the velocity figures count only nodes with one, and the strip says so. C4.2 is a measurement criterion, met by the figures being shown and correct whichever way they fall (RU-019). Band 2's right-hand two lines are P5-N052's highlights panel, not this child's: a given that has not merged leaves its place empty (D439). Waits for P5-N063, which builds the three bands this strip sits in. Work in majodali/project-orchestrator-service, src/view/; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031). It rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy).
-    - check: **Verification of The progress and velocity strip** (P5-N074, specified) [majodali/project-orchestrator-service]
-      P5-N066 is verified against its outcome.
-      [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
   - **Search that reaches any node in two actions** (P5-N067, verifying) [majodali/project-orchestrator-service]
     A search box filters the tree as the owner types, over title, identifier and outcome, and clicking a match selects that node, unfolds its path and opens its panel: two actions to any node.
     after P5-N063 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md) · 1 open decision
