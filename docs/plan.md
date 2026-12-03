@@ -30,7 +30,6 @@ Gated nodes:
 
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying]
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [specified]
-- Pilot on methodology-tools: sessions on the task loop (P2-N006) [identified]
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -43,6 +42,7 @@ Gated nodes:
 - A node's showcase, opened from the node panel (P5-N056) [majodali/project-orchestrator-service] [executing] — T611
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T633
 - Verification of Re-plan, prune and hand back (P4-N079) [specified] — T642
+- Pilot on methodology-tools: sessions on the task loop (P2-N006) [identified] — T643
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [executing] — T641
 - The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [verifying] — T639
