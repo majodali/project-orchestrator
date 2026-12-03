@@ -24646,9 +24646,11 @@
         "hand-write docs/decisions.md as a third register"
       ],
       "default": "declare a deviation citing K-004: the state file is the register, docs/plan.md's rendering is its reading, the status is the decision's own fields, and the node's plan document is the design note",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T560 at close.",
+      "chosen": "declare a deviation citing K-004: the state file is the register, docs/plan.md's rendering is its reading, the status is the decision's own fields, and the node's plan document is the design note — the shape K-003 and RU-021 already take",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 all as recommended",
       "standing": false,
       "source": null
     },
