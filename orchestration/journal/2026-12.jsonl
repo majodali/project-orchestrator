@@ -1200,3 +1200,4 @@
 {"ts":"2026-12-03T21:06:32Z","event":"fired","node":"P2-N172","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MqHvap6gtsGqWgmmoq"}
 {"ts":"2026-12-03T21:06:32Z","event":"fired-session","node":"P2-N172","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","sessionId":"cse_015Vm2Msbjgw25enPZ37ehaz","sessionUrl":"https://claude.ai/code/cse_015Vm2Msbjgw25enPZ37ehaz"}
 {"ts":"2026-12-03T21:06:32Z","event":"fired","node":"P2-N173","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MqHvap6gtsGqWgmmoq"}
+{"ts":"2026-12-03T21:07:12Z","event":"state-written","task":"T662","node":"P2-N172","stage":null,"role":null,"model":null,"session":"session_015Vm2Msbjgw25enPZ37ehaz","ref":"ec5efa049f6f853ed5f1833b12f35cde5d8bd9cb","note":"task_open T662 on P2-N172, verify: Verify P2-N028 against its outcome, as amended by D455, and confirm D456's amendment of docs/plans/view-that-leads-and-updates.md."}
