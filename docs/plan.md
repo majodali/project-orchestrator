@@ -23,7 +23,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Methodology-tools' own sessions on the task loop (P2-N006) [planned]
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [verifying]
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [verifying]
 
@@ -37,6 +36,7 @@ Gated nodes:
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T663
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
+- Methodology-tools' own sessions on the task loop (P2-N006) [planned] — T666
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - Verification of View that updates itself and leads with what matters (P2-N172) [specified] — T662
 - The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [verifying] — T665
