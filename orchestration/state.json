@@ -5267,7 +5267,10 @@
       "parent": "P2-N026",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "parked decision(s) D491 open on P2-N026"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -23425,7 +23428,7 @@
       "id": "T723",
       "node": "P2-N200",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtXge5JmcvvPKaLwp5",
@@ -23434,11 +23437,11 @@
         "out": null
       },
       "opened": "2026-12-03T23:34:05Z",
-      "closed": null,
+      "closed": "2026-12-03T23:41:30Z",
       "base": "7d1631d5fa9836279d120ba9e0373dff372f2a49",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N026, Several projects and repositories in one instance, against its outcome and its specification's criteria, from its pull requests at head and the state as it is. Report, fix nothing.",
+      "summary": "P2-N026 verified against its outcome: one deployment serves both projects on their own project paths and state files, every offered step resolves to a repository, and task_next/task_open filter and refuse by it — confirmed live and in the service code at 2f0782e0. All 20 criteria met; seven children and their checks done.",
       "notes": null,
       "taken": "service"
     },
@@ -31102,6 +31105,22 @@
       "rationale": "Asked by T724 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D491",
+      "node": "P2-N026",
+      "question": "npm run check here warns state.json is not canonical: the pinned plan-state (659edbce) predates the deployed service (f7fe2da) and strips its newer task fields. Should a node move the pin?",
+      "options": [
+        "A: no new node — the next node that moves the pin clears it",
+        "B: add a node that moves this repository's pin and leaves npm run check warning-free"
+      ],
+      "default": "A: no new node. plan-state check reports 0 violations, so this is a warning and not a validity failure; it clears at the next pin move. I am recording it as a finding and taking no action.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T723 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "highWater": {
