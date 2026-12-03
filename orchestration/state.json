@@ -20133,6 +20133,27 @@
       "summary": "Verify P5-N058, the role pages on a decision's summary and a task's showcase, against its outcome and criteria. Read-only: change no file, merge nothing.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T622",
+      "node": "P5-N060",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrPgNzAif9tBXf7FSm",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:27:08Z",
+      "closed": null,
+      "base": "95ad487ac620ec575b398a6c266c5b419a899d97",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N049 \"Node titles that read as the plan\" against its outcome and criteria: check each criterion itself against the pull requests at their heads, their checks and branches, and close with the verdict.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
