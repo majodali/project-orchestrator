@@ -18635,6 +18635,27 @@
       "summary": "Added methodology-tools' .claude/settings.json: enableAllProjectMcpServers only (hooks deferred to P2-N006/RU-017). Verified with a session started in methodology-tools: service_identity answers majodali/methodology-tools; plan_read answers its own orchestration/state.json. Criteria 1 and 4 already stood (PR164, T570). methodology-tools#25 now carries a task.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T575",
+      "node": "P2-N169",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqY2u3LCZPD23ef62a",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T10:10:31Z",
+      "closed": null,
+      "base": "b3a9e03e87dabe67829a1fd6cda2d900b5d673eb",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N058, The pilot on this deployment, against its outcome and criteria: re-check the criteria T572 found unmet and confirm the rest at the pull requests' heads.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
