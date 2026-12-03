@@ -774,7 +774,7 @@
       "kind": "work",
       "title": "What a run measures",
       "outcome": "A run's end report carries the owner's attention in three figures, the pull request and review counts, findings by kind, and usage by pull request and by role, each traced to its source.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -782,10 +782,10 @@
       ],
       "hold": null,
       "start": "auto",
-      "nextStep": "execute",
+      "nextStep": "break down",
       "docs": {
         "plan": "docs/plans/p6-n011-what-a-run-measures.md",
-        "spec": null
+        "spec": "docs/specs/p6-n011-what-a-run-measures.md"
       },
       "done": null,
       "note": "Slot C7 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of what is measured, 1 to 4 (\"3 all agreed. For 3a we can also add a manual estimate for user attention in minutes.\").\n\nFour measures: the owner's attention in three figures for each run — the owner's actions counted by kind (decisions, approvals, merges), the time the view was in focus, and the owner's own estimate in minutes entered by hand, the first two labelled as estimates; pull requests opened, merged, held and reverted, review rounds and rework from the state and the journal, with findings by kind carried on a verify close from a set the project fixes; usage for each pull request and each role summed from the tokens and model the cost hook records for each task (P4-N010), sessions that open no task counted by number only; and a model for each role in no file of the repository, set on the owner's scheduled tasks and recorded on the cost line, this project's role pages under .claude/agents/ naming models while Allegro's copies omit them. Waits for P6-N010, which defines the run the report closes. Changes docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559."
@@ -20524,7 +20524,7 @@
       "id": "T632",
       "node": "P6-N011",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrxsuHiwmkby1rcknY",
@@ -20533,11 +20533,11 @@
         "out": null
       },
       "opened": "2026-12-03T19:49:59Z",
-      "closed": null,
+      "closed": "2026-12-03T20:11:20Z",
       "base": "76b71a5e97ef293aed5b3379659dd07a637424b6",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify P6-N011: fix the shapes of the four measures, the three journal lines and the settings section against the service as it stands, and set the criteria of both children and of the node.",
+      "ref": "0046f7d3043a2383593785ddac9953413a25ae38",
+      "pr": "majodali/project-orchestrator#183",
+      "summary": "The specification of P6-N011, read against the service at e7712e2: ten findings, nine moving the plan's criteria, the shapes of the three journal lines, the kind on state-written, findings on a verify close, the measure settings and the figures' answer budget, with thirteen criteria for child A and five for child B.",
       "notes": null,
       "taken": "service"
     },
