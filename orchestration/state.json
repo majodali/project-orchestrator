@@ -4780,7 +4780,7 @@
       "kind": "work",
       "title": "The held state written and mirrored beside the record",
       "outcome": "Under the mirror setting the service writes every accepted version to its own store, takes the version by compare-and-set, and a worker commits it to the record in order with retries, beside today's git write.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -22949,6 +22949,27 @@
       "ref": null,
       "pr": null,
       "summary": "Break down the preview reservation into children, each with a title, outcome and criteria in the plan document, following the specification's 17 criteria.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T713",
+      "node": "P2-N190",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mt3P3oHjdk97omckuF",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T23:17:13Z",
+      "closed": null,
+      "base": "41006fb67d0d6d4c0b96e8c33b5701dcb938cb9f",
+      "ref": null,
+      "pr": null,
+      "summary": "Build the held-state store (S3+DynamoDB) and its SQS mirror worker under HELD_STATE=mirror: checkState-first write, compare-and-set version, mirror commits via commitFiles with backoff/DLQ.",
       "notes": null,
       "taken": "service"
     }
