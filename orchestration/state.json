@@ -23499,9 +23499,11 @@
         "Merge #146 in the view or by hand, against CLAUDE.md's rule that no pull request a task carries is merged by hand, and let a new verify task close P2-N159"
       ],
       "default": "Hold P2-N159 until P2-N163 is done and deployed, then re-fire verify: the refusal will then name its cause",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T542 at close.",
+      "chosen": "Hold P2-N159 until P2-N163 is done and deployed, then re-fire verify: the refusal will then name its cause",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended the default. Its condition is met: P2-N163 is done and merged. The session read majodali/project-orchestrator#146 twice five seconds apart: \"unknown\", then mergeable and \"clean\"; GitHub computes the merge state after it is first asked.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 and 2 as recommended; lift it; 4 all agreed",
       "standing": false,
       "source": null
     },
