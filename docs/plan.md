@@ -26,10 +26,11 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The triager that sorts the general events (P5-N044) [verifying]
+None.
 
 ## In flight
 
+- The triager that sorts the general events (P5-N044) [verifying] — T550
 - Verification of The guard on the service's files widened to the monthly journal (P2-N159) [specified] — T549
 
 ## In progress, children carry the work

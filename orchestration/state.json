@@ -17731,6 +17731,27 @@
       "summary": "Re-verify P2-N141 against its criteria after D398: the owner was to merge #146 by hand once and re-fire verify. Judge each criterion at the pull request's head and close with the verdict.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T550",
+      "node": "P5-N044",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MraPZNuPEjaoTdWFFY",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T00:28:08Z",
+      "closed": null,
+      "base": "6eab1a610341690432d74178379ece127ec42b88",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: land criterion 16 (how-we-work.md, task-loop.md, role pages, vocabulary.md on watch/triager/WA-/mailbox/wake comment) and criterion 17's coordinating half (service pin bump) in this repository.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
