@@ -43,6 +43,7 @@ Gated nodes:
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
+- Verification of The version marker the browser polls (P2-N177) [majodali/project-orchestrator-service] [specified] — T685
 - A preview a verification can rely on for its own pull request (P2-N121) [identified] — T677
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 
@@ -733,6 +734,9 @@ Documents: [plan](plans/orchestration-service.md).
     An open page learns the plan changed from a stored version marker, with no GitHub request and no Lambda invocation while the plan does not change, and a hand change in GitHub still reaches it within a stated bound.
     [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
     Note: Part C3 of P2-N025, and the service side of P5-N003's step X5, which waits on it and not the reverse. Criteria 6, 7 and 8 of docs/plans/p2-n025-service-state-store.md; docs/specs/p2-n025-held-state.md, "C3 — the view off GitHub". One marker object per project, version/&lt;owner&gt;/&lt;repo&gt;.json carrying {version, sha, writtenAt, serviceSha, unexpected}, written by the service in the same act as a write and read by the browser in place of GET /view/version. It reaches the browser by a presigned GET URL handed to the page in its HTML at load, polled directly by src/view/appScript.ts and refreshed by one call to /view/version on a 403 (D263): no second API type, no public object, no Lambda per poll, and it serves a private project as well as a public one. S3 is strongly read-after-write consistent for overwrites, so with POLL_MS at 3,000 ms criterion 7's five seconds holds. Until C5 it adds the safety poll (D265 ratified the term): one 60-second poll of the default branch's head, two GitHub requests each, 120 an hour however many tabs are open, so a change made in GitHub by hand still reaches an open page. C5 removes it. It creates the bucket C4 shares, which is spending, so owner action O-N025-1 applies and the node starts on approval (D204, D243). Next after C1 and C2 (D245). Criteria 6 to 8 are measurements, met by their recorded numbers whichever way they fall (RU-019), measured as requests per hour of one open tab before and after by the method of docs/specs/p5-n003-view-target-form.md: today 1,200 polls and some 2,400 requests an hour, the cache capping the GitHub side at 1,800, against the 5,000 limit.
+    - check: **Verification of The version marker the browser polls** (P2-N177, specified) [majodali/project-orchestrator-service]
+      P2-N135 is verified against its outcome.
+      [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
   - **The signed webhook route for pushes** (P2-N136, specified) [majodali/project-orchestrator-service]
     A push to the default branch reaches the service's own signed route, a wrongly signed delivery is refused, an unexpected commit shows in the view as an alert when its push arrives, and the safety poll is removed.
     after P2-N135 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
