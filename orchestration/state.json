@@ -1716,7 +1716,10 @@
       "parent": "P5-N048",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "parked decision(s) D444 open on P5-N048"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -19650,7 +19653,7 @@
       "id": "T604",
       "node": "P5-N054",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuYbViERJQgvtdsQZR",
@@ -19659,11 +19662,11 @@
         "out": null
       },
       "opened": "2026-12-03T17:59:48Z",
-      "closed": null,
+      "closed": "2026-12-03T18:16:32Z",
       "base": "45434f5ab46de5bd9bf83d57f40c8af32b2ace53",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N048, a project select at the top of the view, against its outcome and criteria: read its tasks' pull requests at head, check each criterion and the pull request's checks, and record the verdict at close.",
+      "summary": "Verified P5-N048 at PR #117 head 337f23d in a read-only clone: all five criteria met. The select renders on tree, node, task, error and not-found pages, with one project or two; /view/go redirects 302 and refuses 400/404 unread; the index is unchanged (D422); build, tests (885), lint, format and the browser check pass locally and in CI.",
       "notes": null,
       "taken": "service"
     },
@@ -26418,6 +26421,23 @@
       "rationale": "Asked by T594 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D444",
+      "node": "P5-N048",
+      "question": "src/view/preview/projectSelectCheck.ts hangs instead of exiting when Chromium cannot launch: the launch throws before its try block, so server.close() never runs and the open server holds the event loop (observed: the launch error printed, then no exit until a 120s timeout killed it). Its own header promises it exits non-zero, and RU-013 says a tool preflights and exits non-zero naming what was required and what was found. Fix it, and where?",
+      "options": [
+        "Fold the fix into the next node that touches the browser checks, no node of its own",
+        "Add a node for it now",
+        "Leave it: the path only runs where the browser is missing, which CI is not"
+      ],
+      "default": "Fold the fix into the next node that touches the browser checks, no node of its own",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T604 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "highWater": {
