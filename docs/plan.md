@@ -35,17 +35,16 @@ Gated nodes:
 
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [specified]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [identified]
+- The parked decision, the budget and the run in the service (P6-N014) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
 - This project promoted to C2 (P6-N003) [executing] — T569
-- Verification of The parked decision, the budget and the run in the service (P6-N016) [majodali/project-orchestrator-service] [specified] — T584
 
 ## In progress, children carry the work
 
 - Adoption by Allegro (P6-N001) [broken-down]
 - Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [broken-down]
-- The parked decision, the budget and the run in the service (P6-N014) [majodali/project-orchestrator-service] [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
@@ -88,6 +87,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of The parked decision, the budget and the run in the service (P6-N016) [majodali/project-orchestrator-service] [specified] — T584: Criterion 7 not met: the stop lasts one check round. Once run-ended is written, activeRun answers undefined, so stoppedUnder is empty and descendants fire again unanswered, starting run 2 (criterion 11's raise clause). Criterion 10's run-ended with startedAt null is unreachable. Criterion 12's answer-budget size is not recorded. Checks pass.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -187,7 +187,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     The service carries the decision's parked field, a node's budget, the run's journal lines, its wake and run_read, with every refusal and the one decision its specification fixes.
     [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md)
     Note: Child A of P6-N010, from its plan (docs/plans/p6-n010-parked-decisions-and-runs.md, The children) and its specification (docs/specs/p6-n010-parked-decisions-and-runs.md, Entered by the break down step). Entered specified by the break down step, T581, so it offers execute and needs no planning step of its own. Its criteria are the specification's twelve, "Criteria of child A — the service", which supersede the plan's nine where findings F2, F4, F5, F6 and F7 move them; the shapes of parked, budget, the three journal lines, the one decision, the journal window and run_read are in the specification's "The shapes", read against majodali/project-orchestrator-service at e4dc309. Writes majodali/project-orchestrator-service, in the project's permanently approved scope (RU-016). No dependency: independent of P6-N005 to P6-N009, touching neither the fence, the acceptance check, the tool points, the merge rule nor the review rules (RU-018). P6-N015, child B, waits on this node because it describes what this node enforces.
-    - check: **Verification of The parked decision, the budget and the run in the service** (P6-N016, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The parked decision, the budget and the run in the service** (P6-N016, specified, blocked: T584: Criterion 7 not met: the stop lasts one check round. Once run-ended is written, activeRun answers undefined, so stoppedUnder is empty and descendants fire again unanswered, starting run 2 (criterion 11's raise clause). Criterion 10's run-ended with startedAt null is unreachable. Criterion 12's answer-budget size is not recorded. Checks pass.) [majodali/project-orchestrator-service]
       P6-N014 is verified against its outcome.
       [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md)
   - **The parked decision, the budget and the run in the process pages** (P6-N015, specified)
