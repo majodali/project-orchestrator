@@ -19719,7 +19719,7 @@
       "id": "T607",
       "node": "P6-N023",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtmTNDBD2mtiruyCRd",
@@ -19728,11 +19728,11 @@
         "out": null
       },
       "opened": "2026-12-03T18:19:21Z",
-      "closed": null,
+      "closed": "2026-12-03T18:28:55Z",
       "base": "e36d958e85fd8f45af0dcd55402b79582914fa5b",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N010 \"Parked decisions, the budget and the run\" against its criteria and outcome, in majodali/project-orchestrator-service, and close with the verdict.",
+      "summary": "Criteria 1, 2 and 4 met on majodali/project-orchestrator-service#121 at b7e5d5f: 887 tests pass, plan-state check reports 0 violations at 5c225c2, scope clean. Criterion 3's first clause is not met: no node of the live plan carries a budget, so run_read answers no run. Three asks.",
       "notes": null,
       "taken": "service"
     }
@@ -26462,6 +26462,54 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D445",
+      "node": "P6-N023",
+      "question": "Criterion 3 of P6-N010 asks that run_read, read at the verification's commit, answer one run of this project's own state with its bounds and its parked decisions. No node of majodali/project-orchestrator carries a budget and the journal holds no run-started line, so run_read answers \"no run on P6-N010\" for a node and {\"runs\":[]} for a session. How is the clause satisfied?",
+      "options": [
+        "Read it as met: run_read is deployed (service commit c9e06b7) and answers this project's state correctly, there being no run; a real run's answer is covered by P6-N014's criterion 8, its tests and T586's probes. The next verification records that reading.",
+        "Rework P6-N010: under an open task set a budget on a named node of the live plan, let one fire start run 1, read it with run_read, then clear the budget.",
+        "The owner sets a budget in the view on a node they choose, and the verification runs again once run 1 exists."
+      ],
+      "default": "Read it as met: run_read is deployed (service commit c9e06b7) and answers this project's state correctly, there being no run; a real run's answer is covered by P6-N014's criterion 8, its tests and T586's probes. The next verification records that reading.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T607 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D446",
+      "node": "P6-N023",
+      "question": "This repository's package.json pins project-orchestrator-service at cdd03fa, which predates P6-N014's merge (c4a143f), so the pinned CLI does not know a decision's parked field: npm run check at 5c225c2 adds a fourth warning, \"orchestration/state.json is not in the canonical format\" (0 violations still), and npm run render --write strips parked: true from D436 and D444. Where is the pin bumped?",
+      "options": [
+        "A new node under P6-N001 that bumps the pin past c4a143f and re-renders.",
+        "Fold it into the next node that touches this repository's package.json.",
+        "Leave the pin, accept the warning, and run no npm run render until it is bumped."
+      ],
+      "default": "A new node under P6-N001 that bumps the pin past c4a143f and re-renders.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T607 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D447",
+      "node": "P6-N023",
+      "question": "In test/budgetRun.test.ts the runDoneEndCheck test asserts that ending a run because the node became done opens no decision, but it filters the state snapshot read before runDoneEndCheck ran, so that assertion cannot fail. Criterion 2 of P6-N010 does not ask for it. Fix it?",
+      "options": [
+        "Fix it in the next pull request that touches test/budgetRun.test.ts.",
+        "Add it to a follow-up node's criteria.",
+        "Leave it: the criterion does not ask for that assertion."
+      ],
+      "default": "Fix it in the next pull request that touches test/budgetRun.test.ts.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T607 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "highWater": {
