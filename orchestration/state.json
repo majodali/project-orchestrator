@@ -6007,7 +6007,7 @@
       "kind": "work",
       "title": "A preview a verification can rely on for its own pull request",
       "outcome": "A verification that needs the preview is answered by its own pull request's build for as long as it checks, whatever other verifications start meanwhile.",
-      "stage": "identified",
+      "stage": "planned",
       "parent": "P2-N063",
       "repository": null,
       "after": [],
@@ -6015,7 +6015,7 @@
       "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p2-n121-preview-reservation.md",
         "spec": null
       },
       "done": null,
@@ -21973,7 +21973,7 @@
       "id": "T677",
       "node": "P2-N121",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuiQM6LvYA1AzRw44U",
@@ -21982,13 +21982,19 @@
         "out": null
       },
       "opened": "2026-12-03T21:51:13Z",
-      "closed": null,
+      "closed": "2026-12-03T22:12:07Z",
       "base": "013d7dfe898db1eaf76ed375d40878bebf8d049c",
-      "ref": null,
-      "pr": null,
-      "summary": "Plan the preview a verification can rely on for its own pull request: settle whether the stack is per pull request, queued, or claimed; what PREVIEW_DEPLOYS and the claim's endpoint become; how the fixture is reset between exercises; and how it fits P2-N116.",
+      "ref": "4a68a67",
+      "pr": "majodali/project-orchestrator#194",
+      "summary": "Planned: a preview reservation, the one open task holding the stack, derived from a pair of journal lines; the dispatch moved out of the verify claim into preview_reserve, which re-dispatches and releases early; a stack per pull request refused on the deploy role's own names; the fixture restored by every deploy. Three children, 15 criteria, no owner action.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan",
+          "path": "docs/plans/p2-n121-preview-reservation.md"
+        }
+      ]
     },
     {
       "id": "T678",
@@ -29414,6 +29420,52 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T672 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D473",
+      "node": "P2-N121",
+      "question": "Where should the preview be deployed from? Today every verify claim dispatches a run to the one shared stack, so verifications overwrite each other.",
+      "options": [
+        "A: move the dispatch out of the verify claim into preview_reserve, which one verification holds until its task closes, superseding P2-N074's criterion 13",
+        "B: keep the automatic dispatch at task_open and skip it only while the stack is reserved",
+        "C: a stack per pull request, which needs the preview deploy role's CloudFormation scope widened by hand in the IAM console, runs into the 64-character name cut, and makes the endpoint something only the run knows"
+      ],
+      "default": "A: move the dispatch into preview_reserve. It fixes the overwrite and stops the service deploying for verifications that never needed a deployment; B leaves a docs-only verification holding the stack, and C is the owner's hand in the console plus a wider R19.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T677 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D474",
+      "node": "P2-N121",
+      "question": "May the production function ship project_reset, a tool that overwrites a project's state file from a document the caller supplies, refused unless that repository is named in RESETTABLE_PROJECTS (which production does not set)?",
+      "options": [
+        "A: accept it on that bound — configuration-gated, schema-checked, one commit, journalled",
+        "B: no: keep it out of the service and have the preview workflow mint an installation token from the preview App's key on the runner and write the fixture over GitHub's contents API"
+      ],
+      "default": "A: accept it on that bound. It reuses the App client the service already has, needs no key on a runner, and production's list is empty, so every call there is refused by name.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T677 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D475",
+      "node": "P2-N121",
+      "question": "Ratify or strike the three terms this plan introduces: a preview reservation (the one open task that holds a previewed repository's preview stack), the reserving task (the task that holds it), and a baseline (the state document a reset writes a fixture project back to).",
+      "options": [
+        "A: ratify all three in docs/vocabulary.md",
+        "B: ratify some and strike the rest, naming which"
+      ],
+      "default": "A: ratify all three. Each names a thing the criteria depend on.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T677 at close.",
       "standing": false,
       "source": null
     }
