@@ -24570,9 +24570,11 @@
         "let P6-N001 carry a twenty-first criterion, as a declared deviation from the at-most-twenty bound"
       ],
       "default": "P6-N007's own criteria and its check node carry them, and P6-N001's twenty stand unchanged",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T559 at close.",
+      "chosen": "P6-N007's own criteria and its check node carry them, and P6-N001's twenty stand unchanged",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 all as recommended",
       "standing": false,
       "source": null
     },
