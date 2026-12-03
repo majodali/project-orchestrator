@@ -200,12 +200,13 @@ the fixture at its reset state, D293's repair by hand not needed again.
 
 ## Verification criteria
 
-The children are the plan's, tagged here: **C1 — The reservation** (1 to 8,
-the thin slice that runs end to end) and **C2 — The fixture restored by every
-deploy** (9 to 13, independent of C1, RU-018) in
-majodali/project-orchestrator-service (RU-016), **C3 — The pages, and the
-demonstration** (14 to 17) here, after both. Each starts by itself (D204); the
-owner's actions are none.
+The children, added by T712: **C1 — P2-N194, the preview reservation and the
+tool that takes it** (1 to 8, the thin slice that runs end to end) and **C2 —
+P2-N196, the fixture restored by every preview deploy** (9 to 13, independent
+of C1, RU-018) in majodali/project-orchestrator-service (RU-016), **C3 —
+P2-N198, the reviewer's page and the process pages on the reservation** (14 to
+17) here, after both. Each is entered `specified`, its criteria being these,
+and starts by itself (D204); the owner's actions are none.
 
 1. (C1) The two lines carry the fields section 1 names, written in
    `mergeWatchOpenLine`'s form, and `ParsedJournal` carries both; a line
