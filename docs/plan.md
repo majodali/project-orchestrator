@@ -32,7 +32,6 @@ Gated nodes:
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T663
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
-- Methodology-tools' own sessions on the task loop (P2-N006) [broken-down] — T667
 - The vendoring generator widened to both hooks (P2-N180) [executing] — T669
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [verifying] — T670
@@ -57,6 +56,7 @@ Gated nodes:
 - Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [broken-down]
 - Rebuild: the orchestrator runs on a checked data model (P4-N001) [broken-down]
 - Orchestration service (P2-N001) [broken-down]
+- Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]

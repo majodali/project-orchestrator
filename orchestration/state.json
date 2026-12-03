@@ -21681,7 +21681,7 @@
       "id": "T667",
       "node": "P2-N006",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrorgU37gRzneRUg1r",
@@ -21690,13 +21690,23 @@
         "out": null
       },
       "opened": "2026-12-03T21:22:19Z",
-      "closed": null,
+      "closed": "2026-12-03T21:33:17Z",
       "base": "8170ae9efc9bc09c5c0671a9e4c3d91566378c0f",
-      "ref": null,
-      "pr": null,
-      "summary": "Break down P2-N006 into the children its specification carries: the vendoring generator widened, methodology-tools' instructions and pin, both hooks and the role pages, the service-owned guard, and one node taken end to end through the loop.",
+      "ref": "fd538fe5141c6ec067e5dbe59b02ab7aebc75491",
+      "pr": "majodali/project-orchestrator#191",
+      "summary": "Entered P2-N006's five children from its specification, each specified with its criteria list: P2-N180 the generator here, P2-N181 methodology-tools' instructions and pin, P2-N182 both hooks and the role pages, P2-N183 the service-owned guard, P2-N184 the run and the adoption record. Owner action O1, git write access there, is due before P2-N181. No asks.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The children, as entered, in P2-N006's plan",
+          "path": "docs/plans/p2-n006-pilot-adoption.md"
+        },
+        {
+          "title": "Each child's criteria list, with its node identifier",
+          "path": "docs/specs/p2-n006-pilot-adoption.md"
+        }
+      ]
     },
     {
       "id": "T668",
