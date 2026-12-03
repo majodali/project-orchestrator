@@ -27830,9 +27830,11 @@
         "Strike the clause: the accept and the owner's instruction are the only finishes, and the noticed hand merge is not relied on"
       ],
       "default": "The owner edits the prompt once P6-N027 has deployed merge_rule_check, and answers this decision then; this node's merge waits for it",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T617 at close.",
+      "chosen": "The owner edits the prompt once P6-N027 has deployed merge_rule_check, and answers this decision then; this node's merge waits for it",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended the default. The attached assistant tells the owner when the tool is deployed, with the sentence to add.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. All as recommended",
       "standing": false,
       "source": null,
       "parked": true
