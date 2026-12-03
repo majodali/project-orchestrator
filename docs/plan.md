@@ -43,7 +43,6 @@ Gated nodes:
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T698
 - The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [executing] — T713
-- A preview a verification can rely on for its own pull request (P2-N121) [broken-down] — T712
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing] — T717
 - The reviewer's page and the process pages on a reading (P2-N128) [executing] — T715
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
@@ -74,6 +73,7 @@ Gated nodes:
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [verifying]
+- A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 - A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service] [verifying]
 

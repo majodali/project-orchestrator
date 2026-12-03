@@ -23099,7 +23099,7 @@
       "id": "T712",
       "node": "P2-N121",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MseLxobhq4PeMRwd3Z",
@@ -23108,13 +23108,23 @@
         "out": null
       },
       "opened": "2026-12-03T23:16:33Z",
-      "closed": null,
+      "closed": "2026-12-03T23:26:01Z",
       "base": "9ea32322fe65b2761d81bbdc121200bc6b97c509",
-      "ref": null,
-      "pr": null,
-      "summary": "Break down the preview reservation into children, each with a title, outcome and criteria in the plan document, following the specification's 17 criteria.",
+      "ref": "4116955825786e34eefcb399dd151ba303457618",
+      "pr": "majodali/project-orchestrator#196",
+      "summary": "Broken down into three children, each specified on the documents' criteria: P2-N194, the reservation and preview_reserve (1 to 8); P2-N196, the fixture restored by every deploy (9 to 13), independent of it; P2-N198, the pages (14 to 17), after both. Both documents name them; the note drops the struck word baseline.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan, naming the three children",
+          "path": "docs/plans/p2-n121-preview-reservation.md"
+        },
+        {
+          "title": "The specification, whose criteria list is theirs",
+          "path": "docs/specs/p2-n121-preview-reservation.md"
+        }
+      ]
     },
     {
       "id": "T713",
