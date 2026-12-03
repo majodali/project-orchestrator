@@ -20,7 +20,6 @@ Gated nodes:
 
 - Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools] [specified]
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [verifying]
-- A preview a verification can rely on for its own pull request (P2-N121) [identified]
 
 ## In flight
 
@@ -35,6 +34,7 @@ Gated nodes:
 - The vendoring generator widened to both hooks (P2-N180) [verifying] — T676
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [verifying] — T675
+- A preview a verification can rely on for its own pull request (P2-N121) [identified] — T677
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 
 ## In progress, children carry the work
