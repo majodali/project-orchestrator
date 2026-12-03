@@ -67,6 +67,11 @@ A node offers no step while it is held or parked, waits for a dependency
 or for approval, has an open task or an open decision, or stands below a
 held node. A task open for over 24 hours is closed `stale`.
 
+A decision can be `parked` instead, stopping no step and blocking
+only its node's merge until closed; a node's `budget` stops the
+service's fire, not its open tasks, and opens one decision when
+reached. [The run](runs.md) has both.
+
 Every other write to the plan (`node_update`, `node_add`, `node_remove`,
 `decision_open`, `decision_close`) names its open task. The one
 exception: a change the owner dictated in conversation, passed as
@@ -87,12 +92,11 @@ Four role agents live in `.claude/agents/`, each a page to follow:
 - **Reviewer**: the `verify` step, checking every criterion itself and
   reporting; it never fixes.
 - **Orchestrator**: takes no task. The owner starts one session and
-  names the role; a script says which to start or message, and a watcher
-  wakes it on a new action or due check, returning it to the owner on a
-  failed check, a scope change, an owner decision, or a close with asks
-  — the fallback and only time-based nudge now the service fires an
-  offered step itself (P2-N046); nothing here replaces
-  `checkAfterMinutes`.
+  names the role; a script says which to start or message, and a
+  watcher wakes it on a new action or due check, returning it to the
+  owner on a failed check, a scope change, an owner decision, or a
+  close with asks — the fallback and only time-based nudge now the
+  service fires an offered step itself (P2-N046).
 
 A session may take any role; each agent names its model, but runs on
 whichever model started it. The orchestrator's script flags one on
@@ -102,23 +106,23 @@ plugin/scripts/sync_agents.ts`; `--check` flags a stale copy.
 
 ## Enlisting a repository
 
-A repository is enlisted when a session there can call the service: the
-service serves it (owner deploys one, installs the GitHub App, per its
-[runbook](https://github.com/majodali/project-orchestrator-service/blob/main/docs/runbook.md));
+A repository is enlisted when a session there can call the service:
+the service serves it (owner deploys one, installs the GitHub App,
+per its [runbook](https://github.com/majodali/project-orchestrator-service/blob/main/docs/runbook.md));
 `.mcp.json` at its root names its own project path, `/mcp/<owner>/<repo>`
 — type `http`, header `"Authorization": "Bearer ${MCP_AUTH_TOKEN}"`,
 `timeout` 30000, the token never committed, pasted or logged;
-`.claude/settings.json` sets `enableAllProjectMcpServers` true, registers
-`plugin/scripts/task_cost_hook.ts` after `task_close` and
+`.claude/settings.json` sets `enableAllProjectMcpServers` true,
+registers `plugin/scripts/task_cost_hook.ts` after `task_close` and
 `plugin/scripts/session_start.ts` at session start, carrying its own
-`orchestration/state.json`; and `MCP_AUTH_TOKEN` is set where the session
-starts.
+`orchestration/state.json`; and `MCP_AUTH_TOKEN` is set where the
+session starts.
 
-The state file first arrives by one pull request, written by `plan-state
-import` from the project's Backlog. To confirm an enlistment, call
-`service_identity`. If the service cannot be reached, stop and tell the
-person: there is no git-only fallback (D014); do not retry or edit the
-state file by hand.
+The state file first arrives by one pull request, written by
+`plan-state import` from the project's Backlog. To confirm an
+enlistment, call `service_identity`. If the service cannot be
+reached, stop and tell the person: there is no git-only fallback
+(D014); do not retry or edit the state file by hand.
 
 ## The three ways a task is taken
 
@@ -155,10 +159,8 @@ owner's own words as `ownerInstruction`.
   same check before every write.
 - `npm test`, `npm run lint` and `npm run format` cover the scripts; CI
   runs all four on every pull request and on `main`, failing one that
-  changes a file the service owns.
-- The TypeScript scripts need Node 22.18.0 or later (23.6.0 on 23.x),
-  checked by the tools run by hand, not the two hooks, which never fail
-  a session.
+  changes a file the service owns (the Node version CLAUDE.md states
+  is checked by the tools run by hand, not by either hook).
 
 ## The owner's decisions
 
@@ -166,9 +168,8 @@ A question for the owner is an open decision on a node, with options and
 a default; the node offers no step until answered.
 
 - **Decisions.** An attached assistant session recommends, widens the
-  options when none fit, takes the owner's answer and closes it with
-  their words via `decision_close`; it may not answer its own ask — the
-  view keeps this as fallback (D227): P5-N003's node panel.
+  options when none fit, and closes the owner's answer with
+  `decision_close`, never its own ask (D227 fallback; P5-N003's panel).
 - **Starts, holds and reviews.** Approving a start (D204), lifting a
   hold and accepting a review are each one action in the view; a
   standing decision is a precedent every task receives at `task_open`.
@@ -180,13 +181,12 @@ empty part is stated, never dropped.
 ## Watches and the triager
 
 A **watch** wakes the session that set it when a stated condition on a
-node comes true — a stage, a task, a decision, a pull request, or quiet.
-`watch_set` registers it against the caller's **mailbox**, a draft pull
-request the session subscribes to; the service wakes it with a comment
-carrying only the watch's identifier, read as a signal via `watch_list`,
-never the comment's text. The hourly **triager** closes a decision only
-when its kind is on `mayClose`; otherwise it leaves a reason or sets a
-watch for the assistant, and notifies the owner once a batch. [The task
+node comes true — a stage, a task, a decision, a pull request, or
+quiet — with a comment on the caller's **mailbox**, a draft pull
+request it subscribes to, carrying only the watch's identifier. The
+hourly **triager** closes a decision only when its kind is on
+`mayClose`; otherwise it leaves a reason or sets a watch for the
+assistant, and notifies the owner once a batch. [The task
 loop](task-loop.md#watches-the-mailbox-and-the-triager) has the detail.
 
 ## A failed check after a merge

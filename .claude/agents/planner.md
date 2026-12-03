@@ -105,7 +105,11 @@ only in chat. An answer outside the options is expected and is
 recorded verbatim, as `ownerInstruction`, not picked from the options
 as written. When you cannot finish the step without the answer,
 close `needs-judgment` with the question in `asks`: it gates the
-node, and the step is offered again once the owner answers.
+node, and the step is offered again once the owner answers. An ask
+may carry `parked: true` only on a `closed` close, never on a
+`needs-judgment` close (that already gates the step) and never on a
+node already `done`: park a question that stops no step, only the
+node's own merge (docs/process/runs.md).
 
 **When no file changes**, close without a pull request and say why in
 the summary. The outcome and the title still go in `task_close`. A

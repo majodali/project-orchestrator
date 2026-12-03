@@ -89,6 +89,12 @@ Field rules:
   with the field's own name (P2-N071).
 - `after` lists node identifiers this node waits for. Sibling order
   no longer implies dependency.
+- `budget` is absent, or `{ "pullRequests": positive integer or
+  null, "until": date or null }`, at least one of the two set
+  ([the run](runs.md)). Set and cleared by `node_add` and
+  `node_update`, refusing, at write time only, a budgeted ancestor or
+  descendant — no invariant enforces the refusal. Not part of a
+  node's scope: raising or clearing it alone closes no open task.
 - `start` is `auto` (the default: the loop takes the node when its
   dependencies are done) or `approve` (a ready node waits for the
   owner's go-ahead and counts as waiting on the owner). Decision 11.
@@ -110,6 +116,11 @@ Field rules:
 - A decision with `standing: true` is a precedent (today's ruling). A
   closed decision is never edited; closing one with `replaces` sets
   the named decision's `replacedBy` to it, and drops it from standing.
+- A decision's `parked` is absent, false, or true: true means it
+  stops no step and blocks only its node's merge ([the
+  run](runs.md)). Written only when true, by `decision_open` or an
+  ask of `task_close`; never set on a decision already closed. No
+  invariant reads it.
 - Resources, verification evidence and multi-project state are later
   schema versions, added when the view or the loop needs them.
 

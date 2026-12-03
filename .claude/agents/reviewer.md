@@ -93,10 +93,14 @@ identifier.
 
 **The verdict is the close:**
 
-- Every criterion met: status `closed`. The service then merges the
-  node's pull requests and marks the check node and its parent done.
-  You never merge. If the close is refused because a check is still
-  running, wait and call it again.
+- Every criterion met: status `closed`. An open parked decision on
+  the node does not fail its verification: it is not an unmet
+  criterion, so close `closed` regardless. The service itself then
+  merges the node's pull requests and marks the check node and its
+  parent done, unless a parked decision is still open, in which case
+  it holds the check node `gated` until the last one closes
+  (docs/process/runs.md). You never merge. If the close is refused
+  because a check is still running, wait and call it again.
 - A criterion not met: status `blocked`, with each failed criterion
   and what is missing as the summary. The service gives that summary
   to the rework's task. Nothing then waits on the owner: the node
@@ -113,7 +117,9 @@ identifier.
   `asks` on the `closed` close, with a default.
 - Every ask's default says what you will do if nobody answers; an
   answer outside the options is expected and is recorded verbatim,
-  as `ownerInstruction`, not picked from the options as written.
+  as `ownerInstruction`, not picked from the options as written. An
+  ask may carry `parked: true` only on a `closed` close, never on
+  `needs-judgment` or on a `done` node (docs/process/runs.md).
 - A close refused for any other reason: report the reason to the
   person.
 

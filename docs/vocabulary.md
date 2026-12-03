@@ -249,3 +249,13 @@ them is in P6-N001's note.
 | <a id="def-end-report"></a>end report | The four-part report that closes a [run](#def-run), written from the records when the budgeted node finishes or its budget is reached. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), Terms introduced; D411 |
 | <a id="def-custom-tool"></a>custom tool | A workflow in a project's own repository that the service starts at a [tool point](#def-tool-point) in a node's life and whose pass or fail it reads; the service holds no checkout and runs no project command itself. | P6-N001's note, the custom-tools settlement; the owner, 2026-12-03 |
 | <a id="def-tool-point"></a>tool point | One of the three points in a node's life at which the service starts a [custom tool](#def-custom-tool): before an execute task's close is accepted, at verification, and after the merge. | P6-N001's note, the custom-tools settlement; the owner, 2026-12-03 |
+
+## Ratified 2026-12-03, the budget
+
+Introduced by [the plan of P6-N010](plans/p6-n010-parked-decisions-and-runs.md),
+T562 on node P6-N010; ratified by the owner as **D419**, 2026-12-03,
+with the plan's wording.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-budget"></a>budget | The node field of a pull-request count, a date or both, which when reached stops the service firing anything under that node. | [the plan of P6-N010](plans/p6-n010-parked-decisions-and-runs.md), The budget; D419 |
