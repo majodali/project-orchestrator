@@ -24778,9 +24778,11 @@
         "Resolve D417 first and let its answer settle this node too"
       ],
       "default": "Raise the bound to 209: D407 already fixed this page's content at 209 lines/~1750 words after a deliberate rewrap (P2-N166), and cutting further now, in an unrelated enlistment task, risks re-opening that settlement without the care it got. D417 should be answered the same way.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T565 at close.",
+      "chosen": "Raise criterion 4's bound to 209 here and in docs/outcome-and-edge-form.md:171, matching D358/D407",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03: the same answer as D417, which asked the identical question and was closed earlier that day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. Same as D417",
       "standing": false,
       "source": null
     },
