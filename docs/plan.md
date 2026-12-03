@@ -34,6 +34,7 @@ Gated nodes:
 - Search that reaches any node in two actions (P5-N067) [majodali/project-orchestrator-service] [verifying]
 - A node panel that leads with what needs you (P5-N069) [majodali/project-orchestrator-service] [specified]
 - Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools] [specified]
+- The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [specified]
 - A preview a verification can rely on for its own pull request (P2-N121) [planned]
 
@@ -48,7 +49,6 @@ Gated nodes:
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
-- Verification of The signed webhook route for pushes (P2-N187) [majodali/project-orchestrator-service] [specified] — T696
 - Verification of The bare endpoint path retired (P2-N178) [majodali/project-orchestrator-service] [specified] — T693
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 
@@ -73,7 +73,6 @@ Gated nodes:
 - Orchestration service (P2-N001) [broken-down]
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
-- The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [verifying]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
@@ -109,6 +108,7 @@ Gated nodes:
 - Verification of An open decision in the node panel, with its context or a call to the assistant (P5-N055) [majodali/project-orchestrator-service] [specified] — T679: Criteria 1-7 met at head 1737cc5: build, 1011 tests, lint, format and the ten decisionContextCheck browser checks pass locally; all six CI checks green. Fails on mergeability only, third round: main f7fe2da (#132, #133) conflicts in src/view/treePage.ts, test/viewActions.test.ts, test/viewPages.test.ts. Rework: merge main, take main's dcount badge and its three count assertions, keep P5-N051 elsewhere.
 - Verification of Re-plan, prune and hand back (P4-N079) [specified] — T654: Four outcome clauses met (nodes re-planned, documents pruned, three proposals in one batch, pilot started; PRs 39, 44, 45 green, each on its own branch, rebuild.md only). Not met: M6's acceptance line still asks the orientation test for both repositories and the word count under 100,000. Rework: amend it per D460, strike the clause per D461.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
+- Verification of The signed webhook route for pushes (P2-N187) [majodali/project-orchestrator-service] [specified] — T696: Failed. 18a, 18b, 18d, 18e met; six CI checks green at 499c399. 18c not met: the safety poll is removed, but no requests-per-hour figure is restated anywhere, and the only in-tree statement, routes.ts's "120 an hour", is deleted. Restate it, counting the S3 marker read every /view/version answer now makes, cache hits included.
 - The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [verifying] — T665: C5, C8 confirmed fixed (T639): 973 tests pass; PR #123 head (dd1fb79) green on Build, Lint, Format, Test, SAM validate --lint, Browser checks. C12 still open: needs a live preview_read call against a check node with an open verify task in fixture repo majodali/orchestrator-preview, outside this session's scope. D466 assigns that to an attached assistant session; not yet done.
 
 ## Paused by a hold or a park above
@@ -744,7 +744,7 @@ Documents: [plan](plans/orchestration-service.md).
     A push to the default branch reaches the service's own signed route, a wrongly signed delivery is refused, an unexpected commit shows in the view as an alert when its push arrives, and the safety poll is removed.
     after P2-N135 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
     Note: Part C5 of P2-N025, placed after C3 and before C4 by D262, so the owner's alert mitigation arrives with the view's marker rather than after the held state. Criterion 18 of docs/plans/p2-n025-service-state-store.md, at depth as (a) to (e) in docs/specs/p2-n025-held-state.md, "C5 — GitHub's notifications". Route POST /github/webhook on the HTTP API, authenticated not by the bearer token but by X-Hub-Signature-256: HMAC-SHA256 over the raw body with the App's webhook secret, compared with timingSafeEqual. An unsigned delivery and one signed with the wrong secret are refused 401 with nothing read or written. The secret is a Secrets Manager secret named under agent/project-orchestrator, which the function's existing IAM statement covers. The owner's mitigation, their words in P2-N025's note, 2026-12-01: "An additional mitigation we could adopt against divergence is to listen for changes on Github, so unexpected commits are noted and alerted to the user before they become a conflict." So a push touching one of the five owned files whose head commit the service did not make is recorded as an unexpected commit (D265) and written into C3's marker, so an open page shows it as an alert on its next poll, before any write of the service's meets it. A push the service made raises no alert, proven over both payloads. Detection needs no held state: the push payload's sender is the App's bot and the marker records the last SHA the service wrote. C3's safety poll is removed here and the requests-per-hour figure restated without it. docs/runbook.md Step 3's "No webhook is needed" is replaced by the route, the event (push on the default branch) and the secret. Owner action O-N025-3 — create the webhook with its secret and point it at the route — is a credential only the owner holds, so the node starts on approval (D204).
-    - check: **Verification of The signed webhook route for pushes** (P2-N187, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The signed webhook route for pushes** (P2-N187, specified, blocked: T696: Failed. 18a, 18b, 18d, 18e met; six CI checks green at 499c399. 18c not met: the safety poll is removed, but no requests-per-hour figure is restated anywhere, and the only in-tree statement, routes.ts's "120 an hour", is deleted. Restate it, counting the S3 marker read every /view/version answer now makes, cache hits included.) [majodali/project-orchestrator-service]
       P2-N136 is verified against its outcome.
       [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
   - **The held state and its mirror** (P2-N137, specified) [majodali/project-orchestrator-service]

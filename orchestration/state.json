@@ -4663,7 +4663,10 @@
       "parent": "P2-N136",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T696: Failed. 18a, 18b, 18d, 18e met; six CI checks green at 499c399. 18c not met: the safety poll is removed, but no requests-per-hour figure is restated anywhere, and the only in-tree statement, routes.ts's \"120 an hour\", is deleted. Restate it, counting the S3 marker read every /view/version answer now makes, cache hits included."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -22473,7 +22476,7 @@
       "id": "T696",
       "node": "P2-N187",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mtsk9Azk9uW6Am5yrn",
@@ -22482,11 +22485,11 @@
         "out": null
       },
       "opened": "2026-12-03T22:44:36Z",
-      "closed": null,
+      "closed": "2026-12-03T22:50:31Z",
       "base": "218bd48c9e300ce0930f252c12a7444e5de8b922",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N136, the signed webhook route for pushes, against its criteria and outcome: read the pull request at its head in a read-only clone, check each criterion and the pull request's own checks, and close with the verdict.",
+      "summary": "Failed. 18a, 18b, 18d, 18e met; six CI checks green at 499c399. 18c not met: the safety poll is removed, but no requests-per-hour figure is restated anywhere, and the only in-tree statement, routes.ts's \"120 an hour\", is deleted. Restate it, counting the S3 marker read every /view/version answer now makes, cache hits included.",
       "notes": null,
       "taken": "service"
     },
