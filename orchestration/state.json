@@ -18929,6 +18929,27 @@
       "summary": "Criterion 7 not met: the stop lasts one check round. Once run-ended is written, activeRun answers undefined, so stoppedUnder is empty and descendants fire again unanswered, starting run 2 (criterion 11's raise clause). Criterion 10's run-ended with startedAt null is unreachable. Criterion 12's answer-budget size is not recorded. Checks pass.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T585",
+      "node": "P6-N014",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mr9rBQN2hUWG9TFpZP",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T11:22:57Z",
+      "closed": null,
+      "base": "5fdb0ce6ff4ea15375c4e8dd832bf8fe9a559875",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: fix run-stop persistence across check rounds, make run-ended startedAt-null case reachable, and record the answer-budget size — per T584's failed verification.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
