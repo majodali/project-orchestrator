@@ -789,3 +789,4 @@
 {"ts":"2026-12-03T17:27:10Z","event":"fired","node":"P5-N050","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
 {"ts":"2026-12-03T17:27:10Z","event":"fired-session","node":"P5-N050","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2MqNTRxMtEfT5qFX46T","sessionUrl":"https://claude.ai/code/cse_015Vm2MqNTRxMtEfT5qFX46T"}
 {"ts":"2026-12-03T17:27:28Z","event":"state-written","task":null,"node":"P5-N051","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"b5871ea601e93a6216a95d72915c5be4602d1100","note":"node_add P5-N051 under P5-N001: An open decision in the node panel, with its context or a call to the assistant [no task; the owner's instruction: \"add the nodes\"]"}
+{"ts":"2026-12-03T17:27:36Z","event":"fired","node":"P5-N051","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
