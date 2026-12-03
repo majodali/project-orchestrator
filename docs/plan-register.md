@@ -199,5 +199,5 @@ Dependencies are in the state file, not in sibling order.
   - P2-N156 [done] The service repository's copy of the cost script brought level, with a check
   - P2-N158 [done] The cost script's drift caught from the source's side
   - P2-N163 [done] GitHub's own answer in a refused merge
-  - P2-N165 [verifying] The rule GitHub names when the service's merge is blocked
+  - P2-N165 [done] The rule GitHub names when the service's merge is blocked
   - P2-N166 [verifying] The two process pages rewrapped inside their bounds

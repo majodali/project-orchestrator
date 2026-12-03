@@ -159,6 +159,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The service repository's copy of the cost script brought level, with a check** (P2-N156) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The cost script's drift caught from the source's side** (P2-N158) — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
 - [x] **GitHub's own answer in a refused merge** (P2-N163) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The rule GitHub names when the service's merge is blocked** (P2-N165) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 
 ## Upcoming
 
@@ -206,5 +207,4 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **What a reviewer needs from the preview, answered by the service** (P2-N116) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md).
 - [ ] **The service's reading of a preview through preview_read** (P2-N127) [majodali/project-orchestrator-service] — When: not dated. Status: specified, waiting on the owner. Pointer: [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md).
 - [ ] **The reviewer's page and the process pages on a reading** (P2-N128) — When: after P2-N127. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md).
-- [ ] **The rule GitHub names when the service's merge is blocked** (P2-N165) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **The two process pages rewrapped inside their bounds** (P2-N166) — When: not dated. Status: verifying, ready, starts automatically. Pointer: `orchestration/state.json`.
