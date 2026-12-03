@@ -2110,7 +2110,10 @@
       "parent": "P5-N051",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T679: Criteria 1-7 met at head 1737cc5: build, 1011 tests, lint, format and the ten decisionContextCheck browser checks pass locally; all six CI checks green. Fails on mergeability only, third round: main f7fe2da (#132, #133) conflicts in src/view/treePage.ts, test/viewActions.test.ts, test/viewPages.test.ts. Rework: merge main, take main's dcount badge and its three count assertions, keep P5-N051 elsewhere."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -22012,7 +22015,7 @@
       "id": "T679",
       "node": "P5-N055",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mr8Jv4dWj2hCfnHe6m",
@@ -22021,11 +22024,11 @@
         "out": null
       },
       "opened": "2026-12-03T21:53:00Z",
-      "closed": null,
+      "closed": "2026-12-03T22:09:28Z",
       "base": "afe9c317236a39687be9aaf07f0d0a9ce0e38c88",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N051 (open decision in the node panel, with its context or a call to the assistant) against its criteria at PR #118's head, third round after T605 and T660 both failed on mergeability.",
+      "ref": "1737cc501448985467122f0ab263f1e92022f942",
+      "pr": "majodali/project-orchestrator-service#118",
+      "summary": "Criteria 1-7 met at head 1737cc5: build, 1011 tests, lint, format and the ten decisionContextCheck browser checks pass locally; all six CI checks green. Fails on mergeability only, third round: main f7fe2da (#132, #133) conflicts in src/view/treePage.ts, test/viewActions.test.ts, test/viewPages.test.ts. Rework: merge main, take main's dcount badge and its three count assertions, keep P5-N051 elsewhere.",
       "notes": null,
       "taken": "service"
     },
