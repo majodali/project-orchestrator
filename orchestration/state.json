@@ -23515,9 +23515,11 @@
         "Widen it in the next task that touches checks.yml, with no node of its own"
       ],
       "default": "Leave it as the service's allowlist defines it: the service owns only the monthly files, and criterion 2's single-source rule governs",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T542 at close.",
+      "chosen": "Leave it as the service's allowlist defines it: the service owns only the monthly files, and criterion 2's single-source rule governs",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 and 2 as recommended; lift it; 4 all agreed",
       "standing": false,
       "source": null
     }
