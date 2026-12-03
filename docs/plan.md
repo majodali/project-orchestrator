@@ -43,7 +43,6 @@ Gated nodes:
 - Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools] [executing] — T705
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T698
-- View that updates itself and leads with what matters (P2-N028) [verifying] — T702
 - A preview a verification can rely on for its own pull request (P2-N121) [planned] — T703
 - The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [verifying] — T701
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
@@ -71,6 +70,7 @@ Gated nodes:
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [verifying]
+- View that updates itself and leads with what matters (P2-N028) [verifying]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 - A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service] [verifying]
 
@@ -106,7 +106,6 @@ Gated nodes:
 - Verification of Re-plan, prune and hand back (P4-N079) [specified] — T654: Four outcome clauses met (nodes re-planned, documents pruned, three proposals in one batch, pilot started; PRs 39, 44, 45 green, each on its own branch, rebuild.md only). Not met: M6's acceptance line still asks the orientation test for both repositories and the word count under 100,000. Rework: amend it per D460, strike the clause per D461.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The signed webhook route for pushes (P2-N187) [majodali/project-orchestrator-service] [specified] — T696: Failed. 18a, 18b, 18d, 18e met; six CI checks green at 499c399. 18c not met: the safety poll is removed, but no requests-per-hour figure is restated anywhere, and the only in-tree statement, routes.ts's "120 an hour", is deleted. Restate it, counting the S3 marker read every /view/version answer now makes, cache hits included.
-- Verification of View that updates itself and leads with what matters (P2-N172) [specified] — T662: Against P2-N028's outcome as recorded, clauses 2 and 3 are not met: the four lists were removed (P5-N019) and no duration or criteria text is built. The rework is documentary only, per D455 and D456: amend the outcome to D455's three clauses, and amend docs/plans/view-that-leads-and-updates.md to what stands. Build nothing.
 - Verification of The service's reading of a preview through preview_read (P2-N174) [majodali/project-orchestrator-service] [specified] — T636: Criteria 5, 8, 12 not met. C5: no test for the refusal "the verified node has no pull request" (stateTools.ts:994); 8 of 9 cases covered. C8: no test asserts a claim reading within ANSWER_BUDGETS.claimReading — nothing in test/ names it. C12: no record; the preview's fixture carries no check node, so no verify task can be open there.
 
 ## The plan
@@ -853,9 +852,6 @@ Documents: [plan](plans/orchestration-service.md).
     The view opens with what needs the owner, what is ready, what is running and what just finished, each decision answerable in its row, and every action button says what its click changes.
     after P2-N032
     Note: Slice B of docs/plans/view-that-leads-and-updates.md: sections 1 and 2, criteria 7 to 11. Writes to majodali/project-orchestrator-service (RU-016); the owner merges there by hand and a merge deploys. May run beside P2-N037; both edit src/view/html.ts and test/viewPages.test.ts, in different places. Links no plan document because it edits none here.
-  - check: **Verification of View that updates itself and leads with what matters** (P2-N172, specified, blocked: T662: Against P2-N028's outcome as recorded, clauses 2 and 3 are not met: the four lists were removed (P5-N019) and no duration or criteria text is built. The rework is documentary only, per D455 and D456: amend the outcome to D455's three clauses, and amend docs/plans/view-that-leads-and-updates.md to what stands. Build nothing.)
-    P2-N028 is verified against its outcome.
-    [plan](plans/view-that-leads-and-updates.md)
 - **Rework cost measured against the reviews it replaces** (P2-N029, done 2026-11-23)
   The cost of each rework is set against the verifications and owner reviews it replaced, from the tasks' measured costs, so the owner sees whether longer runs of work without review pay.
   [plan](plans/p2-n029-rework-cost.md)

@@ -5772,10 +5772,7 @@
       "parent": "P2-N028",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T662: Against P2-N028's outcome as recorded, clauses 2 and 3 are not met: the four lists were removed (P5-N019) and no duration or criteria text is built. The rework is documentary only, per D455 and D456: amend the outcome to D455's three clauses, and amend docs/plans/view-that-leads-and-updates.md to what stands. Build nothing."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -22639,7 +22636,7 @@
       "id": "T702",
       "node": "P2-N028",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqmCfH1phuddxfJvez",
@@ -22648,11 +22645,11 @@
         "out": null
       },
       "opened": "2026-12-03T22:55:16Z",
-      "closed": null,
+      "closed": "2026-12-03T22:59:41Z",
       "base": "a10ce7035739c8aacea27d95d8871407bff47b34",
-      "ref": null,
-      "pr": null,
-      "summary": "Continue the rework of P2-N028: confirm the outcome amendment (D455) and the plan-document amendment (D456) already landed under T668/PR #190 fully satisfy the rework's \"build nothing\" instruction, and close the task on the same PR.",
+      "ref": "f6ddce2a6a3b92624f6c84081464ef97045ffe30",
+      "pr": "majodali/project-orchestrator#190",
+      "summary": "Confirmed T668's rework on PR #190 fully satisfies the rework note: D455's outcome amendment landed on main, and D456's plan-doc amendment is complete on the PR. Verified the PR merges cleanly against current main (touches only that file) and that check, lint, format and test (279 passed) all pass post-merge. Built nothing, as instructed.",
       "notes": null,
       "taken": "service"
     },
