@@ -24108,9 +24108,11 @@
         "let the service merge C1's pull request and accept that gate 3 holds only from C4"
       ],
       "default": "branch protection on majodali/allegro's default branch requiring the owner's approving review, in force before C1's first execute",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T557 at close.",
+      "chosen": "branch protection on majodali/allegro's default branch requiring the owner's approving review, in force before C1's first execute",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer. The branch protection on majodali/allegro is the owner's setting to make before that node's first task.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2 all as recommended",
       "standing": false,
       "source": null
     },
