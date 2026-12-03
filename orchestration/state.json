@@ -409,6 +409,27 @@
       "note": "Slot A1 of P6-N005's specification (docs/specs/p6-n005-fence-on-a-node.md, The children as field values). Its criteria are the thirteen of docs/specs/p6-n005-fence-in-the-service.md, Criteria of child A1; what a fence is — the registry, the resolution, the admission rule, the roles, the approval and the matcher — is that document's first half. Entered specified by the break down step, T599, so it needs no plan or specify step of its own and offers execute.\n\nTwo decisions taken after the specification closed bind this child. D428 answers its ask 2: approvedBy, a closed decision's identifier, stands beside ownerInstruction as the second path by which adding a root fence carries approval, so criterion 8 is built as written. D430 ratifies root fence, derived fence, narrowing and registry with the specification's wording, so this child's terms need no further ratification; their vocabulary rows are child B's criterion 9.\n\nCarries no fence itself: the field does not exist until child A2."
     },
     {
+      "id": "P6-N020",
+      "kind": "work",
+      "title": "A node's fence and the execute close's refusals",
+      "outcome": "A node names its fence, written at its specify close, and an execute close reads its pull request's changed files and its base and refuses what the fence or the default branch forbids, naming it.",
+      "stage": "specified",
+      "parent": "P6-N005",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P6-N019"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n005-fence-on-a-node.md",
+        "spec": "docs/specs/p6-n005-fence-in-the-service.md"
+      },
+      "done": null,
+      "note": "Slot A2 of P6-N005's specification (docs/specs/p6-n005-fence-on-a-node.md, The children as field values). Its criteria are the seventeen of docs/specs/p6-n005-fence-in-the-service.md, Criteria of child A2; what they test is in the node's specification — The node's field, The order of the checks at an execute close, The GitHub reads. Entered specified by the break down step, T599, so it needs no plan or specify step of its own and offers execute.\n\nWaits for P6-N019: a node cannot name a fence before the registry holds one.\n\nD427, taken after the specification closed, answers its ask 1: a fence binds the close of a task whose role is in its roles, and setting on a node a fence whose resolved roles omit implementer is refused. So criterion 6 is built as written, and the phrase \"by whichever path ask 1 settles\" reads as that path.\n\nCarries no fence itself: the field arrives with this child."
+    },
+    {
       "id": "P6-N006",
       "kind": "work",
       "title": "The acceptance check on a node",
