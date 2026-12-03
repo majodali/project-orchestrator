@@ -539,7 +539,7 @@
       "kind": "work",
       "title": "Parked decisions, the budget and the run",
       "outcome": "A parked decision stops no step and blocks only its node's merge, a budget on a parent stops further fires and opens one decision, and a run's end wakes the attached assistant.",
-      "stage": "broken-down",
+      "stage": "verifying",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -636,7 +636,7 @@
       "kind": "work",
       "title": "A budget's stop that holds while its decision is open",
       "outcome": "Once a budget is reached, nothing further is fired under its node until the owner answers, whatever the record of the run's start says.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N010",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -647,7 +647,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": "Added at the owner's instruction, 2026-12-03 (D432, raised by the reviewer of P6-N014 and answered with its default: a follow-up node under P6-N010). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service.\n\nWhy. After a run-ended line written with startedAt null (criterion 10 of P6-N014, the run whose start cannot be read), the next fire check counts pull requests from that end's own timestamp, so the count reads zero and the stop lapses while the budget's one decision is still open. The specification's \"Reached\" gives no floor for that case.\n\nCriteria.\n1. While the decision a reached budget opened is open, the fire check fires nothing under that node, without recomputing the count.\n2. A run with no readable start is counted from the earliest record the journal holds for a fire under the node, and the pull request says what it does when there is none.\n3. Answering the decision is the only thing that lifts the stop, as P6-N014 specifies.\n4. Tests cover the lapse as T584 named it and as D432 describes it. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
     },
     {
@@ -655,7 +655,7 @@
       "kind": "check",
       "title": "Verification of A budget's stop that holds while its decision is open",
       "outcome": "P6-N018 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N018",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -665,6 +665,25 @@
       "docs": {
         "plan": null,
         "spec": null
+      },
+      "done": "2026-12-03",
+      "note": null
+    },
+    {
+      "id": "P6-N023",
+      "kind": "check",
+      "title": "Verification of Parked decisions, the budget and the run",
+      "outcome": "P6-N010 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N010",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n010-parked-decisions-and-runs.md",
+        "spec": "docs/specs/p6-n010-parked-decisions-and-runs.md"
       },
       "done": null,
       "note": null
@@ -19486,7 +19505,7 @@
       "id": "T601",
       "node": "P6-N022",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mu9uVZ6NXLeHESucjo",
@@ -19495,11 +19514,11 @@
         "out": null
       },
       "opened": "2026-12-03T17:44:45Z",
-      "closed": null,
+      "closed": "2026-12-03T17:49:46Z",
       "base": "8689258fc3d1f96b62bf1a2ea2a9b28afd384efd",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P6-N018, a budget's stop that holds while its decision is open, against its outcome and criteria.",
+      "ref": "db47f2f521942252f728c2489f11d0128a982b8c",
+      "pr": "majodali/project-orchestrator-service#116",
+      "summary": "All four criteria met on PR #116 at db47f2f. resolveRun's ended-and-not-raised case stops the node outright with no recompute; a further unreadable run counts from the earliest fired record. Both new tests fail against the pre-fix source and pass with it; build, test, lint, format and browser checks pass.",
       "notes": null,
       "taken": "service"
     }
