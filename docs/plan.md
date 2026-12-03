@@ -21,7 +21,6 @@ Gated nodes:
 
 - Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools] [specified]
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [verifying]
-- The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
@@ -35,6 +34,7 @@ Gated nodes:
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
 - Verification of The vendoring generator widened to both hooks (P2-N185) [specified] — T673
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
+- The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [verifying] — T675
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 - Verification of A busy hour that stays inside GitHub's limit (P2-N186) [majodali/project-orchestrator-service] [specified] — T674
 
