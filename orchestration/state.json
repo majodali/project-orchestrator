@@ -3360,7 +3360,7 @@
     {
       "id": "P4-N042",
       "kind": "work",
-      "title": "Pin migrated to the release with the K-003 amendment",
+      "title": "Pin migrated to the release that retires the Backlog-as-truth deviation",
       "outcome": "This repository pins the methodology release that carries the K-003 amendment, declares the state file as its planning/execution model, ends the K-003 deviation, and adopts or deviates from each other amendment in that release.",
       "stage": "identified",
       "parent": "P4-N001",

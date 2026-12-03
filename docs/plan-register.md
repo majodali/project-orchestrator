@@ -125,7 +125,7 @@ Dependencies are in the state file, not in sibling order.
   - P4-N020 [done] Session start summary and the offer to act — plan: plans/rebuild.md
   - P4-N034 [done] Delegated tasks claimed without asking — plan: plans/rebuild.md
   - P4-N038 [done] One branch for each pull request — plan: plans/rebuild.md
-  - P4-N042 [identified] [blocked: Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.] Pin migrated to the release with the K-003 amendment
+  - P4-N042 [identified] [blocked: Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.] Pin migrated to the release that retires the Backlog-as-truth deviation
   - P4-N050 [done] Plan rendering that survives a decision on a hidden check node — plan: plans/rebuild.md
   - P4-N051 [done] README enlistment item matching the conditional hook rule
   - P4-N054 [done] State file kept in canonical form by every service write
