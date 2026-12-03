@@ -6256,7 +6256,7 @@
       "kind": "work",
       "title": "A preview a verification can rely on for its own pull request",
       "outcome": "A verification that needs the preview is answered by its own pull request's build for as long as it checks, whatever other verifications start meanwhile.",
-      "stage": "specified",
+      "stage": "broken-down",
       "parent": "P2-N063",
       "repository": null,
       "after": [],
@@ -6269,6 +6269,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-01 (D294, raised by the reviewer of P2-N111 in T388 and answered A). It carries no repository while it is planned; its work will be in majodali/project-orchestrator-service. It starts by itself: D204 (standing) keeps the owner's approval for a repository, grant, credential or spending new to the project, and the plan this node now carries needs none of those.\n\nWhy. There is one preview stack, under one concurrency group, and the service dispatches a preview run at task_open of every verify step on a node that carries a pull request in the previewed repository (P2-N074). With the service firing verifications minutes apart, one verification's deploy overwrites another's. On 2026-12-01 the preview answered #83's merge commit 508794e at 10:54:36Z and from 10:57Z to 11:12Z answered another pull request's build, after #84 merged at 10:56:48Z; the reviewer could not exercise P2-N111's criterion 12, and the criterion was later exercised from an attached assistant session in a quiet moment. A reviewer today can only compare `service_identity` before and after, and stop if it changed.\n\nWhat the plan settles, in docs/plans/p2-n121-preview-reservation.md (T677): a preview reservation, the one open task that holds a previewed repository's preview stack, derived from a pair of journal lines; the dispatch moved out of the verify claim into a tool the reviewer calls, `preview_reserve`, which also re-dispatches and releases early; why not a stack per pull request (the preview deploy role's one stack name, the 64-character name cut, the endpoint that stops being configuration, R19); that `PREVIEW_DEPLOYS` and the endpoint are unchanged; the fixture restored to a baseline by every preview deploy (D293); and how it fits P2-N116. Three children, 15 criteria, no owner action.\n\nRecorded at the owner's instruction, 2026-12-03 (D473, D474, D475: \"3 to 8 as recommended\"). D473: A, the dispatch moves into preview_reserve. D474: A, project_reset may ship in the production function on its configuration bound. D475: \"preview reservation\" and \"reserving task\" are ratified; \"baseline\" is struck for this plan, because the owner ratified that word on 2026-12-02 for a committed count that may only fall, and the plan and specification use \"reset state\" for the state document a reset writes a fixture project back to."
+    },
+    {
+      "id": "P2-N194",
+      "kind": "work",
+      "title": "The preview reservation and the tool that takes it",
+      "outcome": "A verification takes the preview stack with preview_reserve, which dispatches its own pull request's build, re-dispatches and releases early, while a verify claim dispatches nothing and names whichever task holds the stack.",
+      "stage": "specified",
+      "parent": "P2-N121",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n121-preview-reservation.md",
+        "spec": "docs/specs/p2-n121-preview-reservation.md"
+      },
+      "done": null,
+      "note": "Criteria 1 to 8 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. The thin slice that runs end to end: the two journal lines and the derivation (F1, the holder is the earliest unreleased line, not the latest), preview_reserve with its five refusals, the verify claim's dispatch removed and its previewReservation key (F2), and criterion 8's end-to-end run against this pull request's own preview deployment.\n\nStarts by itself (D204): nothing new in repository, grant, credential or spending, and the owner's actions are none. D473 answered A, which moves the dispatch here and supersedes P2-N074's criterion 13."
     },
     {
       "id": "P2-N071",
