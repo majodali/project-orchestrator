@@ -242,7 +242,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The records of where the state lives** (P2-N138) — When: after P2-N137. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
 - [ ] **Several projects and repositories in one instance** (P2-N026) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n026-several-projects.md), [spec](specs/p2-n026-several-projects.md).
 - [ ] **The bare endpoint path retired** (P2-N059) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
-- [ ] **View that updates itself and leads with what matters** (P2-N028) — When: not dated. Status: verifying, ready, starts automatically. Pointer: [plan](plans/view-that-leads-and-updates.md).
+- [ ] **View that updates itself and leads with what matters** (P2-N028) — When: not dated. Status: verifying, in flight. Pointer: [plan](plans/view-that-leads-and-updates.md).
 - [ ] **Scratch project that compares review regimes** (P2-N051) — When: not dated. Status: planned, waiting on the owner. Pointer: [plan](plans/p2-n051-review-regimes.md).
 - [ ] **A preview a verification can rely on for its own pull request** (P2-N121) — When: not dated. Status: planned, ready, starts automatically. Pointer: [plan](plans/p2-n121-preview-reservation.md).
 - [ ] **What a reviewer needs from the preview, answered by the service** (P2-N116) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md).
