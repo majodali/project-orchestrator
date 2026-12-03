@@ -4055,7 +4055,7 @@
       "kind": "work",
       "title": "A write check in the deploy",
       "outcome": "The deploy writes the fixture project through the service after the preprod smoke test and before live moves, a failed write stops the promotion, and the check is proven to fail on a deliberate run.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N025",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -20316,6 +20316,27 @@
       "ref": null,
       "pr": null,
       "summary": "Specify P4-N059: turn the planned criteria for methodology-tools' CLAUDE.md Binding block version pin into an executable specification an implementer can follow without re-deriving the measurement.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T629",
+      "node": "P2-N134",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mugo78bqQiUuuzM6dB",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:40:38Z",
+      "closed": null,
+      "base": "2bffd520f50f2724acfcec9590862e2b5d480c3e",
+      "ref": null,
+      "pr": null,
+      "summary": "Add check 5 to scripts/smoke-test.sh: a write (task_open/task_close stale) against the fixture project's P1-N002, wired before deploy.yml's promote step.",
       "notes": null,
       "taken": "service"
     }
