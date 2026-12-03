@@ -22,7 +22,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The vendoring generator widened to both hooks (P2-N180) [specified]
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [verifying]
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [verifying]
 
@@ -37,6 +36,7 @@ Gated nodes:
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down] — T667
+- The vendoring generator widened to both hooks (P2-N180) [executing] — T669
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - View that updates itself and leads with what matters (P2-N028) [verifying] — T668
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
@@ -690,7 +690,7 @@ Documents: [plan](plans/orchestration-service.md).
   Sessions started in methodology-tools run the task loop with both hooks installed, its own instructions name its state file as the progress truth, and one node of its plan has gone from identified to done through the loop.
   after P4-N027 · [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
   Note: Re-planned by T131 (P4-N022). The migration onto the service is delivered by the rebuild, and the enlistment and import by P4-N027. What remains is the adoption that P4-N027 leaves to a separate node (RU-017). It writes to majodali/methodology-tools, which needs a new grant (D065 covers P4-N027 only), so it starts on approval.
-  - **The vendoring generator widened to both hooks** (P2-N180, specified)
+  - **The vendoring generator widened to both hooks** (P2-N180, executing)
     One generator writes both hooks' files and the role pages outward to each consumer repository, and this repository's checks fail when a copy drifts without a node named to refresh it.
     [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
     Note: Child C1 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, "C1 — The vendoring generator widened to both hooks"). Its criteria are that section's eight, carrying the plan's criteria 3, 4 and 18. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own. Work is in this repository, so repository is null. RU-012 is the rule it extends: one canonical copy, vendored outward by a generator with a --check drift mode, the consumer never editing its copy. The file list per consumer is the specification's criteria 1 and 2; criterion 4 holds majodali/project-orchestrator-service's two vendored copies byte for byte, so only the methodology-tools list is new. Criterion 3 places a copied .md file's header as an HTML comment after the frontmatter, as plugin/scripts/sync_agents.ts does. Waits for nothing (RU-018): it touches only this repository's generator, its checks and plugin/scripts/vendor-drift-exception.json. If the drift check's anonymous clone of methodology-tools' default branch is refused, criterion 6 says to record that, close needs-judgment with the refusal quoted and ask the owner for a read-only credential or for the repository to be made public (the specification's O5); it adds no secret itself.

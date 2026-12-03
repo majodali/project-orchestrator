@@ -158,7 +158,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N021 [done] Web view v1 — spec: archive/specs/p2-n003-owner-questions-and-plan-view.md
     - P2-N023 [done] Web view UX refinement — plan: archive/plans/p2-n023-web-view-ux-refinement.md
   - P2-N006 [broken-down] Methodology-tools' own sessions on the task loop — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
-    - P2-N180 [specified] The vendoring generator widened to both hooks — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
+    - P2-N180 [executing] The vendoring generator widened to both hooks — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
   - P2-N025 [broken-down] The service's state store, a bounded journal and a deploy write test — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N133 [done] The journal bounded by calendar month — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N134 [executing] A write check in the deploy — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
