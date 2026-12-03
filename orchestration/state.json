@@ -22091,6 +22091,27 @@
       "summary": "Build the owner's queue for the empty node panel: open decisions, starts waiting on approval and held nodes, each a link that selects its node.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T683",
+      "node": "P2-N185",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrZpZwjgH7t5twhdUp",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T21:57:30Z",
+      "closed": null,
+      "base": "66936136574b2aa1c8eec84c853e9414421b6099",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N180, the vendoring generator widened to both hooks, against its criteria and outcome, after the rework that followed T673's failure on criterion 7.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
