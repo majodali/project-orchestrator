@@ -23230,6 +23230,27 @@
       "summary": "Implement criteria 1-8 of docs/specs/p2-n121-preview-reservation.md: the preview-reserved/preview-released journal lines, the earliest-unreleased-line derivation, preview_reserve tool, and removing the dispatch from the verify claim in favor of previewReservation.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T718",
+      "node": "P2-N173",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Muxg6EhTFPWvas3muS",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T23:27:06Z",
+      "closed": null,
+      "base": "5de893718006e77f9dc47719c5602ea2dea5ca02",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N171, \"A write that commits never answers an error\", against its outcome and criteria, after T688 found criteria 1-5 met but the pull request conflicting with main.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
