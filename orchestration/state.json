@@ -19599,6 +19599,27 @@
       "summary": "Verify P6-N010, Parked decisions, the budget and the run, against its criteria and outcome: the parked decision flag, the node budget, and docs/process/runs.md.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T603",
+      "node": "P6-N024",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuZWJjYH4xkuCe4kEg",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T17:59:25Z",
+      "closed": null,
+      "base": "c5c439ef0dbc92837dd000ae17d1451ec7cda8da",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P6-N019, the fence registry and its narrowing rule, against its criteria and outcome; report the verdict with evidence per criterion.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
