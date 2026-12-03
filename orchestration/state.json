@@ -394,7 +394,7 @@
       "kind": "work",
       "title": "The fence registry and its narrowing rule",
       "outcome": "The state file carries named fences, each a root fence the owner approved or one derived from another and narrower by construction, added by fence_add and held by four invariants.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N005",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -407,6 +407,25 @@
       },
       "done": null,
       "note": "Slot A1 of P6-N005's specification (docs/specs/p6-n005-fence-on-a-node.md, The children as field values). Its criteria are the thirteen of docs/specs/p6-n005-fence-in-the-service.md, Criteria of child A1; what a fence is — the registry, the resolution, the admission rule, the roles, the approval and the matcher — is that document's first half. Entered specified by the break down step, T599, so it needs no plan or specify step of its own and offers execute.\n\nTwo decisions taken after the specification closed bind this child. D428 answers its ask 2: approvedBy, a closed decision's identifier, stands beside ownerInstruction as the second path by which adding a root fence carries approval, so criterion 8 is built as written. D430 ratifies root fence, derived fence, narrowing and registry with the specification's wording, so this child's terms need no further ratification; their vocabulary rows are child B's criterion 9.\n\nCarries no fence itself: the field does not exist until child A2."
+    },
+    {
+      "id": "P6-N024",
+      "kind": "check",
+      "title": "Verification of The fence registry and its narrowing rule",
+      "outcome": "P6-N019 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N019",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n005-fence-on-a-node.md",
+        "spec": "docs/specs/p6-n005-fence-in-the-service.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N020",
@@ -19503,7 +19522,7 @@
       "id": "T600",
       "node": "P6-N019",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrsM2kM5Azw7zhLjk3",
@@ -19512,11 +19531,11 @@
         "out": null
       },
       "opened": "2026-12-03T17:36:08Z",
-      "closed": null,
+      "closed": "2026-12-03T17:58:13Z",
       "base": "9b3956abdfe90d1be544a8be935c32ede3bc2999",
-      "ref": null,
-      "pr": null,
-      "summary": "Build the fences registry: schema, picomatch matcher, resolution/admission rule, roles, fence_add tool, invariants, plan_read, journal.",
+      "ref": "16e78c3c617b3fc2114c65610d49bb1a2600511c",
+      "pr": "majodali/project-orchestrator-service#119",
+      "summary": "Built the fences registry: schema (root/derived, strict union), picomatch matcher, resolution, the admission rule, fence_add, and three of the four invariants (node.fence is A2's). plan_read answers the registry and a resolved fence. 45 new tests; build, tests, lint, format and CI all green.",
       "notes": null,
       "taken": "service"
     },
@@ -26218,6 +26237,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T598 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D442",
+      "node": "P6-N019",
+      "question": "Invariant 1 of P6-N005's four (\"every node's fence names a key of fences\") needs nodeSchema's fence field, which is child A2's own criteria, not this child's. I implemented and tested the other three (numbered 13-15 in check.ts, with a comment noting the gap at 12). Leave invariant 12 for A2 to add alongside the node field, or should it be renumbered now?",
+      "options": [
+        "Leave invariant 12 for child A2 to add alongside the node field (keeps this numbering)",
+        "Renumber the three I built to 12-14 now, leaving 15 open for A2"
+      ],
+      "default": "Leave invariant 12 for child A2 to add alongside the node field (keeps this numbering)",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T600 at close.",
       "standing": false,
       "source": null
     }
