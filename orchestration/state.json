@@ -28334,9 +28334,11 @@
         "Yes: the owner creates methodology-tools' scheduled tasks and its orchestrator.json fire section within this node"
       ],
       "default": "No: firing is a later node, after the adoption record exists",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T643 at close.",
+      "chosen": "No: the first real tasks are taken by sessions the owner starts there or the assistant delegates, and firing is a later node once the adoption record exists",
+      "decided": "2026-12-03",
+      "rationale": "Closed by the attached assistant under D423 (standing), closure 17 of the trial of twenty. Its recommendation is the default. It asks nothing of the owner now and a later node can add firing once the adoption record exists. A later decision or merge can undo it; it adds no term, rule, dependency or setting and changes no test condition.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null,
       "parked": true
