@@ -26,7 +26,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-None.
+- This project promoted to C2 (P6-N003) [identified]
 
 ## In flight
 
@@ -135,6 +135,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   A document in this repository names every real task the methodology-tools pilot ran through its own project path, each with its identifier, date, cost and what failed.
   after P4-N047, P2-N058, P2-N006
   Note: Slot G1 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md, The children as field values). Read both before planning this node; P6-N001's note holds the owner's words verbatim. Gate 1 of the owner's three: a record, not a design, delivered as a new document here. Criteria are written at this node's own plan step. P4-N027 is not in `after`: it is broken-down, and its two remaining work children are what P4-N047 and P2-N006 wait for (the specification, Notes on the fields). Entered by the break down step, T559.
+- **This project promoted to C2** (P6-N003, identified)
+  docs/classification.md declares C-tier C2, every obligation methodology v1.6.0 attaches to C2 is met or its omission declared, and the owner's ratification of the declaration is recorded.
+  Note: Slot G2 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md, The children as field values). Read both before planning this node; P6-N001's note holds the owner's words verbatim. Gate 2 of the owner's three, placed here by D403 ("a child of this line"): this node drafts the amended declaration and the owner ratifies it. RU-007 ties the promotion to the moment this project begins orchestrating C2+ work, which is this line. Changes docs/classification.md. Criteria are written at this node's own plan step. Entered by the break down step, T559.
 
 ### The view and the owner's experience (P5-N001)
 
