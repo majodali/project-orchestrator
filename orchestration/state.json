@@ -5062,7 +5062,7 @@
       "kind": "work",
       "title": "View that updates itself and leads with what matters",
       "outcome": "The view shows a plan change within a minute without a reload, and opens with what needs the owner, what is ready, what is running and what just finished; node and task pages show criteria, duration and the session.",
-      "stage": "broken-down",
+      "stage": "verifying",
       "parent": "P2-N001",
       "repository": null,
       "after": [],
@@ -5157,25 +5157,23 @@
       "note": null
     },
     {
-      "id": "P2-N039",
-      "kind": "work",
-      "title": "Session, duration and criteria on pages",
-      "outcome": "A task records the session that opened it, and the view shows each task's session and duration, each node's criteria from its documents, and the other nodes that link the same documents.",
+      "id": "P2-N172",
+      "kind": "check",
+      "title": "Verification of View that updates itself and leads with what matters",
+      "outcome": "P2-N028 is verified against its outcome.",
       "stage": "specified",
       "parent": "P2-N028",
-      "repository": "majodali/project-orchestrator-service",
-      "after": [
-        "P2-N038"
-      ],
+      "repository": null,
+      "after": [],
       "hold": null,
-      "start": "approve",
+      "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/view-that-leads-and-updates.md",
         "spec": null
       },
       "done": null,
-      "note": "Slice C of docs/plans/view-that-leads-and-updates.md: sections 6 and 7, criteria 12 to 15 and 18. Waits for P2-N038, whose \"Running\" row shows the session. Writes to majodali/project-orchestrator-service (RU-016); the owner merges there by hand and a merge deploys. May run beside the panel slice: it edits the schema, nodePage.ts and taskPage.ts. Links no plan document because it edits none here."
+      "note": null
     },
     {
       "id": "P2-N029",
