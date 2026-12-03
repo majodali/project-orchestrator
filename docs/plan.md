@@ -10,7 +10,6 @@ its stage and its outcome. The state file holds the rest.
 
 Open decisions:
 
-- D464 on Methodology-tools' own sessions on the task loop (P2-N006): How much of methodology-tools' own plan does the pilot run through the loop before P6-N001's gate 1 is satisfied? Default: One node end to end: plan, specify, execute and verify
 - D466 on The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service]: Criterion 12's live demonstration needs one real pull request opened in the fixture repository majodali/orchestrator-preview, so a fixture task close can read its head. Opening one there was refused to this service-fired implementer session as an unauthorized write outside majodali/project-orchestrator-service. How should that pull request get made? Default: An attached assistant session already authorized for majodali/orchestrator-preview opens it and finishes the preview_read call for the record
 
 Gated nodes:
@@ -679,7 +678,7 @@ Documents: [plan](plans/orchestration-service.md).
     Note: Iterations 1 to 3 accepted 2026-11-03; the owner ended the loop on 2026-11-07, and the rebuild's milestone 2 superseded the view (owner, 2026-11-10)
 - **Methodology-tools' own sessions on the task loop** (P2-N006, planned)
   Sessions started in methodology-tools run the task loop with both hooks installed, its own instructions name its state file as the progress truth, and one node of its plan has gone from identified to done through the loop.
-  after P4-N027 · [plan](plans/p2-n006-pilot-adoption.md) · 1 open decision
+  after P4-N027 · [plan](plans/p2-n006-pilot-adoption.md)
   Note: Re-planned by T131 (P4-N022). The migration onto the service is delivered by the rebuild, and the enlistment and import by P4-N027. What remains is the adoption that P4-N027 leaves to a separate node (RU-017). It writes to majodali/methodology-tools, which needs a new grant (D065 covers P4-N027 only), so it starts on approval.
 - **The service's state store, a bounded journal and a deploy write test** (P2-N025, broken-down)
   The service answers and writes from state it holds, mirrors every change to GitHub with retries and reports divergence, keeps the journal bounded, serves the view without a GitHub read, and proves a write in the deploy check.
@@ -1426,4 +1425,5 @@ Documents: [plan](plans/orchestration-service.md).
 - D461 on P4-N079 (2026-12-03): M6 wants docs/ under 100,000 words excluding docs/archive/. Child 3's method gives 331,600 now (76,401 on 2026-11-17); service-rendered docs/plan.md is 102,984 of it. Does the target stand? Chosen: struck: it was M6's one-time pruning measure, met by its 2026-11-17 record (RU-019)
 - D462 on P5-N052 (2026-12-03): Nothing yet writes the highlights, so the panel stays empty until some session calls highlights_set. Who writes the account, and when? Chosen: Leave it: any session writes one when it has something to say
 - D463 on P2-N006 (2026-12-03): D065 granted write access to majodali/methodology-tools for the pilot node P4-N027 only, so this node's children need the grant extended; and the node's note says it "starts on approval" while its state says start: auto. How should both stand? Chosen: Extend the grant to P2-N006 and its children, leaving start auto (RU-016 asks the owner only for a repository new to the project, and methodology-tools is not new)
+- D464 on P2-N006 (2026-12-03): How much of methodology-tools' own plan does the pilot run through the loop before P6-N001's gate 1 is satisfied? Chosen: One node end to end: plan, specify, execute and verify
 - D465 on P2-N006 (2026-12-03): Does the service fire sessions in methodology-tools as part of this node? Chosen: No: the first real tasks are taken by sessions the owner starts there or the assistant delegates, and firing is a later node once the adoption record exists
