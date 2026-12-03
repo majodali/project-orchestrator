@@ -27,7 +27,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - A node panel that leads with what needs you (P5-N069) [majodali/project-orchestrator-service] [specified]
-- An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying]
 - Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools] [specified]
 
 ## In flight
@@ -40,6 +39,7 @@ Gated nodes:
 - The progress and velocity strip (P5-N066) [majodali/project-orchestrator-service] [executing] — T681
 - Search that reaches any node in two actions (P5-N067) [majodali/project-orchestrator-service] [executing] — T684
 - The owner's queue in the empty panel (P5-N068) [majodali/project-orchestrator-service] [executing] — T682
+- An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T686
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
