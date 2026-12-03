@@ -4346,7 +4346,10 @@
       "parent": "P2-N180",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T673: Criterion 7 not met: the pull request does not show the drift check failing on a deliberate difference. Its body records only the exempt exit-0 run and says no run without the exception was made, and the CLI test now accepts exit 0 or 1 where it asserted 1. Criteria 1-6 and 8 met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -21892,7 +21895,7 @@
       "id": "T673",
       "node": "P2-N185",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqM8KLgrTBQFUcGpHG",
@@ -21901,11 +21904,11 @@
         "out": null
       },
       "opened": "2026-12-03T21:41:30Z",
-      "closed": null,
+      "closed": "2026-12-03T21:47:38Z",
       "base": "998479123402542c8902e7baee6a5fa88a57a394",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N180, the vendoring generator widened to both hooks, against its outcome and criteria. Read the work, change nothing, merge nothing, and close with the verdict.",
+      "summary": "Criterion 7 not met: the pull request does not show the drift check failing on a deliberate difference. Its body records only the exempt exit-0 run and says no run without the exception was made, and the CLI test now accepts exit 0 or 1 where it asserted 1. Criteria 1-6 and 8 met.",
       "notes": null,
       "taken": "service"
     },
