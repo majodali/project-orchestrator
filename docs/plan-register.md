@@ -105,13 +105,13 @@ Dependencies are in the state file, not in sibling order.
   - P4-N005 [done] Service writes the state file — plan: plans/rebuild.md
   - P4-N006 [done] Decisions answered in the view — plan: plans/rebuild.md
   - P4-N007 [done] Minimal task loop — plan: plans/rebuild.md
-  - P4-N008 [broken-down] Re-plan, prune and hand back — plan: plans/rebuild.md
+  - P4-N008 [verifying] Re-plan, prune and hand back — plan: plans/rebuild.md
     - P4-N022 [done] Re-plan of the remaining nodes — plan: plans/rebuild.md
     - P4-N023 [done] Role agents on the task loop — plan: plans/rebuild.md
     - P4-N024 [done] Pruned document set — plan: plans/rebuild.md
     - P4-N025 [done] README and generated Backlog — plan: plans/rebuild.md
     - P4-N026 [done] Upstream proposals batch — plan: plans/rebuild.md
-    - P4-N027 [verifying] Pilot enlistment of methodology-tools — plan: plans/pilot-enlistment-methodology-tools.md
+    - P4-N027 [done] Pilot enlistment of methodology-tools — plan: plans/pilot-enlistment-methodology-tools.md
       - P4-N044 [done] Backlog reader in the state importer
       - P4-N049 [done] State directory created by the importer
       - P4-N045 [done] methodology-tools' plan as a state file

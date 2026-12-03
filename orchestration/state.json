@@ -2701,7 +2701,7 @@
       "kind": "work",
       "title": "Re-plan, prune and hand back",
       "outcome": "The remaining nodes are re-planned in the state file, the document set is pruned, the upstream proposals go in one batch, and the pilot on methodology-tools starts.",
-      "stage": "broken-down",
+      "stage": "verifying",
       "parent": "P4-N001",
       "repository": null,
       "after": [
@@ -2917,7 +2917,7 @@
       "kind": "work",
       "title": "Pilot enlistment of methodology-tools",
       "outcome": "methodology-tools is enlisted in the service and its state file is imported from its Backlog, checked by plan-state.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P4-N008",
       "repository": null,
       "after": [
@@ -2931,7 +2931,7 @@
         "plan": "docs/plans/pilot-enlistment-methodology-tools.md",
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": "The pilot's instance is the same code and template with different parameters, with no fork, because one instance must later serve several projects (P2-N026)."
     },
     {
@@ -3134,21 +3134,18 @@
       "kind": "check",
       "title": "Verification of Pilot enlistment of methodology-tools",
       "outcome": "P4-N027 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P4-N027",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "gated",
-        "reason": "parked decision(s) D457, D458 open on P4-N027"
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/pilot-enlistment-methodology-tools.md",
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": null
     },
     {
@@ -3228,6 +3225,25 @@
         "spec": null
       },
       "done": "2026-11-17",
+      "note": null
+    },
+    {
+      "id": "P4-N079",
+      "kind": "check",
+      "title": "Verification of Re-plan, prune and hand back",
+      "outcome": "P4-N008 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P4-N008",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/rebuild.md",
+        "spec": null
+      },
+      "done": null,
       "note": null
     },
     {
@@ -27652,9 +27668,11 @@
         "a node now to move methodology-tools' pin to a current service commit and re-run its check and render"
       ],
       "default": "no change now; the pin moves with P2-N006, and this decision records the measurement",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T637 at close.",
+      "chosen": "no change now: the pin moves when P2-N006 adopts the loop in methodology-tools, and the service is that file's only writer",
+      "decided": "2026-12-03",
+      "rationale": "Closed by the attached assistant under D423 (standing), closure 13 of the trial of twenty. Its recommendation is the default. The pin moves with P2-N006, and the service is that state file's only writer. A later decision or merge can undo it; it adds no term, rule, dependency or setting and changes no test condition.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null,
       "parked": true
