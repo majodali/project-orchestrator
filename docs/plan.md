@@ -25,7 +25,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- What a run measures (P6-N011) [majodali/project-orchestrator-service] [identified]
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -34,6 +33,7 @@ Gated nodes:
 - A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [executing] — T610
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down] — T617
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [executing] — T625
+- What a run measures (P6-N011) [majodali/project-orchestrator-service] [identified] — T627
 - Verification of This repository's pin moved past the parked decision (P6-N026) [specified] — T623
 - Verification of Node titles that read as the plan (P5-N060) [specified] — T622
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [planned] — T624
