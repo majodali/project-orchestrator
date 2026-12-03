@@ -23379,6 +23379,27 @@
       "summary": "Rework of P2-N171: merge main into t613-p2-n171-deferred-checks and resolve the src/stateTools.ts conflict blocking PR #124 from merging, changing nothing else.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T723",
+      "node": "P2-N200",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtXge5JmcvvPKaLwp5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T23:34:05Z",
+      "closed": null,
+      "base": "7d1631d5fa9836279d120ba9e0373dff372f2a49",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N026, Several projects and repositories in one instance, against its outcome and its specification's criteria, from its pull requests at head and the state as it is. Report, fix nothing.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
