@@ -26,6 +26,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [specified]
+- The fixture restored by every preview deploy (P2-N196) [majodali/project-orchestrator-service] [specified]
 - The deploy role's permissions for the plan state bucket (P2-N188) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -924,6 +925,10 @@ Documents: [plan](plans/orchestration-service.md).
       A verification takes the preview stack with preview_reserve, which dispatches its own pull request's build, re-dispatches and releases early, while a verify claim dispatches nothing and names whichever task holds the stack.
       [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
       Note: Criteria 1 to 8 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. The thin slice that runs end to end: the two journal lines and the derivation (F1, the holder is the earliest unreleased line, not the latest), preview_reserve with its five refusals, the verify claim's dispatch removed and its previewReservation key (F2), and criterion 8's end-to-end run against this pull request's own preview deployment. Starts by itself (D204): nothing new in repository, grant, credential or spending, and the owner's actions are none. D473 answered A, which moves the dispatch here and supersedes P2-N074's criterion 13.
+    - **The fixture restored by every preview deploy** (P2-N196, specified) [majodali/project-orchestrator-service]
+      Every preview deploy writes the fixture project back to its reset state in one commit, through project_reset, which refuses any project a deployment's RESETTABLE_PROJECTS does not name.
+      [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
+      Note: Criteria 9 to 13 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. project_reset on its own store entry point (F5: store.write can neither clear a journal nor write over a base state that does not parse, which is D293's case), RESETTABLE_PROJECTS as configuration and never code (D067), template.yaml's empty default rather than a deploy.yml line (F6), and the preview.yml step that posts the reset state after the endpoint and firedFor checks (F7). Independent of the reservation, P2-N194 (RU-018), so it may be dispatched alongside it. Starts by itself (D204); the owner's actions are none, RESETTABLE_PROJECTS coming from a variable the preview already reads. D474 answered A: project_reset may ship in the production function on its configuration bound.
 - **The break down offer and the planning step's repository** (P2-N071, done 2026-12-02)
   `task_next` offers a planner the break down of a node whose `nextStep` says so, resolves a planning step to the coordinating repository, and answers a fired session the node it was fired for, in the loop and the fire check.
   [plan](plans/p2-n071-break-down-and-repository.md), [spec](specs/p2-n071-break-down-and-repository.md)
