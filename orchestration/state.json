@@ -19425,7 +19425,7 @@
       "id": "T599",
       "node": "P6-N005",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mrr2uCDDVHJbBa28fM",
@@ -19434,11 +19434,11 @@
         "out": null
       },
       "opened": "2026-12-03T17:32:17Z",
-      "closed": null,
+      "closed": "2026-12-03T17:41:28Z",
       "base": "1748ffb717999073bb97497eb133626fc459036b",
-      "ref": null,
-      "pr": null,
-      "summary": "Break down P6-N005 into its children per the revised specification: the fence registry and node field, the service's refusals at an execute close, and the process pages, one child per repository.",
+      "ref": "a225147",
+      "pr": "majodali/project-orchestrator#174",
+      "summary": "P6-N005 broken down into the three children its specification cut: P6-N019 (registry and narrowing rule), P6-N020 (node's fence and the execute close's refusals), P6-N021 (process pages), each specified and offering execute. The plan said two children and carried three superseded criteria lists; both specifications predated D427-D430. All three documents aligned.",
       "notes": null,
       "taken": "service"
     },
@@ -26045,6 +26045,23 @@
       "rationale": "Asked by T592 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D436",
+      "node": "P6-N005",
+      "question": "node_add answered \"Internal Server Error\" after its write had committed: P6-N019, 2026-12-03T17:35Z, commit 9c8100b. The state file, the journal's one state-written line and the fire that started T600 were all correct; only the answer failed. A session obeying the planner page's rule would have stopped and told a person, leaving the break down half done; one that retried would have added a duplicate child. Open a node for it, as D376 opened one for a fire that wrote no session line?",
+      "options": [
+        "open a small node in majodali/project-orchestrator-service, so a write that commits never answers an error",
+        "leave it on this node's record and open nothing, the no-retry rule being the safeguard",
+        "record it in docs/open-risks.md instead of the plan"
+      ],
+      "default": "open a small node in majodali/project-orchestrator-service, so a write that commits never answers an error",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T599 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "highWater": {
