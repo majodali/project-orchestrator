@@ -28,6 +28,8 @@ Gated nodes:
 
 - A node panel that leads with what needs you (P5-N069) [majodali/project-orchestrator-service] [specified]
 - Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools] [specified]
+- The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [specified]
+- The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
@@ -43,7 +45,6 @@ Gated nodes:
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
-- Verification of The version marker the browser polls (P2-N177) [majodali/project-orchestrator-service] [specified] — T685
 - A preview a verification can rely on for its own pull request (P2-N121) [identified] — T677
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 
@@ -68,7 +69,6 @@ Gated nodes:
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
 - The vendoring generator widened to both hooks (P2-N180) [verifying]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
-- The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [verifying]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [verifying]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
@@ -94,8 +94,6 @@ Gated nodes:
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified] — after The vendoring generator widened to both hooks (P2-N180), Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified] — after The vendoring generator widened to both hooks (P2-N180), Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools]
 - The pilot's first real tasks and the adoption record (P2-N184) [specified] — after Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools]
-- The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [specified] — after The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service]
-- The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [specified] — after The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service]
 - The records of where the state lives (P2-N138) [specified] — after The held state and its mirror (P2-N137) [majodali/project-orchestrator-service]
 - The reviewer's page and the process pages on a reading (P2-N128) [specified] — after The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service]
 - The role pages on resending a write and on a task's showcase (P2-N175) [specified] — after A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service]
@@ -730,13 +728,10 @@ Documents: [plan](plans/orchestration-service.md).
     The deploy writes the fixture project through the service after the preprod smoke test and before live moves, a failed write stops the promotion, and the check is proven to fail on a deliberate run.
     [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
     Note: Part C2 of P2-N025. Criteria 4 and 5 of docs/plans/p2-n025-service-state-store.md; docs/specs/p2-n025-held-state.md, "C2 — a write check in the deploy". scripts/smoke-test.sh gains check 5: task_open on a named node and step of the fixture project majodali/orchestrator-preview, then task_close with status `stale`, which advances nothing, so the fixture converges back but for the task record and two journal lines. The check names the node and step it expects and fails naming both when the fixture does not offer them (RU-013). It runs after checks 1 to 4 and before .github/workflows/deploy.yml's "Promote — repoint live", and needs the endpoint path /mcp/majodali/orchestrator-preview, which exists only once the fixture is in MCP_PROJECTS (src/projects.ts). Owner action O-N025-2 — add majodali/orchestrator-preview to the deployment's MCP_PROJECTS repository variable — is a setting only the owner holds, so the node starts on approval (D204). Criterion 5 is proven by two Deploy runs on main and a revert, D264's answer: one deliberate pull request that reddens a Deploy run with its revert behind it. The owner, 2026-12-01, on when: "The quiet moment for D264 is now." Across all runs this repository's orchestration/state.json stays unchanged on main, because the write only ever addresses the fixture's endpoint path. Wanted now with C1 (D245). Released to start by itself at the owner's instruction, 2026-12-03 ("Apply D204 to any nodes that are ready and safe to start."). It needs no repository or grant new to the project, no credential or setting only the owner holds, and no spending.
-  - **The version marker the browser polls** (P2-N135, verifying) [majodali/project-orchestrator-service]
+  - **The version marker the browser polls** (P2-N135, done 2026-12-03) [majodali/project-orchestrator-service]
     An open page learns the plan changed from a stored version marker, with no GitHub request and no Lambda invocation while the plan does not change, and a hand change in GitHub still reaches it within a stated bound.
     [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
     Note: Part C3 of P2-N025, and the service side of P5-N003's step X5, which waits on it and not the reverse. Criteria 6, 7 and 8 of docs/plans/p2-n025-service-state-store.md; docs/specs/p2-n025-held-state.md, "C3 — the view off GitHub". One marker object per project, version/&lt;owner&gt;/&lt;repo&gt;.json carrying {version, sha, writtenAt, serviceSha, unexpected}, written by the service in the same act as a write and read by the browser in place of GET /view/version. It reaches the browser by a presigned GET URL handed to the page in its HTML at load, polled directly by src/view/appScript.ts and refreshed by one call to /view/version on a 403 (D263): no second API type, no public object, no Lambda per poll, and it serves a private project as well as a public one. S3 is strongly read-after-write consistent for overwrites, so with POLL_MS at 3,000 ms criterion 7's five seconds holds. Until C5 it adds the safety poll (D265 ratified the term): one 60-second poll of the default branch's head, two GitHub requests each, 120 an hour however many tabs are open, so a change made in GitHub by hand still reaches an open page. C5 removes it. It creates the bucket C4 shares, which is spending, so owner action O-N025-1 applies and the node starts on approval (D204, D243). Next after C1 and C2 (D245). Criteria 6 to 8 are measurements, met by their recorded numbers whichever way they fall (RU-019), measured as requests per hour of one open tab before and after by the method of docs/specs/p5-n003-view-target-form.md: today 1,200 polls and some 2,400 requests an hour, the cache capping the GitHub side at 1,800, against the 5,000 limit.
-    - check: **Verification of The version marker the browser polls** (P2-N177, specified) [majodali/project-orchestrator-service]
-      P2-N135 is verified against its outcome.
-      [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
   - **The signed webhook route for pushes** (P2-N136, specified) [majodali/project-orchestrator-service]
     A push to the default branch reaches the service's own signed route, a wrongly signed delivery is refused, an unexpected commit shows in the view as an alert when its push arrives, and the safety poll is removed.
     after P2-N135 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
