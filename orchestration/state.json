@@ -21868,7 +21868,7 @@
       "id": "T672",
       "node": "P5-N070",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mrtv2cX9Jipy7ELeoi",
@@ -21877,11 +21877,11 @@
         "out": null
       },
       "opened": "2026-12-03T21:37:18Z",
-      "closed": null,
+      "closed": "2026-12-03T22:03:35Z",
       "base": "33110b820e368b5932ef70c0a48dcd797e03c16c",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N063, the landing page that fits one screen, against its criteria in the P5-N050 specification and its outcome.",
+      "summary": "Verified P5-N063 at PR #132 head 72f6858 over the plan fixture: seven of seven criteria met — no page scroll at 1600×1000 or 1280×800, 34 and 27 rows on screen, one-line rows, 7,957 characters, no decision text in the tree, band 1 at 40px. #132 was merged while this verification was open.",
       "notes": null,
       "taken": "service"
     },
@@ -29344,6 +29344,36 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D471",
+      "node": "P5-N063",
+      "question": "C1.4 says a row holds at most two text elements besides its title. The row also keeps the pre-existing nine-class status pill as visible text (\"done\", \"waiting on a dependency\"), which C2 replaces with the six glyphs. Does that pill count against C1.4?",
+      "options": [
+        "No: the pill is the row's status mark, which the specification's contract lists as a row item and C2 replaces; C1.4 is met as verified",
+        "Yes: C1.4 is unmet and P5-N063 reworks now to drop or compress the pill"
+      ],
+      "default": "No: the pill is the row's status mark, which C2 replaces; C1.4 is met as verified",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T672 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D472",
+      "node": "P5-N063",
+      "question": "PR #132 was merged into main at 2026-12-03T21:54:57Z while this verification (T672, opened 21:37:18Z) was still open, before the verification closed. The service merges a node's pull request when its verification closes. I did not merge it and cannot tell from here what did.",
+      "options": [
+        "Record it and carry on: the merged head is the commit verified, so the work is unaffected",
+        "Investigate how a node's pull request merged before its verification closed, as its own node"
+      ],
+      "default": "Record it and carry on: the merged head is the commit verified, so the work is unaffected",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T672 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "highWater": {
