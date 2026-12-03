@@ -34,7 +34,6 @@ Gated nodes:
 - A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [executing] — T610
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
-- The view redesigned for comprehension, attention, progress and reach (P5-N050) [broken-down] — T649
 - The landing page that fits one screen (P5-N063) [majodali/project-orchestrator-service] [executing] — T652
 - Verification of A node's showcase, opened from the node panel (P5-N062) [majodali/project-orchestrator-service] [specified] — T655
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying] — T650
@@ -53,6 +52,7 @@ Gated nodes:
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Watches for the attached assistant and a triager for general events (P5-N033) [broken-down]
+- The view redesigned for comprehension, attention, progress and reach (P5-N050) [broken-down]
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying]
 - A node's showcase, opened from the node panel (P5-N056) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
