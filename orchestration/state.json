@@ -30677,6 +30677,22 @@
       "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D485",
+      "node": "P5-N051",
+      "question": "Post-merge check failed: repository majodali/project-orchestrator-service, commit 0ee98590abbc804aef1c0b9aec0c593a841a3ce2, pull request majodali/project-orchestrator-service#118 merged, node P5-N051 completed. Failing: Deploy, smoke test, promote (https://github.com/majodali/project-orchestrator-service/actions/runs/47226930335/job/144684446389). That commit is still the default branch's head.",
+      "options": [
+        "rerun the failed run",
+        "add a node for the fix",
+        "accept that the commit is not live"
+      ],
+      "default": "rerun the failed run",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
+      "standing": false,
+      "source": null
     }
   ],
   "highWater": {
