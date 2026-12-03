@@ -44,7 +44,6 @@ Gated nodes:
 
 - This project promoted to C2 (P6-N003) [executing] — T569
 - Verification of Parked decisions, the budget and the run (P6-N023) [majodali/project-orchestrator-service] [specified] — T602
-- A project select at the top of the view (P5-N048) [majodali/project-orchestrator-service] [executing] — T591
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [executing] — T594
 
 ## In progress, children carry the work
@@ -57,6 +56,7 @@ Gated nodes:
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Watches for the attached assistant and a triager for general events (P5-N033) [broken-down]
+- A project select at the top of the view (P5-N048) [majodali/project-orchestrator-service] [verifying]
 - A highlights panel with the latest account of progress (P5-N052) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -334,7 +334,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
       The record says what the triager did in its first 24 hours deployed: the events it was fired for, the decisions it closed, and what that cost.
       after P5-N044
       Note: Added at the owner's instruction, 2026-12-02 (D390, raised by the reviewer of P5-N044 and answered as the attached assistant recommended: option 1). Criterion 15's second measurement is struck from P5-N044 and carried here, because the close that merges majodali/project-orchestrator-service#110 is what deploys the triager, so the measurement cannot precede it. This node's plan needs no file (D137, standing). It waits for approval only because nothing in the service starts a node at a time: it is to be taken no earlier than 24 hours after the commit carrying the triager is deployed. The attached assistant releases it then on the owner's word. Criteria. 1. Over the first 24 hours after the deploy, from the journal: the number of triager fires by event, the decisions it closed under `mayClose` with their identifiers, the fire reports raised in the window and how many it closed, and the measured usage of its sessions. 2. The same count D391 reported (13 of 17 reports closable at d1d76cb; 7 of 17 over the one monthly journal file) is taken again at the window's end and set beside it, with P2-N161 deployed or not stated. 3. The result is recorded on P5-N033's note in at most fifteen lines, with one sentence on whether D334's allowed-close list should be re-examined; that question is asked at close as the owner's. 4. No file the service owns is touched and no code changes.
-- **A project select at the top of the view** (P5-N048, executing) [majodali/project-orchestrator-service]
+- **A project select at the top of the view** (P5-N048, verifying) [majodali/project-orchestrator-service]
   From any page of the view the owner moves to another project of the deployment in one action.
   Note: Added at the owner's instruction, 2026-12-03 ("add the nodes"), from the items the owner gave that day, recorded verbatim on P5-N001's note (item 1). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. The owner's words: "Now we have multiple projects per service instance, we need a way to navigate between projects in the view. A select at the top of the view will work for now." Criteria. 1. Every page of the view carries a select at its top listing the deployment's projects, the current one selected. Choosing another opens that project's tree. 2. With one project the select is still shown, so its place does not move when a second is added. 3. It works without a full page of script: a plain form that submits on change, with a button when script is off. 4. The index of projects at /view stays as D422 settled it. 5. A browser check covers moving from one project's tree to another's and back. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.
 - **Node titles that read as the plan** (P5-N049, executing)
