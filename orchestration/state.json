@@ -2043,7 +2043,7 @@
       "kind": "work",
       "title": "Search that reaches any node in two actions",
       "outcome": "A search box filters the tree as the owner types, over title, identifier and outcome, and clicking a match selects that node, unfolds its path and opens its panel: two actions to any node.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N050",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -2058,6 +2058,25 @@
       },
       "done": null,
       "note": "Child C5 of P5-N050, the answer to the owner's words about finding and drilling down in few steps. Criteria: the three items under C5 in docs/specs/p5-n050-view-redesign.md, The children; the behaviour is that document's section Search, and reach in two actions. A node shows when it matches, when an ancestor matches, or when a descendant matches, so every match is reachable and no branch shows whose subtree holds no match; ancestor paths are dimmed and matched text marked. Clearing the box restores the fold state the owner had before typing. The box sits in the row above the tree with the \"Next needing you\" control, \"Collapse all\" and the count shown of the total; the four fold presets go (the plan, What is removed from the page).\n\nWaits for P5-N063, which builds the row the box sits in. Work in majodali/project-orchestrator-service, src/view/appScript.ts and treePage.ts; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031).\n\nIt rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy)."
+    },
+    {
+      "id": "P5-N072",
+      "kind": "check",
+      "title": "Verification of Search that reaches any node in two actions",
+      "outcome": "P5-N067 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N067",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n050-view-redesign.md",
+        "spec": "docs/specs/p5-n050-view-redesign.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N068",
@@ -22145,7 +22164,7 @@
       "id": "T684",
       "node": "P5-N067",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtS5oFVetqVwXQEcfu",
@@ -22154,11 +22173,11 @@
         "out": null
       },
       "opened": "2026-12-03T21:57:37Z",
-      "closed": null,
+      "closed": "2026-12-03T22:21:19Z",
       "base": "db6866edbc583fb41b07cd7b8d186de5f333f6d2",
-      "ref": null,
-      "pr": null,
-      "summary": "Add a search box above the plan tree that filters by title, identifier and outcome; clicking a match selects the node, unfolds its path and opens its panel.",
+      "ref": "8d3425d35385dc3325783b96a3cfc1f5caca2fd1",
+      "pr": "majodali/project-orchestrator-service#136",
+      "summary": "The search box above the tree filters by title, identifier and outcome; a row shows itself, an ancestor match, or a descendant match, dims path-only rows, marks matches, force-opens visible folds, and clicking unfolds, selects and opens the panel. Clearing restores the prior fold state. New browser check searchCheck.ts covers all three criteria.",
       "notes": null,
       "taken": "service"
     },
@@ -29508,6 +29527,18 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T677 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D476",
+      "node": "P5-N067",
+      "question": "C5's own criteria list names only the search box and reaching a node in two actions. The node's note and the specification's contract table also place \"Collapse all\" and the row's shown total count in the same row above the tree, but no child's criteria build either. Add a node for them now, or leave them unbuilt for now?",
+      "options": [],
+      "default": "add a node for \"Collapse all\" and the row's total count",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T684 at close.",
       "standing": false,
       "source": null
     }
