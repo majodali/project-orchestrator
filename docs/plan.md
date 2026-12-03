@@ -12,6 +12,7 @@ Open decisions:
 
 - D488 on The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service]: A pull request that makes a new environment variable required in scripts/smoke-test.sh can never pass its own preview run: workflow_dispatch always runs main's copy of preview.yml, which lacks the variable until the merge. P2-N059 hit this at T671 and T675. Add a node to fix that ordering trap? Default: Add a node: have preview.yml supply smoke-test.sh's whole environment from repository variables, or have the deploy step read the env from the deployed ref, so a newly required variable arrives with the script that requires it.
 - D489 on The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service]: Post-merge check failed: repository majodali/project-orchestrator-service, commit 2f0782e0eb88c9c73bd2aa64c691e4d87d71fa82, pull request majodali/project-orchestrator-service#128 merged, node P2-N059 completed. Failing: Deploy, smoke test, promote (https://github.com/majodali/project-orchestrator-service/actions/runs/47228356479/job/144688524732). That commit is still the default branch's head. Default: rerun the failed run
+- D490 on The fixture restored by every preview deploy (P2-N196) [majodali/project-orchestrator-service]: scripts/preview-reset-state.json's exact content is my reconstruction of D293's described fixture shape (P1-N001 broken-down root; P1-N002 identified; P1-N003 specified/break down; P1-N004 identified, carrying majodali/project-orchestrator-service; P1-N005 specified/execute), built from docs/plan.md's record, not read byte-for-byte from majodali/orchestrator-preview (outside this session's GitHub scope). Keep this reconstruction, or replace it with the fixture's exact committed content? Default: Keep this reconstruction: it validates and exercises every stage a preview demonstration needs.
 
 Gated nodes:
 
@@ -40,7 +41,6 @@ Gated nodes:
 - The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [executing] — T713
 - Verification of Several projects and repositories in one instance (P2-N200) [specified] — T723
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing] — T717
-- The fixture restored by every preview deploy (P2-N196) [majodali/project-orchestrator-service] [executing] — T724
 - Verification of What a reviewer needs from the preview, answered by the service (P2-N201) [specified] — T727
 - A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service] [verifying] — T722
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
@@ -69,6 +69,7 @@ Gated nodes:
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - Several projects and repositories in one instance (P2-N026) [verifying]
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
+- The fixture restored by every preview deploy (P2-N196) [majodali/project-orchestrator-service] [verifying]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [verifying]
 
 ## Waiting on a dependency
@@ -917,9 +918,9 @@ Documents: [plan](plans/orchestration-service.md).
       A verification takes the preview stack with preview_reserve, which dispatches its own pull request's build, re-dispatches and releases early, while a verify claim dispatches nothing and names whichever task holds the stack.
       [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
       Note: Criteria 1 to 8 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. The thin slice that runs end to end: the two journal lines and the derivation (F1, the holder is the earliest unreleased line, not the latest), preview_reserve with its five refusals, the verify claim's dispatch removed and its previewReservation key (F2), and criterion 8's end-to-end run against this pull request's own preview deployment. Starts by itself (D204): nothing new in repository, grant, credential or spending, and the owner's actions are none. D473 answered A, which moves the dispatch here and supersedes P2-N074's criterion 13.
-    - **The fixture restored by every preview deploy** (P2-N196, executing) [majodali/project-orchestrator-service]
+    - **The fixture restored by every preview deploy** (P2-N196, verifying) [majodali/project-orchestrator-service]
       Every preview deploy writes the fixture project back to its reset state in one commit, through project_reset, which refuses any project a deployment's RESETTABLE_PROJECTS does not name.
-      [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
+      [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md) · 1 open decision
       Note: Criteria 9 to 13 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. project_reset on its own store entry point (F5: store.write can neither clear a journal nor write over a base state that does not parse, which is D293's case), RESETTABLE_PROJECTS as configuration and never code (D067), template.yaml's empty default rather than a deploy.yml line (F6), and the preview.yml step that posts the reset state after the endpoint and firedFor checks (F7). Independent of the reservation, P2-N194 (RU-018), so it may be dispatched alongside it. Starts by itself (D204); the owner's actions are none, RESETTABLE_PROJECTS coming from a variable the preview already reads. D474 answered A: project_reset may ship in the production function on its configuration bound.
     - **The reviewer's page and the process pages on the reservation** (P2-N198, specified)
       The reviewer's page and the process pages say that one verification holds the preview stack and that the stack deploys only when a session asks, with the three terms and the daily refresh recorded.

@@ -6360,7 +6360,7 @@
       "kind": "work",
       "title": "The fixture restored by every preview deploy",
       "outcome": "Every preview deploy writes the fixture project back to its reset state in one commit, through project_reset, which refuses any project a deployment's RESETTABLE_PROJECTS does not name.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N121",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -6373,6 +6373,25 @@
       },
       "done": null,
       "note": "Criteria 9 to 13 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. project_reset on its own store entry point (F5: store.write can neither clear a journal nor write over a base state that does not parse, which is D293's case), RESETTABLE_PROJECTS as configuration and never code (D067), template.yaml's empty default rather than a deploy.yml line (F6), and the preview.yml step that posts the reset state after the endpoint and firedFor checks (F7).\n\nIndependent of the reservation, P2-N194 (RU-018), so it may be dispatched alongside it. Starts by itself (D204); the owner's actions are none, RESETTABLE_PROJECTS coming from a variable the preview already reads. D474 answered A: project_reset may ship in the production function on its configuration bound."
+    },
+    {
+      "id": "P2-N202",
+      "kind": "check",
+      "title": "Verification of The fixture restored by every preview deploy",
+      "outcome": "P2-N196 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N196",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n121-preview-reservation.md",
+        "spec": "docs/specs/p2-n121-preview-reservation.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N198",
@@ -23427,7 +23446,7 @@
       "id": "T724",
       "node": "P2-N196",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2Mru2yDFy7GpkNrbnBZ",
@@ -23436,11 +23455,11 @@
         "out": null
       },
       "opened": "2026-12-03T23:36:50Z",
-      "closed": null,
+      "closed": "2026-12-03T23:39:00Z",
       "base": "45e48aa50d3956c642d14792b7bed3f6fa765295",
-      "ref": null,
-      "pr": null,
-      "summary": "Implement project_reset (store entry point, RESETTABLE_PROJECTS loader, MCP tool), the reset-state file, and the preview.yml step that posts it after every preview deploy (C2, criteria 9-13).",
+      "ref": "56c66e00169966e616b3c4e2ee5084ac7738765a",
+      "pr": "majodali/project-orchestrator-service#142",
+      "summary": "project_reset (store resetState, never parsing the base state) gated by RESETTABLE_PROJECTS; template.yaml/deploy.sh/preview.yml wiring; the reset-state file and preview-reset.sh, run after live is promoted and the endpoint/firedFor checks. npm test/lint/format/build pass.",
       "notes": null,
       "taken": "service"
     },
@@ -31048,6 +31067,18 @@
       "chosen": null,
       "decided": null,
       "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D490",
+      "node": "P2-N196",
+      "question": "scripts/preview-reset-state.json's exact content is my reconstruction of D293's described fixture shape (P1-N001 broken-down root; P1-N002 identified; P1-N003 specified/break down; P1-N004 identified, carrying majodali/project-orchestrator-service; P1-N005 specified/execute), built from docs/plan.md's record, not read byte-for-byte from majodali/orchestrator-preview (outside this session's GitHub scope). Keep this reconstruction, or replace it with the fixture's exact committed content?",
+      "options": [],
+      "default": "Keep this reconstruction: it validates and exercises every stage a preview demonstration needs.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T724 at close.",
       "standing": false,
       "source": null
     }
