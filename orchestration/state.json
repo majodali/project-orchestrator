@@ -4161,7 +4161,7 @@
       "repository": "majodali/project-orchestrator-service",
       "after": [],
       "hold": null,
-      "start": "approve",
+      "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n025-service-state-store.md",

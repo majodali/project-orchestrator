@@ -28,7 +28,6 @@ Gated nodes:
 - Article 8 amendment proposal (P3-N012): Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.
 - This project's nodes in the outcome-and-edge form (P3-N008): owner review of the plan
 - Verification of Pilot enlistment of methodology-tools (P4-N078): parked decision(s) D457, D458 open on P4-N027
-- The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service]: start needs the owner's approval
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service]: start needs the owner's approval
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
 - A preview a verification can rely on for its own pull request (P2-N121): start needs the owner's approval
@@ -36,6 +35,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [specified]
+- The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
