@@ -31,11 +31,10 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Adoption by Allegro (P6-N001) [specified]
-- The two process pages rewrapped inside their bounds (P2-N166) [verifying]
 
 ## In flight
 
-None.
+- The two process pages rewrapped inside their bounds (P2-N166) [verifying] — T558
 
 ## In progress, children carry the work
 
