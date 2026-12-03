@@ -37,11 +37,11 @@ Gated nodes:
 
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [specified]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [planned]
-- The parked decision, the budget and the run in the process pages (P6-N015) [specified]
 
 ## In flight
 
 - This project promoted to C2 (P6-N003) [executing] — T569
+- The parked decision, the budget and the run in the process pages (P6-N015) [executing] — T588
 
 ## In progress, children carry the work
 
@@ -187,7 +187,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     The service carries the decision's parked field, a node's budget, the run's journal lines, its wake and run_read, with every refusal and the one decision its specification fixes.
     [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md) · 1 open decision
     Note: Child A of P6-N010, from its plan (docs/plans/p6-n010-parked-decisions-and-runs.md, The children) and its specification (docs/specs/p6-n010-parked-decisions-and-runs.md, Entered by the break down step). Entered specified by the break down step, T581, so it offers execute and needs no planning step of its own. Its criteria are the specification's twelve, "Criteria of child A — the service", which supersede the plan's nine where findings F2, F4, F5, F6 and F7 move them; the shapes of parked, budget, the three journal lines, the one decision, the journal window and run_read are in the specification's "The shapes", read against majodali/project-orchestrator-service at e4dc309. Writes majodali/project-orchestrator-service, in the project's permanently approved scope (RU-016). No dependency: independent of P6-N005 to P6-N009, touching neither the fence, the acceptance check, the tool points, the merge rule nor the review rules (RU-018). P6-N015, child B, waits on this node because it describes what this node enforces.
-  - **The parked decision, the budget and the run in the process pages** (P6-N015, specified)
+  - **The parked decision, the budget and the run in the process pages** (P6-N015, executing)
     This repository's process and role pages carry the two fields, the deferred done move, the fires a budget stops, the one decision, the run's records and run_read, on docs/process/runs.md (D418).
     after P6-N014 · [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md)
     Note: Child B of P6-N010, from its plan (docs/plans/p6-n010-parked-decisions-and-runs.md, The children) and its specification (docs/specs/p6-n010-parked-decisions-and-runs.md, Entered by the break down step). Entered specified by the break down step, T581, so it offers execute and needs no planning step of its own. Its criteria are the specification's six, "Criteria of child B — the process pages", which supersede the plan's four: criterion 2 names D418's page and its links, criterion 3 each page's line figure. The pages are docs/process/state-model.md (the two fields, their shapes, their writers, that budget is not part of a node's scope, the write-time nesting refusal and that no invariant is added), the new docs/process/runs.md (the three mechanisms, at most 300 lines, D418), docs/process/task-loop.md (links from "Stop conditions as code" and "Pull requests and done"), docs/process/how-we-work.md (the first two mechanisms in at most four sentences, with a link), the three role pages under .claude/agents/ with sync_agents.ts --check, and docs/vocabulary.md (the budget row in the plan's wording, D419). Writes this repository, in the project's approved scope (RU-016). Waits on P6-N014 because it describes what the service enforces; no sentence may claim a behaviour P6-N014 did not build. Independent of P6-N005 to P6-N009 (RU-018). Criterion 3 reads how we work's bound as the figure it stands at when this node's task opens, or D420's answer if that decision has closed by then.
