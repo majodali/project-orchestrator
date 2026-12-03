@@ -33,6 +33,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [specified]
+- A highlights panel with the latest account of progress (P5-N052) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
@@ -41,7 +42,6 @@ Gated nodes:
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [executing] — T625
 - What a run measures (P6-N011) [majodali/project-orchestrator-service] [planned] — T632
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T619
-- Verification of A highlights panel with the latest account of progress (P5-N053) [majodali/project-orchestrator-service] [specified] — T635
 - A node's showcase, opened from the node panel (P5-N056) [majodali/project-orchestrator-service] [executing] — T611
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T633
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
@@ -56,7 +56,6 @@ Gated nodes:
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Watches for the attached assistant and a triager for general events (P5-N033) [broken-down]
-- A highlights panel with the latest account of progress (P5-N052) [majodali/project-orchestrator-service] [verifying]
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -97,6 +96,7 @@ Gated nodes:
 ## Blocked
 
 - Verification of An open decision in the node panel, with its context or a call to the assistant (P5-N055) [majodali/project-orchestrator-service] [specified] — T605: All seven criteria are met on content (verified at d9dd7b9; build, tests, lint, format and ten browser checks pass). The close is refused: since task_open, #117 (P5-N048) merged and #118 now conflicts with main. Rework: merge origin/main into t594-p5-n051-decision-context, resolving the route-key regex in test/viewDeployWiring.test.ts, keeping the discuss route.
+- Verification of A highlights panel with the latest account of progress (P5-N053) [majodali/project-orchestrator-service] [specified] — T635: Failed. PR majodali/project-orchestrator-service#120 (head ca5d503) no longer merges: conflicts in src/model/schema.ts, src/stateTools.ts, src/view/html.ts against main e7712e2 (#119, #117 landed after its base); rebase needed. Criterion 2's "by which kind of session" unmet: the panel shows the raw session identifier, no kind. Criteria 1, 3-6 met; all checks pass.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -361,7 +361,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 - **A highlights panel with the latest account of progress** (P5-N052, verifying) [majodali/project-orchestrator-service]
   The view shows the most recent short account of how the project is progressing, with when it was written, so the owner does not have to ask.
   Note: Added at the owner's instruction, 2026-12-03 ("add the nodes"), from the items the owner gave that day, recorded verbatim on P5-N001's note (item the last). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. The owner's words: "Perhaps we should have a small \"highlights\" panel that has the most recent \"how is the project progressing\" summary, so I don't need to ask." The service runs no model (a standing constraint), so a session writes the account and the service stores and shows it. Criteria. 1. A tool, highlights_set, takes a text bounded to 1,200 characters and the session, and stores it in the state file with its time and session; it replaces the previous one, and the journal keeps each. It needs no open task and no ownerInstruction, and changes nothing else. 2. The view shows the panel at the top of a project's tree: the text, how long ago it was written and by which kind of session. Older than 24 hours, it is marked stale. 3. Beside the text the panel shows figures the service computes itself at each read, so they are never stale: work nodes done against total, nodes finished in the last 24 hours and the last 7 days, tasks open, decisions open, nodes waiting on the owner. 4. The triager's events gain one that wakes the attached assistant through the mailbox when the highlights are older than 24 hours and the plan has changed since they were written; it fires at most once a day. 5. The text is shown as text: no markup in it is rendered. 6. Tests cover a set, a replace, the bound, the stale mark and the computed figures; a browser check covers the panel. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.
-  - check: **Verification of A highlights panel with the latest account of progress** (P5-N053, specified) [majodali/project-orchestrator-service]
+  - check: **Verification of A highlights panel with the latest account of progress** (P5-N053, specified, blocked: T635: Failed. PR majodali/project-orchestrator-service#120 (head ca5d503) no longer merges: conflicts in src/model/schema.ts, src/stateTools.ts, src/view/html.ts against main e7712e2 (#119, #117 landed after its base); rebase needed. Criterion 2's "by which kind of session" unmet: the panel shows the raw session identifier, no kind. Criteria 1, 3-6 met; all checks pass.) [majodali/project-orchestrator-service]
     P5-N052 is verified against its outcome.
 - **A node's showcase, opened from the node panel** (P5-N056, executing) [majodali/project-orchestrator-service]
   The files or the report a task names as its showcase open in the browser straight from the node panel and from a decision's context.

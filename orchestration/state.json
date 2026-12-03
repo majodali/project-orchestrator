@@ -1924,7 +1924,10 @@
       "parent": "P5-N052",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T635: Failed. PR majodali/project-orchestrator-service#120 (head ca5d503) no longer merges: conflicts in src/model/schema.ts, src/stateTools.ts, src/view/html.ts against main e7712e2 (#119, #117 landed after its base); rebase needed. Criterion 2's \"by which kind of session\" unmet: the panel shows the raw session identifier, no kind. Criteria 1, 3-6 met; all checks pass."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -20521,7 +20524,7 @@
       "id": "T635",
       "node": "P5-N053",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mthx2VPnPueNg3CG8o",
@@ -20530,11 +20533,11 @@
         "out": null
       },
       "opened": "2026-12-03T19:51:08Z",
-      "closed": null,
+      "closed": "2026-12-03T19:55:17Z",
       "base": "c2c89cf0e4f5e7b161722b3582e8a644ca973f72",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N052, a highlights panel with the latest account of progress, against its outcome and criteria: check every criterion against the pull request at its head, its checks and branch, and close with the verdict.",
+      "summary": "Failed. PR majodali/project-orchestrator-service#120 (head ca5d503) no longer merges: conflicts in src/model/schema.ts, src/stateTools.ts, src/view/html.ts against main e7712e2 (#119, #117 landed after its base); rebase needed. Criterion 2's \"by which kind of session\" unmet: the panel shows the raw session identifier, no kind. Criteria 1, 3-6 met; all checks pass.",
       "notes": null,
       "taken": "service"
     },
