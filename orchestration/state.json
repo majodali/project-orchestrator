@@ -1945,10 +1945,7 @@
       "parent": "P5-N051",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T605: All seven criteria are met on content (verified at d9dd7b9; build, tests, lint, format and ten browser checks pass). The close is refused: since task_open, #117 (P5-N048) merged and #118 now conflicts with main. Rework: merge origin/main into t594-p5-n051-decision-context, resolving the route-key regex in test/viewDeployWiring.test.ts, keeping the discuss route."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -20312,7 +20309,7 @@
       "id": "T619",
       "node": "P5-N051",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrFKaqvELJssskVQ7g",
@@ -20321,11 +20318,11 @@
         "out": null
       },
       "opened": "2026-12-03T19:24:59Z",
-      "closed": null,
+      "closed": "2026-12-03T20:16:42Z",
       "base": "29dfed6c8fe045f47aa3ebcffe511fe452a4ff67",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: merge main into t594-p5-n051-decision-context to resolve the conflict in test/viewDeployWiring.test.ts (route-key regex) that #117 introduced, keeping the discuss route, then close PR #118.",
+      "ref": "3f7406c761d195a8de3629b0fb11b6dd48511826",
+      "pr": "majodali/project-orchestrator-service#118",
+      "summary": "Rework: merged main into t594-p5-n051-decision-context. Kept both import sets in stateTools.ts (DECISION_SUMMARY_MAX_CHARS alongside FENCE_NAME/FENCE_ROLES) and combined both route-key additions (GET /view/go, POST .../decision/{id}/discuss) in viewDeployWiring.test.ts. Build, 965 tests, lint, format and all 11 browser checks pass; PR #118 is clean, mergeable, CI green.",
       "notes": null,
       "taken": "service"
     },
