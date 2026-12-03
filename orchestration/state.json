@@ -25872,9 +25872,11 @@
         "the owner alone for on-green and any session for owner-approves, so a session may only raise the bar"
       ],
       "default": "the owner alone, by ownerInstruction or the view, a session's write refused and the project default applying",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T587 at close.",
+      "chosen": "the owner alone for on-green and any session for owner-approves, so a session may only raise the bar",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer. It differs from the default: a session can then only raise the bar.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2 all as recommended",
       "standing": false,
       "source": null
     },
