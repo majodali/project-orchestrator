@@ -112,7 +112,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The repository on a node** (P2-N055) — When: 2026-11-24. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The view over several projects** (P2-N057) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The pilot on this deployment** (P2-N058) — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
-- [x] **Repository set through node_update, and the README's settings corrected** (P2-N065) — When: 2026-11-24. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The repository field on node_update, and the README's settings table** (P2-N065) — When: 2026-11-24. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The node's repository in this project** (P2-N056) — When: 2026-11-24. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Orchestrator session that keeps work moving** (P2-N027) — When: 2026-12-01. Status: done. Pointer: [plan](plans/orchestrator-session.md), [spec](specs/orchestrator-session.md).
 - [x] **Decision script and settings of the orchestrator** (P2-N030) — When: 2026-11-17. Status: done. Pointer: [plan](plans/orchestrator-session.md), [spec](specs/orchestrator-session.md).

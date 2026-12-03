@@ -4293,7 +4293,7 @@
     {
       "id": "P2-N065",
       "kind": "work",
-      "title": "Repository set through node_update, and the README's settings corrected",
+      "title": "The repository field on node_update, and the README's settings table",
       "outcome": "`node_update` sets and clears a node's repository under a task or the owner's instruction, and the service's README lists the deployment's settings as they now are.",
       "stage": "done",
       "parent": "P2-N026",
