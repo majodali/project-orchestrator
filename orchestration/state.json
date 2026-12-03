@@ -25045,9 +25045,11 @@
         "keep it the owner's but strike the term and say \"a change that adds a path\""
       ],
       "default": "keep it the owner's, by ownerInstruction, and ratify the term widening, which adds nothing to build",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T566 at close.",
+      "chosen": "Widening is ratified and stays the owner's to approve, with more than option 1 says: fences are named so that several nodes use one; a fence may carry role names and is then usable only in nodes with those roles; a planner may construct and use a narrower fence without approval, and a fence wider than those it has been given only with approval.",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, in their own words, which go beyond the options; the words are recorded verbatim on P6-N005's note with what they change in the design.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. Yes \"widening\" is ratified and widening must be approved. Fences will need names so they can be used in different nodes. They may also be given role names, and can only be used in nodes with those roles. A planner can construct and use a narrower fence without approval, but can only construct or use a fence that is wider than the fences it has been given with approval.",
       "standing": false,
       "source": null
     },
