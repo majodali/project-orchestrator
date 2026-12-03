@@ -35,7 +35,7 @@ Dependencies are in the state file, not in sibling order.
   - P6-N009 [identified] The review rules
   - P6-N010 [broken-down] Parked decisions, the budget and the run — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
     - P6-N014 [done] The parked decision, the budget and the run in the service — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
-    - P6-N015 [verifying] The parked decision, the budget and the run in the process pages — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
+    - P6-N015 [done] The parked decision, the budget and the run in the process pages — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
     - P6-N018 [executing] A budget's stop that holds while its decision is open
   - P6-N011 [identified] What a run measures
   - P6-N012 [identified] Allegro's first budgeted run
