@@ -2021,7 +2021,10 @@
       "parent": "P5-N056",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T645: Criterion 8 not met: four existing tests had expectations updated, and the pull request names only three — test/loopFixes.test.ts's GithubAppPullRequests fixture (mergeCommitSha: null) is unnamed, as is test/support/view.ts's helper. Criteria 1-7 met; every check passes at 2609e4e. Rework: name both in the description."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -20858,7 +20861,7 @@
       "id": "T645",
       "node": "P5-N062",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mr31AatELynNwXoMY9",
@@ -20867,11 +20870,11 @@
         "out": null
       },
       "opened": "2026-12-03T20:10:42Z",
-      "closed": null,
+      "closed": "2026-12-03T20:17:13Z",
       "base": "02c0fa372b63956e35200d02c77db01c4c3a4713",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N056, a node's showcase opened from the node panel, against its outcome and criteria: read its plan document and the head of each pull request, check each criterion, and close with the verdict.",
+      "summary": "Criterion 8 not met: four existing tests had expectations updated, and the pull request names only three — test/loopFixes.test.ts's GithubAppPullRequests fixture (mergeCommitSha: null) is unnamed, as is test/support/view.ts's helper. Criteria 1-7 met; every check passes at 2609e4e. Rework: name both in the description.",
       "notes": null,
       "taken": "service"
     },
