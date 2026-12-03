@@ -16,7 +16,6 @@ Open decisions:
 
 Gated nodes:
 
-- Adoption by Allegro (P6-N001): start needs the owner's approval
 - The triager's first 24 hours measured (P5-N047): start needs the owner's approval
 - Article 8 amendment proposal (P3-N012): Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.
 - This project's nodes in the outcome-and-edge form (P3-N008): owner review of the plan
@@ -33,7 +32,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-None.
+- Adoption by Allegro (P6-N001) [identified]
 
 ## In flight
 
@@ -127,7 +126,7 @@ Documents: [plan](plans/orchestrator-v1.md).
 
 ### Adoption by Allegro (P6-N001)
 
-Stage: identified, waiting on the owner.
+Stage: identified, ready, starts automatically.
 
 The orchestrator holds what majodali/allegro requires of it, so that project can adopt it for its own work.
 

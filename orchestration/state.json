@@ -297,7 +297,7 @@
       "repository": null,
       "after": [],
       "hold": null,
-      "start": "approve",
+      "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": null,
