@@ -822,7 +822,7 @@
       "kind": "work",
       "title": "This repository's pin moved past the parked decision",
       "outcome": "This repository's pinned service version knows a decision's parked field, so `npm run check` reports the state file as canonical and a render keeps the field.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N001",
       "repository": null,
       "after": [],
@@ -833,7 +833,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": "Added at the owner's instruction, 2026-12-03 (D446, raised by the reviewer of P6-N010 and answered with its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository.\n\nWhy. package.json pins majodali/project-orchestrator-service at cdd03fa, which predates P6-N014's merge (c4a143f). The pinned CLI does not know a decision's parked field: `npm run check` adds the warning \"orchestration/state.json is not in the canonical format\", and `npm run render` would strip parked: true from the decisions that carry it.\n\nCriteria.\n1. The pin moves to a commit of majodali/project-orchestrator-service that is deployed at the time and is c4a143f or later; the pull request names it and how it was read as deployed (service_identity).\n2. `npm run check` reports no canonical-format warning for the state file, and `npm run render` leaves every parked field in place; the pull request shows both.\n3. docs/process/state-model.md names the parked field if it does not already, in at most three lines.\n4. `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is committed."
     },
     {
@@ -841,7 +841,7 @@
       "kind": "check",
       "title": "Verification of This repository's pin moved past the parked decision",
       "outcome": "P6-N025 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N025",
       "repository": null,
       "after": [],
@@ -852,7 +852,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": null
     },
     {
@@ -20197,7 +20197,7 @@
       "id": "T623",
       "node": "P6-N026",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrNnJnRQUG5itqMwof",
@@ -20206,11 +20206,11 @@
         "out": null
       },
       "opened": "2026-12-03T19:28:09Z",
-      "closed": null,
+      "closed": "2026-12-03T19:33:58Z",
       "base": "457d59779220cdae27717a1a846cf91cbd6a2d27",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P6-N025, this repository's pin moved past the parked decision, against its outcome and criteria: the pull request's diff, the files as they are, its branch and its checks.",
+      "ref": "bc7d5255f52b033d7a3b7fa47fb7ca797487abb0",
+      "pr": "majodali/project-orchestrator#178",
+      "summary": "P6-N025 verified. All four criteria met on PR #178 at bc7d525: pin is 659edbce, which service_identity reports live and which has c4a143f as an ancestor; check shows no canonical-format warning (the old pin does, same state file); render byte-identical, both parked fields kept; state-model.md already names parked; test, typecheck, lint, format pass; only package files changed.",
       "notes": null,
       "taken": "service"
     },
