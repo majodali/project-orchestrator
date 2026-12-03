@@ -22,7 +22,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The owner's queue in the empty panel (P5-N068) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 
@@ -33,6 +32,7 @@ Gated nodes:
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
 - Search that reaches any node in two actions (P5-N067) [majodali/project-orchestrator-service] [verifying] — T704
+- The owner's queue in the empty panel (P5-N068) [majodali/project-orchestrator-service] [verifying] — T726
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629

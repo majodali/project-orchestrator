@@ -23464,6 +23464,27 @@
       "summary": "Add the deploy role a statement for the PlanStateBucket S3 bucket in docs/deploy-role-permissions.md, check the preview page, add a runbook owner action, and note the update-on-template-change rule.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T726",
+      "node": "P5-N068",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mt8NRoZjkyzsfqwweF",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T23:38:20Z",
+      "closed": null,
+      "base": "008e5e673e967ebd5314b386455d70ffd2f6976a",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of PR #135: resolve main-merge conflict in t682-p5-n068-owners-queue again, and fix ownerQueueCheck.ts to wait on data-node-panel-for instead of the racing data-selected attribute.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
