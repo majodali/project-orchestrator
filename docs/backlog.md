@@ -208,7 +208,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The records of where the state lives** (P2-N138) — When: after P2-N137. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
 - [ ] **Several projects and repositories in one instance** (P2-N026) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n026-several-projects.md), [spec](specs/p2-n026-several-projects.md).
 - [ ] **The view over several projects** (P2-N057) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
-- [ ] **The pilot on this deployment** (P2-N058) — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
+- [ ] **The pilot on this deployment** (P2-N058) — When: not dated. Status: executing, ready, starts automatically. Pointer: `orchestration/state.json`.
 - [ ] **The bare endpoint path retired** (P2-N059) [majodali/project-orchestrator-service] — When: after P2-N058. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **View that updates itself and leads with what matters** (P2-N028) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/view-that-leads-and-updates.md).
 - [ ] **Session, duration and criteria on pages** (P2-N039) [majodali/project-orchestrator-service] — When: not dated. Status: specified, waiting on the owner. Pointer: `orchestration/state.json`.
