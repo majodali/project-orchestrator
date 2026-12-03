@@ -33,7 +33,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [specified]
-- The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
@@ -47,6 +46,7 @@ Gated nodes:
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T633
 - Verification of Pilot enlistment of methodology-tools (P4-N078) [specified] — T637
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
+- The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [verifying] — T639
 
 ## In progress, children carry the work
 
