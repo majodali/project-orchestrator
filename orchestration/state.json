@@ -23606,9 +23606,11 @@
         "Something else"
       ],
       "default": "Fire or dispatch an implementer session in majodali/project-orchestrator for P5-N044 execute",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T548 at close.",
+      "chosen": "Fire or dispatch an implementer session in majodali/project-orchestrator for P5-N044 execute",
+      "decided": "2026-12-03",
+      "rationale": "Done by the attached assistant on the owner's word, 2026-12-03: the node's repository is cleared, so the service fires this repository's implementer for its execute step. The owner merged #110 by hand first.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "#110 merged; clear it.",
       "standing": false,
       "source": null
     },
