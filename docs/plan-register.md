@@ -111,12 +111,12 @@ Dependencies are in the state file, not in sibling order.
     - P4-N024 [done] Pruned document set — plan: plans/rebuild.md
     - P4-N025 [done] README and generated Backlog — plan: plans/rebuild.md
     - P4-N026 [done] Upstream proposals batch — plan: plans/rebuild.md
-    - P4-N027 [broken-down] Pilot enlistment of methodology-tools — plan: plans/pilot-enlistment-methodology-tools.md
+    - P4-N027 [verifying] Pilot enlistment of methodology-tools — plan: plans/pilot-enlistment-methodology-tools.md
       - P4-N044 [done] Backlog reader in the state importer
       - P4-N049 [done] State directory created by the importer
       - P4-N045 [done] methodology-tools' plan as a state file
       - P4-N047 [done] The pilot's first task through its own instance
-      - P4-N059 [verifying] methodology-tools' Binding block at the pinned methodology version — spec: specs/p4-n059-binding-block-pin.md
+      - P4-N059 [done] methodology-tools' Binding block at the pinned methodology version — spec: specs/p4-n059-binding-block-pin.md
     - P4-N031 [done] Document paths changed through the service — plan: plans/rebuild.md
     - P4-N032 [done] Linked plans and specs archived — plan: plans/rebuild.md
   - P4-N010 [done] Task cost capture — plan: plans/rebuild.md
