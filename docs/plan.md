@@ -48,6 +48,7 @@ Gated nodes:
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing] — T717
 - Verification of A write that commits never answers an error (P2-N173) [majodali/project-orchestrator-service] [specified] — T730
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
+- Verification of The deploy role's permissions for the plan state bucket (P2-N203) [majodali/project-orchestrator-service] [specified] — T731
 
 ## In progress, children carry the work
 
@@ -1068,6 +1069,8 @@ Documents: [plan](plans/orchestration-service.md).
   The deploy role's permissions page names what creating and managing the plan state bucket needs, for production and the preview, so the owner can apply it and production deploys again.
   2 open decisions
   Note: Added at the owner's instruction, 2026-12-03 (D477: "add the node for the fix"). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204): the pull request changes documents only; applying the statement in AWS is the owner's action and is asked at close. Why. majodali/project-orchestrator-service#129 (P2-N135) added `PlanStateBucket`, an AWS::S3::Bucket, to template.yaml. The deploy of its merge commit 5448428 failed (run 47214781659): CREATE_FAILED on PlanStateBucket with code 403, and the stack rolled back, so production still serves f7fe2da. docs/deploy-role-permissions.md allows the deploy role S3 actions only on `aws-sam-cli-managed-default-*`, and #129 did not change that page or name an owner action. Every later merge fails the same way until the role is widened. A rerun before then fails again. Criteria. 1. docs/deploy-role-permissions.md gains a statement, written out in full, for the bucket CloudFormation creates for `PlanStateBucket` in the service's stack: the actions its creation, update, tagging, encryption, public access block and deletion need, and the lifecycle configuration P2-N137 will add, on the narrowest resource the generated name allows. The pull request quotes the failed run's own event for the denied action, or says that the log does not carry it and how the list was derived. 2. docs/deploy-role-permissions-preview.md is checked the same way for the preview stack, and the pull request says whether the preview role needs the same statement, citing a preview run on a commit that carries the bucket. 3. docs/runbook.md gains an owner action for it, in the form of the others there, with the console steps and the check that it took. 4. The page says in one sentence that a pull request adding a resource type to template.yaml updates this page and names the owner action before it merges; the implementer's role page is not changed here. 5. No code and no template change. No file the service owns is touched. Build, tests, lint and format pass. 6. At close the session asks the owner, as an owner action, to apply the statement and then repeat the failed deploy; it applies nothing itself.
+  - check: **Verification of The deploy role's permissions for the plan state bucket** (P2-N203, specified) [majodali/project-orchestrator-service]
+    P2-N188 is verified against its outcome.
 
 ## Decisions taken
 
