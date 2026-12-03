@@ -24589,9 +24589,11 @@
         "use Node's experimental path.matchesGlob"
       ],
       "default": "write the matcher in the service, so the syntax is this project's own and no dependency is added",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T561 at close.",
+      "chosen": "add picomatch",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer. The fence is a guard, and pattern matching is where a hand-written matcher goes wrong; picomatch has no dependencies of its own. The new dependency is granted by the owner's answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 all as recommended",
       "standing": false,
       "source": null
     },
