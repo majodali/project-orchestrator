@@ -80,7 +80,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N066 [done] The progress and velocity strip — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N067 [verifying] Search that reaches any node in two actions — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N068 [verifying] The owner's queue in the empty panel — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
-    - P5-N069 [executing] A node panel that leads with what needs you — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
+    - P5-N069 [verifying] A node panel that leads with what needs you — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N075 [specified] "Collapse all" and the count shown, in the row above the tree
   - P5-N051 [verifying] An open decision in the node panel, with its context or a call to the assistant
   - P5-N052 [done] A highlights panel with the latest account of progress

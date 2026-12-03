@@ -36,7 +36,6 @@ Gated nodes:
 - A parent row that shows its children's progress (P5-N065) [majodali/project-orchestrator-service] [executing] — T699
 - Search that reaches any node in two actions (P5-N067) [majodali/project-orchestrator-service] [verifying] — T704
 - Verification of The owner's queue in the empty panel (P5-N073) [majodali/project-orchestrator-service] [specified] — T697
-- A node panel that leads with what needs you (P5-N069) [majodali/project-orchestrator-service] [executing] — T700
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T686
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
@@ -59,6 +58,7 @@ Gated nodes:
 - Watches for the attached assistant and a triager for general events (P5-N033) [broken-down]
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [broken-down]
 - The owner's queue in the empty panel (P5-N068) [majodali/project-orchestrator-service] [verifying]
+- A node panel that leads with what needs you (P5-N069) [majodali/project-orchestrator-service] [verifying]
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -402,7 +402,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     - check: **Verification of The owner's queue in the empty panel** (P5-N073, specified) [majodali/project-orchestrator-service]
       P5-N068 is verified against its outcome.
       [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
-  - **A node panel that leads with what needs you** (P5-N069, executing) [majodali/project-orchestrator-service]
+  - **A node panel that leads with what needs you** (P5-N069, verifying) [majodali/project-orchestrator-service]
     A selected node's panel leads with its decisions and its outcome and criteria, and folds the rest: six sections in a fixed order, with room at the end for the items still to come.
     after P5-N063 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
     Note: Child C7 of P5-N050. Criteria: the two items under C7 in docs/specs/p5-n050-view-redesign.md, The children; the order and content are that document's section The panel: what needs you; outcome and criteria; showcase; work; dependencies; the note — the first two open, the rest folded shut. The decisions section carries D437's correction: beside a decision's summary stand "Context" and "Ask the assistant" and no "Answer"; the answer buttons appear only after the context (P5-N051, criterion 2). Section 3 is P5-N056's showcase and section 4 is P5-N057's iterations in place of the flat Tasks list: whichever has not merged leaves its place empty, and this child never builds the other's part and never waits for it (D439). The end of the list stays free for the items the owner has said will follow. C7.2 names the met count of how many criteria, the node's pull-request check state, and, where no met count exists, the check node's one verify judgement, as docs/specs/p5-n003-view-target-form.md specifies (P5-N036). Waits for P5-N063, which builds band 3's panel pane. Work in majodali/project-orchestrator-service, src/view/nodePanel.ts; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031). It rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy).
