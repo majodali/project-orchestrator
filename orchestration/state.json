@@ -23999,9 +23999,11 @@
         "not yet"
       ],
       "default": "a node of this line added after C8",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T553 at close.",
+      "chosen": "a node of this line added after C8",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "I agree with your recommendations on the decisions in ask 1.",
       "standing": false,
       "source": null
     },
