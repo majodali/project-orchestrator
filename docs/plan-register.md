@@ -27,7 +27,7 @@ Dependencies are in the state file, not in sibling order.
   - P6-N004 [identified] Allegro's plan state in its own repository
   - P6-N005 [broken-down] The fence on a node — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-on-a-node.md
     - P6-N019 [done] The fence registry and its narrowing rule — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-in-the-service.md
-    - P6-N020 [specified] A node's fence and the execute close's refusals — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-in-the-service.md
+    - P6-N020 [executing] A node's fence and the execute close's refusals — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-in-the-service.md
     - P6-N021 [specified] The fence in the process pages — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-on-a-node.md
   - P6-N006 [identified] The acceptance check on a node
   - P6-N007 [identified] The tool points on a node
