@@ -2045,7 +2045,7 @@
       "kind": "work",
       "title": "The owner's queue in the empty panel",
       "outcome": "With no node selected the panel is what the owner has to act on: every open decision, every start waiting on approval and every held node, each a link that selects its node.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N050",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -22068,6 +22068,27 @@
       "ref": null,
       "pr": null,
       "summary": "Add the progress/velocity strip to the first screen: done counts overall and by plan line, recent activity, and a 14-day nodes-done-per-day chart, computed from state already in the view.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T682",
+      "node": "P5-N068",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mut1HiJonkisYiimDn",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T21:57:17Z",
+      "closed": null,
+      "base": "2a3687275f50f72112c25e9d610c895ef3e085a5",
+      "ref": null,
+      "pr": null,
+      "summary": "Build the owner's queue for the empty node panel: open decisions, starts waiting on approval and held nodes, each a link that selects its node.",
       "notes": null,
       "taken": "service"
     }
