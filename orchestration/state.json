@@ -2472,7 +2472,7 @@
       "kind": "work",
       "title": "The pilot's first task through its own instance",
       "outcome": "A session started in methodology-tools reaches the pilot instance, `task_next` answers a node of methodology-tools, and one write commits there as the GitHub App with its journal line.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P4-N027",
       "repository": null,
       "after": [
@@ -2487,6 +2487,25 @@
       },
       "done": null,
       "note": "Child 4 of P4-N027. Criteria: docs/plans/pilot-enlistment-methodology-tools.md, section 4. Writes .mcp.json and .claude/settings.json to majodali/methodology-tools (D065) and the enlistment corrections to this repository's docs/process/how-we-work.md, so it starts on approval; the owner sets MCP_AUTH_TOKEN in that repository's cloud environment first (O3). Waits for P4-N046: .mcp.json names an endpoint the second instance's first deploy creates. The two hooks stay with P2-N006 (RU-017).\n\nRe-pointed by D140, answered A by the owner on 2026-11-22: the pilot joins this deployment as its second project, P4-N046 is removed, and this node is re-pointed at a project path here. It now waits for P2-N058 (The pilot on this deployment), which makes majodali/methodology-tools reachable on its own project path. This node's title, its outcome and section 4 of docs/plans/pilot-enlistment-methodology-tools.md still speak of the pilot's own instance and of a second instance's endpoint; they have not been rewritten, and a planning step should do so, saying what of this node remains once P2-N058 exists. Owner action O2, the deploy role's wider policy, falls away with P4-N046."
+    },
+    {
+      "id": "P4-N076",
+      "kind": "check",
+      "title": "Verification of The pilot's first task through its own instance",
+      "outcome": "P4-N047 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P4-N047",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P4-N059",
@@ -18685,7 +18704,7 @@
       "id": "T577",
       "node": "P4-N047",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtVPUkmHNbU2JetMfw",
@@ -18694,11 +18713,11 @@
         "out": null
       },
       "opened": "2026-12-03T10:17:30Z",
-      "closed": null,
+      "closed": "2026-12-03T10:26:29Z",
       "base": "77b30869e767d71be889d18bb0c9db667b6b8de2",
-      "ref": null,
-      "pr": null,
-      "summary": "Run the pilot's first trial through its own instance/project path on this deployment: verify methodology-tools' .mcp.json and settings reach the service, run a throwaway task via a session started there, and correct the enlistment page.",
+      "ref": "8282ea38cd28190d3b4a93685d7e7c549580abe6",
+      "pr": "majodali/project-orchestrator#168",
+      "summary": "Ran the pilot trial: a helper session rooted in a methodology-tools clone reached the service on its project path; service_identity, task_next, task_open, task_close all succeeded, two commits landed there with journal lines. Section 4's criteria ticked and recorded.",
       "notes": null,
       "taken": "service"
     }
@@ -25081,6 +25100,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T575 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D425",
+      "node": "P4-N047",
+      "question": "D424 (open, on P2-N058) asks whether \"Enlisting a repository\" should split enlistment from task-loop adoption (the two hooks), or leave it to P2-N006 with no page change. This trial corroborates D424's premise: methodology-tools reaches the service and has its own state file without the hooks. Resolve D424 with its stated default (no page change; P2-N006 carries the hooks)?",
+      "options": [
+        "No page change: apply D424's own default",
+        "Split the page's enlistment clause into reachable vs. task-loop-adopted",
+        "Leave methodology-tools marked not-yet-enlisted until P2-N006 lands"
+      ],
+      "default": "No page change: P2-N058's and this node's criteria name only .mcp.json and the four calls, all confirmed reachable; P2-N006 already owns the hooks under RU-017.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T577 at close.",
       "standing": false,
       "source": null
     }

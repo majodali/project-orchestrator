@@ -12,6 +12,7 @@ Open decisions:
 
 - D421 on The fence on a node (P6-N005) [majodali/project-orchestrator-service]: Who widens a node's fence — a change that adds a path the fence did not include — and is the term "widening" ratified? A node_update of fence naming an open execute task on that same node is refused, and every write to a node needs an open task, so today only the owner's own words, as ownerInstruction, can widen one. Default: keep it the owner's, by ownerInstruction, and ratify the term widening, which adds nothing to build
 - D424 on The pilot on this deployment (P2-N058): docs/process/how-we-work.md's "Enlisting a repository" defines an enlisted repository as one whose .claude/settings.json also registers task_cost_hook.ts and session_start.ts. majodali/methodology-tools' settings.json (methodology-tools#25) sets only enableAllProjectMcpServers; the hooks are deferred to P2-N006 (RU-017). Should the page distinguish a repository the service serves from one whose sessions run the task loop, or does P2-N006 carry it with no page change? Default: No page change: P2-N058's criteria name only .mcp.json and the two calls, both met, and P2-N006 already owns the hooks under RU-017. I record this as a finding and change nothing.
+- D425 on The pilot's first task through its own instance (P4-N047): D424 (open, on P2-N058) asks whether "Enlisting a repository" should split enlistment from task-loop adoption (the two hooks), or leave it to P2-N006 with no page change. This trial corroborates D424's premise: methodology-tools reaches the service and has its own state file without the hooks. Resolve D424 with its stated default (no page change; P2-N006 carries the hooks)? Default: No page change: P2-N058's and this node's criteria name only .mcp.json and the four calls, all confirmed reachable; P2-N006 already owns the hooks under RU-017.
 
 Gated nodes:
 
@@ -36,7 +37,6 @@ Gated nodes:
 ## In flight
 
 - This project promoted to C2 (P6-N003) [executing] — T569
-- The pilot's first task through its own instance (P4-N047) [executing] — T577
 - The view over several projects (P2-N057) [majodali/project-orchestrator-service] [verifying] — T576
 
 ## In progress, children carry the work
@@ -53,6 +53,7 @@ Gated nodes:
 - Rebuild: the orchestrator runs on a checked data model (P4-N001) [broken-down]
 - Re-plan, prune and hand back (P4-N008) [broken-down]
 - Pilot enlistment of methodology-tools (P4-N027) [broken-down]
+- The pilot's first task through its own instance (P4-N047) [verifying]
 - Orchestration service (P2-N001) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
@@ -451,9 +452,9 @@ Note: Six milestones ratified as one sequence by the owner on 2026-11-09
       methodology-tools carries orchestration/state.json, imported from its Backlog by `plan-state import` and passing `plan-state check`, with its hand-written Backlog archived and the K-003 deviation recorded.
       after P4-N044, P4-N049
       Note: Child 2 of P4-N027. Criteria: docs/plans/pilot-enlistment-methodology-tools.md, section 2. Writes to majodali/methodology-tools, new to this project and granted by D065 for P4-N027 only, so it starts on approval; the owner adds that repository to the GitHub App's installation (O1) and merges there after reviewing the import record. Waits for P4-N044: the importer cannot read a Backlog until then. Imported and merged as majodali/methodology-tools#24 (merge commit 9b98c0ae), verified against main: plan-state check 0 violations; mtool links check clean (0 findings to record); mtool audit form's one finding — CLAUDE.md's Binding block names methodology v1.5.0 against the Classification's pinned 1.6.0 — predates this import and is dispositioned by D112 ("leave it for a separate node"), not fixed here. package-lock.json differs from a from-scratch run only in one unpinned transitive devDependency (object-inspect 1.13.4→1.14.0, pulled in beneath project-orchestrator-service's own exact pin at 24639d8); that is npm's ordinary lockfile drift under a floating upstream range, not a hand change to methodology-tools' own files, so it does not violate "nothing else changes."
-    - **The pilot's first task through its own instance** (P4-N047, executing)
+    - **The pilot's first task through its own instance** (P4-N047, verifying)
       A session started in methodology-tools reaches the pilot instance, `task_next` answers a node of methodology-tools, and one write commits there as the GitHub App with its journal line.
-      after P2-N058
+      after P2-N058 · 1 open decision
       Note: Child 4 of P4-N027. Criteria: docs/plans/pilot-enlistment-methodology-tools.md, section 4. Writes .mcp.json and .claude/settings.json to majodali/methodology-tools (D065) and the enlistment corrections to this repository's docs/process/how-we-work.md, so it starts on approval; the owner sets MCP_AUTH_TOKEN in that repository's cloud environment first (O3). Waits for P4-N046: .mcp.json names an endpoint the second instance's first deploy creates. The two hooks stay with P2-N006 (RU-017). Re-pointed by D140, answered A by the owner on 2026-11-22: the pilot joins this deployment as its second project, P4-N046 is removed, and this node is re-pointed at a project path here. It now waits for P2-N058 (The pilot on this deployment), which makes majodali/methodology-tools reachable on its own project path. This node's title, its outcome and section 4 of docs/plans/pilot-enlistment-methodology-tools.md still speak of the pilot's own instance and of a second instance's endpoint; they have not been rewritten, and a planning step should do so, saying what of this node remains once P2-N058 exists. Owner action O2, the deploy role's wider policy, falls away with P4-N046.
     - **methodology-tools' Binding block at the pinned methodology version** (P4-N059, identified)
       methodology-tools' CLAUDE.md Binding block names methodology v1.6.0, the version its docs/classification.md pins, and `mtool audit form` over methodology-tools reports no violation for it.
