@@ -626,3 +626,4 @@
 {"ts":"2026-12-03T08:45:21Z","event":"merge-watch-passed","repository":"majodali/project-orchestrator","sha":"1f945e3afe7d06e3834d5e21a9b622ee30307a49"}
 {"ts":"2026-12-03T08:45:21Z","event":"merge-watch-passed","repository":"majodali/project-orchestrator","sha":"4516640f63d8e1ae42178b8f66ad9a24e8d953fa"}
 {"ts":"2026-12-03T08:49:52Z","event":"state-written","task":"T565","node":"P2-N058","stage":null,"role":null,"model":null,"session":"session_015Vm2MuwXsYhRnE76ycMAsH","ref":"d91fc54c4f5a2b26786257d42dd1bb57f5c458f1","note":"task_open T565 on P2-N058, execute (P2-N058 executing): Enlist majodali/methodology-tools on this deployment's project path: add its .mcp.json naming /mcp/majodali/methodology-tools, verify service_identity and plan_read answer it, and update how-we-work.md's enlistment line."}
+{"ts":"2026-12-03T08:50:01Z","event":"merge-watch-passed","repository":"majodali/project-orchestrator","sha":"19a600f4c787caf3dc4b9da4263c9b39aaca056c"}
