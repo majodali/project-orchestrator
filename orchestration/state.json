@@ -3794,7 +3794,10 @@
       "parent": "P2-N058",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T572: Criteria 1 and 4 met (methodology-tools#25 head 5ea2ade; how-we-work.md 209 lines, project-path sentence; CI green). Criteria 2 and 3 not met: no record of a session started in methodology-tools calling service_identity or plan_read, and no .claude/settings.json there enabling the server. Also methodology-tools#25 is recorded on no task, so nothing merges it."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -18577,7 +18580,7 @@
       "id": "T572",
       "node": "P2-N169",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrkrMRNKnvS7gMcHDH",
@@ -18586,11 +18589,11 @@
         "out": null
       },
       "opened": "2026-12-03T09:55:19Z",
-      "closed": null,
+      "closed": "2026-12-03T10:00:04Z",
       "base": "5ee283b697f617d71d6e8ebe03fb7284d7b6681d",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N058, The pilot on this deployment, against its outcome and criteria: check every criterion myself against the pull requests at their heads, their checks and branches, and the files as they stand.",
+      "summary": "Criteria 1 and 4 met (methodology-tools#25 head 5ea2ade; how-we-work.md 209 lines, project-path sentence; CI green). Criteria 2 and 3 not met: no record of a session started in methodology-tools calling service_identity or plan_read, and no .claude/settings.json there enabling the server. Also methodology-tools#25 is recorded on no task, so nothing merges it.",
       "notes": null,
       "taken": "service"
     },
