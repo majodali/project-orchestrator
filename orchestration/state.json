@@ -4343,7 +4343,10 @@
       "parent": "P2-N180",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "parked decision(s) D470 open on P2-N180"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -22096,7 +22099,7 @@
       "id": "T683",
       "node": "P2-N185",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrZpZwjgH7t5twhdUp",
@@ -22105,11 +22108,11 @@
         "out": null
       },
       "opened": "2026-12-03T21:57:30Z",
-      "closed": null,
+      "closed": "2026-12-03T22:02:50Z",
       "base": "66936136574b2aa1c8eec84c853e9414421b6099",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N180, the vendoring generator widened to both hooks, against its criteria and outcome, after the rework that followed T673's failure on criterion 7.",
+      "summary": "All eight criteria met at #192 head 5dbddcd. Criterion 7 is now shown by a test that removes the exception file, asserts exit 1 on a deliberate difference and exit 0 restored; forcing exit 0 fails three tests. Service copy in sync with no exception. Both anonymous clones and all CI steps pass.",
       "notes": null,
       "taken": "service"
     },
@@ -29325,6 +29328,22 @@
       "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D470",
+      "node": "P2-N180",
+      "question": "While plugin/scripts/vendor-drift-exception.json names P2-N182, the drift check reports instead of failing for majodali/project-orchestrator-service as well, so a real drift in its copy would not fail CI until P2-N182 closes. Narrow the exception to the consumer it names?",
+      "options": [
+        "Leave it: spec criterion 5 says an exception covers either consumer, and P2-N182's close removes the file",
+        "Add a node to make the exception name the consumer it exempts"
+      ],
+      "default": "Leave it: spec criterion 5 says an exception covers either consumer, and P2-N182's close removes the file",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T683 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "highWater": {

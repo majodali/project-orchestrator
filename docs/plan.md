@@ -11,12 +11,14 @@ its stage and its outcome. The state file holds the rest.
 Open decisions:
 
 - D469 on Verification of A write that commits never answers an error (P2-N173) [majodali/project-orchestrator-service]: Fire: too many bare attempts: P2-N173 verify has been fired twice since its last close with no task opened by the sessions those fires started. Default: acknowledge
+- D470 on The vendoring generator widened to both hooks (P2-N180): While plugin/scripts/vendor-drift-exception.json names P2-N182, the drift check reports instead of failing for majodali/project-orchestrator-service as well, so a real drift in its copy would not fail CI until P2-N182 closes. Narrow the exception to the consumer it names? Default: Leave it: spec criterion 5 says an exception covers either consumer, and P2-N182's close removes the file
 
 Gated nodes:
 
 - The triager's first 24 hours measured (P5-N047): start needs the owner's approval
 - Article 8 amendment proposal (P3-N012): Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.
 - This project's nodes in the outcome-and-edge form (P3-N008): owner review of the plan
+- Verification of The vendoring generator widened to both hooks (P2-N185): parked decision(s) D470 open on P2-N180
 - View that updates itself and leads with what matters (P2-N028): T668: Scope changed during T668: the node's title, outcome, parent, repository, dependencies or documents differ from its base commit. Given status closed: Amended P2-N028's outcome via node_update to D455's three clauses. Amended docs/plans/view-that-leads-and-updates.md (D456) to what stands: the four lists superseded by per-node statuses (P5-N019), P2-N039 to P2-N042 removed and accounted for. Built nothing.
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
 
@@ -38,7 +40,6 @@ Gated nodes:
 - Verification of An open decision in the node panel, with its context or a call to the assistant (P5-N055) [majodali/project-orchestrator-service] [specified] — T679
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
-- Verification of The vendoring generator widened to both hooks (P2-N185) [specified] — T683
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [verifying] — T678
 - A preview a verification can rely on for its own pull request (P2-N121) [identified] — T677
@@ -697,9 +698,9 @@ Documents: [plan](plans/orchestration-service.md).
   Note: Re-planned by T131 (P4-N022). The migration onto the service is delivered by the rebuild, and the enlistment and import by P4-N027. What remains is the adoption that P4-N027 leaves to a separate node (RU-017). It writes to majodali/methodology-tools, and D463 extends D065's grant from P4-N027 to this node and its children, leaving start auto: the clause that said it starts on approval is spent. Broken down by T667 into the five children its specification carries (docs/specs/p2-n006-pilot-adoption.md), each entered specified with that document's criteria list: P2-N180 the vendoring generator here, P2-N181 methodology-tools' instructions and pin, P2-N182 both hooks and the role pages there, P2-N183 the service-owned guard there, P2-N184 the run and the adoption record here. The slice that runs end to end is P2-N180 → P2-N181 → P2-N182 → P2-N184, with P2-N183 joining late. The specification's O1 — methodology-tools in the claiming session's repository scope, with git write access — is due before P2-N181 works, and no child's start waits on it.
   - **The vendoring generator widened to both hooks** (P2-N180, verifying)
     One generator writes both hooks' files and the role pages outward to each consumer repository, and this repository's checks fail when a copy drifts without a node named to refresh it.
-    [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
+    [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md) · 1 open decision
     Note: Child C1 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, "C1 — The vendoring generator widened to both hooks"). Its criteria are that section's eight, carrying the plan's criteria 3, 4 and 18. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own. Work is in this repository, so repository is null. RU-012 is the rule it extends: one canonical copy, vendored outward by a generator with a --check drift mode, the consumer never editing its copy. The file list per consumer is the specification's criteria 1 and 2; criterion 4 holds majodali/project-orchestrator-service's two vendored copies byte for byte, so only the methodology-tools list is new. Criterion 3 places a copied .md file's header as an HTML comment after the frontmatter, as plugin/scripts/sync_agents.ts does. Waits for nothing (RU-018): it touches only this repository's generator, its checks and plugin/scripts/vendor-drift-exception.json. If the drift check's anonymous clone of methodology-tools' default branch is refused, criterion 6 says to record that, close needs-judgment with the refusal quoted and ask the owner for a read-only credential or for the repository to be made public (the specification's O5); it adds no secret itself.
-    - check: **Verification of The vendoring generator widened to both hooks** (P2-N185, specified)
+    - check: **Verification of The vendoring generator widened to both hooks** (P2-N185, specified, gated: parked decision(s) D470 open on P2-N180)
       P2-N180 is verified against its outcome.
       [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
   - **Methodology-tools' instructions on the task loop** (P2-N181, specified) [majodali/methodology-tools]
