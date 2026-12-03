@@ -18368,7 +18368,7 @@
       "id": "T564",
       "node": "P2-N057",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mu4bFFkT9mJnvBXVv8",
@@ -18377,11 +18377,11 @@
         "out": null
       },
       "opened": "2026-12-03T08:45:11Z",
-      "closed": null,
+      "closed": "2026-12-03T09:24:50Z",
       "base": "870ad8358427d792d2cc0b96bd0a433707bebcde",
       "ref": null,
-      "pr": null,
-      "summary": "Build the view over several projects: index page, per-project paths for node/task/form routes, redirects from old paths, and cross-project write isolation (plan child 4 of P2-N026).",
+      "pr": "majodali/project-orchestrator-service#114",
+      "summary": "Built the view over several projects: index at /view, project-scoped tree/node/task/write/api paths, old node/task paths redirect to the first project, write isolation per project. One criterion conflict (does bare /view redirect or index?) asked below; everything else implemented and tested (854 tests green).",
       "notes": null,
       "taken": "service"
     },
@@ -24797,6 +24797,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T566 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D422",
+      "node": "P2-N057",
+      "question": "Criterion 1 says /view indexes the deployment's projects; criterion 3 says the old /view, /view/node/:id and /view/task/:id redirect to the first project's paths. These conflict for the bare /view route: it can't both serve the index and redirect away from it. I implemented criterion 1 (/view is the index, unconditionally, matching the plan's own Design section, which describes only the node/task/form paths as what redirects) and read criterion 3's inclusion of /view as the spec's habitual shorthand for \"the three single-project GET pages\" rather than a considered restatement of /view's own fate. Ratify that reading, or say what /view should do instead?",
+      "options": [
+        "Ratify: /view is the index per criterion 1; criterion 3 is satisfied for /view/node/:id and /view/task/:id only.",
+        "Redirect bare /view to the first project's tree instead, and move the index to a different path."
+      ],
+      "default": "Ratify: /view is the index per criterion 1; criterion 3 is satisfied for /view/node/:id and /view/task/:id only.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T564 at close.",
       "standing": false,
       "source": null
     }
