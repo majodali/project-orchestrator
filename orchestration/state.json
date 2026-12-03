@@ -21137,6 +21137,27 @@
       "summary": "C1 of the view redesign: the landing page as three non-scrolling bands with one-line tree rows, band 1 collapsed provenance, and the plan fixture refresh.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T653",
+      "node": "P5-N056",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MspBJE49CKbkSHSqgN",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T20:22:11Z",
+      "closed": null,
+      "base": "0e2b1fdfec83be4827c4d77cb47054a776f220b6",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework T645: name the two unnamed updated test expectations in PR #127's description per the failed verification.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
