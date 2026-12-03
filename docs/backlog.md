@@ -48,6 +48,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The W-008 amendment proposal** (P5-N011) — When: 2026-12-01. Status: done. Pointer: [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md).
 - [x] **The watch a session sets and the mailbox it wakes** (P5-N043) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: [plan](plans/p5-n033-watches-and-triager.md), [spec](specs/p5-n033-watches-and-triager.md).
 - [x] **The triager that sorts the general events** (P5-N044) — When: 2026-12-03. Status: done. Pointer: [plan](plans/p5-n033-watches-and-triager.md), [spec](specs/p5-n033-watches-and-triager.md).
+- [x] **A project select at the top of the view** (P5-N048) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **First risk class end to end** (P3-N010) — When: 2026-10-30. Status: done. Pointer: [plan](archive/plans/p3-n010-one-class-end-to-end.md), [spec](specs/p3-n003-common-risk-catalogue.md).
 - [x] **Catalogue sweep and omission list** (P3-N011) — When: 2026-10-31. Status: done. Pointer: [plan](archive/plans/p3-n011-sweep-and-omission-list.md), [spec](specs/p3-n003-common-risk-catalogue.md).
 - [x] **Sequence mode** (P3-N005) — When: 2026-12-01. Status: done. Pointer: [plan](plans/p3-n005-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md).
@@ -192,7 +193,6 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The attached assistant's part in the process** (P5-N005) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p5-n005-attached-assistant.md), [spec](specs/p5-n005-attached-assistant.md).
 - [ ] **Watches for the attached assistant and a triager for general events** (P5-N033) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p5-n033-watches-and-triager.md), [spec](specs/p5-n033-watches-and-triager.md).
 - [ ] **The triager's first 24 hours measured** (P5-N047) — When: not dated. Status: specified, waiting on the owner. Pointer: `orchestration/state.json`.
-- [ ] **A project select at the top of the view** (P5-N048) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **Node titles that read as the plan** (P5-N049) — When: not dated. Status: executing, ready, starts automatically. Pointer: `orchestration/state.json`.
 - [ ] **The view redesigned for comprehension, attention, progress and reach** (P5-N050) — When: not dated. Status: planned, ready, starts automatically. Pointer: [plan](plans/p5-n050-view-redesign.md).
 - [ ] **An open decision in the node panel, with its context or a call to the assistant** (P5-N051) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, ready, starts automatically. Pointer: `orchestration/state.json`.
