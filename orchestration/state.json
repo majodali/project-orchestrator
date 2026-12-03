@@ -17896,6 +17896,27 @@
       "summary": "Rewrap docs/process/how-we-work.md and docs/process/task-loop.md to a consistent ~72-char width, keeping each within its line bound, without losing content.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T555",
+      "node": "P2-N167",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuMvYFW1oXy6Qq2Dv7",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T01:32:25Z",
+      "closed": null,
+      "base": "326aa119785f4e145e777e5ee9ff401b3bcd554b",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N165, the rule GitHub names when the service's merge is blocked, against its criteria and outcome: read the pull request at its head in a read-only clone, check each criterion and the pull request's own checks, and close with the verdict.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
