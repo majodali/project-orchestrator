@@ -178,12 +178,12 @@ Dependencies are in the state file, not in sibling order.
       - P2-N197 [specified] The divergence exercise in the risk register — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N138 [specified] The records of where the state lives — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N141 [done] The guard on the service's files widened to the monthly journal
-  - P2-N026 [broken-down] Several projects and repositories in one instance — plan: plans/p2-n026-several-projects.md · spec: specs/p2-n026-several-projects.md
+  - P2-N026 [verifying] Several projects and repositories in one instance — plan: plans/p2-n026-several-projects.md · spec: specs/p2-n026-several-projects.md
     - P2-N054 [done] The project on the endpoint path
     - P2-N055 [done] The repository on a node
     - P2-N057 [done] The view over several projects
     - P2-N058 [done] The pilot on this deployment
-    - P2-N059 [verifying] The bare endpoint path retired
+    - P2-N059 [done] The bare endpoint path retired
     - P2-N065 [done] The repository field on node_update, and the README's settings table
     - P2-N056 [done] The node's repository in this project
   - P2-N027 [done] Orchestrator session that keeps work moving — plan: plans/orchestrator-session.md · spec: specs/orchestrator-session.md
