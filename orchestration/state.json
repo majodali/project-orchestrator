@@ -20192,6 +20192,27 @@
       "summary": "Verify P6-N025, this repository's pin moved past the parked decision, against its outcome and criteria: the pull request's diff, the files as they are, its branch and its checks.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T624",
+      "node": "P5-N050",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mu7Qv7WiAubYrZFYhi",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:29:12Z",
+      "closed": null,
+      "base": "c8e2b3319afe93d1aaa1744fcef9d029b9bd09ef",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify the approved view redesign to the depth the work needs: the nine-to-six status mapping, the DOM contract each browser check asserts, the seven children with their dependencies, and the criteria list.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
