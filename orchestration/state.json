@@ -1155,7 +1155,7 @@
       "kind": "work",
       "title": "The triager that sorts the general events",
       "outcome": "The service fires a triager on five general events, at most once an interval, and it closes only an allowed kind of decision, leaves the rest for the owner with a reason, and notifies the owner once per batch.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N033",
       "repository": null,
       "after": [
@@ -1168,7 +1168,7 @@
         "plan": "docs/plans/p5-n033-watches-and-triager.md",
         "spec": "docs/specs/p5-n033-watches-and-triager.md"
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": "C2 of the plan's path table (docs/plans/p5-n033-watches-and-triager.md, \"The path\"), entered by T496. Its criteria are criteria 12, 13, 15 and 16 of docs/specs/p5-n033-watches-and-triager.md, plus the `triager.enabled` half of criterion 14 and this repository's half of criterion 17.\n\nWhat it builds: the five events the service fires on, the suppression interval and the hourly Schedule trigger that is the backstop and the only evaluator of the `quiet` condition (D335), the `mayClose` list of one kind (D334), the three outcomes per open decision read through `open_decisions`, the refusal of an `ownerInstruction` from it, and the owner's one notification per batch.\n\nTwo repositories, one node, as D240 settled for P5-N008 and T408 carried: the first execute task is in majodali/project-orchestrator-service, which this node names; a second execute task on this same node carries criterion 16's pages and criterion 17's pin in majodali/project-orchestrator — docs/process/how-we-work.md, docs/process/task-loop.md, the role pages under .claude/agents/ with `sync_agents.ts --check` clean, docs/vocabulary.md's rows for watch, triager, the WA- prefix, mailbox and wake comment (D337, D360), and package.json's service pin.\n\nWaits on P5-N043: it sets watches for the attached assistant and evaluates the `quiet` watches, both of which that node builds. how-we-work.md ends no longer than the 209 lines it stands at, P2-N058 fixing the overrun (D358). Ships behind `triager.enabled` false (D336). Criterion 15's second measurement is to run over the first seven days after this node deploys, which would hold the node in `verifying` for a week; T496's ask A2 puts that to the owner.\n\nRecorded at the owner's instruction, 2026-12-02 (D389, D390, D391). Criterion 15's second measurement, the first 24 hours deployed, is struck from this node and carried on a node of its own under P5-N033, added the same day. The first measurement stands as the reviewer reported it (D391) and is recorded, with no change to D334. The fire report is recognised by its question text, with no `kind` field (D389).\n\nRecorded at the owner's instruction, 2026-12-03 (\"#110 merged; clear it.\", and D397). The owner merged majodali/project-orchestrator-service#110 by hand (merge commit cdd03fa, deployed), as with #102 on P2-N129 (D377, D378): this repository's pin can move only to a deployed commit, and the service merges a node's pull request only when the whole node verifies. The reviewer passed everything in #110 twice (T538, T546). This node's repository is cleared for its last task, in majodali/project-orchestrator: criterion 16 (docs/process/how-we-work.md within D358's 209 lines, docs/process/task-loop.md, the role pages with the plugin's copies regenerated, and the vocabulary, on watch, mailbox, triager, the WA- prefix and wake comment) and criterion 17's coordinating half (the service pin in package.json moved to cdd03fa or a later deployed commit). T548, a service-repository session, closed `blocked` because it could not write there."
     },
     {
@@ -1176,7 +1176,7 @@
       "kind": "check",
       "title": "Verification of The triager that sorts the general events",
       "outcome": "P5-N044 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N044",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -1187,7 +1187,7 @@
         "plan": "docs/plans/p5-n033-watches-and-triager.md",
         "spec": "docs/specs/p5-n033-watches-and-triager.md"
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": null
     },
     {
@@ -17757,7 +17757,7 @@
       "id": "T551",
       "node": "P5-N046",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqruxAj6iDfKigT5Qv",
@@ -17766,11 +17766,11 @@
         "out": null
       },
       "opened": "2026-12-03T00:45:49Z",
-      "closed": null,
+      "closed": "2026-12-03T00:53:00Z",
       "base": "bbf455805e5215be93b5165629561b1d6f4a621a",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N044, the triager that sorts the general events, against its criteria, after T546 closed blocked on criteria 16 and 17.",
+      "summary": "All of P5-N044's criteria met. Service #110 (f770ed4, merged cdd03fa): build, 826 tests, lint, format pass; six App checks green; criteria 12, 13, 14's triager half. Coordinating #156 (349b261): criterion 16's pages, role pages, vocabulary rows; pin at cdd03fa; check, render, test, lint, format, sync_agents clean. Criterion 15 recorded in D391.",
       "notes": null,
       "taken": "service"
     }
@@ -23724,6 +23724,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T549 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D401",
+      "node": "P5-N044",
+      "question": "Criterion 16's line bounds were met partly by unwrapping prose: docs/process/how-we-work.md fell 215 → 209 lines while gaining 114 words, its longest line going from 123 to 566 characters, and docs/process/task-loop.md 300 → 299 lines with its longest line going from 190 to 474, against the ~72-character wrap the rest of both files use. D199 answered the same question for P2-N075 at 141 characters (\"it stands; no criterion names a wrap width\"). Does that answer still hold at 566, or should a node rewrap both pages and re-fit them inside their bounds?",
+      "options": [
+        "It stands, as D199 answered for the 141-character case",
+        "Raise a node to rewrap both pages at the files' own wrap and re-fit the line bounds, with P2-N058's 200-line bound"
+      ],
+      "default": "It stands: D199 answered the same question on the same two files, and no criterion names a wrap width, so the verdict does not turn on it.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T551 at close.",
       "standing": false,
       "source": null
     }
