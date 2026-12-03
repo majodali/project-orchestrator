@@ -26427,9 +26427,11 @@
         "Renumber the three I built to 12-14 now, leaving 15 open for A2"
       ],
       "default": "Leave invariant 12 for child A2 to add alongside the node field (keeps this numbering)",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T600 at close.",
+      "chosen": "Leave invariant 12 for child A2 to add alongside the node field (keeps this numbering)",
+      "decided": "2026-12-03",
+      "rationale": "Closed by the attached assistant under D423 (standing), closure 7 of the trial of twenty. Its recommendation is the default. The fourth invariant needs a field that belongs to the next child; keeping the numbering costs nothing. A later decision or merge can undo it; it adds no term, rule, dependency or setting and changes no test condition.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
