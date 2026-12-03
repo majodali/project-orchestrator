@@ -24,6 +24,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- Re-plan, prune and hand back (P4-N008) [verifying]
 - Methodology-tools' own sessions on the task loop (P2-N006) [planned]
 - The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [verifying]
 
@@ -37,7 +38,6 @@ Gated nodes:
 - The landing page that fits one screen (P5-N063) [majodali/project-orchestrator-service] [executing] — T652
 - Verification of A node's showcase, opened from the node panel (P5-N062) [majodali/project-orchestrator-service] [specified] — T655
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying] — T650
-- Verification of Re-plan, prune and hand back (P4-N079) [specified] — T654
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [executing] — T641
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [executing] — T646
@@ -60,7 +60,6 @@ Gated nodes:
 - Comprehension model (P3-N002) [broken-down]
 - Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [broken-down]
 - Rebuild: the orchestrator runs on a checked data model (P4-N001) [broken-down]
-- Re-plan, prune and hand back (P4-N008) [verifying]
 - Orchestration service (P2-N001) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
@@ -100,6 +99,7 @@ Gated nodes:
 
 - Verification of The merge rule in the service and the view (P6-N029) [majodali/project-orchestrator-service] [specified] — T640: Criterion 5: the deferred verify close answers no stop. 2 and 6: the view's updateNode and nodeActions get no resolved setting, so a setting-only node's gated hold is offered and lifted; no lift test. 7: closed-unmerged and no-pull-request cases untested. 8, 10, 13: no test for an already-merged verify close, the answer's bytes, or the accept path's journal line.
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T633: Criteria 1 and 2 not met: verify tasks are paired positionally, one per closed execute, so a re-offered needs-judgment or stale verify shifts or drops. On today's state 18 of 119 nodes (P2-N055, P5-N008, P6-N010) would show a superseded verify result. Pair each execute with the verify that judged it.
+- Verification of Re-plan, prune and hand back (P4-N079) [specified] — T654: Four outcome clauses met (nodes re-planned, documents pruned, three proposals in one batch, pilot started; PRs 39, 44, 45 green, each on its own branch, rebuild.md only). Not met: M6's acceptance line still asks the orientation test for both repositories and the word count under 100,000. Rework: amend it per D460, strike the clause per D461.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The service's reading of a preview through preview_read (P2-N174) [majodali/project-orchestrator-service] [specified] — T636: Criteria 5, 8, 12 not met. C5: no test for the refusal "the verified node has no pull request" (stateTools.ts:994); 8 of 9 cases covered. C8: no test asserts a claim reading within ANSWER_BUDGETS.claimReading — nothing in test/ names it. C12: no record; the preview's fixture carries no check node, so no verify task can be open there.
 
@@ -585,7 +585,7 @@ Note: Six milestones ratified as one sequence by the owner on 2026-11-09
     The superseded plans and specs the state file links are in docs/archive/ with a status line each, the state file names their new paths, and the word count and the 300-line bound are measured.
     after P4-N031, P4-N024 · [plan](plans/rebuild.md)
     Note: Split from P4-N024 by the owner, 2026-11-15: it carries the three criteria P4-N024 could not meet. Criteria: docs/plans/rebuild.md, child 8.
-  - check: **Verification of Re-plan, prune and hand back** (P4-N079, specified)
+  - check: **Verification of Re-plan, prune and hand back** (P4-N079, specified, blocked: T654: Four outcome clauses met (nodes re-planned, documents pruned, three proposals in one batch, pilot started; PRs 39, 44, 45 green, each on its own branch, rebuild.md only). Not met: M6's acceptance line still asks the orientation test for both repositories and the word count under 100,000. Rework: amend it per D460, strike the clause per D461.)
     P4-N008 is verified against its outcome.
     [plan](plans/rebuild.md)
 - **Task cost capture** (P4-N010, done 2026-11-11)
