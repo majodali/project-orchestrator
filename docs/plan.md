@@ -41,7 +41,6 @@ Gated nodes:
 
 - This project promoted to C2 (P6-N003) [executing] — T569
 - A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [executing] — T610
-- The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [executing] — T625
 - What a run measures (P6-N011) [majodali/project-orchestrator-service] [planned] — T632
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T619
 - A highlights panel with the latest account of progress (P5-N052) [majodali/project-orchestrator-service] [verifying] — T638
@@ -55,6 +54,7 @@ Gated nodes:
 - Adoption by Allegro (P6-N001) [broken-down]
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [broken-down]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down]
+- The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
@@ -199,7 +199,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   Every node carries a merge rule of two values with a project default; under owner approves the verification's pass leaves the node for the owner, whose accept or hand merge finishes it.
   after P2-N057 · [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md) · 1 open decision
   Note: Slot C4 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of gate 3, who merges ("Agreed"). Gate 3 of the owner's three. Allegro's project default is "owner approves"; the rule is on the node, not the task, because the service merges a node's pull requests together. Waits for P2-N057, the view over several projects, which gives Allegro's project a view to accept in: D404 chose to approve P2-N057's start and let this node wait for it. Changes docs/process/task-loop.md and the view as well as the service, so its plan step cuts one child per repository. Independent of P6-N005 and P6-N006 (RU-018). Criteria are written at this node's own plan step. Entered by the break down step, T559.
-  - **The merge rule in the service and the view** (P6-N027, executing) [majodali/project-orchestrator-service]
+  - **The merge rule in the service and the view** (P6-N027, verifying) [majodali/project-orchestrator-service]
     The service resolves a node's merge rule from the node and the project, defers the done move under owner approves, and finishes the node at the owner's accept, a noticed hand merge or the owner's instruction, recording which.
     [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md)
     Note: Child A of P6-N008, from its plan (docs/plans/p6-n008-merge-rule-on-a-node.md, The children) and its specification (docs/specs/p6-n008-merge-rule-on-a-node.md, Entered by the break down step). Entered specified by the break down step, T617, so it offers execute and needs no planning step of its own. Its criteria are the specification's fourteen, "Criteria of child A (the service and the view)", read against majodali/project-orchestrator-service at c4a143f. They superseded the plan's thirteen, which T617 replaced with a pointer, so the specification's list is the only one: its 2 splits out the settings read, 3 carries D433, 6 follows F2 and F3, 9 follows F4, 12 follows F5, and 13 is named separately. The shapes of the field, the setting, effectiveMergeRule, deferredCauses, what a pass does and its stop, the merge-rule-finished journal line, merge_rule_check and the claim's answer are in the specification's "The shapes". D433 settles who may set the field (any session may set owner-approves, the owner alone on-green), D440 who may clear it (the owner alone), D434 where the process page goes, and D441 that merge_rule_check is a tool the triager session calls on its hourly run, as watch_check_quiet is (D335). Writes majodali/project-orchestrator-service, in the project's permanently approved scope (RU-016). No dependency: independent of P6-N005 to P6-N007 and P6-N009 to P6-N011, touching neither the fence, the acceptance check, the tool points nor the review rules (RU-018), and composing with P6-N014 where both defer the same done move. Child B, P6-N028, waits on this node because it describes what this node enforces.
