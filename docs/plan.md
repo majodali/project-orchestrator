@@ -30,6 +30,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- This project promoted to C2 (P6-N003) [specified]
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [specified]
 - Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [specified]
 - The view over several projects (P2-N057) [majodali/project-orchestrator-service] [executing]
@@ -37,7 +38,7 @@ Gated nodes:
 
 ## In flight
 
-- This project promoted to C2 (P6-N003) [planned] — T568
+None.
 
 ## In progress, children carry the work
 
@@ -149,9 +150,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   A document in this repository names every real task the methodology-tools pilot ran through its own project path, each with its identifier, date, cost and what failed.
   after P4-N047, P2-N058, P2-N006
   Note: Slot G1 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md, The children as field values). Read both before planning this node; P6-N001's note holds the owner's words verbatim. Gate 1 of the owner's three: a record, not a design, delivered as a new document here. Criteria are written at this node's own plan step. P4-N027 is not in `after`: it is broken-down, and its two remaining work children are what P4-N047 and P2-N006 wait for (the specification, Notes on the fields). Entered by the break down step, T559.
-- **This project promoted to C2** (P6-N003, planned)
+- **This project promoted to C2** (P6-N003, specified)
   docs/classification.md declares C-tier C2, every obligation methodology v1.6.0 attaches to C2 is met or its omission declared, and the owner's ratification of the declaration is recorded.
-  [plan](plans/p6-n003-promotion-to-c2.md)
+  [plan](plans/p6-n003-promotion-to-c2.md), [spec](specs/p6-n003-promotion-to-c2.md)
   Note: Slot G2 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md, The children as field values). Read both before planning this node; P6-N001's note holds the owner's words verbatim. Gate 2 of the owner's three, placed here by D403 ("a child of this line"): this node drafts the amended declaration and the owner ratifies it. RU-007 ties the promotion to the moment this project begins orchestrating C2+ work, which is this line. Changes docs/classification.md. Criteria are written at this node's own plan step. Entered by the break down step, T559.
 - **Allegro's plan state in its own repository** (P6-N004, identified)
   majodali/allegro-plan is a project of this deployment, Allegro's session files name it and carry no model, the interim backlog rule is written here, and one real Allegro node has run the whole loop.
