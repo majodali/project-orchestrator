@@ -1876,6 +1876,25 @@
       "note": "Added at the owner's instruction, 2026-12-03 (\"Add the showcase and iteration nodes as recommended.\"). The owner's words, recorded on P5-N001's note: \"iterative work cycle (a node is worked iteratively and shows up as the latest iteration with previous iterations hidden by default)\". This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It needs no new record: the tasks and their order are in the state.\n\nCriteria.\n1. An iteration is one execute task on a node together with the verify task on its check node that judged it, in order of opening; a planning or specify task before the first execute is shown apart, as preparation. The grouping is computed at read and stored nowhere.\n2. The node panel shows the latest iteration open: the execute task's summary and pull request with its check state, the verification's result and summary, any decision either raised, and the showcase where the showcase node has merged. Earlier iterations are folded, each one line: its number, result and date.\n3. An iteration still in progress says which half is open and for how long.\n4. This replaces the panel's flat list of tasks. In the redesigned panel (P5-N050) it takes the Tasks section's place; if the redesign's panel has not merged when this is built, it takes the present panel's and the pull request says so.\n5. Where the review rules of P6-N009 keep a review's full report as a file, the iteration links it; until then it shows the close summary.\n6. Tests cover one iteration, three with a failed first, one in progress, and a node with only planning tasks; a browser check covers the fold. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
     },
     {
+      "id": "P5-N058",
+      "kind": "work",
+      "title": "The role pages on a decision's summary and a task's showcase",
+      "outcome": "A session raising a decision writes its short summary, and a session closing a task with something to show names its showcase, because its role page says so.",
+      "stage": "specified",
+      "parent": "P5-N001",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-03 (D443, raised by the implementer of P5-N051, whose criterion 6 is in this repository and outside a service session's reach; answered as the attached assistant recommended, a small node here). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository.\n\nCriteria.\n1. The planner's, implementer's and reviewer's pages under .claude/agents/ each say, in one sentence where they speak of raising a decision, that decision_open carries a summary of at most 200 characters: a plain sentence of what is asked, readable without the node's note.\n2. Once the showcase node (\"A node's showcase, opened from the node panel\") has merged, the same pages say in one sentence when a task names a showcase; if it has not merged when this node is worked, that sentence is left out and named at close.\n3. The plugin's copies are regenerated with `node plugin/scripts/sync_agents.ts`. docs/process/how-we-work.md and docs/process/task-loop.md stay inside their line and word bounds.\n4. `npm run check`, `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is touched."
+    },
+    {
       "id": "P3-N001",
       "kind": "work",
       "title": "Project comprehension and continuous implementation",
