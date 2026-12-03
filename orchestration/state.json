@@ -21953,6 +21953,27 @@
       "summary": "Rework: set MCP_PROJECT in preview.yml's smoke-test step from vars.PREVIEW_MCP_PROJECTS, per failed verification on PR #128.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T676",
+      "node": "P2-N180",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsDuHNozQ8ZjM5vzUN",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T21:48:36Z",
+      "closed": null,
+      "base": "2ac8ec334b0524e2ab9b0c88fc457e01cdda4b29",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: demonstrate the drift check failing on a deliberate difference (criterion 7) and restore the CLI test's exit-1 assertion, on PR #192.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

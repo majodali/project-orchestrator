@@ -19,7 +19,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The vendoring generator widened to both hooks (P2-N180) [verifying]
 - Methodology-tools' instructions on the task loop (P2-N181) [majodali/methodology-tools] [specified]
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [verifying]
 
@@ -33,6 +32,7 @@ Gated nodes:
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T663
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
+- The vendoring generator widened to both hooks (P2-N180) [verifying] — T676
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [verifying] — T675
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
