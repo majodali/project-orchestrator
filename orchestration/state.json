@@ -6793,7 +6793,10 @@
       "parent": "P2-N116",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T665: C5, C8 confirmed fixed (T639): 973 tests pass; PR #123 head (dd1fb79) green on Build, Lint, Format, Test, SAM validate --lint, Browser checks. C12 still open: needs a live preview_read call against a check node with an open verify task in fixture repo majodali/orchestrator-preview, outside this session's scope. D466 assigns that to an attached assistant session; not yet done."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -21518,7 +21521,7 @@
       "id": "T665",
       "node": "P2-N127",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtvNekJnM2nw4vndfG",
@@ -21527,11 +21530,11 @@
         "out": null
       },
       "opened": "2026-12-03T21:11:24Z",
-      "closed": null,
+      "closed": "2026-12-03T21:17:18Z",
       "base": "5f0af40de391ac4c6c3acf7b90204cd986709354",
       "ref": null,
-      "pr": null,
-      "summary": "Rework: fix remaining verification failures (C5, C8, C12) on preview_read PR #123.",
+      "pr": "majodali/project-orchestrator-service#123",
+      "summary": "C5, C8 confirmed fixed (T639): 973 tests pass; PR #123 head (dd1fb79) green on Build, Lint, Format, Test, SAM validate --lint, Browser checks. C12 still open: needs a live preview_read call against a check node with an open verify task in fixture repo majodali/orchestrator-preview, outside this session's scope. D466 assigns that to an attached assistant session; not yet done.",
       "notes": null,
       "taken": "service"
     },
