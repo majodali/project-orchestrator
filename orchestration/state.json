@@ -18617,6 +18617,27 @@
       "summary": "Verify P2-N057, The view over several projects, against its outcome and criteria: check each criterion on the pull request's head, its checks and branch, and close with the verdict.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T574",
+      "node": "P2-N058",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrYSyv2icJgTbqhyoa",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T10:01:03Z",
+      "closed": null,
+      "base": "0a7cc508d151181017824abf4785222d08ce3394",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework P2-N058: fix criteria 2 and 3 (methodology-tools session confirms service_identity and plan_read against this deployment) and link methodology-tools#25 to this task.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
