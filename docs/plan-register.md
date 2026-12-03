@@ -21,7 +21,8 @@ Dependencies are in the state file, not in sibling order.
   - P1-N014 [done] Role contracts adopt the methodology's conduct rules — plan: archive/plans/p1-n014-role-contracts-adopt-v140-rules.md · spec: archive/specs/p1-n014-role-contracts-adopt-conduct-rules.md
   - P1-N015 [done] Methodology amendments for delegated multi-agent work — plan: archive/plans/p1-n015-methodology-amendments-delegated-work.md · spec: archive/specs/p1-n015-methodology-amendments-delegated-work.md
   - P1-N016 [done] Process specification maintenance — plan: archive/plans/p1-n016-process-spec-maintenance.md
-- P6-N001 [specified] Adoption by Allegro — plan: plans/p6-n001-adoption-by-allegro.md · spec: specs/p6-n001-adoption-by-allegro.md
+- P6-N001 [broken-down] Adoption by Allegro — plan: plans/p6-n001-adoption-by-allegro.md · spec: specs/p6-n001-adoption-by-allegro.md
+  - P6-N002 [identified] The pilot's real tasks recorded
 - P5-N001 [broken-down] The view and the owner's experience
   - P5-N002 [done] A responsive view: changes shown within seconds and actions acknowledged at once
   - P5-N003 [broken-down] Analysis of the view's layout, comprehensibility and workflows — plan: plans/p5-n003-view-faults.md · spec: specs/p5-n003-view-target-form.md
