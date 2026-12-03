@@ -217,12 +217,21 @@ T393, ratified as **D307**, 2026-12-01, all four.
 ## Ratified 2026-12-02/03, the adoption by Allegro
 
 Introduced by [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md),
-T553 on node P6-N001. The owner ratified all ten in the attached
+T553 on node P6-N001. The owner ratified the first ten in the attached
 assistant session on 2026-12-02 and 2026-12-03 ("Ratified"; "both
 terms ratified"; the five of Allegro's own on 2026-12-02); the record
-of their words is P6-N001's note. The last four are Allegro's terms,
-quoted in this plan, for which the orchestrator builds no mechanism
-of its own.
+of their words is P6-N001's note. Four of those ten — lane, oracle,
+baseline and mend — are Allegro's terms, quoted in this plan, for
+which the orchestrator builds no mechanism of its own.
+
+The last four rows were added by T559, the break down step, on
+2026-12-03. *gate* and *end report* are the two the plan's *Terms
+introduced* asked for, which **D411** ratified with the plan's
+wording; the specification's ask 3 put their rows in the next pull
+request of this line that changes this repository, which is T559's.
+*custom tool* and *tool point* are ratified in the same session
+("record it; both terms ratified"), and the settlement that defines
+them is in P6-N001's note.
 
 | Term | Meaning | Ratified in |
 |---|---|---|
@@ -236,3 +245,7 @@ of its own.
 | <a id="def-oracle"></a>oracle | Allegro's term for what this project calls an [acceptance check](#def-acceptance-check). | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C3; the owner, 2026-12-02 |
 | <a id="def-baseline"></a>baseline | Allegro's term: a committed count that may only fall, lowered in a commit of its own; a ratchet command that measures one is an acceptance check. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), What the settlements did not cover; the owner, 2026-12-02 |
 | <a id="def-mend"></a>mend | Allegro's term: a change that answers a reviewer's finding, which here is a rework task, read by another reviewer than the one whose finding it answers. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C5; the owner, 2026-12-02 |
+| <a id="def-gate"></a>gate | A condition of the owner's that must be recorded as met before any node of majodali/allegro is executed. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), Terms introduced; D411 |
+| <a id="def-end-report"></a>end report | The four-part report that closes a [run](#def-run), written from the records when the budgeted node finishes or its budget is reached. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), Terms introduced; D411 |
+| <a id="def-custom-tool"></a>custom tool | A workflow in a project's own repository that the service starts at a [tool point](#def-tool-point) in a node's life and whose pass or fail it reads; the service holds no checkout and runs no project command itself. | P6-N001's note, the custom-tools settlement; the owner, 2026-12-03 |
+| <a id="def-tool-point"></a>tool point | One of the three points in a node's life at which the service starts a [custom tool](#def-custom-tool): before an execute task's close is accepted, at verification, and after the merge. | P6-N001's note, the custom-tools settlement; the owner, 2026-12-03 |

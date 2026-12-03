@@ -264,6 +264,30 @@ does not have. Until each lands:
   identifier. Ask 3's default leaves it unratified: it is scaffolding
   for the break down step, not a term of the process.
 
+## Entered by the break down step
+
+T559, 2026-12-03, entered twelve children of P6-N001 in this order:
+the ten of the table above, and two it does not carry. C3a, the tool
+points, is the third thing P6-N001's note says the core holds, in the
+custom-tools settlement of 2026-12-03, which places it with the
+children that build the fence and the acceptance check; that
+settlement is later than this document and the plan, and neither
+names it. C9, Allegro's migration, is placed after C8 by D405. C8
+waits for C3a as well as for C1 to C7, because Allegro's baselines
+and its test-weakening check are custom tools. Each child's note
+carries its slot, the settlement it implements and the documents its
+plan step reads; every child's criteria are written at its own plan
+step.
+
+| Slot | Node | Slot | Node |
+| --- | --- | --- | --- |
+| G1 | P6-N002 | C4 | P6-N008 |
+| G2 | P6-N003 | C5 | P6-N009 |
+| C1 | P6-N004 | C6 | P6-N010 |
+| C2 | P6-N005 | C7 | P6-N011 |
+| C3 | P6-N006 | C8 | P6-N012 |
+| C3a | P6-N007 | C9 | P6-N013 |
+
 ## References
 
 [The plan of P6-N001](../plans/p6-n001-adoption-by-allegro.md) and
