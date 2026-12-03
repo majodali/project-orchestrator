@@ -23251,6 +23251,27 @@
       "summary": "Verify P2-N171, \"A write that commits never answers an error\", against its outcome and criteria, after T688 found criteria 1-5 met but the pull request conflicting with main.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T719",
+      "node": "P2-N178",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsCWhA3vxz884X7Leu",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T23:27:32Z",
+      "closed": null,
+      "base": "f2e181d93cdaab27a3cc11f93dfa1f975db21eb8",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N059, The bare endpoint path retired, against its criteria and outcome, after D481 directed the merge of project-orchestrator#186.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
