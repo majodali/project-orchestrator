@@ -2167,10 +2167,7 @@
       "parent": "P5-N056",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T645: Criterion 8 not met: four existing tests had expectations updated, and the pull request names only three — test/loopFixes.test.ts's GithubAppPullRequests fixture (mergeCommitSha: null) is unnamed, as is test/support/view.ts's helper. Criteria 1-7 met; every check passes at 2609e4e. Rework: name both in the description."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -21184,7 +21181,7 @@
       "id": "T653",
       "node": "P5-N056",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MspBJE49CKbkSHSqgN",
@@ -21193,11 +21190,11 @@
         "out": null
       },
       "opened": "2026-12-03T20:22:11Z",
-      "closed": null,
+      "closed": "2026-12-03T20:24:40Z",
       "base": "0e2b1fdfec83be4827c4d77cb47054a776f220b6",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T645: name the two unnamed updated test expectations in PR #127's description per the failed verification.",
+      "ref": "2609e4e91745bad9fccd0a2addbcfc502fffd6e4",
+      "pr": "majodali/project-orchestrator-service#127",
+      "summary": "Rework for T645: named the two unnamed updated test expectations in PR #127's description — test/loopFixes.test.ts's GithubAppPullRequests fixture and test/support/view.ts's FakePullRequests helper, both gaining mergeCommitSha. No code change; criteria 1-7 already met.",
       "notes": null,
       "taken": "service"
     },
