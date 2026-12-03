@@ -1135,3 +1135,4 @@
 {"ts":"2026-12-03T20:20:44Z","event":"merge-watch-passed","repository":"majodali/project-orchestrator-service","sha":"112b5264212878525f3d42277732f85c0eb36087"}
 {"ts":"2026-12-03T20:20:44Z","event":"merge-watch-passed","repository":"majodali/project-orchestrator","sha":"521e39d3cdb6507e1fcdf35e33f2561cc9547460"}
 {"ts":"2026-12-03T20:21:06Z","event":"state-written","task":null,"node":"P5-N056","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"6ba21dcfbca28f601dd63b85a8b47ffd76b5f418","note":"decision_close D459: Neither fired nor dispatched as a task of its own: the sentence is folded into P2-N175, a node in majodali/project-orchestrator for the same pages, as its criterion 5. [no task; the owner's instruction: \"2. Fold it in\"]"}
+{"ts":"2026-12-03T20:21:14Z","event":"fired","node":"P5-N056","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
