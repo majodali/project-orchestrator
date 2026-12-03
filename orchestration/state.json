@@ -2022,7 +2022,10 @@
       "parent": "P5-N057",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T633: Criteria 1 and 2 not met: verify tasks are paired positionally, one per closed execute, so a re-offered needs-judgment or stale verify shifts or drops. On today's state 18 of 119 nodes (P2-N055, P5-N008, P6-N010) would show a superseded verify result. Pair each execute with the verify that judged it."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -20563,7 +20566,7 @@
       "id": "T633",
       "node": "P5-N061",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsG5WKXEBhk9JvcqSf",
@@ -20572,11 +20575,11 @@
         "out": null
       },
       "opened": "2026-12-03T19:50:26Z",
-      "closed": null,
+      "closed": "2026-12-03T20:14:39Z",
       "base": "605e1a7d7a3d249f725d784ed5f6495f161bfdfc",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N057, a node's work shown as iterations with the latest first, against its criteria and outcome: read its pull requests at head, check each criterion, and close with the verdict.",
+      "summary": "Criteria 1 and 2 not met: verify tasks are paired positionally, one per closed execute, so a re-offered needs-judgment or stale verify shifts or drops. On today's state 18 of 119 nodes (P2-N055, P5-N008, P6-N010) would show a superseded verify result. Pair each execute with the verify that judged it.",
       "notes": null,
       "taken": "service"
     },
