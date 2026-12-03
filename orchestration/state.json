@@ -23057,7 +23057,7 @@
       "id": "T710",
       "node": "P2-N137",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mt3wmw2TiUUzX6GwDu",
@@ -23066,11 +23066,11 @@
         "out": null
       },
       "opened": "2026-12-03T23:09:24Z",
-      "closed": null,
+      "closed": "2026-12-03T23:20:34Z",
       "base": "340f135b6f2d1cc936f8feb92cfabb8f0f03a3c2",
       "ref": null,
       "pr": null,
-      "summary": "Break down P2-N137, part C4 of P2-N025: the held state in S3/DynamoDB/SQS, the immediate answer with no GitHub round trip, the mirror to the record, divergence reporting, and the HELD_STATE cutover.",
+      "summary": "Broken into six children: the store and the mirror end to end under HELD_STATE=mirror (P2-N190), divergence (P2-N192), the pending version's refusal (P2-N193), the immediate answer and cutover (P2-N195, start approve), the cost record (P2-N191), the exercise in R10 (P2-N197, this repository). Criteria in the notes (D137); no file changed, so no pull request.",
       "notes": null,
       "taken": "service"
     },
@@ -30630,6 +30630,23 @@
       "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D483",
+      "node": "P2-N137",
+      "question": "Under HELD_STATE=mirror on the live project, does the mirror worker commit to the record, or verify the record already matches the accepted version and advance mirroredVersion without committing, while today's inline git write still commits?",
+      "options": [
+        "Verify and skip: the worker runs its whole path on real traffic and commits only when the record is behind, its commit path proven by test and on the fixture project",
+        "The worker is the only committer under mirror, today's inline git write turned off in that mode; but reads still come from the record, so a read straight after a write can miss it, which criterion 17 forbids",
+        "Run mirror on the fixture project only, never on the live project, and move the live project from off to on"
+      ],
+      "default": "Verify and skip: the worker runs its whole path on real traffic and commits only when the record is behind, its commit path proven by test and on the fixture project",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T710 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "highWater": {
