@@ -4361,7 +4361,7 @@
       "kind": "work",
       "title": "The vendoring generator widened to both hooks",
       "outcome": "One generator writes both hooks' files and the role pages outward to each consumer repository, and this repository's checks fail when a copy drifts without a node named to refresh it.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N006",
       "repository": null,
       "after": [],
@@ -4372,7 +4372,7 @@
         "plan": "docs/plans/p2-n006-pilot-adoption.md",
         "spec": "docs/specs/p2-n006-pilot-adoption.md"
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": "Child C1 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, \"C1 — The vendoring generator widened to both hooks\"). Its criteria are that section's eight, carrying the plan's criteria 3, 4 and 18. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own.\n\nWork is in this repository, so repository is null. RU-012 is the rule it extends: one canonical copy, vendored outward by a generator with a --check drift mode, the consumer never editing its copy. The file list per consumer is the specification's criteria 1 and 2; criterion 4 holds majodali/project-orchestrator-service's two vendored copies byte for byte, so only the methodology-tools list is new. Criterion 3 places a copied .md file's header as an HTML comment after the frontmatter, as plugin/scripts/sync_agents.ts does.\n\nWaits for nothing (RU-018): it touches only this repository's generator, its checks and plugin/scripts/vendor-drift-exception.json. If the drift check's anonymous clone of methodology-tools' default branch is refused, criterion 6 says to record that, close needs-judgment with the refusal quoted and ask the owner for a read-only credential or for the repository to be made public (the specification's O5); it adds no secret itself."
     },
     {
@@ -4380,21 +4380,18 @@
       "kind": "check",
       "title": "Verification of The vendoring generator widened to both hooks",
       "outcome": "P2-N180 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N180",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "gated",
-        "reason": "parked decision(s) D470 open on P2-N180"
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n006-pilot-adoption.md",
         "spec": "docs/specs/p2-n006-pilot-adoption.md"
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": null
     },
     {
@@ -29489,9 +29486,11 @@
         "Add a node to make the exception name the consumer it exempts"
       ],
       "default": "Leave it: spec criterion 5 says an exception covers either consumer, and P2-N182's close removes the file",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T683 at close.",
+      "chosen": "Leave it: spec criterion 5 says an exception covers either consumer, and P2-N182's close removes the file",
+      "decided": "2026-12-03",
+      "rationale": "Closed by the attached assistant under D423 (standing), closure 20 of 20. Its recommendation is the decision's default. The specification's criterion 5 already says an exception covers either consumer, and P2-N182's close removes the file; a later decision can add the node. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null,
       "parked": true
