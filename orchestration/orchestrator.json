@@ -7,7 +7,7 @@
     "enabled": true,
     "perTaskHourlyCap": 30,
     "perAccountHourlyCap": 100,
-    "perAccountDailyCap": 200,
+    "perAccountDailyCap": 400,
     "repositories": {
       "majodali/project-orchestrator": {
         "planner": {

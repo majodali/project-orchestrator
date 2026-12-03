@@ -1084,7 +1084,7 @@ describe("orchestration/orchestrator.json (criterion 5)", () => {
           enabled: true,
           perTaskHourlyCap: 30,
           perAccountHourlyCap: 100,
-          perAccountDailyCap: 200,
+          perAccountDailyCap: 400,
           repositories: {
             "majodali/project-orchestrator": {
               planner: {
@@ -1229,7 +1229,7 @@ describe("orchestration/orchestrator.json (criterion 5)", () => {
         enabled: true,
         perTaskHourlyCap: 30,
         perAccountHourlyCap: 100,
-        perAccountDailyCap: 200,
+        perAccountDailyCap: 400,
         repositories: {
           [PROJECT]: {
             planner: { trig: "trig_planner", secret: "fire/planner" },
