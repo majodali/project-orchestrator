@@ -1,0 +1,857 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>View redesign — landing</title><style>
+:root{--needs:#c2410c;--blocked:#b91c1c;--running:#1d4ed8;--ready:#15803d;--waiting:#94a3b8;--done:#c3e2cb;
+--ink:#0f172a;--dim:#64748b;--line:#e2e8f0;--bg:#ffffff;--panel:#f8fafc}
+*{box-sizing:border-box}
+html,body{height:100%;overflow:hidden}body{margin:0;font:13px/1.45 ui-sans-serif,system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+.bar{display:flex;align-items:center;gap:14px;height:40px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.proj select{font:600 13px/1 inherit;border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:#fff}
+.chips{display:flex;gap:6px}
+.chip{font:12px/1 inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;cursor:pointer}
+.c-needs{color:var(--needs);border-color:#fed7aa;background:#fff7ed;font-weight:600}
+.c-blocked{color:var(--blocked);border-color:#fecaca;background:#fef2f2}
+.c-running{color:var(--running);border-color:#bfdbfe;background:#eff6ff}
+.c-ready{color:var(--ready);border-color:#bbf7d0;background:#f0fdf4}
+.meta{margin-left:auto;color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums}
+.strip{display:grid;grid-template-columns:minmax(360px,1.1fr) minmax(260px,.8fr) minmax(320px,1fr);gap:18px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.phd{font-size:12px;margin-bottom:5px}.phd b{font-size:13px}.pc{color:var(--dim)}
+.dim{color:var(--dim)}.sm{font-size:11px}
+.lrow{display:flex;align-items:center;gap:8px;height:15px}
+.lname{width:20px;font:11px/1 ui-monospace,monospace;color:var(--dim)}
+.lnum{width:52px;text-align:right;font:11px/1 ui-monospace,monospace;color:var(--dim)}
+.kidbar{display:flex;flex:1;height:7px;border-radius:4px;overflow:hidden;background:#f1f5f9;min-width:40px}
+.kidbar i{display:block}
+.s-needs{background:var(--needs)}.s-blocked{background:var(--blocked)}.s-running{background:var(--running)}
+.s-ready{background:var(--ready)}.s-waiting{background:var(--waiting)}.s-done{background:var(--done)}
+.spark{display:flex;align-items:flex-end;gap:3px;height:30px}
+.spark i{display:block;width:12px;background:#94a3b8;border-radius:2px}
+.spark i:nth-last-child(-n+3){background:var(--running)}
+.hi p{margin:0;font-size:12px;color:#334155}
+.work{display:grid;grid-template-columns:1fr 480px;gap:0;height:calc(100vh - 40px - 92px)}
+.treecol{border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0;min-height:0}
+.tools{display:flex;align-items:center;gap:8px;padding:7px 12px;border-bottom:1px solid var(--line)}
+.search{flex:1;max-width:420px;font:13px/1 inherit;padding:6px 10px;border:1px solid var(--line);border-radius:6px}
+button{font:12px/1 inherit;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+button.pri{background:#1d4ed8;border-color:#1d4ed8;color:#fff;font-weight:600}
+.tree{list-style:none;margin:0;padding:4px 0;overflow:auto;flex:1}
+.row{display:flex;align-items:center;gap:7px;height:22px;padding:0 12px 0 calc(10px + var(--d) * 15px);white-space:nowrap;cursor:default}
+.row:hover{background:#f1f5f9}
+.row.sel{background:#e0e7ff;box-shadow:inset 3px 0 0 #1d4ed8}
+.row.recent{box-shadow:inset 2px 0 0 #16a34a}
+.mark{width:11px;text-align:center;font-size:11px;line-height:1}
+.st-needs .mark{color:var(--needs)}.st-blocked .mark{color:var(--blocked)}.st-running .mark{color:var(--running)}
+.st-ready .mark{color:var(--ready)}.st-waiting .mark{color:var(--waiting)}.st-done .mark{color:#86efac}
+.tw{width:9px;color:var(--dim);font-size:9px}
+.title{overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.st-done .title{color:#94a3b8}
+.st-needs .title{font-weight:600}
+.dec{background:var(--needs);color:#fff;border-radius:999px;font:10px/14px ui-monospace,monospace;min-width:15px;text-align:center;padding:0 4px}
+.row .kidbar{flex:0 0 110px;margin-left:6px;height:6px}
+.nid{margin-left:auto;font:10px/1 ui-monospace,monospace;color:#b6c2d2;padding-left:10px}
+.panel{overflow:auto;min-height:0;padding:12px 16px;background:var(--panel)}
+.panel.empty{display:flex;align-items:center;justify-content:center;color:var(--dim);text-align:center;font-size:12px}
+.phead{display:flex;align-items:baseline;gap:8px}
+.phead h2{font-size:15px;margin:0}
+.pout{color:#334155;margin:6px 0 12px;font-size:12px}
+.panel section{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-bottom:8px}
+.panel h3{font:600 11px/1.3 inherit;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:0 0 7px}
+.need{border-color:#fed7aa;background:#fff7ed}
+.need h3{color:var(--needs)}
+.need ol{margin:0;padding-left:16px}
+.need li{margin-bottom:9px;font-size:12px}
+.need .o{color:var(--dim);display:block;font-size:11px;margin-top:1px}
+.acts{display:flex;gap:5px;margin-top:5px}
+.crit{list-style:none;margin:0;padding:0;font-size:12px}
+.crit li{padding:1px 0}
+.crit .met{color:#15803d}.crit .unmet{color:var(--dim)}.crit .more{color:#94a3b8;font-size:11px}
+.checks{font-size:11px;color:var(--dim);margin:8px 0 0}
+.checks .ok{color:#15803d;font-weight:600}
+.fold h3{margin:0}
+.fold{opacity:.85}
+.inl{display:inline-flex;width:70px;vertical-align:middle}
+.row.ghost{opacity:.45}
+.row.ghost .title{font-weight:400}
+.hit{background:#fef08a;border-radius:2px}
+.q{list-style:none;margin:0;padding:0;font-size:12px}
+.q li{display:flex;align-items:center;gap:6px;padding:2px 0;white-space:nowrap;overflow:hidden}
+.q li .nid{margin-left:auto}
+.q .more{color:#94a3b8;font-size:11px}
+.cap{position:fixed;left:0;right:0;bottom:0;padding:4px 14px;font-size:10px;color:var(--dim);background:var(--panel);border-top:1px solid var(--line)}
+.work{padding-bottom:22px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#e2e8f0;--bg:#0f172a;--panel:#1e293b;--line:#334155;--dim:#94a3b8}}
+</style></head><body data-state="landing">
+<header class="bar">
+  <label class="proj"><select><option>majodali/project-orchestrator</option><option>majodali/methodology-tools</option><option>majodali/allegro-plan</option></select></label>
+  <nav class="chips">
+    <button class="chip c-needs">■ 20 need you</button>
+    <button class="chip c-blocked">✕ 1 blocked</button>
+    <button class="chip c-running">● 3 running</button>
+    <button class="chip c-ready">○ 2 ready</button>
+  </nav>
+  <span class="meta">main · f1c7000 · updated 3s ago ▾</span>
+</header>
+<section class="strip">
+  <div class="prog">
+    <div class="phd"><b>154 of 211 done</b> <span class="pc">73%</span></div>
+    <div class="lrow"><span class="lname">P1</span><span class="kidbar" title="14 done"><i class="s-done" style="flex:14" title="14 done"></i></span><span class="lnum">14/14</span></div><div class="lrow"><span class="lname">P2</span><span class="kidbar" title="12 needs you, 8 waiting, 77 done"><i class="s-needs" style="flex:12" title="12 needs you"></i><i class="s-waiting" style="flex:8" title="8 waiting"></i><i class="s-done" style="flex:77" title="77 done"></i></span><span class="lnum">77/97</span></div><div class="lrow"><span class="lname">P3</span><span class="kidbar" title="2 needs you, 7 waiting, 12 done"><i class="s-needs" style="flex:2" title="2 needs you"></i><i class="s-waiting" style="flex:7" title="7 waiting"></i><i class="s-done" style="flex:12" title="12 done"></i></span><span class="lnum">12/21</span></div><div class="lrow"><span class="lname">P4</span><span class="kidbar" title="1 needs you, 1 blocked, 3 waiting, 30 done"><i class="s-needs" style="flex:1" title="1 needs you"></i><i class="s-blocked" style="flex:1" title="1 blocked"></i><i class="s-waiting" style="flex:3" title="3 waiting"></i><i class="s-done" style="flex:30" title="30 done"></i></span><span class="lnum">30/35</span></div><div class="lrow"><span class="lname">P5</span><span class="kidbar" title="1 needs you, 1 running, 2 ready, 5 waiting, 20 done"><i class="s-needs" style="flex:1" title="1 needs you"></i><i class="s-running" style="flex:1" title="1 running"></i><i class="s-ready" style="flex:2" title="2 ready"></i><i class="s-waiting" style="flex:5" title="5 waiting"></i><i class="s-done" style="flex:20" title="20 done"></i></span><span class="lnum">20/29</span></div><div class="lrow"><span class="lname">P6</span><span class="kidbar" title="4 needs you, 2 running, 8 waiting, 1 done"><i class="s-needs" style="flex:4" title="4 needs you"></i><i class="s-running" style="flex:2" title="2 running"></i><i class="s-waiting" style="flex:8" title="8 waiting"></i><i class="s-done" style="flex:1" title="1 done"></i></span><span class="lnum">1/15</span></div>
+  </div>
+  <div class="vel">
+    <div class="phd"><b>Finished</b> <span class="dim">8 today · 77 in 7 days · 62 tasks closed in 24 h</span></div>
+    <div class="spark"><i style="height:5px" title="2026-11-20: 1 done"></i><i style="height:5px" title="2026-11-21: 1 done"></i><i style="height:7px" title="2026-11-22: 2 done"></i><i style="height:9px" title="2026-11-23: 3 done"></i><i style="height:9px" title="2026-11-24: 3 done"></i><i style="height:5px" title="2026-11-25: 1 done"></i><i style="height:5px" title="2026-11-26: 1 done"></i><i style="height:13px" title="2026-11-27: 7 done"></i><i style="height:10px" title="2026-11-28: 4 done"></i><i style="height:13px" title="2026-11-29: 7 done"></i><i style="height:7px" title="2026-11-30: 2 done"></i><i style="height:28px" title="2026-12-01: 31 done"></i><i style="height:21px" title="2026-12-02: 18 done"></i><i style="height:14px" title="2026-12-03: 8 done"></i></div>
+    <div class="dim sm">nodes done per day, last 14 days</div>
+  </div>
+  <div class="hi">
+    <div class="phd"><b>Highlights</b> <span class="dim">2026‑12‑03 17:20</span></div>
+    <p>P6 is the live front: the fence and the merge rule both wait on you. P2 is 77 of 97 done. Nothing has failed since the deploy check on 12‑01.</p>
+  </div>
+</section>
+<main class="work">
+  <div class="treecol">
+    <div class="tools">
+      <input class="search" type="search" placeholder="Find a node — title, identifier or outcome" value="">
+      <button class="pri">Next needing you →</button>
+      <button>Collapse all</button>
+      <span class="dim sm">142 of 211 shown</span>
+    </div>
+    <ul class="tree"><li class="row st-done" style="--d:0" data-id="P1-N001" data-title="orchestrator v1: process specification and plugin">
+    <span class="mark" aria-label="done">✓</span><span class="tw">▾</span>
+    <span class="title">Orchestrator v1: process specification and plugin</span>
+    <span class="kidbar" title="13 done"><i class="s-done" style="flex:13" title="13 done"></i></span>
+    <span class="nid">P1-N001</span>
+  </li><li class="row st-done" style="--d:1" data-id="P1-N002" data-title="repository bootstrap and founding plan">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Repository bootstrap and founding plan</span>
+    
+    <span class="nid">P1-N002</span>
+  </li><li class="row st-done" style="--d:1" data-id="P1-N003" data-title="process specification v1">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Process specification v1</span>
+    
+    <span class="nid">P1-N003</span>
+  </li><li class="row st-done" style="--d:1" data-id="P1-N004" data-title="role contracts v1">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Role contracts v1</span>
+    
+    <span class="nid">P1-N004</span>
+  </li><li class="row st-done" style="--d:1" data-id="P1-N005" data-title="plugin v1 and self-hosted trial">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Plugin v1 and self-hosted trial</span>
+    
+    <span class="nid">P1-N005</span>
+  </li><li class="row st-done" style="--d:1" data-id="P1-N008" data-title="proposal: mtool checker extension point">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Proposal: mtool checker extension point</span>
+    
+    <span class="nid">P1-N008</span>
+  </li><li class="row st-done" style="--d:1" data-id="P1-N009" data-title="plugin tooling on the portfolio stack">
+    <span class="mark" aria-label="done">✓</span><span class="tw">▸</span>
+    <span class="title">Plugin tooling on the portfolio stack</span>
+    <span class="kidbar" title="4 done"><i class="s-done" style="flex:4" title="4 done"></i></span>
+    <span class="nid">P1-N009</span>
+  </li><li class="row st-done" style="--d:1" data-id="P1-N014" data-title="role contracts adopt the methodology's conduct rules">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Role contracts adopt the methodology's conduct rules</span>
+    
+    <span class="nid">P1-N014</span>
+  </li><li class="row st-done" style="--d:1" data-id="P1-N015" data-title="methodology amendments for delegated multi-agent work">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Methodology amendments for delegated multi-agent work</span>
+    
+    <span class="nid">P1-N015</span>
+  </li><li class="row st-done" style="--d:1" data-id="P1-N016" data-title="process specification maintenance">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Process specification maintenance</span>
+    
+    <span class="nid">P1-N016</span>
+  </li><li class="row st-waiting" style="--d:0" data-id="P6-N001" data-title="adoption by allegro">
+    <span class="mark" aria-label="waiting">–</span><span class="tw">▾</span>
+    <span class="title">Adoption by Allegro</span>
+    <span class="kidbar" title="4 needs you, 2 running, 7 waiting, 1 done"><i class="s-needs" style="flex:4" title="4 needs you"></i><i class="s-running" style="flex:2" title="2 running"></i><i class="s-waiting" style="flex:7" title="7 waiting"></i><i class="s-done" style="flex:1" title="1 done"></i></span>
+    <span class="nid">P6-N001</span>
+  </li><li class="row st-waiting" style="--d:1" data-id="P6-N002" data-title="the pilot's real tasks recorded">
+    <span class="mark" aria-label="waiting">–</span><span class="tw"></span>
+    <span class="title">The pilot's real tasks recorded</span>
+    
+    <span class="nid">P6-N002</span>
+  </li><li class="row st-running" style="--d:1" data-id="P6-N003" data-title="this project promoted to c2">
+    <span class="mark" aria-label="running">●</span><span class="tw"></span>
+    <span class="title">This project promoted to C2</span>
+    
+    <span class="nid">P6-N003</span>
+  </li><li class="row st-needs" style="--d:1" data-id="P6-N004" data-title="allegro's plan state in its own repository">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">Allegro's plan state in its own repository</span>
+    
+    <span class="nid">P6-N004</span>
+  </li><li class="row st-needs" style="--d:1" data-id="P6-N005" data-title="the fence on a node">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">The fence on a node</span><span class="dec" title="3 open decisions">3</span>
+    
+    <span class="nid">P6-N005</span>
+  </li><li class="row st-waiting" style="--d:1" data-id="P6-N006" data-title="the acceptance check on a node">
+    <span class="mark" aria-label="waiting">–</span><span class="tw"></span>
+    <span class="title">The acceptance check on a node</span>
+    
+    <span class="nid">P6-N006</span>
+  </li><li class="row st-waiting" style="--d:1" data-id="P6-N007" data-title="the tool points on a node">
+    <span class="mark" aria-label="waiting">–</span><span class="tw"></span>
+    <span class="title">The tool points on a node</span>
+    
+    <span class="nid">P6-N007</span>
+  </li><li class="row st-needs" style="--d:1" data-id="P6-N008" data-title="the merge rule on a node">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">The merge rule on a node</span><span class="dec" title="1 open decision">1</span>
+    
+    <span class="nid">P6-N008</span>
+  </li><li class="row st-waiting" style="--d:1" data-id="P6-N009" data-title="the review rules">
+    <span class="mark" aria-label="waiting">–</span><span class="tw"></span>
+    <span class="title">The review rules</span>
+    
+    <span class="nid">P6-N009</span>
+  </li><li class="row st-waiting" style="--d:1" data-id="P6-N010" data-title="parked decisions, the budget and the run">
+    <span class="mark" aria-label="waiting">–</span><span class="tw">▸</span>
+    <span class="title">Parked <span class="hit">decision</span>s, the budget and the run</span>
+    <span class="kidbar" title="1 running, 1 done"><i class="s-running" style="flex:1" title="1 running"></i><i class="s-done" style="flex:1" title="1 done"></i></span>
+    <span class="nid">P6-N010</span>
+  </li><li class="row st-waiting" style="--d:1" data-id="P6-N011" data-title="what a run measures">
+    <span class="mark" aria-label="waiting">–</span><span class="tw"></span>
+    <span class="title">What a run measures</span>
+    
+    <span class="nid">P6-N011</span>
+  </li><li class="row st-needs" style="--d:1" data-id="P6-N012" data-title="allegro's first budgeted run">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">Allegro's first budgeted run</span>
+    
+    <span class="nid">P6-N012</span>
+  </li><li class="row st-waiting" style="--d:1" data-id="P6-N013" data-title="allegro's migration to the orchestrator's model">
+    <span class="mark" aria-label="waiting">–</span><span class="tw"></span>
+    <span class="title">Allegro's migration to the orchestrator's model</span>
+    
+    <span class="nid">P6-N013</span>
+  </li><li class="row st-waiting" style="--d:0" data-id="P5-N001" data-title="the view and the owner's experience">
+    <span class="mark" aria-label="waiting">–</span><span class="tw">▾</span>
+    <span class="title">The view and the owner's experience</span>
+    <span class="kidbar" title="1 needs you, 1 running, 2 ready, 4 waiting, 20 done"><i class="s-needs" style="flex:1" title="1 needs you"></i><i class="s-running" style="flex:1" title="1 running"></i><i class="s-ready" style="flex:2" title="2 ready"></i><i class="s-waiting" style="flex:4" title="4 waiting"></i><i class="s-done" style="flex:20" title="20 done"></i></span>
+    <span class="nid">P5-N001</span>
+  </li><li class="row st-done" style="--d:1" data-id="P5-N002" data-title="a responsive view: changes shown within seconds and actions acknowledged at once">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">A responsive view: changes shown within seconds and actions acknowledged at once</span>
+    
+    <span class="nid">P5-N002</span>
+  </li><li class="row st-waiting" style="--d:1" data-id="P5-N003" data-title="analysis of the view's layout, comprehensibility and workflows">
+    <span class="mark" aria-label="waiting">–</span><span class="tw">▸</span>
+    <span class="title">Analysis of the view's layout, comprehensibility and workflows</span>
+    <span class="kidbar" title="1 waiting, 11 done"><i class="s-waiting" style="flex:1" title="1 waiting"></i><i class="s-done" style="flex:11" title="11 done"></i></span>
+    <span class="nid">P5-N003</span>
+  </li><li class="row st-waiting" style="--d:1" data-id="P5-N005" data-title="the attached assistant's part in the process">
+    <span class="mark" aria-label="waiting">–</span><span class="tw">▾</span>
+    <span class="title">The attached assistant's part in the process</span>
+    <span class="kidbar" title="1 needs you, 1 waiting, 8 done"><i class="s-needs" style="flex:1" title="1 needs you"></i><i class="s-waiting" style="flex:1" title="1 waiting"></i><i class="s-done" style="flex:8" title="8 done"></i></span>
+    <span class="nid">P5-N005</span>
+  </li><li class="row st-done" style="--d:2" data-id="P5-N006" data-title="the place each owner decision is answered">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The place each owner <span class="hit">decision</span> is answered</span>
+    
+    <span class="nid">P5-N006</span>
+  </li><li class="row st-done" style="--d:2" data-id="P5-N007" data-title="the open decisions on demand">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The open <span class="hit">decision</span>s on demand</span>
+    
+    <span class="nid">P5-N007</span>
+  </li><li class="row st-done" style="--d:2" data-id="P5-N008" data-title="the answerer and the owner's words on a decision">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The answerer and the owner's words on a <span class="hit">decision</span></span>
+    
+    <span class="nid">P5-N008</span>
+  </li><li class="row st-done" style="--d:2" data-id="P5-N009" data-title="the three ways a task is taken">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The three ways a task is taken</span>
+    
+    <span class="nid">P5-N009</span>
+  </li><li class="row st-done recent" style="--d:2" data-id="P5-N010" data-title="the way a task was taken on its record">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The way a task was taken on its record</span>
+    
+    <span class="nid">P5-N010</span>
+  </li><li class="row st-done" style="--d:2" data-id="P5-N011" data-title="the w-008 amendment proposal">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The W-008 amendment proposal</span>
+    
+    <span class="nid">P5-N011</span>
+  </li><li class="row st-waiting" style="--d:2" data-id="P5-N033" data-title="watches for the attached assistant and a triager for general events">
+    <span class="mark" aria-label="waiting">–</span><span class="tw">▾</span>
+    <span class="title">Watches for the attached assistant and a triager for general events</span>
+    <span class="kidbar" title="1 needs you, 2 done"><i class="s-needs" style="flex:1" title="1 needs you"></i><i class="s-done" style="flex:2" title="2 done"></i></span>
+    <span class="nid">P5-N033</span>
+  </li><li class="row st-done recent" style="--d:3" data-id="P5-N043" data-title="the watch a session sets and the mailbox it wakes">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The watch a session sets and the mailbox it wakes</span>
+    
+    <span class="nid">P5-N043</span>
+  </li><li class="row st-done recent" style="--d:3" data-id="P5-N044" data-title="the triager that sorts the general events">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The triager that sorts the general events</span>
+    
+    <span class="nid">P5-N044</span>
+  </li><li class="row st-needs" style="--d:3" data-id="P5-N047" data-title="the triager's first 24 hours measured">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">The triager's first 24 hours measured</span>
+    
+    <span class="nid">P5-N047</span>
+  </li><li class="row st-running" style="--d:1" data-id="P5-N048" data-title="a project select at the top of the view">
+    <span class="mark" aria-label="running">●</span><span class="tw"></span>
+    <span class="title">A project select at the top of the view</span>
+    
+    <span class="nid">P5-N048</span>
+  </li><li class="row st-ready" style="--d:1" data-id="P5-N049" data-title="node titles that read as the plan">
+    <span class="mark" aria-label="ready">○</span><span class="tw"></span>
+    <span class="title">Node titles that read as the plan</span>
+    
+    <span class="nid">P5-N049</span>
+  </li><li class="row st-ready" style="--d:1" data-id="P5-N050" data-title="the view redesigned for comprehension, attention, progress and reach">
+    <span class="mark" aria-label="ready">○</span><span class="tw"></span>
+    <span class="title">The view redesigned for comprehension, attention, progress and reach</span>
+    
+    <span class="nid">P5-N050</span>
+  </li><li class="row st-waiting" style="--d:0" data-id="P3-N001" data-title="project comprehension and continuous implementation">
+    <span class="mark" aria-label="waiting">–</span><span class="tw">▾</span>
+    <span class="title">Project comprehension and continuous implementation</span>
+    <span class="kidbar" title="2 needs you, 6 waiting, 12 done"><i class="s-needs" style="flex:2" title="2 needs you"></i><i class="s-waiting" style="flex:6" title="6 waiting"></i><i class="s-done" style="flex:12" title="12 done"></i></span>
+    <span class="nid">P3-N001</span>
+  </li><li class="row st-waiting" style="--d:1" data-id="P3-N003" data-title="common risk catalogue">
+    <span class="mark" aria-label="waiting">–</span><span class="tw">▾</span>
+    <span class="title">Common risk catalogue</span>
+    <span class="kidbar" title="1 needs you, 2 done"><i class="s-needs" style="flex:1" title="1 needs you"></i><i class="s-done" style="flex:2" title="2 done"></i></span>
+    <span class="nid">P3-N003</span>
+  </li><li class="row st-done" style="--d:2" data-id="P3-N010" data-title="first risk class end to end">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">First risk class end to end</span>
+    
+    <span class="nid">P3-N010</span>
+  </li><li class="row st-done" style="--d:2" data-id="P3-N011" data-title="catalogue sweep and omission list">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Catalogue sweep and omission list</span>
+    
+    <span class="nid">P3-N011</span>
+  </li><li class="row st-needs" style="--d:2" data-id="P3-N012" data-title="article 8 amendment proposal">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">Article 8 amendment proposal</span>
+    
+    <span class="nid">P3-N012</span>
+  </li><li class="row st-done" style="--d:1" data-id="P3-N005" data-title="sequence mode">
+    <span class="mark" aria-label="done">✓</span><span class="tw">▸</span>
+    <span class="title">Sequence mode</span>
+    <span class="kidbar" title="6 done"><i class="s-done" style="flex:6" title="6 done"></i></span>
+    <span class="nid">P3-N005</span>
+  </li><li class="row st-waiting" style="--d:1" data-id="P3-N002" data-title="comprehension model">
+    <span class="mark" aria-label="waiting">–</span><span class="tw">▾</span>
+    <span class="title">Comprehension model</span>
+    <span class="kidbar" title="1 needs you, 2 done"><i class="s-needs" style="flex:1" title="1 needs you"></i><i class="s-done" style="flex:2" title="2 done"></i></span>
+    <span class="nid">P3-N002</span>
+  </li><li class="row st-done" style="--d:2" data-id="P3-N006" data-title="thin end-to-end slice of the model">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Thin end-to-end slice of the model</span>
+    
+    <span class="nid">P3-N006</span>
+  </li><li class="row st-done" style="--d:2" data-id="P3-N007" data-title="project model type and k-003 amendment draft">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Project model type and K-003 amendment draft</span>
+    
+    <span class="nid">P3-N007</span>
+  </li><li class="row st-needs" style="--d:2" data-id="P3-N008" data-title="this project's nodes in the outcome-and-edge form">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">This project's nodes in the outcome-and-edge form</span>
+    
+    <span class="nid">P3-N008</span>
+  </li><li class="row st-waiting" style="--d:1" data-id="P3-N025" data-title="re-plan of the comprehension line around outcomes and dependencies">
+    <span class="mark" aria-label="waiting">–</span><span class="tw">▸</span>
+    <span class="title">Re-plan of the comprehension line around outcomes and dependencies</span>
+    <span class="kidbar" title="3 waiting, 1 done"><i class="s-waiting" style="flex:3" title="3 waiting"></i><i class="s-done" style="flex:1" title="1 done"></i></span>
+    <span class="nid">P3-N025</span>
+  </li><li class="row st-waiting" style="--d:0" data-id="P4-N001" data-title="rebuild: the orchestrator runs on a checked data model">
+    <span class="mark" aria-label="waiting">–</span><span class="tw">▾</span>
+    <span class="title">Rebuild: the orchestrator runs on a checked data model</span>
+    <span class="kidbar" title="1 needs you, 1 blocked, 2 waiting, 30 done"><i class="s-needs" style="flex:1" title="1 needs you"></i><i class="s-blocked" style="flex:1" title="1 blocked"></i><i class="s-waiting" style="flex:2" title="2 waiting"></i><i class="s-done" style="flex:30" title="30 done"></i></span>
+    <span class="nid">P4-N001</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N002" data-title="freeze and declare">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Freeze and declare</span>
+    
+    <span class="nid">P4-N002</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N003" data-title="state file and checker">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">State file and checker</span>
+    
+    <span class="nid">P4-N003</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N004" data-title="view on the state file">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">View on the state file</span>
+    
+    <span class="nid">P4-N004</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N005" data-title="service writes the state file">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Service writes the state file</span>
+    
+    <span class="nid">P4-N005</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N006" data-title="decisions answered in the view">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title"><span class="hit">Decision</span>s answered in the view</span>
+    
+    <span class="nid">P4-N006</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N007" data-title="minimal task loop">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Minimal task loop</span>
+    
+    <span class="nid">P4-N007</span>
+  </li><li class="row st-waiting" style="--d:1" data-id="P4-N008" data-title="re-plan, prune and hand back">
+    <span class="mark" aria-label="waiting">–</span><span class="tw">▾</span>
+    <span class="title">Re-plan, prune and hand back</span>
+    <span class="kidbar" title="1 needs you, 1 waiting, 11 done"><i class="s-needs" style="flex:1" title="1 needs you"></i><i class="s-waiting" style="flex:1" title="1 waiting"></i><i class="s-done" style="flex:11" title="11 done"></i></span>
+    <span class="nid">P4-N008</span>
+  </li><li class="row st-done" style="--d:2" data-id="P4-N022" data-title="re-plan of the remaining nodes">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Re-plan of the remaining nodes</span>
+    
+    <span class="nid">P4-N022</span>
+  </li><li class="row st-done" style="--d:2" data-id="P4-N023" data-title="role agents on the task loop">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Role agents on the task loop</span>
+    
+    <span class="nid">P4-N023</span>
+  </li><li class="row st-done" style="--d:2" data-id="P4-N024" data-title="pruned document set">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Pruned document set</span>
+    
+    <span class="nid">P4-N024</span>
+  </li><li class="row st-done" style="--d:2" data-id="P4-N025" data-title="readme and generated backlog">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">README and generated Backlog</span>
+    
+    <span class="nid">P4-N025</span>
+  </li><li class="row st-done" style="--d:2" data-id="P4-N026" data-title="upstream proposals batch">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Upstream proposals batch</span>
+    
+    <span class="nid">P4-N026</span>
+  </li><li class="row st-waiting" style="--d:2" data-id="P4-N027" data-title="pilot enlistment of methodology-tools">
+    <span class="mark" aria-label="waiting">–</span><span class="tw">▾</span>
+    <span class="title">Pilot enlistment of methodology-tools</span>
+    <span class="kidbar" title="1 needs you, 4 done"><i class="s-needs" style="flex:1" title="1 needs you"></i><i class="s-done" style="flex:4" title="4 done"></i></span>
+    <span class="nid">P4-N027</span>
+  </li><li class="row st-done" style="--d:3" data-id="P4-N044" data-title="backlog reader in the state importer">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Backlog reader in the state importer</span>
+    
+    <span class="nid">P4-N044</span>
+  </li><li class="row st-done" style="--d:3" data-id="P4-N049" data-title="state directory created by the importer">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">State directory created by the importer</span>
+    
+    <span class="nid">P4-N049</span>
+  </li><li class="row st-done" style="--d:3" data-id="P4-N045" data-title="methodology-tools' plan as a state file">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">methodology-tools' plan as a state file</span>
+    
+    <span class="nid">P4-N045</span>
+  </li><li class="row st-done recent" style="--d:3" data-id="P4-N047" data-title="the pilot's first task through its own instance">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The pilot's first task through its own instance</span>
+    
+    <span class="nid">P4-N047</span>
+  </li><li class="row st-needs" style="--d:3" data-id="P4-N059" data-title="methodology-tools' binding block at the pinned methodology version">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">methodology-tools' Binding block at the pinned methodology version</span>
+    
+    <span class="nid">P4-N059</span>
+  </li><li class="row st-done" style="--d:2" data-id="P4-N031" data-title="document paths changed through the service">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Document paths changed through the service</span>
+    
+    <span class="nid">P4-N031</span>
+  </li><li class="row st-done" style="--d:2" data-id="P4-N032" data-title="linked plans and specs archived">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Linked plans and specs archived</span>
+    
+    <span class="nid">P4-N032</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N010" data-title="task cost capture">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Task cost capture</span>
+    
+    <span class="nid">P4-N010</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N012" data-title="task required for session writes">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Task required for session writes</span>
+    
+    <span class="nid">P4-N012</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N014" data-title="session start: current checkout and tasks on offer">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Session start: current checkout and tasks on offer</span>
+    
+    <span class="nid">P4-N014</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N016" data-title="service package installs on windows">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Service package installs on Windows</span>
+    
+    <span class="nid">P4-N016</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N017" data-title="session hooks run on windows">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Session hooks run on Windows</span>
+    
+    <span class="nid">P4-N017</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N020" data-title="session start summary and the offer to act">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Session start summary and the offer to act</span>
+    
+    <span class="nid">P4-N020</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N034" data-title="delegated tasks claimed without asking">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Delegated tasks claimed without asking</span>
+    
+    <span class="nid">P4-N034</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N038" data-title="one branch for each pull request">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">One branch for each pull request</span>
+    
+    <span class="nid">P4-N038</span>
+  </li><li class="row st-blocked" style="--d:1" data-id="P4-N042" data-title="pin migrated to the release with the k-003 amendment">
+    <span class="mark" aria-label="blocked">✕</span><span class="tw"></span>
+    <span class="title">Pin migrated to the release with the K-003 amendment</span>
+    
+    <span class="nid">P4-N042</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N050" data-title="plan rendering that survives a decision on a hidden check node">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Plan rendering that survives a <span class="hit">decision</span> on a hidden check node</span>
+    
+    <span class="nid">P4-N050</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N051" data-title="readme enlistment item matching the conditional hook rule">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">README enlistment item matching the conditional hook rule</span>
+    
+    <span class="nid">P4-N051</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N054" data-title="state file kept in canonical form by every service write">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">State file kept in canonical form by every service write</span>
+    
+    <span class="nid">P4-N054</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N057" data-title="key order set once where the state file is serialised">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Key order set once where the state file is serialised</span>
+    
+    <span class="nid">P4-N057</span>
+  </li><li class="row st-done" style="--d:1" data-id="P4-N073" data-title="close validated before its pull request is merged">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Close validated before its pull request is merged</span>
+    
+    <span class="nid">P4-N073</span>
+  </li><li class="row st-waiting" style="--d:0" data-id="P2-N001" data-title="orchestration service">
+    <span class="mark" aria-label="waiting">–</span><span class="tw">▾</span>
+    <span class="title">Orchestration service</span>
+    <span class="kidbar" title="12 needs you, 7 waiting, 77 done"><i class="s-needs" style="flex:12" title="12 needs you"></i><i class="s-waiting" style="flex:7" title="7 waiting"></i><i class="s-done" style="flex:77" title="77 done"></i></span>
+    <span class="nid">P2-N001</span>
+  </li><li class="row st-done" style="--d:1" data-id="P2-N002" data-title="service skeleton and plan state">
+    <span class="mark" aria-label="done">✓</span><span class="tw">▸</span>
+    <span class="title">Service skeleton and plan state</span>
+    <span class="kidbar" title="5 done"><i class="s-done" style="flex:5" title="5 done"></i></span>
+    <span class="nid">P2-N002</span>
+  </li><li class="row st-done" style="--d:1" data-id="P2-N012" data-title="deploy from ci on merge">
+    <span class="mark" aria-label="done">✓</span><span class="tw">▸</span>
+    <span class="title">Deploy from CI on merge</span>
+    <span class="kidbar" title="4 done"><i class="s-done" style="flex:4" title="4 done"></i></span>
+    <span class="nid">P2-N012</span>
+  </li><li class="row st-done" style="--d:1" data-id="P2-N003" data-title="owner questions and the plan view">
+    <span class="mark" aria-label="done">✓</span><span class="tw">▸</span>
+    <span class="title">Owner questions and the plan view</span>
+    <span class="kidbar" title="2 done"><i class="s-done" style="flex:2" title="2 done"></i></span>
+    <span class="nid">P2-N003</span>
+  </li><li class="row st-waiting" style="--d:1" data-id="P2-N006" data-title="pilot on methodology-tools: sessions on the task loop">
+    <span class="mark" aria-label="waiting">–</span><span class="tw"></span>
+    <span class="title">Pilot on methodology-tools: sessions on the task loop</span>
+    
+    <span class="nid">P2-N006</span>
+  </li><li class="row st-waiting" style="--d:1" data-id="P2-N025" data-title="the service's state store, a bounded journal and a deploy write test">
+    <span class="mark" aria-label="waiting">–</span><span class="tw">▾</span>
+    <span class="title">The service's state store, a bounded journal and a deploy write test</span>
+    <span class="kidbar" title="5 needs you, 2 done"><i class="s-needs" style="flex:5" title="5 needs you"></i><i class="s-done" style="flex:2" title="2 done"></i></span>
+    <span class="nid">P2-N025</span>
+  </li><li class="row st-done" style="--d:2" data-id="P2-N133" data-title="the journal bounded by calendar month">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The journal bounded by calendar month</span>
+    
+    <span class="nid">P2-N133</span>
+  </li><li class="row st-needs" style="--d:2" data-id="P2-N134" data-title="a write check in the deploy">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">A write check in the deploy</span>
+    
+    <span class="nid">P2-N134</span>
+  </li><li class="row st-needs" style="--d:2" data-id="P2-N135" data-title="the version marker the browser polls">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">The version marker the browser polls</span>
+    
+    <span class="nid">P2-N135</span>
+  </li><li class="row st-needs" style="--d:2" data-id="P2-N136" data-title="the signed webhook route for pushes">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">The signed webhook route for pushes</span>
+    
+    <span class="nid">P2-N136</span>
+  </li><li class="row st-needs" style="--d:2" data-id="P2-N137" data-title="the held state and its mirror">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">The held state and its mirror</span>
+    
+    <span class="nid">P2-N137</span>
+  </li><li class="row st-needs" style="--d:2" data-id="P2-N138" data-title="the records of where the state lives">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">The records of where the state lives</span>
+    
+    <span class="nid">P2-N138</span>
+  </li><li class="row st-done recent" style="--d:2" data-id="P2-N141" data-title="the guard on the service's files widened to the monthly journal">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The guard on the service's files widened to the monthly journal</span>
+    
+    <span class="nid">P2-N141</span>
+  </li><li class="row st-waiting" style="--d:1" data-id="P2-N026" data-title="several projects and repositories in one instance">
+    <span class="mark" aria-label="waiting">–</span><span class="tw">▾</span>
+    <span class="title">Several projects and repositories in one instance</span>
+    <span class="kidbar" title="1 needs you, 6 done"><i class="s-needs" style="flex:1" title="1 needs you"></i><i class="s-done" style="flex:6" title="6 done"></i></span>
+    <span class="nid">P2-N026</span>
+  </li><li class="row st-done" style="--d:2" data-id="P2-N054" data-title="the project on the endpoint path">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The project on the endpoint path</span>
+    
+    <span class="nid">P2-N054</span>
+  </li><li class="row st-done" style="--d:2" data-id="P2-N055" data-title="the repository on a node">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The repository on a node</span>
+    
+    <span class="nid">P2-N055</span>
+  </li><li class="row st-done recent" style="--d:2" data-id="P2-N057" data-title="the view over several projects">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The view over several projects</span>
+    
+    <span class="nid">P2-N057</span>
+  </li><li class="row st-done recent" style="--d:2" data-id="P2-N058" data-title="the pilot on this deployment">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The pilot on this deployment</span>
+    
+    <span class="nid">P2-N058</span>
+  </li><li class="row st-needs" style="--d:2" data-id="P2-N059" data-title="the bare endpoint path retired">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">The bare endpoint path retired</span>
+    
+    <span class="nid">P2-N059</span>
+  </li><li class="row st-done" style="--d:2" data-id="P2-N065" data-title="repository set through node_update, and the readme's settings corrected">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Repository set through node_update, and the README's settings corrected</span>
+    
+    <span class="nid">P2-N065</span>
+  </li><li class="row st-done" style="--d:2" data-id="P2-N056" data-title="the node's repository in this project">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The node's repository in this project</span>
+    
+    <span class="nid">P2-N056</span>
+  </li><li class="row st-done" style="--d:1" data-id="P2-N027" data-title="orchestrator session that keeps work moving">
+    <span class="mark" aria-label="done">✓</span><span class="tw">▸</span>
+    <span class="title">Orchestrator session that keeps work moving</span>
+    <span class="kidbar" title="14 done"><i class="s-done" style="flex:14" title="14 done"></i></span>
+    <span class="nid">P2-N027</span>
+  </li><li class="row st-waiting" style="--d:1" data-id="P2-N028" data-title="view that updates itself and leads with what matters">
+    <span class="mark" aria-label="waiting">–</span><span class="tw">▾</span>
+    <span class="title">View that updates itself and leads with what matters</span>
+    <span class="kidbar" title="3 needs you, 1 waiting, 2 done"><i class="s-needs" style="flex:3" title="3 needs you"></i><i class="s-waiting" style="flex:1" title="1 waiting"></i><i class="s-done" style="flex:2" title="2 done"></i></span>
+    <span class="nid">P2-N028</span>
+  </li><li class="row st-done" style="--d:2" data-id="P2-N037" data-title="tree page that updates itself">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Tree page that updates itself</span>
+    
+    <span class="nid">P2-N037</span>
+  </li><li class="row st-done" style="--d:2" data-id="P2-N038" data-title="four lists ahead of the tree">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Four lists ahead of the tree</span>
+    
+    <span class="nid">P2-N038</span>
+  </li><li class="row st-needs" style="--d:2" data-id="P2-N039" data-title="session, duration and criteria on pages">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">Session, duration and criteria on pages</span>
+    
+    <span class="nid">P2-N039</span>
+  </li><li class="row st-needs" style="--d:2" data-id="P2-N040" data-title="feedback in place and the node panel">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">Feedback in place and the node panel</span>
+    
+    <span class="nid">P2-N040</span>
+  </li><li class="row st-needs" style="--d:2" data-id="P2-N041" data-title="view trial with its measured delay">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">View trial with its measured delay</span>
+    
+    <span class="nid">P2-N041</span>
+  </li><li class="row st-waiting" style="--d:2" data-id="P2-N042" data-title="session field adopted in this repository">
+    <span class="mark" aria-label="waiting">–</span><span class="tw"></span>
+    <span class="title">Session field adopted in this repository</span>
+    
+    <span class="nid">P2-N042</span>
+  </li><li class="row st-done" style="--d:1" data-id="P2-N029" data-title="rework cost measured against the reviews it replaces">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Rework cost measured against the reviews it replaces</span>
+    
+    <span class="nid">P2-N029</span>
+  </li><li class="row st-needs" style="--d:1" data-id="P2-N051" data-title="scratch project that compares review regimes">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">Scratch project that compares review regimes</span>
+    
+    <span class="nid">P2-N051</span>
+  </li><li class="row st-done" style="--d:1" data-id="P2-N069" data-title="the view's four unrouted paths on the production gateway">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The view's four unrouted paths on the production gateway</span>
+    
+    <span class="nid">P2-N069</span>
+  </li><li class="row st-done" style="--d:1" data-id="P2-N063" data-title="service change verified before it is deployed">
+    <span class="mark" aria-label="done">✓</span><span class="tw">▾</span>
+    <span class="title">Service change verified before it is deployed</span>
+    <span class="kidbar" title="1 needs you, 5 done"><i class="s-needs" style="flex:1" title="1 needs you"></i><i class="s-done" style="flex:5" title="5 done"></i></span>
+    <span class="nid">P2-N063</span>
+  </li><li class="row st-done" style="--d:2" data-id="P2-N072" data-title="route coverage in the pull-request checks">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Route coverage in the pull-request checks</span>
+    
+    <span class="nid">P2-N072</span>
+  </li><li class="row st-done" style="--d:2" data-id="P2-N073" data-title="preview deployment of an unmerged pull request">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Preview deployment of an unmerged pull request</span>
+    
+    <span class="nid">P2-N073</span>
+  </li><li class="row st-done" style="--d:2" data-id="P2-N074" data-title="preview dispatch from the service">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Preview dispatch from the service</span>
+    
+    <span class="nid">P2-N074</span>
+  </li><li class="row st-done" style="--d:2" data-id="P2-N075" data-title="verification against a preview in the process pages">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Verification against a preview in the process pages</span>
+    
+    <span class="nid">P2-N075</span>
+  </li><li class="row st-done" style="--d:2" data-id="P2-N099" data-title="three faults of the first automatic preview dispatch">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Three faults of the first automatic preview dispatch</span>
+    
+    <span class="nid">P2-N099</span>
+  </li><li class="row st-needs" style="--d:2" data-id="P2-N121" data-title="a preview a verification can rely on for its own pull request">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">A preview a verification can rely on for its own pull request</span>
+    
+    <span class="nid">P2-N121</span>
+  </li><li class="row st-done recent" style="--d:1" data-id="P2-N071" data-title="the break down offer and the planning step's repository">
+    <span class="mark" aria-label="done">✓</span><span class="tw">▸</span>
+    <span class="title">The break down offer and the planning step's repository</span>
+    <span class="kidbar" title="9 done"><i class="s-done" style="flex:9" title="9 done"></i></span>
+    <span class="nid">P2-N071</span>
+  </li><li class="row st-done" style="--d:1" data-id="P2-N077" data-title="readable long text on the view's node page">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Readable long text on the view's node page</span>
+    
+    <span class="nid">P2-N077</span>
+  </li><li class="row st-done recent" style="--d:1" data-id="P2-N080" data-title="report of a failed deploy after the service's own merge">
+    <span class="mark" aria-label="done">✓</span><span class="tw">▸</span>
+    <span class="title">Report of a failed deploy after the service's own merge</span>
+    <span class="kidbar" title="3 done"><i class="s-done" style="flex:3" title="3 done"></i></span>
+    <span class="nid">P2-N080</span>
+  </li><li class="row st-done" style="--d:1" data-id="P2-N081" data-title="bounded size of the service's answers">
+    <span class="mark" aria-label="done">✓</span><span class="tw">▸</span>
+    <span class="title">Bounded size of the service's answers</span>
+    <span class="kidbar" title="4 done"><i class="s-done" style="flex:4" title="4 done"></i></span>
+    <span class="nid">P2-N081</span>
+  </li><li class="row st-done" style="--d:1" data-id="P2-N091" data-title="refusal to remove a node with done children">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Refusal to remove a node with done children</span>
+    
+    <span class="nid">P2-N091</span>
+  </li><li class="row st-done" style="--d:1" data-id="P2-N095" data-title="runbook's preview section brought level with the runs">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Runbook's preview section brought level with the runs</span>
+    
+    <span class="nid">P2-N095</span>
+  </li><li class="row st-done" style="--d:1" data-id="P2-N115" data-title="format check in the service repository's pull-request checks">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Format check in the service repository's pull-request checks</span>
+    
+    <span class="nid">P2-N115</span>
+  </li><li class="row st-waiting" style="--d:1" data-id="P2-N116" data-title="what a reviewer needs from the preview, answered by the service">
+    <span class="mark" aria-label="waiting">–</span><span class="tw">▾</span>
+    <span class="title">What a reviewer needs from the preview, answered by the service</span>
+    <span class="kidbar" title="1 needs you, 1 waiting"><i class="s-needs" style="flex:1" title="1 needs you"></i><i class="s-waiting" style="flex:1" title="1 waiting"></i></span>
+    <span class="nid">P2-N116</span>
+  </li><li class="row st-needs" style="--d:2" data-id="P2-N127" data-title="the service's reading of a preview through preview_read">
+    <span class="mark" aria-label="needs you">■</span><span class="tw"></span>
+    <span class="title">The service's reading of a preview through preview_read</span>
+    
+    <span class="nid">P2-N127</span>
+  </li><li class="row st-waiting" style="--d:2" data-id="P2-N128" data-title="the reviewer's page and the process pages on a reading">
+    <span class="mark" aria-label="waiting">–</span><span class="tw"></span>
+    <span class="title">The reviewer's page and the process pages on a reading</span>
+    
+    <span class="nid">P2-N128</span>
+  </li><li class="row st-done recent" style="--d:1" data-id="P2-N129" data-title="replacement of a closed decision">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">Replacement of a closed <span class="hit">decision</span></span>
+    
+    <span class="nid">P2-N129</span>
+  </li><li class="row st-done recent" style="--d:1" data-id="P2-N146" data-title="a superseded pull request left out of a node's merge">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">A superseded pull request left out of a node's merge</span>
+    
+    <span class="nid">P2-N146</span>
+  </li><li class="row st-done recent" style="--d:1" data-id="P2-N156" data-title="the service repository's copy of the cost script brought level, with a check">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The service repository's copy of the cost script brought level, with a check</span>
+    
+    <span class="nid">P2-N156</span>
+  </li><li class="row st-done recent" style="--d:1" data-id="P2-N158" data-title="the cost script's drift caught from the source's side">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The cost script's drift caught from the source's side</span>
+    
+    <span class="nid">P2-N158</span>
+  </li><li class="row st-done recent" style="--d:1" data-id="P2-N163" data-title="github's own answer in a refused merge">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">GitHub's own answer in a refused merge</span>
+    
+    <span class="nid">P2-N163</span>
+  </li><li class="row st-done recent" style="--d:1" data-id="P2-N165" data-title="the rule github names when the service's merge is blocked">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The rule GitHub names when the service's merge is blocked</span>
+    
+    <span class="nid">P2-N165</span>
+  </li><li class="row st-done recent" style="--d:1" data-id="P2-N166" data-title="the two process pages rewrapped inside their bounds">
+    <span class="mark" aria-label="done">✓</span><span class="tw"></span>
+    <span class="title">The two process pages rewrapped inside their bounds</span>
+    
+    <span class="nid">P2-N166</span>
+  </li></ul>
+  </div>
+  
+<aside class="panel">
+  <div class="phead"><h2>What needs you</h2><span class="nid">20</span></div>
+  <p class="pout">In tree order. Selecting one opens its node.</p>
+  <section class="need"><h3>Decisions · 5</h3>
+    <ul class="q">
+      <li><span class="mark st-needs">■</span><b>D428</b> How an approved widening reaches a fired session <span class="nid">P6-N005</span></li>
+      <li><span class="mark st-needs">■</span><b>D429</b> Approve this project's first root fence <span class="nid">P6-N005</span></li>
+      <li><span class="mark st-needs">■</span><b>D430</b> Ratify or strike four terms <span class="nid">P6-N005</span></li>
+      <li><span class="mark st-needs">■</span><b>D432</b> Where the run-ended floor is fixed <span class="nid">P6-N014</span></li>
+      <li><span class="mark st-needs">■</span><b>D433</b> Who may set a node's merge rule <span class="nid">P6-N008</span></li>
+    </ul></section>
+  <section><h3>Starts to approve · 7</h3>
+    <ul class="q">
+      <li><span class="mark st-needs">■</span>The triager's first 24 hours measured <span class="nid">P5-N047</span></li>
+      <li><span class="mark st-needs">■</span>A write check in the deploy <span class="nid">P2-N134</span></li>
+      <li><span class="mark st-needs">■</span>The version marker the browser polls <span class="nid">P2-N135</span></li>
+      <li><span class="mark st-needs">■</span>The bare endpoint path retired <span class="nid">P2-N059</span></li>
+      <li class="more">+3 more</li>
+    </ul></section>
+  <section><h3>Held · 4 <span class="dim">a hold to lift</span></h3>
+    <ul class="q">
+      <li><span class="mark st-blocked">✕</span>Pin migrated to the K-003 release <span class="nid">P4-N042</span></li>
+      <li><span class="mark st-needs">■</span>Article 8 amendment proposal <span class="nid">P3-N012</span></li>
+      <li class="more">+2 more</li>
+    </ul></section>
+</aside>
+</main>
+<footer class="cap">Mock-up of the proposed layout for P5-N050, over this project's real plan at f1c7000, 2026-12-03. Statuses are computed by an approximation of the view's <code>NodeClass</code>; the built view uses <code>NodeClass</code> itself.</footer>
+</body></html>
