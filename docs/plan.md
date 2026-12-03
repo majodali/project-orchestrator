@@ -45,6 +45,7 @@ Gated nodes:
 - This project promoted to C2 (P6-N003) [executing] — T569
 - Verification of The fence registry and its narrowing rule (P6-N024) [majodali/project-orchestrator-service] [specified] — T603
 - Verification of Parked decisions, the budget and the run (P6-N023) [majodali/project-orchestrator-service] [specified] — T602
+- Verification of A project select at the top of the view (P5-N054) [majodali/project-orchestrator-service] [specified] — T604
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [executing] — T594
 
 ## In progress, children carry the work
@@ -341,6 +342,8 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 - **A project select at the top of the view** (P5-N048, verifying) [majodali/project-orchestrator-service]
   From any page of the view the owner moves to another project of the deployment in one action.
   Note: Added at the owner's instruction, 2026-12-03 ("add the nodes"), from the items the owner gave that day, recorded verbatim on P5-N001's note (item 1). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. The owner's words: "Now we have multiple projects per service instance, we need a way to navigate between projects in the view. A select at the top of the view will work for now." Criteria. 1. Every page of the view carries a select at its top listing the deployment's projects, the current one selected. Choosing another opens that project's tree. 2. With one project the select is still shown, so its place does not move when a second is added. 3. It works without a full page of script: a plain form that submits on change, with a button when script is off. 4. The index of projects at /view stays as D422 settled it. 5. A browser check covers moving from one project's tree to another's and back. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.
+  - check: **Verification of A project select at the top of the view** (P5-N054, specified) [majodali/project-orchestrator-service]
+    P5-N048 is verified against its outcome.
 - **Node titles that read as the plan** (P5-N049, executing)
   A parent's list of child titles tells the owner, accurately and simply, what will deliver the parent; no title needs its note to be understood.
   1 open decision
