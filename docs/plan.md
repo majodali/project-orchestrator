@@ -31,6 +31,7 @@ Gated nodes:
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 - The fixture restored by every preview deploy (P2-N196) [majodali/project-orchestrator-service] [verifying]
+- The role pages on resending a write and on a task's showcase (P2-N175) [specified]
 
 ## In flight
 
@@ -46,7 +47,6 @@ Gated nodes:
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T698
 - The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [executing] — T713
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing] — T717
-- Verification of A write that commits never answers an error (P2-N173) [majodali/project-orchestrator-service] [specified] — T730
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 - Verification of The deploy role's permissions for the plan state bucket (P2-N203) [majodali/project-orchestrator-service] [specified] — T731
 
@@ -74,7 +74,6 @@ Gated nodes:
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - Several projects and repositories in one instance (P2-N026) [verifying]
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
-- A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service] [verifying]
 - The deploy role's permissions for the plan state bucket (P2-N188) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
@@ -102,7 +101,6 @@ Gated nodes:
 - The divergence exercise in the risk register (P2-N197) [specified] — after The divergence the mirror reports (P2-N192) [majodali/project-orchestrator-service]
 - The records of where the state lives (P2-N138) [specified] — after The held state and its mirror (P2-N137) [majodali/project-orchestrator-service]
 - The reviewer's page and the process pages on the reservation (P2-N198) [specified] — after The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service], The fixture restored by every preview deploy (P2-N196) [majodali/project-orchestrator-service]
-- The role pages on resending a write and on a task's showcase (P2-N175) [specified] — after A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service]
 
 ## Blocked
 
@@ -1049,12 +1047,10 @@ Documents: [plan](plans/orchestration-service.md).
 - **The two process pages rewrapped inside their bounds** (P2-N166, done 2026-12-03)
   docs/process/how-we-work.md and docs/process/task-loop.md are wrapped as the rest of each file is and are still inside their bounds, so a bound means a short page.
   Note: Added at the owner's instruction, 2026-12-03 (D401, raised by the reviewer of P5-N044 and answered as the attached assistant recommended: option 2). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository. Why. P5-N044's last task met criterion 16's line bounds partly by unwrapping prose: docs/process/how-we-work.md went from 215 to 209 lines while gaining 114 words, its longest line from 123 to 566 characters; docs/process/task-loop.md went from 300 to 299 lines, its longest line from 190 to 474. Both files otherwise wrap at about 72 characters. A line bound met by longer lines does not keep a page short. D199 let a 141-character line stand on P2-N075; this node supersedes that answer for these two pages only. Criteria. 1. Both pages wrap at the width the rest of each file uses; no prose line is longer than 80 characters, a table row, a link or a code line excepted, each exception counted in the pull request. 2. docs/process/how-we-work.md is at most 209 lines (D358) and docs/process/task-loop.md at most 300, after the rewrap. The room is made by cutting words, not content: the pull request lists each sentence removed or shortened and says where its content still stands, and nothing about watch, mailbox, triager, the WA- prefix or wake comment that criterion 16 of P5-N044 required is lost. 3. The pull request gives each page's word count before and after, and proposes, as an ask at close and not as a change, a bound in words for each page to stand beside or replace the line bound. 4. The plugin's copies are regenerated where a role page changes; none should need to. 5. `npm run check`, `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is touched.
-- **A write that commits never answers an error** (P2-N171, verifying) [majodali/project-orchestrator-service]
+- **A write that commits never answers an error** (P2-N171, done 2026-12-03) [majodali/project-orchestrator-service]
   A session that sends a write learns whether it committed from the answer itself, however long the work after the commit takes.
   1 open decision
   Note: Added at the owner's instruction, 2026-12-03 (D436, raised by the planner breaking down P6-N005 and answered with its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. Why. A write that commits and then runs the fire check, the triager check and the merge watch can pass the gateway's time limit (29 seconds in template.yaml); the gateway then answers {"message":"Internal Server Error"} though the commit, the journal line and the fires are all correct. The attached assistant met this more than twenty times on 2026-12-03, on node_add, node_update, decision_open and decision_close; D436 records one on node_add (P6-N019, commit 9c8100b). A session that obeys the rule never to resend stops with its work half done; one that retries adds a duplicate, as happened twice before (P5-N018, P2-N147). Criteria. 1. The answer to a write is produced once the commit is made and is not held for the checks that follow it. The pull request says how the checks then run within the function's lifetime, and proves by a test that a slow check cannot turn a committed write's answer into an error. 2. If the checks after a commit fail or run out of time, the failure is logged and journaled where the next write's checks pick it up; no fire is lost for good, and the pull request shows which line records it. 3. Each write accepts an optional idempotency key from the caller; a repeat of a key within ten minutes answers the first write's result and commits nothing. node_add with a repeated key adds no second node. 4. The planner's and implementer's pages' rule on a lost answer is named at close for a node in majodali/project-orchestrator: with criterion 3 a session may resend with the same key. 5. Tests cover a slow fire check, a failed one, and a repeated key on node_add and decision_close. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.
-  - check: **Verification of A write that commits never answers an error** (P2-N173, specified) [majodali/project-orchestrator-service]
-    P2-N171 is verified against its outcome.
 - **The role pages on resending a write and on a task's showcase** (P2-N175, specified)
   From its role page a session knows it may resend an unanswered write only with the same idempotency key, and names a showcase when its task has something to show.
   after P2-N171
