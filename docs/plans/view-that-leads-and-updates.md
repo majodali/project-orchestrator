@@ -1,16 +1,29 @@
 # View that updates itself and leads with what matters (P2-N028)
 
-Status: broken down (T165, 2026-11-17). The criteria below specify it.
+Status: verifying; outcome amended (T668, 2026-12-03, D455). The
+design below is the record of what was planned on 2026-11-17; not
+all of it was built as written. Sections 1 and 6, and "Children" and
+"Criteria" below, carry a note where the built form differs.
 
 Reader: the owner, and the sessions that work this node. The reader
 knows [how we work](../process/how-we-work.md), and nothing else.
 
 ## Outcome
 
-The view shows a plan change within a minute without a reload, and
-opens with what needs the owner, what is ready, what is running and
-what just finished; node and task pages show criteria, duration and
-the session.
+The view shows a plan change within a minute without a reload, the
+four statuses show on the nodes in place of the four lists, and the
+task's session shows on the node and task pages.
+
+Amended 2026-12-03 (D455) from the outcome as first written, below,
+to what is built: clause 2's four lists ahead of the tree were
+replaced by a status on each node (P5-N019, done 2026-12-01), not
+kept as lists; the duration and the criteria that the first clause 3
+named stay with P5-N050 (V4 and V5), which carries them on.
+
+> The view shows a plan change within a minute without a reload, and
+> opens with what needs the owner, what is ready, what is running and
+> what just finished; node and task pages show criteria, duration and
+> the session.
 
 ## Why
 
@@ -45,6 +58,13 @@ commit 6f2b9f7, directory `src/view/`.
 ## Design
 
 ### 1. The first screen: four lists, then the tree
+
+Superseded 2026-12-01 by P5-N019 (statuses on the nodes in place of
+the lists, done): the four lists below were removed, not kept above
+the tree. Each node row carries its own status and a recently
+finished node its quasi-status, each ancestor carries a count per
+status, and a control moves the owner to the next node that needs
+them. This section stays as the record of the design it replaced.
 
 `/view` opens with four sections in this order. The tree stays below
 them, unchanged in what it shows. The commit header shrinks to one
@@ -125,6 +145,11 @@ page as it does today.
 
 ### 6. Criteria, duration and the session
 
+The session part stands, built. The duration and criteria parts were
+not built here: D205 removed P2-N039, the child that carried them,
+and they stay with P5-N050 (V4 for the duration, V5 for the
+criteria), which carries them on.
+
 - **Session.** The task record gains an optional field, `session`:
   the `session` value of the `task_open` call. The view shows it on
   the "Running" row, the node page's task table and the task page. An
@@ -199,27 +224,39 @@ to). Each child that writes there is entered `start: approve`.
 ## Children
 
 Each child's criteria are the items named. None links this plan.
+Only the first two were done as children of this node; the other
+four were entered against this plan but removed on 2026-12-03, each
+superseded by the view's redesign (P5-N050) and, for duration and
+criteria, by its V4 and V5 specifically — never started, and each
+removal note says so (orchestration/journal).
 
-- **P2-N037, Tree page that updates itself.** Section 3. Criteria 1 to 4 and 6.
-- **P2-N038, Four lists ahead of the tree.** Sections 1 and 2.
-  Criteria 7 to 11.
-- **P2-N039, Session, duration and criteria on pages.** Sections 6
-  and 7. Criteria 12 to 15 and 18. Waits for P2-N038, whose "Running"
-  row shows the session.
-- **P2-N040, Feedback in place and the node panel.** Sections 4 and
-  5. Criteria 5, 16 and 17. Waits for P2-N037 and P2-N038.
-- **P2-N041, View trial with its measured delay.** Criteria 19 and
-  20. Waits for P2-N039 and P2-N040, merged and deployed.
-- **P2-N042, Session field adopted in this repository.** Writes
-  here: the service pin and a line in docs/process/state-model.md.
-  `npm run check` and `npm test` pass. Waits for P2-N039.
-
-Two run at a time: P2-N037 with P2-N038, then P2-N039 with P2-N040.
-Each pair edits `src/view/html.ts` and `test/viewPages.test.ts`.
+- **P2-N037, Tree page that updates itself** (done 2026-11-22).
+  Section 3. Criteria 1 to 4 and 6.
+- **P2-N038, Four lists ahead of the tree** (done 2026-11-23).
+  Sections 1 and 2. Criteria 7 to 11. Superseded the same day it
+  shipped: P5-N019 (done 2026-12-01) removed the four lists and put
+  a status on each node instead (section 1, above).
+- **P2-N039, Session, duration and criteria on pages** — removed:
+  superseded by P5-N050; never started.
+- **P2-N040, Feedback in place and the node panel** — removed:
+  superseded by P5-N050 and line P5; never started.
+- **P2-N041, View trial with its measured delay** — removed:
+  superseded by P5-N050 and line P5; never started.
+- **P2-N042, Session field adopted in this repository** — removed:
+  obsolete, since the task's session field has been in the state and
+  known to this repository's pin since P5-N024; never started.
 
 ## Criteria
 
-A test is in the service repository's `npm test`.
+A test is in the service repository's `npm test`. Criteria 1 to 4
+and 6 to 11 were met, by P2-N037 and P2-N038. Criterion 5 (feedback)
+and criteria 12 to 20 (session, duration, criteria, the node panel,
+and the trial) named children (P2-N039 to P2-N042) now removed; the
+feedback and the node panel are built, by P5-N002 and P5-N017, and
+the session, by P5-N024; the duration, the criteria section and the
+trial's two measures carry on in P5-N050 (V4, V5) and P5-N002. None
+of this plan's own criteria 5 or 12 to 20 is still open against this
+node.
 
 1. `GET /view/version` answers the default branch's SHA with the view
    cookie and is refused without it. A test shows two calls within
@@ -283,6 +320,11 @@ A test is in the service repository's `npm test`.
   no third-party script.
 - **D086**, 2026-11-17: no notification outside the tab, the title
   count only; decided again after the trial of criterion 19.
+- **D455**, 2026-12-03 (on P2-N172): the outcome is amended to what
+  is built, above; the duration and the criteria stay with P5-N050.
+- **D456**, 2026-12-03 (on P2-N172): this document is amended to what
+  stands, under the task that carries D455's answer (T668), rather
+  than archived.
 
 ## Risks
 
@@ -294,6 +336,8 @@ A test is in the service repository's `npm test`.
 
 ## Terms introduced
 
-- **Needs you, Ready, Running, Just finished**: section 1's lists.
+- **Needs you, Ready, Running, Just finished**: section 1's lists,
+  superseded 2026-12-01 by a status on each node (P5-N019); the four
+  names carry on as the names of the statuses a node now shows.
 - **Version route**: `GET /view/version` (section 3).
 - **Panel**: the node page shown beside the tree (section 5).
