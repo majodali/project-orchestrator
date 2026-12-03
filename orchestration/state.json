@@ -4319,6 +4319,25 @@
       "note": "Child C1 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, \"C1 — The vendoring generator widened to both hooks\"). Its criteria are that section's eight, carrying the plan's criteria 3, 4 and 18. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own.\n\nWork is in this repository, so repository is null. RU-012 is the rule it extends: one canonical copy, vendored outward by a generator with a --check drift mode, the consumer never editing its copy. The file list per consumer is the specification's criteria 1 and 2; criterion 4 holds majodali/project-orchestrator-service's two vendored copies byte for byte, so only the methodology-tools list is new. Criterion 3 places a copied .md file's header as an HTML comment after the frontmatter, as plugin/scripts/sync_agents.ts does.\n\nWaits for nothing (RU-018): it touches only this repository's generator, its checks and plugin/scripts/vendor-drift-exception.json. If the drift check's anonymous clone of methodology-tools' default branch is refused, criterion 6 says to record that, close needs-judgment with the refusal quoted and ask the owner for a read-only credential or for the repository to be made public (the specification's O5); it adds no secret itself."
     },
     {
+      "id": "P2-N181",
+      "kind": "work",
+      "title": "Methodology-tools' instructions on the task loop",
+      "outcome": "Methodology-tools' own instructions name the task loop and the files only the service writes, its classification records the state file as its progress truth, and its service pin is no older than this repository's.",
+      "stage": "specified",
+      "parent": "P2-N006",
+      "repository": "majodali/methodology-tools",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n006-pilot-adoption.md",
+        "spec": "docs/specs/p2-n006-pilot-adoption.md"
+      },
+      "done": null,
+      "note": "Child C3 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, \"C3 — Methodology-tools' instructions on the task loop\"). Its criteria are that section's seven, carrying the plan's criteria 8, 9 and 10. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own.\n\nWrites majodali/methodology-tools, so its pull request is opened there: D463 extends D065's grant from P4-N027 to P2-N006 and its children and leaves start auto, and RU-016 asks the owner only for a repository new to the project.\n\nWaits for nothing (RU-018): CLAUDE.md, docs/classification.md and the service pin need nothing C1 (P2-N180) produces. It is the first child that pushes a branch to methodology-tools, so the specification's O1 is due before it works — that repository in the claiming session's repository scope, with git write access, which the P4-N047 trial never needed because it wrote there only as the GitHub App. A session that finds it cannot push closes needs-judgment with the refusal quoted and does not work around it.\n\nCriterion 3 amends K-003 there for an orchestrated project (RU-021). Criterion 4 moves the pin, which D458 settled; criterion 6's canonical-format warning is a measurement met by the recorded number whichever way it falls (RU-019). Criterion 5 commits nothing from either plan-state run."
+    },
+    {
       "id": "P2-N025",
       "kind": "work",
       "title": "The service's state store, a bounded journal and a deploy write test",
