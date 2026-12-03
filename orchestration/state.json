@@ -20582,6 +20582,27 @@
       "summary": "Verify P4-N027 (Pilot enlistment of methodology-tools) against its outcome and criteria, reading any work in another repository read-only. Report the verdict at task_close.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T638",
+      "node": "P5-N052",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrvGeJoQJhQTz1dc64",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:56:33Z",
+      "closed": null,
+      "base": "e2b63ca57408054008287446bde972bb3fee3030",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework P5-N052: rebase PR #120 onto main and fix criterion 2 (panel should show session kind, not raw session identifier)",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
