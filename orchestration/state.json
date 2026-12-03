@@ -21767,6 +21767,27 @@
       "summary": "Fixed this repository's own .mcp.json to name /mcp/majodali/project-orchestrator instead of the bare path (criterion 4), on #128. Build/lint/format/943 tests and all six PR checks pass at 260cc2a. Criteria 1, 3, 5 still await the owner's merge and deploy.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T671",
+      "node": "P2-N178",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mun8pxuEKcQFnFnvXV",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T21:35:11Z",
+      "closed": null,
+      "base": "1da7b6470898672fb6c5ed066076beb2fd49989a",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N059 \"The bare endpoint path retired\" against its criteria, re-checking criterion 4 (this repository's own .mcp.json path) which T661 found unmet.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
