@@ -32,10 +32,11 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Adoption by Allegro (P6-N001) [identified]
+None.
 
 ## In flight
 
+- Adoption by Allegro (P6-N001) [identified] — T553
 - The rule GitHub names when the service's merge is blocked (P2-N165) [majodali/project-orchestrator-service] [executing] — T552
 
 ## In progress, children carry the work
@@ -126,7 +127,7 @@ Documents: [plan](plans/orchestrator-v1.md).
 
 ### Adoption by Allegro (P6-N001)
 
-Stage: identified, ready, starts automatically.
+Stage: identified, in flight.
 
 The orchestrator holds what majodali/allegro requires of it, so that project can adopt it for its own work.
 
