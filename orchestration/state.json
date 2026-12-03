@@ -6174,7 +6174,7 @@
       "kind": "work",
       "title": "The two process pages rewrapped inside their bounds",
       "outcome": "docs/process/how-we-work.md and docs/process/task-loop.md are wrapped as the rest of each file is and are still inside their bounds, so a bound means a short page.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N001",
       "repository": null,
       "after": [],
@@ -6185,7 +6185,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": "Added at the owner's instruction, 2026-12-03 (D401, raised by the reviewer of P5-N044 and answered as the attached assistant recommended: option 2). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository.\n\nWhy. P5-N044's last task met criterion 16's line bounds partly by unwrapping prose: docs/process/how-we-work.md went from 215 to 209 lines while gaining 114 words, its longest line from 123 to 566 characters; docs/process/task-loop.md went from 300 to 299 lines, its longest line from 190 to 474. Both files otherwise wrap at about 72 characters. A line bound met by longer lines does not keep a page short. D199 let a 141-character line stand on P2-N075; this node supersedes that answer for these two pages only.\n\nCriteria.\n1. Both pages wrap at the width the rest of each file uses; no prose line is longer than 80 characters, a table row, a link or a code line excepted, each exception counted in the pull request.\n2. docs/process/how-we-work.md is at most 209 lines (D358) and docs/process/task-loop.md at most 300, after the rewrap. The room is made by cutting words, not content: the pull request lists each sentence removed or shortened and says where its content still stands, and nothing about watch, mailbox, triager, the WA- prefix or wake comment that criterion 16 of P5-N044 required is lost.\n3. The pull request gives each page's word count before and after, and proposes, as an ask at close and not as a change, a bound in words for each page to stand beside or replace the line bound.\n4. The plugin's copies are regenerated where a role page changes; none should need to.\n5. `npm run check`, `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is touched."
     },
     {
@@ -6193,7 +6193,7 @@
       "kind": "check",
       "title": "Verification of The two process pages rewrapped inside their bounds",
       "outcome": "P2-N166 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N166",
       "repository": null,
       "after": [],
@@ -6204,7 +6204,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": null
     }
   ],
@@ -18347,7 +18347,7 @@
       "id": "T563",
       "node": "P2-N168",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtPw4dqqQ7uRf6Y1Ro",
@@ -18356,11 +18356,11 @@
         "out": null
       },
       "opened": "2026-12-03T08:26:14Z",
-      "closed": null,
+      "closed": "2026-12-03T08:35:25Z",
       "base": "94dbe6d3437fcd6c593691f52ffd9db612aeaceb",
-      "ref": null,
+      "ref": "13d6a9a775f4827fb20740bca78120fd8becbd36",
       "pr": null,
-      "summary": "Re-verify P2-N166, the two process pages rewrapped inside their bounds, against its criteria after the rework that followed T556's blocked verification.",
+      "summary": "All five criteria met. Both pages wrap at 72, the width the files held before T550; exceptions 3 and 5, all table rows or a link, as counted. 209/209 and 300/300 lines, the room from 281 and 255 words cut at constant width. All five commands pass. Two unlisted glosses dropped, reported.",
       "notes": null,
       "taken": "service"
     }
@@ -24593,6 +24593,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T560 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D417",
+      "node": "P2-N166",
+      "question": "docs/process/how-we-work.md stands at 209 lines, D358's bound, with no margin, while D401's chosen option names \"P2-N058's 200-line bound\" and P2-N058's criterion 4 still requires 200 (docs/outcome-and-edge-form.md:171). At the 72-column wrap this node fixes, 200 lines costs about 130 more words. Does P2-N058 keep that 9-line cut?",
+      "options": [
+        "P2-N058 keeps the 9-line cut to 200, as its criterion 4 says",
+        "Raise the bound to 209 in P2-N058's criterion 4 and in docs/outcome-and-edge-form.md",
+        "Something else"
+      ],
+      "default": "P2-N058 keeps the 9-line cut: P5-N044's ask A1 was answered that way, and this node's criterion 2 names 209 only as the line it must not exceed.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T563 at close.",
       "standing": false,
       "source": null
     }
