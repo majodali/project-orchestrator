@@ -30592,9 +30592,11 @@
         "add a new child of P5-N050 for band 1's chips"
       ],
       "default": "no new work now: the gutter defines the vocabulary, C3 (P5-N065) takes the bars, and the chips stay display-only",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T687 at close.",
+      "chosen": "no new work now: the gutter defines the vocabulary, C3 (P5-N065) takes the bars, and the chips stay display-only",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "4. Confirmed as recommended",
       "standing": false,
       "source": null
     },
