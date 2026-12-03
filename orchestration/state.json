@@ -26529,9 +26529,11 @@
         "Leave it: the criterion does not ask for that assertion."
       ],
       "default": "Fix it in the next pull request that touches test/budgetRun.test.ts.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T607 at close.",
+      "chosen": "Fix it in the next pull request that touches test/budgetRun.test.ts.",
+      "decided": "2026-12-03",
+      "rationale": "Closed by the attached assistant under D423 (standing), closure 9 of the trial of twenty. Its recommendation is the default. The criterion does not ask for the assertion, and the next change to that test file corrects it. A later decision or merge can undo it; it adds no term, rule, dependency or setting and changes no test condition.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     }
