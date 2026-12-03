@@ -37,7 +37,6 @@ Gated nodes:
 
 - This project promoted to C2 (P6-N003) [executing] — T569
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [planned] — T579
-- The view over several projects (P2-N057) [majodali/project-orchestrator-service] [verifying] — T576
 
 ## In progress, children carry the work
 
@@ -57,6 +56,7 @@ Gated nodes:
 - Orchestration service (P2-N001) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
+- The view over several projects (P2-N057) [majodali/project-orchestrator-service] [verifying]
 - View that updates itself and leads with what matters (P2-N028) [broken-down]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
 
@@ -86,7 +86,6 @@ Gated nodes:
 ## Blocked
 
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
-- Verification of The view over several projects (P2-N170) [majodali/project-orchestrator-service] [specified] — T573: Blocked: the repository's Browser checks job fails at head 356d94a. All 9 hand-run checks under src/view/preview/ fail there and all 9 pass at origin/main e4dc309 in the same clone: they drive the old single-project /view tree and set no MCP_PROJECTS, so the index answers 500. Criteria 1-5 and C-a/b/c otherwise met.
 
 ## The plan
 
@@ -610,8 +609,6 @@ Documents: [plan](plans/orchestration-service.md).
     The view's first page indexes the deployment's projects with their counts, each project's tree, node, task and form pages serve it under its own path, and the old paths redirect.
     after P2-N054
     Note: Child 4 of P2-N026. Criteria: docs/specs/p2-n026-several-projects.md, "The children", child 4, and this note. It builds design 4 of docs/plans/p2-n026-several-projects.md. Writes to majodali/project-orchestrator-service (standing scope, RU-016), where the owner merges and a merge deploys, so it starts on approval. After P2-N054, and after nothing else: the plan makes this child wait for P2-N037, which is already done, so that dependency and the risk naming it are both spent (the specification's finding F6). Criteria. (1) /view indexes the deployment's projects, one row each with its offered, in-flight and waiting-on-the-owner counts and a link to its tree. (2) /view/<owner>/<repo> and its node, task and form paths serve each project, and acceptsPost's two regexes (src/view/routes.ts:130-131) match at the new depth. (3) The old /view, /view/node/:id and /view/task/:id redirect to the first project's paths. (4) One view cookie covers every project, with no change to how it is issued: it is already sent with Path=/view (src/view/viewAuth.ts:105) and isViewPath already matches every path under /view/ (src/view/routes.ts:141). (5) A decision answered or a hold lifted in one project's view commits to that project's repository alone, with its journal line there. (6) The owner merges the pull request and that merge deploys. The specification's C-a, C-b and C-c bind this child as well as its own list. PREVIEW_REPO in src/view/fixtureReader.ts is a project literal in preview and test wiring, not the request path (finding F1): criterion C-a is met by naming it and the reason it stays, or by parameterising it.
-    - check: **Verification of The view over several projects** (P2-N170, specified, blocked: T573: Blocked: the repository's Browser checks job fails at head 356d94a. All 9 hand-run checks under src/view/preview/ fail there and all 9 pass at origin/main e4dc309 in the same clone: they drive the old single-project /view tree and set no MCP_PROJECTS, so the index answers 500. Criteria 1-5 and C-a/b/c otherwise met.) [majodali/project-orchestrator-service]
-      P2-N057 is verified against its outcome.
   - **The pilot on this deployment** (P2-N058, done 2026-12-03)
     majodali/methodology-tools reaches this deployment on its own project path, a session there confirms it by service_identity and reads that repository's own plan, and the enlistment page says so.
     after P2-N054 · 1 open decision
