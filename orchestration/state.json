@@ -24651,9 +24651,11 @@
         "Something else"
       ],
       "default": "P2-N058 keeps the 9-line cut: P5-N044's ask A1 was answered that way, and this node's criterion 2 names 209 only as the line it must not exceed.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T563 at close.",
+      "chosen": "Raise the bound to 209 in P2-N058's criterion 4 and in docs/outcome-and-edge-form.md",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer. Recorded on P2-N058's note the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 all as recommended",
       "standing": false,
       "source": null
     },
