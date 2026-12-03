@@ -18725,7 +18725,7 @@
       "id": "T578",
       "node": "P4-N076",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsMiqFHRvKQ8Ydfkwe",
@@ -18734,11 +18734,11 @@
         "out": null
       },
       "opened": "2026-12-03T10:27:11Z",
-      "closed": null,
+      "closed": "2026-12-03T10:31:32Z",
       "base": "2d82df96937b595dffe907ece0a708a2f9c17f4b",
       "ref": null,
       "pr": null,
-      "summary": "Verify P4-N047, the pilot's first task through its own instance, against its outcome and criteria: check each criterion against the pull requests at their heads, the files as they are, and the pull requests' checks.",
+      "summary": "Nine of eleven criteria met with evidence: the trial reached methodology-tools on its project path, two App commits with journal lines, no stage advanced, no hook landed. Criteria 9 and 10 need a how-we-work.md edit PR #168 deliberately withholds, because open decision D424 asks that same question. The owner decides.",
       "notes": null,
       "taken": "service"
     },
@@ -25160,6 +25160,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T577 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D426",
+      "node": "P4-N076",
+      "question": "P4-N047's criteria 9 and 10 require docs/process/how-we-work.md either corrected or saying which of \"Enlisting a repository\"'s four things this node leaves to P2-N006. PR majodali/project-orchestrator#168 does not touch that page at all: the third thing (settings.json registering the two hooks, conditional on carrying its own state.json per D101) is false for methodology-tools, and the gap is recorded in docs/plans/pilot-enlistment-methodology-tools.md instead, because D424 (open, on P2-N058) asks that same question and an edit would prejudge it. Do criteria 9 and 10 stand met by that record, so this verification closes with no page edit?",
+      "options": [
+        "Yes: the record meets criteria 9 and 10; the page edit belongs to D424 and P2-N006",
+        "No: P4-N047 reworks, adding one sentence to \"Enlisting a repository\" naming the two hooks as P2-N006's (criterion 9's second branch)",
+        "No: hold P4-N047 until D424 is answered, then rework the page to match that answer"
+      ],
+      "default": "Yes, the record meets them: the one gap the trial found is the question D424 already asks, RU-017 already assigns the two hooks to P2-N006, and when verify is offered again I close it closed on that basis with no page edit.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T578 at close.",
       "standing": false,
       "source": null
     }
