@@ -1960,7 +1960,7 @@
       "kind": "work",
       "title": "Six statuses, each a colour and a glyph",
       "outcome": "The page carries one status vocabulary of six: each a colour and a glyph with an accessible name, used alike by the gutter marks, band 1's chips and the children's bars.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N050",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -1973,7 +1973,7 @@
         "plan": "docs/plans/p5-n050-view-redesign.md",
         "spec": "docs/specs/p5-n050-view-redesign.md"
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": "Child C2 of P5-N050. Criteria: the three items under C2 in docs/specs/p5-n050-view-redesign.md, The children. The nine-to-six mapping it implements is that document's table in Nine classes, six marks, the answer D438 gave: in-progress carries no mark (the children's bar carries it), paused shows as waiting, parked is not rendered until the parked filter is on. The green left edge of a node whose task closed within 24 hours is D222's quasi-status and not one of the six.\n\nWaits for P5-N063 only because the six marks sit in the row that child builds. Work in majodali/project-orchestrator-service, src/view/; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031). C2.3 needs a hand-built fixture carrying all nine NodeClass values.\n\nIt rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy)."
     },
     {
@@ -1981,7 +1981,7 @@
       "kind": "check",
       "title": "Verification of Six statuses, each a colour and a glyph",
       "outcome": "P5-N064 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N064",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -1992,7 +1992,7 @@
         "plan": "docs/plans/p5-n050-view-redesign.md",
         "spec": "docs/specs/p5-n050-view-redesign.md"
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": null
     },
     {
@@ -22246,7 +22246,7 @@
       "id": "T687",
       "node": "P5-N071",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Ms8g2BavFA6X3dPddJ",
@@ -22255,11 +22255,11 @@
         "out": null
       },
       "opened": "2026-12-03T22:19:30Z",
-      "closed": null,
+      "closed": "2026-12-03T22:31:35Z",
       "base": "57edf320f39ac8416d4be6e960357d58857609a8",
-      "ref": null,
+      "ref": "37646c4eaaf86a26b171967c9f463f24da04b0da",
       "pr": null,
-      "summary": "Verify P5-N064, Six statuses each a colour and a glyph, against its criteria in the P5-N050 view-redesign plan and specification, reading its pull request in a read-only clone of the service repository.",
+      "summary": "Verified P5-N064 at #134 (head 37646c4) in a read-only clone: C2.1-C2.3 all met. I ran build, tests (999), lint, format and gutterMarkCheck.ts myself; all pass, and CI's six checks pass. Branch new, no service-owned file touched. One ask: band 1's chips carry the vocabulary's words but not its six colours.",
       "notes": null,
       "taken": "service"
     },
@@ -29681,6 +29681,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D478",
+      "node": "P5-N064",
+      "question": "P5-N064's outcome says the six statuses are used alike by the gutter marks, band 1's chips and the children's bars. The gutter now carries them; the merged chips (P5-N063) carry the six words but no status colour, and no child's criteria cover the chips. Should the chips be wired to the six colours, and under which node?",
+      "options": [
+        "no new work now: the gutter defines the vocabulary, C3 (P5-N065) takes the bars, and the chips stay display-only",
+        "add a criterion for the chips' colours to C3 (P5-N065)",
+        "add a new child of P5-N050 for band 1's chips"
+      ],
+      "default": "no new work now: the gutter defines the vocabulary, C3 (P5-N065) takes the bars, and the chips stay display-only",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T687 at close.",
       "standing": false,
       "source": null
     }
