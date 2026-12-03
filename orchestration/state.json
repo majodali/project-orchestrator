@@ -27842,9 +27842,11 @@
         "the service reads GitHub for a revert of each merge commit"
       ],
       "default": "the owner marks it in the view, the figure labelled their mark",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T627 at close.",
+      "chosen": "the owner marks it in the view, the figure labelled their mark",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. All as recommended",
       "standing": false,
       "source": null,
       "parked": true
