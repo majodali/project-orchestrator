@@ -560,10 +560,7 @@
       "parent": "P6-N015",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T589: Criteria 1, 2, 3, 5, 6 met; the four npm checks, sync_agents --check and CI pass. Criterion 4 not met: docs/process/runs.md:23 claims open_decisions answers a parked decision \"carrying parked\". The live service (c4a143f) emits no parked field there (src/stateTools.ts:831-845); child A's criterion 2 never required it. Strike that clause."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -19134,7 +19131,7 @@
       "id": "T590",
       "node": "P6-N015",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtKvUB2a2ARJHFN4He",
@@ -19143,11 +19140,11 @@
         "out": null
       },
       "opened": "2026-12-03T17:23:54Z",
-      "closed": null,
+      "closed": "2026-12-03T17:28:06Z",
       "base": "37b64ca50c488af872d22935a461b4ea98c0e26a",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T589: strike docs/process/runs.md's claim that open_decisions answers a parked decision \"carrying parked\" — the live service emits no such field.",
+      "ref": "f5f1924c89839f69e63b159df9a35aa24f8e4008",
+      "pr": "majodali/project-orchestrator#172",
+      "summary": "Struck runs.md:23-24's claim that open_decisions carries parked on a parked decision — the live service emits no such field. Checks, tests, lint, format, sync_agents --check and CI all pass.",
       "notes": null,
       "taken": "service"
     },

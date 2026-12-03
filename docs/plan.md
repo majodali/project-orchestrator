@@ -40,7 +40,6 @@ Gated nodes:
 ## In flight
 
 - This project promoted to C2 (P6-N003) [executing] — T569
-- The parked decision, the budget and the run in the process pages (P6-N015) [verifying] — T590
 - A project select at the top of the view (P5-N048) [majodali/project-orchestrator-service] [executing] — T591
 - Node titles that read as the plan (P5-N049) [executing] — T592
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [identified] — T593
@@ -49,6 +48,7 @@ Gated nodes:
 
 - Adoption by Allegro (P6-N001) [broken-down]
 - Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [broken-down]
+- The parked decision, the budget and the run in the process pages (P6-N015) [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
@@ -90,7 +90,6 @@ Gated nodes:
 
 ## Blocked
 
-- Verification of The parked decision, the budget and the run in the process pages (P6-N017) [specified] — T589: Criteria 1, 2, 3, 5, 6 met; the four npm checks, sync_agents --check and CI pass. Criterion 4 not met: docs/process/runs.md:23 claims open_decisions answers a parked decision "carrying parked". The live service (c4a143f) emits no parked field there (src/stateTools.ts:831-845); child A's criterion 2 never required it. Strike that clause.
 - Pin migrated to the release with the K-003 amendment (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -194,9 +193,6 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's process and role pages carry the two fields, the deferred done move, the fires a budget stops, the one decision, the run's records and run_read, on docs/process/runs.md (D418).
     after P6-N014 · [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md)
     Note: Child B of P6-N010, from its plan (docs/plans/p6-n010-parked-decisions-and-runs.md, The children) and its specification (docs/specs/p6-n010-parked-decisions-and-runs.md, Entered by the break down step). Entered specified by the break down step, T581, so it offers execute and needs no planning step of its own. Its criteria are the specification's six, "Criteria of child B — the process pages", which supersede the plan's four: criterion 2 names D418's page and its links, criterion 3 each page's line figure. The pages are docs/process/state-model.md (the two fields, their shapes, their writers, that budget is not part of a node's scope, the write-time nesting refusal and that no invariant is added), the new docs/process/runs.md (the three mechanisms, at most 300 lines, D418), docs/process/task-loop.md (links from "Stop conditions as code" and "Pull requests and done"), docs/process/how-we-work.md (the first two mechanisms in at most four sentences, with a link), the three role pages under .claude/agents/ with sync_agents.ts --check, and docs/vocabulary.md (the budget row in the plan's wording, D419). Writes this repository, in the project's approved scope (RU-016). Waits on P6-N014 because it describes what the service enforces; no sentence may claim a behaviour P6-N014 did not build. Independent of P6-N005 to P6-N009 (RU-018). Criterion 3 reads how we work's bound as the figure it stands at when this node's task opens, or D420's answer if that decision has closed by then.
-    - check: **Verification of The parked decision, the budget and the run in the process pages** (P6-N017, specified, blocked: T589: Criteria 1, 2, 3, 5, 6 met; the four npm checks, sync_agents --check and CI pass. Criterion 4 not met: docs/process/runs.md:23 claims open_decisions answers a parked decision "carrying parked". The live service (c4a143f) emits no parked field there (src/stateTools.ts:831-845); child A's criterion 2 never required it. Strike that clause.)
-      P6-N015 is verified against its outcome.
-      [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md)
 - **What a run measures** (P6-N011, identified) [majodali/project-orchestrator-service]
   A run's end report carries the owner's attention in three figures, the pull request and review counts, findings by kind, and usage by pull request and by role, each traced to its source.
   after P6-N010
