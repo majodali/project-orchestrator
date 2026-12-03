@@ -17688,7 +17688,7 @@
       "id": "T548",
       "node": "P5-N044",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mtd93z5pRMjCVyvk7o",
@@ -17697,11 +17697,11 @@
         "out": null
       },
       "opened": "2026-12-03T00:17:03Z",
-      "closed": null,
+      "closed": "2026-12-03T00:18:26Z",
       "base": "a47013e41175b3d603a22e6f4be2dca0f2ed520a",
       "ref": null,
       "pr": null,
-      "summary": "Rework: investigate T546's failed criteria (16, 17's coordinating half) for P5-N044; service-repo criteria 12-15 already pass via PR #110.",
+      "summary": "Confirmed criteria 12-15 already pass via existing PR #110 (project-orchestrator-service). The rework's remaining failures — criterion 16 and criterion 17's coordinating half — need doc/package.json changes in majodali/project-orchestrator, outside this session's repository and GitHub scope. Nothing to execute here; nothing committed.",
       "notes": null,
       "taken": "service"
     }
@@ -23588,6 +23588,21 @@
       "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended the default.",
       "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
       "ownerWords": "1 and 2 as recommended; lift it; 4 all agreed",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D397",
+      "node": "P5-N044",
+      "question": "P5-N044's second execute task (criterion 16: how-we-work.md, task-loop.md, role pages, vocabulary.md; criterion 17's coordinating half: package.json's service pin) is in majodali/project-orchestrator. This session's scope is majodali/project-orchestrator-service only, so it cannot do that work. Should the owner fire or dispatch an implementer session in majodali/project-orchestrator for this node's execute step?",
+      "options": [
+        "Fire or dispatch an implementer session in majodali/project-orchestrator for P5-N044 execute",
+        "Something else"
+      ],
+      "default": "Fire or dispatch an implementer session in majodali/project-orchestrator for P5-N044 execute",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T548 at close.",
       "standing": false,
       "source": null
     }
