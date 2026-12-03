@@ -28628,9 +28628,11 @@
         "Accept the record as it stands — the refusal chain and the preview's own unset PREVIEW_DEPLOYS env are already confirmed by unit tests and by this task's live checks up to that point — without a further live call"
       ],
       "default": "An attached assistant session already authorized for majodali/orchestrator-preview opens it and finishes the preview_read call for the record",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T639 at close.",
+      "chosen": "An attached assistant session already authorized for majodali/orchestrator-preview opens it and finishes the preview_read call for the record",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 3 all as recommended; P2-N138 approved",
       "standing": false,
       "source": null
     },
