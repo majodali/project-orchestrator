@@ -22631,6 +22631,27 @@
       "summary": "Continue the rework of P2-N028: confirm the outcome amendment (D455) and the plan-document amendment (D456) already landed under T668/PR #190 fully satisfy the rework's \"build nothing\" instruction, and close the task on the same PR.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T703",
+      "node": "P2-N121",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtMSFSTFcHzPUmGtWv",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T22:56:13Z",
+      "closed": null,
+      "base": "035079a2eb50d7f3162d1070d537964383821681",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify the preview reservation: take the plan's criteria to the depth the work needs, so the three children can be executed and verified, and name the step the node offers next.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
