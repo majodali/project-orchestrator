@@ -25787,9 +25787,11 @@
         "accept it and have child B (P6-N015) record the floor in docs/process/runs.md"
       ],
       "default": "a follow-up node under P6-N010",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T586 at close.",
+      "chosen": "a follow-up node under P6-N010",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer. The node is added the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2 all as recommended",
       "standing": false,
       "source": null
     },
