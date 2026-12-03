@@ -497,7 +497,7 @@
       "kind": "work",
       "title": "The parked decision, the budget and the run in the service",
       "outcome": "The service carries the decision's parked field, a node's budget, the run's journal lines, its wake and run_read, with every refusal and the one decision its specification fixes.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N010",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -508,7 +508,7 @@
         "plan": "docs/plans/p6-n010-parked-decisions-and-runs.md",
         "spec": "docs/specs/p6-n010-parked-decisions-and-runs.md"
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": "Child A of P6-N010, from its plan (docs/plans/p6-n010-parked-decisions-and-runs.md, The children) and its specification (docs/specs/p6-n010-parked-decisions-and-runs.md, Entered by the break down step). Entered specified by the break down step, T581, so it offers execute and needs no planning step of its own.\n\nIts criteria are the specification's twelve, \"Criteria of child A — the service\", which supersede the plan's nine where findings F2, F4, F5, F6 and F7 move them; the shapes of parked, budget, the three journal lines, the one decision, the journal window and run_read are in the specification's \"The shapes\", read against majodali/project-orchestrator-service at e4dc309.\n\nWrites majodali/project-orchestrator-service, in the project's permanently approved scope (RU-016). No dependency: independent of P6-N005 to P6-N009, touching neither the fence, the acceptance check, the tool points, the merge rule nor the review rules (RU-018). P6-N015, child B, waits on this node because it describes what this node enforces."
     },
     {
@@ -516,7 +516,7 @@
       "kind": "check",
       "title": "Verification of The parked decision, the budget and the run in the service",
       "outcome": "P6-N014 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N014",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -527,7 +527,7 @@
         "plan": "docs/plans/p6-n010-parked-decisions-and-runs.md",
         "spec": "docs/specs/p6-n010-parked-decisions-and-runs.md"
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": null
     },
     {
@@ -18952,7 +18952,7 @@
       "id": "T586",
       "node": "P6-N016",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqGyHPK7bGxkJ6TN1N",
@@ -18961,11 +18961,11 @@
         "out": null
       },
       "opened": "2026-12-03T11:45:08Z",
-      "closed": null,
+      "closed": "2026-12-03T11:55:28Z",
       "base": "2ee0aff313e41c5f74c8d5b0f2848ba1cddca298",
-      "ref": null,
+      "ref": "349575bc6e47c6374aa928e2407823e73fa8f1ed",
       "pr": null,
-      "summary": "Verify P6-N014, the parked decision, the budget and the run in the service, against its criteria and outcome; report the verdict at close.",
+      "summary": "Twelve criteria met on majodali/project-orchestrator-service#115 at 349575b: parked, budget, both run ends, the wake and cap, readJournalMonths and run_read, verified by code, probes, and plan-state check over a state file carrying both; 864 tests and six checks pass. One finding asked: after a run-ended with startedAt null the stop lapses.",
       "notes": null,
       "taken": "service"
     },
@@ -25490,6 +25490,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T583 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D432",
+      "node": "P6-N014",
+      "question": "After a run-ended line written with startedAt null (criterion 10's unreadable run), the next fire check counts pull requests from that end's own timestamp, so the count reads zero and the stop lapses while the one decision is still open — the shape T584 named, now confined to a run with no readable start, which the specification's \"Reached\" gives no floor for. Fix it where?",
+      "options": [
+        "a follow-up node under P6-N010",
+        "rework P6-N014 now, reopening execute",
+        "accept it and have child B (P6-N015) record the floor in docs/process/runs.md"
+      ],
+      "default": "a follow-up node under P6-N010",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T586 at close.",
       "standing": false,
       "source": null
     }

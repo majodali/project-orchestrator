@@ -15,6 +15,7 @@ Open decisions:
 - D429 on The fence on a node (P6-N005) [majodali/project-orchestrator-service]: Approve this project's first root fence, which child B adds and cites as approvedBy: name orchestrator-repo, patterns docs/, .claude/, plugin/, test/, package.json, package-lock.json, README.md, CLAUDE.md, !docs/plan.md, !docs/plan-register.md, !docs/backlog.md. The three rendered files are excluded because no session writes them; orchestration/ and .github/ are left out because the service and the owner own them. Unanswered, this project's file gains no fence and child B's criterion 11 is met by child A1's tests. Default: these patterns
 - D430 on The fence on a node (P6-N005) [majodali/project-orchestrator-service]: Ratify or strike the four terms the specification introduces: root fence, derived fence, narrowing and registry, each with the specification's wording and a vocabulary row. Default: ratify all four, with the specification's wording and a vocabulary row each
 - D431 on The pilot's first task through its own instance (P4-N047): P4-N047's title, its outcome and section 4 of docs/plans/pilot-enlistment-methodology-tools.md still speak of a second instance, and criterion 10 still names a 200-line bound on docs/process/how-we-work.md. Both are superseded: D140 re-pointed the node to a project path on this deployment, and D420 settled the page at 209 lines. The node's note says a planning step should rewrite them, but closing this verification completes P4-N047, so no planning step will run on it. Leave the stale wording in the completed record, or open a node to correct it? Default: Leave it: the trial record says plainly what ran, the superseding decisions D140 and D420 are recorded on P4-N047 and P2-N058, and nothing downstream reads the stale wording. If nobody answers, no node is opened.
+- D432 on The parked decision, the budget and the run in the service (P6-N014) [majodali/project-orchestrator-service]: After a run-ended line written with startedAt null (criterion 10's unreadable run), the next fire check counts pull requests from that end's own timestamp, so the count reads zero and the stop lapses while the one decision is still open — the shape T584 named, now confined to a run with no readable start, which the specification's "Reached" gives no floor for. Fix it where? Default: a follow-up node under P6-N010
 
 Gated nodes:
 
@@ -34,18 +35,17 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [specified]
+- The parked decision, the budget and the run in the process pages (P6-N015) [specified]
 
 ## In flight
 
 - This project promoted to C2 (P6-N003) [executing] — T569
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [identified] — T587
-- Verification of The parked decision, the budget and the run in the service (P6-N016) [majodali/project-orchestrator-service] [specified] — T586
 
 ## In progress, children carry the work
 
 - Adoption by Allegro (P6-N001) [broken-down]
 - Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [broken-down]
-- The parked decision, the budget and the run in the service (P6-N014) [majodali/project-orchestrator-service] [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
@@ -70,7 +70,6 @@ Gated nodes:
 - The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service] [identified] — after The fence on a node (P6-N005) [majodali/project-orchestrator-service]
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [identified] — after The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service]
 - The review rules (P6-N009) [majodali/project-orchestrator-service] [identified] — after The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service]
-- The parked decision, the budget and the run in the process pages (P6-N015) [specified] — after The parked decision, the budget and the run in the service (P6-N014) [majodali/project-orchestrator-service]
 - What a run measures (P6-N011) [majodali/project-orchestrator-service] [identified] — after Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service]
 - Allegro's first budgeted run (P6-N012) [majodali/allegro-plan] [identified] — after Allegro's plan state in its own repository (P6-N004), The fence on a node (P6-N005) [majodali/project-orchestrator-service], The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service], The tool points on a node (P6-N007) [majodali/project-orchestrator-service], The merge rule on a node (P6-N008) [majodali/project-orchestrator-service], The review rules (P6-N009) [majodali/project-orchestrator-service], Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service], What a run measures (P6-N011) [majodali/project-orchestrator-service]
 - Allegro's migration to the orchestrator's model (P6-N013) [majodali/allegro] [identified] — after Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]
@@ -183,13 +182,10 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   A parked decision stops no step and blocks only its node's merge, a budget on a parent stops further fires and opens one decision, and a run's end wakes the attached assistant.
   [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md)
   Note: Slot C6 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of rulings that park, the budget and the run ("1 to 3 agreed; both terms ratified"). Three mechanisms: the parked decision as a second kind of decision, which stops no step and blocks only the node's merge, a decision the work cannot pass staying a gating one as today; the budget on a parent node, in pull requests, a date or both, which stops further fires under it and opens exactly one decision to the owner, open tasks finishing uncut, a budget in usage waiting for the measurement gap; and the run, whose end wakes the attached assistant through the mailbox (P5-N033) to write the four-part report, the parked decisions as its asks. Independent of P6-N005, P6-N006 and P6-N008 (RU-018). Changes docs/process/state-model.md and docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559.
-  - **The parked decision, the budget and the run in the service** (P6-N014, verifying) [majodali/project-orchestrator-service]
+  - **The parked decision, the budget and the run in the service** (P6-N014, done 2026-12-03) [majodali/project-orchestrator-service]
     The service carries the decision's parked field, a node's budget, the run's journal lines, its wake and run_read, with every refusal and the one decision its specification fixes.
-    [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md)
+    [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md) · 1 open decision
     Note: Child A of P6-N010, from its plan (docs/plans/p6-n010-parked-decisions-and-runs.md, The children) and its specification (docs/specs/p6-n010-parked-decisions-and-runs.md, Entered by the break down step). Entered specified by the break down step, T581, so it offers execute and needs no planning step of its own. Its criteria are the specification's twelve, "Criteria of child A — the service", which supersede the plan's nine where findings F2, F4, F5, F6 and F7 move them; the shapes of parked, budget, the three journal lines, the one decision, the journal window and run_read are in the specification's "The shapes", read against majodali/project-orchestrator-service at e4dc309. Writes majodali/project-orchestrator-service, in the project's permanently approved scope (RU-016). No dependency: independent of P6-N005 to P6-N009, touching neither the fence, the acceptance check, the tool points, the merge rule nor the review rules (RU-018). P6-N015, child B, waits on this node because it describes what this node enforces.
-    - check: **Verification of The parked decision, the budget and the run in the service** (P6-N016, specified) [majodali/project-orchestrator-service]
-      P6-N014 is verified against its outcome.
-      [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md)
   - **The parked decision, the budget and the run in the process pages** (P6-N015, specified)
     This repository's process and role pages carry the two fields, the deferred done move, the fires a budget stops, the one decision, the run's records and run_read, on docs/process/runs.md (D418).
     after P6-N014 · [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md)
