@@ -4346,7 +4346,7 @@
         "P2-N135"
       ],
       "hold": null,
-      "start": "approve",
+      "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n025-service-state-store.md",
