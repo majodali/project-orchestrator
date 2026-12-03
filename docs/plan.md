@@ -25,7 +25,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [specified]
-- A preview a verification can rely on for its own pull request (P2-N121) [specified]
 - The reviewer's page and the process pages on a reading (P2-N128) [specified]
 - The deploy role's permissions for the plan state bucket (P2-N188) [majodali/project-orchestrator-service] [specified]
 
@@ -45,6 +44,7 @@ Gated nodes:
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T698
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down] — T710
+- A preview a verification can rely on for its own pull request (P2-N121) [specified] — T712
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 
 ## In progress, children carry the work

@@ -22911,6 +22911,27 @@
       "summary": "Rework: merge origin/main into t682-p5-n068-owners-queue, resolve the conflict in src/view/treePage.ts caused by P5-N066 (#137) merging mid-verification, and re-run checks so PR #135 is mergeable again.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T712",
+      "node": "P2-N121",
+      "step": "break down",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MseLxobhq4PeMRwd3Z",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T23:16:33Z",
+      "closed": null,
+      "base": "9ea32322fe65b2761d81bbdc121200bc6b97c509",
+      "ref": null,
+      "pr": null,
+      "summary": "Break down the preview reservation into children, each with a title, outcome and criteria in the plan document, following the specification's 17 criteria.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
