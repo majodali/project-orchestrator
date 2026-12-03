@@ -39,13 +39,13 @@ Gated nodes:
 
 - The fence registry and its narrowing rule (P6-N019) [majodali/project-orchestrator-service] [verifying]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [specified]
-- Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [verifying]
 - Node titles that read as the plan (P5-N049) [executing]
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [planned]
 
 ## In flight
 
 - This project promoted to C2 (P6-N003) [executing] — T569
+- Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [verifying] — T606
 - Verification of A project select at the top of the view (P5-N054) [majodali/project-orchestrator-service] [specified] — T604
 - Verification of An open decision in the node panel, with its context or a call to the assistant (P5-N055) [majodali/project-orchestrator-service] [specified] — T605
 
