@@ -30,12 +30,12 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The fence on a node (P6-N005) [majodali/project-orchestrator-service] [planned]
 - Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
 - This project promoted to C2 (P6-N003) [executing] — T569
+- The fence on a node (P6-N005) [majodali/project-orchestrator-service] [planned] — T579
 - Verification of The pilot's first task through its own instance (P4-N076) [specified] — T578
 - The view over several projects (P2-N057) [majodali/project-orchestrator-service] [verifying] — T576
 
