@@ -49,6 +49,7 @@ Gated nodes:
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [executing] — T690
+- Verification of The bare endpoint path retired (P2-N178) [majodali/project-orchestrator-service] [specified] — T693
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 
 ## In progress, children carry the work
@@ -777,6 +778,8 @@ Documents: [plan](plans/orchestration-service.md).
     No enlisted repository names the bare endpoint any more, the route that served the first project without a project segment is gone, and the smoke test calls a project path.
     after P2-N058
     Note: Child 6 of P2-N026. Criteria: docs/specs/p2-n026-several-projects.md, "The children", child 6, and this note. It closes the compatibility the first child kept: criterion 5 there has /mcp with no project segment serve the list's first project, and this child removes it. A separate node because the service change must wait on this repository's .mcp.json being merged first, which is the plan's own rule on a second commit. Writes to majodali/project-orchestrator-service (standing scope, RU-016), with an accompanying pull request in majodali/project-orchestrator, so it starts on approval. After P2-N058, so that no enlisted repository is left on the bare path. Criteria. (1) This repository's .mcp.json names /mcp/majodali/project-orchestrator, merged before the service change. (2) The /mcp route with no project segment is gone, and a call to it is refused naming that a project path is required. (3) scripts/smoke-test.sh calls a project path and its four checks pass against the deployed commit; it posts to ${BASE_URL}/mcp today (the specification's finding F9). (4) No enlisted .mcp.json names the bare path, and docs/mcp-enlistment.template.json carries a project path. (5) The owner merges the pull request and that merge deploys. This child closes the plan's risk "a session reaching the wrong project": until it is done, a repository whose .mcp.json still names the bare path reads and writes the first project's plan, bounded by service_identity answering the resolved project and by the enlistment step checking it. The specification's C-a, C-b and C-c bind this child as well as its own list.
+    - check: **Verification of The bare endpoint path retired** (P2-N178, specified) [majodali/project-orchestrator-service]
+      P2-N059 is verified against its outcome.
   - **The repository field on node_update, and the README's settings table** (P2-N065, done 2026-11-24)
     `node_update` sets and clears a node's repository under a task or the owner's instruction, and the service's README lists the deployment's settings as they now are.
     after P2-N055
