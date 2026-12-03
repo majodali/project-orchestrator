@@ -35,11 +35,11 @@ Gated nodes:
 
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [specified]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [planned]
-- The parked decision, the budget and the run in the process pages (P6-N015) [verifying]
 
 ## In flight
 
 - This project promoted to C2 (P6-N003) [executing] — T569
+- The parked decision, the budget and the run in the process pages (P6-N015) [verifying] — T590
 
 ## In progress, children carry the work
 
