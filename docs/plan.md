@@ -40,6 +40,7 @@ Gated nodes:
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [executing] — T612
 - methodology-tools' Binding block at the pinned methodology version (P4-N059) [executing] — T630
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
+- Verification of View that updates itself and leads with what matters (P2-N172) [specified] — T631
 - The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [executing] — T626
 - A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service] [executing] — T613
 
@@ -760,6 +761,9 @@ Documents: [plan](plans/orchestration-service.md).
     The view opens with what needs the owner, what is ready, what is running and what just finished, each decision answerable in its row, and every action button says what its click changes.
     after P2-N032
     Note: Slice B of docs/plans/view-that-leads-and-updates.md: sections 1 and 2, criteria 7 to 11. Writes to majodali/project-orchestrator-service (RU-016); the owner merges there by hand and a merge deploys. May run beside P2-N037; both edit src/view/html.ts and test/viewPages.test.ts, in different places. Links no plan document because it edits none here.
+  - check: **Verification of View that updates itself and leads with what matters** (P2-N172, specified)
+    P2-N028 is verified against its outcome.
+    [plan](plans/view-that-leads-and-updates.md)
 - **Rework cost measured against the reviews it replaces** (P2-N029, done 2026-11-23)
   The cost of each rework is set against the verifications and owner reviews it replaced, from the tasks' measured costs, so the owner sees whether longer runs of work without review pay.
   [plan](plans/p2-n029-rework-cost.md)

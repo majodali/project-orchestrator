@@ -20337,6 +20337,27 @@
       "summary": "Fix the one-token version pin in methodology-tools' CLAUDE.md Binding block (v1.5.0 -> v1.6.0) per the spec, open a PR there, verify with mtool audit form and links check.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T631",
+      "node": "P2-N172",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuVkb6jjnE2HPbZcnj",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:45:15Z",
+      "closed": null,
+      "base": "02013ee719da93b1bfe92c3dab4ee88d4d9062b3",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N028, View that updates itself and leads with what matters, against its outcome and the criteria in docs/plans/view-that-leads-and-updates.md; report the verdict at close.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
