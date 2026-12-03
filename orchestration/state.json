@@ -23272,6 +23272,27 @@
       "summary": "Verify P2-N059, The bare endpoint path retired, against its criteria and outcome, after D481 directed the merge of project-orchestrator#186.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T720",
+      "node": "P2-N189",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": null,
+      "session": "session_015Vm2Mufmaq4gjb2TFKxCBf",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T23:29:36Z",
+      "closed": null,
+      "base": "ec4c113fa211011765afb680a1cfc32fcb605b13",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify majodali/methodology-tools#27 against the seven C3 criteria of docs/specs/p2-n006-pilot-adoption.md and P2-N181's outcome. Report only.",
+      "notes": null,
+      "taken": "delegated"
     }
   ],
   "decisions": [

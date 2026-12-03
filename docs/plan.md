@@ -37,6 +37,7 @@ Gated nodes:
 - Verification of The owner's queue in the empty panel (P5-N073) [majodali/project-orchestrator-service] [specified] — T716
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
+- Verification of Methodology-tools' instructions on the task loop (P2-N189) [majodali/methodology-tools] [specified] — T720
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T698
 - The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [executing] — T713
@@ -711,6 +712,9 @@ Documents: [plan](plans/orchestration-service.md).
     Methodology-tools' own instructions name the task loop and the files only the service writes, its classification records the state file as its progress truth, and its service pin is no older than this repository's.
     [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
     Note: Child C3 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, "C3 — Methodology-tools' instructions on the task loop"). Its criteria are that section's seven, carrying the plan's criteria 8, 9 and 10. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own. Writes majodali/methodology-tools, so its pull request is opened there: D463 extends D065's grant from P4-N027 to P2-N006 and its children and leaves start auto, and RU-016 asks the owner only for a repository new to the project. Waits for nothing (RU-018): CLAUDE.md, docs/classification.md and the service pin need nothing C1 (P2-N180) produces. It is the first child that pushes a branch to methodology-tools, so the specification's O1 is due before it works — that repository in the claiming session's repository scope, with git write access, which the P4-N047 trial never needed because it wrote there only as the GitHub App. A session that finds it cannot push closes needs-judgment with the refusal quoted and does not work around it. Criterion 3 amends K-003 there for an orchestrated project (RU-021). Criterion 4 moves the pin, which D458 settled; criterion 6's canonical-format warning is a measurement met by the recorded number whichever way it falls (RU-019). Criterion 5 commits nothing from either plan-state run.
+    - check: **Verification of Methodology-tools' instructions on the task loop** (P2-N189, specified) [majodali/methodology-tools]
+      P2-N181 is verified against its outcome.
+      [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
   - **Both hooks and the role pages in methodology-tools** (P2-N182, specified) [majodali/methodology-tools]
     A session started in methodology-tools shows the checkout summary and the plan's brief, and has the three role pages.
     after P2-N181 · [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
