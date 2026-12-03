@@ -660,3 +660,4 @@
 {"ts":"2026-12-03T09:48:31Z","event":"state-written","task":null,"node":"P2-N058","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"f720e0d7d1bc2eef275dba5153e7ac6a46907932","note":"decision_close D420: Raise criterion 4's bound to 209 here and in docs/outcome-and-edge-form.md:171, matching D358/D407 [no task; the owner's instruction: \"1. Same as D417\"]"}
 {"ts":"2026-12-03T09:48:38Z","event":"fired","node":"P6-N003","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
 {"ts":"2026-12-03T09:48:38Z","event":"fired-session","node":"P6-N003","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","sessionId":"cse_015Vm2Mt5fDgYRphXxU3VBPH","sessionUrl":"https://claude.ai/code/cse_015Vm2Mt5fDgYRphXxU3VBPH"}
+{"ts":"2026-12-03T09:48:38Z","event":"fired","node":"P6-N010","step":"break down","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
