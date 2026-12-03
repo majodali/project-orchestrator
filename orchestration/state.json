@@ -2022,7 +2022,7 @@
       "kind": "work",
       "title": "The progress and velocity strip",
       "outcome": "The first screen carries the project's done count against its total and by plan line, the nodes and tasks finished lately, and a chart of nodes done per day over the last 14 days.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N050",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -2037,6 +2037,25 @@
       },
       "done": null,
       "note": "Child C4 of P5-N050, band 2's left and middle. Criteria: the three items under C4 in docs/specs/p5-n050-view-redesign.md, The children. Every figure is computed from the state the view already holds, by that document's table Where each figure comes from, and adds none of the six calls the target form names (docs/specs/p5-n003-view-target-form.md). Nodes done before the service recorded dates carry no done date: the velocity figures count only nodes with one, and the strip says so. C4.2 is a measurement criterion, met by the figures being shown and correct whichever way they fall (RU-019).\n\nBand 2's right-hand two lines are P5-N052's highlights panel, not this child's: a given that has not merged leaves its place empty (D439).\n\nWaits for P5-N063, which builds the three bands this strip sits in. Work in majodali/project-orchestrator-service, src/view/; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031).\n\nIt rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy)."
+    },
+    {
+      "id": "P5-N074",
+      "kind": "check",
+      "title": "Verification of The progress and velocity strip",
+      "outcome": "P5-N066 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N066",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n050-view-redesign.md",
+        "spec": "docs/specs/p5-n050-view-redesign.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N067",
@@ -22123,7 +22142,7 @@
       "id": "T681",
       "node": "P5-N066",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrGzndzuvKwdjB4ByH",
@@ -22132,11 +22151,11 @@
         "out": null
       },
       "opened": "2026-12-03T21:56:49Z",
-      "closed": null,
+      "closed": "2026-12-03T22:40:37Z",
       "base": "c3c65e65426d9dda811bdcb1d9587f8fa245e80e",
-      "ref": null,
-      "pr": null,
-      "summary": "Add the progress/velocity strip to the first screen: done counts overall and by plan line, recent activity, and a 14-day nodes-done-per-day chart, computed from state already in the view.",
+      "ref": "3478806a10834b04b60fbb8beaedd5e6d68fc0b1",
+      "pr": "majodali/project-orchestrator-service#137",
+      "summary": "Band 2's left and middle: the done-against-total count and per-line figures, velocity text (nodes done today/7 days, tasks closed in 24h) and a 14-day chart, all computed from state already held. Added model helpers, unit tests and a browser check; fixed a phone-width overflow the change introduced.",
       "notes": null,
       "taken": "service"
     },
