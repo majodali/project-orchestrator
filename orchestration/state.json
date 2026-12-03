@@ -7084,7 +7084,7 @@
       "kind": "work",
       "title": "The service's reading of a preview through preview_read",
       "outcome": "The service reads a pull request's preview for a reviewer — /health, the commit it serves against the pull request's expected commit, and one named call — through preview_read and inside each verify claim's preview entry.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N116",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -7095,7 +7095,7 @@
         "plan": "docs/plans/p2-n116-preview-read-by-service.md",
         "spec": "docs/specs/p2-n116-preview-read-by-service.md"
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": "C1 of P2-N116, added by its break down step, T432. Criteria 1 to 13 of docs/specs/p2-n116-preview-read-by-service.md: the configuration pair on a PREVIEW_DEPLOYS item, the token read at run time (D298), a reading's fields, preview_read and its refusals, the named call (D297), the reading nested in each verify claim's preview entry carrying an endpoint, and the end-to-end record.\n\nStarts on the owner's approval (D204): O-n116-1 extends the PREVIEW_DEPLOYS repository variable, which only the owner sets, and the secret's name must fall under what criterion 2's statement covers (F4 of the specification).\n\nReleased to start by itself at the owner's instruction, 2026-12-03 (\"Apply D204 to any nodes that are ready and safe to start.\"). It needs no repository or grant new to the project, no credential or setting only the owner holds, and no spending.\n\nRecorded 2026-12-03 (D466, answered by the owner as the attached assistant recommended). Criterion 12's live record is made and is on the pull request: https://github.com/majodali/project-orchestrator-service/pull/123#issuecomment-7392508828. The preview ran this pull request's merge ref 54eb9a7; preview_read for the fixture's check node P1-N006, with its verify task open, answered \"no PREVIEW_DEPLOYS item for majodali/orchestrator-preview\", the specification's second case (F5), which is then the record. Nothing more is owed on criterion 12. What remains for the rework: majodali/project-orchestrator-service#123 conflicts with main (mergeable false, \"dirty\") and needs main merged in, with the checks run again."
     },
     {
@@ -7103,7 +7103,7 @@
       "kind": "check",
       "title": "Verification of The service's reading of a preview through preview_read",
       "outcome": "P2-N127 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N127",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -7114,7 +7114,7 @@
         "plan": "docs/plans/p2-n116-preview-read-by-service.md",
         "spec": "docs/specs/p2-n116-preview-read-by-service.md"
       },
-      "done": null,
+      "done": "2026-12-03",
       "note": null
     },
     {
@@ -22803,7 +22803,7 @@
       "id": "T708",
       "node": "P2-N174",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsMi5qbmQJS7seJ5fx",
@@ -22812,11 +22812,11 @@
         "out": null
       },
       "opened": "2026-12-03T23:02:25Z",
-      "closed": null,
+      "closed": "2026-12-03T23:09:55Z",
       "base": "66457ba429d6d2d6571aa514c5ce55116461e511",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N127, the service's reading of a preview through preview_read, against its criteria, with attention to criteria 5, 8 and 12 that T636 found unmet.",
+      "summary": "All 13 criteria met at #123's head 722772b. C5: all nine refusals now tested; C8: claimReading budget asserted on a normal and a failed-leg reading; C12: the attached assistant's live record on the PR (preview at merge ref 54eb9a7, F5 refusal), per D466. 1067 tests, build, lint, format and six checks green.",
       "notes": null,
       "taken": "service"
     },
