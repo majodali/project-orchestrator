@@ -37,7 +37,6 @@ Gated nodes:
 - This project promoted to C2 (P6-N003) [executing] — T569
 - A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [executing] — T610
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
-- What a run measures (P6-N011) [majodali/project-orchestrator-service] [broken-down] — T647
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [broken-down] — T649
 - The landing page that fits one screen (P5-N063) [majodali/project-orchestrator-service] [executing] — T652
@@ -52,6 +51,7 @@ Gated nodes:
 - Adoption by Allegro (P6-N001) [broken-down]
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [broken-down]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down]
+- What a run measures (P6-N011) [majodali/project-orchestrator-service] [broken-down]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The attached assistant's part in the process (P5-N005) [broken-down]
