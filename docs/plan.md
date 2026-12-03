@@ -40,6 +40,7 @@ Gated nodes:
 ## In flight
 
 - Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [identified] — T562
+- Verification of The two process pages rewrapped inside their bounds (P2-N168) [specified] — T563
 
 ## In progress, children carry the work
 
@@ -862,6 +863,8 @@ Documents: [plan](plans/orchestration-service.md).
 - **The two process pages rewrapped inside their bounds** (P2-N166, verifying)
   docs/process/how-we-work.md and docs/process/task-loop.md are wrapped as the rest of each file is and are still inside their bounds, so a bound means a short page.
   Note: Added at the owner's instruction, 2026-12-03 (D401, raised by the reviewer of P5-N044 and answered as the attached assistant recommended: option 2). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository. Why. P5-N044's last task met criterion 16's line bounds partly by unwrapping prose: docs/process/how-we-work.md went from 215 to 209 lines while gaining 114 words, its longest line from 123 to 566 characters; docs/process/task-loop.md went from 300 to 299 lines, its longest line from 190 to 474. Both files otherwise wrap at about 72 characters. A line bound met by longer lines does not keep a page short. D199 let a 141-character line stand on P2-N075; this node supersedes that answer for these two pages only. Criteria. 1. Both pages wrap at the width the rest of each file uses; no prose line is longer than 80 characters, a table row, a link or a code line excepted, each exception counted in the pull request. 2. docs/process/how-we-work.md is at most 209 lines (D358) and docs/process/task-loop.md at most 300, after the rewrap. The room is made by cutting words, not content: the pull request lists each sentence removed or shortened and says where its content still stands, and nothing about watch, mailbox, triager, the WA- prefix or wake comment that criterion 16 of P5-N044 required is lost. 3. The pull request gives each page's word count before and after, and proposes, as an ask at close and not as a change, a bound in words for each page to stand beside or replace the line bound. 4. The plugin's copies are regenerated where a role page changes; none should need to. 5. `npm run check`, `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is touched.
+  - check: **Verification of The two process pages rewrapped inside their bounds** (P2-N168, specified)
+    P2-N166 is verified against its outcome.
 
 ## Decisions taken
 
