@@ -4878,6 +4878,27 @@
       "note": "The target form, and the only child here that changes what an answer is made of: criteria 9 and 17 of docs/plans/p2-n025-service-state-store.md, at the depth docs/specs/p2-n025-held-state.md, \"C4 — the held state\", gives them.\n\nWhat a reviewer checks:\n1. (criterion 9) A write tool answers with no GitHub round trip in the answer path: round trips per call counted before and after by the method of test/viewActionLatency.test.ts, against today's 16 for an action that fires a task, and recorded whichever way the number falls (RU-019).\n2. (criterion 17) The cutover leaves no window in which neither copy is trustworthy: the first deployment mirrors before answering, on is turned on once the mirror is proven, and turning the setting back restores today's path.\n3. Every read the answer path uses reads the held state, so a read straight after a write cannot miss it.\n4. That the mirror works is not argued here: it is the verified work of the three children before this one.\n\nIts start is the owner's. This is the moment the live service stops reading the record to answer, and D245 shows the owner places this change; one setting turned back undoes it, so nothing else under P2-N137 waits on a person. D204's test is met by the dependencies, not by a second approval: no new repository, grant or credential, and the spending is D243's.\n\nAfter the store and the mirror (criteria 10 to 14), the divergence report (15, 16) and the pending version's refusal (13), because R10's mitigation and the plan's rule 3 are what make on safe."
     },
     {
+      "id": "P2-N197",
+      "kind": "work",
+      "title": "The divergence exercise in the risk register",
+      "outcome": "R10's entry records the hand-made commit on the fixture repository, how the service detected and reported it, and the date, as the 2026-09-07 exercise is recorded there.",
+      "stage": "specified",
+      "parent": "P2-N137",
+      "repository": null,
+      "after": [
+        "P2-N192"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n025-service-state-store.md",
+        "spec": "docs/specs/p2-n025-held-state.md"
+      },
+      "done": null,
+      "note": "The record half of criterion 16 of docs/plans/p2-n025-service-state-store.md: the divergence exercise written into R10's entry in docs/open-risks.md, as the 2026-09-07 exercise is recorded there.\n\nWhat a reviewer checks:\n1. R10's entry names the hand-made commit on majodali/orchestrator-preview, what the service did with it, how the divergence was reported, and the date.\n2. It reads as the record of something done, with its evidence, not as a plan to do it.\n\nIt is its own node because R10 lives in this repository while the exercise is the service's, and a node is claimed from one repository. Not P2-N138's work: that child rewrites R10's mitigation under criterion 19, and it waits on all of P2-N137, so it rebases on this entry rather than racing it.\n\nAfter the exercise itself."
+    },
+    {
       "id": "P2-N138",
       "kind": "work",
       "title": "The records of where the state lives",
