@@ -30577,9 +30577,11 @@
         "accept that the commit is not live"
       ],
       "default": "rerun the failed run",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
+      "chosen": "accept that the commit is not live",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer. The cause is D477's: the deploy role could not create the plan state bucket. The owner added the statement the same evening and the latest failed deploy is repeated; that deploy carries this commit.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Confirmed as recommended",
       "standing": false,
       "source": null
     },
