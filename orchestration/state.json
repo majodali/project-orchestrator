@@ -22447,7 +22447,7 @@
       "id": "T693",
       "node": "P2-N178",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuAXBtgwvwsuXSbsuv",
@@ -22456,11 +22456,11 @@
         "out": null
       },
       "opened": "2026-12-03T22:40:53Z",
-      "closed": null,
+      "closed": "2026-12-03T22:57:57Z",
       "base": "0e9e4bc65528be379cc285828c08a98bc7e001f9",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N059, The bare endpoint path retired, against its criteria: the third verification round after T661 and T671 both closed blocked.",
+      "summary": "Criteria 1 and 4 not met: project-orchestrator's main .mcp.json still names the bare path; #186 fixes it but sits on no task, so nothing merges it, and criterion 1 wants it first. Criterion 3 unevidenced: the shared preview serves 823edf3e, not 24672af (D473). Criteria 2, C-a, C-b, C-c met; six checks green.",
       "notes": null,
       "taken": "service"
     },
@@ -30091,6 +30091,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D481",
+      "node": "P2-N178",
+      "question": "Merge majodali/project-orchestrator#186, the companion .mcp.json fix? It is recorded on no task, so the service never merges it, and P2-N059's criteria 1 and 4 need it on main first.",
+      "options": [
+        "Merge project-orchestrator#186 now; verify is re-offered and closes closed once main carries it, and the service then merges service#128, so criterion 1's ordering holds.",
+        "Waive criterion 1's ordering: close this verification closed and let the service merge service#128 first, then merge #186; between the two merges every session in project-orchestrator gets a 404 on the bare path.",
+        "Add a node for the companion-pull-request gap first, and hold P2-N059 until it lands."
+      ],
+      "default": "Merge project-orchestrator#186 now; verify is re-offered and closes closed once main carries it, and the service then merges service#128, so criterion 1's ordering holds.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T693 at close.",
       "standing": false,
       "source": null
     }
