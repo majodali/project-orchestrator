@@ -334,7 +334,7 @@
       "kind": "work",
       "title": "This project promoted to C2",
       "outcome": "docs/classification.md declares C-tier C2, every obligation methodology v1.6.0 attaches to C2 is met or its omission declared, and the owner's ratification of the declaration is recorded.",
-      "stage": "identified",
+      "stage": "planned",
       "parent": "P6-N001",
       "repository": null,
       "after": [],
@@ -342,7 +342,7 @@
       "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p6-n003-promotion-to-c2.md",
         "spec": null
       },
       "done": null,
@@ -18287,7 +18287,7 @@
       "id": "T560",
       "node": "P6-N003",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mu2VFUZ3VNpc89oN1V",
@@ -18296,11 +18296,11 @@
         "out": null
       },
       "opened": "2026-12-03T08:09:22Z",
-      "closed": null,
+      "closed": "2026-12-03T08:19:19Z",
       "base": "acc03bce453e097e06296b03e31f35a2a8ac8bac",
-      "ref": null,
-      "pr": null,
-      "summary": "Plan P6-N003: draft the criteria for promoting this project's classification declaration to C2, covering every obligation methodology v1.6.0 attaches to C2 or a declared omission, and the owner's ratification.",
+      "ref": "d175e73",
+      "pr": "majodali/project-orchestrator#162",
+      "summary": "Planned the promotion: the obligation inventory at methodology v1.6.0 — the six rules newly in play at C2, the sweep's exclusions, and the three constitutional obligations no rule tags — with twenty criteria and what the execute step delivers, in docs/plans/p6-n003-promotion-to-c2.md. Two asks gate the execute step.",
       "notes": null,
       "taken": "service"
     },
@@ -24543,6 +24543,38 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T561 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D415",
+      "node": "P6-N003",
+      "question": "How is K-004 met? It asks at C2+ for a Decision register of numbered entries with a status (accepted / superseded by D<n>, because … / deprecated) and a link to the design note holding the reasoning. This project's decisions are D001 to D411 and RU-001 to RU-024 in orchestration/state.json, rendered one line each under \"Decisions taken\" in docs/plan.md with the node, the date and the choice, but with no K-004 status value and no design-note link.",
+      "options": [
+        "declare a deviation citing K-004: the state file is the register, docs/plan.md's rendering is its reading, the status is the decision's own fields, and the node's plan document is the design note — the shape K-003 and RU-021 already take",
+        "hold P6-N003 until the service renders a decision register in K-004's form, as a new node of the P2 line",
+        "hand-write docs/decisions.md as a third register"
+      ],
+      "default": "declare a deviation citing K-004: the state file is the register, docs/plan.md's rendering is its reading, the status is the decision's own fields, and the node's plan document is the design note",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T560 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D416",
+      "node": "P6-N003",
+      "question": "Which reading of Article 9's human PR review at C2+ is declared? The clause: \"Human PR review at C2+ MUST include following traceability links from changed content (performed against the branch's rendered tree; source diffs do not resolve links). The agent review pass is expected to resolve and verify links mechanically.\" In this loop the reviewer is an agent, the service merges on the verification's close, and the owner reviews in the view, not on the pull request. The Constitution is not a rule of the corpus, so a deviation entry citing it is not available under Article 4's precedence order.",
+      "options": [
+        "declare the reading that the clause governs the content of a human PR review where one happens, with the reviewer's verify following the traceability links of each changed document against the branch's rendered tree",
+        "adopt the owner-approves merge rule for this repository too, once C4 ships, so every pull request has the owner's review before merge",
+        "carry the question upstream as an Article 8 matter, batched behind P3-N012 (D214, one batch in flight), and hold P6-N003 until it is answered"
+      ],
+      "default": "declare the reading that the clause governs the content of a human PR review where one happens, with the reviewer's verify following the traceability links of each changed document against the branch's rendered tree",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T560 at close.",
       "standing": false,
       "source": null
     }

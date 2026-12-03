@@ -13,6 +13,8 @@ Open decisions:
 - D412 on Adoption by Allegro (P6-N001): P6-N001's twenty criteria cover the fence, the acceptance check and the ten settlements, but not the tool points, which its note settled after the plan step wrote them; the list is at its cap of twenty and only a plan step may change it. How do the tool points reach P6-N001's own verification? Default: P6-N007's own criteria and its check node carry them, and P6-N001's twenty stand unchanged
 - D413 on The fence on a node (P6-N005) [majodali/project-orchestrator-service]: Matching a path against a fence pattern needs either a matcher written in the service (about thirty lines, with the table-driven test of child A's criterion 2) or a dependency new to the service. A new dependency is the owner's. Default: write the matcher in the service, so the syntax is this project's own and no dependency is added
 - D414 on The fence on a node (P6-N005) [majodali/project-orchestrator-service]: Ratify the term fenceRequired, the project setting, false by default, that refuses to leave a node specified without a fence, or strike it and let each project's fences rest on the planner's discipline alone? Default: ratify it, with the plan's wording and a vocabulary row, as D411 ratified this line's other terms
+- D415 on This project promoted to C2 (P6-N003): How is K-004 met? It asks at C2+ for a Decision register of numbered entries with a status (accepted / superseded by D<n>, because … / deprecated) and a link to the design note holding the reasoning. This project's decisions are D001 to D411 and RU-001 to RU-024 in orchestration/state.json, rendered one line each under "Decisions taken" in docs/plan.md with the node, the date and the choice, but with no K-004 status value and no design-note link. Default: declare a deviation citing K-004: the state file is the register, docs/plan.md's rendering is its reading, the status is the decision's own fields, and the node's plan document is the design note
+- D416 on This project promoted to C2 (P6-N003): Which reading of Article 9's human PR review at C2+ is declared? The clause: "Human PR review at C2+ MUST include following traceability links from changed content (performed against the branch's rendered tree; source diffs do not resolve links). The agent review pass is expected to resolve and verify links mechanically." In this loop the reviewer is an agent, the service merges on the verification's close, and the owner reviews in the view, not on the pull request. The Constitution is not a rule of the corpus, so a deviation entry citing it is not available under Article 4's precedence order. Default: declare the reading that the clause governs the content of a human PR review where one happens, with the reviewer's verify following the traceability links of each changed document against the branch's rendered tree
 
 Gated nodes:
 
@@ -32,11 +34,11 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- This project promoted to C2 (P6-N003) [planned]
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [planned]
 
 ## In flight
 
-- This project promoted to C2 (P6-N003) [identified] — T560
 - Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [identified] — T562
 - The two process pages rewrapped inside their bounds (P2-N166) [verifying] — T558
 
@@ -151,8 +153,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   A document in this repository names every real task the methodology-tools pilot ran through its own project path, each with its identifier, date, cost and what failed.
   after P4-N047, P2-N058, P2-N006
   Note: Slot G1 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md, The children as field values). Read both before planning this node; P6-N001's note holds the owner's words verbatim. Gate 1 of the owner's three: a record, not a design, delivered as a new document here. Criteria are written at this node's own plan step. P4-N027 is not in `after`: it is broken-down, and its two remaining work children are what P4-N047 and P2-N006 wait for (the specification, Notes on the fields). Entered by the break down step, T559.
-- **This project promoted to C2** (P6-N003, identified)
+- **This project promoted to C2** (P6-N003, planned)
   docs/classification.md declares C-tier C2, every obligation methodology v1.6.0 attaches to C2 is met or its omission declared, and the owner's ratification of the declaration is recorded.
+  [plan](plans/p6-n003-promotion-to-c2.md) · 2 open decisions
   Note: Slot G2 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md, The children as field values). Read both before planning this node; P6-N001's note holds the owner's words verbatim. Gate 2 of the owner's three, placed here by D403 ("a child of this line"): this node drafts the amended declaration and the owner ratifies it. RU-007 ties the promotion to the moment this project begins orchestrating C2+ work, which is this line. Changes docs/classification.md. Criteria are written at this node's own plan step. Entered by the break down step, T559.
 - **Allegro's plan state in its own repository** (P6-N004, identified)
   majodali/allegro-plan is a project of this deployment, Allegro's session files name it and carry no model, the interim backlog rule is written here, and one real Allegro node has run the whole loop.
