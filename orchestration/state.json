@@ -2091,7 +2091,10 @@
       "parent": "P5-N051",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T660: Criteria 1-7 met at head 3f7406c, all six checks green. Fails on mergeability only: since T619 closed, #120 and #127 merged, and #118 now conflicts with main 5f41437 in src/view/nodePanel.ts, src/view/routes.ts, template.yaml, test/viewDeployWiring.test.ts. Rework: merge origin/main again, keeping both sides of each hunk."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -21388,7 +21391,7 @@
       "id": "T660",
       "node": "P5-N055",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrEGqZ7sDgsQocgw3d",
@@ -21397,11 +21400,11 @@
         "out": null
       },
       "opened": "2026-12-03T21:05:34Z",
-      "closed": null,
+      "closed": "2026-12-03T21:08:56Z",
       "base": "56fa24049de67c5e39c29bfe971464b6c9f9455d",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N051 (an open decision in the node panel, with its context or a call to the assistant) against its seven criteria, after the rework that followed T605's conflict refusal.",
+      "ref": "3f7406c761d195a8de3629b0fb11b6dd48511826",
+      "pr": "majodali/project-orchestrator-service#118",
+      "summary": "Criteria 1-7 met at head 3f7406c, all six checks green. Fails on mergeability only: since T619 closed, #120 and #127 merged, and #118 now conflicts with main 5f41437 in src/view/nodePanel.ts, src/view/routes.ts, template.yaml, test/viewDeployWiring.test.ts. Rework: merge origin/main again, keeping both sides of each hunk.",
       "notes": null,
       "taken": "service"
     },

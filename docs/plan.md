@@ -24,6 +24,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying]
 - Methodology-tools' own sessions on the task loop (P2-N006) [planned]
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [verifying]
 - The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [verifying]
@@ -35,7 +36,6 @@ Gated nodes:
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
 - The landing page that fits one screen (P5-N063) [majodali/project-orchestrator-service] [executing] — T652
-- Verification of An open decision in the node panel, with its context or a call to the assistant (P5-N055) [majodali/project-orchestrator-service] [specified] — T660
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
@@ -54,7 +54,6 @@ Gated nodes:
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Watches for the attached assistant and a triager for general events (P5-N033) [broken-down]
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [broken-down]
-- An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying]
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -100,6 +99,7 @@ Gated nodes:
 ## Blocked
 
 - Verification of The merge rule in the service and the view (P6-N029) [majodali/project-orchestrator-service] [specified] — T640: Criterion 5: the deferred verify close answers no stop. 2 and 6: the view's updateNode and nodeActions get no resolved setting, so a setting-only node's gated hold is offered and lifted; no lift test. 7: closed-unmerged and no-pull-request cases untested. 8, 10, 13: no test for an already-merged verify close, the answer's bytes, or the accept path's journal line.
+- Verification of An open decision in the node panel, with its context or a call to the assistant (P5-N055) [majodali/project-orchestrator-service] [specified] — T660: Criteria 1-7 met at head 3f7406c, all six checks green. Fails on mergeability only: since T619 closed, #120 and #127 merged, and #118 now conflicts with main 5f41437 in src/view/nodePanel.ts, src/view/routes.ts, template.yaml, test/viewDeployWiring.test.ts. Rework: merge origin/main again, keeping both sides of each hunk.
 - Verification of Re-plan, prune and hand back (P4-N079) [specified] — T654: Four outcome clauses met (nodes re-planned, documents pruned, three proposals in one batch, pilot started; PRs 39, 44, 45 green, each on its own branch, rebuild.md only). Not met: M6's acceptance line still asks the orientation test for both repositories and the word count under 100,000. Rework: amend it per D460, strike the clause per D461.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The version marker the browser polls (P2-N177) [majodali/project-orchestrator-service] [specified] — T659: Failed. PR #129 cannot be merged: conflicts with main in src/stateTools.ts, src/view/routes.ts, test/support/view.ts. Criterion 6's record claims a flat 120 requests an hour however many tabs; the safety poll is per-tab in appScript, so it scales with tabs (D265 names the service's own poll). test/viewSource.test.ts narrows V6/V17 unnamed by the plan. Criteria 7, 8 met.
@@ -400,7 +400,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 - **An open decision in the node panel, with its context or a call to the assistant** (P5-N051, verifying) [majodali/project-orchestrator-service]
   For each open decision on a node the owner sees a short summary and can either read enough to answer it in the view or call the attached assistant to discuss it.
   Note: Added at the owner's instruction, 2026-12-03 ("add the nodes"), from the items the owner gave that day, recorded verbatim on P5-N001's note (item 4). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. The owner's words: "Some decisions can be closed in the view, but they don't have the context to make the decision there. Open decisions in the node detail should be listed with a brief comprehensible summary and give the option to either view context in order to make the decision in the view or trigger a message to the assistant session (via the Github PR comment mechanism) to open a discussion there." Criteria. 1. decision_open takes an optional summary, bounded to 200 characters, a plain sentence of what is being asked. The node panel lists each open decision by its summary; where there is none it shows the question's first sentence, cut at the bound. 2. "View context" opens, in the panel, the full question, each option, the default, the rationale, the task that asked with its close summary, and the node's pull requests with their check state. The answer buttons are shown only there, after the context, never beside the summary alone. 3. "Discuss with the assistant" posts one wake comment to the mailbox a session has registered (P5-N043, src/wake/), naming the decision's identifier and nothing else of its content. The button says when no mailbox is registered and posts nothing. A second press within ten minutes for the same decision posts nothing and says a call is already made. 4. The call is recorded in the journal with the decision and the time. It does not close, change or gate anything. 5. The tree no longer prints a decision's full text in a node's row: it shows the count of open decisions on the node, as a mark the redesign may restyle. 6. The role pages' sentence on raising a decision asks for the summary; that page change is in majodali/project-orchestrator and is named at close for the node that carries it, not made here. 7. Tests cover a decision with and without a summary, the context, a call with and without a mailbox, and the repeat within ten minutes; a browser check covers the two choices. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.
-  - check: **Verification of An open decision in the node panel, with its context or a call to the assistant** (P5-N055, specified) [majodali/project-orchestrator-service]
+  - check: **Verification of An open decision in the node panel, with its context or a call to the assistant** (P5-N055, specified, blocked: T660: Criteria 1-7 met at head 3f7406c, all six checks green. Fails on mergeability only: since T619 closed, #120 and #127 merged, and #118 now conflicts with main 5f41437 in src/view/nodePanel.ts, src/view/routes.ts, template.yaml, test/viewDeployWiring.test.ts. Rework: merge origin/main again, keeping both sides of each hunk.) [majodali/project-orchestrator-service]
     P5-N051 is verified against its outcome.
 - **A highlights panel with the latest account of progress** (P5-N052, done 2026-12-03) [majodali/project-orchestrator-service]
   The view shows the most recent short account of how the project is progressing, with when it was written, so the owner does not have to ask.
