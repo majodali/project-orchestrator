@@ -2045,7 +2045,7 @@
     {
       "id": "P5-N069",
       "kind": "work",
-      "title": "The node panel reordered, what needs you first",
+      "title": "A node panel that leads with what needs you",
       "outcome": "A selected node's panel leads with its decisions and its outcome and criteria, and folds the rest: six sections in a fixed order, with room at the end for the items still to come.",
       "stage": "specified",
       "parent": "P5-N050",
