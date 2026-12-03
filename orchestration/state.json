@@ -20457,6 +20457,27 @@
       "summary": "Verify P5-N057, a node's work shown as iterations with the latest first, against its criteria and outcome: read its pull requests at head, check each criterion, and close with the verdict.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T634",
+      "node": "P4-N077",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqE2BU2xH6ZqQhssJv",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T19:50:46Z",
+      "closed": null,
+      "base": "a31bb93a00024575ffca843e240640b54df369fb",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P4-N059 (methodology-tools' Binding block at the pinned methodology version) against its outcome and criteria, reading the work read-only.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
