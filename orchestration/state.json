@@ -4377,7 +4377,7 @@
       "kind": "work",
       "title": "The version marker the browser polls",
       "outcome": "An open page learns the plan changed from a stored version marker, with no GitHub request and no Lambda invocation while the plan does not change, and a hand change in GitHub still reaches it within a stated bound.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N025",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -4390,6 +4390,25 @@
       },
       "done": null,
       "note": "Part C3 of P2-N025, and the service side of P5-N003's step X5, which waits on it and not the reverse. Criteria 6, 7 and 8 of docs/plans/p2-n025-service-state-store.md; docs/specs/p2-n025-held-state.md, \"C3 — the view off GitHub\".\n\nOne marker object per project, version/&lt;owner&gt;/&lt;repo&gt;.json carrying {version, sha, writtenAt, serviceSha, unexpected}, written by the service in the same act as a write and read by the browser in place of GET /view/version. It reaches the browser by a presigned GET URL handed to the page in its HTML at load, polled directly by src/view/appScript.ts and refreshed by one call to /view/version on a 403 (D263): no second API type, no public object, no Lambda per poll, and it serves a private project as well as a public one. S3 is strongly read-after-write consistent for overwrites, so with POLL_MS at 3,000 ms criterion 7's five seconds holds.\n\nUntil C5 it adds the safety poll (D265 ratified the term): one 60-second poll of the default branch's head, two GitHub requests each, 120 an hour however many tabs are open, so a change made in GitHub by hand still reaches an open page. C5 removes it.\n\nIt creates the bucket C4 shares, which is spending, so owner action O-N025-1 applies and the node starts on approval (D204, D243). Next after C1 and C2 (D245). Criteria 6 to 8 are measurements, met by their recorded numbers whichever way they fall (RU-019), measured as requests per hour of one open tab before and after by the method of docs/specs/p5-n003-view-target-form.md: today 1,200 polls and some 2,400 requests an hour, the cache capping the GitHub side at 1,800, against the 5,000 limit."
+    },
+    {
+      "id": "P2-N177",
+      "kind": "check",
+      "title": "Verification of The version marker the browser polls",
+      "outcome": "P2-N135 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N135",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n025-service-state-store.md",
+        "spec": "docs/specs/p2-n025-held-state.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N136",
@@ -20942,7 +20961,7 @@
       "id": "T641",
       "node": "P2-N135",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MurprwYv6GL7Y6fCYr",
@@ -20951,11 +20970,11 @@
         "out": null
       },
       "opened": "2026-12-03T20:08:12Z",
-      "closed": null,
+      "closed": "2026-12-03T20:33:24Z",
       "base": "0f64cbac54282f8dabd82ae5f77bc0ce31ee8ecc",
-      "ref": null,
-      "pr": null,
-      "summary": "Serve the plan's version marker to the browser via a presigned GET URL at page load, polled directly with a /view/version fallback on 403, plus the 60s safety poll — C3 of P2-N025.",
+      "ref": "715f4e45a18b820e9b7b0e0727a31abf770c9665",
+      "pr": "majodali/project-orchestrator-service#129",
+      "summary": "Implements C3: an S3 version marker the service writes after every commit, and a presigned URL the view polls directly, so the main poll causes no GitHub read while the plan is unchanged. A slower, independent poll of the version route catches hand-made GitHub commits. Adds the shared PlanStateBucket, scoped IAM, STATE_BUCKET_NAME. Request rates measured before/after (criteria 6-8).",
       "notes": null,
       "taken": "service"
     },
