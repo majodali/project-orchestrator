@@ -143,7 +143,7 @@ Dependencies are in the state file, not in sibling order.
   - P2-N026 [broken-down] Several projects and repositories in one instance — plan: plans/p2-n026-several-projects.md · spec: specs/p2-n026-several-projects.md
     - P2-N054 [done] The project on the endpoint path
     - P2-N055 [done] The repository on a node
-    - P2-N057 [specified] The view over several projects
+    - P2-N057 [executing] The view over several projects
     - P2-N058 [specified] The pilot on this deployment
     - P2-N059 [specified] The bare endpoint path retired
     - P2-N065 [done] Repository set through node_update, and the README's settings corrected
