@@ -349,6 +349,28 @@
       "note": "Slot G2 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md, The children as field values). Read both before planning this node; P6-N001's note holds the owner's words verbatim. Gate 2 of the owner's three, placed here by D403 (\"a child of this line\"): this node drafts the amended declaration and the owner ratifies it. RU-007 ties the promotion to the moment this project begins orchestrating C2+ work, which is this line. Changes docs/classification.md. Criteria are written at this node's own plan step. Entered by the break down step, T559."
     },
     {
+      "id": "P6-N004",
+      "kind": "work",
+      "title": "Allegro's plan state in its own repository",
+      "outcome": "majodali/allegro-plan is a project of this deployment, Allegro's session files name it and carry no model, the interim backlog rule is written here, and one real Allegro node has run the whole loop.",
+      "stage": "identified",
+      "parent": "P6-N001",
+      "repository": null,
+      "after": [
+        "P6-N002",
+        "P6-N003"
+      ],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Slot C1 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlements this node implements: where Allegro's plan state lives, who writes Allegro's backlog, and the machine.\n\nThe thin slice of this line: the whole loop across two repositories, on what is already built. Changes docs/process/how-we-work.md and Allegro's own files. It is an interior node — a node carries one repository, so its plan step cuts one child per repository rather than reaching across (the specification, Notes on the fields).\n\n`start: approve` under D204: it needs two repositories new to the project, granted at its start and recorded, per D409. The state repository is majodali/allegro-plan (D402); creating it is the owner's action. Gate 3 does not yet hold at this node, so D410 requires branch protection on majodali/allegro's default branch, requiring the owner's approving review, in force before its first execute; and the specification's section \"Before C2, C3 and C4 have built their fields\" governs the fence, the acceptance check and the merge rule until those children land. Its own close asks the owner for the three scheduled tasks and their models. Criteria are written at this node's own plan step. Entered by the break down step, T559."
+    },
+    {
       "id": "P5-N001",
       "kind": "work",
       "title": "The view and the owner's experience",
