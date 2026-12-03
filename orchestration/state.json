@@ -520,10 +520,7 @@
       "parent": "P6-N014",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T584: Criterion 7 not met: the stop lasts one check round. Once run-ended is written, activeRun answers undefined, so stoppedUnder is empty and descendants fire again unanswered, starting run 2 (criterion 11's raise clause). Criterion 10's run-ended with startedAt null is unreachable. Criterion 12's answer-budget size is not recorded. Checks pass."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -18934,7 +18931,7 @@
       "id": "T585",
       "node": "P6-N014",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mr9rBQN2hUWG9TFpZP",
@@ -18943,11 +18940,11 @@
         "out": null
       },
       "opened": "2026-12-03T11:22:57Z",
-      "closed": null,
+      "closed": "2026-12-03T11:44:14Z",
       "base": "5fdb0ce6ff4ea15375c4e8dd832bf8fe9a559875",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix run-stop persistence across check rounds, make run-ended startedAt-null case reachable, and record the answer-budget size — per T584's failed verification.",
+      "ref": "349575bc6e47c6374aa928e2407823e73fa8f1ed",
+      "pr": "majodali/project-orchestrator-service#115",
+      "summary": "Fixed T584's gaps: resolveRun keeps a reached budget's node stopped across rounds once its run-ended line stands (criterion 7), ends a further authorized-and-fired-but-unreadable run with startedAt null (criterion 10), and a new test records task_open's answer bytes for a budgeted node (criterion 12). Build, test, lint, format, browser checks and SAM validate all green on PR #115 at 349575b.",
       "notes": null,
       "taken": "service"
     }
