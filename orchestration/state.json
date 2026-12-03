@@ -5411,7 +5411,7 @@
       "id": "P2-N028",
       "kind": "work",
       "title": "View that updates itself and leads with what matters",
-      "outcome": "The view shows a plan change within a minute without a reload, and opens with what needs the owner, what is ready, what is running and what just finished; node and task pages show criteria, duration and the session.",
+      "outcome": "The view shows a plan change within a minute without a reload, the four statuses show on the nodes in place of the four lists, and the task's session shows on the node and task pages.",
       "stage": "verifying",
       "parent": "P2-N001",
       "repository": null,
