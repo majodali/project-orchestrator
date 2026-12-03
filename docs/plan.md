@@ -42,6 +42,7 @@ Gated nodes:
 - A highlights panel with the latest account of progress (P5-N052) [majodali/project-orchestrator-service] [verifying] — T638
 - A node's showcase, opened from the node panel (P5-N056) [majodali/project-orchestrator-service] [executing] — T611
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T633
+- Verification of Re-plan, prune and hand back (P4-N079) [specified] — T642
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [executing] — T641
 - The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [verifying] — T639
@@ -545,6 +546,9 @@ Note: Six milestones ratified as one sequence by the owner on 2026-11-09
     The superseded plans and specs the state file links are in docs/archive/ with a status line each, the state file names their new paths, and the word count and the 300-line bound are measured.
     after P4-N031, P4-N024 · [plan](plans/rebuild.md)
     Note: Split from P4-N024 by the owner, 2026-11-15: it carries the three criteria P4-N024 could not meet. Criteria: docs/plans/rebuild.md, child 8.
+  - check: **Verification of Re-plan, prune and hand back** (P4-N079, specified)
+    P4-N008 is verified against its outcome.
+    [plan](plans/rebuild.md)
 - **Task cost capture** (P4-N010, done 2026-11-11)
   A task's tokens by type and its model are measured and recorded when the task closes, without the session estimating them.
   [plan](plans/rebuild.md)
