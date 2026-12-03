@@ -74,7 +74,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N048 [done] A project select at the top of the view
   - P5-N049 [done] Node titles that read as the plan
   - P5-N050 [broken-down] The view redesigned for comprehension, attention, progress and reach — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
-    - P5-N063 [executing] The landing page that fits one screen — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
+    - P5-N063 [verifying] The landing page that fits one screen — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N064 [specified] Six statuses, each a colour and a glyph — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N065 [specified] A parent row that shows its children's progress — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N066 [specified] The progress and velocity strip — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md

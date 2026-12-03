@@ -1922,7 +1922,7 @@
       "kind": "work",
       "title": "The landing page that fits one screen",
       "outcome": "The landing page is three bands that do not scroll, its tree rows one line each, its tree and its panel scrolling within the page.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N050",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -1935,6 +1935,25 @@
       },
       "done": null,
       "note": "Child C1 of P5-N050, the thin slice: it touches all three bands, so the page is seen whole before the rest is built. Criteria: the seven items under C1 in docs/specs/p5-n050-view-redesign.md, The children. Read with them: The contract in the page (the bands' data attributes), Nine classes six marks (D438), The panel, and What is removed from the page in docs/plans/p5-n050-view-redesign.md.\n\nWork in majodali/project-orchestrator-service, src/view/ (treePage.ts renders bands 1 and 3, nodePanel.ts the panel, appScript.ts the filtering and selecting); the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031).\n\nThis child also refreshes the plan fixture: src/view/preview/fixtureSet.ts to a commit of majodali/project-orchestrator carrying at least one open decision and at least one parked node, so C1.6 and the parked filter exercise something, recording that commit and its row count in the pull request (the specification, How a criterion is decided).\n\nIt rewrites only the assertions its own change invalidates — the stage word, the outcome sentence, the \"N … below\" flags and the decision block in the tree — and records in that commit where the lost coverage now lives (D451, RU-014 by analogy). A given that has not merged leaves its place empty: the child never waits for it and never builds it (D439).\n\nIf the slice proves too wide for one review, C1.4 and C1.5 land in commits of their own, separate from C1.1 to C1.3 and C1.7, on the one pull request (the specification, Risks)."
+    },
+    {
+      "id": "P5-N070",
+      "kind": "check",
+      "title": "Verification of The landing page that fits one screen",
+      "outcome": "P5-N063 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N063",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n050-view-redesign.md",
+        "spec": "docs/specs/p5-n050-view-redesign.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N064",
@@ -21354,7 +21373,7 @@
       "id": "T652",
       "node": "P5-N063",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqYwiZ82vxfbym7GGq",
@@ -21363,11 +21382,11 @@
         "out": null
       },
       "opened": "2026-12-03T20:19:17Z",
-      "closed": null,
+      "closed": "2026-12-03T21:36:27Z",
       "base": "aecdad99c5a530398b8f419a2f3b012aef97f817",
-      "ref": null,
-      "pr": null,
-      "summary": "C1 of the view redesign: the landing page as three non-scrolling bands with one-line tree rows, band 1 collapsed provenance, and the plan fixture refresh.",
+      "ref": "72f6858d397441eb12743b219cfdf64d676ae88d",
+      "pr": "majodali/project-orchestrator-service#132",
+      "summary": "Landing page: three non-scrolling bands; one-line tree rows (mark, title, id, decision count only); D222 quasi-status as a visual edge. 4 new browser checks cover criteria 1,2,3,4,6,7; criterion 5 measured (~8,090 chars, max row 31). Retired/updated 4 existing checks and refreshed the plan fixture (5 open decisions, 1 parked node). Merged main (P5-N052's highlights panel) into band 2.",
       "notes": null,
       "taken": "service"
     },
