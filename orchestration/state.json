@@ -29849,9 +29849,11 @@
         "Investigate how a node's pull request merged before its verification closed, as its own node"
       ],
       "default": "Record it and carry on: the merged head is the commit verified, so the work is unaffected",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T672 at close.",
+      "chosen": "Record it and carry on: the merged head is the commit verified, so the work is unaffected",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer. The pull request was merged by the service's own App at 2026-12-03T21:54:58Z; the likely cause, not confirmed, is a close that committed and then answered an error.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "add the node for the fix; lift both; 3 to 8 as recommended; take it",
       "standing": false,
       "source": null
     },
