@@ -258,7 +258,7 @@ Read at this node's own check node, after both children.
 ## Asks
 
 Both are parked (P6-N010): they stop no step, and the node cannot
-finish until they are answered.
+finish until they are answered. Ask 1 is answered (D452); 2 is open.
 
 1. **The set of finding kinds.** The owner settled that a verify close
    carries findings "each with a kind from a set the project fixes";

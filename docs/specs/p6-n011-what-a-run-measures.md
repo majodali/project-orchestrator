@@ -23,8 +23,8 @@ move the plan's criteria.
 P6-N001's note holds the owner's words of 2026-12-03 verbatim ("3 all
 agreed. For 3a we can also add a manual estimate for user attention in
 minutes."), settling what is measured, 1 to 4; nothing here reopens
-them. **D452** and **D453**, the plan's parked asks, are open: each
-shape below takes its default, and *Asks* names what changes otherwise.
+them. **D452** is answered with its default, **D453** open: each shape
+below takes its default, and *Asks* names what changes otherwise.
 
 ## Findings in the service, read at `e7712e2`
 
@@ -269,8 +269,8 @@ plan's *The children* fixes the order and the independence (RU-018).
 
 ## Asks
 
-No new asks. D452 and D453 are open and parked, both shapes taking their
-defaults. If D452 answers a different set, child A's criterion 11 and
+No new asks. D452 is answered with its default and D453 is open, both
+shapes taking their defaults. A different set: child A's criterion 11 and
 child B's criterion 5 carry it and nothing else changes, the set being a
 setting. If D453 drops the figure, child A's criteria 5 and 6 lose the
 reverted figure and the mark, child B's criterion 4 its second limit,
