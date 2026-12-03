@@ -2205,10 +2205,7 @@
       "parent": "P5-N057",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T633: Criteria 1 and 2 not met: verify tasks are paired positionally, one per closed execute, so a re-offered needs-judgment or stale verify shifts or drops. On today's state 18 of 119 nodes (P2-N055, P5-N008, P6-N010) would show a superseded verify result. Pair each execute with the verify that judged it."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -21140,7 +21137,7 @@
       "id": "T650",
       "node": "P5-N057",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrMRwxerGsjfWVsFjM",
@@ -21149,11 +21146,11 @@
         "out": null
       },
       "opened": "2026-12-03T20:15:59Z",
-      "closed": null,
+      "closed": "2026-12-03T20:30:34Z",
       "base": "abbaf08063ad411750426451e611fbc1fc97c5b8",
-      "ref": null,
-      "pr": null,
-      "summary": "Fix check-node rework T633: pair each execute task's iteration with the verify task that actually judged it, instead of positional pairing, so a re-offered needs-judgment or stale verify doesn't shift/drop pairings.",
+      "ref": "42e7488b54d84391cfed3fa176fb232ba317c52e",
+      "pr": "majodali/project-orchestrator-service#125",
+      "summary": "Fixed T633: iterationsOf paired execute tasks with verify tasks positionally, letting a needs-judgment re-ask or stale timeout consume a round's slot. Added roundVerifies, grouping verify tasks per round by their concluding (closed/blocked) task. Regression test added; build, test, lint, format, browser checks all pass on PR #125.",
       "notes": null,
       "taken": "service"
     },
