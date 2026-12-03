@@ -67,9 +67,11 @@ the setting session treats as a signal and reads only through
 `watch_list`, never the comment's text.
 
 **You stop and ask:** each question in `asks` carries a default —
-what you will do if nobody answers — and an answer outside the
-options is expected and is recorded verbatim, as `ownerInstruction`,
-not picked from the options as written. An ask may carry `parked:
+what you will do if nobody answers. `decision_open` carries a summary
+of at most 200 characters, a plain sentence of what is asked, readable
+without the node's note. An answer outside the options is expected
+and is recorded verbatim, as `ownerInstruction`, not picked from the
+options as written. An ask may carry `parked:
 true` only on a `closed` close, never on `needs-judgment` or
 `blocked` (those already gate the node) and never on a node already
 `done`: park a question that the owner should answer but that should

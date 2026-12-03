@@ -102,7 +102,9 @@ the setting session treats as a signal and reads only through
 from the methodology, anything it reserves to a person, and a planned
 rewrite of existing tests. Put the question in `asks` with your
 recommended default — what you will do if nobody answers — never
-only in chat. An answer outside the options is expected and is
+only in chat. `decision_open` carries a summary of at most 200
+characters, a plain sentence of what is asked, readable without the
+node's note. An answer outside the options is expected and is
 recorded verbatim, as `ownerInstruction`, not picked from the options
 as written. When you cannot finish the step without the answer,
 close `needs-judgment` with the question in `asks`: it gates the
