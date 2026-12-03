@@ -3055,7 +3055,7 @@
       "kind": "work",
       "title": "methodology-tools' Binding block at the pinned methodology version",
       "outcome": "methodology-tools' CLAUDE.md Binding block names methodology v1.6.0, the version its docs/classification.md pins, in one pull request the owner merges, and `mtool audit form` over that change reports no violation.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P4-N027",
       "repository": null,
       "after": [],
@@ -3068,6 +3068,25 @@
       },
       "done": null,
       "note": "Raised by the reviewer of P4-N045 (T204) as D116, after D112 left the finding for a separate node. Child 6 of P4-N027, the pilot enlistment of methodology-tools (docs/plans/pilot-enlistment-methodology-tools.md); its merge follows that plan's O4.\n\nReleased to start by itself at the owner's instruction, 2026-12-03 (\"Apply D204 to any nodes that are ready and safe to start.\"). It needs no repository or grant new to the project, no credential or setting only the owner holds, and no spending. Write access to majodali/methodology-tools is D065's grant for P4-N027 (RU-016); the repository is not new to the project.\n\nThis node's plan needs no file (D137, standing): the criteria below are its plan. Planned by T620, 2026-12-03.\n\nMeasured, over methodology-tools at 3a6c276 and majodali/methodology at 4c7b1dd: `mtool audit form` reports exactly one violation, \"Article 4 (declaration accuracy); K-002 - Binding block says v1.5.0 but the Classification pins 1.6.0 [CLAUDE.md]\". Changing that one string to v1.6.0 and re-running the audit gives \"no findings\"; `mtool links check` is clean before and after (14 markdown files, 20 relative links). majodali/methodology's latest release is v1.6.0 (docs/releases.md), so the pin is current and no Article 8 version-lag warning is expected. The fix is one line of text.\n\nWhat this step establishes, the question the note left open: the Binding block is not a cache, and no procedure other than the migration PR refreshes it. The methodology marks one block of the Agent bootstrap as a cache, W-008's reporting block (\"do not edit here\"; \"amend it upstream, never here\"), and mtool checks that one for drift against the rule's own copy (`checkBootstrapCache`, `corpusW008Block`, methodology-tools src/audit.ts). The Binding block is a pointer the project writes (K-002, methodology docs/rules/knowledge.md), templated once from the corpus skeleton (skeletons/CLAUDE.md, `v<VERSION>`) and checked for accuracy against docs/classification.md by `checkBindingConsistency` in the same file. The one procedure that touches it is the migration PR (methodology docs/release-process.md, \"Adopted: per project, at its own pace\"), which moves the pin and adopts each changed rule: methodology-tools' migration to 1.6.0 (docs/classification.md, 2026-10-28) carried v1.6.0's one duty, the W-008 block, and left the Binding block's version string behind. `mtool classify` is no route - it never overwrites an existing CLAUDE.md (\"exists - classify never overwrites\", src/classify.ts). So the work is a correction of the project's own text, by hand.\n\nCriteria.\n1. methodology-tools' CLAUDE.md Binding block reads \"This project follows majodali/methodology v1.6.0 as declared in docs/classification.md\". Nothing else in that block, and no other line of the file, changes.\n2. No other file in methodology-tools changes: no hook, no .claude/settings.json, no .mcp.json, no write to its state file or journal (RU-017; adoption of the loop there is P2-N006).\n3. `mtool audit form --repo <methodology-tools> --corpus <majodali/methodology checkout>` over the change reports zero violations and no finding naming the Binding block. The command, the two commits it ran over, and its full output including the version-lag line are recorded in the pull request, whichever way they fall (RU-019).\n4. `mtool links check` over methodology-tools reports no dangling link.\n5. The change is one pull request in majodali/methodology-tools, opened by the execute task and never merged by it; the owner merges it (P4-N027's plan, O4; RU-009).\n6. The execute task closes with no pull request in this repository and names methodology-tools' pull request in its summary - the pattern P4-N045 and P4-N047 followed. No file in this repository changes.\n7. The close records how the session reached methodology-tools with write access, whichever way it fell. If push access cannot be had, the task closes `blocked` and delivers the change in RU-015's form in this repository instead - final normative text, the current upstream text quoted verbatim beside it, and a provenance line naming the version, the commit and the date - for the owner to carry.\n8. The verification runs criterion 3's command itself over the pull request's head: the merge is the owner's and comes after (RU-003, a node completes at the artifact)."
+    },
+    {
+      "id": "P4-N077",
+      "kind": "check",
+      "title": "Verification of methodology-tools' Binding block at the pinned methodology version",
+      "outcome": "P4-N059 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P4-N059",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": "docs/specs/p4-n059-binding-block-pin.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P4-N031",
@@ -20321,7 +20340,7 @@
       "id": "T630",
       "node": "P4-N059",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "cse_015Vm2MrFQJ7i6C2yt4XALur",
@@ -20330,11 +20349,11 @@
         "out": null
       },
       "opened": "2026-12-03T19:44:52Z",
-      "closed": null,
+      "closed": "2026-12-03T19:48:18Z",
       "base": "20dc88b2b4a67224a495fd1da1f63fc16dce4947",
       "ref": null,
       "pr": null,
-      "summary": "Fix the one-token version pin in methodology-tools' CLAUDE.md Binding block (v1.5.0 -> v1.6.0) per the spec, open a PR there, verify with mtool audit form and links check.",
+      "summary": "Fixed CLAUDE.md line 5 in methodology-tools (v1.5.0 -> v1.6.0) via add_repo push access (D065/RU-016). Audit before: 1 violation (K-002); after: no findings, exit 0, tagged corpus. Links check clean both times. Opened majodali/methodology-tools#26 with full record; not merged.",
       "notes": null,
       "taken": "service"
     },
