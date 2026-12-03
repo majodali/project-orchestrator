@@ -22,6 +22,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- Methodology-tools' own sessions on the task loop (P2-N006) [specified]
 - The version marker the browser polls (P2-N135) [majodali/project-orchestrator-service] [verifying]
 - The bare endpoint path retired (P2-N059) [majodali/project-orchestrator-service] [verifying]
 - View that updates itself and leads with what matters (P2-N028) [verifying]
@@ -36,7 +37,6 @@ Gated nodes:
 - An open decision in the node panel, with its context or a call to the assistant (P5-N051) [majodali/project-orchestrator-service] [verifying] — T663
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
-- Methodology-tools' own sessions on the task loop (P2-N006) [planned] — T666
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 - A busy hour that stays inside GitHub's limit (P2-N179) [majodali/project-orchestrator-service] [executing] — T664
@@ -685,9 +685,9 @@ Documents: [plan](plans/orchestration-service.md).
     At V30 the owner decided that the web view does not replace docs/plan.md yet.
     after P2-N021 · [plan](archive/plans/p2-n023-web-view-ux-refinement.md)
     Note: Iterations 1 to 3 accepted 2026-11-03; the owner ended the loop on 2026-11-07, and the rebuild's milestone 2 superseded the view (owner, 2026-11-10)
-- **Methodology-tools' own sessions on the task loop** (P2-N006, planned)
+- **Methodology-tools' own sessions on the task loop** (P2-N006, specified)
   Sessions started in methodology-tools run the task loop with both hooks installed, its own instructions name its state file as the progress truth, and one node of its plan has gone from identified to done through the loop.
-  after P4-N027 · [plan](plans/p2-n006-pilot-adoption.md)
+  after P4-N027 · [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
   Note: Re-planned by T131 (P4-N022). The migration onto the service is delivered by the rebuild, and the enlistment and import by P4-N027. What remains is the adoption that P4-N027 leaves to a separate node (RU-017). It writes to majodali/methodology-tools, which needs a new grant (D065 covers P4-N027 only), so it starts on approval.
 - **The service's state store, a bounded journal and a deploy write test** (P2-N025, broken-down)
   The service answers and writes from state it holds, mirrors every change to GitHub with retries and reports divergence, keeps the journal bounded, serves the view without a GitHub read, and proves a write in the deploy check.

@@ -227,7 +227,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Re-plan, prune and hand back** (P4-N008) — When: not dated. Status: verifying, in flight. Pointer: [plan](plans/rebuild.md).
 - [ ] **Pin migrated to the release that retires the Backlog-as-truth deviation** (P4-N042) — When: not dated. Status: identified, blocked. Pointer: `orchestration/state.json`.
 - [ ] **Orchestration service** (P2-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/orchestration-service.md).
-- [ ] **Methodology-tools' own sessions on the task loop** (P2-N006) — When: not dated. Status: planned, in flight. Pointer: [plan](plans/p2-n006-pilot-adoption.md).
+- [ ] **Methodology-tools' own sessions on the task loop** (P2-N006) — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md).
 - [ ] **The service's state store, a bounded journal and a deploy write test** (P2-N025) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
 - [ ] **A write check in the deploy** (P2-N134) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
 - [ ] **The version marker the browser polls** (P2-N135) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, ready, starts automatically. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
