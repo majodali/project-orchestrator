@@ -1,0 +1,4 @@
+{
+  "node": "P2-N182",
+  "note": "P2-N180 widens the drift check to majodali/methodology-tools, which does not carry the vendored copy yet; P2-N182 (C2) lands it. Remove this exception when P2-N182 closes."
+}

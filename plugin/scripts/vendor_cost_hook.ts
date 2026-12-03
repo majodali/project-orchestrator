@@ -1,32 +1,34 @@
 #!/usr/bin/env node
 /**
- * Vendors the cost hook outward to a second repository (RU-012: how
- * two repositories share one unit of code, absent a package
- * registry — one canonical copy, vendored outward by a generator
- * with a `--check` drift mode; the consumer never edits its copy).
+ * Vendors this repository's shared units outward to a consumer
+ * repository (RU-012: how two repositories share one unit of code,
+ * absent a package registry — one canonical copy, vendored outward
+ * by a generator with a `--check` drift mode; the consumer never
+ * edits its copy).
  *
- * This repository owns the hook's specification and its two files:
- * `plugin/scripts/task_cost_hook.ts` and
- * `plugin/scripts/lib/task-cost.ts`. A work repository enlisted for
- * delegated sessions (docs/process/how-we-work.md, Enlisting a
- * repository) carries a copy of both at the same relative paths
- * (docs/specs/orchestrator-session.md, S7).
+ * `./lib/vendor-cost-hook.ts`'s `VENDORED_FILES` names each known
+ * consumer's file list, at the same relative paths in both
+ * repositories (docs/specs/orchestrator-session.md, S7;
+ * docs/specs/p2-n006-pilot-adoption.md, C1, for the second consumer).
  *
  * Unlike `sync_agents.ts`, which only ever mirrors within one
  * repository's own convention (`.claude/agents/` -> `plugin/agents/`)
  * and so may safely default its destination to the current working
  * directory, this generator never guesses a destination for a second
- * repository: the target root is a required argument.
+ * repository: the target root is a required argument, alongside
+ * which consumer it is.
  *
  * `--check` is this repository's own pull-request check (P2-N158): it
- * runs against a read-only checkout of the consumer repository and
+ * runs against a read-only checkout of a consumer repository and
  * fails when the two differ, naming the files, UNLESS this
  * repository's `plugin/scripts/vendor-drift-exception.json` names the
  * node, in this project's own plan, that will carry the refresh
  * (./lib/vendor-cost-hook.ts has the rule in full). `--check` never
  * writes anything, in either repository.
  *
- * Usage: vendor_cost_hook.ts [--check] <target-root>
+ * Usage: vendor_cost_hook.ts [--check] <consumer-repository> <target-root>
+ *   consumer-repository: a key of VENDORED_FILES, e.g.
+ *     majodali/project-orchestrator-service.
  *   --check: exit 1 if the target's copy is out of sync and not
  *            covered by an exception (for an audit against a
  *            read-only checkout of the other repository), changing
@@ -40,22 +42,32 @@ import {
   driftNames,
   expectedFiles,
   readDriftException,
+  VENDORED_FILES,
 } from "./lib/vendor-cost-hook.ts";
 import { preflightNodeOrExit } from "./lib/node-preflight.ts";
 
 preflightNodeOrExit("vendor_cost_hook");
 
-const REPOSITORY = "majodali/project-orchestrator";
+const SOURCE_REPOSITORY = "majodali/project-orchestrator";
 
 function main(): number {
   const args = process.argv.slice(2);
   const check = args.includes("--check");
   const positionals = args.filter((a) => a !== "--check");
-  const targetArg = positionals[0];
+  const [consumerArg, targetArg] = positionals;
 
-  if (!targetArg) {
+  if (!consumerArg || !targetArg) {
     console.log(
-      "vendor_cost_hook: usage: vendor_cost_hook.ts [--check] <target-root>",
+      "vendor_cost_hook: usage: vendor_cost_hook.ts [--check]" +
+        " <consumer-repository> <target-root>",
+    );
+    return 1;
+  }
+
+  const files = VENDORED_FILES[consumerArg];
+  if (!files) {
+    console.log(
+      `vendor_cost_hook: unknown consumer repository ${consumerArg}; known: ${Object.keys(VENDORED_FILES).join(", ")}`,
     );
     return 1;
   }
@@ -63,8 +75,8 @@ function main(): number {
   const sourceRoot = path.resolve(import.meta.dirname, "..", "..");
   const targetRoot = path.resolve(targetArg);
 
-  const expected = expectedFiles(sourceRoot, REPOSITORY);
-  const current = currentFiles(targetRoot);
+  const expected = expectedFiles(sourceRoot, SOURCE_REPOSITORY, files);
+  const current = currentFiles(targetRoot, files);
   const drift = driftNames(expected, current);
 
   if (drift.length === 0) {
