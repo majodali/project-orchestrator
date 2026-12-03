@@ -33,6 +33,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [specified]
+- The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
@@ -46,7 +47,6 @@ Gated nodes:
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T633
 - Verification of Pilot enlistment of methodology-tools (P4-N078) [specified] — T637
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
-- Verification of The service's reading of a preview through preview_read (P2-N174) [majodali/project-orchestrator-service] [specified] — T636
 
 ## In progress, children carry the work
 
@@ -70,7 +70,6 @@ Gated nodes:
 - Several projects and repositories in one instance (P2-N026) [broken-down]
 - View that updates itself and leads with what matters (P2-N028) [verifying]
 - What a reviewer needs from the preview, answered by the service (P2-N116) [broken-down]
-- The service's reading of a preview through preview_read (P2-N127) [majodali/project-orchestrator-service] [verifying]
 - A write that commits never answers an error (P2-N171) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
@@ -99,6 +98,7 @@ Gated nodes:
 - Verification of An open decision in the node panel, with its context or a call to the assistant (P5-N055) [majodali/project-orchestrator-service] [specified] — T605: All seven criteria are met on content (verified at d9dd7b9; build, tests, lint, format and ten browser checks pass). The close is refused: since task_open, #117 (P5-N048) merged and #118 now conflicts with main. Rework: merge origin/main into t594-p5-n051-decision-context, resolving the route-key regex in test/viewDeployWiring.test.ts, keeping the discuss route.
 - Verification of A highlights panel with the latest account of progress (P5-N053) [majodali/project-orchestrator-service] [specified] — T635: Failed. PR majodali/project-orchestrator-service#120 (head ca5d503) no longer merges: conflicts in src/model/schema.ts, src/stateTools.ts, src/view/html.ts against main e7712e2 (#119, #117 landed after its base); rebase needed. Criterion 2's "by which kind of session" unmet: the panel shows the raw session identifier, no kind. Criteria 1, 3-6 met; all checks pass.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
+- Verification of The service's reading of a preview through preview_read (P2-N174) [majodali/project-orchestrator-service] [specified] — T636: Criteria 5, 8, 12 not met. C5: no test for the refusal "the verified node has no pull request" (stateTools.ts:994); 8 of 9 cases covered. C8: no test asserts a claim reading within ANSWER_BUDGETS.claimReading — nothing in test/ names it. C12: no record; the preview's fixture carries no check node, so no verify task can be open there.
 
 ## The plan
 
@@ -901,7 +901,7 @@ Documents: [plan](plans/orchestration-service.md).
     The service reads a pull request's preview for a reviewer — /health, the commit it serves against the pull request's expected commit, and one named call — through preview_read and inside each verify claim's preview entry.
     [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md)
     Note: C1 of P2-N116, added by its break down step, T432. Criteria 1 to 13 of docs/specs/p2-n116-preview-read-by-service.md: the configuration pair on a PREVIEW_DEPLOYS item, the token read at run time (D298), a reading's fields, preview_read and its refusals, the named call (D297), the reading nested in each verify claim's preview entry carrying an endpoint, and the end-to-end record. Starts on the owner's approval (D204): O-n116-1 extends the PREVIEW_DEPLOYS repository variable, which only the owner sets, and the secret's name must fall under what criterion 2's statement covers (F4 of the specification). Released to start by itself at the owner's instruction, 2026-12-03 ("Apply D204 to any nodes that are ready and safe to start."). It needs no repository or grant new to the project, no credential or setting only the owner holds, and no spending.
-    - check: **Verification of The service's reading of a preview through preview_read** (P2-N174, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The service's reading of a preview through preview_read** (P2-N174, specified, blocked: T636: Criteria 5, 8, 12 not met. C5: no test for the refusal "the verified node has no pull request" (stateTools.ts:994); 8 of 9 cases covered. C8: no test asserts a claim reading within ANSWER_BUDGETS.claimReading — nothing in test/ names it. C12: no record; the preview's fixture carries no check node, so no verify task can be open there.) [majodali/project-orchestrator-service]
       P2-N127 is verified against its outcome.
       [plan](plans/p2-n116-preview-read-by-service.md), [spec](specs/p2-n116-preview-read-by-service.md)
   - **The reviewer's page and the process pages on a reading** (P2-N128, specified)

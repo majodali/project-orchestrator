@@ -6522,7 +6522,10 @@
       "parent": "P2-N127",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T636: Criteria 5, 8, 12 not met. C5: no test for the refusal \"the verified node has no pull request\" (stateTools.ts:994); 8 of 9 cases covered. C8: no test asserts a claim reading within ANSWER_BUDGETS.claimReading — nothing in test/ names it. C12: no record; the preview's fixture carries no check node, so no verify task can be open there."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -20545,7 +20548,7 @@
       "id": "T636",
       "node": "P2-N174",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtRbGh212gUU6qCLXL",
@@ -20554,11 +20557,11 @@
         "out": null
       },
       "opened": "2026-12-03T19:52:44Z",
-      "closed": null,
+      "closed": "2026-12-03T20:00:08Z",
       "base": "aee8aaa0ec1869f2e9ef82ba80c2d70a1ca4bab4",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N127, the service's reading of a preview through preview_read, against its criteria and outcome.",
+      "summary": "Criteria 5, 8, 12 not met. C5: no test for the refusal \"the verified node has no pull request\" (stateTools.ts:994); 8 of 9 cases covered. C8: no test asserts a claim reading within ANSWER_BUDGETS.claimReading — nothing in test/ names it. C12: no record; the preview's fixture carries no check node, so no verify task can be open there.",
       "notes": null,
       "taken": "service"
     },
