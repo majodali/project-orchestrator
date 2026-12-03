@@ -4693,7 +4693,7 @@
       "kind": "work",
       "title": "The bare endpoint path retired",
       "outcome": "No enlisted repository names the bare endpoint any more, the route that served the first project without a project segment is gone, and the smoke test calls a project path.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N026",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -4708,6 +4708,25 @@
       },
       "done": null,
       "note": "Child 6 of P2-N026. Criteria: docs/specs/p2-n026-several-projects.md, \"The children\", child 6, and this note. It closes the compatibility the first child kept: criterion 5 there has /mcp with no project segment serve the list's first project, and this child removes it. A separate node because the service change must wait on this repository's .mcp.json being merged first, which is the plan's own rule on a second commit. Writes to majodali/project-orchestrator-service (standing scope, RU-016), with an accompanying pull request in majodali/project-orchestrator, so it starts on approval. After P2-N058, so that no enlisted repository is left on the bare path.\n\nCriteria. (1) This repository's .mcp.json names /mcp/majodali/project-orchestrator, merged before the service change. (2) The /mcp route with no project segment is gone, and a call to it is refused naming that a project path is required. (3) scripts/smoke-test.sh calls a project path and its four checks pass against the deployed commit; it posts to ${BASE_URL}/mcp today (the specification's finding F9). (4) No enlisted .mcp.json names the bare path, and docs/mcp-enlistment.template.json carries a project path. (5) The owner merges the pull request and that merge deploys.\n\nThis child closes the plan's risk \"a session reaching the wrong project\": until it is done, a repository whose .mcp.json still names the bare path reads and writes the first project's plan, bounded by service_identity answering the resolved project and by the enlistment step checking it.\n\nThe specification's C-a, C-b and C-c bind this child as well as its own list."
+    },
+    {
+      "id": "P2-N178",
+      "kind": "check",
+      "title": "Verification of The bare endpoint path retired",
+      "outcome": "P2-N059 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N059",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N065",
@@ -21072,7 +21091,7 @@
       "id": "T646",
       "node": "P2-N059",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqtDLfH4PAKPPCbCJh",
@@ -21081,11 +21100,11 @@
         "out": null
       },
       "opened": "2026-12-03T20:12:56Z",
-      "closed": null,
+      "closed": "2026-12-03T20:34:58Z",
       "base": "a0dc3ea0d8589e8428a3e652735249452ffe70ed",
-      "ref": null,
-      "pr": null,
-      "summary": "Retire the bare /mcp endpoint path: remove the no-project-segment route, update smoke-test.sh and the enlistment template to a project path, and fix project-orchestrator's own .mcp.json.",
+      "ref": "3976b6f8717335c1166be2e48cf6e5a9d3e3c771",
+      "pr": "majodali/project-orchestrator-service#128",
+      "summary": "Removed the bare /mcp route (now 401/404, never serving a project); moved scripts/smoke-test.sh, the enlistment template, runbook, README and template.yaml to the project path; fixed project-orchestrator's .mcp.json in a companion PR. build/lint/format/943 tests pass; manually verified against npm run dev.",
       "notes": null,
       "taken": "service"
     },
@@ -28500,6 +28519,36 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T639 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D467",
+      "node": "P2-N059",
+      "question": "P2-N054 through P2-N058 (the other several-projects children) never got docs/backlog.md entries in project-orchestrator-service, though each shipped real work there (found while closing P2-N059, the first of the six to add one). Add a node to backfill those five entries?",
+      "options": [
+        "Add a node to backfill the five missing Backlog entries.",
+        "Leave it: the Backlog's own header only asks for entries going forward."
+      ],
+      "default": "Add a node to backfill the five missing Backlog entries.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T646 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D468",
+      "node": "P2-N059",
+      "question": "PR #128's \"Browser checks\" job hit a stuck runner on this commit (stalled 10+ minutes on \"Install Playwright Chromium\", a step a concurrent commit's identical job cleared in under a minute) and separately, on an earlier commit, failed once on treeSkeletonCheck.ts's reload/fold-state assertion — neither related to this diff (no view or workflow files touched). How should the reviewer treat it?",
+      "options": [
+        "Re-run the job once before verifying; treat a repeat of either as a pre-existing flake to track separately, not a block on this node.",
+        "Investigate treeSkeletonCheck.ts's flakiness as its own node before verifying this one."
+      ],
+      "default": "Re-run the job once before verifying; treat a repeat of either as a pre-existing flake to track separately, not a block on this node.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T646 at close.",
       "standing": false,
       "source": null
     }
