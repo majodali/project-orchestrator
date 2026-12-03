@@ -24816,6 +24816,25 @@
       "rationale": "Asked by T564 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D423",
+      "node": "P5-N005",
+      "question": "May the attached assistant close low-risk decisions with their defaults without asking the owner first, as a trial?",
+      "options": [
+        "The attached assistant closes a decision without asking when all of these hold: its recommendation is the decision's default; a later decision or merge can undo it; and it is none of a new term, a new rule or deviation, a changed test condition, a new dependency, repository, grant, credential or setting, spending, or an action only the owner can take. It closes a repeat of a question the owner already answered with that answer. It lists every such closure in its next report. It stops and asks after twenty closures or the first one the owner reverses.",
+        "No: every decision is brought to the owner, as before"
+      ],
+      "default": "No: every decision is brought to the owner, as before",
+      "chosen": null,
+      "decided": null,
+      "rationale": "The owner asked on 2026-12-03 when the assistant could run with defaults on low-risk decisions; of the 80 decisions closed since D340, 35 went with the default. The assistant proposed this wording and the owner agreed. A closed decision can be replaced (P2-N129), so undoing one is cheap.",
+      "answeredBy": null,
+      "ownerWords": null,
+      "standing": false,
+      "source": null,
+      "replaces": null,
+      "replacedBy": null
     }
   ],
   "highWater": {
