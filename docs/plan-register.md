@@ -70,7 +70,7 @@ Dependencies are in the state file, not in sibling order.
       - P5-N044 [done] The triager that sorts the general events — plan: plans/p5-n033-watches-and-triager.md · spec: specs/p5-n033-watches-and-triager.md
       - P5-N047 [specified] The triager's first 24 hours measured
   - P5-N048 [done] A project select at the top of the view
-  - P5-N049 [verifying] Node titles that read as the plan
+  - P5-N049 [done] Node titles that read as the plan
   - P5-N050 [planned] The view redesigned for comprehension, attention, progress and reach — plan: plans/p5-n050-view-redesign.md
   - P5-N051 [verifying] An open decision in the node panel, with its context or a call to the assistant
   - P5-N052 [verifying] A highlights panel with the latest account of progress
