@@ -213,3 +213,26 @@ T393, ratified as **D307**, 2026-12-01, all four.
 | <a id="def-matchfiredfor"></a>`matchFiredFor` | The service function answering the latest fire within the window for a caller. | [the specification of P2-N113](specs/p2-n113-fired-session-node.md), Terms introduced; D307 |
 | <a id="def-answeredfires"></a>`answeredFires` | The service function answering a journal's answered fires. | [the specification of P2-N113](specs/p2-n113-fired-session-node.md), Terms introduced; D307 |
 | <a id="def-pairbare"></a>`pairBare` | The service function answering a candidate's fires with the answered ones dropped. | [the specification of P2-N113](specs/p2-n113-fired-session-node.md), Terms introduced; D307 |
+
+## Ratified 2026-12-02/03, the adoption by Allegro
+
+Introduced by [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md),
+T553 on node P6-N001. The owner ratified all ten in the attached
+assistant session on 2026-12-02 and 2026-12-03 ("Ratified"; "both
+terms ratified"; the five of Allegro's own on 2026-12-02); the record
+of their words is P6-N001's note. The last four are Allegro's terms,
+quoted in this plan, for which the orchestrator builds no mechanism
+of its own.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-merge-rule"></a>merge rule | The node field of two values saying how its pull requests reach the default branch: on green, the service merging when the verification passes, or owner approves, the pass leaving the node for the owner's accept. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C4; the owner, 2026-12-02 |
+| <a id="def-state-repository"></a>state repository | A repository that holds only one project's orchestrator state, journal and renderings, while every work node of that project carries the repository its work is done in. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C1; the owner, 2026-12-02 |
+| <a id="def-acceptance-check"></a>acceptance check | What proves a node done: paths plus the command that runs them, written before the work and outside the node's fence, which the reviewer runs and reports. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C3; the owner, 2026-12-03 |
+| <a id="def-fence"></a>fence | The one list of paths a node's task may touch, exclusion patterns allowed, everything unlisted forbidden, checked against the pull request's changed files at the execute close. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C2; the owner, 2026-12-03 |
+| <a id="def-parked-decision"></a>parked decision | A decision of the owner's that stops no step and blocks only the node's merge, opened by a task that meets a question which is the owner's and carries on with the rest. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C6; the owner, 2026-12-03 |
+| <a id="def-run"></a>run | The work done under one budgeted node, from its first fire to its end report. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C6; the owner, 2026-12-03 |
+| <a id="def-lane"></a>lane | Allegro's term: a set of paths a stream of tasks owns, which that project constructs from the fence and its own checks. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C2; the owner, 2026-12-02 |
+| <a id="def-oracle"></a>oracle | Allegro's term for what this project calls an [acceptance check](#def-acceptance-check). | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C3; the owner, 2026-12-02 |
+| <a id="def-baseline"></a>baseline | Allegro's term: a committed count that may only fall, lowered in a commit of its own; a ratchet command that measures one is an acceptance check. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), What the settlements did not cover; the owner, 2026-12-02 |
+| <a id="def-mend"></a>mend | Allegro's term: a change that answers a reviewer's finding, which here is a rework task, read by another reviewer than the one whose finding it answers. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C5; the owner, 2026-12-02 |
