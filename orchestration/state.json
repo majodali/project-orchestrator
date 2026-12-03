@@ -1667,8 +1667,8 @@
       "id": "P5-N050",
       "kind": "work",
       "title": "The view redesigned for comprehension, attention, progress and reach",
-      "outcome": "The owner reads the view at a glance: what the plan is, what needs them, how far and how fast the project is moving, and any detail in a few steps.",
-      "stage": "identified",
+      "outcome": "The view's landing page fills one screen: one-line node rows with status in colour, each parent showing its children's progress, the project's progress and velocity, the owner's queue, and any node reached in two actions.",
+      "stage": "planned",
       "parent": "P5-N001",
       "repository": null,
       "after": [],
@@ -1676,7 +1676,7 @@
       "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p5-n050-view-redesign.md",
         "spec": null
       },
       "done": null,
@@ -19296,7 +19296,7 @@
       "id": "T593",
       "node": "P5-N050",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqNTRxMtEfT5qFX46T",
@@ -19305,11 +19305,11 @@
         "out": null
       },
       "opened": "2026-12-03T17:27:58Z",
-      "closed": null,
+      "closed": "2026-12-03T17:43:13Z",
       "base": "ff59ba489fa14d2e4b7224849537b5c1b15e5377",
       "ref": null,
-      "pr": null,
-      "summary": "Plan the view's redesign against the owner's four outcomes: comprehension, attention, progress and velocity, and reach to detail. Measure the present view, settle the first screen, status by colour, progress, navigation and the node panel, and gate the design on the owner's approval.",
+      "pr": "majodali/project-orchestrator#175",
+      "summary": "docs/plans/p5-n050-view-redesign.md measures the present view at 1600x1000 and 1280x800 over the real plan (9.77 screens, 22 of 217 rows on the first screen, no velocity figure, no search), proposes a three-band layout that fits one screen, shows it in three pictures, names seven children and states 20 criteria each decided by a browser check or a count.",
       "notes": null,
       "taken": "service"
     },
@@ -26062,6 +26062,54 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D437",
+      "node": "P5-N050",
+      "question": "Approve the view's proposed layout, shown in the three pictures in docs/plans/p5-n050/ (landing.png, selected.png, search.png) and specified in docs/plans/p5-n050-view-redesign.md: a project bar of one row, a progress strip with per-line bars and velocity, and a work area of one-line node rows beside the node panel, on a page that does not itself scroll. No child is entered until this is answered.",
+      "options": [
+        "approve as shown",
+        "approve, but keep the outcome sentence on every node row",
+        "approve the tree and the panel, and drop the progress strip from the first screen",
+        "redesign on points I will name"
+      ],
+      "default": "approve as shown",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T593 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D438",
+      "node": "P5-N050",
+      "question": "The view's NodeClass has nine classes; the design carries six marks in the gutter, each a colour and a glyph. Which set does the tree show?",
+      "options": [
+        "six as shown: in progress is read from the children's bar, paused above shows as waiting, parked sits behind a filter",
+        "keep all nine, as nine marks",
+        "six plus parked as a seventh"
+      ],
+      "default": "six as shown: in progress is read from the children's bar, paused above shows as waiting, parked sits behind a filter",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T593 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D439",
+      "node": "P5-N050",
+      "question": "Do this node's children wait for P5-N048 (the project select), P5-N051 (the decision in the node panel) and P5-N052 (the highlights panel) to merge first? The layout places all three, and none of them needs this node.",
+      "options": [
+        "no: each is independent, and the redesign takes whatever has merged",
+        "yes: the redesign starts only after all three merge"
+      ],
+      "default": "no: each is independent, and the redesign takes whatever has merged",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T593 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "highWater": {
