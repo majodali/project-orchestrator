@@ -5652,10 +5652,7 @@
       "parent": "P2-N001",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "gated",
-        "reason": "T668: Scope changed during T668: the node's title, outcome, parent, repository, dependencies or documents differ from its base commit. Given status closed: Amended P2-N028's outcome via node_update to D455's three clauses. Amended docs/plans/view-that-leads-and-updates.md (D456) to what stands: the four lists superseded by per-node statuses (P5-N019), P2-N039 to P2-N042 removed and accounted for. Built nothing."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
