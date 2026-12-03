@@ -27503,9 +27503,11 @@
         "Rename it now to a title the owner gives"
       ],
       "default": "Leave it: P3-N012 is identified, so its own plan step delivers its title under the new rule the planner's page now carries",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T622 at close.",
+      "chosen": "Leave it: P3-N012 is identified, so its own plan step delivers its title under the new rule the planner's page now carries",
+      "decided": "2026-12-03",
+      "rationale": "Closed by the attached assistant under D423 (standing), closure 11 of the trial of twenty. Its recommendation is the default. The node is not yet planned, and its own plan step writes its title under the new rule. A later decision or merge can undo it; it adds no term, rule, dependency or setting and changes no test condition.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
