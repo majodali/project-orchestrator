@@ -2229,10 +2229,7 @@
       "parent": "P5-N051",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T679: Criteria 1-7 met at head 1737cc5: build, 1011 tests, lint, format and the ten decisionContextCheck browser checks pass locally; all six CI checks green. Fails on mergeability only, third round: main f7fe2da (#132, #133) conflicts in src/view/treePage.ts, test/viewActions.test.ts, test/viewPages.test.ts. Rework: merge main, take main's dcount badge and its three count assertions, keep P5-N051 elsewhere."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -22332,7 +22329,7 @@
       "id": "T686",
       "node": "P5-N051",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuaCjSuQtJMqWx2hmJ",
@@ -22341,11 +22338,11 @@
         "out": null
       },
       "opened": "2026-12-03T22:10:42Z",
-      "closed": null,
+      "closed": "2026-12-03T23:07:44Z",
       "base": "2606eb448122ddc4cf93dcc62b0bbcd000bba809",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework P5-N051: resolve PR #118 merge conflicts with main (treePage.ts, viewActions.test.ts, viewPages.test.ts) per T679's rework note.",
+      "ref": "5d8ad106e7363955f37e34ad852761e18902929c",
+      "pr": "majodali/project-orchestrator-service#118",
+      "summary": "Rework: resolved PR #118's mergeability, two rounds as main kept advancing. Round 1: main's P5-N063 row simplification wins in treePage.ts (dcount badge), matching test assertions. Round 2 (new conflict from main's P2-N025/P5-N066 landings): kept both ProjectOverride test fields in routes.ts. Build, 1059 tests, lint, format and all 6 CI checks green; PR clean/mergeable.",
       "notes": null,
       "taken": "service"
     },
