@@ -14,6 +14,7 @@ Open decisions:
 - D428 on The fence on a node (P6-N005) [majodali/project-orchestrator-service]: How does an approved widening reach a session a schedule fired, which never holds the owner's words? Approval is needed for exactly one write, adding a root fence, and the specification's default lets that write cite a closed decision as approvedBy, beside ownerInstruction. Default: approvedBy, a closed decision's identifier, beside ownerInstruction
 - D429 on The fence on a node (P6-N005) [majodali/project-orchestrator-service]: Approve this project's first root fence, which child B adds and cites as approvedBy: name orchestrator-repo, patterns docs/, .claude/, plugin/, test/, package.json, package-lock.json, README.md, CLAUDE.md, !docs/plan.md, !docs/plan-register.md, !docs/backlog.md. The three rendered files are excluded because no session writes them; orchestration/ and .github/ are left out because the service and the owner own them. Unanswered, this project's file gains no fence and child B's criterion 11 is met by child A1's tests. Default: these patterns
 - D430 on The fence on a node (P6-N005) [majodali/project-orchestrator-service]: Ratify or strike the four terms the specification introduces: root fence, derived fence, narrowing and registry, each with the specification's wording and a vocabulary row. Default: ratify all four, with the specification's wording and a vocabulary row each
+- D431 on The pilot's first task through its own instance (P4-N047): P4-N047's title, its outcome and section 4 of docs/plans/pilot-enlistment-methodology-tools.md still speak of a second instance, and criterion 10 still names a 200-line bound on docs/process/how-we-work.md. Both are superseded: D140 re-pointed the node to a project path on this deployment, and D420 settled the page at 209 lines. The node's note says a planning step should rewrite them, but closing this verification completes P4-N047, so no planning step will run on it. Leave the stale wording in the completed record, or open a node to correct it? Default: Leave it: the trial record says plainly what ran, the superseding decisions D140 and D420 are recorded on P4-N047 and P2-N058, and nothing downstream reads the stale wording. If nobody answers, no node is opened.
 
 Gated nodes:
 
@@ -39,7 +40,6 @@ Gated nodes:
 
 - This project promoted to C2 (P6-N003) [executing] — T569
 - The parked decision, the budget and the run in the service (P6-N014) [majodali/project-orchestrator-service] [executing] — T582
-- Verification of The pilot's first task through its own instance (P4-N076) [specified] — T583
 
 ## In progress, children carry the work
 
@@ -56,7 +56,6 @@ Gated nodes:
 - Rebuild: the orchestrator runs on a checked data model (P4-N001) [broken-down]
 - Re-plan, prune and hand back (P4-N008) [broken-down]
 - Pilot enlistment of methodology-tools (P4-N027) [broken-down]
-- The pilot's first task through its own instance (P4-N047) [verifying]
 - Orchestration service (P2-N001) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Several projects and repositories in one instance (P2-N026) [broken-down]
@@ -65,7 +64,7 @@ Gated nodes:
 
 ## Waiting on a dependency
 
-- The pilot's real tasks recorded (P6-N002) [identified] — after The pilot's first task through its own instance (P4-N047), Pilot on methodology-tools: sessions on the task loop (P2-N006)
+- The pilot's real tasks recorded (P6-N002) [identified] — after Pilot on methodology-tools: sessions on the task loop (P2-N006)
 - Allegro's plan state in its own repository (P6-N004) [identified] — after The pilot's real tasks recorded (P6-N002), This project promoted to C2 (P6-N003)
 - The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service] [identified] — after The fence on a node (P6-N005) [majodali/project-orchestrator-service]
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [identified] — after The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service]
@@ -149,7 +148,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
 
 - **The pilot's real tasks recorded** (P6-N002, identified)
   A document in this repository names every real task the methodology-tools pilot ran through its own project path, each with its identifier, date, cost and what failed.
-  after P4-N047, P2-N006
+  after P2-N006
   Note: Slot G1 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md, The children as field values). Read both before planning this node; P6-N001's note holds the owner's words verbatim. Gate 1 of the owner's three: a record, not a design, delivered as a new document here. Criteria are written at this node's own plan step. P4-N027 is not in `after`: it is broken-down, and its two remaining work children are what P4-N047 and P2-N006 wait for (the specification, Notes on the fields). Entered by the break down step, T559.
 - **This project promoted to C2** (P6-N003, executing)
   docs/classification.md declares C-tier C2, every obligation methodology v1.6.0 attaches to C2 is met or its omission declared, and the owner's ratification of the declaration is recorded.
@@ -462,12 +461,10 @@ Note: Six milestones ratified as one sequence by the owner on 2026-11-09
       methodology-tools carries orchestration/state.json, imported from its Backlog by `plan-state import` and passing `plan-state check`, with its hand-written Backlog archived and the K-003 deviation recorded.
       after P4-N044, P4-N049
       Note: Child 2 of P4-N027. Criteria: docs/plans/pilot-enlistment-methodology-tools.md, section 2. Writes to majodali/methodology-tools, new to this project and granted by D065 for P4-N027 only, so it starts on approval; the owner adds that repository to the GitHub App's installation (O1) and merges there after reviewing the import record. Waits for P4-N044: the importer cannot read a Backlog until then. Imported and merged as majodali/methodology-tools#24 (merge commit 9b98c0ae), verified against main: plan-state check 0 violations; mtool links check clean (0 findings to record); mtool audit form's one finding — CLAUDE.md's Binding block names methodology v1.5.0 against the Classification's pinned 1.6.0 — predates this import and is dispositioned by D112 ("leave it for a separate node"), not fixed here. package-lock.json differs from a from-scratch run only in one unpinned transitive devDependency (object-inspect 1.13.4→1.14.0, pulled in beneath project-orchestrator-service's own exact pin at 24639d8); that is npm's ordinary lockfile drift under a floating upstream range, not a hand change to methodology-tools' own files, so it does not violate "nothing else changes."
-    - **The pilot's first task through its own instance** (P4-N047, verifying)
+    - **The pilot's first task through its own instance** (P4-N047, done 2026-12-03)
       A session started in methodology-tools reaches the pilot instance, `task_next` answers a node of methodology-tools, and one write commits there as the GitHub App with its journal line.
-      after P2-N058
+      after P2-N058 · 1 open decision
       Note: Child 4 of P4-N027. Criteria: docs/plans/pilot-enlistment-methodology-tools.md, section 4. Writes .mcp.json and .claude/settings.json to majodali/methodology-tools (D065) and the enlistment corrections to this repository's docs/process/how-we-work.md, so it starts on approval; the owner sets MCP_AUTH_TOKEN in that repository's cloud environment first (O3). Waits for P4-N046: .mcp.json names an endpoint the second instance's first deploy creates. The two hooks stay with P2-N006 (RU-017). Re-pointed by D140, answered A by the owner on 2026-11-22: the pilot joins this deployment as its second project, P4-N046 is removed, and this node is re-pointed at a project path here. It now waits for P2-N058 (The pilot on this deployment), which makes majodali/methodology-tools reachable on its own project path. This node's title, its outcome and section 4 of docs/plans/pilot-enlistment-methodology-tools.md still speak of the pilot's own instance and of a second instance's endpoint; they have not been rewritten, and a planning step should do so, saying what of this node remains once P2-N058 exists. Owner action O2, the deploy role's wider policy, falls away with P4-N046.
-      - check: **Verification of The pilot's first task through its own instance** (P4-N076, specified)
-        P4-N047 is verified against its outcome.
     - **methodology-tools' Binding block at the pinned methodology version** (P4-N059, identified)
       methodology-tools' CLAUDE.md Binding block names methodology v1.6.0, the version its docs/classification.md pins, and `mtool audit form` over methodology-tools reports no violation for it.
       Note: Raised by the reviewer of P4-N045 (T204) as D116, after D112 left the finding for a separate node. `mtool audit form` over majodali/methodology-tools reports one violation that predates the import: CLAUDE.md's Binding block names methodology v1.5.0 while docs/classification.md pins 1.6.0. Writes to majodali/methodology-tools (granted by D065 for P4-N027), where the owner merges, so it starts on approval. A session in this repository cannot push there, and a helper session in methodology-tools has needed the owner's go-ahead inside it (P4-N045, T194). Not yet established: whether the block is a cache the methodology says to refresh by a set procedure.

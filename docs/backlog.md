@@ -71,6 +71,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Backlog reader in the state importer** (P4-N044) — When: 2026-11-18. Status: done. Pointer: `orchestration/state.json`.
 - [x] **State directory created by the importer** (P4-N049) — When: 2026-11-18. Status: done. Pointer: `orchestration/state.json`.
 - [x] **methodology-tools' plan as a state file** (P4-N045) — When: 2026-11-18. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The pilot's first task through its own instance** (P4-N047) — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Document paths changed through the service** (P4-N031) — When: 2026-11-17. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Linked plans and specs archived** (P4-N032) — When: 2026-11-17. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Task cost capture** (P4-N010) — When: 2026-11-11. Status: done. Pointer: [plan](plans/rebuild.md).
@@ -167,7 +168,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 ## Upcoming
 
 - [ ] **Adoption by Allegro** (P6-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p6-n001-adoption-by-allegro.md), [spec](specs/p6-n001-adoption-by-allegro.md).
-- [ ] **The pilot's real tasks recorded** (P6-N002) — When: after P4-N047, P2-N006. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
+- [ ] **The pilot's real tasks recorded** (P6-N002) — When: after P2-N006. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **This project promoted to C2** (P6-N003) — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p6-n003-promotion-to-c2.md), [spec](specs/p6-n003-promotion-to-c2.md).
 - [ ] **Allegro's plan state in its own repository** (P6-N004) — When: after P6-N002, P6-N003. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **The fence on a node** (P6-N005) [majodali/project-orchestrator-service] — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-on-a-node.md).
@@ -199,7 +200,6 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Rebuild: the orchestrator runs on a checked data model** (P4-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/rebuild.md).
 - [ ] **Re-plan, prune and hand back** (P4-N008) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/rebuild.md).
 - [ ] **Pilot enlistment of methodology-tools** (P4-N027) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/pilot-enlistment-methodology-tools.md).
-- [ ] **The pilot's first task through its own instance** (P4-N047) — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **methodology-tools' Binding block at the pinned methodology version** (P4-N059) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Pin migrated to the release with the K-003 amendment** (P4-N042) — When: not dated. Status: identified, blocked. Pointer: `orchestration/state.json`.
 - [ ] **Orchestration service** (P2-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/orchestration-service.md).
