@@ -22203,6 +22203,27 @@
       "summary": "Rework P5-N051: resolve PR #118 merge conflicts with main (treePage.ts, viewActions.test.ts, viewPages.test.ts) per T679's rework note.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T687",
+      "node": "P5-N071",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Ms8g2BavFA6X3dPddJ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-03T22:19:30Z",
+      "closed": null,
+      "base": "57edf320f39ac8416d4be6e960357d58857609a8",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N064, Six statuses each a colour and a glyph, against its criteria in the P5-N050 view-redesign plan and specification, reading its pull request in a read-only clone of the service repository.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
