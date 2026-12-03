@@ -28889,9 +28889,11 @@
         "Leave it: the Backlog's own header only asks for entries going forward."
       ],
       "default": "Add a node to backfill the five missing Backlog entries.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T646 at close.",
+      "chosen": "Leave it: the Backlog's own header only asks for entries going forward.",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer: the plan already records all five nodes.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Leave it",
       "standing": false,
       "source": null
     },
