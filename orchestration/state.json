@@ -29864,9 +29864,11 @@
         "accept that the commit is not live"
       ],
       "default": "rerun the failed run",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
+      "chosen": "add a node for the fix",
+      "decided": "2026-12-03",
+      "rationale": "The owner answered in the assistant session, 2026-12-03, and the session closed the decision on their words. The session recommended this answer. The node is added the same day; the rerun follows the owner applying its statement.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "add the node for the fix; lift both; 3 to 8 as recommended; take it",
       "standing": false,
       "source": null
     },
