@@ -478,7 +478,7 @@
       "kind": "work",
       "title": "Parked decisions, the budget and the run",
       "outcome": "A parked decision stops no step and blocks only its node's merge, a budget on a parent stops further fires and opens one decision, and a run's end wakes the attached assistant.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -487,7 +487,7 @@
       "nextStep": "break down",
       "docs": {
         "plan": "docs/plans/p6-n010-parked-decisions-and-runs.md",
-        "spec": null
+        "spec": "docs/specs/p6-n010-parked-decisions-and-runs.md"
       },
       "done": null,
       "note": "Slot C6 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of rulings that park, the budget and the run (\"1 to 3 agreed; both terms ratified\").\n\nThree mechanisms: the parked decision as a second kind of decision, which stops no step and blocks only the node's merge, a decision the work cannot pass staying a gating one as today; the budget on a parent node, in pull requests, a date or both, which stops further fires under it and opens exactly one decision to the owner, open tasks finishing uncut, a budget in usage waiting for the measurement gap; and the run, whose end wakes the attached assistant through the mailbox (P5-N033) to write the four-part report, the parked decisions as its asks. Independent of P6-N005, P6-N006 and P6-N008 (RU-018). Changes docs/process/state-model.md and docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559."
@@ -18434,7 +18434,7 @@
       "id": "T567",
       "node": "P6-N010",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqBZbD4BauTiM32sKk",
@@ -18443,11 +18443,11 @@
         "out": null
       },
       "opened": "2026-12-03T09:16:12Z",
-      "closed": null,
+      "closed": "2026-12-03T09:28:44Z",
       "base": "51d7ecf0a4b6465e6218fc6682ba0420ca4694a1",
       "ref": null,
-      "pr": null,
-      "summary": "Specify P6-N010: write the specification of the parked decision, the budget on a parent and the run as docs/process/runs.md per D418, link it from the task loop and how we work, and name the next step.",
+      "pr": "majodali/project-orchestrator#166",
+      "summary": "The specification of P6-N010: D418's page and D419's ratified budget, eight findings read in the service at e4dc309, the shapes of parked, budget, the three journal lines, the one decision and run_read, and the criteria of both children, superseding the plan's where the findings move them. No asks.",
       "notes": null,
       "taken": "service"
     },

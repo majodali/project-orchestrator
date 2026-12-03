@@ -31,13 +31,13 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [specified]
+- Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [specified]
 - The view over several projects (P2-N057) [majodali/project-orchestrator-service] [executing]
 - The pilot on this deployment (P2-N058) [executing]
 
 ## In flight
 
 - This project promoted to C2 (P6-N003) [planned] — T568
-- Parked decisions, the budget and the run (P6-N010) [majodali/project-orchestrator-service] [planned] — T567
 
 ## In progress, children carry the work
 
@@ -177,9 +177,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   A verify claim can withhold the worker's account, a verify is refused to the session that closed the previous one, a parent is verified against its specification's questions, and every round is kept as a file.
   after P6-N006
   Note: Slot C5 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of the review rules, 1 to 6 ("4 all agreed"). Four mechanisms: the project setting that gives a verify claim the diff, the criteria, the acceptance check and the check results and omits the pull request's description and the worker's close summary, on for Allegro and off here (P2-N087 gave this project's reviewers the description on purpose, and P2-N051 can compare the two); the refusal of a verify from the session that closed the node's previous verify; the parent's check node verified after its children on its own scheduled task, against the questions its specification fixes; and every review round written as a file in the state repository and linked from the node in the view. Rule 4, that the session handing out the work writes no code, needs no mechanism: the service hands out the work and writes none, and for Allegro each pull request and each conflict becomes a node. Waits for P6-N006, the acceptance check, which a withholding verify claim must carry. Changes docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559.
-- **Parked decisions, the budget and the run** (P6-N010, planned) [majodali/project-orchestrator-service]
+- **Parked decisions, the budget and the run** (P6-N010, specified) [majodali/project-orchestrator-service]
   A parked decision stops no step and blocks only its node's merge, a budget on a parent stops further fires and opens one decision, and a run's end wakes the attached assistant.
-  [plan](plans/p6-n010-parked-decisions-and-runs.md)
+  [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md)
   Note: Slot C6 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of rulings that park, the budget and the run ("1 to 3 agreed; both terms ratified"). Three mechanisms: the parked decision as a second kind of decision, which stops no step and blocks only the node's merge, a decision the work cannot pass staying a gating one as today; the budget on a parent node, in pull requests, a date or both, which stops further fires under it and opens exactly one decision to the owner, open tasks finishing uncut, a budget in usage waiting for the measurement gap; and the run, whose end wakes the attached assistant through the mailbox (P5-N033) to write the four-part report, the parked decisions as its asks. Independent of P6-N005, P6-N006 and P6-N008 (RU-018). Changes docs/process/state-model.md and docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559.
 - **What a run measures** (P6-N011, identified) [majodali/project-orchestrator-service]
   A run's end report carries the owner's attention in three figures, the pull request and review counts, findings by kind, and usage by pull request and by role, each traced to its source.
