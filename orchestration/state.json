@@ -32295,9 +32295,11 @@
         "Have the attached assistant test watch_set once and report before anything is raised"
       ],
       "default": "Raise a node to allow-list the three watch tools: a role page that directs a session to a tool the harness refuses is a dead instruction, and the allow-list entry is one line.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T749 at close.",
+      "chosen": "Raise a node to allow-list watch_set, watch_list and watch_cancel in .claude/settings.json",
+      "decided": "2026-12-04",
+      "rationale": "The owner answered in the assistant session, 2026-12-04, and the session closed the decision on their words. The session recommended this answer. The node is added the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "#199 merged; D507 and D508 as recommended; switch it on",
       "standing": false,
       "source": null
     },
