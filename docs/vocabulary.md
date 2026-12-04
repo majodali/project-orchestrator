@@ -287,3 +287,14 @@ all four with the specification's wording (ask 4).
 | <a id="def-derived-fence"></a>derived fence | A fence written as another fence's name plus a selection of its entries and further exclusions, narrower than its parent by construction, added by a planner under its own task. | [the specification of P6-N005](specs/p6-n005-fence-on-a-node.md), Terms introduced; D430 |
 | <a id="def-narrowing"></a>narrowing | A change that removes a path a fence included, as against widening, which adds one. | [the specification of P6-N005](specs/p6-n005-fence-on-a-node.md), Terms introduced; D430 |
 | <a id="def-registry"></a>registry | `fences`, the project's named fences, in the state file. | [the specification of P6-N005](specs/p6-n005-fence-on-a-node.md), Terms introduced; D430 |
+
+## Ratified 2026-12-03, finding kind
+
+Introduced by [the specification of P6-N011](specs/p6-n011-what-a-run-measures.md),
+T632 on node P6-N011; ratified by the owner as **D452**, 2026-12-03,
+with the six: `criterion-unmet`, `defect`, `test-gap`, `process`,
+`documentation`, `cost`.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-finding-kind"></a>finding kind | The name a verify close gives one of its findings, drawn from the set the project's settings fix: `criterion-unmet`, `defect`, `test-gap`, `process`, `documentation`, `cost`. | [the specification of P6-N011](specs/p6-n011-what-a-run-measures.md), Terms introduced; D452 |
