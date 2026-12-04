@@ -91,6 +91,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Service writes the state file** (P4-N005) — When: 2026-11-10. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Decisions answered in the view** (P4-N006) — When: 2026-11-11. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Minimal task loop** (P4-N007) — When: 2026-11-11. Status: done. Pointer: [plan](plans/rebuild.md).
+- [x] **Re-plan, prune and hand back** (P4-N008) — When: 2026-12-04. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Re-plan of the remaining nodes** (P4-N022) — When: 2026-11-13. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Role agents on the task loop** (P4-N023) — When: 2026-11-13. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Pruned document set** (P4-N024) — When: 2026-11-16. Status: done. Pointer: [plan](plans/rebuild.md).
@@ -243,7 +244,6 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Removal and re-verification answered by the service** (P3-N028) [majodali/project-orchestrator-service] — When: after P3-N027. Status: identified, waiting on a dependency. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [ ] **The order of work read from the edges** (P3-N029) [majodali/project-orchestrator-service] — When: after P3-N027, P3-N008. Status: identified, waiting on a dependency. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [ ] **Rebuild: the orchestrator runs on a checked data model** (P4-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/rebuild.md).
-- [ ] **Re-plan, prune and hand back** (P4-N008) — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/rebuild.md).
 - [ ] **Pin migrated to the release that retires the Backlog-as-truth deviation** (P4-N042) — When: not dated. Status: identified, blocked. Pointer: `orchestration/state.json`.
 - [ ] **Orchestration service** (P2-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/orchestration-service.md).
 - [ ] **Methodology-tools' own sessions on the task loop** (P2-N006) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md).

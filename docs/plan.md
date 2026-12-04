@@ -15,6 +15,7 @@ Open decisions:
 - D516 on An open task gone quiet raised to the triager and the view (P2-N211) [majodali/project-orchestrator-service]: Add PR-commit reads to the quiet-task write detection (criterion 1's parenthetical) in a follow-up node, so an actively-pushing implementer is never falsely flagged quiet? Default: Yes, add a follow-up node
 - D517 on An open task gone quiet raised to the triager and the view (P2-N211) [majodali/project-orchestrator-service]: Criterion 6: what should the owner or assistant do with a quiet task in one step — close it stale and re-offer the step, or accept the pull request it left as is? Default: Leave as a manual, case-by-case call for now
 - D518 on An open task gone quiet raised to the triager and the view (P2-N211) [majodali/project-orchestrator-service]: Criterion 6: should task_close from a different session than the one that opened the task be allowed for a quiet task? Default: Leave as a manual, case-by-case call for now
+- D519 on Re-plan, prune and hand back (P4-N008): M6's amended acceptance line says the second repository's orientation test is carried by P2-N006 (D460), but no criterion in docs/plans/p2-n006-pilot-adoption.md, docs/specs/p2-n006-pilot-adoption.md or any of P2-N180 to P2-N184 names an orientation test, so nothing records it there. Where should it be recorded? Default: add it as a criterion of P2-N184, under an execute task of that node
 
 Gated nodes:
 
@@ -34,7 +35,6 @@ Gated nodes:
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [verifying] — T792
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [verifying] — T791
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying] — T789
-- Verification of Re-plan, prune and hand back (P4-N079) [specified] — T790
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T698
 - The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [executing] — T713
@@ -55,7 +55,6 @@ Gated nodes:
 - Comprehension model (P3-N002) [broken-down]
 - Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [broken-down]
 - Rebuild: the orchestrator runs on a checked data model (P4-N001) [broken-down]
-- Re-plan, prune and hand back (P4-N008) [verifying]
 - Orchestration service (P2-N001) [broken-down]
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
@@ -536,9 +535,9 @@ Note: Six milestones ratified as one sequence by the owner on 2026-11-09
   A session takes the next ready task and closes it through two tool calls, with the stop conditions and the standard close-out actions as orchestrator features.
   after P4-N006 · [plan](plans/rebuild.md)
   Note: Built in service pull request 36; fixes from the first real use in service pull request 37; the week of real work through the loop is the acceptance
-- **Re-plan, prune and hand back** (P4-N008, verifying)
+- **Re-plan, prune and hand back** (P4-N008, done 2026-12-04)
   The remaining nodes are re-planned in the state file, the document set is pruned, the upstream proposals go in one batch, and the pilot on methodology-tools starts.
-  after P4-N007 · [plan](plans/rebuild.md)
+  after P4-N007 · [plan](plans/rebuild.md) · 1 open decision
   - **Re-plan of the remaining nodes** (P4-N022, done 2026-11-13)
     Every node still open outside the rebuild is either planned for the task loop or removed, and none carries a hold that names this milestone.
     [plan](plans/rebuild.md)
@@ -587,9 +586,6 @@ Note: Six milestones ratified as one sequence by the owner on 2026-11-09
     The superseded plans and specs the state file links are in docs/archive/ with a status line each, the state file names their new paths, and the word count and the 300-line bound are measured.
     after P4-N031, P4-N024 · [plan](plans/rebuild.md)
     Note: Split from P4-N024 by the owner, 2026-11-15: it carries the three criteria P4-N024 could not meet. Criteria: docs/plans/rebuild.md, child 8.
-  - check: **Verification of Re-plan, prune and hand back** (P4-N079, specified)
-    P4-N008 is verified against its outcome.
-    [plan](plans/rebuild.md)
 - **Task cost capture** (P4-N010, done 2026-11-11)
   A task's tokens by type and its model are measured and recorded when the task closes, without the session estimating them.
   [plan](plans/rebuild.md)
