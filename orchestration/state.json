@@ -25836,6 +25836,27 @@
       "summary": "Verify P2-N190, the held state written and mirrored beside the record, against its criteria and outcome.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T807",
+      "node": "P6-N028",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtFZXhV5jcnue1SP9B",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T23:33:18Z",
+      "closed": null,
+      "base": "0264801774a74ca8fc50601d51d2129411f687bc",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: fix docs/process/merging.md criterion 7 — remove/correct the claim that a verify close whose pull requests are all merged does the done move in that commit; match what child A (P6-N027) actually built at the pinned service commit.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
