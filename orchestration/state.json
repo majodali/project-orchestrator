@@ -26098,7 +26098,7 @@
       "id": "T813",
       "node": "P6-N039",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsWGXmNsVJVhPXAXwo",
@@ -26107,13 +26107,31 @@
         "out": null
       },
       "opened": "2026-12-04T23:45:16Z",
-      "closed": null,
+      "closed": "2026-12-04T23:52:39Z",
       "base": "17f876d3894531f4d24bb14cd5a34cb50c21d278",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N011 \"What a run measures\" against its outcome and criteria: read the plan and spec, check each criterion against the pull request's diff, head commit and checks, and close with the verdict.",
+      "summary": "Criteria 1, 3 and 4 met: both children done and merged, plan-state check clean at 003144a, all six test items present (1318 pass), both asks carried. Criterion 2 not met: no run exists in this project's state — no node carries a budget, no run-started line, run_read answers \"no run\". The remedy is the owner's.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 2: run_read answers \"no run on P6-N011\" and \"no run on P6-N010\"; 0 of 426 nodes carry a budget and neither journal file holds a run-started line."
+        },
+        {
+          "kind": "documentation",
+          "text": "P6-N011's plan (l.261) and spec (l.26, l.272) say D453 is open; the state records it chosen 2026-12-03 with its default. No criterion changes."
+        },
+        {
+          "kind": "test-gap",
+          "text": "runReadMeasures' realistic fixture sums implementer over three models but asserts only the role keys and the answer's 4458 bytes, not the per-role models map itself."
+        },
+        {
+          "kind": "process",
+          "text": "This session's installed project-orchestrator-service was eed3469, older than package.json's pin eae58e6; npm run check then reported 2 false rendering violations (D515's subject)."
+        }
+      ]
     },
     {
       "id": "T814",
@@ -34301,6 +34319,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D526",
+      "node": "P6-N039",
+      "question": "No run has ever existed in this project's state — no node carries a budget and the journal has no run-started line — so criterion 2 of P6-N011 cannot be read. How should it be satisfied?",
+      "options": [
+        "Set a budget on a node of this project, so a run starts at the next fire; P6-N039's verify is offered again and reads that run's figures",
+        "Amend criterion 2 to be read against a run of the service's fixture project, leaving this project's dispatch untouched",
+        "Strike criterion 2 as covered by child A's criterion 1 and its tests, and close P6-N011 on criteria 1, 3 and 4"
+      ],
+      "default": "Set a budget on a node of this project, so a run starts at the next fire; P6-N039's verify is offered again and reads that run's figures",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T813 at close.",
       "standing": false,
       "source": null
     }
