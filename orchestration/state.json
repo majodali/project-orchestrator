@@ -31404,9 +31404,11 @@
         "Hold this verification until the panelLeadsCheck.ts defect is fixed on main and PR #145's checks re-run green, then verify P2-N188 again"
       ],
       "default": "Hold this verification until the panelLeadsCheck.ts defect is fixed on main and PR #145's checks re-run green, then verify again. If nobody answers, P2-N188 stays in verifying and D494's fix node is the unblocking work; I pass no work whose checks fail.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T731 at close.",
+      "chosen": "Hold this verification until the panelLeadsCheck.ts defect is fixed on main and PR #145's checks re-run green, then verify P2-N188 again",
+      "decided": "2026-12-04",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to fifty by the owner on 2026-12-03), closure 27 of 50. Its recommendation is the default: hold until the defect is fixed on main. It is fixed: main at eed3469 builds and its 1128 tests pass, read by the assistant on 2026-12-04; majodali/project-orchestrator-service#145 takes main and is verified again. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
