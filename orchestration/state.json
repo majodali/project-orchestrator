@@ -451,7 +451,7 @@
       "kind": "work",
       "title": "A node's fence and the execute close's refusals",
       "outcome": "A node names its fence, written at its specify close, and an execute close reads its pull request's changed files and its base and refuses what the fence or the default branch forbids, naming it.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N005",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -464,7 +464,7 @@
         "plan": "docs/plans/p6-n005-fence-on-a-node.md",
         "spec": "docs/specs/p6-n005-fence-in-the-service.md"
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": "Slot A2 of P6-N005's specification (docs/specs/p6-n005-fence-on-a-node.md, The children as field values). Its criteria are the seventeen of docs/specs/p6-n005-fence-in-the-service.md, Criteria of child A2; what they test is in the node's specification — The node's field, The order of the checks at an execute close, The GitHub reads. Entered specified by the break down step, T599, so it needs no plan or specify step of its own and offers execute.\n\nWaits for P6-N019: a node cannot name a fence before the registry holds one.\n\nD427, taken after the specification closed, answers its ask 1: a fence binds the close of a task whose role is in its roles, and setting on a node a fence whose resolved roles omit implementer is refused. So criterion 6 is built as written, and the phrase \"by whichever path ask 1 settles\" reads as that path.\n\nCarries no fence itself: the field arrives with this child."
     },
     {
@@ -472,7 +472,7 @@
       "kind": "check",
       "title": "Verification of A node's fence and the execute close's refusals",
       "outcome": "P6-N020 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N020",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -483,7 +483,7 @@
         "plan": "docs/plans/p6-n005-fence-on-a-node.md",
         "spec": "docs/specs/p6-n005-fence-in-the-service.md"
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": null
     },
     {
@@ -24752,7 +24752,7 @@
       "id": "T768",
       "node": "P6-N033",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtSVcBY2aFoKeTYDjB",
@@ -24761,11 +24761,11 @@
         "out": null
       },
       "opened": "2026-12-04T19:38:36Z",
-      "closed": null,
+      "closed": "2026-12-04T19:44:08Z",
       "base": "6edcce2d0eee8aeccb0df6df310be01164e3c636",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N020, a node's fence and the execute close's refusals, against its criteria and outcome: read the pull request at its head, run the checks' evidence, and close with the verdict.",
+      "summary": "All seventeen criteria met. PR #151 (head 4d237bf) touches 13 src/test files only, branch t762-p6-n020-fence-on-node, six checks green; build, 1205 tests, lint and format pass in a clean clone; plan-state check passes over a state file carrying a fence and invariant 12 catches an unknown name. Three minor findings, none a criterion.",
       "notes": null,
       "taken": "service"
     },
