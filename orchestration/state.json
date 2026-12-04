@@ -34287,6 +34287,22 @@
       "rationale": "Asked by T807 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D525",
+      "node": "P2-N136",
+      "question": "Post-merge check failed: repository majodali/project-orchestrator-service, commit ad4689dc787a1c1cf98aa90299ebf62e98762430, pull request majodali/project-orchestrator-service#138 merged, node P2-N136 completed. Failing: Browser checks (https://github.com/majodali/project-orchestrator-service/actions/runs/47449607554/job/145447729570). That commit is still the default branch's head.",
+      "options": [
+        "rerun the failed run",
+        "add a node for the fix",
+        "accept that the commit is not live"
+      ],
+      "default": "rerun the failed run",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
