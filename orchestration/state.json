@@ -5024,10 +5024,7 @@
       "parent": "P2-N136",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T805: 18a-18e all met; my own build, lint, test (1045 passing) and format green at 0988d55. Failed on the pull request: #138 conflicts with main (eae58e6) in src/httpApp.ts, so the service cannot merge it and GitHub has run no checks at its head. Rework: merge main, resolve, let CI run."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -25956,7 +25953,7 @@
       "id": "T808",
       "node": "P2-N136",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mua6HV8ntcB5VtsJLz",
@@ -25965,11 +25962,11 @@
         "out": null
       },
       "opened": "2026-12-04T23:36:18Z",
-      "closed": null,
+      "closed": "2026-12-04T23:41:14Z",
       "base": "82ef4162a39ac4be564a08364cf73fbc87389f64",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T805: resolve main-conflict in src/httpApp.ts on PR #138 so CI can run.",
+      "ref": "dbe537104aca761599a9d060485ad0ed28073387",
+      "pr": "majodali/project-orchestrator-service#138",
+      "summary": "Rework of T805: merged main into the PR branch, resolving the src/httpApp.ts import-order conflict between the webhook route and lambdaRemainingTime additions (both kept). Build, lint, format, test (1321 passing, 4 skipped) and SAM validate all green; PR #138 now shows mergeable/clean with all CI checks passed.",
       "notes": null,
       "taken": "service"
     },
