@@ -24219,6 +24219,27 @@
       "summary": "Verify P5-N033 against its outcome and criteria: watches for the attached assistant and an hourly triager for general events.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T750",
+      "node": "P2-N209",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtfRUR2n498Zn5Bqqk",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T06:05:55Z",
+      "closed": null,
+      "base": "34823e2a7fc8dbd8d792e98317da36de7f91ff10",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N206 (a committed write replayed when its answer is lost) against its criteria and outcome, reading the pull request in a read-only clone of the service repository.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

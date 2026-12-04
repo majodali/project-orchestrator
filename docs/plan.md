@@ -43,6 +43,7 @@ Gated nodes:
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing] — T717
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 - The checks on every push to main (P2-N205) [majodali/project-orchestrator-service] [executing] — T742
+- Verification of A committed write replayed when its answer is lost (P2-N209) [majodali/project-orchestrator-service] [specified] — T750
 
 ## In progress, children carry the work
 
@@ -1061,6 +1062,8 @@ Documents: [plan](plans/orchestration-service.md).
 - **A committed write replayed when its answer is lost** (P2-N206, verifying) [majodali/project-orchestrator-service]
   A write that commits and then loses its answer is replayed, not run again, when the session resends it with the same idempotency key.
   Note: Added at the owner's instruction, 2026-12-04 (D496, raised by the implementer of P2-N175: "Add all three"). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204). Why. On the deployed commit eed3469, task_open with an idempotencyKey committed T733 and answered {"message":"Internal Server Error"}; the identical call resent with the same key ran the write again and was refused ("P2-N204 offers no step: task T733 is open on it"). The idempotent-result journal line is appended only after perform() returns a non-error result, so a write that commits and then fails to answer leaves no line: the case P2-N171 added the key for, and the case the role pages (P2-N175) tell every session to rely on. Criteria. 1. The record a resend is matched against is made with the commit itself, or before the answer is attempted, so every committed write carrying a key is replayable whatever happens to its answer. The pull request says where the record now lives and why a crash between the commit and the record cannot happen, or what a resend does if it does. 2. A resend with the same key and the same arguments answers the first result and commits nothing. The same key with different arguments is refused, naming that. 3. The cause of T733's lost answer on eed3469 is found and reported: P2-N171 was to answer straight after the commit, so an Internal Server Error there is a fault of its own. If the cause is small it is fixed here; otherwise it is an ask at close. 4. Tests cover a commit whose answer is lost and its resend, for task_open, task_close and one node write. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.
+  - check: **Verification of A committed write replayed when its answer is lost** (P2-N209, specified) [majodali/project-orchestrator-service]
+    P2-N206 is verified against its outcome.
 - **A preview that takes the smoke test's settings from the ref it deploys** (P2-N207, verifying) [majodali/project-orchestrator-service]
   A pull request that makes a new setting required by the smoke test passes its own preview run, because the preview takes the smoke test's settings from the ref it deploys.
   1 open decision
