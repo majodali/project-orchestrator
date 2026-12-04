@@ -28,7 +28,6 @@ Gated nodes:
 
 ## In flight
 
-- The fence in the process pages (P6-N021) [executing] — T774
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T776
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T771
 - Verification of The view redesigned for comprehension, attention, progress and reach (P5-N084) [specified] — T772
@@ -42,6 +41,7 @@ Gated nodes:
 
 - Adoption by Allegro (P6-N001) [broken-down]
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [broken-down]
+- The fence in the process pages (P6-N021) [verifying]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down]
 - What a run measures (P6-N011) [majodali/project-orchestrator-service] [broken-down]
 - The view and the owner's experience (P5-N001) [broken-down]
@@ -171,7 +171,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     A node names its fence, written at its specify close, and an execute close reads its pull request's changed files and its base and refuses what the fence or the default branch forbids, naming it.
     after P6-N019 · [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-in-the-service.md)
     Note: Slot A2 of P6-N005's specification (docs/specs/p6-n005-fence-on-a-node.md, The children as field values). Its criteria are the seventeen of docs/specs/p6-n005-fence-in-the-service.md, Criteria of child A2; what they test is in the node's specification — The node's field, The order of the checks at an execute close, The GitHub reads. Entered specified by the break down step, T599, so it needs no plan or specify step of its own and offers execute. Waits for P6-N019: a node cannot name a fence before the registry holds one. D427, taken after the specification closed, answers its ask 1: a fence binds the close of a task whose role is in its roles, and setting on a node a fence whose resolved roles omit implementer is refused. So criterion 6 is built as written, and the phrase "by whichever path ask 1 settles" reads as that path. Carries no fence itself: the field arrives with this child.
-  - **The fence in the process pages** (P6-N021, executing)
+  - **The fence in the process pages** (P6-N021, verifying)
     This repository's process pages and role pages carry the fence: the registry, the field and its syntax, which step writes it, who approves a widening, and the refusals at an execute close.
     after P6-N020 · [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-on-a-node.md)
     Note: Slot B of P6-N005's specification (docs/specs/p6-n005-fence-on-a-node.md, The children as field values). Its criteria are the thirteen of that document, Criteria of child B. Work is in this repository, so repository is null. Entered specified by the break down step, T599, so it needs no plan or specify step of its own and offers execute. Waits for P6-N020: it describes what P6-N019 and P6-N020 enforce, and its criterion 10 bumps package.json's project-orchestrator-service pin to a commit carrying both. Two decisions taken after the specification closed bind this child. D429 approves this project's first root fence, name orchestrator-repo with the patterns the specification's ask 3 lists, and is the decision criterion 11 cites as approvedBy; so that criterion is met by adding the fence, not by A1's tests. D430 ratifies root fence, derived fence, narrowing and registry with the specification's wording, so criterion 9 adds a vocabulary row for each, none struck.

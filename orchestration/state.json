@@ -492,7 +492,7 @@
       "kind": "work",
       "title": "The fence in the process pages",
       "outcome": "This repository's process pages and role pages carry the fence: the registry, the field and its syntax, which step writes it, who approves a widening, and the refusals at an execute close.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N005",
       "repository": null,
       "after": [
@@ -507,6 +507,25 @@
       },
       "done": null,
       "note": "Slot B of P6-N005's specification (docs/specs/p6-n005-fence-on-a-node.md, The children as field values). Its criteria are the thirteen of that document, Criteria of child B. Work is in this repository, so repository is null. Entered specified by the break down step, T599, so it needs no plan or specify step of its own and offers execute.\n\nWaits for P6-N020: it describes what P6-N019 and P6-N020 enforce, and its criterion 10 bumps package.json's project-orchestrator-service pin to a commit carrying both.\n\nTwo decisions taken after the specification closed bind this child. D429 approves this project's first root fence, name orchestrator-repo with the patterns the specification's ask 3 lists, and is the decision criterion 11 cites as approvedBy; so that criterion is met by adding the fence, not by A1's tests. D430 ratifies root fence, derived fence, narrowing and registry with the specification's wording, so criterion 9 adds a vocabulary row for each, none struck."
+    },
+    {
+      "id": "P6-N034",
+      "kind": "check",
+      "title": "Verification of The fence in the process pages",
+      "outcome": "P6-N021 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N021",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n005-fence-on-a-node.md",
+        "spec": "docs/specs/p6-n005-fence-on-a-node.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N006",
@@ -24930,7 +24949,7 @@
       "id": "T774",
       "node": "P6-N021",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqDFY4iH2Yb34tZskA",
@@ -24939,13 +24958,27 @@
         "out": null
       },
       "opened": "2026-12-04T21:30:07Z",
-      "closed": null,
+      "closed": "2026-12-04T21:45:18Z",
       "base": "521925217ddd7e6abd5f7f833ae19dc5d858032f",
-      "ref": null,
-      "pr": null,
-      "summary": "Add the fence field to this repo's process pages and role pages: registry, syntax, who writes/approves widening, and execute-close refusals.",
+      "ref": "2401dcfb70f2893e46d20a82e702db707887c17b",
+      "pr": "majodali/project-orchestrator#202",
+      "summary": "Fence documented in state-model.md, task-loop.md, how-we-work.md, planner.md and implementer.md; vocabulary rows for fenceRequired, root fence, derived fence, narrowing, registry, and the fence row amended. Service pin bumped. Added orchestrator-repo (root, D429) and p6-n005-pages (derived) fences, set on P6-N005. All checks pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The fence registry and field",
+          "path": "docs/process/state-model.md"
+        },
+        {
+          "title": "The execute close's three checks",
+          "path": "docs/process/task-loop.md"
+        },
+        {
+          "title": "fence vocabulary rows",
+          "path": "docs/vocabulary.md"
+        }
+      ]
     },
     {
       "id": "T775",
