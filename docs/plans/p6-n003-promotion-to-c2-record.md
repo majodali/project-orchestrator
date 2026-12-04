@@ -220,13 +220,15 @@ the tool both worked; the run is the result (RU-019).
 
 At this pull request's head: "form audit (full) — C2 / S0 /
 component/library / none/local; in play: 28 rules; version lag: none
-(pinned 1.6.0 is latest); deviations: K-003, K-004" and 43 findings,
+(pinned 1.6.0 is latest); deviations: K-003, K-004" and 44 findings,
 all violations. By kind:
 
-- **31, K-007.** Six are "plan has no Status line" against the six
-  records of §6 — mtool does not read a record's own first lines
-  (K-007's subject is plan documents; the plan's own reading, applied
-  since before this node). Twenty-five are "Status ... is outside
+- **32, K-007.** Seven are "plan has no Status line" against the six
+  records of §6 plus this document itself — mtool does not read a
+  record's own first lines (K-007's subject is plan documents; the
+  plan's own reading, applied since before this node), and this
+  document is the seventh record, named as such in §6. Twenty-five are
+  "Status ... is outside
   draft → active → (superseded | closed)" against every Status line
   in `docs/plans/` with one, mine and pre-existing alike — §6's stated
   reading, not fixed here, because fixing it would mean rewriting
