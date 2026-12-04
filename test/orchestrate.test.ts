@@ -1118,6 +1118,15 @@ describe("orchestration/orchestrator.json (criterion 5)", () => {
 
   const valid = JSON.parse(text) as Record<string, unknown>;
 
+  it("accepts the service's `triager` and `watch` sections, which it does not read", () => {
+    const withSections = {
+      ...valid,
+      triager: { enabled: true, trig: "trig_x", secret: "agent/x/triager" },
+      watch: { enabled: false },
+    };
+    expect(parseSettings(JSON.stringify(withSections)).ok).toBe(true);
+  });
+
   it("no longer carries a `repositories` key (P2-N056 criterion 3, 4)", () => {
     expect(valid).not.toHaveProperty("repositories");
   });
@@ -1141,6 +1150,8 @@ describe("orchestration/orchestrator.json (criterion 5)", () => {
       { ...valid, repositories: [{ repository: PROJECT, nodes: [] }] },
     ],
     ["`fire` as no object", { ...valid, fire: "on" }],
+    ["`triager` as no object", { ...valid, triager: "on" }],
+    ["`watch` as no object", { ...valid, watch: true }],
     [
       "`fire` with an unknown field",
       {
