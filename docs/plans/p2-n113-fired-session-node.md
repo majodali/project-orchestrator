@@ -1,12 +1,12 @@
 # The node a fired session is offered (P2-N113)
 
-Reader: the session that specifies, breaks down or executes this node,
-and the owner at its gate. Node P2-N113, C3 of P2-N071
+Status: done (T380, 2026-12-01). C3 of P2-N071
 ([its plan](p2-n071-break-down-and-repository.md),
 [its specification](../specs/p2-n071-break-down-and-repository.md)),
 added by that node's specify step (T374) for the third gap the owner's
-note of 2026-12-01 recorded ("Note the cause."). Written by the plan
-step, T380, 2026-12-01, from the service's source at `e7a5db6` of
+note of 2026-12-01 recorded ("Note the cause."). Reader: the session
+that specifies, breaks down or executes this node, and the owner at
+its gate. From the service's source at `e7a5db6` of
 majodali/project-orchestrator-service and from
 `orchestration/journal.jsonl` at `e9080f8` of this repository, which
 pins the service at `7022a99`.

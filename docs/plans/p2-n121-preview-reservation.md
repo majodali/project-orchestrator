@@ -1,10 +1,10 @@
 # A preview a verification can rely on for its own pull request (P2-N121)
 
-Reader: the session that specifies, breaks down or executes this node,
-and the owner at its gate. Node P2-N121, child of
+Status: broken-down (T677, 2026-12-03). Child of
 [service change verified before it is deployed](p2-n063-verify-before-deploy.md),
 added at the owner's instruction on 2026-12-01 as D294 on P2-N114
-answered. Written by its plan step, T677, from the service's source at
+answered. Reader: the session that specifies, breaks down or executes
+this node, and the owner at its gate. From the service's source at
 `dc74250` and this repository at `0d0a245`.
 
 **Outcome.** A verification that needs the preview is answered by its

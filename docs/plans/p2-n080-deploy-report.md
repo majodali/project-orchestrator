@@ -1,11 +1,11 @@
 # Report of a failed deploy after the service's own merge (P2-N080)
 
-Reader: the session that specifies or executes this node, and the
-owner at its gate. Node P2-N080, child of P2-N001 (Orchestration
+Status: done (T321, 2026-11-30). Child of P2-N001 (Orchestration
 service), added at the owner's instruction, 2026-11-27, under D148.
-Written by the plan step, T321, 2026-11-30, from the service's source
-at `49d5f77` of majodali/project-orchestrator-service (its `main` that
-day; this repository pins `7022a99`).
+Reader: the session that specifies or executes this node, and the
+owner at its gate. From the service's source at `49d5f77` of
+majodali/project-orchestrator-service (its `main` that day; this
+repository pins `7022a99`).
 
 ## Outcome
 

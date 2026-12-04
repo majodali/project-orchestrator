@@ -1,12 +1,12 @@
 # Bounded size of the service's answers (P2-N081)
 
-Reader: the session that specifies or executes this node, and the
-owner at its gate. Node P2-N081, child of P2-N001 (Orchestration
+Status: done (T331, 2026-12-01). Child of P2-N001 (Orchestration
 service), added at the owner's instruction, 2026-11-27, under D148
-(standing). Written by the plan step, T331, 2026-12-01, from the
-service's source at `a28139c` of majodali/project-orchestrator-service
-(its `main` that day; this repository pins `7022a99`) and from
-`orchestration/state.json` at `3e2586e` of this repository.
+(standing). Reader: the session that specifies or executes this node,
+and the owner at its gate. From the service's source at `a28139c` of
+majodali/project-orchestrator-service (its `main` that day; this
+repository pins `7022a99`) and from `orchestration/state.json` at
+`3e2586e` of this repository.
 
 ## Outcome
 
