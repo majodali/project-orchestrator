@@ -24028,6 +24028,27 @@
       "summary": "Make preview.yml (and check deploy.yml) supply the smoke test's whole environment from the deployed ref, so a PR adding a required smoke-test env var passes its own preview run; update runbook.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T745",
+      "node": "P5-N068",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsoEzSbpVEUtgB1tiW",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T05:36:18Z",
+      "closed": null,
+      "base": "f0ef30a8edd2860edaa4994d0a5fb35217fc0bb2",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of C6's verification (owner's queue in the empty panel): merge origin/main to pick up the test fixes, fix the TS1117 duplicate-property build break the merge leaves in panelLeadsCheck.ts.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
