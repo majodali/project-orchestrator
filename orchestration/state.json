@@ -617,7 +617,7 @@
       "kind": "work",
       "title": "The merge rule in the service and the view",
       "outcome": "The service resolves a node's merge rule from the node and the project, defers the done move under owner approves, and finishes the node at the owner's accept, a noticed hand merge or the owner's instruction, recording which.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N008",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -628,7 +628,7 @@
         "plan": "docs/plans/p6-n008-merge-rule-on-a-node.md",
         "spec": "docs/specs/p6-n008-merge-rule-on-a-node.md"
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": "Child A of P6-N008, from its plan (docs/plans/p6-n008-merge-rule-on-a-node.md, The children) and its specification (docs/specs/p6-n008-merge-rule-on-a-node.md, Entered by the break down step). Entered specified by the break down step, T617, so it offers execute and needs no planning step of its own.\n\nIts criteria are the specification's fourteen, \"Criteria of child A (the service and the view)\", read against majodali/project-orchestrator-service at c4a143f. They superseded the plan's thirteen, which T617 replaced with a pointer, so the specification's list is the only one: its 2 splits out the settings read, 3 carries D433, 6 follows F2 and F3, 9 follows F4, 12 follows F5, and 13 is named separately. The shapes of the field, the setting, effectiveMergeRule, deferredCauses, what a pass does and its stop, the merge-rule-finished journal line, merge_rule_check and the claim's answer are in the specification's \"The shapes\". D433 settles who may set the field (any session may set owner-approves, the owner alone on-green), D440 who may clear it (the owner alone), D434 where the process page goes, and D441 that merge_rule_check is a tool the triager session calls on its hourly run, as watch_check_quiet is (D335).\n\nWrites majodali/project-orchestrator-service, in the project's permanently approved scope (RU-016). No dependency: independent of P6-N005 to P6-N007 and P6-N009 to P6-N011, touching neither the fence, the acceptance check, the tool points nor the review rules (RU-018), and composing with P6-N014 where both defer the same done move. Child B, P6-N028, waits on this node because it describes what this node enforces."
     },
     {
@@ -636,7 +636,7 @@
       "kind": "check",
       "title": "Verification of The merge rule in the service and the view",
       "outcome": "P6-N027 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N027",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -647,7 +647,7 @@
         "plan": "docs/plans/p6-n008-merge-rule-on-a-node.md",
         "spec": "docs/specs/p6-n008-merge-rule-on-a-node.md"
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": null
     },
     {
@@ -25335,7 +25335,7 @@
       "id": "T788",
       "node": "P6-N029",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsFTogLMm5yRMLTge9",
@@ -25344,11 +25344,11 @@
         "out": null
       },
       "opened": "2026-12-04T22:18:12Z",
-      "closed": null,
+      "closed": "2026-12-04T22:25:39Z",
       "base": "d52740631864408968a8bafdee9bdeb8f5fbfb1d",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P6-N027, The merge rule in the service and the view, against its criteria: the rework after T780's failed verification of criterion 7 (merge_rule_check ordering and cap tests, heldForMergeRule sort).",
+      "ref": "95ddbf05a12e7a8857a166c0e7a07ac497b109a1",
+      "pr": "majodali/project-orchestrator-service#126",
+      "summary": "All 14 criteria met. Criterion 7's rework verified: the sort now reads the check node's last closed task, and its test fails on the old code; the ten-a-pass cap is tested. Build, 1234 tests, lint and format pass in a read-only clone; plan-state check passes over a state carrying mergeRule.",
       "notes": null,
       "taken": "service"
     },
