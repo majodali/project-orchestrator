@@ -4983,10 +4983,7 @@
       "parent": "P2-N136",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T696: Failed. 18a, 18b, 18d, 18e met; six CI checks green at 499c399. 18c not met: the safety poll is removed, but no requests-per-hour figure is restated anywhere, and the only in-tree statement, routes.ts's \"120 an hour\", is deleted. Restate it, counting the S3 marker read every /view/version answer now makes, cache hits included."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -25640,7 +25637,7 @@
       "id": "T800",
       "node": "P2-N136",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrEDNNedKCGAYy6NU5",
@@ -25649,11 +25646,11 @@
         "out": null
       },
       "opened": "2026-12-04T22:58:50Z",
-      "closed": null,
+      "closed": "2026-12-04T23:28:28Z",
       "base": "3f09659d38926080a6f68c94b5b26ecf8757fa8c",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of T696: restate the requests-per-hour figure for criterion 18c, counting the S3 marker read every /view/version answer makes, cache hits included.",
+      "ref": "0988d55f5ce1997ee2512f5953acaa4ad0ce989b",
+      "pr": "majodali/project-orchestrator-service#138",
+      "summary": "Restated the requests-per-hour figure criterion 18c needed: routes.ts's route doc now states the GitHub read stays capped at 1,800/hour (VERSION_CACHE_MS), with no safety-poll figure to add back, and that unexpectedFor's S3 read now runs on every call before that cache, up to 1,200/hour per tab.",
       "notes": null,
       "taken": "service"
     },
