@@ -2436,7 +2436,10 @@
       "parent": "P5-N050",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T782: Criterion 20 not met: the built-view record names no method and no plan commit, and its figures do not reproduce at pinned f34f28b over the real plan — I measure 52 rows (recorded 85), 30 (68), 6,838 characters (6,156); criterion 4's entry records \"met\", no number. Criteria 1-19 met; all 25 browser checks pass."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -25194,7 +25197,7 @@
       "id": "T782",
       "node": "P5-N084",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtYUGpebzaUeDqGWnx",
@@ -25203,11 +25206,11 @@
         "out": null
       },
       "opened": "2026-12-04T22:05:01Z",
-      "closed": null,
+      "closed": "2026-12-04T22:20:12Z",
       "base": "de03d6e1ead4f645aefe0782bea0d50080f5f9c9",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N050, the view redesigned for comprehension, attention, progress and reach, against its specification's criteria, after T772 closed blocked on criterion 20.",
+      "summary": "Criterion 20 not met: the built-view record names no method and no plan commit, and its figures do not reproduce at pinned f34f28b over the real plan — I measure 52 rows (recorded 85), 30 (68), 6,838 characters (6,156); criterion 4's entry records \"met\", no number. Criteria 1-19 met; all 25 browser checks pass.",
       "notes": null,
       "taken": "service"
     },
