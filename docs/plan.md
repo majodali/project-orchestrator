@@ -41,6 +41,7 @@ Gated nodes:
 - A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [executing] — T610
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
+- Verification of Search that reaches any node in two actions (P5-N072) [majodali/project-orchestrator-service] [specified] — T736
 - Verification of The owner's queue in the empty panel (P5-N073) [majodali/project-orchestrator-service] [specified] — T735
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
@@ -395,6 +396,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A search box filters the tree as the owner types, over title, identifier and outcome, and clicking a match selects that node, unfolds its path and opens its panel: two actions to any node.
     after P5-N063 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
     Note: Child C5 of P5-N050, the answer to the owner's words about finding and drilling down in few steps. Criteria: the three items under C5 in docs/specs/p5-n050-view-redesign.md, The children; the behaviour is that document's section Search, and reach in two actions. A node shows when it matches, when an ancestor matches, or when a descendant matches, so every match is reachable and no branch shows whose subtree holds no match; ancestor paths are dimmed and matched text marked. Clearing the box restores the fold state the owner had before typing. The box sits in the row above the tree with the "Next needing you" control, "Collapse all" and the count shown of the total; the four fold presets go (the plan, What is removed from the page). Waits for P5-N063, which builds the row the box sits in. Work in majodali/project-orchestrator-service, src/view/appScript.ts and treePage.ts; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031). It rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy).
+    - check: **Verification of Search that reaches any node in two actions** (P5-N072, specified) [majodali/project-orchestrator-service]
+      P5-N067 is verified against its outcome.
+      [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
   - **The owner's queue in the empty panel** (P5-N068, verifying) [majodali/project-orchestrator-service]
     With no node selected the panel is what the owner has to act on: every open decision, every start waiting on approval and every held node, each a link that selects its node.
     after P5-N063 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md) · 1 open decision
