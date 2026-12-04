@@ -7921,10 +7921,7 @@
       "parent": "P2-N188",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T737: Criterion 5 not met: at head 79fb71f, Build, Test, Lint, Format and Browser checks are red, and npm ci exits 2 on panelLeadsCheck.ts TS2322 — reproduced locally. Main eed3469 fixes it (build, lint, format and 1128 tests pass); the branch predates it. Rework: merge main into t725-p2-n188-bucket-deploy-role, re-run checks. Criteria 1-4, 6 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -24332,7 +24329,7 @@
       "id": "T753",
       "node": "P2-N188",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "cse_015Vm2MsysDPW2jMabTLk4ar",
@@ -24341,11 +24338,11 @@
         "out": null
       },
       "opened": "2026-12-04T08:04:26Z",
-      "closed": null,
+      "closed": "2026-12-04T08:10:39Z",
       "base": "7319dabd159785007d312c60b54ccf38c068ab50",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: merge main into t725-p2-n188-bucket-deploy-role to pick up main's TS2322 fix (eed3469) and re-run checks on PR #145.",
+      "ref": "69527054c1d0a40018b669d249000830e96f793d",
+      "pr": "majodali/project-orchestrator-service#145",
+      "summary": "Merged main (eed3469, which fixes the panelLeadsCheck.ts TS2322 that broke npm ci) into t725-p2-n188-bucket-deploy-role. Re-ran all checks: Build, Test (1138 passed, 4 skipped), Lint, Format, SAM validate, Browser checks all green at 6952705. Diff from main is docs-only, unchanged by the merge. Criteria 1-4 and 6 already met (T725); criterion 5 now met.",
       "notes": null,
       "taken": "service"
     },

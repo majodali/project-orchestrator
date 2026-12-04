@@ -42,7 +42,6 @@ Gated nodes:
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing] — T717
 - Verification of The fixture restored by every preview deploy (P2-N202) [majodali/project-orchestrator-service] [specified] — T755
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
-- The deploy role's permissions for the plan state bucket (P2-N188) [majodali/project-orchestrator-service] [verifying] — T753
 
 ## In progress, children carry the work
 
@@ -65,6 +64,7 @@ Gated nodes:
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
 - The fixture restored by every preview deploy (P2-N196) [majodali/project-orchestrator-service] [verifying]
+- The deploy role's permissions for the plan state bucket (P2-N188) [majodali/project-orchestrator-service] [verifying]
 - A preview that takes the smoke test's settings from the ref it deploys (P2-N207) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
@@ -99,7 +99,6 @@ Gated nodes:
 - Verification of Re-plan, prune and hand back (P4-N079) [specified] — T654: Four outcome clauses met (nodes re-planned, documents pruned, three proposals in one batch, pilot started; PRs 39, 44, 45 green, each on its own branch, rebuild.md only). Not met: M6's acceptance line still asks the orientation test for both repositories and the word count under 100,000. Rework: amend it per D460, strike the clause per D461.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The signed webhook route for pushes (P2-N187) [majodali/project-orchestrator-service] [specified] — T696: Failed. 18a, 18b, 18d, 18e met; six CI checks green at 499c399. 18c not met: the safety poll is removed, but no requests-per-hour figure is restated anywhere, and the only in-tree statement, routes.ts's "120 an hour", is deleted. Restate it, counting the S3 marker read every /view/version answer now makes, cache hits included.
-- Verification of The deploy role's permissions for the plan state bucket (P2-N203) [majodali/project-orchestrator-service] [specified] — T737: Criterion 5 not met: at head 79fb71f, Build, Test, Lint, Format and Browser checks are red, and npm ci exits 2 on panelLeadsCheck.ts TS2322 — reproduced locally. Main eed3469 fixes it (build, lint, format and 1128 tests pass); the branch predates it. Rework: merge main into t725-p2-n188-bucket-deploy-role, re-run checks. Criteria 1-4, 6 met.
 
 ## The plan
 
@@ -1047,8 +1046,6 @@ Documents: [plan](plans/orchestration-service.md).
 - **The deploy role's permissions for the plan state bucket** (P2-N188, verifying) [majodali/project-orchestrator-service]
   The deploy role's permissions page names what creating and managing the plan state bucket needs, for production and the preview, so the owner can apply it and production deploys again.
   Note: Added at the owner's instruction, 2026-12-03 (D477: "add the node for the fix"). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204): the pull request changes documents only; applying the statement in AWS is the owner's action and is asked at close. Why. majodali/project-orchestrator-service#129 (P2-N135) added `PlanStateBucket`, an AWS::S3::Bucket, to template.yaml. The deploy of its merge commit 5448428 failed (run 47214781659): CREATE_FAILED on PlanStateBucket with code 403, and the stack rolled back, so production still serves f7fe2da. docs/deploy-role-permissions.md allows the deploy role S3 actions only on `aws-sam-cli-managed-default-*`, and #129 did not change that page or name an owner action. Every later merge fails the same way until the role is widened. A rerun before then fails again. Criteria. 1. docs/deploy-role-permissions.md gains a statement, written out in full, for the bucket CloudFormation creates for `PlanStateBucket` in the service's stack: the actions its creation, update, tagging, encryption, public access block and deletion need, and the lifecycle configuration P2-N137 will add, on the narrowest resource the generated name allows. The pull request quotes the failed run's own event for the denied action, or says that the log does not carry it and how the list was derived. 2. docs/deploy-role-permissions-preview.md is checked the same way for the preview stack, and the pull request says whether the preview role needs the same statement, citing a preview run on a commit that carries the bucket. 3. docs/runbook.md gains an owner action for it, in the form of the others there, with the console steps and the check that it took. 4. The page says in one sentence that a pull request adding a resource type to template.yaml updates this page and names the owner action before it merges; the implementer's role page is not changed here. 5. No code and no template change. No file the service owns is touched. Build, tests, lint and format pass. 6. At close the session asks the owner, as an owner action, to apply the statement and then repeat the failed deploy; it applies nothing itself.
-  - check: **Verification of The deploy role's permissions for the plan state bucket** (P2-N203, specified, blocked: T737: Criterion 5 not met: at head 79fb71f, Build, Test, Lint, Format and Browser checks are red, and npm ci exits 2 on panelLeadsCheck.ts TS2322 — reproduced locally. Main eed3469 fixes it (build, lint, format and 1128 tests pass); the branch predates it. Rework: merge main into t725-p2-n188-bucket-deploy-role, re-run checks. Criteria 1-4, 6 met.) [majodali/project-orchestrator-service]
-    P2-N188 is verified against its outcome.
 - **The checks on every push to main** (P2-N205, done 2026-12-04) [majodali/project-orchestrator-service]
   Every push to the service's main runs its build, tests, lint and format, so two pull requests that pass alone and break together are seen at once and reported.
   1 open decision
