@@ -32990,6 +32990,14 @@
       ],
       "derivesFrom": null,
       "note": "This project's first root fence, patterns approved by D429."
+    },
+    "p6-n005-pages": {
+      "derivesFrom": "orchestrator-repo",
+      "select": [
+        "docs/",
+        ".claude/"
+      ],
+      "note": "Derived from orchestrator-repo, narrowed to the process pages and role pages."
     }
   },
   "highWater": {
