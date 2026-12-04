@@ -23810,7 +23810,7 @@
       "id": "T738",
       "node": "P2-N196",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Ms5GNdF7XPDPTW1zJX",
@@ -23819,11 +23819,11 @@
         "out": null
       },
       "opened": "2026-12-04T00:35:27Z",
-      "closed": null,
+      "closed": "2026-12-04T00:56:38Z",
       "base": "dbadd8a60883728360c76428d0d98fe1ddc4da90",
       "ref": null,
-      "pr": null,
-      "summary": "Rework P2-N196: fix criterion 13 (no end-to-end preview-reset run recorded) and the failing PR checks on #142.",
+      "pr": "majodali/project-orchestrator-service#142",
+      "summary": "Merged main, fixing all 5 failing PR checks (pre-existing tsc/mergeCommitSha break, unrelated to this node). Verified criteria 9-12 correct in code. For criterion 13, dirtied the fixture exactly as D293 describes, then dispatched a preview deploy to exercise the reset — it failed on the PlanStateBucket IAM gap D493 already flags.",
       "notes": null,
       "taken": "service"
     }
@@ -31488,6 +31488,30 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T726 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D498",
+      "node": "P2-N196",
+      "question": "D493 (node P2-N188) already asks the owner to apply the PlanStateBucketManagement IAM policy edit to both deploy roles. Confirmed again here: preview deploy run 47239025199, dispatched against this pull request to carry this node's own commit (needed to exercise criterion 13 against a deployed project_reset), failed at CREATE_FAILED on PlanStateBucket with the same s3:CreateBucket denial as D493 reports; CloudFormation rolled back cleanly, nothing left broken on the stack itself. Criterion 13 cannot be exercised until a preview deploy of this node's commit succeeds, which needs D493's fix first. Apply it, then dispatch preview.yml against this pull request (or the rework task that follows) to record criterion 13.",
+      "options": [],
+      "default": "Apply D493's fix (docs/deploy-role-permissions-preview.md's PlanStateBucketManagement statement) to project-orchestrator-service-preview-deploy, then re-dispatch preview.yml against this pull request so criterion 13 can be exercised and recorded on the next rework.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T738 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D499",
+      "node": "P2-N196",
+      "question": "Exercising criterion 13's first half (dirtying the fixture the way D293 describes) left majodali/orchestrator-preview's P1-N002 held gated, under a closed task T003 (taken: assistant), reproducing D293 exactly. It cannot be repaired by hand from this session: the node offers no step to open a task on, and node_update refuses without one. It is designed to self-heal once this node's project_reset is deployed and called against the fixture (literally what criterion 13 demonstrates) — should it stay dirtied until then, or should the owner reset majodali/orchestrator-preview by hand sooner, in case another node's preview exercise needs it clean first?",
+      "options": [],
+      "default": "Leave it: it self-heals once this node's project_reset deploys and criterion 13 is exercised for real; no other session is known to need the fixture clean before then.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T738 at close.",
       "standing": false,
       "source": null
     }
