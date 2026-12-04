@@ -5130,7 +5130,7 @@
       "kind": "work",
       "title": "The store's cost and what a read at a commit means",
       "outcome": "The resources created, their monthly cost at the plan's present size and the figure the owner approved are on record in the service's documents, which also say that a read at a commit reads the record.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -5145,6 +5145,25 @@
       },
       "done": null,
       "note": "Criterion 20 of docs/plans/p2-n025-service-state-store.md, the one record criterion the specification leaves inside C4.\n\nWhat a reviewer checks:\n1. The resources created are listed, each named as template.yaml declares it.\n2. Their monthly cost at the plan's present size is read and recorded — the plan measured the state file at 812,564 bytes and the journal at 882,582 — beside the figure the owner approved, D243. Recorded whichever way the number falls (RU-019).\n3. plan_read at a ref is documented as a read of the record, not a second truth: rule 5 of the plan, which D014 agrees with and which is not superseded.\n4. The record is in the service repository's own documents, which ride with the code they describe. This repository's five superseded records are P2-N138's, under criterion 19, and not this child's.\n\nAfter the store and the mirror, so the cost is measured against resources that exist and have run rather than estimated."
+    },
+    {
+      "id": "P2-N215",
+      "kind": "check",
+      "title": "Verification of The store's cost and what a read at a commit means",
+      "outcome": "P2-N191 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N191",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n025-service-state-store.md",
+        "spec": "docs/specs/p2-n025-held-state.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N192",
@@ -26096,7 +26115,7 @@
       "id": "T812",
       "node": "P2-N191",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mqf73Gzedy1cLEeEkc",
@@ -26105,11 +26124,11 @@
         "out": null
       },
       "opened": "2026-12-04T23:44:22Z",
-      "closed": null,
+      "closed": "2026-12-04T23:56:40Z",
       "base": "6eb933efc017021694e4f32dc977a04e9ebf19c4",
-      "ref": null,
-      "pr": null,
-      "summary": "Record C4's created resources, their monthly cost against D243, and document plan_read at a ref as a read of the record, not a second truth.",
+      "ref": "7f6634199920f5a3a76ef5aca18890b35aa1d7ec",
+      "pr": "majodali/project-orchestrator-service#156",
+      "summary": "Listed C4's resources as template.yaml names them, recorded the held state's measured monthly cost (~$0.64, from real journal write-volume x published AWS list prices) beside D243, and documented plan_read at a ref as a read of the record, in docs/runbook.md.",
       "notes": null,
       "taken": "service"
     },
