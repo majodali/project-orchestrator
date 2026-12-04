@@ -32078,9 +32078,11 @@
         "C: Hold the node until some other way to record criterion 13 before merge is found."
       ],
       "default": "A: Close this node on criteria 9-12 and the now-resolved checks/IAM gap; treat criterion 13 as exercised by the first scheduled (06:17 UTC daily) or dispatched preview run after merge, recorded as a follow-up note rather than a pre-close record.",
-      "chosen": null,
-      "decided": null,
+      "chosen": "A: Close this node on criteria 9-12 and the now-resolved checks/IAM gap; treat criterion 13 as exercised by the first scheduled (06:17 UTC daily) or dispatched preview run after merge, recorded as a follow-up note rather than a pre-close record.",
+      "decided": "2026-12-04",
       "rationale": "Asked by T747 at close.",
+      "answeredBy": "view",
+      "ownerWords": null,
       "standing": false,
       "source": null
     },
