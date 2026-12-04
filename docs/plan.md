@@ -40,6 +40,7 @@ Gated nodes:
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T698
 - The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [executing] — T713
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing] — T717
+- Verification of The fixture restored by every preview deploy (P2-N202) [majodali/project-orchestrator-service] [specified] — T755
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 - The deploy role's permissions for the plan state bucket (P2-N188) [majodali/project-orchestrator-service] [verifying] — T753
 - Verification of The checks on every push to main (P2-N210) [majodali/project-orchestrator-service] [specified] — T754
@@ -909,6 +910,9 @@ Documents: [plan](plans/orchestration-service.md).
       Every preview deploy writes the fixture project back to its reset state in one commit, through project_reset, which refuses any project a deployment's RESETTABLE_PROJECTS does not name.
       [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
       Note: Criteria 9 to 13 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. project_reset on its own store entry point (F5: store.write can neither clear a journal nor write over a base state that does not parse, which is D293's case), RESETTABLE_PROJECTS as configuration and never code (D067), template.yaml's empty default rather than a deploy.yml line (F6), and the preview.yml step that posts the reset state after the endpoint and firedFor checks (F7). Independent of the reservation, P2-N194 (RU-018), so it may be dispatched alongside it. Starts by itself (D204); the owner's actions are none, RESETTABLE_PROJECTS coming from a variable the preview already reads. D474 answered A: project_reset may ship in the production function on its configuration bound.
+      - check: **Verification of The fixture restored by every preview deploy** (P2-N202, specified) [majodali/project-orchestrator-service]
+        P2-N196 is verified against its outcome.
+        [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
     - **The reviewer's page and the process pages on the reservation** (P2-N198, specified)
       The reviewer's page and the process pages say that one verification holds the preview stack and that the stack deploys only when a session asks, with the three terms and the daily refresh recorded.
       after P2-N194, P2-N196 · [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
