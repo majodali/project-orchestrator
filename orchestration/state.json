@@ -3824,10 +3824,7 @@
       "parent": "P4-N008",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T654: Four outcome clauses met (nodes re-planned, documents pruned, three proposals in one batch, pilot started; PRs 39, 44, 45 green, each on its own branch, rebuild.md only). Not met: M6's acceptance line still asks the orientation test for both repositories and the word count under 100,000. Rework: amend it per D460, strike the clause per D461."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -25263,7 +25260,7 @@
       "id": "T785",
       "node": "P4-N008",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsZYjTsGxM3Whfucq7",
@@ -25272,11 +25269,11 @@
         "out": null
       },
       "opened": "2026-12-04T22:15:22Z",
-      "closed": null,
+      "closed": "2026-12-04T22:19:44Z",
       "base": "7c58a616e17280ae067c0a591fe614bbbd9ad75b",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: amend M6's acceptance line in rebuild.md per D460 (second repository's orientation test carried by P2-N006) and D461 (strike the word-count clause), per the failed verification.",
+      "ref": "02da33eddd3af970f98932826a640d1356e91b00",
+      "pr": "majodali/project-orchestrator#204",
+      "summary": "Amended M6's acceptance line in rebuild.md: this repository's orientation test stands (D070); the second repository's is carried by P2-N006, not this milestone (D460). Struck the word-count clause, already met by child 8's record (D461, RU-019).",
       "notes": null,
       "taken": "service"
     },
