@@ -357,10 +357,7 @@
       "parent": "P6-N003",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T766: Criterion 18 not met: the record §12 states 43 findings (31 K-007, six \"no Status line\"), the count for the tree without its own record file; mtool at head 8ac850a returns 44 (32 K-007, seven), the extra being K-007 against p6-n003-promotion-to-c2-record.md. Fix the numbers; its disposition class is already stated. Criteria 1-17, 19, 20 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -24734,7 +24731,7 @@
       "id": "T767",
       "node": "P6-N003",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqDn3bCmRArkNyeMnu",
@@ -24743,11 +24740,11 @@
         "out": null
       },
       "opened": "2026-12-04T19:37:51Z",
-      "closed": null,
+      "closed": "2026-12-04T19:43:03Z",
       "base": "2f100bd1b9edb931078dd44c8df7724ff9da114a",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix the finding count in the promotion record (§12) per T766's failed verification — mtool reports 44 (32 K-007, 7 no-Status-line) including K-007 against the record file itself, not 43.",
+      "ref": "b0cde90f6dfe7c6ecc2987104578e4258cd0df9b",
+      "pr": "majodali/project-orchestrator#201",
+      "summary": "Fixed §12 of the promotion record: mtool reports 44 findings (32 K-007, seven \"no Status line\"), not 43 (31, six) — the missing one is K-007 against the record document itself, already named in §6 as the seventh record with no Status line. Checks, tests, lint pass.",
       "notes": null,
       "taken": "delegated"
     },

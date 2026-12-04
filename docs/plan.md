@@ -21,7 +21,6 @@ Gated nodes:
 
 ## In flight
 
-- This project promoted to C2 (P6-N003) [verifying] — T767
 - Verification of A node's fence and the execute close's refusals (P6-N033) [majodali/project-orchestrator-service] [specified] — T768
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
@@ -37,6 +36,7 @@ Gated nodes:
 ## In progress, children carry the work
 
 - Adoption by Allegro (P6-N001) [broken-down]
+- This project promoted to C2 (P6-N003) [verifying]
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [broken-down]
 - A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [verifying]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down]
@@ -84,7 +84,6 @@ Gated nodes:
 
 ## Blocked
 
-- Verification of This project promoted to C2 (P6-N032) [specified] — T766: Criterion 18 not met: the record §12 states 43 findings (31 K-007, six "no Status line"), the count for the tree without its own record file; mtool at head 8ac850a returns 44 (32 K-007, seven), the extra being K-007 against p6-n003-promotion-to-c2-record.md. Fix the numbers; its disposition class is already stated. Criteria 1-17, 19, 20 met.
 - Verification of The merge rule in the service and the view (P6-N029) [majodali/project-orchestrator-service] [specified] — T640: Criterion 5: the deferred verify close answers no stop. 2 and 6: the view's updateNode and nodeActions get no resolved setting, so a setting-only node's gated hold is offered and lifted; no lift test. 7: closed-unmerged and no-pull-request cases untested. 8, 10, 13: no test for an already-merged verify close, the answer's bytes, or the accept path's journal line.
 - Verification of Re-plan, prune and hand back (P4-N079) [specified] — T654: Four outcome clauses met (nodes re-planned, documents pruned, three proposals in one batch, pilot started; PRs 39, 44, 45 green, each on its own branch, rebuild.md only). Not met: M6's acceptance line still asks the orientation test for both repositories and the word count under 100,000. Rework: amend it per D460, strike the clause per D461.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
@@ -155,9 +154,6 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   docs/classification.md declares C-tier C2, every obligation methodology v1.6.0 attaches to C2 is met or its omission declared, and the owner's ratification of the declaration is recorded.
   [plan](plans/p6-n003-promotion-to-c2.md), [spec](specs/p6-n003-promotion-to-c2.md)
   Note: Slot G2 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md, The children as field values). Read both before planning this node; P6-N001's note holds the owner's words verbatim. Gate 2 of the owner's three, placed here by D403 ("a child of this line"): this node drafts the amended declaration and the owner ratifies it. RU-007 ties the promotion to the moment this project begins orchestrating C2+ work, which is this line. Changes docs/classification.md. Criteria are written at this node's own plan step. Entered by the break down step, T559.
-  - check: **Verification of This project promoted to C2** (P6-N032, specified, blocked: T766: Criterion 18 not met: the record §12 states 43 findings (31 K-007, six "no Status line"), the count for the tree without its own record file; mtool at head 8ac850a returns 44 (32 K-007, seven), the extra being K-007 against p6-n003-promotion-to-c2-record.md. Fix the numbers; its disposition class is already stated. Criteria 1-17, 19, 20 met.)
-    P6-N003 is verified against its outcome.
-    [plan](plans/p6-n003-promotion-to-c2.md), [spec](specs/p6-n003-promotion-to-c2.md)
 - **Allegro's plan state in its own repository** (P6-N004, identified)
   majodali/allegro-plan is a project of this deployment, Allegro's session files name it and carry no model, the interim backlog rule is written here, and one real Allegro node has run the whole loop.
   after P6-N002, P6-N003
