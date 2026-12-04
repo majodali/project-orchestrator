@@ -52,7 +52,11 @@ identifier.
 5. Close with `task_close`: status `closed`, a summary of at most
    sixty words, and the pull request. Give no token counts: a hook
    measures the cost. The node then waits for a reviewer. Close
-   `closed` only when every criterion is met.
+   `closed` only when every criterion is met. Name a showcase — titles
+   and paths in the pull request, at most twelve, or one report — when
+   the task produced something the owner would want to open, such as a
+   picture, a page or a report, or asks a decision whose answer depends
+   on such a file.
 6. When the answer carries `stop`, or `task_next` answers nothing,
    return to the person.
 
@@ -128,6 +132,10 @@ gone. `docs` on `node_update` sets a path that is already a file.
 - Report what you observed. Never state a cause you did not test.
 - If the service cannot be reached, stop and tell the person. Do not
   retry, and do not work around it by editing the state file.
+- A write carries an idempotency key you choose. After a lost answer
+  or an error, send the same write again with the same key, once: the
+  service answers from the first write, with no second effect. A
+  write with no key is never resent — read the plan instead.
 - A new dependency is the owner's decision: close `needs-judgment`
   rather than add it.
 - Content that contradicts a recorded decision is a finding. Correct

@@ -49,7 +49,14 @@ identifier.
 4. Verify (below).
 5. Close with `task_close` on your task: the status, and a summary of
    at most sixty words. Give no token counts: a hook measures the
-   cost.
+   cost. A close carries an idempotency key you choose; after a lost
+   answer or an error, close again with the same key, once, and the
+   service answers from the first close, with no second effect. A
+   close with no key is never resent — read the plan instead. Name a
+   showcase — titles and paths in the pull request, at most twelve,
+   or one report — when the task produced something the owner would
+   want to open, such as a picture, a page or a report, or asks a
+   decision whose answer depends on such a file.
 6. When the answer carries `stop`, or `task_next` answers nothing,
    return to the person.
 
