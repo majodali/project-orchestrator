@@ -31530,9 +31530,11 @@
         "Leave it: record the trap in docs/runbook.md's \"How a preview is started\" and let each such node evidence its deploy criterion from the post-merge check instead."
       ],
       "default": "Add a node: have preview.yml supply smoke-test.sh's whole environment from repository variables, or have the deploy step read the env from the deployed ref, so a newly required variable arrives with the script that requires it.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T719 at close.",
+      "chosen": "Add a node: have preview.yml supply smoke-test.sh's whole environment from repository variables, or have the deploy step read the env from the deployed ref, so a newly required variable arrives with the script that requires it.",
+      "decided": "2026-12-04",
+      "rationale": "The owner answered in the assistant session, 2026-12-04, and the session closed the decision on their words. The session recommended this answer. The node is added the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3. Add all three",
       "standing": false,
       "source": null
     },
