@@ -2662,6 +2662,25 @@
       "note": null
     },
     {
+      "id": "P5-N085",
+      "kind": "work",
+      "title": "A node that needs your approval shown as needing you while it waits",
+      "outcome": "A node whose start needs the owner's approval shows the needs-you mark and is counted in the owner's queue whatever else it waits on, with what it waits on still named.",
+      "stage": "specified",
+      "parent": "P5-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-04 (D520, raised by the reviewer of P5-N050 at T795: \"D520 - open the node\"). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204).\n\nWhy. The owner's fault report of 2026-12-03, recorded in P5-N050's note: a node that needs the owner should show that mark whatever else it waits on, and be counted in \"needs you\". src/model/check.ts returns \"waiting\" for a node with an unfinished dependency before it reads start === \"approve\", so on 2026-12-04 P6-N004, P6-N012 and P2-N195 showed the waiting mark and the owner's queue listed 0 starts waiting on approval, though each node's panel said \"Approve the start\".\n\nCriteria.\n1. A node with start === \"approve\" and an unfinished dependency is classified as needing the owner, not as waiting, wherever the view marks or counts nodes: the tree, the \"Next node that needs you\" count and the owner's queue. A node on hold, paused by an ancestor, or with a task open is classified as it is today.\n2. Such a node still names what it waits on, in its row or its panel, so the owner sees that approving it now starts nothing until the dependency is done.\n3. Approving the start early works from the view and leaves the node waiting on its dependency; it then starts by itself when the dependency is done. If the service refuses an early approval today, the pull request says so and that is an ask at close, not a change made here.\n4. The offer rule is unchanged: task_next offers no step of a node whose dependency is not done or whose start is not approved. A test pins it.\n5. Tests cover the three nodes' shape (approve and waiting), a node only waiting, and a node only needing approval. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+    },
+    {
       "id": "P3-N001",
       "kind": "work",
       "title": "Project comprehension and continuous implementation",
