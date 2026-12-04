@@ -199,9 +199,12 @@ Depends on: 3, 7.
 Executed 2026-11-17 (task T146). The rule, the lists and the numbers:
 [record of the finished parts](../archive/plans/rebuild-record.md).
 
-Acceptance of the milestone: the orientation test passes for both
-repositories; the word count under `docs/` is below 100,000 excluding
-`docs/archive/`; no node outside the P3 line holds on this milestone.
+Acceptance of the milestone: the orientation test passes for this
+repository, met 2026-11-16 (D070); the second repository's orientation
+test is carried by P2-N006, not by this milestone (D460); no node
+outside the P3 line holds on this milestone. The word-count clause is
+struck (D461): it was this milestone's one-time pruning measure, met
+by child 8's 2026-11-17 record (RU-019).
 
 ## One branch for each pull request (P4-N038)
 
