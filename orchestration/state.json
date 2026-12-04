@@ -2149,10 +2149,7 @@
       "parent": "P5-N068",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T716: Criterion met at 9b620cc: my own browser check, build, 1032 tests, lint, format and all six CI checks pass. Close refused — PR #135 conflicts with main again after P5-N065's merge (90aaf3a). Rework: merge origin/main into t682-p5-n068-owners-queue, resolve src/view/treePage.ts (the \"does NOT build\" comment, the imports); also make ownerQueueCheck.ts wait for data-node-panel-for, not data-selected, which races."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -23532,7 +23529,7 @@
       "id": "T726",
       "node": "P5-N068",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mt8NRoZjkyzsfqwweF",
@@ -23541,11 +23538,11 @@
         "out": null
       },
       "opened": "2026-12-03T23:38:20Z",
-      "closed": null,
+      "closed": "2026-12-04T00:19:32Z",
       "base": "008e5e673e967ebd5314b386455d70ffd2f6976a",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of PR #135: resolve main-merge conflict in t682-p5-n068-owners-queue again, and fix ownerQueueCheck.ts to wait on data-node-panel-for instead of the racing data-selected attribute.",
+      "ref": "819c8db9ae5f4eec2d6688709de16c456810581c",
+      "pr": "majodali/project-orchestrator-service#135",
+      "summary": "Merged main into t682-p5-n068-owners-queue again, resolving treePage.ts's doc-comment conflict (C3 now built on main; keep C6 built here). Made ownerQueueCheck.ts wait for data-node-panel-for, not the racing data-selected. Fixed a pre-existing tsc error in panelLeadsCheck.ts (missing mergeCommitSha) breaking the build for every PR off main. Build, lint, format, browser check and 1087/1104 tests pass; 17 pre-existing unrelated test failures remain.",
       "notes": null,
       "taken": "service"
     },
@@ -31381,6 +31378,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T733 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D497",
+      "node": "P5-N068",
+      "question": "17 tests already fail on main, unrelated to P5-N068 (githubRateLimitGate.test.ts: 2, expecting HTTP 200 from a decision-close call, getting 404; previewRead.test.ts: 15, a shared test helper's opened result is undefined). Both predate this task and now fail PR #135's \"Test\" CI check (mergeable_state: blocked) along with every other open PR's. Add a node to find and fix the root cause?",
+      "options": [
+        "add a node to fix it",
+        "leave it for now; the owner will decide when it blocks a merge"
+      ],
+      "default": "add a node to fix it",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T726 at close.",
       "standing": false,
       "source": null
     }
