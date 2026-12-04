@@ -34004,9 +34004,11 @@
         "leave it unrecorded: the pilot's own verification covers orientation"
       ],
       "default": "add it as a criterion of P2-N184, under an execute task of that node",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T790 at close.",
+      "chosen": "add it as a criterion of P2-N184 (the pilot's first real tasks and the adoption record), under an execute task of that node",
+      "decided": "2026-12-04",
+      "rationale": "The owner answered in the assistant session, 2026-12-04, and the session closed the decision on their words. The session recommended this answer. The criterion is recorded in P2-N184's note the same day, as its ninth.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "4. D519 - yes record it",
       "standing": false,
       "source": null
     },
