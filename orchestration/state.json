@@ -32924,6 +32924,22 @@
       "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D514",
+      "node": "P5-N068",
+      "question": "Post-merge check unread: repository majodali/project-orchestrator-service, commit f34f28bc4c2efb511dd35a0c3bbb349a6946f345, pull request majodali/project-orchestrator-service#135 merged, node P5-N068 completed. Its checks were still running 60 minutes after the merge.",
+      "options": [
+        "rerun the failed run",
+        "add a node for the fix",
+        "accept that the commit is not live"
+      ],
+      "default": "rerun the failed run",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Opened by the service's merge watch check (P2-N080, criterion 13).",
+      "standing": false,
+      "source": null
     }
   ],
   "highWater": {

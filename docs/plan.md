@@ -8,6 +8,10 @@ its stage and its outcome. The state file holds the rest.
 
 ## Waiting on the owner
 
+Open decisions:
+
+- D514 on The owner's queue in the empty panel (P5-N068) [majodali/project-orchestrator-service]: Post-merge check unread: repository majodali/project-orchestrator-service, commit f34f28bc4c2efb511dd35a0c3bbb349a6946f345, pull request majodali/project-orchestrator-service#135 merged, node P5-N068 completed. Its checks were still running 60 minutes after the merge. Default: rerun the failed run
+
 Gated nodes:
 
 - Article 8 amendment proposal (P3-N012): Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.
@@ -380,7 +384,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Note: Child C5 of P5-N050, the answer to the owner's words about finding and drilling down in few steps. Criteria: the three items under C5 in docs/specs/p5-n050-view-redesign.md, The children; the behaviour is that document's section Search, and reach in two actions. A node shows when it matches, when an ancestor matches, or when a descendant matches, so every match is reachable and no branch shows whose subtree holds no match; ancestor paths are dimmed and matched text marked. Clearing the box restores the fold state the owner had before typing. The box sits in the row above the tree with the "Next needing you" control, "Collapse all" and the count shown of the total; the four fold presets go (the plan, What is removed from the page). Waits for P5-N063, which builds the row the box sits in. Work in majodali/project-orchestrator-service, src/view/appScript.ts and treePage.ts; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031). It rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy).
   - **The owner's queue in the empty panel** (P5-N068, done 2026-12-04) [majodali/project-orchestrator-service]
     With no node selected the panel is what the owner has to act on: every open decision, every start waiting on approval and every held node, each a link that selects its node.
-    after P5-N063 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
+    after P5-N063 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md) · 1 open decision
     Note: Child C6 of P5-N050, the answer to the owner's words about knowing what needs attention. Criteria: the one item under C6 in docs/specs/p5-n050-view-redesign.md, The children; the content is that document's section The panel, first paragraph. This is what the present counts line gestures at without being actionable (the plan, The panel). The check asserts the counts match the fixture's. Waits for P5-N063, which builds band 3's panel pane. Work in majodali/project-orchestrator-service, src/view/nodePanel.ts; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031). It rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy).
   - **A node panel that leads with what needs you** (P5-N069, done 2026-12-03) [majodali/project-orchestrator-service]
     A selected node's panel leads with its decisions and its outcome and criteria, and folds the rest: six sections in a fixed order, with room at the end for the items still to come.
