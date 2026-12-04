@@ -26011,6 +26011,27 @@
       "summary": "Verify P6-N031, What a run measures, in the process pages, against its criteria and outcome.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T811",
+      "node": "P2-N187",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtmrvxXwKfZ6RvRPkt",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T23:42:07Z",
+      "closed": null,
+      "base": "202d4293bf7bb51acfa76cf21be7d3d3046ee55e",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N136, the signed webhook route for pushes, against criteria 18a-18e, after T805 failed on PR #138 conflicting with main.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
