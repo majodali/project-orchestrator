@@ -5015,7 +5015,7 @@
       "kind": "work",
       "title": "The signed webhook route for pushes",
       "outcome": "A push to the default branch reaches the service's own signed route, a wrongly signed delivery is refused, an unexpected commit shows in the view as an alert when its push arrives, and the safety poll is removed.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N025",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -5028,7 +5028,7 @@
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": "Part C5 of P2-N025, placed after C3 and before C4 by D262, so the owner's alert mitigation arrives with the view's marker rather than after the held state. Criterion 18 of docs/plans/p2-n025-service-state-store.md, at depth as (a) to (e) in docs/specs/p2-n025-held-state.md, \"C5 — GitHub's notifications\".\n\nRoute POST /github/webhook on the HTTP API, authenticated not by the bearer token but by X-Hub-Signature-256: HMAC-SHA256 over the raw body with the App's webhook secret, compared with timingSafeEqual. An unsigned delivery and one signed with the wrong secret are refused 401 with nothing read or written. The secret is a Secrets Manager secret named under agent/project-orchestrator, which the function's existing IAM statement covers.\n\nThe owner's mitigation, their words in P2-N025's note, 2026-12-01: \"An additional mitigation we could adopt against divergence is to listen for changes on Github, so unexpected commits are noted and alerted to the user before they become a conflict.\" So a push touching one of the five owned files whose head commit the service did not make is recorded as an unexpected commit (D265) and written into C3's marker, so an open page shows it as an alert on its next poll, before any write of the service's meets it. A push the service made raises no alert, proven over both payloads. Detection needs no held state: the push payload's sender is the App's bot and the marker records the last SHA the service wrote.\n\nC3's safety poll is removed here and the requests-per-hour figure restated without it. docs/runbook.md Step 3's \"No webhook is needed\" is replaced by the route, the event (push on the default branch) and the secret.\n\nOwner action O-N025-3 — create the webhook with its secret and point it at the route — is a credential only the owner holds, so the node starts on approval (D204)."
     },
     {
@@ -5036,7 +5036,7 @@
       "kind": "check",
       "title": "Verification of The signed webhook route for pushes",
       "outcome": "P2-N136 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N136",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5047,7 +5047,7 @@
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": null
     },
     {
@@ -26042,7 +26042,7 @@
       "id": "T811",
       "node": "P2-N187",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtmrvxXwKfZ6RvRPkt",
@@ -26051,13 +26051,27 @@
         "out": null
       },
       "opened": "2026-12-04T23:42:07Z",
-      "closed": null,
+      "closed": "2026-12-04T23:48:11Z",
       "base": "202d4293bf7bb51acfa76cf21be7d3d3046ee55e",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N136, the signed webhook route for pushes, against criteria 18a-18e, after T805 failed on PR #138 conflicting with main.",
+      "ref": "dbe537104aca761599a9d060485ad0ed28073387",
+      "pr": "majodali/project-orchestrator-service#138",
+      "summary": "Passed. 18a-18e met at #138 head dbe5371: route, signature refusals, safety poll gone with both rates restated (1,800/h GitHub, 1,200/h per tab S3), marker alert and its clearing, both service-made payloads. Six CI checks green, mergeable clean, branch and scope clean. My own build, lint, test (1321 passing) and format green.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "defect",
+          "text": "appScript.ts: the unexpected banner goes into main, and the same tick's SHA change can replace the page and drop it; it returns on the next POLL_MS tick (<=3s). Code-read, not run."
+        },
+        {
+          "kind": "test-gap",
+          "text": "webhookRoute.test.ts's two 401 tests assert no marker write but not no marker read; 18b's \"nothing read\" rests on route.ts verifying the signature before any read."
+        },
+        {
+          "kind": "cost",
+          "text": "routes.ts: unexpectedFor's S3 read runs on every /view/version call, before the SHA cache, so cache hits read S3 too: up to 1,200/hour per tab. Stated in the route doc, bounded by no criterion."
+        }
+      ]
     },
     {
       "id": "T812",
