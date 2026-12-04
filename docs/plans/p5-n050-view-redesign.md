@@ -209,17 +209,44 @@ pull-request checks (P5-N031, P5-N039) or by a count, over this
 project's plan at the same widths as the measurements above. A number
 in brackets is what the present view measures, for comparison.
 
+Criteria 1 to 5's built-view measurement, criterion 20's record: taken
+2026-12-04, after the last child, P5-N075, closed, with all 25 browser
+checks passing. Method: Chromium (Playwright), signed in at
+`/view/sign-in`, driven headless at 1600 × 1000 and at 1280 × 800
+against `tsx src/localServer.ts` from the service repository pinned at
+`f34f28b` (f34f28bc4c2efb511dd35a0c3bbb349a6946f345, this repository's
+`package.json` pin), with `VIEW_FIXTURE_DIR` a checkout of this
+repository and `VIEW_FIXTURE_SHA` both pinned to commit `51a99e6`
+(51a99e6573b172d62d782924a8f47cf6fff0a7f3) — the plan commit the
+figures below are measured at, not the moving real plan T781 read
+without naming a commit, which is why they did not reproduce (T782).
+Rows fully on screen: `getBoundingClientRect()` over every `[data-node]`
+row against `window.innerHeight`. Page text: `document.body.innerText`,
+its length. A row's text elements: `[data-node-id]` and `.dcount`
+counted per row; `.stage`, `.row-outcome` and `.flag` counted over the
+whole page to confirm none remain. At `51a99e6` the state file holds
+420 nodes, 253 work and 167 check; the tree renders 259 rows — the 253
+work nodes plus 6 check nodes each carrying an open decision of its
+own (P2-N187, P2-N212, P5-N061, P5-N084, P6-N035, P6-N036), against 217
+rows (211 work nodes) at the measurement above.
+
 1. At 1600 × 1000 the landing page does not scroll: the document's
-   scroll height equals the viewport height. [9,770 px, 9.77 screens]
+   scroll height equals the viewport height. [9,770 px, 9.77 screens;
+   built: no scroll, scrollHeight 1,000 px = innerHeight 1,000 px]
 2. At 1600 × 1000, with the default fold, at least 32 node rows are
-   fully inside the first screen. [22]
+   fully inside the first screen. [22; built: 52 of 259]
 3. At 1280 × 800 the page does not scroll and at least 24 node rows
-   are fully inside the first screen. [15, and 14.08 screens]
+   are fully inside the first screen. [15, and 14.08 screens; built:
+   no scroll, scrollHeight 800 px = innerHeight 800 px; 29 of 259]
 4. A node row holds, besides its title, at most two text elements:
    its identifier and, where it has open decisions, their count. No
    stage word, no outcome sentence, no "N … below" flag. [up to five
-   badges, plus a 111-character outcome sentence on 212 rows]
-5. The landing page's text is at most 12,000 characters. [38,733]
+   badges, plus a 111-character outcome sentence on 212 rows; built:
+   259 of 259 rows carry one text element, the identifier; 9 of 259
+   also carry the decision-count badge, two; 0 carry a stage word, an
+   outcome sentence or a flag]
+5. The landing page's text is at most 12,000 characters. [38,733;
+   built: 8,645]
 6. No decision's question, default or answer form appears inside the
    tree. [3 blocks, 1,884 characters, 524 px]
 7. Each of the six statuses is carried in the gutter by a mark whose
