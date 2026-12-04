@@ -5117,7 +5117,7 @@
       "kind": "work",
       "title": "The store's cost and what a read at a commit means",
       "outcome": "The resources created, their monthly cost at the plan's present size and the figure the owner approved are on record in the service's documents, which also say that a read at a commit reads the record.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -26059,6 +26059,27 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P2-N136, the signed webhook route for pushes, against criteria 18a-18e, after T805 failed on PR #138 conflicting with main.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T812",
+      "node": "P2-N191",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mqf73Gzedy1cLEeEkc",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T23:44:22Z",
+      "closed": null,
+      "base": "6eb933efc017021694e4f32dc977a04e9ebf19c4",
+      "ref": null,
+      "pr": null,
+      "summary": "Record C4's created resources, their monthly cost against D243, and document plan_read at a ref as a read of the record, not a second truth.",
       "notes": null,
       "taken": "service"
     }
