@@ -2204,7 +2204,7 @@
       "kind": "work",
       "title": "The fold-everything control and the shown count above the tree",
       "outcome": "The row above the tree carries \"Collapse all\" and how many nodes are shown of the total, as the approved layout places them.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N050",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -2219,6 +2219,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-03 (D476, raised by the implementer of P5-N067 and answered as its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification, with docs/specs/p5-n050-view-redesign.md's contract table and docs/plans/p5-n050/landing.png. One pull request in majodali/project-orchestrator-service. After P5-N067, which builds the search box in the same row.\n\nCriteria.\n1. The row above the tree carries a \"Collapse all\" control that folds every branch to its top level, and the next reload keeps that fold state as any other.\n2. The same row shows the count of nodes shown of the total, and it follows the search box: with a query it is the matches reachable, with none it is what the fold state shows.\n3. Neither adds a row or makes the landing page scroll (P5-N063's three bands hold at the sizes its checks use).\n4. Each has a browser check under src/view/preview/. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. D451's leave for view assertions the redesign invalidates applies. Build, tests, lint, format and the browser checks pass."
+    },
+    {
+      "id": "P5-N078",
+      "kind": "check",
+      "title": "Verification of The fold-everything control and the shown count above the tree",
+      "outcome": "P5-N075 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N075",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N051",
@@ -23831,7 +23850,7 @@
       "id": "T739",
       "node": "P5-N075",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuJ5NURH5vUJSgqGv4",
@@ -23840,11 +23859,11 @@
         "out": null
       },
       "opened": "2026-12-04T00:57:49Z",
-      "closed": null,
+      "closed": "2026-12-04T01:20:05Z",
       "base": "fa3c7cf1220792472925b83e0a75a1cc984a0665",
-      "ref": null,
-      "pr": null,
-      "summary": "Add a \"Collapse all\" control and a shown/total node count to the row above the tree in the view, per P5-N050's layout.",
+      "ref": "5e0ef9e20063416e7daa6bb18c877fa55052bafe",
+      "pr": "majodali/project-orchestrator-service#146",
+      "summary": "Added \"Collapse all\" (folds every branch to top level, persists like any toggle) and the shown-of-total count (matches reachable while searching, fold state otherwise) above the tree, each with its own browser check.",
       "notes": null,
       "taken": "service"
     }
