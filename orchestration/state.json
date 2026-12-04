@@ -33715,6 +33715,22 @@
       "rationale": "Asked by T795 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D521",
+      "node": "P5-N050",
+      "question": "Post-merge check failed: repository majodali/project-orchestrator, commit c3732704cf87000fe371fc87074821d982875b14, pull request majodali/project-orchestrator#203 merged, node P5-N050 completed. Failing: Tests, state check (https://github.com/majodali/project-orchestrator/actions/runs/47441850737/job/145421322685). That commit is no longer the default branch's head.",
+      "options": [
+        "rerun the failed run",
+        "add a node for the fix",
+        "accept that the commit is not live"
+      ],
+      "default": "rerun the failed run",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
