@@ -7942,7 +7942,7 @@
       "kind": "work",
       "title": "The checks on every push to main",
       "outcome": "Every push to the service's main runs its build, tests, lint and format, so two pull requests that pass alone and break together are seen at once and reported.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -7955,6 +7955,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-04 (D492, raised by the implementer of P2-N171: \"Add all three\"). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204).\n\nWhy. On 2026-12-03 majodali/project-orchestrator-service#123 (P2-N127) added a required field, mergeCommitSha, and #139 (P5-N069) added src/view/preview/panelLeadsCheck.ts with a fixture written before it. Each was green alone; merged, main did not compile from 4ef313f at 23:20Z until eed3469 at 23:55Z. checks.yml runs on pull requests only, so nothing reported it: deploys failed at install, every open pull request's checks went red, and four sessions each raised it as a decision (D484, D485, D487, D494, D495, D497).\n\nCriteria.\n1. The checks that run on a pull request (build, test, lint, format, and the browser checks unless the pull request shows they cannot run there) also run on every push to main, without deploying and without delaying deploy.yml.\n2. A failure on main is reported once where the owner and the sessions see it; the pull request names the means, preferring what exists (the post-merge check's decision, P2-N129) over a new channel, and says how a second failure of the same cause is not raised again.\n3. Considered and reported, not necessarily built: whether the service should merge a pull request only when its checks ran against the current main (GitHub's \"require branches to be up to date\", or a merge queue), with what that costs when twelve sessions merge in an hour. That is the owner's decision, asked at close.\n4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+    },
+    {
+      "id": "P2-N210",
+      "kind": "check",
+      "title": "Verification of The checks on every push to main",
+      "outcome": "P2-N205 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N205",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N206",
@@ -24065,7 +24084,7 @@
       "id": "T742",
       "node": "P2-N205",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrzxBBj5BFY41nSFHK",
@@ -24074,13 +24093,23 @@
         "out": null
       },
       "opened": "2026-12-04T05:31:49Z",
-      "closed": null,
+      "closed": "2026-12-04T06:15:31Z",
       "base": "78851daba46a66554feae950ab9960c223426c1b",
-      "ref": null,
-      "pr": null,
-      "summary": "Add CI checks (build, test, lint, format, browser checks) on every push to main, deploy-safe, with failure reported once per cause.",
+      "ref": "a87316f9a89e7b445fa7e94e00cc887b22a820cd",
+      "pr": "majodali/project-orchestrator-service#147",
+      "summary": "Added .github/workflows/main-checks.yml: build/lint/format/test/browser-checks on every push to main, no OIDC, no shared concurrency with deploy.yml. Documented in docs/runbook.md that a failure is reported via the existing merge-watch/post-merge-check decision (P2-N080), no new channel.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The new push-to-main checks workflow",
+          "path": ".github/workflows/main-checks.yml"
+        },
+        {
+          "title": "Documentation of the workflow and the reporting mechanism",
+          "path": "docs/runbook.md"
+        }
+      ]
     },
     {
       "id": "T743",
@@ -32113,6 +32142,18 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T749 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D508",
+      "node": "P2-N205",
+      "question": "Criterion 3: should the service merge a pull request only when its checks ran against the current main (GitHub's \"require branches to be up to date\", or a merge queue)? Requiring up-to-date branches means a session must rebase/re-push (and re-run checks) whenever main moves underneath its PR before merging, which costs real time and CI minutes when several sessions merge within an hour of each other - plausibly one re-run per PR per competing merge, i.e. roughly quadratic in a bursty hour. A merge queue instead serializes and batches re-validation but is a bigger change to set up and to this service's own merge flow. Options: A, do neither for now - the new push-to-main checks (this node) catch a broken main within minutes instead, which is cheaper than preventing it; B, require branches to be up to date in branch protection; C, build a merge queue.",
+      "options": [],
+      "default": "A: do neither for now; the new push-to-main checks already shorten how long main stays broken, and B or C can follow as a node of its own if that proves insufficient in use.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T742 at close.",
       "standing": false,
       "source": null
     }
