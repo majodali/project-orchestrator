@@ -25127,6 +25127,27 @@
       "summary": "Verify P6-N027, the merge rule in the service and the view, against its criteria, after T640 closed blocked on criteria 2, 5, 6, 7, 8, 10 and 13.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T781",
+      "node": "P5-N050",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtBGpJX1ch79ARy4Ww",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T21:58:33Z",
+      "closed": null,
+      "base": "7c75f82d829b499dca014e369fe521ad3c337941",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: add the plan document's built-view measurement for criteria 1-5, now that the last child (P5-N075) has merged, so criterion 20 is met.",
+      "notes": null,
+      "taken": "assistant"
     }
   ],
   "decisions": [
