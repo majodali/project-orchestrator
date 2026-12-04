@@ -27,6 +27,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The owner's queue in the empty panel (P5-N068) [majodali/project-orchestrator-service] [verifying]
+- The fold-everything control and the shown count above the tree (P5-N075) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 - The deploy role's permissions for the plan state bucket (P2-N188) [majodali/project-orchestrator-service] [verifying]
@@ -37,7 +38,6 @@ Gated nodes:
 - A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [executing] — T610
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
-- Verification of Search that reaches any node in two actions (P5-N072) [majodali/project-orchestrator-service] [specified] — T736
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T629
@@ -58,7 +58,6 @@ Gated nodes:
 - The attached assistant's part in the process (P5-N005) [broken-down]
 - Watches for the attached assistant and a triager for general events (P5-N033) [broken-down]
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [broken-down]
-- Search that reaches any node in two actions (P5-N067) [majodali/project-orchestrator-service] [verifying]
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -84,7 +83,6 @@ Gated nodes:
 - Allegro's first budgeted run (P6-N012) [majodali/allegro-plan] [identified] — after Allegro's plan state in its own repository (P6-N004), The fence on a node (P6-N005) [majodali/project-orchestrator-service], The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service], The tool points on a node (P6-N007) [majodali/project-orchestrator-service], The merge rule on a node (P6-N008) [majodali/project-orchestrator-service], The review rules (P6-N009) [majodali/project-orchestrator-service], What a run measures (P6-N011) [majodali/project-orchestrator-service]
 - Allegro's migration to the orchestrator's model (P6-N013) [majodali/allegro] [identified] — after Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]
 - The view's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
-- The fold-everything control and the shown count above the tree (P5-N075) [majodali/project-orchestrator-service] [specified] — after Search that reaches any node in two actions (P5-N067) [majodali/project-orchestrator-service]
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
 - The order of work read from the edges (P3-N029) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service], This project's nodes in the outcome-and-edge form (P3-N008)
@@ -387,13 +385,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The first screen carries the project's done count against its total and by plan line, the nodes and tasks finished lately, and a chart of nodes done per day over the last 14 days.
     after P5-N063 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
     Note: Child C4 of P5-N050, band 2's left and middle. Criteria: the three items under C4 in docs/specs/p5-n050-view-redesign.md, The children. Every figure is computed from the state the view already holds, by that document's table Where each figure comes from, and adds none of the six calls the target form names (docs/specs/p5-n003-view-target-form.md). Nodes done before the service recorded dates carry no done date: the velocity figures count only nodes with one, and the strip says so. C4.2 is a measurement criterion, met by the figures being shown and correct whichever way they fall (RU-019). Band 2's right-hand two lines are P5-N052's highlights panel, not this child's: a given that has not merged leaves its place empty (D439). Waits for P5-N063, which builds the three bands this strip sits in. Work in majodali/project-orchestrator-service, src/view/; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031). It rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy).
-  - **Search that reaches any node in two actions** (P5-N067, verifying) [majodali/project-orchestrator-service]
+  - **Search that reaches any node in two actions** (P5-N067, done 2026-12-04) [majodali/project-orchestrator-service]
     A search box filters the tree as the owner types, over title, identifier and outcome, and clicking a match selects that node, unfolds its path and opens its panel: two actions to any node.
     after P5-N063 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
     Note: Child C5 of P5-N050, the answer to the owner's words about finding and drilling down in few steps. Criteria: the three items under C5 in docs/specs/p5-n050-view-redesign.md, The children; the behaviour is that document's section Search, and reach in two actions. A node shows when it matches, when an ancestor matches, or when a descendant matches, so every match is reachable and no branch shows whose subtree holds no match; ancestor paths are dimmed and matched text marked. Clearing the box restores the fold state the owner had before typing. The box sits in the row above the tree with the "Next needing you" control, "Collapse all" and the count shown of the total; the four fold presets go (the plan, What is removed from the page). Waits for P5-N063, which builds the row the box sits in. Work in majodali/project-orchestrator-service, src/view/appScript.ts and treePage.ts; the repository is in this project's approved scope, so the start waits on nobody (D204, RU-016). A browser criterion is a *Check.ts under src/view/preview/, picked up by runBrowserChecks.ts with no change to .github/workflows/checks.yml (D131, P5-N031). It rewrites only the assertions its own change invalidates and records in that commit where the lost coverage now lives (D451, RU-014 by analogy).
-    - check: **Verification of Search that reaches any node in two actions** (P5-N072, specified) [majodali/project-orchestrator-service]
-      P5-N067 is verified against its outcome.
-      [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
   - **The owner's queue in the empty panel** (P5-N068, verifying) [majodali/project-orchestrator-service]
     With no node selected the panel is what the owner has to act on: every open decision, every start waiting on approval and every held node, each a link that selects its node.
     after P5-N063 · [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md) · 1 open decision
