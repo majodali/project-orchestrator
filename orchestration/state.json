@@ -23694,6 +23694,27 @@
       "summary": "Idempotency-key resend rule and showcase sentence added to planner/implementer (in-every-task) and reviewer (at close) pages; sync_agents.ts regenerated plugin copies; service pin moved to eed3469 (PR #124, P2-N171, confirmed deployed). Checks pass.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T733",
+      "node": "P2-N204",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqchBaAiEGiTWzHLJG",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T00:07:01Z",
+      "closed": null,
+      "base": "561afa60f4880dec8780c316d1e3966a6e1a3cb3",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N175, the role pages on resending a write and on a task's showcase, against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
