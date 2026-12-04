@@ -4986,7 +4986,10 @@
       "parent": "P2-N136",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T805: 18a-18e all met; my own build, lint, test (1045 passing) and format green at 0988d55. Failed on the pull request: #138 conflicts with main (eae58e6) in src/httpApp.ts, so the service cannot merge it and GitHub has run no checks at its head. Rework: merge main, resolve, let CI run."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -25799,7 +25802,7 @@
       "id": "T805",
       "node": "P2-N187",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mru2y8ZVNQxF6FNdqc",
@@ -25808,13 +25811,23 @@
         "out": null
       },
       "opened": "2026-12-04T23:29:28Z",
-      "closed": null,
+      "closed": "2026-12-04T23:35:08Z",
       "base": "1b88305bb5134438b578f39cf22ee131d594edb2",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N136, the signed webhook route for pushes, against its criteria; T696 failed on criterion 18c (no requests-per-hour figure restated).",
+      "summary": "18a-18e all met; my own build, lint, test (1045 passing) and format green at 0988d55. Failed on the pull request: #138 conflicts with main (eae58e6) in src/httpApp.ts, so the service cannot merge it and GitHub has run no checks at its head. Rework: merge main, resolve, let CI run.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "PR #138 conflicts with main (eae58e6) in src/httpApp.ts: GitHub answers mergeable false, mergeableState dirty, and git merge-tree confirms it."
+        },
+        {
+          "kind": "process",
+          "text": "No check runs exist at head 0988d55 (GitHub builds no merge ref for a conflicting PR); T696's six green checks were at the older 499c399."
+        }
+      ]
     },
     {
       "id": "T806",

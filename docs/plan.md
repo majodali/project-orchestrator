@@ -29,6 +29,7 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
+- The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying]
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing]
 - An open task gone quiet raised to the triager and the view (P2-N211) [majodali/project-orchestrator-service] [verifying]
 
@@ -38,7 +39,6 @@ Gated nodes:
 - What a run measures, in the process pages (P6-N031) [executing] — T802
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying] — T801
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
-- Verification of The signed webhook route for pushes (P2-N187) [majodali/project-orchestrator-service] [specified] — T805
 - Verification of The held state written and mirrored beside the record (P2-N214) [majodali/project-orchestrator-service] [specified] — T806
 
 ## In progress, children carry the work
@@ -56,7 +56,6 @@ Gated nodes:
 - Orchestration service (P2-N001) [broken-down]
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
-- The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [verifying]
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
@@ -88,6 +87,7 @@ Gated nodes:
 - Verification of The merge rule in the process pages (P6-N037) [specified] — T803: Criterion 7 not met: docs/process/merging.md claims a verify close whose pull requests are all merged already does the done move in that commit (child A's criterion 8). At the pinned d353ebc, closeOut always holds the check node gated under owner-approves; no seam reads merged state. Criteria 1-6 and 8 met.
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T799: Criteria 2 and 6 not met. The latest iteration shows no pull request or check state. The PR description is a stray scratchpad path, naming no updated expectation; and the P5-N036 five-pull-request tests were rewritten into five single-PR nodes though they pass unchanged against this head, losing the one-panel assertion.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
+- Verification of The signed webhook route for pushes (P2-N187) [majodali/project-orchestrator-service] [specified] — T805: 18a-18e all met; my own build, lint, test (1045 passing) and format green at 0988d55. Failed on the pull request: #138 conflicts with main (eae58e6) in src/httpApp.ts, so the service cannot merge it and GitHub has run no checks at its head. Rework: merge main, resolve, let CI run.
 - Verification of An open task gone quiet raised to the triager and the view (P2-N212) [majodali/project-orchestrator-service] [specified] — T787: All seven criteria met at 2052b6a (checks green; build, 1240 tests, lint, format pass). Blocked only on merge: since #126 landed, #153 conflicts with main in src/view/nodePage.ts, src/view/nodePanel.ts and src/view/routes.ts, so the service refuses the close. Rework: rebase onto main, no criteria change.
 
 ## The plan
@@ -717,7 +717,7 @@ Documents: [plan](plans/orchestration-service.md).
     A push to the default branch reaches the service's own signed route, a wrongly signed delivery is refused, an unexpected commit shows in the view as an alert when its push arrives, and the safety poll is removed.
     after P2-N135 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
     Note: Part C5 of P2-N025, placed after C3 and before C4 by D262, so the owner's alert mitigation arrives with the view's marker rather than after the held state. Criterion 18 of docs/plans/p2-n025-service-state-store.md, at depth as (a) to (e) in docs/specs/p2-n025-held-state.md, "C5 — GitHub's notifications". Route POST /github/webhook on the HTTP API, authenticated not by the bearer token but by X-Hub-Signature-256: HMAC-SHA256 over the raw body with the App's webhook secret, compared with timingSafeEqual. An unsigned delivery and one signed with the wrong secret are refused 401 with nothing read or written. The secret is a Secrets Manager secret named under agent/project-orchestrator, which the function's existing IAM statement covers. The owner's mitigation, their words in P2-N025's note, 2026-12-01: "An additional mitigation we could adopt against divergence is to listen for changes on Github, so unexpected commits are noted and alerted to the user before they become a conflict." So a push touching one of the five owned files whose head commit the service did not make is recorded as an unexpected commit (D265) and written into C3's marker, so an open page shows it as an alert on its next poll, before any write of the service's meets it. A push the service made raises no alert, proven over both payloads. Detection needs no held state: the push payload's sender is the App's bot and the marker records the last SHA the service wrote. C3's safety poll is removed here and the requests-per-hour figure restated without it. docs/runbook.md Step 3's "No webhook is needed" is replaced by the route, the event (push on the default branch) and the secret. Owner action O-N025-3 — create the webhook with its secret and point it at the route — is a credential only the owner holds, so the node starts on approval (D204).
-    - check: **Verification of The signed webhook route for pushes** (P2-N187, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The signed webhook route for pushes** (P2-N187, specified, blocked: T805: 18a-18e all met; my own build, lint, test (1045 passing) and format green at 0988d55. Failed on the pull request: #138 conflicts with main (eae58e6) in src/httpApp.ts, so the service cannot merge it and GitHub has run no checks at its head. Rework: merge main, resolve, let CI run.) [majodali/project-orchestrator-service]
       P2-N136 is verified against its outcome.
       [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
   - **The held state and its mirror** (P2-N137, broken-down) [majodali/project-orchestrator-service]
