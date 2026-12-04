@@ -394,7 +394,7 @@
       "kind": "work",
       "title": "The fence on a node",
       "outcome": "A node carries a fence, written when it is specified, and an execute close is refused when its pull request touches a file outside the fence or its base is not the default branch.",
-      "stage": "broken-down",
+      "stage": "verifying",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
       "fence": "p6-n005-pages",
@@ -492,7 +492,7 @@
       "kind": "work",
       "title": "The fence in the process pages",
       "outcome": "This repository's process pages and role pages carry the fence: the registry, the field and its syntax, which step writes it, who approves a widening, and the refusals at an execute close.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N005",
       "repository": null,
       "after": [
@@ -505,7 +505,7 @@
         "plan": "docs/plans/p6-n005-fence-on-a-node.md",
         "spec": "docs/specs/p6-n005-fence-on-a-node.md"
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": "Slot B of P6-N005's specification (docs/specs/p6-n005-fence-on-a-node.md, The children as field values). Its criteria are the thirteen of that document, Criteria of child B. Work is in this repository, so repository is null. Entered specified by the break down step, T599, so it needs no plan or specify step of its own and offers execute.\n\nWaits for P6-N020: it describes what P6-N019 and P6-N020 enforce, and its criterion 10 bumps package.json's project-orchestrator-service pin to a commit carrying both.\n\nTwo decisions taken after the specification closed bind this child. D429 approves this project's first root fence, name orchestrator-repo with the patterns the specification's ask 3 lists, and is the decision criterion 11 cites as approvedBy; so that criterion is met by adding the fence, not by A1's tests. D430 ratifies root fence, derived fence, narrowing and registry with the specification's wording, so criterion 9 adds a vocabulary row for each, none struck."
     },
     {
@@ -513,9 +513,28 @@
       "kind": "check",
       "title": "Verification of The fence in the process pages",
       "outcome": "P6-N021 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N021",
       "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n005-fence-on-a-node.md",
+        "spec": "docs/specs/p6-n005-fence-on-a-node.md"
+      },
+      "done": "2026-12-04",
+      "note": null
+    },
+    {
+      "id": "P6-N035",
+      "kind": "check",
+      "title": "Verification of The fence on a node",
+      "outcome": "P6-N005 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N005",
+      "repository": "majodali/project-orchestrator-service",
       "after": [],
       "hold": null,
       "start": "auto",
@@ -25053,7 +25072,7 @@
       "id": "T778",
       "node": "P6-N034",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Ms5KcJm2HBNwU3WeSv",
@@ -25062,11 +25081,11 @@
         "out": null
       },
       "opened": "2026-12-04T21:46:07Z",
-      "closed": null,
+      "closed": "2026-12-04T21:53:00Z",
       "base": "77ae162fd11571f506dd089ed68d4ee61b7af06f",
-      "ref": null,
+      "ref": "2401dcfb70f2893e46d20a82e702db707887c17b",
       "pr": null,
-      "summary": "Verify P6-N021, The fence in the process pages, against its criteria and outcome: read the pull requests at their heads, check each criterion myself, and close with the verdict.",
+      "summary": "All thirteen criteria met. Verified PR #202 at 2401dcf against the service at the pinned commit f34f28b: registry, field, invariants 12-15, the three execute-close checks, role pages and five vocabulary rows all match what A1 and A2 built. npm run check, test, lint, format and sync_agents --check pass.",
       "notes": null,
       "taken": "service"
     }
