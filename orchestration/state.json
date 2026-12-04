@@ -7848,7 +7848,10 @@
       "parent": "P2-N188",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T737: Criterion 5 not met: at head 79fb71f, Build, Test, Lint, Format and Browser checks are red, and npm ci exits 2 on panelLeadsCheck.ts TS2322 — reproduced locally. Main eed3469 fixes it (build, lint, format and 1128 tests pass); the branch predates it. Rework: merge main into t725-p2-n188-bucket-deploy-role, re-run checks. Criteria 1-4, 6 met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -23786,7 +23789,7 @@
       "id": "T737",
       "node": "P2-N203",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuV3BQuMrq1EXCWbEM",
@@ -23795,11 +23798,11 @@
         "out": null
       },
       "opened": "2026-12-04T00:34:51Z",
-      "closed": null,
+      "closed": "2026-12-04T00:40:10Z",
       "base": "d57d40e0faa9c2b81f58bf6b05e9f94826280d73",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N188 against its criteria again under D495: check whether the panelLeadsCheck.ts defect is fixed on main and PR #145's checks re-run green, then judge criterion 5 and re-confirm criteria 1-4 and 6.",
+      "summary": "Criterion 5 not met: at head 79fb71f, Build, Test, Lint, Format and Browser checks are red, and npm ci exits 2 on panelLeadsCheck.ts TS2322 — reproduced locally. Main eed3469 fixes it (build, lint, format and 1128 tests pass); the branch predates it. Rework: merge main into t725-p2-n188-bucket-deploy-role, re-run checks. Criteria 1-4, 6 met.",
       "notes": null,
       "taken": "service"
     },
