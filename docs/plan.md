@@ -36,6 +36,7 @@ Gated nodes:
 ## In flight
 
 - The merge rule in the process pages (P6-N028) [verifying] — T797
+- Verification of What a run measures, in the service (P6-N036) [majodali/project-orchestrator-service] [specified] — T798
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [executing] — T713
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing] — T717
@@ -228,6 +229,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     The service answers every figure of a run through run_read, each with its source and its label, carries findings by kind on a verify close against the project's set, and records the three lines the view writes.
     [plan](plans/p6-n011-what-a-run-measures.md), [spec](specs/p6-n011-what-a-run-measures.md)
     Note: Child A of P6-N011, from its plan (docs/plans/p6-n011-what-a-run-measures.md, The children) and its specification (docs/specs/p6-n011-what-a-run-measures.md, Entered by the break down step). Criteria: the specification's Criteria of child A, eleven items. They supersede the plan's ten, nine of the specification's findings having moved them, and 10 and 11 are new (F7, F9). Read the specification's The shapes before any code: it fixes the WriteEvent kind, the three routes and their refusals, the findings field on taskSchema, ANSWER_BUDGETS.runFigures at 16 KB with its fixed reduction order, and the measure section's defaults. All work is in majodali/project-orchestrator-service. D452 is answered, the six finding kinds criterion-unmet, defect, test-gap, process, documentation and cost, which findingKinds takes as its default; D453 (how a reverted pull request is counted) is open and parked on the parent, so take its default, the owner's mark in the view. focus.enabled ships false, on D336's precedent, because each journal line is one commit (F2). Entered by the break down step, T647.
+    - check: **Verification of What a run measures, in the service** (P6-N036, specified) [majodali/project-orchestrator-service]
+      P6-N030 is verified against its outcome.
+      [plan](plans/p6-n011-what-a-run-measures.md), [spec](specs/p6-n011-what-a-run-measures.md)
   - **What a run measures, in the process pages** (P6-N031, specified)
     This repository's process and role pages carry the four measures, the end report's shape, the three records and the setting, with the reviewer's page saying how a verify close carries its findings.
     after P6-N030 · [plan](plans/p6-n011-what-a-run-measures.md), [spec](specs/p6-n011-what-a-run-measures.md)

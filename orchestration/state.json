@@ -25593,6 +25593,27 @@
       "summary": "Rework: bump package.json's pin of project-orchestrator-service to d353ebc to clear the two invariant 9 violations (docs/plan.md, docs/backlog.md) that failed T794's verification.",
       "notes": null,
       "taken": "delegated"
+    },
+    {
+      "id": "T798",
+      "node": "P6-N036",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtJ1d9WwZpUCiMH3c3",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T22:57:59Z",
+      "closed": null,
+      "base": "42d3e0bd0fd2690a52bb7f1c7a99589840539897",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P6-N030, What a run measures, in the service, against its criteria and outcome, re-reviewing after the rework that followed T784's failed verification.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
