@@ -680,7 +680,10 @@
       "parent": "P6-N028",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T803: Criterion 7 not met: docs/process/merging.md claims a verify close whose pull requests are all merged already does the done move in that commit (child A's criterion 8). At the pinned d353ebc, closeOut always holds the check node gated under owner-approves; no seam reads merged state. Criteria 1-6 and 8 met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -25719,7 +25722,7 @@
       "id": "T803",
       "node": "P6-N037",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrrQxdjpRupbtvELTK",
@@ -25728,13 +25731,45 @@
         "out": null
       },
       "opened": "2026-12-04T23:22:54Z",
-      "closed": null,
+      "closed": "2026-12-04T23:32:17Z",
       "base": "c45bc3af5588f353724dde2f0d833d84bec27e8e",
       "ref": null,
-      "pr": null,
-      "summary": "Verify P6-N028, The merge rule in the process pages, against its criteria and outcome: rework after T794 found criterion 6 unmet (failed check run on PR #205).",
+      "pr": "majodali/project-orchestrator#205",
+      "summary": "Criterion 7 not met: docs/process/merging.md claims a verify close whose pull requests are all merged already does the done move in that commit (child A's criterion 8). At the pinned d353ebc, closeOut always holds the check node gated under owner-approves; no seam reads merged state. Criteria 1-6 and 8 met.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The new merge rule page",
+          "path": "docs/process/merging.md"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "merging.md, The three paths, path 2: \"a verify close closed whose pull requests are all merged already does the done move in that commit\" is a behaviour child A did not build (criterion 7)."
+        },
+        {
+          "kind": "defect",
+          "text": "At d353ebc, loop.js closeOut's verify branch holds the check node gated whenever deferredCauses is non-empty, and deferredCauses adds the merge rule without reading any pull request's merged state."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Child A's criterion 8 (\"A verify close closed whose pull requests are all merged already does the done move in that commit. A test shows it.\") has no code at d353ebc, yet P6-N027 is done."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/plans/p6-n008-merge-rule-on-a-node.md, The three paths, carries the same unbuilt claim merging.md copied. Reported, not corrected."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 3's \"the page is at most 300 lines after\" does not name the page. merging.md is 78 lines; task-loop.md was 341 before and is 350 after, past the 300-line bound."
+        },
+        {
+          "kind": "process",
+          "text": "task-loop.md stood at 300 when D434 was taken (2026-12-03) and is 341 on main now: sibling nodes took it 41 lines past the bound, untracked."
+        }
+      ]
     },
     {
       "id": "T804",

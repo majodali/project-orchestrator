@@ -27,6 +27,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- The merge rule in the process pages (P6-N028) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing]
@@ -34,7 +35,6 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The merge rule in the process pages (P6-N037) [specified] — T803
 - What a run measures, in the process pages (P6-N031) [executing] — T802
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying] — T801
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
@@ -45,7 +45,6 @@ Gated nodes:
 
 - Adoption by Allegro (P6-N001) [broken-down]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down]
-- The merge rule in the process pages (P6-N028) [verifying]
 - What a run measures (P6-N011) [majodali/project-orchestrator-service] [broken-down]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
@@ -86,6 +85,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of The merge rule in the process pages (P6-N037) [specified] — T803: Criterion 7 not met: docs/process/merging.md claims a verify close whose pull requests are all merged already does the done move in that commit (child A's criterion 8). At the pinned d353ebc, closeOut always holds the check node gated under owner-approves; no seam reads merged state. Criteria 1-6 and 8 met.
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T799: Criteria 2 and 6 not met. The latest iteration shows no pull request or check state. The PR description is a stray scratchpad path, naming no updated expectation; and the P5-N036 five-pull-request tests were rewritten into five single-PR nodes though they pass unchanged against this head, losing the one-panel assertion.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of An open task gone quiet raised to the triager and the view (P2-N212) [majodali/project-orchestrator-service] [specified] — T787: All seven criteria met at 2052b6a (checks green; build, 1240 tests, lint, format pass). Blocked only on merge: since #126 landed, #153 conflicts with main in src/view/nodePage.ts, src/view/nodePanel.ts and src/view/routes.ts, so the service refuses the close. Rework: rebase onto main, no criteria change.
@@ -198,7 +198,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's process pages, role pages and vocabulary carry the merge rule: the field, its resolution, what a pass does under owner approves, and the three paths that finish the node.
     after P6-N027 · [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md)
     Note: Child B of P6-N008, from its plan (docs/plans/p6-n008-merge-rule-on-a-node.md, The children) and its specification (docs/specs/p6-n008-merge-rule-on-a-node.md, Entered by the break down step). Entered specified by the break down step, T617, so it offers execute and needs no planning step of its own. Its criteria are the eight of the plan, "Criteria of child B (P6-N028)", which T617 revised to carry the specification's amendments in place, so that list is read on its own: 1 names who may set each value and who may clear it (D433, D440), 2 is the new page docs/process/merging.md with a reader line and four sections (D434), 4 adds that a session may only raise the rule, 5 is the vocabulary row as its own requirement, 6 the checks, 7 that no page claims a behaviour child A did not build, and 8, added by T617, that the triager's description on docs/process/how-we-work.md and docs/process/task-loop.md names merge_rule_check as part of its hourly run (D441). The triager's stored prompt is not this child's: editing it is the owner's alone (D238), carried as the parked decision on P6-N008. Writes majodali/project-orchestrator, this repository, in the project's permanently approved scope (RU-016). Waits on P6-N027, child A, because it describes what child A enforces; no page may claim a behaviour child A did not build (criterion 7). Independent of P6-N005 to P6-N007 and P6-N009 to P6-N011 (RU-018).
-    - check: **Verification of The merge rule in the process pages** (P6-N037, specified)
+    - check: **Verification of The merge rule in the process pages** (P6-N037, specified, blocked: T803: Criterion 7 not met: docs/process/merging.md claims a verify close whose pull requests are all merged already does the done move in that commit (child A's criterion 8). At the pinned d353ebc, closeOut always holds the check node gated under owner-approves; no seam reads merged state. Criteria 1-6 and 8 met.)
       P6-N028 is verified against its outcome.
       [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md)
 - **The review rules** (P6-N009, identified) [majodali/project-orchestrator-service]
