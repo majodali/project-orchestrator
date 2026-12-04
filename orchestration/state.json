@@ -2146,7 +2146,10 @@
       "parent": "P5-N068",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T735: C6's criterion is met at 819c8db: my own ownerQueueCheck run (12 assertions), build, lint, format pass. Failed: the Test check fails — 17 tests (previewRead 15, githubRateLimitGate 2) that main's #124 already fixed. Rework: merge origin/main (eed3469), then delete the duplicate `mergeCommitSha: null` the merge leaves in src/view/preview/panelLeadsCheck.ts (TS1117 breaks the build)."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -23741,7 +23744,7 @@
       "id": "T735",
       "node": "P5-N073",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtadkTiFdq4wVBcKyt",
@@ -23750,11 +23753,11 @@
         "out": null
       },
       "opened": "2026-12-04T00:20:19Z",
-      "closed": null,
+      "closed": "2026-12-04T00:38:26Z",
       "base": "d0ef4ac9abd6d9f3c9aa665520a2278653b3569a",
-      "ref": null,
+      "ref": "819c8db9ae5f4eec2d6688709de16c456810581c",
       "pr": null,
-      "summary": "Verify P5-N068, the owner's queue in the empty panel, against its criteria and outcome, after the rework T716 asked for.",
+      "summary": "C6's criterion is met at 819c8db: my own ownerQueueCheck run (12 assertions), build, lint, format pass. Failed: the Test check fails — 17 tests (previewRead 15, githubRateLimitGate 2) that main's #124 already fixed. Rework: merge origin/main (eed3469), then delete the duplicate `mergeCommitSha: null` the merge leaves in src/view/preview/panelLeadsCheck.ts (TS1117 breaks the build).",
       "notes": null,
       "taken": "service"
     },
