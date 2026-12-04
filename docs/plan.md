@@ -21,6 +21,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of This project promoted to C2 (P6-N032) [specified] — T766
 - A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [executing] — T762
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
@@ -153,6 +154,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   docs/classification.md declares C-tier C2, every obligation methodology v1.6.0 attaches to C2 is met or its omission declared, and the owner's ratification of the declaration is recorded.
   [plan](plans/p6-n003-promotion-to-c2.md), [spec](specs/p6-n003-promotion-to-c2.md)
   Note: Slot G2 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md, The children as field values). Read both before planning this node; P6-N001's note holds the owner's words verbatim. Gate 2 of the owner's three, placed here by D403 ("a child of this line"): this node drafts the amended declaration and the owner ratifies it. RU-007 ties the promotion to the moment this project begins orchestrating C2+ work, which is this line. Changes docs/classification.md. Criteria are written at this node's own plan step. Entered by the break down step, T559.
+  - check: **Verification of This project promoted to C2** (P6-N032, specified)
+    P6-N003 is verified against its outcome.
+    [plan](plans/p6-n003-promotion-to-c2.md), [spec](specs/p6-n003-promotion-to-c2.md)
 - **Allegro's plan state in its own repository** (P6-N004, identified)
   majodali/allegro-plan is a project of this deployment, Allegro's session files name it and carry no model, the interim backlog rule is written here, and one real Allegro node has run the whole loop.
   after P6-N002, P6-N003

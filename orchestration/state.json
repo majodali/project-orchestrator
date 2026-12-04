@@ -24683,6 +24683,27 @@
       "summary": "All four criteria met at origin/main 975877b. settings.json allows only the three watch tools (owner commit 9be402e); no plugin settings file; check, typecheck, lint, format and 282 tests pass; CI green. Outcome shown first-hand by a third fired session: watch_list succeeded, watch_set and watch_cancel got service refusals, no permission denial. Criterion 3 per D512/D513.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T766",
+      "node": "P6-N032",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mrg2sjGRcSv1NjsEgL",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T19:31:00Z",
+      "closed": null,
+      "base": "56dd972dee53f2f67c642a8a83fbc5b9de68c73e",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P6-N003 (this project promoted to C2) against its outcome and criteria: the amended classification declaration, the C2 obligations and the evidence in its pull request.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
