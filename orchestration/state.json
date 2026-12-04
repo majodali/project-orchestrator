@@ -20333,7 +20333,7 @@
       "id": "T569",
       "node": "P6-N003",
       "step": "execute",
-      "status": "open",
+      "status": "stale",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mt5fDgYRphXxU3VBPH",
@@ -20342,7 +20342,7 @@
         "out": null
       },
       "opened": "2026-12-03T09:49:17Z",
-      "closed": null,
+      "closed": "2026-12-04T18:05:49Z",
       "base": "1024dd3717f91a09e9dc997fcc341ca63183471b",
       "ref": null,
       "pr": null,

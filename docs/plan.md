@@ -20,13 +20,13 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- This project promoted to C2 (P6-N003) [executing]
 - The watch tools allowed in a role's session (P5-N082) [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 
 ## In flight
 
-- This project promoted to C2 (P6-N003) [executing] — T569
 - A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [executing] — T610
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
