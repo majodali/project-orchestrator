@@ -2204,7 +2204,7 @@
       "kind": "work",
       "title": "The fold-everything control and the shown count above the tree",
       "outcome": "The row above the tree carries \"Collapse all\" and how many nodes are shown of the total, as the approved layout places them.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N050",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -23824,6 +23824,27 @@
       "ref": null,
       "pr": "majodali/project-orchestrator-service#142",
       "summary": "Merged main, fixing all 5 failing PR checks (pre-existing tsc/mergeCommitSha break, unrelated to this node). Verified criteria 9-12 correct in code. For criterion 13, dirtied the fixture exactly as D293 describes, then dispatched a preview deploy to exercise the reset — it failed on the PlanStateBucket IAM gap D493 already flags.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T739",
+      "node": "P5-N075",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuJ5NURH5vUJSgqGv4",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T00:57:49Z",
+      "closed": null,
+      "base": "fa3c7cf1220792472925b83e0a75a1cc984a0665",
+      "ref": null,
+      "pr": null,
+      "summary": "Add a \"Collapse all\" control and a shown/total node count to the row above the tree in the view, per P5-N050's layout.",
       "notes": null,
       "taken": "service"
     }
