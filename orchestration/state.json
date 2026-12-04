@@ -640,10 +640,7 @@
       "parent": "P6-N027",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T780: Criterion 7: no test covers merge_rule_check's ordering (oldest hold first) or its ten-a-pass cap, and heldForMergeRule sorts by the earliest closed task on the check node, not the last as its own comment says, so a reworked node sorts older than its hold. Criteria 1-6 and 8-14 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -25221,7 +25218,7 @@
       "id": "T783",
       "node": "P6-N027",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MroKvYz6xk6YAMGGKi",
@@ -25230,11 +25227,11 @@
         "out": null
       },
       "opened": "2026-12-04T22:06:00Z",
-      "closed": null,
+      "closed": "2026-12-04T22:17:12Z",
       "base": "31937a39b960a3040b9a0a29597830e584ee43fc",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of T780's failed verification: fix criterion 7 — no test for merge_rule_check's ordering (oldest hold first) and ten-a-pass cap, and heldForMergeRule sorts by earliest closed task, not latest as its comment claims.",
+      "ref": "95ddbf05a12e7a8857a166c0e7a07ac497b109a1",
+      "pr": "majodali/project-orchestrator-service#126",
+      "summary": "Fixed heldForMergeRule: it read closedTimes[0] (earliest) while its comment says \"the last closed verify task,\" so a node reworked and re-held sorted older than its real hold. Switched to the last closed time; added tests for ordering (T780's bug) and the ten-a-pass cap. Build, tests (1234 passing), lint and format pass; PR #126's CI is green.",
       "notes": null,
       "taken": "service"
     },
