@@ -2645,10 +2645,7 @@
       "parent": "P5-N057",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T799: Criteria 2 and 6 not met. The latest iteration shows no pull request or check state. The PR description is a stray scratchpad path, naming no updated expectation; and the P5-N036 five-pull-request tests were rewritten into five single-PR nodes though they pass unchanged against this head, losing the one-panel assertion."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -25734,7 +25731,7 @@
       "id": "T801",
       "node": "P5-N057",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuMbwaPFxuYZPDrxnB",
@@ -25743,11 +25740,11 @@
         "out": null
       },
       "opened": "2026-12-04T23:04:33Z",
-      "closed": null,
+      "closed": "2026-12-04T23:51:39Z",
       "base": "bc3ec1f1c0403b38d049bb7eb68c4e4e4140e751",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of T789 (PR #125): fix criteria 2 and 6 — show the latest iteration's PR/check state, remove the stray scratchpad PR description, and restore the P5-N036 five-PR test coverage for one node, one panel.",
+      "ref": "2af34ebec96e02cfab530c6f516ee28fa5ed800f",
+      "pr": "majodali/project-orchestrator-service#125",
+      "summary": "Fixed T799's rework: merged main (6 commits), resolving a conflict with P6-N011's revert form. Criterion 2: the latest iteration now shows its own pull request and check state. Criterion 6: restored the P5-N036 one-panel test the prior rework had split into five single-PR nodes; added a test for the iteration display; fixed PR #125's stray-path description. All checks pass.",
       "notes": null,
       "taken": "service"
     },
