@@ -33635,9 +33635,11 @@
         "accept that the commit is not live"
       ],
       "default": "rerun the failed run",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Opened by the service's merge watch check (P2-N080, criterion 13).",
+      "chosen": "accept that the commit is not live",
+      "decided": "2026-12-04",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to fifty by the owner on 2026-12-03), closure 38 of 50. A repeat of D479 and D480, which the owner answered this way. The commit f34f28b is no longer what runs: the service deployed d353ebc, 22ef330 and eae58e6 after it, each Deploy and Main checks run succeeding, the last at 2026-12-04T23:05Z. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
