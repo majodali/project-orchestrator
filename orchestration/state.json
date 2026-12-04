@@ -7731,7 +7731,7 @@
       "kind": "work",
       "title": "The role pages on resending a write and on a task's showcase",
       "outcome": "From its role page a session knows it may resend an unanswered write only with the same idempotency key, and names a showcase when its task has something to show.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N001",
       "repository": null,
       "after": [
@@ -7746,6 +7746,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-03 (D454, raised by the implementer of P2-N171 and answered with its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository. It waits for P2-N171, so the pages describe a deployed behaviour.\n\nCriteria.\n1. The planner's and implementer's pages under .claude/agents/ say, where they speak of a lost answer, that a write carries an idempotency key the session chooses; that after a lost answer or an error the session sends the same write again with the same key, once; and that a write without a key is never resent, the plan being read instead. The reviewer's page says the same where it closes a task.\n2. The pin in package.json is at a deployed service commit that carries P2-N171, named in the pull request; if it is not there yet, this node moves it.\n3. The plugin's copies are regenerated with `node plugin/scripts/sync_agents.ts`. docs/process/task-loop.md and docs/process/how-we-work.md stay inside their line and word bounds; if either states the old rule, it is corrected within them.\n4. `npm run check`, `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is touched.\n\nRecorded at the owner's instruction, 2026-12-03 (D459, raised by the implementer of P5-N056: \"Fold it in\"). One criterion more, in the same pull request.\n5. The planner's, implementer's and reviewer's pages say in one sentence when a task names a showcase at its close: when it produced something the owner would want to open, such as a picture, a page or a report, or when it asks a decision whose answer depends on such a file; and that a showcase is titles and paths in the task's pull request, at most twelve, or one report. P5-N058 left this sentence out because P5-N056 had not merged. If P5-N056 has still not merged when this node is worked, this node waits for it."
+    },
+    {
+      "id": "P2-N204",
+      "kind": "check",
+      "title": "Verification of The role pages on resending a write and on a task's showcase",
+      "outcome": "P2-N175 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N175",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N176",
@@ -23659,7 +23678,7 @@
       "id": "T732",
       "node": "P2-N175",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqPJ2XnVzAQLhqS77o",
@@ -23668,11 +23687,11 @@
         "out": null
       },
       "opened": "2026-12-03T23:55:52Z",
-      "closed": null,
+      "closed": "2026-12-04T00:06:13Z",
       "base": "78cf15afc514dff552ce5849a29ee8819a917a97",
-      "ref": null,
-      "pr": null,
-      "summary": "Add idempotency-key resend rule and task showcase sentence to the planner, implementer and reviewer role pages; bump the service pin if needed; regenerate plugin copies.",
+      "ref": "e8e0ac1bda6da1813cd18fdf44959a6283afe779",
+      "pr": "majodali/project-orchestrator#198",
+      "summary": "Idempotency-key resend rule and showcase sentence added to planner/implementer (in-every-task) and reviewer (at close) pages; sync_agents.ts regenerated plugin copies; service pin moved to eed3469 (PR #124, P2-N171, confirmed deployed). Checks pass.",
       "notes": null,
       "taken": "service"
     }
