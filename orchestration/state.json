@@ -8229,7 +8229,10 @@
       "parent": "P2-N211",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T787: All seven criteria met at 2052b6a (checks green; build, 1240 tests, lint, format pass). Blocked only on merge: since #126 landed, #153 conflicts with main in src/view/nodePage.ts, src/view/nodePanel.ts and src/view/routes.ts, so the service refuses the close. Rework: rebase onto main, no criteria change."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -25314,7 +25317,7 @@
       "id": "T787",
       "node": "P2-N212",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrbVYKYv5frFPPaVM4",
@@ -25323,11 +25326,11 @@
         "out": null
       },
       "opened": "2026-12-04T22:17:55Z",
-      "closed": null,
+      "closed": "2026-12-04T22:26:48Z",
       "base": "25546c5400c034a15e71c3d77d279be7fd5775e6",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N211, an open task gone quiet raised to the triager and the view, against its criteria and outcome in a read-only clone of the service repository.",
+      "summary": "All seven criteria met at 2052b6a (checks green; build, 1240 tests, lint, format pass). Blocked only on merge: since #126 landed, #153 conflicts with main in src/view/nodePage.ts, src/view/nodePanel.ts and src/view/routes.ts, so the service refuses the close. Rework: rebase onto main, no criteria change.",
       "notes": null,
       "taken": "service"
     },

@@ -29,6 +29,7 @@ Gated nodes:
 - The merge rule in the process pages (P6-N028) [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
+- An open task gone quiet raised to the triager and the view (P2-N211) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
@@ -40,7 +41,6 @@ Gated nodes:
 - The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [executing] — T713
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing] — T717
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T786
-- Verification of An open task gone quiet raised to the triager and the view (P2-N212) [majodali/project-orchestrator-service] [specified] — T787
 
 ## In progress, children carry the work
 
@@ -60,7 +60,6 @@ Gated nodes:
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
-- An open task gone quiet raised to the triager and the view (P2-N211) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
 
@@ -92,6 +91,7 @@ Gated nodes:
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T773: Criteria 2 and 4 not met. PR #125 is 74 commits behind main and conflicts in src/view/nodePanel.ts, src/view/routes.ts and test/viewNodePanel.test.ts, so it cannot be merged. The redesigned panel (P5-N069) merged: Tasks is now a folded details. P5-N056 merged: the latest iteration must show the showcase.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The signed webhook route for pushes (P2-N187) [majodali/project-orchestrator-service] [specified] — T696: Failed. 18a, 18b, 18d, 18e met; six CI checks green at 499c399. 18c not met: the safety poll is removed, but no requests-per-hour figure is restated anywhere, and the only in-tree statement, routes.ts's "120 an hour", is deleted. Restate it, counting the S3 marker read every /view/version answer now makes, cache hits included.
+- Verification of An open task gone quiet raised to the triager and the view (P2-N212) [majodali/project-orchestrator-service] [specified] — T787: All seven criteria met at 2052b6a (checks green; build, 1240 tests, lint, format pass). Blocked only on merge: since #126 landed, #153 conflicts with main in src/view/nodePage.ts, src/view/nodePanel.ts and src/view/routes.ts, so the service refuses the close. Rework: rebase onto main, no criteria change.
 
 ## The plan
 
@@ -1052,7 +1052,7 @@ Documents: [plan](plans/orchestration-service.md).
   An open task with no write for a set time raises one event to the triager and shows in the view, so a session that stopped or waits on a permission is seen within the hour.
   3 open decisions
   Note: Added at the owner's instruction, 2026-12-04 ("Yes to all asks", answering the assistant's ask to add a service node for a stalled-task signal). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204). Why. On 2026-12-04 the owner found a fired session waiting on a permission prompt by chance; nothing had told them. The assistant then found nine tasks open since 2026-12-03 whose sessions had ended their turns: T629, T644, T651, T656, T657, T658, T698, T713 and T717. Two were read. T629's session finished its work and opened majodali/project-orchestrator-service#122, then its task_close was refused by the harness, not the service ("Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Destructive or Unwanted Actions]"). T717's session opened #144, then its task_close met the retired bare /mcp path. Each stopped and reported in its own transcript, where nobody reads. The service sees only writes, so a session that writes nothing is invisible to it, and the triager's existing "stalled" event fires only when no task is open. Term. A stalled-task signal: an event the service raises when an open task has had no write for a set time. The owner ratified the term with the node. Criteria. 1. A task is quiet when it is open and no write under it (a task, node or decision write by its session, or a commit to its pull request if the service can read that without a new grant) has landed for a set number of minutes. The number is a setting in orchestration/orchestrator.json beside the triager's, default 45, and the pull request says which writes count and why. 2. A quiet task raises one event to the triager, named in TRIAGER_EVENTS, carrying the task, node, step, session and minutes quiet. The same task is not raised again until it has written or a longer set time has passed; the pull request names that rule. The triager's caps still bind. 3. The view marks a quiet task where the owner already looks for attention, with the minutes quiet and the session's identifier, using the view's existing markers and no new panel. 4. The check runs where the service already runs after a write or on the watch tier's timer; the pull request says which, and what it costs in GitHub requests per hour, with no new scheduled task and no model call in the service. 5. plugin/scripts/lib/orchestrate.ts in majodali/project-orchestrator is strict on unknown top-level settings keys: if the setting needs a new top-level key, the pull request says so and the acceptance of that key is an ask at close, not a change made here. 6. Considered and reported, not necessarily built: what the owner or the assistant can then do with a quiet task in one step (close it stale and re-offer the step, or accept the pull request it left), and whether task_close from another session should be allowed for a quiet task. That is the owner's decision, asked at close. 7. Tests cover a task going quiet, the single raise, the re-raise rule and a task that writes again. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.
-  - check: **Verification of An open task gone quiet raised to the triager and the view** (P2-N212, specified) [majodali/project-orchestrator-service]
+  - check: **Verification of An open task gone quiet raised to the triager and the view** (P2-N212, specified, blocked: T787: All seven criteria met at 2052b6a (checks green; build, 1240 tests, lint, format pass). Blocked only on merge: since #126 landed, #153 conflicts with main in src/view/nodePage.ts, src/view/nodePanel.ts and src/view/routes.ts, so the service refuses the close. Rework: rebase onto main, no criteria change.) [majodali/project-orchestrator-service]
     P2-N211 is verified against its outcome.
 
 ## Decisions taken
