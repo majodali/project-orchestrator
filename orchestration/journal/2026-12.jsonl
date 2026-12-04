@@ -1613,3 +1613,4 @@
 {"event":"checks-deferred","ts":"2026-12-04T00:27:12Z","sha":"e965bb5a7ad0c1c52c94617590134bf03c960907","parentSha":"eaa41c4be3a5c862991ebd232509786adfcc7cee","session":"session_015Vm2Mtpj4qZxYhB7uHPQJr","checks":["fire","watch","run-done","triager"]}
 {"ts":"2026-12-04T00:32:32Z","event":"state-written","task":null,"node":"P2-N059","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"ce8862630e27ef1d7944e75c809e3abb0d91d1d6","note":"decision_close D489: accept that the commit is not live [no task; the owner's instruction: \"2. Agreed on all points, let's try it.\"]"}
 {"ts":"2026-12-04T00:32:43Z","event":"merge-watch-none","repository":"majodali/methodology-tools","sha":"1157beb7ef44cbe60c8918d61be36a8038cc489a"}
+{"event":"checks-resumed","ts":"2026-12-04T00:32:54Z","sha":"1f6f3403c77272bd3edc727252bfc48e576ec0e8","parentSha":"49bdf1f53caa0a661c50f405c8c0cbb2d4729c53","checks":["fire"]}
