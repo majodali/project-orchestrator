@@ -34171,9 +34171,9 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-04, 23:30Z. The Checks on majodali/project-orchestrator's main have failed on every push since 22:27Z: the service deployed a changed renderer while this repository pinned the older commit. majodali/project-orchestrator#206 moves the pin and passes; the owner merges it. Six decisions wait: D515 (a stale installed service package), D516 to D518 (the quiet-task signal, P2-N211), D519 (where the second repository's orientation test is recorded), D520 (a node needing approval shown as waiting). P6-N003 is done: the project is at C2, gate 2 for Allegro. P2-N194 and P2-N190 carry notes pointing the next session at service #144 and #143. The owner added the seven task-loop tools to permissions.allow in both repositories. D423 closures: 39 of 50 (D514, D521 today).",
-    "at": "2026-12-04T23:22:36Z",
+    "text": "2026-12-04, 23:50Z. Main's Checks pass again: the owner merged majodali/project-orchestrator#206, which moved the service pin. Four decisions wait: D515 and D516 (process faults; the owner wants a general answer, and the assistant has proposed one node that keeps the checker at the writer's version, and a rule for when a process fault earns a node), D522 and D523 (the held state before cutover, P2-N190). Added today: P5-N085 (a node needing approval shown as needing you, D520) and P2-N211 (the quiet-task signal). P2-N184 carries the second repository's orientation test as its ninth criterion (D519). P6-N003 is done: the project is at C2. D423 closures: 39 of 50.",
+    "at": "2026-12-04T23:39:57Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "a72954ba94cd8b29c8b0f85f1ef609b0c0e67f05"
+    "sha": "8611d3b857f3d5b12de9a10963e890c5b7e6333f"
   }
 }
