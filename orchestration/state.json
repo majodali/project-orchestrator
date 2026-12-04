@@ -32425,9 +32425,11 @@
         "Leave the node held until some other session or environment can make the edit."
       ],
       "default": "The owner applies the edit themselves (add a permissions.allow block naming the three watch_* tools, nothing wider).",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T758 at close.",
+      "chosen": "The owner applies the edit themselves (add a permissions.allow block naming the three watch_* tools, nothing wider).",
+      "decided": "2026-12-04",
+      "rationale": "The owner answered in the assistant session, 2026-12-04, and the session closed the decision on their words. The session recommended this answer. The assistant read .claude/settings.json on main: permissions.allow names the three watch tools and nothing wider.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Allow-list edit is in; variable deleted",
       "standing": false,
       "source": null
     },
