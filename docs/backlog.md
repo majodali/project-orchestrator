@@ -25,6 +25,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Role contracts adopt the methodology's conduct rules** (P1-N014) — When: 2026-10-29. Status: done. Pointer: [plan](archive/plans/p1-n014-role-contracts-adopt-v140-rules.md), [spec](archive/specs/p1-n014-role-contracts-adopt-conduct-rules.md).
 - [x] **Methodology amendments for delegated multi-agent work** (P1-N015) — When: 2026-09-01. Status: done. Pointer: [plan](archive/plans/p1-n015-methodology-amendments-delegated-work.md), [spec](archive/specs/p1-n015-methodology-amendments-delegated-work.md).
 - [x] **Process specification maintenance** (P1-N016) — When: 2026-11-05. Status: done. Pointer: [plan](archive/plans/p1-n016-process-spec-maintenance.md).
+- [x] **This project promoted to C2** (P6-N003) — When: 2026-12-04. Status: done. Pointer: [plan](plans/p6-n003-promotion-to-c2.md), [spec](specs/p6-n003-promotion-to-c2.md).
 - [x] **The fence registry and its narrowing rule** (P6-N019) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-in-the-service.md).
 - [x] **A node's fence and the execute close's refusals** (P6-N020) [majodali/project-orchestrator-service] — When: 2026-12-04. Status: done. Pointer: [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-in-the-service.md).
 - [x] **Parked decisions, the budget and the run** (P6-N010) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md).
@@ -213,8 +214,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 
 - [ ] **Adoption by Allegro** (P6-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p6-n001-adoption-by-allegro.md), [spec](specs/p6-n001-adoption-by-allegro.md).
 - [ ] **The pilot's real tasks recorded** (P6-N002) — When: after P2-N006. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
-- [ ] **This project promoted to C2** (P6-N003) — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p6-n003-promotion-to-c2.md), [spec](specs/p6-n003-promotion-to-c2.md).
-- [ ] **Allegro's plan state in its own repository** (P6-N004) — When: after P6-N002, P6-N003. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
+- [ ] **Allegro's plan state in its own repository** (P6-N004) — When: after P6-N002. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **The fence on a node** (P6-N005) [majodali/project-orchestrator-service] — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-on-a-node.md).
 - [ ] **The fence in the process pages** (P6-N021) — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-on-a-node.md).
 - [ ] **The acceptance check on a node** (P6-N006) [majodali/project-orchestrator-service] — When: after P6-N005. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.

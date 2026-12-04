@@ -28,7 +28,6 @@ Gated nodes:
 
 ## In flight
 
-- Verification of This project promoted to C2 (P6-N032) [specified] — T770
 - The fence in the process pages (P6-N021) [executing] — T774
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T776
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T771
@@ -42,7 +41,6 @@ Gated nodes:
 ## In progress, children carry the work
 
 - Adoption by Allegro (P6-N001) [broken-down]
-- This project promoted to C2 (P6-N003) [verifying]
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [broken-down]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down]
 - What a run measures (P6-N011) [majodali/project-orchestrator-service] [broken-down]
@@ -63,7 +61,7 @@ Gated nodes:
 ## Waiting on a dependency
 
 - The pilot's real tasks recorded (P6-N002) [identified] — after Methodology-tools' own sessions on the task loop (P2-N006)
-- Allegro's plan state in its own repository (P6-N004) [identified] — after The pilot's real tasks recorded (P6-N002), This project promoted to C2 (P6-N003)
+- Allegro's plan state in its own repository (P6-N004) [identified] — after The pilot's real tasks recorded (P6-N002)
 - The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service] [identified] — after The fence on a node (P6-N005) [majodali/project-orchestrator-service]
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [identified] — after The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service]
 - The merge rule in the process pages (P6-N028) [specified] — after The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service]
@@ -153,16 +151,13 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   A document in this repository names every real task the methodology-tools pilot ran through its own project path, each with its identifier, date, cost and what failed.
   after P2-N006
   Note: Slot G1 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md, The children as field values). Read both before planning this node; P6-N001's note holds the owner's words verbatim. Gate 1 of the owner's three: a record, not a design, delivered as a new document here. Criteria are written at this node's own plan step. P4-N027 is not in `after`: it is broken-down, and its two remaining work children are what P4-N047 and P2-N006 wait for (the specification, Notes on the fields). Entered by the break down step, T559.
-- **This project promoted to C2** (P6-N003, verifying)
+- **This project promoted to C2** (P6-N003, done 2026-12-04)
   docs/classification.md declares C-tier C2, every obligation methodology v1.6.0 attaches to C2 is met or its omission declared, and the owner's ratification of the declaration is recorded.
   [plan](plans/p6-n003-promotion-to-c2.md), [spec](specs/p6-n003-promotion-to-c2.md)
   Note: Slot G2 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md, The children as field values). Read both before planning this node; P6-N001's note holds the owner's words verbatim. Gate 2 of the owner's three, placed here by D403 ("a child of this line"): this node drafts the amended declaration and the owner ratifies it. RU-007 ties the promotion to the moment this project begins orchestrating C2+ work, which is this line. Changes docs/classification.md. Criteria are written at this node's own plan step. Entered by the break down step, T559.
-  - check: **Verification of This project promoted to C2** (P6-N032, specified)
-    P6-N003 is verified against its outcome.
-    [plan](plans/p6-n003-promotion-to-c2.md), [spec](specs/p6-n003-promotion-to-c2.md)
 - **Allegro's plan state in its own repository** (P6-N004, identified)
   majodali/allegro-plan is a project of this deployment, Allegro's session files name it and carry no model, the interim backlog rule is written here, and one real Allegro node has run the whole loop.
-  after P6-N002, P6-N003
+  after P6-N002
   Note: Slot C1 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlements this node implements: where Allegro's plan state lives, who writes Allegro's backlog, and the machine. The thin slice of this line: the whole loop across two repositories, on what is already built. Changes docs/process/how-we-work.md and Allegro's own files. It is an interior node — a node carries one repository, so its plan step cuts one child per repository rather than reaching across (the specification, Notes on the fields). `start: approve` under D204: it needs two repositories new to the project, granted at its start and recorded, per D409. The state repository is majodali/allegro-plan (D402); creating it is the owner's action. Gate 3 does not yet hold at this node, so D410 requires branch protection on majodali/allegro's default branch, requiring the owner's approving review, in force before its first execute; and the specification's section "Before C2, C3 and C4 have built their fields" governs the fence, the acceptance check and the merge rule until those children land. Its own close asks the owner for the three scheduled tasks and their models. Criteria are written at this node's own plan step. Entered by the break down step, T559.
 - **The fence on a node** (P6-N005, broken-down) [majodali/project-orchestrator-service]
   A node carries a fence, written when it is specified, and an execute close is refused when its pull request touches a file outside the fence or its base is not the default branch.
