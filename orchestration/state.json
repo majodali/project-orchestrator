@@ -2279,10 +2279,7 @@
       "parent": "P5-N068",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T735: C6's criterion is met at 819c8db: my own ownerQueueCheck run (12 assertions), build, lint, format pass. Failed: the Test check fails — 17 tests (previewRead 15, githubRateLimitGate 2) that main's #124 already fixed. Rework: merge origin/main (eed3469), then delete the duplicate `mergeCommitSha: null` the merge leaves in src/view/preview/panelLeadsCheck.ts (TS1117 breaks the build)."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -24237,7 +24234,7 @@
       "id": "T745",
       "node": "P5-N068",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsoEzSbpVEUtgB1tiW",
@@ -24246,11 +24243,11 @@
         "out": null
       },
       "opened": "2026-12-04T05:36:18Z",
-      "closed": null,
+      "closed": "2026-12-04T19:34:55Z",
       "base": "f0ef30a8edd2860edaa4994d0a5fb35217fc0bb2",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of C6's verification (owner's queue in the empty panel): merge origin/main to pick up the test fixes, fix the TS1117 duplicate-property build break the merge leaves in panelLeadsCheck.ts.",
+      "ref": "bc2b92162e8dd089757c55150aa0ffa1d9745c0e",
+      "pr": "majodali/project-orchestrator-service#135",
+      "summary": "Rework: merged origin/main (eed3469..0740206) into t682-p5-n068-owners-queue, resolving treePage.ts's doc-comment conflict (C6's and main's C5/search-box status both now correct). Deleted the duplicate mergeCommitSha: null in panelLeadsCheck.ts the merge left (TS1117). Build, lint, format, all 1130 tests, and all 25 browser checks (including ownerQueueCheck's 12 assertions) pass at bc2b921; PR #135 is clean and mergeable.",
       "notes": null,
       "taken": "service"
     },
