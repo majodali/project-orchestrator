@@ -1709,7 +1709,7 @@
       "kind": "work",
       "title": "Watches for the attached assistant and a triager for general events",
       "outcome": "A watch a session sets on a node wakes that session when its condition comes true, and a triager on a small model sorts the general events, closing only what a recorded list allows.",
-      "stage": "broken-down",
+      "stage": "verifying",
       "parent": "P5-N005",
       "repository": null,
       "after": [],
@@ -1806,7 +1806,7 @@
       "kind": "work",
       "title": "The triager's first 24 hours measured",
       "outcome": "The record says what the triager did in its first 24 hours deployed: the events it was fired for, the decisions it closed, and what that cost.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N033",
       "repository": null,
       "after": [
@@ -1819,7 +1819,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": "Added at the owner's instruction, 2026-12-02 (D390, raised by the reviewer of P5-N044 and answered as the attached assistant recommended: option 1). Criterion 15's second measurement is struck from P5-N044 and carried here, because the close that merges majodali/project-orchestrator-service#110 is what deploys the triager, so the measurement cannot precede it. This node's plan needs no file (D137, standing).\n\nIt waits for approval only because nothing in the service starts a node at a time: it is to be taken no earlier than 24 hours after the commit carrying the triager is deployed. The attached assistant releases it then on the owner's word.\n\nCriteria.\n1. Over the first 24 hours after the deploy, from the journal: the number of triager fires by event, the decisions it closed under `mayClose` with their identifiers, the fire reports raised in the window and how many it closed, and the measured usage of its sessions.\n2. The same count D391 reported (13 of 17 reports closable at d1d76cb; 7 of 17 over the one monthly journal file) is taken again at the window's end and set beside it, with P2-N161 deployed or not stated.\n3. The result is recorded on P5-N033's note in at most fifteen lines, with one sentence on whether D334's allowed-close list should be re-examined; that question is asked at close as the owner's.\n4. No file the service owns is touched and no code changes."
     },
     {
@@ -1827,19 +1827,35 @@
       "kind": "check",
       "title": "Verification of The triager's first 24 hours measured",
       "outcome": "P5-N047 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N047",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "gated",
-        "reason": "parked decision(s) D502 open on P5-N047"
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": null,
         "spec": null
+      },
+      "done": "2026-12-04",
+      "note": null
+    },
+    {
+      "id": "P5-N080",
+      "kind": "check",
+      "title": "Verification of Watches for the attached assistant and a triager for general events",
+      "outcome": "P5-N033 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N033",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n033-watches-and-triager.md",
+        "spec": "docs/specs/p5-n033-watches-and-triager.md"
       },
       "done": null,
       "note": null
@@ -31913,9 +31929,11 @@
         "Set a character or word bound for notes instead of a line bound"
       ],
       "default": "The note's own newline-separated lines: a note is one JSON string the view wraps responsively, so its own lines are the only unit the writer controls. This verification read it that way and passed criterion 3.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T746 at close.",
+      "chosen": "The note's own newline-separated lines, as this verification read it",
+      "decided": "2026-12-04",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to fifty by the owner on 2026-12-03), closure 34 of 50. Its recommendation is the default: a note's own newline-separated lines are the unit its writer controls. It reads an existing criterion and changes none. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null,
       "parked": true
