@@ -24419,7 +24419,7 @@
       "id": "T757",
       "node": "P2-N208",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuoNEeXpzg865JpF6G",
@@ -24428,11 +24428,11 @@
         "out": null
       },
       "opened": "2026-12-04T08:15:47Z",
-      "closed": null,
+      "closed": "2026-12-04T08:20:21Z",
       "base": "80497ad0ce54df03ab96c183bf166696ba459c9d",
-      "ref": null,
+      "ref": "d19cb0289cd495c7019f3c75a2e96dd972a5db3b",
       "pr": null,
-      "summary": "Verify P2-N207 against its criteria, with D505 settling criterion 2's disposition: judge criteria 1, 3, 4 and 5 at the head of majodali/project-orchestrator-service#148 and close the check node.",
+      "summary": "Verdict: pass. Criteria 1, 3, 4, 5 met at d19cb02 (six checks green, no service-owned file, branch t744-p2-n207-smoke-env-ref new, one commit, none after T744 closed); criterion 2 deferred by D505. The closed close was refused: the GitHub App cannot merge #148 without the `workflows` permission.",
       "notes": null,
       "taken": "service"
     }
@@ -32288,6 +32288,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T742 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D509",
+      "node": "P2-N208",
+      "question": "The closed close of P2-N208 was refused: GitHub answered 403, \"refusing to allow a GitHub App to create or update workflow `.github/workflows/preview.yml` without `workflows` permission\", so the service cannot merge majodali/project-orchestrator-service#148. Verification itself passed. How should #148 reach main, and how should every later pull request that touches a workflow file?",
+      "options": [
+        "Grant the Claude GitHub App the Workflows permission (read and write) on majodali/project-orchestrator-service, then let verify run again and the service merge #148 itself",
+        "Merge #148 by hand this once, and grant the permission before the next workflow-touching pull request",
+        "Add a node for the permission grant and hold P2-N207 until it is done"
+      ],
+      "default": "the owner grants the Claude GitHub App the Workflows permission (read and write) on majodali/project-orchestrator-service; verify is then offered again and the service merges #148 itself, so no pull request a task carries is merged by hand",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T757 at close.",
       "standing": false,
       "source": null
     }
