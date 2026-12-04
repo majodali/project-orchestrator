@@ -33945,9 +33945,11 @@
         "amend P5-N050's criteria and send it back for rework"
       ],
       "default": "open a follow-up node under P5-N001 that makes start === \"approve\" win over an unfinished dependency in the classification, and counts such a node in \"needs you\"",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T795 at close.",
+      "chosen": "open a follow-up node under P5-N001 that makes start === \"approve\" win over an unfinished dependency in the classification, and counts such a node in \"needs you\"",
+      "decided": "2026-12-04",
+      "rationale": "The owner answered in the assistant session, 2026-12-04, and the session closed the decision on their words. The session recommended this answer. The node is added the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3. D520 - open the node",
       "standing": false,
       "source": null
     },
