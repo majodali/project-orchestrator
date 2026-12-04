@@ -32542,9 +32542,11 @@
         "Require a registered mailbox and a successful watch_set (journal shows \"set\") before this node verifies."
       ],
       "default": "Accept these three calls, and the quoted refusals, as criterion 3's record: the permission-check fix (this node's whole outcome) is shown; the mailbox and unknown-id refusals are unrelated, ordinary service behaviour.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T761 at close.",
+      "chosen": "Accept these three calls, and the quoted refusals, as criterion 3's record: the permission-check fix (this node's whole outcome) is shown; the mailbox and unknown-id refusals are unrelated, ordinary service behaviour.",
+      "decided": "2026-12-04",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to fifty by the owner on 2026-12-03), closure 36 of 50. Its recommendation is the default. The criterion asks for a set or a quoted refusal, either being the record: the refusals quoted are the service's own, about a mailbox, and none is the permission check's. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
