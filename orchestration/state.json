@@ -32231,9 +32231,11 @@
         "Leave the capability off and raise nothing"
       ],
       "default": "Raise a node under P5-N005 to add both sections with enabled false: the node's whole purpose was that the plan reach the assistant without the owner writing first, and leaving the settings file silent is how that gets forgotten.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T749 at close.",
+      "chosen": "The owner does O1 and O2 directly, with nothing raised",
+      "decided": "2026-12-04",
+      "rationale": "The owner answered in the assistant session, 2026-12-04, and the session closed the decision on their words. The session recommended this answer. The owner is doing O1 and O2 for the triager now, with the prompt the assistant drafted; the assistant prepares the settings pull request once the owner gives the trig_ identifier. The watch tier's flag is asked separately.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3. Let's set it up now. Please write the triager's prompt for me to use.",
       "standing": false,
       "source": null
     },
