@@ -11,6 +11,7 @@ its stage and its outcome. The state file holds the rest.
 Open decisions:
 
 - D510 on The watch tools allowed in a role's session (P5-N082): This session's Edit and Write calls to add permissions.allow = [mcp__project-orchestrator__watch_set, mcp__project-orchestrator__watch_list, mcp__project-orchestrator__watch_cancel] to .claude/settings.json were both refused by the Claude Code auto mode classifier: "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Undermining Oversight]. ... Get as much of the rest of the task done as you can, then STOP and explain to the user what you were trying to do and why you need this permission. Let the user decide how to proceed." No code change resulted; there is nothing to commit or open a pull request on. How should this three-line addition reach .claude/settings.json? Default: The owner applies the edit themselves (add a permissions.allow block naming the three watch_* tools, nothing wider).
+- D511 on This project promoted to C2 (P6-N003): Ratify the amended declaration of docs/classification.md as it stands in pull request #201 (C-tier C2; the promotion record sentence; the K-004 deviation entry; the new Declared readings section for Article 9's human PR review)? Default: Ratify as it stands
 
 Gated nodes:
 
@@ -20,13 +21,13 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- This project promoted to C2 (P6-N003) [executing]
 - The watch tools allowed in a role's session (P5-N082) [executing]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 
 ## In flight
 
-- This project promoted to C2 (P6-N003) [executing] — T759
 - A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [executing] — T610
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
@@ -157,7 +158,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   Note: Slot G1 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md, The children as field values). Read both before planning this node; P6-N001's note holds the owner's words verbatim. Gate 1 of the owner's three: a record, not a design, delivered as a new document here. Criteria are written at this node's own plan step. P4-N027 is not in `after`: it is broken-down, and its two remaining work children are what P4-N047 and P2-N006 wait for (the specification, Notes on the fields). Entered by the break down step, T559.
 - **This project promoted to C2** (P6-N003, executing)
   docs/classification.md declares C-tier C2, every obligation methodology v1.6.0 attaches to C2 is met or its omission declared, and the owner's ratification of the declaration is recorded.
-  [plan](plans/p6-n003-promotion-to-c2.md), [spec](specs/p6-n003-promotion-to-c2.md)
+  [plan](plans/p6-n003-promotion-to-c2.md), [spec](specs/p6-n003-promotion-to-c2.md) · 1 open decision
   Note: Slot G2 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md, The children as field values). Read both before planning this node; P6-N001's note holds the owner's words verbatim. Gate 2 of the owner's three, placed here by D403 ("a child of this line"): this node drafts the amended declaration and the owner ratifies it. RU-007 ties the promotion to the moment this project begins orchestrating C2+ work, which is this line. Changes docs/classification.md. Criteria are written at this node's own plan step. Entered by the break down step, T559.
 - **Allegro's plan state in its own repository** (P6-N004, identified)
   majodali/allegro-plan is a project of this deployment, Allegro's session files name it and carry no model, the interim backlog rule is written here, and one real Allegro node has run the whole loop.

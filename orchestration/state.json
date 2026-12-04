@@ -24483,7 +24483,7 @@
       "id": "T759",
       "node": "P6-N003",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrZq57tcFL3rbsxT6n",
@@ -24492,11 +24492,11 @@
         "out": null
       },
       "opened": "2026-12-04T18:06:58Z",
-      "closed": null,
+      "closed": "2026-12-04T18:21:09Z",
       "base": "780ee88c1b20bb89e30ec8c6d9810c1143cafd24",
       "ref": null,
-      "pr": null,
-      "summary": "Amend docs/classification.md to declare C2 per T568's spec: meet or declare the six newly-attached rules, the K-005/K-006 deviations, record the owner's ratification ask.",
+      "pr": "majodali/project-orchestrator#201",
+      "summary": "Made the four classification.md edits (C2, promotion record sentence, K-004 deviation, Declared readings/Article 9), wrote the promotion record (sweep, obligations, Status lines, mtool audit, checks), fixed CLAUDE.md's stale C1 line. Gaps: date and D-id, pending ratification.",
       "notes": null,
       "taken": "service"
     }
@@ -32390,6 +32390,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T758 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D511",
+      "node": "P6-N003",
+      "question": "Ratify the amended declaration of docs/classification.md as it stands in pull request #201 (C-tier C2; the promotion record sentence; the K-004 deviation entry; the new Declared readings section for Article 9's human PR review)?",
+      "options": [
+        "Ratify as it stands",
+        "Ratify with changes (name them)",
+        "Do not ratify (name why)"
+      ],
+      "default": "Ratify as it stands",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T759 at close.",
       "standing": false,
       "source": null
     }
