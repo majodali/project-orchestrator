@@ -24537,6 +24537,27 @@
           "path": "docs/runbook.md"
         }
       ]
+    },
+    {
+      "id": "T761",
+      "node": "P5-N082",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrTwMzZUnkmRcxRigK",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T19:04:22Z",
+      "closed": null,
+      "base": "62a2a8545d7cd1e440d56ebc992d87a95c244a18",
+      "ref": null,
+      "pr": null,
+      "summary": "Call watch_set from this fired session to show criterion 3: a fired session's watch_set call recorded as set, or the refusal quoted, now that criterion 1's permissions.allow commit is on main.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
