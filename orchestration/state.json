@@ -25279,6 +25279,27 @@
       "summary": "Rework: amend M6's acceptance line in rebuild.md per D460 (second repository's orientation test carried by P2-N006) and D461 (strike the word-count clause), per the failed verification.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T786",
+      "node": "P2-N176",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mstx3Cvv8vL5L3KyGn",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T22:16:37Z",
+      "closed": null,
+      "base": "799619026ea43c77288f2ea6fc6203a8d68f4dea",
+      "ref": null,
+      "pr": null,
+      "summary": "Add retry-on-conflict for compare-and-set writes in store.ts and route the view's actions through it, so a losing write retries instead of refusing outright.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
