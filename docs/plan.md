@@ -38,6 +38,7 @@ Gated nodes:
 - What a run measures, in the process pages (P6-N031) [executing] — T802
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying] — T801
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
+- Verification of The signed webhook route for pushes (P2-N187) [majodali/project-orchestrator-service] [specified] — T805
 
 ## In progress, children carry the work
 
@@ -715,6 +716,9 @@ Documents: [plan](plans/orchestration-service.md).
     A push to the default branch reaches the service's own signed route, a wrongly signed delivery is refused, an unexpected commit shows in the view as an alert when its push arrives, and the safety poll is removed.
     after P2-N135 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
     Note: Part C5 of P2-N025, placed after C3 and before C4 by D262, so the owner's alert mitigation arrives with the view's marker rather than after the held state. Criterion 18 of docs/plans/p2-n025-service-state-store.md, at depth as (a) to (e) in docs/specs/p2-n025-held-state.md, "C5 — GitHub's notifications". Route POST /github/webhook on the HTTP API, authenticated not by the bearer token but by X-Hub-Signature-256: HMAC-SHA256 over the raw body with the App's webhook secret, compared with timingSafeEqual. An unsigned delivery and one signed with the wrong secret are refused 401 with nothing read or written. The secret is a Secrets Manager secret named under agent/project-orchestrator, which the function's existing IAM statement covers. The owner's mitigation, their words in P2-N025's note, 2026-12-01: "An additional mitigation we could adopt against divergence is to listen for changes on Github, so unexpected commits are noted and alerted to the user before they become a conflict." So a push touching one of the five owned files whose head commit the service did not make is recorded as an unexpected commit (D265) and written into C3's marker, so an open page shows it as an alert on its next poll, before any write of the service's meets it. A push the service made raises no alert, proven over both payloads. Detection needs no held state: the push payload's sender is the App's bot and the marker records the last SHA the service wrote. C3's safety poll is removed here and the requests-per-hour figure restated without it. docs/runbook.md Step 3's "No webhook is needed" is replaced by the route, the event (push on the default branch) and the secret. Owner action O-N025-3 — create the webhook with its secret and point it at the route — is a credential only the owner holds, so the node starts on approval (D204).
+    - check: **Verification of The signed webhook route for pushes** (P2-N187, specified) [majodali/project-orchestrator-service]
+      P2-N136 is verified against its outcome.
+      [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
   - **The held state and its mirror** (P2-N137, broken-down) [majodali/project-orchestrator-service]
     The service validates, versions and answers a write from its own store with no GitHub round trip, mirrors each accepted version to the record in order with retries, reports divergence, and cuts over behind one setting.
     after P2-N135 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)

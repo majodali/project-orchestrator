@@ -25756,6 +25756,27 @@
       "summary": "Took over PR #143: merged main into t713-p2-n190-held-state-mirror, resolving conflicts in store.ts, stateTools.ts and view/routes.ts (both sides' additions kept). Build, 1318 tests, lint, format, Lambda bundle and PR CI (incl. SAM lint, Browser checks) all green; PR is clean/mergeable.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T805",
+      "node": "P2-N187",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mru2y8ZVNQxF6FNdqc",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T23:29:28Z",
+      "closed": null,
+      "base": "1b88305bb5134438b578f39cf22ee131d594edb2",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N136, the signed webhook route for pushes, against its criteria; T696 failed on criterion 18c (no requests-per-hour figure restated).",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
