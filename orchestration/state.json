@@ -24499,6 +24499,27 @@
       "summary": "Made the four classification.md edits (C2, promotion record sentence, K-004 deviation, Declared readings/Article 9), wrote the promotion record (sweep, obligations, Status lines, mtool audit, checks), fixed CLAUDE.md's stale C1 line. Gaps: date and D-id, pending ratification.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T760",
+      "node": "P2-N208",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Ms12tYeZndoYSTQGgC",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T18:22:02Z",
+      "closed": null,
+      "base": "e0f66cec2bab75cf9ab4f847d7401cb10a5f20cc",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N207 against its outcome and criteria: the preview takes the smoke test's settings from the ref it deploys. D505 and D509 are now answered, so re-run the verdict and close.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
