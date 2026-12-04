@@ -81,7 +81,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N067 [done] Search that reaches any node in two actions — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N068 [verifying] The owner's queue in the empty panel — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N069 [done] A node panel that leads with what needs you — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
-    - P5-N075 [verifying] The fold-everything control and the shown count above the tree
+    - P5-N075 [done] The fold-everything control and the shown count above the tree
   - P5-N051 [done] An open decision in the node panel, with its context or a call to the assistant
   - P5-N052 [done] A highlights panel with the latest account of progress
   - P5-N056 [done] A node's showcase, opened from the node panel

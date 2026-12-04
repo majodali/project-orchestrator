@@ -2204,7 +2204,7 @@
       "kind": "work",
       "title": "The fold-everything control and the shown count above the tree",
       "outcome": "The row above the tree carries \"Collapse all\" and how many nodes are shown of the total, as the approved layout places them.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N050",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -2217,7 +2217,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": "Added at the owner's instruction, 2026-12-03 (D476, raised by the implementer of P5-N067 and answered as its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification, with docs/specs/p5-n050-view-redesign.md's contract table and docs/plans/p5-n050/landing.png. One pull request in majodali/project-orchestrator-service. After P5-N067, which builds the search box in the same row.\n\nCriteria.\n1. The row above the tree carries a \"Collapse all\" control that folds every branch to its top level, and the next reload keeps that fold state as any other.\n2. The same row shows the count of nodes shown of the total, and it follows the search box: with a query it is the matches reachable, with none it is what the fold state shows.\n3. Neither adds a row or makes the landing page scroll (P5-N063's three bands hold at the sizes its checks use).\n4. Each has a browser check under src/view/preview/. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. D451's leave for view assertions the redesign invalidates applies. Build, tests, lint, format and the browser checks pass."
     },
     {
@@ -2225,7 +2225,7 @@
       "kind": "check",
       "title": "Verification of The fold-everything control and the shown count above the tree",
       "outcome": "P5-N075 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N075",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -2236,7 +2236,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": null
     },
     {
@@ -23871,7 +23871,7 @@
       "id": "T740",
       "node": "P5-N078",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuaKRw9QiwWLs2aTiA",
@@ -23880,11 +23880,11 @@
         "out": null
       },
       "opened": "2026-12-04T01:20:58Z",
-      "closed": null,
+      "closed": "2026-12-04T01:37:49Z",
       "base": "417bc40bc35579ef22225bf9865ffc51129b2811",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N075, the fold-everything control and the shown count above the tree, against its criteria and outcome.",
+      "ref": "5e0ef9e20063416e7daa6bb18c877fa55052bafe",
+      "pr": "majodali/project-orchestrator-service#146",
+      "summary": "All four criteria met. On the 129-node fixture \"Collapse all\" folds all 20 branches (10 open by default) and the fold survives a plain reload; the count reads 86 of 129, 4 after collapsing, 1 per search match. Build, lint, format, 1128 tests, all 24 browser checks and all 6 CI checks pass.",
       "notes": null,
       "taken": "service"
     }
