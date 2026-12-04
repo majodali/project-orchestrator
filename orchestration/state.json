@@ -6456,10 +6456,7 @@
       "parent": "P2-N196",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T728: Criteria 9-12 met: resetState, project_reset's refusals, template/deploy.sh/preview.yml wiring, the reset state and its step, with tests; build, test, lint, format pass in a clean clone at 56c66e0. Not met: criterion 13, no end-to-end run recorded; and five of six pull-request checks report failure at that head."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -24314,7 +24311,7 @@
       "id": "T752",
       "node": "P2-N196",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrBhJhmqCBoUaRz6N2",
@@ -24323,11 +24320,11 @@
         "out": null
       },
       "opened": "2026-12-04T08:03:23Z",
-      "closed": null,
+      "closed": "2026-12-04T08:06:44Z",
       "base": "4a42f2677614d12069ff659802303a99eee3745e",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of P2-N196: resolve criterion 13 pre-close status per D503, confirm PR #142 checks, close.",
+      "ref": "a6b44aaa0d75ec56c220cdc8e098d9094d0c8b67",
+      "pr": "majodali/project-orchestrator-service#142",
+      "summary": "Confirmed at head a6b44aa: build/test(1159 passed,4 skipped)/lint/format all pass locally, matching 6/6 green PR checks T747 reported. No code change needed. Per D503, criterion 13's pre-merge exercise is not a blocker: closes on criteria 9-12 and the resolved checks/IAM gap, criterion 13 exercised by the first post-merge preview.yml run.",
       "notes": null,
       "taken": "service"
     },
