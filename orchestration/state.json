@@ -32525,9 +32525,11 @@
         "Do not ratify (name why)"
       ],
       "default": "Ratify as it stands",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T759 at close.",
+      "chosen": "Ratify as it stands",
+      "decided": "2026-12-04",
+      "rationale": "The owner answered in the assistant session, 2026-12-04, and the session closed the decision on their words. The session recommended this answer. The session read the change to docs/classification.md in majodali/project-orchestrator#201: the tier, the promotion sentence, K-004 as D415 settled it and the Article 9 reading as D416 settled it.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D511 ratified as it stands",
       "standing": false,
       "source": null
     },
