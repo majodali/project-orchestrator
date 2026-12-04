@@ -201,6 +201,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **A write that commits never answers an error** (P2-N171) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The role pages on resending a write and on a task's showcase** (P2-N175) — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A busy hour that stays inside GitHub's limit** (P2-N179) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The deploy role's permissions for the plan state bucket** (P2-N188) [majodali/project-orchestrator-service] — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The checks on every push to main** (P2-N205) [majodali/project-orchestrator-service] — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A committed write replayed when its answer is lost** (P2-N206) [majodali/project-orchestrator-service] — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
 
@@ -263,5 +264,4 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The preview reservation and the tool that takes it** (P2-N194) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md).
 - [ ] **The reviewer's page and the process pages on the reservation** (P2-N198) — When: after P2-N194. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md).
 - [ ] **A write that waits its turn when the plan is busy** (P2-N176) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
-- [ ] **The deploy role's permissions for the plan state bucket** (P2-N188) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **A preview that takes the smoke test's settings from the ref it deploys** (P2-N207) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
