@@ -2610,7 +2610,10 @@
       "parent": "P5-N057",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T799: Criteria 2 and 6 not met. The latest iteration shows no pull request or check state. The PR description is a stray scratchpad path, naming no updated expectation; and the P5-N036 five-pull-request tests were rewritten into five single-PR nodes though they pass unchanged against this head, losing the one-panel assertion."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -25619,7 +25622,7 @@
       "id": "T799",
       "node": "P5-N061",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mr5rpbMV4hZ3FXHozv",
@@ -25628,11 +25631,11 @@
         "out": null
       },
       "opened": "2026-12-04T22:58:16Z",
-      "closed": null,
+      "closed": "2026-12-04T23:03:30Z",
       "base": "f84ba75436f71aa61f6ab7a4316a7a18e80ec216",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N057, a node's work shown as iterations with the latest first, against its criteria, after the rework that followed T773's failed verification.",
+      "summary": "Criteria 2 and 6 not met. The latest iteration shows no pull request or check state. The PR description is a stray scratchpad path, naming no updated expectation; and the P5-N036 five-pull-request tests were rewritten into five single-PR nodes though they pass unchanged against this head, losing the one-panel assertion.",
       "notes": null,
       "taken": "service"
     },
