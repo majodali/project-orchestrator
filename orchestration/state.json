@@ -24068,6 +24068,27 @@
       "summary": "Rework of C6's verification (owner's queue in the empty panel): merge origin/main to pick up the test fixes, fix the TS1117 duplicate-property build break the merge leaves in panelLeadsCheck.ts.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T746",
+      "node": "P5-N079",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mqi5P6PN9dL9VNtKGD",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T05:42:13Z",
+      "closed": null,
+      "base": "ae9510ca51a87c68763ac9fa15ed2ddcd17dbaad",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N047, The triager's first 24 hours measured, against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
