@@ -655,7 +655,7 @@
       "kind": "work",
       "title": "The merge rule in the process pages",
       "outcome": "This repository's process pages, role pages and vocabulary carry the merge rule: the field, its resolution, what a pass does under owner approves, and the three paths that finish the node.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N008",
       "repository": null,
       "after": [
@@ -670,6 +670,25 @@
       },
       "done": null,
       "note": "Child B of P6-N008, from its plan (docs/plans/p6-n008-merge-rule-on-a-node.md, The children) and its specification (docs/specs/p6-n008-merge-rule-on-a-node.md, Entered by the break down step). Entered specified by the break down step, T617, so it offers execute and needs no planning step of its own.\n\nIts criteria are the eight of the plan, \"Criteria of child B (P6-N028)\", which T617 revised to carry the specification's amendments in place, so that list is read on its own: 1 names who may set each value and who may clear it (D433, D440), 2 is the new page docs/process/merging.md with a reader line and four sections (D434), 4 adds that a session may only raise the rule, 5 is the vocabulary row as its own requirement, 6 the checks, 7 that no page claims a behaviour child A did not build, and 8, added by T617, that the triager's description on docs/process/how-we-work.md and docs/process/task-loop.md names merge_rule_check as part of its hourly run (D441). The triager's stored prompt is not this child's: editing it is the owner's alone (D238), carried as the parked decision on P6-N008.\n\nWrites majodali/project-orchestrator, this repository, in the project's permanently approved scope (RU-016). Waits on P6-N027, child A, because it describes what child A enforces; no page may claim a behaviour child A did not build (criterion 7). Independent of P6-N005 to P6-N007 and P6-N009 to P6-N011 (RU-018)."
+    },
+    {
+      "id": "P6-N037",
+      "kind": "check",
+      "title": "Verification of The merge rule in the process pages",
+      "outcome": "P6-N028 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N028",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n008-merge-rule-on-a-node.md",
+        "spec": "docs/specs/p6-n008-merge-rule-on-a-node.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N009",
@@ -25452,7 +25471,7 @@
       "id": "T793",
       "node": "P6-N028",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Msyh47FnPpqfPy1Kfr",
@@ -25461,11 +25480,11 @@
         "out": null
       },
       "opened": "2026-12-04T22:27:23Z",
-      "closed": null,
+      "closed": "2026-12-04T22:35:41Z",
       "base": "290ac6058a3ed7195de6bc157e80928c58b319c7",
-      "ref": null,
-      "pr": null,
-      "summary": "Add docs/process/merging.md and update process/role pages, vocabulary and triager description for the merge rule (mergeRule field, resolution, owner-approves behavior, merge_rule_check in the hourly run).",
+      "ref": "2de7edf6e17116d1f7b2c09f491aff5d24e42fa0",
+      "pr": "majodali/project-orchestrator#205",
+      "summary": "Added docs/process/merging.md (reader line, four sections), mergeRule in state-model.md's field rules, links and a sentence each in task-loop.md and how-we-work.md, the triager's merge_rule_check named on both, the vocabulary row amended, reviewer.md corrected and implementer.md told it may only raise the rule. Verified against the merged service code. check/test/lint/format and sync_agents --check all pass.",
       "notes": null,
       "taken": "service"
     }
