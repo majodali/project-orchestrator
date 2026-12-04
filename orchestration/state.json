@@ -5063,7 +5063,7 @@
       "kind": "work",
       "title": "The held state written and mirrored beside the record",
       "outcome": "Under the mirror setting the service writes every accepted version to its own store, takes the version by compare-and-set, and a worker commits it to the record in order with retries, beside today's git write.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5074,7 +5074,7 @@
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": "The thin slice P2-N137's note leads with: the store and the mirror running end to end under HELD_STATE=mirror, with today's git write still in place. Criteria 10, 11, 12 and 14 of docs/plans/p2-n025-service-state-store.md, at the depth docs/specs/p2-n025-held-state.md, \"C4 — the held state\", gives them, and the off and mirror values of criterion 17.\n\nWhat a reviewer checks:\n1. (criterion 10) checkState runs first and unchanged in StateStore.write: a violating write is refused at the store, with no version taken and no commit made.\n2. (criterion 11) Two writes cannot both win: the DynamoDB conditional update on version refuses the second, which reads again and retries, as GitConflictError does today.\n3. (criterion 12) Every accepted version is mirrored as one commit in version order, and a test whose first attempts fail proves the retries, their backoff — the consumer setting visibility to 30, 60, 120, 300 and 600 seconds — and the dead-letter queue behind them, whose depth is itself a divergence report.\n4. (criterion 14) npm run check passes at whatever commit CI reads: the state file, the three renderings and the journal lines go in one commit through commitFiles.\n5. The resources are declared in template.yaml and nowhere else (D243): one DynamoDB table, partition key project, with version, currentKey, mirroredVersion, lastMirroredSha and pendingSince; one SQS FIFO queue with MessageGroupId the project, and its dead-letter queue; the S3 bucket P2-N135's marker created, reused. Each new resource brings its own IAM statement, the function's policy granting only secretsmanager:GetSecretValue today.\n6. A lifecycle rule expires per-version state objects after 30 days and keeps current.json.\n7. (criterion 17, in part) HELD_STATE is read with three values and off is today's path exactly, proven by the existing write tests passing unchanged with HELD_STATE unset or off. The on value belongs to the child that carries criteria 9 and 17.\n\nUnder mirror the worker runs its whole path and advances mirroredVersion, committing only when the record is behind the accepted version, so a write of the live project's does not get a second commit. An ask at this break down's close puts that reading of mirror to the owner, with this as its default.\n\nIts spending is already approved: D243 answered where the held state lives and whether its cost is approved, D242 ratified the direction, and P2-N137 and P2-N138 both start auto, so O-N025-1 is discharged. The figure itself is recorded by the child that carries criterion 20.\n\nRecorded 2026-12-04 at the owner's instruction (\"add the notes\"). The execute step's work already exists: majodali/project-orchestrator-service#143, branch t713-p2-n190-held-state-mirror. T713's session ended its turn waiting for checks and never closed the task; the service then closes T713 as stale. The session that next takes this step takes over that pull request: check out the branch, bring it up to main, confirm the criteria against it, and close the task with #143 as its pull request. It opens no second pull request and rewrites nothing that already meets a criterion."
     },
     {
@@ -5082,7 +5082,7 @@
       "kind": "check",
       "title": "Verification of The held state written and mirrored beside the record",
       "outcome": "P2-N190 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N190",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5093,7 +5093,7 @@
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": null
     },
     {
@@ -25885,7 +25885,7 @@
       "id": "T806",
       "node": "P2-N214",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsjXFv3Bx9VQej6DBD",
@@ -25894,13 +25894,39 @@
         "out": null
       },
       "opened": "2026-12-04T23:30:35Z",
-      "closed": null,
+      "closed": "2026-12-04T23:39:03Z",
       "base": "afacd30ee4079a547bb0f131a4b6e36fd5c2bd0d",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N190, the held state written and mirrored beside the record, against its criteria and outcome.",
+      "ref": "1bba9a8b5e46a003a55ec9fe26152492db2901d1",
+      "pr": "majodali/project-orchestrator-service#143",
+      "summary": "All seven of P2-N190's checks met at #143 head 1bba9a8: checkState first, compare-and-set with retry, mirror in version order with 30/60/120/300/600s backoff and DLQ, one commitFiles per version, resources only in template.yaml, 30-day state/ lifecycle rule, HELD_STATE's three readings. Build, 1318 tests, lint, format and all six PR checks green.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "defect",
+          "text": "A write through the view's own routes takes no held-state version (src/view/routes.ts passes no `held`), so the held state skips those versions. Must be resolved before HELD_STATE=on (P2-N195)."
+        },
+        {
+          "kind": "process",
+          "text": "D483's chosen option also asks the mirror's commit path be proven on the fixture project. No child of P2-N137 carries that: P2-N197 is the divergence record, P2-N195 the cutover."
+        },
+        {
+          "kind": "test-gap",
+          "text": "The AWS adapters, the event source mapping's LiveAlias binding and the redrive move to the dead-letter queue run only against fakes; no deploy was made. The PR states this."
+        },
+        {
+          "kind": "test-gap",
+          "text": "HeldStateMirrorQueue sets FifoQueue: true with no QueueName. Whether CloudFormation appends the required .fifo suffix is untested; a sam deploy of the stack would decide it."
+        },
+        {
+          "kind": "documentation",
+          "text": "The lifecycle rule expires all of state/ after 30 days with no exemption. The spec's \"current.json is kept\" has nothing to keep today, and a later current.json under state/ would expire."
+        },
+        {
+          "kind": "documentation",
+          "text": "pendingSince, named in the spec's attribute list, is never written. template.yaml says it waits on the divergence child (criteria 15, 16)."
+        }
+      ]
     },
     {
       "id": "T807",
@@ -34070,6 +34096,38 @@
       "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to fifty by the owner on 2026-12-03), closure 39 of 50. A repeat of D479 and D480, which the owner answered this way. The commit c373270 is no longer the head, and the failure is not of its making: the State check on main fails on every push since 2026-12-04T22:27Z because the service deployed a changed renderer (d353ebc) while this repository still pinned f34f28b. The assistant reproduced it and opened majodali/project-orchestrator#206, which moves the pin and passes the check; the owner merges it. It is none of D423's excluded kinds.",
       "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
       "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D522",
+      "node": "P2-N190",
+      "question": "A write made through the view's own routes takes no held-state version, because test/viewSource.test.ts's V6/V17 guard forbids the view's module graph from reaching the DynamoDB and SQS clients. Under HELD_STATE=mirror nothing is harmed, but the held state's version sequence then omits those writes, which breaks the on cutover. Should a node carry this before P2-N195?",
+      "options": [
+        "Add a child of P2-N137 that records the view's own writes in the held state, placed before P2-N195",
+        "Fold it into P2-N195, the cutover child, as one more criterion",
+        "Decide it is not a gap: retire the view's write routes so every write goes through the MCP surface"
+      ],
+      "default": "Add a child of P2-N137 that records the view's own writes in the held state, placed before P2-N195",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T806 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D523",
+      "node": "P2-N190",
+      "question": "D483's chosen option asks that the mirror's commit path be proven \"by test and on the fixture project\". The test half is met at #143. No child of P2-N137 carries the fixture-project half: P2-N197 records the divergence exercise, and P2-N195 is the immediate answer and cutover. Which node carries it?",
+      "options": [
+        "P2-N195, the cutover child, since it is the first to need a mirror deployment",
+        "A new child of P2-N137, after P2-N190, that deploys HELD_STATE=mirror to the fixture project and records the commit",
+        "Read D483's clause as discharged by the test alone and record that reading"
+      ],
+      "default": "P2-N195, the cutover child, since it is the first to need a mirror deployment",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T806 at close.",
       "standing": false,
       "source": null
     }
