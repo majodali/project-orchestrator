@@ -24147,7 +24147,7 @@
       "id": "T748",
       "node": "P2-N208",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrRNqFWMpWZ2BwyMs6",
@@ -24156,11 +24156,11 @@
         "out": null
       },
       "opened": "2026-12-04T05:53:56Z",
-      "closed": null,
+      "closed": "2026-12-04T05:59:53Z",
       "base": "e2081ca2a631b569363334de283a8c3400a750b0",
-      "ref": null,
+      "ref": "d19cb0289cd495c7019f3c75a2e96dd972a5db3b",
       "pr": null,
-      "summary": "Verify P2-N207, a preview that takes the smoke test's settings from the ref it deploys, against each of its criteria at its pull request's head.",
+      "summary": "Criteria 1, 3, 4, 5 met at d19cb02 (checks green, no service-owned file, branch t744-p2-n207-smoke-env-ref new). Criterion 2's live preview run is not shown and cannot be before #148 is on main; preview_read answers no reading configured for this repository, and the scratch pull request and PREVIEW_SMOKE_TEST_PING_MESSAGE are the owner's.",
       "notes": null,
       "taken": "service"
     }
@@ -31943,6 +31943,23 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T744 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D505",
+      "node": "P2-N208",
+      "question": "Criterion 2's live preview run is only possible after #148 is on main, and this session cannot read a preview for the service repository (preview_read: no reading configured). How should it be met?",
+      "options": [
+        "A: accept #148 on criteria 1, 3, 4 and 5, merge it, and add a node in majodali/project-orchestrator-service that opens a pull request from t744-p2-n207-scratch-new-setting, sets PREVIEW_SMOKE_TEST_PING_MESSAGE, dispatches preview.yml and records the run; criterion 2 is verified there",
+        "B: the owner runs the proof after the merge and reports the run, and verify closes on that",
+        "C: configure PREVIEW_DEPLOYS with a token secret and project path for majodali/project-orchestrator-service so a reviewer can read its previews, then re-verify",
+        "D: criterion 2 is met by the mechanism proof already in hand (test/previewSmokeEnv.test.ts, and the script run by hand against the scratch ref), with no live preview run"
+      ],
+      "default": "A: accept #148 on criteria 1, 3, 4 and 5, merge it, and verify criterion 2 on a new node that dispatches preview.yml against the scratch pull request after the merge",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T748 at close.",
       "standing": false,
       "source": null
     }
