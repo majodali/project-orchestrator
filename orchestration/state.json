@@ -32213,9 +32213,11 @@
         "D: criterion 2 is met by the mechanism proof already in hand (test/previewSmokeEnv.test.ts, and the script run by hand against the scratch ref), with no live preview run"
       ],
       "default": "A: accept #148 on criteria 1, 3, 4 and 5, merge it, and verify criterion 2 on a new node that dispatches preview.yml against the scratch pull request after the merge",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T748 at close.",
+      "chosen": "Accept majodali/project-orchestrator-service#148 on criteria 1, 3, 4 and 5 and merge it; criterion 2 is recorded after the merge as D504 settled, by the attached assistant with the owner setting the repository variable, and no node is added for it",
+      "decided": "2026-12-04",
+      "rationale": "The owner answered in the assistant session, 2026-12-04, and the session closed the decision on their words. The session recommended this answer. A repeat of D504, which the owner answered on 2026-12-04; closed by the attached assistant on that answer (D423, standing, closure 35 of 50).",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed",
       "standing": false,
       "source": null
     },
