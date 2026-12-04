@@ -24750,6 +24750,27 @@
       "summary": "Rework: fix the finding count in the promotion record (§12) per T766's failed verification — mtool reports 44 (32 K-007, 7 no-Status-line) including K-007 against the record file itself, not 43.",
       "notes": null,
       "taken": "delegated"
+    },
+    {
+      "id": "T768",
+      "node": "P6-N033",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtSVcBY2aFoKeTYDjB",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T19:38:36Z",
+      "closed": null,
+      "base": "6edcce2d0eee8aeccb0df6df310be01164e3c636",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P6-N020, a node's fence and the execute close's refusals, against its criteria and outcome: read the pull request at its head, run the checks' evidence, and close with the verdict.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
