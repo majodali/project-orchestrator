@@ -1806,7 +1806,7 @@
       "kind": "work",
       "title": "The triager's first 24 hours measured",
       "outcome": "The record says what the triager did in its first 24 hours deployed: the events it was fired for, the decisions it closed, and what that cost.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N033",
       "repository": null,
       "after": [
@@ -1821,6 +1821,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-02 (D390, raised by the reviewer of P5-N044 and answered as the attached assistant recommended: option 1). Criterion 15's second measurement is struck from P5-N044 and carried here, because the close that merges majodali/project-orchestrator-service#110 is what deploys the triager, so the measurement cannot precede it. This node's plan needs no file (D137, standing).\n\nIt waits for approval only because nothing in the service starts a node at a time: it is to be taken no earlier than 24 hours after the commit carrying the triager is deployed. The attached assistant releases it then on the owner's word.\n\nCriteria.\n1. Over the first 24 hours after the deploy, from the journal: the number of triager fires by event, the decisions it closed under `mayClose` with their identifiers, the fire reports raised in the window and how many it closed, and the measured usage of its sessions.\n2. The same count D391 reported (13 of 17 reports closable at d1d76cb; 7 of 17 over the one monthly journal file) is taken again at the window's end and set beside it, with P2-N161 deployed or not stated.\n3. The result is recorded on P5-N033's note in at most fifteen lines, with one sentence on whether D334's allowed-close list should be re-examined; that question is asked at close as the owner's.\n4. No file the service owns is touched and no code changes."
+    },
+    {
+      "id": "P5-N079",
+      "kind": "check",
+      "title": "Verification of The triager's first 24 hours measured",
+      "outcome": "P5-N047 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N047",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N048",
@@ -23949,7 +23968,7 @@
       "id": "T741",
       "node": "P5-N047",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MukmDsTbnvXBGj1XuX",
@@ -23958,11 +23977,11 @@
         "out": null
       },
       "opened": "2026-12-04T05:30:07Z",
-      "closed": null,
+      "closed": "2026-12-04T05:41:24Z",
       "base": "2f1f659067f010de92d71787def9f6ea3c669a8e",
       "ref": null,
       "pr": null,
-      "summary": "Measure the triager's first 24 hours deployed from the journal: fires by event, decisions closed under mayClose, fire reports raised/closed, session usage; compare to D391's count; record on P5-N033's note.",
+      "summary": "Recorded the triager's first 24 hours (2026-12-03T00:22:37Z-2026-12-04T00:22:37Z) on P5-N033's note: triager.enabled is unset here (0 fires, 0 mayClose closes, 0 sessions); 1 fire report (D469) raised and owner-acknowledged. D391's count redone: 15 of 19 closable over the full record, 9 of 19 over the monthly journal (was 13/17, 7/17); P2-N161 deployed before the window. No file touched.",
       "notes": null,
       "taken": "service"
     },
@@ -31769,6 +31788,21 @@
       "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to fifty by the owner on 2026-12-03), closure 32 of 50. A repeat of D479 and D480, which the owner answered this way. The failing job was a preview deploy, since fixed by the owner's statement on the preview role; the commit itself is live in production, which serves 0740206. The run is not repeated, because that would overwrite the preview P2-N196 now needs. It is none of D423's excluded kinds.",
       "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
       "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D501",
+      "node": "P5-N047",
+      "question": "D334's allowed-close list, now that mayClose's one kind would close 15 of 19 too-many-attempts reports (79%) over the full record if the triager were enabled (up from 13 of 17 at d1d76cb): re-examine it, or leave it?",
+      "options": [
+        "Leave D334's allowed-close list as it stands: the triager has never run (no triager section in orchestration/orchestrator.json), so this is a hypothetical count, not observed load",
+        "Raise a node to re-examine D334's allowed-close list on these numbers"
+      ],
+      "default": "Leave D334's allowed-close list as it stands: the triager has never run, so this is a hypothetical count, not observed load",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T741 at close.",
       "standing": false,
       "source": null
     }
