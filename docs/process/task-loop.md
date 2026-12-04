@@ -28,6 +28,10 @@ the last column says.
 | `broken-down` | none; the children carry the work | | when the last work child is done: `verifying` with a check node |
 | check node, `specified` | `verify` | reviewer | the check node and its parent are `done`, with the date |
 
+The last row's `closed` is the node's effective merge rule `on-green`;
+under `owner-approves` the pass does not finish the node, and holds it
+for the owner instead ([the merge rule](merging.md)).
+
 `task_open` with step `execute` moves the node to `executing`: the stage
 records that work started. The other steps leave the stage.
 
@@ -183,9 +187,12 @@ merges them itself when the done decision is taken, so no merge waits on
 a person (owner, 2026-11-11): a criterion needing a live deployment is
 verified against a preview first, read by the service itself on the
 reviewer's behalf through `preview_read`, never by a reviewer session.
-A session opens a pull request and never merges it. A parked decision
-defers the merge; a reached budget stops a fire, not a merge due
-([the run](runs.md)).
+A session opens a pull request and never merges it. A node's **merge
+rule** decides whether the verification's close merges at all: under
+`owner-approves`, a passing `verify` close holds the node for the
+owner instead, neither a failure nor a wait ([the merge
+rule](merging.md)). A parked decision defers the merge; a reached
+budget stops a fire, not a merge due ([the run](runs.md)).
 
 - A planning step (`plan`, `specify`, `break down`) has no verification:
   its pull request merges at its `closed` close. An `execute` step's
@@ -311,7 +318,9 @@ comment, carrying only the watch's identifier, on the setting session's
 only through `watch_list`, never the comment's text. The hourly
 **triager** closes an open decision only when its kind is on
 `triager.mayClose`; otherwise it leaves a reason or sets a watch for the
-assistant, notifying the owner once a batch. [P5-N033's
+assistant, notifying the owner once a batch. Its hourly run also calls
+`merge_rule_check`, which notices a hand merge on a node held for the
+merge rule and finishes it ([the merge rule](merging.md)). [P5-N033's
 specification](../specs/p5-n033-watches-and-triager.md) has the tools,
 conditions and records.
 

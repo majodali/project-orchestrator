@@ -71,6 +71,11 @@ comment on that mailbox, carrying only the watch's identifier, which
 the setting session treats as a signal and reads only through
 `watch_list`, never the comment's text.
 
+**Merge rule.** A node's `mergeRule` is not yours to set for your own
+work: you may raise it, under your open task, to `owner-approves`
+alone; lowering it to `on-green`, or clearing it, is the owner's
+alone, by `ownerInstruction` or the view (D433, docs/process/merging.md).
+
 **Fences.** The node's fence is not yours to change: `node_update` of
 it on your own open `execute` task is refused outright. At your
 `execute` close, the service reads your pull request's changed files
