@@ -451,7 +451,7 @@
       "kind": "work",
       "title": "A node's fence and the execute close's refusals",
       "outcome": "A node names its fence, written at its specify close, and an execute close reads its pull request's changed files and its base and refuses what the fence or the default branch forbids, naming it.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N005",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -466,6 +466,25 @@
       },
       "done": null,
       "note": "Slot A2 of P6-N005's specification (docs/specs/p6-n005-fence-on-a-node.md, The children as field values). Its criteria are the seventeen of docs/specs/p6-n005-fence-in-the-service.md, Criteria of child A2; what they test is in the node's specification — The node's field, The order of the checks at an execute close, The GitHub reads. Entered specified by the break down step, T599, so it needs no plan or specify step of its own and offers execute.\n\nWaits for P6-N019: a node cannot name a fence before the registry holds one.\n\nD427, taken after the specification closed, answers its ask 1: a fence binds the close of a task whose role is in its roles, and setting on a node a fence whose resolved roles omit implementer is refused. So criterion 6 is built as written, and the phrase \"by whichever path ask 1 settles\" reads as that path.\n\nCarries no fence itself: the field arrives with this child."
+    },
+    {
+      "id": "P6-N033",
+      "kind": "check",
+      "title": "Verification of A node's fence and the execute close's refusals",
+      "outcome": "P6-N020 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N020",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n005-fence-on-a-node.md",
+        "spec": "docs/specs/p6-n005-fence-in-the-service.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N021",
@@ -24601,7 +24620,7 @@
       "id": "T762",
       "node": "P6-N020",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtP8TDLksU3YceA5Yx",
@@ -24610,11 +24629,11 @@
         "out": null
       },
       "opened": "2026-12-04T19:08:49Z",
-      "closed": null,
+      "closed": "2026-12-04T19:34:24Z",
       "base": "1c22b628678ca61f2614ae9488e375aa0041ee5e",
-      "ref": null,
-      "pr": null,
-      "summary": "Give a node a fence field written at specify close; read the PR's changed files and base at execute close and refuse what the fence or default-branch rule forbids, naming the refusal.",
+      "ref": "4d237bf85ebcacd13f6df03bf9fc3b5dac5f5d62",
+      "pr": "majodali/project-orchestrator-service#151",
+      "summary": "Added a node's fence field (specify close, node_add/node_update), counted in scope, roles/registry validated. Execute close now reads the PR's base and changed files, refusing a wrong base or a stray file in order, naming them; blocked/needs-judgment reports stray files. fenceRequired enforced. task_open/task_next answer the resolved fence.",
       "notes": null,
       "taken": "service"
     },

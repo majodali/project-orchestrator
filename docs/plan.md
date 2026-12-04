@@ -22,7 +22,6 @@ Gated nodes:
 ## In flight
 
 - Verification of This project promoted to C2 (P6-N032) [specified] — T766
-- A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [executing] — T762
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
 - The owner's queue in the empty panel (P5-N068) [majodali/project-orchestrator-service] [verifying] — T745
@@ -39,6 +38,7 @@ Gated nodes:
 - Adoption by Allegro (P6-N001) [broken-down]
 - This project promoted to C2 (P6-N003) [verifying]
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [broken-down]
+- A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [verifying]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down]
 - What a run measures (P6-N011) [majodali/project-orchestrator-service] [broken-down]
 - The view and the owner's experience (P5-N001) [broken-down]
@@ -169,7 +169,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     The state file carries named fences, each a root fence the owner approved or one derived from another and narrower by construction, added by fence_add and held by four invariants.
     [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-in-the-service.md)
     Note: Slot A1 of P6-N005's specification (docs/specs/p6-n005-fence-on-a-node.md, The children as field values). Its criteria are the thirteen of docs/specs/p6-n005-fence-in-the-service.md, Criteria of child A1; what a fence is — the registry, the resolution, the admission rule, the roles, the approval and the matcher — is that document's first half. Entered specified by the break down step, T599, so it needs no plan or specify step of its own and offers execute. Two decisions taken after the specification closed bind this child. D428 answers its ask 2: approvedBy, a closed decision's identifier, stands beside ownerInstruction as the second path by which adding a root fence carries approval, so criterion 8 is built as written. D430 ratifies root fence, derived fence, narrowing and registry with the specification's wording, so this child's terms need no further ratification; their vocabulary rows are child B's criterion 9. Carries no fence itself: the field does not exist until child A2.
-  - **A node's fence and the execute close's refusals** (P6-N020, executing) [majodali/project-orchestrator-service]
+  - **A node's fence and the execute close's refusals** (P6-N020, verifying) [majodali/project-orchestrator-service]
     A node names its fence, written at its specify close, and an execute close reads its pull request's changed files and its base and refuses what the fence or the default branch forbids, naming it.
     after P6-N019 · [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-in-the-service.md)
     Note: Slot A2 of P6-N005's specification (docs/specs/p6-n005-fence-on-a-node.md, The children as field values). Its criteria are the seventeen of docs/specs/p6-n005-fence-in-the-service.md, Criteria of child A2; what they test is in the node's specification — The node's field, The order of the checks at an execute close, The GitHub reads. Entered specified by the break down step, T599, so it needs no plan or specify step of its own and offers execute. Waits for P6-N019: a node cannot name a fence before the registry holds one. D427, taken after the specification closed, answers its ask 1: a fence binds the close of a task whose role is in its roles, and setting on a node a fence whose resolved roles omit implementer is refused. So criterion 6 is built as written, and the phrase "by whichever path ask 1 settles" reads as that path. Carries no fence itself: the field arrives with this child.
