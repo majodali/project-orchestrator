@@ -25258,6 +25258,27 @@
       "summary": "Verify P6-N030, What a run measures, in the service, against its criteria and outcome: read the work in a read-only clone, change no file, merge nothing, and close with the verdict.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T785",
+      "node": "P4-N008",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsZYjTsGxM3Whfucq7",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T22:15:22Z",
+      "closed": null,
+      "base": "7c58a616e17280ae067c0a591fe614bbbd9ad75b",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: amend M6's acceptance line in rebuild.md per D460 (second repository's orientation test carried by P2-N006) and D461 (strike the word-count clause), per the failed verification.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
