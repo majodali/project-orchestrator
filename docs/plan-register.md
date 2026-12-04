@@ -259,4 +259,4 @@ Dependencies are in the state file, not in sibling order.
   - P2-N205 [done] The checks on every push to main
   - P2-N206 [done] A committed write replayed when its answer is lost
   - P2-N207 [done] A preview that takes the smoke test's settings from the ref it deploys
-  - P2-N211 [specified] An open task gone quiet raised to the triager and the view
+  - P2-N211 [executing] An open task gone quiet raised to the triager and the view
