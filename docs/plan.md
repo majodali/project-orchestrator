@@ -31,6 +31,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of The merge rule in the service and the view (P6-N029) [majodali/project-orchestrator-service] [specified] — T788
 - Verification of What a run measures, in the service (P6-N036) [majodali/project-orchestrator-service] [specified] — T784
 - Verification of The view redesigned for comprehension, attention, progress and reach (P5-N084) [specified] — T782
 - Re-plan, prune and hand back (P4-N008) [verifying] — T785
@@ -199,6 +200,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     The service resolves a node's merge rule from the node and the project, defers the done move under owner approves, and finishes the node at the owner's accept, a noticed hand merge or the owner's instruction, recording which.
     [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md)
     Note: Child A of P6-N008, from its plan (docs/plans/p6-n008-merge-rule-on-a-node.md, The children) and its specification (docs/specs/p6-n008-merge-rule-on-a-node.md, Entered by the break down step). Entered specified by the break down step, T617, so it offers execute and needs no planning step of its own. Its criteria are the specification's fourteen, "Criteria of child A (the service and the view)", read against majodali/project-orchestrator-service at c4a143f. They superseded the plan's thirteen, which T617 replaced with a pointer, so the specification's list is the only one: its 2 splits out the settings read, 3 carries D433, 6 follows F2 and F3, 9 follows F4, 12 follows F5, and 13 is named separately. The shapes of the field, the setting, effectiveMergeRule, deferredCauses, what a pass does and its stop, the merge-rule-finished journal line, merge_rule_check and the claim's answer are in the specification's "The shapes". D433 settles who may set the field (any session may set owner-approves, the owner alone on-green), D440 who may clear it (the owner alone), D434 where the process page goes, and D441 that merge_rule_check is a tool the triager session calls on its hourly run, as watch_check_quiet is (D335). Writes majodali/project-orchestrator-service, in the project's permanently approved scope (RU-016). No dependency: independent of P6-N005 to P6-N007 and P6-N009 to P6-N011, touching neither the fence, the acceptance check, the tool points nor the review rules (RU-018), and composing with P6-N014 where both defer the same done move. Child B, P6-N028, waits on this node because it describes what this node enforces.
+    - check: **Verification of The merge rule in the service and the view** (P6-N029, specified) [majodali/project-orchestrator-service]
+      P6-N027 is verified against its outcome.
+      [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md)
   - **The merge rule in the process pages** (P6-N028, specified)
     This repository's process pages, role pages and vocabulary carry the merge rule: the field, its resolution, what a pass does under owner approves, and the three paths that finish the node.
     after P6-N027 · [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md)
