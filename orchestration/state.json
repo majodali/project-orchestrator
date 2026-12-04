@@ -25300,6 +25300,27 @@
       "summary": "Add retry-on-conflict for compare-and-set writes in store.ts and route the view's actions through it, so a losing write retries instead of refusing outright.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T787",
+      "node": "P2-N212",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrbVYKYv5frFPPaVM4",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T22:17:55Z",
+      "closed": null,
+      "base": "25546c5400c034a15e71c3d77d279be7fd5775e6",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N211, an open task gone quiet raised to the triager and the view, against its criteria and outcome in a read-only clone of the service repository.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
