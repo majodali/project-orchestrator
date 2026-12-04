@@ -2610,10 +2610,7 @@
       "parent": "P5-N057",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T773: Criteria 2 and 4 not met. PR #125 is 74 commits behind main and conflicts in src/view/nodePanel.ts, src/view/routes.ts and test/viewNodePanel.test.ts, so it cannot be merged. The redesigned panel (P5-N069) merged: Tasks is now a folded details. P5-N056 merged: the latest iteration must show the showcase."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -25397,7 +25394,7 @@
       "id": "T789",
       "node": "P5-N057",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2MuoVSBgfnE49vRLeiU",
@@ -25406,11 +25403,11 @@
         "out": null
       },
       "opened": "2026-12-04T22:20:57Z",
-      "closed": null,
+      "closed": "2026-12-04T22:50:20Z",
       "base": "c36b31f478937191bc6bfbf15d5b6fcf27d78ab8",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T773: rebase PR #125 (iteration view on node panel) onto main past P5-N069's panel redesign and P5-N056's showcase, resolving conflicts in nodePanel.ts, routes.ts and the test.",
+      "ref": "02f8b11e2f964c0a0d38a7be06b41e5a8b434f8e",
+      "pr": "majodali/project-orchestrator-service#125",
+      "summary": "Reworked PR #125: merged main past P5-N069 (panel redesign) and P5-N056 (showcase). Kept T612/T650's iteration grouping; added the execute task's showcase to the latest iteration; dropped the per-iteration pull-request block P5-N069's test forbids duplicating; fixed iterationFoldCheck.ts to open the Tasks fold first. Build, tests, lint, format, and all 26 browser checks pass; PR is clean.",
       "notes": null,
       "taken": "service"
     },
