@@ -18,7 +18,6 @@ Gated nodes:
 
 - The fence in the process pages (P6-N021) [specified]
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying]
-- What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing]
 - Re-plan, prune and hand back (P4-N008) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
@@ -29,6 +28,7 @@ Gated nodes:
 ## In flight
 
 - Verification of This project promoted to C2 (P6-N032) [specified] — T770
+- What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T771
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T698
 - The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [executing] — T713
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing] — T717
