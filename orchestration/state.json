@@ -655,7 +655,7 @@
       "kind": "work",
       "title": "The merge rule in the process pages",
       "outcome": "This repository's process pages, role pages and vocabulary carry the merge rule: the field, its resolution, what a pass does under owner approves, and the three paths that finish the node.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N008",
       "repository": null,
       "after": [
@@ -670,6 +670,28 @@
       },
       "done": null,
       "note": "Child B of P6-N008, from its plan (docs/plans/p6-n008-merge-rule-on-a-node.md, The children) and its specification (docs/specs/p6-n008-merge-rule-on-a-node.md, Entered by the break down step). Entered specified by the break down step, T617, so it offers execute and needs no planning step of its own.\n\nIts criteria are the eight of the plan, \"Criteria of child B (P6-N028)\", which T617 revised to carry the specification's amendments in place, so that list is read on its own: 1 names who may set each value and who may clear it (D433, D440), 2 is the new page docs/process/merging.md with a reader line and four sections (D434), 4 adds that a session may only raise the rule, 5 is the vocabulary row as its own requirement, 6 the checks, 7 that no page claims a behaviour child A did not build, and 8, added by T617, that the triager's description on docs/process/how-we-work.md and docs/process/task-loop.md names merge_rule_check as part of its hourly run (D441). The triager's stored prompt is not this child's: editing it is the owner's alone (D238), carried as the parked decision on P6-N008.\n\nWrites majodali/project-orchestrator, this repository, in the project's permanently approved scope (RU-016). Waits on P6-N027, child A, because it describes what child A enforces; no page may claim a behaviour child A did not build (criterion 7). Independent of P6-N005 to P6-N007 and P6-N009 to P6-N011 (RU-018)."
+    },
+    {
+      "id": "P6-N037",
+      "kind": "check",
+      "title": "Verification of The merge rule in the process pages",
+      "outcome": "P6-N028 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N028",
+      "repository": null,
+      "after": [],
+      "hold": {
+        "kind": "blocked",
+        "reason": "T794: Criterion 6 not met: the pull request's only check run failed. npm run check on the merge commit reports 2 invariant 9 violations (docs/plan.md, docs/backlog.md) because package.json pins project-orchestrator-service at f34f28b, before P6-N027's gated-classifier change; bumping the pin to d353ebc clears both (tested). Criteria 1, 2, 4, 5, 7, 8 met.</summary>\n<parameter name=\"pr\">majodali/project-orchestrator#205"
+      },
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n008-merge-rule-on-a-node.md",
+        "spec": "docs/specs/p6-n008-merge-rule-on-a-node.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N009",
@@ -895,10 +917,7 @@
       "parent": "P6-N030",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T784: Not met. Criterion 4: attentionForm (nodePanel.ts) keys only on node.budget, so the form shows before a run's first run-started line; the route's refusal is not the criterion, and presence is untested. Criterion 10: no real run's figure size recorded, only \"under 16 KB\" over a two-task fixture. Also untested: findings over 20/200, review rounds, rework, usage counts."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -2097,7 +2116,7 @@
       "kind": "work",
       "title": "The view redesigned for comprehension, attention, progress and reach",
       "outcome": "The view's landing page fills one screen: one-line node rows with status in colour, each parent showing its children's progress, the project's progress and velocity, the owner's queue, and any node reached in two actions.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N001",
       "repository": null,
       "after": [],
@@ -2108,7 +2127,7 @@
         "plan": "docs/plans/p5-n050-view-redesign.md",
         "spec": "docs/specs/p5-n050-view-redesign.md"
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": "Added at the owner's instruction, 2026-12-03 (\"add the nodes\"), from the items the owner gave that day, recorded verbatim on P5-N001's note (item 2). The owner's words: \"The view is way too crowded, chaotic and difficult for the eye to navigate. We need to focus on some high priority UX outcomes, such as easy comprehension; knowing what issues require attention; a sense of overall progress and velocity; clear and simple ways to find, navigate or drill down to needed detail in few steps; etc.\" And, of nodes: \"The child nodes' statuses, displayed non-textually (through color, style, etc) should convey the status of progress toward delivering the parent's outcomes.\" And: \"There are more similar items, related to e.g. the node detail view and contents, outcomes satisfied and not, target features, passing and failing functional tests, etc.\"\n\nThis node is planned first and built after. Its plan comes to the owner before anything is built: the plan step closes with a gating decision asking the owner to approve the design, with pictures of the proposed layout the owner can open, and no child is entered before that answer.\n\nWhat the attached assistant saw on 2026-12-03, rendering the view locally over the real plan at 1600 pixels wide (`npm run view:preview` with VIEW_FIXTURE_DIR set to a checkout of this repository): the header spends two full-width rows on the repository, ref, commit and fetch time; one summary line carries seven counts of equal weight; nine legend pills sit above the tree; a node row carries up to five text badges besides its title, identifier, stage and outcome sentence; an open decision's full question and default are printed inside the tree, three decisions filling a third of the screen; the page is about ten screens tall with the default fold.\n\nWhat the plan must settle, each against the owner's four outcomes. (a) What the first screen shows and what it leaves for one step further. (b) Status carried by colour and style, with text only where colour cannot say it, and how a parent shows its children's progress toward its outcome. (c) Where a sense of progress and velocity comes from: done against total by line, and what finished in the last day and week. (d) How the owner finds a node: search, or filter, and how many steps reach any node's detail. (e) What the node panel holds and in what order, including outcomes satisfied and not, and where passing and failing checks would show; the owner has said more items of this kind will follow, so the layout leaves room. (f) What is removed from the page. The plan measures the present view on each point first, as P5-N003's analysis did, and states each criterion so a browser check or a count can decide it.\n\nThe other four nodes added the same day (the project select, node titles, decisions with context, the highlights panel) stand on their own and do not wait for this one; the plan places them in its layout.\n\nRecorded at the owner's instruction, 2026-12-03 (D437 and D438, answered as the attached assistant recommended; the owner had read the three pictures: \"they do look good\"). The layout is approved as shown with one correction: the row beside a decision's summary in the panel carries \"Context\" and \"Ask the assistant\" and no \"Answer\"; the answer buttons appear only after the context (P5-N051, criterion 2). The tree shows six status marks (D438). Two sections are to be placed in the panel when their nodes merge, both added the same day under P5-N001: a Showcase section, and iterations in place of the flat Tasks list. The owner found the title pass of P5-N049 thin (six renames of 147 read); where this node's children touch how a title reads in a row, they may propose clearer titles for the owner to approve.\n\nA fault the owner reported, 2026-12-03: \"In the view P2-N136 was marked as waiting on a dependency, when it was waiting to be approved.\" P2-N136 had start `approve` and an unfinished dependency, P2-N135; the view showed only the dependency, so nothing told the owner their approval was also wanted. For this node's children, where the status marks are built: a node that needs the owner shows that mark whatever else it waits on, and it is counted in \"needs you\"; the dependency is shown in the panel beside it."
     },
     {
@@ -2435,21 +2454,18 @@
       "kind": "check",
       "title": "Verification of The view redesigned for comprehension, attention, progress and reach",
       "outcome": "P5-N050 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N050",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T782: Criterion 20 not met: the built-view record names no method and no plan commit, and its figures do not reproduce at pinned f34f28b over the real plan — I measure 52 rows (recorded 85), 30 (68), 6,838 characters (6,156); criterion 4's entry records \"met\", no number. Criteria 1-19 met; all 25 browser checks pass."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p5-n050-view-redesign.md",
         "spec": "docs/specs/p5-n050-view-redesign.md"
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": null
     },
     {
@@ -2594,10 +2610,7 @@
       "parent": "P5-N057",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T773: Criteria 2 and 4 not met. PR #125 is 74 commits behind main and conflicts in src/view/nodePanel.ts, src/view/routes.ts and test/viewNodePanel.test.ts, so it cannot be merged. The redesigned panel (P5-N069) merged: Tasks is now a folded details. P5-N056 merged: the latest iteration must show the showcase."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -5021,7 +5034,7 @@
         "spec": "docs/specs/p2-n025-held-state.md"
       },
       "done": null,
-      "note": "The thin slice P2-N137's note leads with: the store and the mirror running end to end under HELD_STATE=mirror, with today's git write still in place. Criteria 10, 11, 12 and 14 of docs/plans/p2-n025-service-state-store.md, at the depth docs/specs/p2-n025-held-state.md, \"C4 — the held state\", gives them, and the off and mirror values of criterion 17.\n\nWhat a reviewer checks:\n1. (criterion 10) checkState runs first and unchanged in StateStore.write: a violating write is refused at the store, with no version taken and no commit made.\n2. (criterion 11) Two writes cannot both win: the DynamoDB conditional update on version refuses the second, which reads again and retries, as GitConflictError does today.\n3. (criterion 12) Every accepted version is mirrored as one commit in version order, and a test whose first attempts fail proves the retries, their backoff — the consumer setting visibility to 30, 60, 120, 300 and 600 seconds — and the dead-letter queue behind them, whose depth is itself a divergence report.\n4. (criterion 14) npm run check passes at whatever commit CI reads: the state file, the three renderings and the journal lines go in one commit through commitFiles.\n5. The resources are declared in template.yaml and nowhere else (D243): one DynamoDB table, partition key project, with version, currentKey, mirroredVersion, lastMirroredSha and pendingSince; one SQS FIFO queue with MessageGroupId the project, and its dead-letter queue; the S3 bucket P2-N135's marker created, reused. Each new resource brings its own IAM statement, the function's policy granting only secretsmanager:GetSecretValue today.\n6. A lifecycle rule expires per-version state objects after 30 days and keeps current.json.\n7. (criterion 17, in part) HELD_STATE is read with three values and off is today's path exactly, proven by the existing write tests passing unchanged with HELD_STATE unset or off. The on value belongs to the child that carries criteria 9 and 17.\n\nUnder mirror the worker runs its whole path and advances mirroredVersion, committing only when the record is behind the accepted version, so a write of the live project's does not get a second commit. An ask at this break down's close puts that reading of mirror to the owner, with this as its default.\n\nIts spending is already approved: D243 answered where the held state lives and whether its cost is approved, D242 ratified the direction, and P2-N137 and P2-N138 both start auto, so O-N025-1 is discharged. The figure itself is recorded by the child that carries criterion 20."
+      "note": "The thin slice P2-N137's note leads with: the store and the mirror running end to end under HELD_STATE=mirror, with today's git write still in place. Criteria 10, 11, 12 and 14 of docs/plans/p2-n025-service-state-store.md, at the depth docs/specs/p2-n025-held-state.md, \"C4 — the held state\", gives them, and the off and mirror values of criterion 17.\n\nWhat a reviewer checks:\n1. (criterion 10) checkState runs first and unchanged in StateStore.write: a violating write is refused at the store, with no version taken and no commit made.\n2. (criterion 11) Two writes cannot both win: the DynamoDB conditional update on version refuses the second, which reads again and retries, as GitConflictError does today.\n3. (criterion 12) Every accepted version is mirrored as one commit in version order, and a test whose first attempts fail proves the retries, their backoff — the consumer setting visibility to 30, 60, 120, 300 and 600 seconds — and the dead-letter queue behind them, whose depth is itself a divergence report.\n4. (criterion 14) npm run check passes at whatever commit CI reads: the state file, the three renderings and the journal lines go in one commit through commitFiles.\n5. The resources are declared in template.yaml and nowhere else (D243): one DynamoDB table, partition key project, with version, currentKey, mirroredVersion, lastMirroredSha and pendingSince; one SQS FIFO queue with MessageGroupId the project, and its dead-letter queue; the S3 bucket P2-N135's marker created, reused. Each new resource brings its own IAM statement, the function's policy granting only secretsmanager:GetSecretValue today.\n6. A lifecycle rule expires per-version state objects after 30 days and keeps current.json.\n7. (criterion 17, in part) HELD_STATE is read with three values and off is today's path exactly, proven by the existing write tests passing unchanged with HELD_STATE unset or off. The on value belongs to the child that carries criteria 9 and 17.\n\nUnder mirror the worker runs its whole path and advances mirroredVersion, committing only when the record is behind the accepted version, so a write of the live project's does not get a second commit. An ask at this break down's close puts that reading of mirror to the owner, with this as its default.\n\nIts spending is already approved: D243 answered where the held state lives and whether its cost is approved, D242 ratified the direction, and P2-N137 and P2-N138 both start auto, so O-N025-1 is discharged. The figure itself is recorded by the child that carries criterion 20.\n\nRecorded 2026-12-04 at the owner's instruction (\"add the notes\"). The execute step's work already exists: majodali/project-orchestrator-service#143, branch t713-p2-n190-held-state-mirror. T713's session ended its turn waiting for checks and never closed the task; the service then closes T713 as stale. The session that next takes this step takes over that pull request: check out the branch, bring it up to main, confirm the criteria against it, and close the task with #143 as its pull request. It opens no second pull request and rewrites nothing that already meets a criterion."
     },
     {
       "id": "P2-N191",
@@ -6582,7 +6595,7 @@
         "spec": "docs/specs/p2-n121-preview-reservation.md"
       },
       "done": null,
-      "note": "Criteria 1 to 8 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. The thin slice that runs end to end: the two journal lines and the derivation (F1, the holder is the earliest unreleased line, not the latest), preview_reserve with its five refusals, the verify claim's dispatch removed and its previewReservation key (F2), and criterion 8's end-to-end run against this pull request's own preview deployment.\n\nStarts by itself (D204): nothing new in repository, grant, credential or spending, and the owner's actions are none. D473 answered A, which moves the dispatch here and supersedes P2-N074's criterion 13."
+      "note": "Criteria 1 to 8 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. The thin slice that runs end to end: the two journal lines and the derivation (F1, the holder is the earliest unreleased line, not the latest), preview_reserve with its five refusals, the verify claim's dispatch removed and its previewReservation key (F2), and criterion 8's end-to-end run against this pull request's own preview deployment.\n\nStarts by itself (D204): nothing new in repository, grant, credential or spending, and the owner's actions are none. D473 answered A, which moves the dispatch here and supersedes P2-N074's criterion 13.\n\nRecorded 2026-12-04 at the owner's instruction (\"add the notes\"). The execute step's work already exists: majodali/project-orchestrator-service#144, branch t717-p2-n194-preview-reserve, head 1390613, every check green when its session stopped. T717's session finished it on 2026-12-04 and could not close the task, because its connection still pointed at the retired bare /mcp path; the service then closes T717 as stale. The session that next takes this step takes over that pull request: check out the branch, bring it up to main, confirm the criteria against it, and close the task with #144 as its pull request. It opens no second pull request and rewrites nothing that already meets a criterion. That session's parked question is carried here: #144 folds in three small fixes outside the node (a fixture missing mergeCommitSha in panelLeadsCheck.ts, and two test files still posting to the bare /mcp); say at close whether main already has them."
     },
     {
       "id": "P2-N196",
@@ -7997,7 +8010,7 @@
       "kind": "work",
       "title": "A write that waits its turn when the plan is busy",
       "outcome": "A write or a view action that meets another commit landing first is carried through by the service, so the owner and sessions see a refusal only when the two changes truly conflict.",
-      "stage": "executing",
+      "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -8008,8 +8021,27 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": "Added at the owner's instruction, 2026-12-03. The owner's words: \"I also noticed when approving P2-N136 - the approval failed because another commit moved main on, we should handle that better, at least with a retry, but perhaps with something smarter.\" This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service.\n\nWhy. Every write reads main, validates, and commits by a compare-and-set on the branch; when another commit lands between the read and the commit it retries once and then refuses (\"main moved ... the write was retried once and the branch moved again\", src/model/store.ts). With ten or more sessions writing, as on 2026-12-03, the attached assistant met that refusal about ten times in a day and the owner met it on an approval in the view. A refusal of this kind commits nothing, so it is safe to try again, but a person or a session has to do it. The held state (P2-N137) will shorten the window from seconds of GitHub round trips to one conditional update; this node is the remedy until then and stays useful after it.\n\nCriteria.\n1. A write that loses the compare-and-set reads the new head, validates its change against it again, and tries again, up to a number of attempts and a total time the pull request names, with a random wait between attempts, the whole staying inside the gateway's time limit with P2-N171's answer-first behaviour.\n2. It refuses only when the change no longer validates against the new state, saying what changed under it, or when the attempts are spent, saying so. A change to a different node or decision from the one that landed first never refuses for that reason alone.\n3. The view's actions (approve a start, accept a review, answer a decision, lift a hold) take the same path, and a refusal there is shown to the owner in plain words with a button to try again.\n4. \"Something smarter\", considered and reported, not necessarily built: the pull request states whether writes of one invocation could be ordered through a queue for each project, as the held state's mirror will be (P2-N137), and recommends whether that belongs here or there.\n5. Tests cover two writes to different nodes that both commit, two to the same field where the second refuses on content, and a branch that keeps moving until the attempts are spent. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.\n\nRecorded 2026-12-03, with P2-N179 added at the owner's instruction (\"add the node\"). A refusal by GitHub's hourly limit (HTTP 403, \"API rate limit exceeded\") is not a moved branch: this node's retries never apply to it, and P2-N179 owns what the service says and does then."
+    },
+    {
+      "id": "P2-N213",
+      "kind": "check",
+      "title": "Verification of A write that waits its turn when the plan is busy",
+      "outcome": "P2-N176 is verified against its outcome.",
+      "stage": "done",
+      "parent": "P2-N176",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": "2026-12-04",
+      "note": null
     },
     {
       "id": "P2-N179",
@@ -23290,7 +23322,7 @@
       "id": "T698",
       "node": "P2-N136",
       "step": "execute",
-      "status": "open",
+      "status": "stale",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MubJhmrcjpLhRMLWKh",
@@ -23299,7 +23331,7 @@
         "out": null
       },
       "opened": "2026-12-03T22:51:30Z",
-      "closed": null,
+      "closed": "2026-12-04T22:56:42Z",
       "base": "a085106075cff58a98b7defc465e05e1928f132c",
       "ref": null,
       "pr": null,
@@ -25296,7 +25328,7 @@
       "id": "T786",
       "node": "P2-N176",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mstx3Cvv8vL5L3KyGn",
@@ -25305,11 +25337,11 @@
         "out": null
       },
       "opened": "2026-12-04T22:16:37Z",
-      "closed": null,
+      "closed": "2026-12-04T22:39:36Z",
       "base": "799619026ea43c77288f2ea6fc6203a8d68f4dea",
-      "ref": null,
-      "pr": null,
-      "summary": "Add retry-on-conflict for compare-and-set writes in store.ts and route the view's actions through it, so a losing write retries instead of refusing outright.",
+      "ref": "3b38368218f5964af61fdd11e5c2c17cd86d0c90",
+      "pr": "majodali/project-orchestrator-service#155",
+      "summary": "Added a shared retryOnConflict to StateStore: up to 6 attempts or 15s, jittered, bounded by the caller's remaining Lambda time; write/resetState/appendJournalLine use it. View actions already write through the store. Recommended the queue question stay with P2-N137.",
       "notes": null,
       "taken": "service"
     },
@@ -25362,7 +25394,7 @@
       "id": "T789",
       "node": "P5-N057",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2MuoVSBgfnE49vRLeiU",
@@ -25371,11 +25403,11 @@
         "out": null
       },
       "opened": "2026-12-04T22:20:57Z",
-      "closed": null,
+      "closed": "2026-12-04T22:50:20Z",
       "base": "c36b31f478937191bc6bfbf15d5b6fcf27d78ab8",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T773: rebase PR #125 (iteration view on node panel) onto main past P5-N069's panel redesign and P5-N056's showcase, resolving conflicts in nodePanel.ts, routes.ts and the test.",
+      "ref": "02f8b11e2f964c0a0d38a7be06b41e5a8b434f8e",
+      "pr": "majodali/project-orchestrator-service#125",
+      "summary": "Reworked PR #125: merged main past P5-N069 (panel redesign) and P5-N056 (showcase). Kept T612/T650's iteration grouping; added the execute task's showcase to the latest iteration; dropped the per-iteration pull-request block P5-N069's test forbids duplicating; fixed iterationFoldCheck.ts to open the Tasks fold first. Build, tests, lint, format, and all 26 browser checks pass; PR is clean.",
       "notes": null,
       "taken": "service"
     },
@@ -25407,7 +25439,7 @@
       "id": "T791",
       "node": "P5-N050",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqmehZj4XmdUPrx6sG",
@@ -25416,19 +25448,25 @@
         "out": null
       },
       "opened": "2026-12-04T22:23:05Z",
-      "closed": null,
+      "closed": "2026-12-04T22:32:10Z",
       "base": "b3bff0c568722d488ac8df5395d27e5e1bdc6d6a",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix criterion 20's built-view record — name the measurement method, name the plan commit the figures were measured at, and re-measure criteria 1-5 so the figures reproduce at a pinned commit; add a number to criterion 4's entry.",
+      "ref": "1bdad7f297fe62085a3530f788e6098406ac64d0",
+      "pr": "majodali/project-orchestrator#203",
+      "summary": "Fixed criterion 20's record: named the method (Chromium/Playwright, signed in, served by the service pinned at f34f28b) and the plan commit measured at (project-orchestrator 51a99e6), and re-measured criteria 1-5 there, reproducibly: 52 of 259 rows at 1600x1000, 29 of 259 at 1280x800, 8,645 characters. Criterion 4's entry now carries a number.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Criterion 20's fixed record",
+          "path": "docs/plans/p5-n050-view-redesign.md"
+        }
+      ]
     },
     {
       "id": "T792",
       "node": "P6-N030",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2Mut1HuDUWb2H3hbNMq",
@@ -25437,11 +25475,11 @@
         "out": null
       },
       "opened": "2026-12-04T22:24:13Z",
-      "closed": null,
+      "closed": "2026-12-04T22:43:43Z",
       "base": "46a87ff4a66d47cdbb02c7dbc20847999922d889",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T784's failed verification: fix criterion 4's attentionForm gating and criterion 10's real-run figure-size recording plus the untested refusal/counting paths.",
+      "ref": "efb38f3f27b9b2993267f8e8847711d51de350a5",
+      "pr": "majodali/project-orchestrator-service#154",
+      "summary": "Fixed T784's failed verification: attentionForm now gates on a run-started line, not only node.budget, staying present after the run ends. Added tests recording one real run's figures size, unit tests for reviewRoundsAndRework and usageAndModels, and findings-over-limit refusal tests. Merged main (P6-N027) to resolve a conflict; all checks pass.",
       "notes": null,
       "taken": "service"
     },
@@ -25449,7 +25487,7 @@
       "id": "T793",
       "node": "P6-N028",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Msyh47FnPpqfPy1Kfr",
@@ -25458,11 +25496,164 @@
         "out": null
       },
       "opened": "2026-12-04T22:27:23Z",
-      "closed": null,
+      "closed": "2026-12-04T22:35:41Z",
       "base": "290ac6058a3ed7195de6bc157e80928c58b319c7",
+      "ref": "2de7edf6e17116d1f7b2c09f491aff5d24e42fa0",
+      "pr": "majodali/project-orchestrator#205",
+      "summary": "Added docs/process/merging.md (reader line, four sections), mergeRule in state-model.md's field rules, links and a sentence each in task-loop.md and how-we-work.md, the triager's merge_rule_check named on both, the vocabulary row amended, reviewer.md corrected and implementer.md told it may only raise the rule. Verified against the merged service code. check/test/lint/format and sync_agents --check all pass.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T794",
+      "node": "P6-N037",
+      "step": "verify",
+      "status": "blocked",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsqNF13LFCprpXvW3Q",
+      "tokens": {
+        "in": 84,
+        "out": 35152,
+        "cacheRead": 4421423,
+        "cacheWrite": 110278
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-04T22:36:28Z",
+      "closed": "2026-12-04T22:47:23Z",
+      "base": "37a515c95580d605d4cbe10fefe0325f0fd5198b",
+      "ref": "2de7edf6e17116d1f7b2c09f491aff5d24e42fa0",
+      "pr": null,
+      "summary": "Criterion 6 not met: the pull request's only check run failed. npm run check on the merge commit reports 2 invariant 9 violations (docs/plan.md, docs/backlog.md) because package.json pins project-orchestrator-service at f34f28b, before P6-N027's gated-classifier change; bumping the pin to d353ebc clears both (tested). Criteria 1, 2, 4, 5, 7, 8 met.</summary>\n<parameter name=\"pr\">majodali/project-orchestrator#205",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T795",
+      "node": "P5-N084",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtG33nab8vwzfZTWSP",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T22:37:20Z",
+      "closed": "2026-12-04T22:51:31Z",
+      "base": "916b1fd9436bf67e814a58dab40347cda323938b",
       "ref": null,
       "pr": null,
-      "summary": "Add docs/process/merging.md and update process/role pages, vocabulary and triager description for the merge rule (mergeRule field, resolution, owner-approves behavior, merge_rule_check in the hourly run).",
+      "summary": "All 20 criteria met. Criterion 20's record now names its method and plan commit 51a99e6, and reproduces exactly at the pinned f34f28b: no scroll at either size, 52 of 259 rows at 1600x1000, 29 at 1280x800, 8,645 characters, at most two row text elements. 25 of 25 browser checks pass.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T796",
+      "node": "P2-N213",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Munacd47B9MGX7WHEd",
+      "tokens": {
+        "in": 68,
+        "out": 16742,
+        "cacheRead": 3127129,
+        "cacheWrite": 90442
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-04T22:40:20Z",
+      "closed": "2026-12-04T22:44:59Z",
+      "base": "e7acdde588be2f93719104018e09ef179bd42587",
+      "ref": "3b38368218f5964af61fdd11e5c2c17cd86d0c90",
+      "pr": "majodali/project-orchestrator-service#155",
+      "summary": "All five criteria met on majodali/project-orchestrator-service#155 at 3b38368. retryOnConflict re-reads, re-validates and re-applies per attempt (6 attempts / 15s / Lambda margin, 150-900ms jitter); content refusals propagate at once; both view write routes wired; criterion 4 recommends the queue stay with P2-N137; tests added, two existing expectations strengthened; all six CI checks green.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T797",
+      "node": "P6-N028",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MteGH1DwHg4UNvAECJ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T22:57:34Z",
+      "closed": null,
+      "base": "b997c222e1b0aaf5094dcdbe123f5d7e48226bbc",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: bump package.json's pin of project-orchestrator-service to d353ebc to clear the two invariant 9 violations (docs/plan.md, docs/backlog.md) that failed T794's verification.",
+      "notes": null,
+      "taken": "delegated"
+    },
+    {
+      "id": "T798",
+      "node": "P6-N036",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtJ1d9WwZpUCiMH3c3",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T22:57:59Z",
+      "closed": null,
+      "base": "42d3e0bd0fd2690a52bb7f1c7a99589840539897",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P6-N030, What a run measures, in the service, against its criteria and outcome, re-reviewing after the rework that followed T784's failed verification.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T799",
+      "node": "P5-N061",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mr5rpbMV4hZ3FXHozv",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T22:58:16Z",
+      "closed": null,
+      "base": "f84ba75436f71aa61f6ab7a4316a7a18e80ec216",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N057, a node's work shown as iterations with the latest first, against its criteria, after the rework that followed T773's failed verification.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T800",
+      "node": "P2-N136",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrEDNNedKCGAYy6NU5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T22:58:50Z",
+      "closed": null,
+      "base": "3f09659d38926080a6f68c94b5b26ecf8757fa8c",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of T696: restate the requests-per-hour figure for criterion 18c, counting the S3 marker read every /view/version answer makes, cache hits included.",
       "notes": null,
       "taken": "service"
     }
@@ -33506,6 +33697,38 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T790 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D520",
+      "node": "P5-N050",
+      "question": "P5-N050's note records the owner's fault report of 2026-12-03: a node that needs the owner should show that mark whatever else it waits on, and be counted in \"needs you\". The built view does not. src/model/check.ts classifies a node with an unfinished dependency as \"waiting\" before it reads start === \"approve\", so P6-N004, P6-N012 and P2-N195 show the \"waiting\" mark and the owner's queue lists 0 starts waiting on approval, though the node panel's \"What this needs from you\" does say \"Approve the start\". No numbered criterion of P5-N050 covers this, so it did not fail the verification. What should happen?",
+      "options": [
+        "open a follow-up node under P5-N001 that makes start === \"approve\" win over an unfinished dependency in the classification, and counts such a node in \"needs you\"",
+        "leave it: the node panel's \"What this needs from you\" naming \"Approve the start\" is enough",
+        "amend P5-N050's criteria and send it back for rework"
+      ],
+      "default": "open a follow-up node under P5-N001 that makes start === \"approve\" win over an unfinished dependency in the classification, and counts such a node in \"needs you\"",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T795 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D521",
+      "node": "P5-N050",
+      "question": "Post-merge check failed: repository majodali/project-orchestrator, commit c3732704cf87000fe371fc87074821d982875b14, pull request majodali/project-orchestrator#203 merged, node P5-N050 completed. Failing: Tests, state check (https://github.com/majodali/project-orchestrator/actions/runs/47441850737/job/145421322685). That commit is no longer the default branch's head.",
+      "options": [
+        "rerun the failed run",
+        "add a node for the fix",
+        "accept that the commit is not live"
+      ],
+      "default": "rerun the failed run",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
       "standing": false,
       "source": null
     }

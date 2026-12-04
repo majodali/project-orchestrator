@@ -33,7 +33,7 @@ Dependencies are in the state file, not in sibling order.
   - P6-N007 [identified] The tool points on a node
   - P6-N008 [broken-down] The merge rule on a node — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
     - P6-N027 [done] The merge rule in the service and the view — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
-    - P6-N028 [executing] The merge rule in the process pages — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
+    - P6-N028 [verifying] The merge rule in the process pages — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
   - P6-N009 [identified] The review rules
   - P6-N010 [done] Parked decisions, the budget and the run — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
     - P6-N014 [done] The parked decision, the budget and the run in the service — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
@@ -74,7 +74,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N082 [done] The watch tools allowed in a role's session
   - P5-N048 [done] A project select at the top of the view
   - P5-N049 [done] Node titles that read as the plan
-  - P5-N050 [verifying] The view redesigned for comprehension, attention, progress and reach — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
+  - P5-N050 [done] The view redesigned for comprehension, attention, progress and reach — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N063 [done] The landing page that fits one screen — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N064 [done] Six statuses, each a colour and a glyph — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N065 [done] A parent row that shows its children's progress — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
@@ -253,7 +253,7 @@ Dependencies are in the state file, not in sibling order.
   - P2-N166 [done] The two process pages rewrapped inside their bounds
   - P2-N171 [done] A write that commits never answers an error
   - P2-N175 [done] The role pages on resending a write and on a task's showcase
-  - P2-N176 [executing] A write that waits its turn when the plan is busy
+  - P2-N176 [done] A write that waits its turn when the plan is busy
   - P2-N179 [done] A busy hour that stays inside GitHub's limit
   - P2-N188 [done] The deploy role's permissions for the plan state bucket
   - P2-N205 [done] The checks on every push to main
