@@ -256,5 +256,5 @@ Dependencies are in the state file, not in sibling order.
   - P2-N179 [done] A busy hour that stays inside GitHub's limit
   - P2-N188 [verifying] The deploy role's permissions for the plan state bucket
   - P2-N205 [executing] The checks on every push to main
-  - P2-N206 [verifying] A committed write replayed when its answer is lost
+  - P2-N206 [done] A committed write replayed when its answer is lost
   - P2-N207 [verifying] A preview that takes the smoke test's settings from the ref it deploys
