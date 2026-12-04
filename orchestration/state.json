@@ -7945,7 +7945,7 @@
       "kind": "work",
       "title": "A preview that takes the smoke test's settings from the ref it deploys",
       "outcome": "A pull request that makes a new setting required by the smoke test passes its own preview run, because the preview takes the smoke test's settings from the ref it deploys.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -7958,6 +7958,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-04 (D488, raised by the implementer of P2-N059 at T671 and T675: \"Add all three\"). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204). It touches the same workflow as P2-N121's children (the preview reservation); it takes main first and says in its pull request what it leaves to them.\n\nWhy. workflow_dispatch always runs main's copy of preview.yml. A pull request that makes scripts/smoke-test.sh require a new environment variable therefore fails its own preview run: main's workflow does not pass the variable until the pull request merges.\n\nCriteria.\n1. preview.yml supplies the smoke test's whole environment in a way that follows the deployed ref: from repository variables read by the script's own list, or from a file in the deployed ref. The pull request names the way and why, and no secret value is written to a log or a file.\n2. Shown on this pull request or a scratch one: a ref that adds a required variable to the smoke test passes its preview run with no change to main's preview.yml.\n3. deploy.yml is checked for the same trap and the pull request says what it found; a fix there is in scope only if it is the same change.\n4. docs/runbook.md, \"How a preview is started\", says in two sentences how a new smoke-test setting reaches a preview.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the browser checks pass on the pull request."
+    },
+    {
+      "id": "P2-N208",
+      "kind": "check",
+      "title": "Verification of A preview that takes the smoke test's settings from the ref it deploys",
+      "outcome": "P2-N207 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N207",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     }
   ],
   "tasks": [
@@ -24034,7 +24053,7 @@
       "id": "T744",
       "node": "P2-N207",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrsoZHhY3qhVzLXwf6",
@@ -24043,13 +24062,23 @@
         "out": null
       },
       "opened": "2026-12-04T05:34:36Z",
-      "closed": null,
+      "closed": "2026-12-04T05:53:05Z",
       "base": "cef372c6a20251e20e9b1445a1cd3a625511b3c3",
-      "ref": null,
-      "pr": null,
-      "summary": "Make preview.yml (and check deploy.yml) supply the smoke test's whole environment from the deployed ref, so a PR adding a required smoke-test env var passes its own preview run; update runbook.",
+      "ref": "d19cb0289cd495c7019f3c75a2e96dd972a5db3b",
+      "pr": "majodali/project-orchestrator-service#148",
+      "summary": "preview.yml now reads smoke-test.sh's required-variable list from the deployed ref (scripts/preview-smoke-env.sh) and fills each from a PREVIEW_-prefixed repository variable, instead of naming them itself. deploy.yml has no equivalent trap (push always runs the pushed commit's own file). Runbook updated; scratch branch and unit tests added.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The fix: preview.yml + preview-smoke-env.sh",
+          "path": ".github/workflows/preview.yml"
+        },
+        {
+          "title": "The runbook addition",
+          "path": "docs/runbook.md"
+        }
+      ]
     },
     {
       "id": "T745",
@@ -31881,6 +31910,18 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T747 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D504",
+      "node": "P2-N207",
+      "question": "Criterion 2's live proof needs branch t744-p2-n207-scratch-new-setting opened as a pull request and the repository variable PREVIEW_SMOKE_TEST_PING_MESSAGE set, then preview.yml dispatched against it, once this pull request is on main. I pushed the branch but did not open that pull request or set that repository variable myself (a shared-infrastructure change). Should the reviewer/owner do this as part of verification, or should I?",
+      "options": [],
+      "default": "the reviewer does this as part of verification, reading the result from the live preview as usual (docs/process/how-we-work.md: a criterion needing a live deployment is the service's job on the reviewer's behalf)",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T744 at close.",
       "standing": false,
       "source": null
     }
