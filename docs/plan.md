@@ -29,7 +29,6 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
-- The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [executing]
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing]
 - An open task gone quiet raised to the triager and the view (P2-N211) [majodali/project-orchestrator-service] [verifying]
 
@@ -40,6 +39,7 @@ Gated nodes:
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying] — T801
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T800
+- The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [executing] — T804
 
 ## In progress, children carry the work
 
