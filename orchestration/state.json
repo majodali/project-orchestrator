@@ -33794,9 +33794,9 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-04, late. Nine tasks have been open since 2026-12-03 with their sessions stopped: T629, T644, T651, T656, T657, T658, T698, T713, T717. Seven left an open pull request. Causes found: the GitHub rate limit at task_close (four), the harness refusing task_close (T629), the retired bare endpoint (T717), sessions ending while waiting for checks (T651, T713), a lost task_open answer (T698). The owner decides how each is cleared. P2-N211 is added: an open task gone quiet is raised to the triager and the view. The harness refused the assistant's edit of permissions.allow, so the owner makes that edit: the seven task-loop tools, in both repositories. No decision waits. D423 closures: 37 of 50.",
-    "at": "2026-12-04T21:28:23Z",
+    "text": "2026-12-04, 23:30Z. The Checks on majodali/project-orchestrator's main have failed on every push since 22:27Z: the service deployed a changed renderer while this repository pinned the older commit. majodali/project-orchestrator#206 moves the pin and passes; the owner merges it. Six decisions wait: D515 (a stale installed service package), D516 to D518 (the quiet-task signal, P2-N211), D519 (where the second repository's orientation test is recorded), D520 (a node needing approval shown as waiting). P6-N003 is done: the project is at C2, gate 2 for Allegro. P2-N194 and P2-N190 carry notes pointing the next session at service #144 and #143. The owner added the seven task-loop tools to permissions.allow in both repositories. D423 closures: 39 of 50 (D514, D521 today).",
+    "at": "2026-12-04T23:22:36Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "6377e1ef7ce6b4cdc25bb07f1678aec949edee49"
+    "sha": "a72954ba94cd8b29c8b0f85f1ef609b0c0e67f05"
   }
 }
