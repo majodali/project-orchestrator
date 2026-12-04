@@ -15,8 +15,10 @@ file, never hand-edited: a pull request changing one fails the checks.
 Git is the only source of truth.
 
 A node is a piece of work: a title, a one-sentence outcome, a stage, the
-nodes it waits for, and the documents that plan it. [The state
-model](state-model.md) gives the fields and the invariants.
+nodes it waits for, the documents that plan it, and a fence. A fence
+has a name in the project's registry and may serve several nodes.
+[The state model](state-model.md) gives the fields and the
+invariants.
 
 ## The task loop
 

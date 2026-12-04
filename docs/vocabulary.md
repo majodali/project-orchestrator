@@ -250,7 +250,7 @@ them is in P6-N001's note.
 | <a id="def-merge-rule"></a>merge rule | The node field of two values saying how its pull requests reach the default branch: on green, the service merging when the verification passes, or owner approves, the pass leaving the node for the owner's accept. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C4; the owner, 2026-12-02 |
 | <a id="def-state-repository"></a>state repository | A repository that holds only one project's orchestrator state, journal and renderings, while every work node of that project carries the repository its work is done in. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C1; the owner, 2026-12-02 |
 | <a id="def-acceptance-check"></a>acceptance check | What proves a node done: paths plus the command that runs them, written before the work and outside the node's fence, which the reviewer runs and reports. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C3; the owner, 2026-12-03 |
-| <a id="def-fence"></a>fence | The one list of paths a node's task may touch, exclusion patterns allowed, everything unlisted forbidden, checked against the pull request's changed files at the execute close. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C2; the owner, 2026-12-03 |
+| <a id="def-fence"></a>fence | The one list of paths a node's task may touch, exclusion patterns allowed, everything unlisted forbidden, checked against the pull request's changed files at the execute close; it has a name in the project's registry and may serve several nodes. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C2; the owner, 2026-12-03; the name and registry added by [the specification of P6-N005](specs/p6-n005-fence-on-a-node.md), D421, 2026-12-03 |
 | <a id="def-parked-decision"></a>parked decision | A decision of the owner's that stops no step and blocks only the node's merge, opened by a task that meets a question which is the owner's and carries on with the rest. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C6; the owner, 2026-12-03 |
 | <a id="def-run"></a>run | The work done under one budgeted node, from its first fire to its end report. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C6; the owner, 2026-12-03 |
 | <a id="def-lane"></a>lane | Allegro's term: a set of paths a stream of tasks owns, which that project constructs from the fence and its own checks. | [the plan of P6-N001](plans/p6-n001-adoption-by-allegro.md), The children, C2; the owner, 2026-12-02 |
@@ -271,3 +271,19 @@ with the plan's wording.
 | Term | Meaning | Ratified in |
 |---|---|---|
 | <a id="def-budget"></a>budget | The node field of a pull-request count, a date or both, which when reached stops the service firing anything under that node. | [the plan of P6-N010](plans/p6-n010-parked-decisions-and-runs.md), The budget; D419 |
+
+## Ratified 2026-12-03, the fence's registry and shape
+
+Introduced by [the specification of P6-N005](specs/p6-n005-fence-on-a-node.md),
+T579 on node P6-N005. *`fenceRequired`* ratified by the owner as
+**D414**, 2026-12-03, with the plan's wording; *root fence*, *derived
+fence*, *narrowing* and *registry* ratified as **D430**, 2026-12-03,
+all four with the specification's wording (ask 4).
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-fencerequired"></a>`fenceRequired` | The project setting, false by default, that refuses to leave a node `specified` without a fence. | [the plan of P6-N005](plans/p6-n005-fence-on-a-node.md), Terms introduced; D414 |
+| <a id="def-root-fence"></a>root fence | A fence written as its own list of patterns, which only the owner's approval adds. | [the specification of P6-N005](specs/p6-n005-fence-on-a-node.md), Terms introduced; D430 |
+| <a id="def-derived-fence"></a>derived fence | A fence written as another fence's name plus a selection of its entries and further exclusions, narrower than its parent by construction, added by a planner under its own task. | [the specification of P6-N005](specs/p6-n005-fence-on-a-node.md), Terms introduced; D430 |
+| <a id="def-narrowing"></a>narrowing | A change that removes a path a fence included, as against widening, which adds one. | [the specification of P6-N005](specs/p6-n005-fence-on-a-node.md), Terms introduced; D430 |
+| <a id="def-registry"></a>registry | `fences`, the project's named fences, in the state file. | [the specification of P6-N005](specs/p6-n005-fence-on-a-node.md), Terms introduced; D430 |

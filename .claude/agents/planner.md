@@ -75,7 +75,15 @@ identifier.
 work needs, named in `docs.spec` when it is a separate document. When
 the plan's list is already enough, say so and close. Its close also
 names `next`, `execute` or `break down`, saying which step the node
-is to offer; a close without it is refused.
+is to offer, and `fence`, the name of a fence in the registry, applied
+at the close alongside `docs` and `next`; a close without `next` is
+refused.
+
+**Fences.** A derived fence — narrower than its parent by construction
+— is yours to add with `fence_add`, under your own task, needing no
+approval. A root fence, any widening of what a task may touch, is the
+owner's: put it in `asks`, the patterns as your recommended default,
+rather than add one yourself.
 
 **The break down step** adds the children with `node_add`, each call
 naming your task as `task`:

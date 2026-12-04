@@ -135,6 +135,34 @@ document from `plan`, the specification from `specify`. Then:
   check node is held, as above.
 - `stale`: the record only.
 
+### The execute close's three checks
+
+`task_close` on an `execute` step at status `closed` applies these, in
+order, before anything commits, stopping at the first that fires:
+
+1. **Scope changed** (the rule above, now counting `fence`): the task
+   closes `needs-judgment` and the node is gated. Not a refusal —
+   something is committed.
+2. **The base**: refused, naming both, when the pull request's base is
+   not the default branch of its own repository. Fires whether or not
+   the node has a fence.
+3. **A file outside the fence**: when the node has a fence, refused,
+   naming up to ten such files and counting the rest. A rename counts
+   both its paths; a deleted file counts like any other.
+
+Not refused: a close at `blocked` or `needs-judgment` — recorded, and
+the files outside the fence named in the answer, so the next task
+knows; a `plan`, `specify` or `break down` close — its pull request is
+in the coordinating repository and is checked against no fence; a
+node with no fence — takes the close as before, the base check still
+firing.
+
+The service reads the pull request's changed files and its base from
+GitHub (`Pull requests: Read`, `Metadata: Read`; no new permission).
+Either read failing, or more than 3000 changed files (the endpoint's
+cap), refuses the close naming the reason: the check never passes for
+want of an answer (RU-013).
+
 ### Stop conditions as code
 
 Each returns the session to the owner: the next step unavailable, the
@@ -254,10 +282,10 @@ shell hook, `plugin/scripts/billing_check.sh`.
 
 ### A session's write needs a task
 
-The service refuses a session's write to a node or decision
-(`node_update`, `node_add`, `node_remove`, `decision_open`,
-`decision_close`) unless the call names its open task (owner,
-2026-11-12). The one exception: a change the owner dictated, carried as
+The service refuses a session's write to a node, a decision or a
+fence (`node_update`, `node_add`, `node_remove`, `decision_open`,
+`decision_close`, `fence_add`) unless the call names its open task
+(owner, 2026-11-12). The one exception: a change the owner dictated, carried as
 `ownerInstruction`; being asked to work on a node is not that. The
 loop's tools, and the view's actions (the owner's), are unchanged.
 
@@ -297,4 +325,17 @@ parent not yet broken down becomes `broken-down` (invariant 3).
 own with `node`: each with the node's title, the question, options and
 default, and the raising task and session, without reading the whole
 state file (P5-N007).
+
+### `fence_add`
+
+`fence_add(name, …)` adds a named fence to the registry and commits,
+like `node_add`: a root fence, its `patterns` approved now by
+`ownerInstruction` or `approvedBy` naming a closed decision, or a
+derived fence, `derivesFrom` another fence's name plus an optional
+`select` and `exclude`, narrower than its parent by construction and
+needing no approval. It names its open task as `task`, refused without
+one unless it carries `ownerInstruction`; a name already in the
+registry is refused, naming it, and nothing removes a key. [The state
+model](state-model.md#fences) has the registry's two kinds, the
+resolution and the admission rule.
 
