@@ -38,6 +38,10 @@
       }
     }
   },
+  "watch": {
+    "enabled": true,
+    "perDayCap": 50
+  },
   "triager": {
     "enabled": true,
     "minIntervalMinutes": 60,
