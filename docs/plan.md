@@ -29,6 +29,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of The fence on a node (P6-N035) [majodali/project-orchestrator-service] [specified] — T779
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T771
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T698
@@ -173,6 +174,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's process pages and role pages carry the fence: the registry, the field and its syntax, which step writes it, who approves a widening, and the refusals at an execute close.
     after P6-N020 · [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-on-a-node.md)
     Note: Slot B of P6-N005's specification (docs/specs/p6-n005-fence-on-a-node.md, The children as field values). Its criteria are the thirteen of that document, Criteria of child B. Work is in this repository, so repository is null. Entered specified by the break down step, T599, so it needs no plan or specify step of its own and offers execute. Waits for P6-N020: it describes what P6-N019 and P6-N020 enforce, and its criterion 10 bumps package.json's project-orchestrator-service pin to a commit carrying both. Two decisions taken after the specification closed bind this child. D429 approves this project's first root fence, name orchestrator-repo with the patterns the specification's ask 3 lists, and is the decision criterion 11 cites as approvedBy; so that criterion is met by adding the fence, not by A1's tests. D430 ratifies root fence, derived fence, narrowing and registry with the specification's wording, so criterion 9 adds a vocabulary row for each, none struck.
+  - check: **Verification of The fence on a node** (P6-N035, specified) [majodali/project-orchestrator-service]
+    P6-N005 is verified against its outcome.
+    [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-on-a-node.md)
 - **The acceptance check on a node** (P6-N006, identified) [majodali/project-orchestrator-service]
   A node names its acceptance check as paths plus a command; the service refuses paths inside the node's own fence, an execute close that touches one, and a verify close that carries no output.
   after P6-N005
