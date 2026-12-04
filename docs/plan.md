@@ -21,7 +21,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - This project promoted to C2 (P6-N003) [executing]
-- The watch tools allowed in a role's session (P5-N082) [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 
@@ -30,6 +29,7 @@ Gated nodes:
 - A node's fence and the execute close's refusals (P6-N020) [majodali/project-orchestrator-service] [executing] — T610
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T644
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T651
+- The watch tools allowed in a role's session (P5-N082) [executing] — T758
 - The owner's queue in the empty panel (P5-N068) [majodali/project-orchestrator-service] [verifying] — T745
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T658
 - Re-plan, prune and hand back (P4-N008) [verifying] — T657
@@ -348,7 +348,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
       The record says what the triager did in its first 24 hours deployed: the events it was fired for, the decisions it closed, and what that cost.
       after P5-N044
       Note: Added at the owner's instruction, 2026-12-02 (D390, raised by the reviewer of P5-N044 and answered as the attached assistant recommended: option 1). Criterion 15's second measurement is struck from P5-N044 and carried here, because the close that merges majodali/project-orchestrator-service#110 is what deploys the triager, so the measurement cannot precede it. This node's plan needs no file (D137, standing). It waits for approval only because nothing in the service starts a node at a time: it is to be taken no earlier than 24 hours after the commit carrying the triager is deployed. The attached assistant releases it then on the owner's word. Criteria. 1. Over the first 24 hours after the deploy, from the journal: the number of triager fires by event, the decisions it closed under `mayClose` with their identifiers, the fire reports raised in the window and how many it closed, and the measured usage of its sessions. 2. The same count D391 reported (13 of 17 reports closable at d1d76cb; 7 of 17 over the one monthly journal file) is taken again at the window's end and set beside it, with P2-N161 deployed or not stated. 3. The result is recorded on P5-N033's note in at most fifteen lines, with one sentence on whether D334's allowed-close list should be re-examined; that question is asked at close as the owner's. 4. No file the service owns is touched and no code changes.
-  - **The watch tools allowed in a role's session** (P5-N082, specified)
+  - **The watch tools allowed in a role's session** (P5-N082, executing)
     A session on a role page can set, list and cancel a watch without its own permission check refusing the call.
     Note: Added at the owner's instruction, 2026-12-04 (D507, raised by the reviewer of P5-N033 and answered as its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator. It starts by itself (D204). Why. A reviewer session's one watch_set call was refused by the harness, not by the service: "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Destructive or Unwanted Actions]". watch_list was allowed. All four role pages list the watch tools and tell a session to set a watch instead of waiting idle. The owner switched the watch tier on the same day (majodali/project-orchestrator#200), so the service itself no longer refuses. Criteria. 1. .claude/settings.json allows the three tools by name, as the project-orchestrator MCP server exposes them: watch_set, watch_list and watch_cancel. Nothing wider is allowed: no wildcard over the server's tools. 2. The plugin's copy of the settings, if it carries permissions, is kept in step by the means the repository already uses, and the pull request says which. 3. Shown, not asserted: after the merge a fired session's watch_set call is recorded in the journal as set, or the refusal is quoted again with what the allow-list did not cover. Either is the record (RU-019); a refusal is an ask at close. 4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint, format and npm run check pass.
 - **A project select at the top of the view** (P5-N048, done 2026-12-03) [majodali/project-orchestrator-service]
