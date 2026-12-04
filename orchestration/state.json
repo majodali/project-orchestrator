@@ -25345,6 +25345,27 @@
       "summary": "Verify P6-N027, The merge rule in the service and the view, against its criteria: the rework after T780's failed verification of criterion 7 (merge_rule_check ordering and cap tests, heldForMergeRule sort).",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T789",
+      "node": "P5-N057",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2MuoVSBgfnE49vRLeiU",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T22:20:57Z",
+      "closed": null,
+      "base": "c36b31f478937191bc6bfbf15d5b6fcf27d78ab8",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework T773: rebase PR #125 (iteration view on node panel) onto main past P5-N069's panel redesign and P5-N056's showcase, resolving conflicts in nodePanel.ts, routes.ts and the test.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
