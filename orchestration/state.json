@@ -32827,9 +32827,9 @@
     "P5": 18
   },
   "highlights": {
-    "text": "4 December, 00:45 UTC. Production deploys again and serves eed3469: the owner widened the deploy role for the new storage bucket, and a build break on main was fixed. Now live: a committed write answers at once (P2-N171), the bare endpoint path is retired (P2-N059), and most of the redesigned view. Preview deploys still fail until the preview role gets the same permission. Methodology-tools now carries the task loop in its instructions (P2-N181, done). Six decisions wait on the owner.",
-    "at": "2026-12-04T00:35:02Z",
+    "text": "2026-12-04, late. Nine tasks have been open since 2026-12-03 with their sessions stopped: T629, T644, T651, T656, T657, T658, T698, T713, T717. Seven left an open pull request. Causes found: the GitHub rate limit at task_close (four), the harness refusing task_close (T629), the retired bare endpoint (T717), sessions ending while waiting for checks (T651, T713), a lost task_open answer (T698). The owner decides how each is cleared. P2-N211 is added: an open task gone quiet is raised to the triager and the view. The harness refused the assistant's edit of permissions.allow, so the owner makes that edit: the seven task-loop tools, in both repositories. No decision waits. D423 closures: 37 of 50.",
+    "at": "2026-12-04T21:28:23Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "0aa4ba3643c2bab533cd8159e45dc1f3c87b0ee4"
+    "sha": "6377e1ef7ce6b4cdc25bb07f1678aec949edee49"
   }
 }
