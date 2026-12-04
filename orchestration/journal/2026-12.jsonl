@@ -2158,3 +2158,4 @@
 {"ts":"2026-12-04T23:29:16Z","event":"merge-watch-passed","repository":"majodali/project-orchestrator-service","sha":"eae58e6b06b321eb4c38d3a08ec346abe2c16be1"}
 {"ts":"2026-12-04T23:29:28Z","event":"state-written","task":"T805","node":"P2-N187","stage":null,"role":null,"model":null,"session":"session_015Vm2Mru2y8ZVNQxF6FNdqc","ref":"1b88305bb5134438b578f39cf22ee131d594edb2","note":"task_open T805 on P2-N187, verify: Verify P2-N136, the signed webhook route for pushes, against its criteria; T696 failed on criterion 18c (no requests-per-hour figure restated)."}
 {"ts":"2026-12-04T23:29:38Z","event":"fired","node":"P2-N214","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MqJtsf9yMa9BXVmc3x"}
+{"ts":"2026-12-04T23:29:38Z","event":"fired-session","node":"P2-N214","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","sessionId":"cse_015Vm2MsjXFv3Bx9VQej6DBD","sessionUrl":"https://claude.ai/code/cse_015Vm2MsjXFv3Bx9VQej6DBD"}
