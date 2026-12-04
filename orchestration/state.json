@@ -33749,9 +33749,11 @@
         "accept that the commit is not live"
       ],
       "default": "rerun the failed run",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
+      "chosen": "accept that the commit is not live",
+      "decided": "2026-12-04",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to fifty by the owner on 2026-12-03), closure 39 of 50. A repeat of D479 and D480, which the owner answered this way. The commit c373270 is no longer the head, and the failure is not of its making: the State check on main fails on every push since 2026-12-04T22:27Z because the service deployed a changed renderer (d353ebc) while this repository still pinned f34f28b. The assistant reproduced it and opened majodali/project-orchestrator#206, which moves the pin and passes the check; the owner merges it. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     }
