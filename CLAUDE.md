@@ -7,8 +7,8 @@ docs/classification.md. That file strictly defines this project's
 document lifecycles and workflows. Read it before any work; nothing
 in this file or under .claude/ overrides it.
 
-Classification: C1 / S0 / component-library / none-local
-Deviations: K-003 (the Backlog is the single source of progress truth), recorded in docs/classification.md for the rebuild
+Classification: C2 / S0 / component-library / none-local
+Deviations: K-003 (the Backlog is the single source of progress truth), K-004 (a Decision register of numbered entries, each with a status and a link to its design note), recorded in docs/classification.md
 
 ## Reporting and writing — cached from W-008; do not edit here
 

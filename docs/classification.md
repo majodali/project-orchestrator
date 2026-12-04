@@ -10,7 +10,7 @@ The reader knows the methodology's
 [Classification](https://github.com/majodali/methodology/blob/v1.6.0/docs/vocabulary.md)
 vocabulary entry, at the pinned version below.
 
-- **C-tier**: C1
+- **C-tier**: C2
 - **Pinned methodology version**: 1.6.0 (compliance target; migrated
   from 1.5.0 on 2026-10-28 — v1.6.0 carries one migration note, the
   amended W-008 bootstrap block, which this repo's `CLAUDE.md` now
@@ -24,9 +24,15 @@ vocabulary entry, at the pinned version below.
   (composition ratified by the owner 2026-08-24; reciprocated in the
   lead's Portfolio Families section)
 
-The owner intends Promotion to C2+ before this project orchestrates
-C2+ projects (recorded 2026-08-24; see the
-[founding plan](plans/orchestrator-v1.md)).
+Promoted to C2 on `2026-12-04` by node P6-N003, the moment this
+project began orchestrating C2+ work (RU-007); the owner
+ratified this declaration in decision `D511`. The obligations
+methodology v1.6.0 attaches to C2 were read in
+majodali/methodology at tag `v1.6.0`, commit `3e34829`, and
+their disposition is in [the promotion
+record](plans/p6-n003-promotion-to-c2-record.md). The owner's
+intent to promote was recorded 2026-08-24 (see the [founding
+plan](plans/orchestrator-v1.md)).
 
 ## Deviation register
 
@@ -42,6 +48,44 @@ C2+ projects (recorded 2026-08-24; see the
   planning/execution model the referent on 2026-10-30; this applies it
   before its release, declared here rather than silently. Ends when
   the amendment is released and pinned here.
+- **K-004 (a Decision register of numbered entries, each with a
+  status and a link to its design note)** — recorded `2026-12-04` at
+  the promotion to C2 (node P6-N003, decision D415). This
+  project's decisions are the numbered entries of
+  `orchestration/state.json`, D001 onward and RU-001 onward;
+  [docs/plan.md](plan.md)'s "Decisions taken" is their reading,
+  one line each with the node, the date and the choice; a
+  decision's status is its own fields in the state file rather
+  than a status word; and the design note holding the reasoning
+  is the plan document of the node it sits on. Rationale: this is
+  the shape the K-003 deviation above and RU-021 already take —
+  the state file is the progress truth, the rendered documents
+  its readings — and a third, hand-written register would
+  duplicate it and drift. Ends if the service renders a register
+  in K-004's form.
+
+## Declared readings
+
+A reading is not a deviation: the Constitution is not a rule of
+the corpus, so Article 4's precedence order offers no deviation
+entry against it, and what it bars is silent divergence.
+
+- **Constitution Article 9, human PR review at C2+** — declared
+  `2026-12-04` at the promotion to C2 (node P6-N003, decision D416).
+  The clause: "Human PR review at C2+ MUST include following
+  traceability links from changed content (performed against the
+  branch's rendered tree; source diffs do not resolve links).
+  The agent review pass is expected to resolve and verify links
+  mechanically." The reading: the clause governs the content of
+  a human pull-request review where one happens, and the
+  clause's own second sentence puts the mechanical resolution on
+  the agent review pass. In this project's loop the reviewer
+  follows the traceability links of each changed document
+  against the branch's rendered tree, at the `verify` step on
+  the node's check node; the service merges when that
+  verification closes `closed`, and the owner reviews in the
+  view rather than on the pull request
+  ([how we work](process/how-we-work.md), The task loop).
 
 ## Custom definitions
 

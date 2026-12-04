@@ -1,12 +1,11 @@
 # The break down offer and the planning step's repository (P2-N071)
 
-Reader: the session that specifies, breaks down or executes this node,
-and the owner at its gate. Node P2-N071, child of P2-N001
-(Orchestration service), added at the owner's instruction, 2026-11-26,
-under D148 (standing). Written by the plan step, T330, 2026-12-01,
-from the service's source at `a28139c` of
-majodali/project-orchestrator-service (this repository pins
-`7022a99`).
+Status: done (T330, 2026-12-01). Child of P2-N001 (Orchestration
+service), added at the owner's instruction, 2026-11-26, under D148
+(standing). Reader: the session that specifies, breaks down or
+executes this node, and the owner at its gate. From the service's
+source at `a28139c` of majodali/project-orchestrator-service (this
+repository pins `7022a99`).
 
 ## Outcome
 

@@ -1,12 +1,11 @@
 # The fence on a node (P6-N005)
 
-Reader: the session that specifies or breaks this node down, the
-session that executes any of its three children, and the reviewer of
-their check nodes. Node P6-N005, slot C2 of
-[P6-N001](p6-n001-adoption-by-allegro.md). Written by the plan step,
-T561, 2026-12-03, from the node's note, P6-N001's
-[plan](p6-n001-adoption-by-allegro.md) (The children, C2, and What the
-settlements did not cover) and
+Status: broken-down (T561, 2026-12-03). Slot C2 of
+[P6-N001](p6-n001-adoption-by-allegro.md). Reader: the session that
+specifies or breaks this node down, the session that executes any of
+its three children, and the reviewer of their check nodes. From the
+node's note, P6-N001's [plan](p6-n001-adoption-by-allegro.md) (The
+children, C2, and What the settlements did not cover) and
 [specification](../specs/p6-n001-adoption-by-allegro.md), and from
 this repository's process pages at `eb965c6`.
 

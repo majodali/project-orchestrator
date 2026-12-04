@@ -1,10 +1,10 @@
 # What a reviewer needs from the preview (P2-N116)
 
-Reader: the session that specifies, breaks down or executes this node,
-and the owner at its gate. Node P2-N116, child of
+Status: done (T390, 2026-12-01). Child of
 [the orchestration service](orchestration-service.md), P2-N001, added
 at the owner's instruction on 2026-12-01 as the later node D269's
-answer names. Written by its plan step, T390, from the service's
+answer names. Reader: the session that specifies, breaks down or
+executes this node, and the owner at its gate. From the service's
 source at `e5a8716` and this repository at `62d0e81`.
 
 ## Outcome

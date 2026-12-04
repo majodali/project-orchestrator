@@ -1,6 +1,6 @@
 # The view redesigned for comprehension, attention, progress and reach (P5-N050)
 
-Node P5-N050, under P5-N001. Planned by T593, 2026-12-03.
+Status: broken-down (T593, 2026-12-03). Child of P5-N001.
 This plan settles the view's layout against the four outcomes the
 owner named: comprehension; knowing what needs attention; a sense of
 progress and velocity; and reaching detail in few steps. It measures

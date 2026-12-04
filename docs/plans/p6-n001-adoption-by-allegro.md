@@ -1,14 +1,14 @@
 # Adoption by Allegro (P6-N001)
 
-Reader: the session that specifies, breaks down or executes a node of
-this line, and the owner at its gates. Node P6-N001, the root of plan
-line P6, added at the owner's instruction, 2026-12-02 ("Record it.")
-and released for planning 2026-12-03 ("release it"). Written by the
-plan step, T553, 2026-12-03, from the node's note — the owner's
-requirements verbatim and what they settled with the attached
-assistant on 2026-12-02 and 2026-12-03 — and from this repository's
-process pages at `08bb18d`. The note is the record of the owner's
-words; this plan neither restates it nor reopens it.
+Status: broken-down (T553, 2026-12-03). Root of plan line P6, added at
+the owner's instruction, 2026-12-02 ("Record it.") and released for
+planning 2026-12-03 ("release it"). Reader: the session that
+specifies, breaks down or executes a node of this line, and the owner
+at its gates. From the node's note — the owner's requirements verbatim
+and what they settled with the attached assistant on 2026-12-02 and
+2026-12-03 — and from this repository's process pages at `08bb18d`.
+The note is the record of the owner's words; this plan neither
+restates it nor reopens it.
 
 ## Outcome
 

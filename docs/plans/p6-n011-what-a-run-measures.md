@@ -1,10 +1,10 @@
 # What a run measures (P6-N011)
 
-Reader: the session that specifies or breaks this node down, the
-session that executes either of its two children, and the reviewer of
-their check nodes. Node P6-N011, slot C7 of
-[P6-N001](p6-n001-adoption-by-allegro.md). Written by the plan step,
-T627, 2026-12-03, from the node's note, P6-N001's
+Status: broken-down (T627, 2026-12-03). Slot C7 of
+[P6-N001](p6-n001-adoption-by-allegro.md). Reader: the session that
+specifies or breaks this node down, the session that executes either
+of its two children, and the reviewer of their check nodes. From the
+node's note, P6-N001's
 [plan](p6-n001-adoption-by-allegro.md) (The children, C7) and
 [specification](../specs/p6-n001-adoption-by-allegro.md), this
 repository at `07fc6b8` and the service at `e7712e2`, P6-N010's work

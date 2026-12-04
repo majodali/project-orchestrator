@@ -1,9 +1,9 @@
 # The merge rule on a node (P6-N008)
 
-Reader: the session that executes either child and the reviewer of
-their check nodes. Node P6-N008, slot C4 of
-[P6-N001](p6-n001-adoption-by-allegro.md). Written by the plan step,
-T587, 2026-12-03, from the node's note, P6-N001's
+Status: broken-down (T587, 2026-12-03). Slot C4 of
+[P6-N001](p6-n001-adoption-by-allegro.md). Reader: the session that
+executes either child and the reviewer of their check nodes. From the
+node's note, P6-N001's
 [plan](p6-n001-adoption-by-allegro.md) (The three gates; The children,
 C4) and [specification](../specs/p6-n001-adoption-by-allegro.md), and
 revised by the break down step, T617, the same day: it entered the two

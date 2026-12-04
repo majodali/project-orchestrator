@@ -1,10 +1,10 @@
 # Determination on W-001 sequence mode (P3-N016)
 
-Reader: the session that specifies or executes this node, and the
-owner, who carries anything it sends upstream. Node P3-N016, child of
-P3-N005 (Sequence mode), planned 2026-09-17 as that node's child D.
-Written by the plan step, T349, 2026-12-01, from this repository at
-`e300fbe`. It assumes [how we work](../process/how-we-work.md).
+Status: done (T349, 2026-12-01). Child of P3-N005 (Sequence mode),
+planned 2026-09-17 as that node's child D. Reader: the session that
+specifies or executes this node, and the owner, who carries anything
+it sends upstream. From this repository at `e300fbe`. It assumes
+[how we work](../process/how-we-work.md).
 
 A new document, not a revision of the parent's plan: that plan
 ([p3-n005-sequence-mode.md](p3-n005-sequence-mode.md)) is 652 lines,
