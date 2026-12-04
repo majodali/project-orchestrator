@@ -33993,9 +33993,11 @@
         "Leave as a manual, case-by-case call for now"
       ],
       "default": "Leave as a manual, case-by-case call for now",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T777 at close.",
+      "chosen": "Leave as a manual, case-by-case call for now",
+      "decided": "2026-12-04",
+      "rationale": "The owner answered in the assistant session, 2026-12-04, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "6. Leave them case-by-case",
       "standing": false,
       "source": null
     },
