@@ -31895,9 +31895,11 @@
         "Raise a node to re-examine D334's allowed-close list on these numbers"
       ],
       "default": "Leave D334's allowed-close list as it stands: the triager has never run, so this is a hypothetical count, not observed load",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T741 at close.",
+      "chosen": "Leave D334's allowed-close list as it stands: the triager has never run (no triager section in orchestration/orchestrator.json), so this is a hypothetical count, not observed load",
+      "decided": "2026-12-04",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to fifty by the owner on 2026-12-03), closure 33 of 50. Its recommendation is the default: the count is hypothetical because the triager has not run, and a later decision can re-examine the list on observed numbers. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
