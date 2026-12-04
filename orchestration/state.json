@@ -2417,10 +2417,7 @@
       "parent": "P5-N050",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T772: Criterion 20 not met: the plan document records no built-view measurement for criteria 1-5, though the last child, P5-N075, has closed. Criteria 1-19 met; all 25 browser checks pass at f34f28b. Measured over the real plan: no scroll at either size, 85 of 258 rows at 1600x1000, 68 at 1280x800, 6,156 characters."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -25135,7 +25132,7 @@
       "id": "T781",
       "node": "P5-N050",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtBGpJX1ch79ARy4Ww",
@@ -25144,13 +25141,19 @@
         "out": null
       },
       "opened": "2026-12-04T21:58:33Z",
-      "closed": null,
+      "closed": "2026-12-04T22:03:47Z",
       "base": "7c75f82d829b499dca014e369fe521ad3c337941",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: add the plan document's built-view measurement for criteria 1-5, now that the last child (P5-N075) has merged, so criterion 20 is met.",
+      "ref": "0b4942f1e860c9801a661ab1c544e7e3c80485a5",
+      "pr": "majodali/project-orchestrator#203",
+      "summary": "Recorded criteria 1-5's built-view measurement for P5-N050 in docs/plans/p5-n050-view-redesign.md, beside the present view's numbers: no scroll at either width, 85/258 rows at 1600x1000, 68/258 at 1280x800, met (C4), 6,156 characters, at f34f28b. Criterion 20 now met.",
       "notes": null,
-      "taken": "assistant"
+      "taken": "assistant",
+      "showcase": [
+        {
+          "title": "The plan document with criterion 20's built-view measurement",
+          "path": "docs/plans/p5-n050-view-redesign.md"
+        }
+      ]
     }
   ],
   "decisions": [
