@@ -22,13 +22,13 @@ Open decisions:
 
 Gated nodes:
 
-- The triager's first 24 hours measured (P5-N047): start needs the owner's approval
 - Article 8 amendment proposal (P3-N012): Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.
 - This project's nodes in the outcome-and-edge form (P3-N008): owner review of the plan
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
 
 ## Ready, starting automatically when the loop runs
 
+- The triager's first 24 hours measured (P5-N047) [specified]
 - The owner's queue in the empty panel (P5-N068) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
