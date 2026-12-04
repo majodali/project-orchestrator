@@ -24092,6 +24092,27 @@
       "summary": "P5-N047 verified, all four criteria met. Replayed the mayClose method independently: 19 reports, 15/19 full record, 9/19 monthly, and the d1d76cb baseline 17, 13/17, 7/17 — exact matches. Zero triager-fired journal lines confirm the triager never ran. No pull request, no code, no hand-edited service-owned file.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T747",
+      "node": "P2-N196",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsBpmMyEEpJHpFSmdr",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T05:49:52Z",
+      "closed": null,
+      "base": "5c446b8e2c9e652403b677f92ffba72d6d28bd93",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: resolve PR checks, confirm the PlanStateBucket IAM gap's fix via a successful preview deploy, and determine whether criterion 13's end-to-end reset exercise can be recorded pre-merge.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
