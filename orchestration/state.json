@@ -357,7 +357,10 @@
       "parent": "P6-N003",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T766: Criterion 18 not met: the record §12 states 43 findings (31 K-007, six \"no Status line\"), the count for the tree without its own record file; mtool at head 8ac850a returns 44 (32 K-007, seven), the extra being K-007 against p6-n003-promotion-to-c2-record.md. Fix the numbers; its disposition class is already stated. Criteria 1-17, 19, 20 met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -24707,7 +24710,7 @@
       "id": "T766",
       "node": "P6-N032",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mrg2sjGRcSv1NjsEgL",
@@ -24716,11 +24719,11 @@
         "out": null
       },
       "opened": "2026-12-04T19:31:00Z",
-      "closed": null,
+      "closed": "2026-12-04T19:37:00Z",
       "base": "56dd972dee53f2f67c642a8a83fbc5b9de68c73e",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N003 (this project promoted to C2) against its outcome and criteria: the amended classification declaration, the C2 obligations and the evidence in its pull request.",
+      "summary": "Criterion 18 not met: the record §12 states 43 findings (31 K-007, six \"no Status line\"), the count for the tree without its own record file; mtool at head 8ac850a returns 44 (32 K-007, seven), the extra being K-007 against p6-n003-promotion-to-c2-record.md. Fix the numbers; its disposition class is already stated. Criteria 1-17, 19, 20 met.",
       "notes": null,
       "taken": "service"
     }
