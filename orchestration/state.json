@@ -914,10 +914,7 @@
       "parent": "P6-N030",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T784: Not met. Criterion 4: attentionForm (nodePanel.ts) keys only on node.budget, so the form shows before a run's first run-started line; the route's refusal is not the criterion, and presence is untested. Criterion 10: no real run's figure size recorded, only \"under 16 KB\" over a two-task fixture. Also untested: findings over 20/200, review rounds, rework, usage counts."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -25469,7 +25466,7 @@
       "id": "T792",
       "node": "P6-N030",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2Mut1HuDUWb2H3hbNMq",
@@ -25478,11 +25475,11 @@
         "out": null
       },
       "opened": "2026-12-04T22:24:13Z",
-      "closed": null,
+      "closed": "2026-12-04T22:43:43Z",
       "base": "46a87ff4a66d47cdbb02c7dbc20847999922d889",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T784's failed verification: fix criterion 4's attentionForm gating and criterion 10's real-run figure-size recording plus the untested refusal/counting paths.",
+      "ref": "efb38f3f27b9b2993267f8e8847711d51de350a5",
+      "pr": "majodali/project-orchestrator-service#154",
+      "summary": "Fixed T784's failed verification: attentionForm now gates on a run-started line, not only node.budget, staying present after the run ends. Added tests recording one real run's figures size, unit tests for reviewRoundsAndRework and usageAndModels, and findings-over-limit refusal tests. Merged main (P6-N027) to resolve a conflict; all checks pass.",
       "notes": null,
       "taken": "service"
     },

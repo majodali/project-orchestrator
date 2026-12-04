@@ -34,7 +34,6 @@ Gated nodes:
 ## In flight
 
 - Verification of The merge rule in the process pages (P6-N037) [specified] — T794
-- What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [verifying] — T792
 - Verification of The view redesigned for comprehension, attention, progress and reach (P5-N084) [specified] — T795
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying] — T789
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
@@ -49,6 +48,7 @@ Gated nodes:
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down]
 - The merge rule in the process pages (P6-N028) [verifying]
 - What a run measures (P6-N011) [majodali/project-orchestrator-service] [broken-down]
+- What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [verifying]
@@ -89,7 +89,6 @@ Gated nodes:
 
 ## Blocked
 
-- Verification of What a run measures, in the service (P6-N036) [majodali/project-orchestrator-service] [specified] — T784: Not met. Criterion 4: attentionForm (nodePanel.ts) keys only on node.budget, so the form shows before a run's first run-started line; the route's refusal is not the criterion, and presence is untested. Criterion 10: no real run's figure size recorded, only "under 16 KB" over a two-task fixture. Also untested: findings over 20/200, review rounds, rework, usage counts.
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T773: Criteria 2 and 4 not met. PR #125 is 74 commits behind main and conflicts in src/view/nodePanel.ts, src/view/routes.ts and test/viewNodePanel.test.ts, so it cannot be merged. The redesigned panel (P5-N069) merged: Tasks is now a folded details. P5-N056 merged: the latest iteration must show the showcase.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The signed webhook route for pushes (P2-N187) [majodali/project-orchestrator-service] [specified] — T696: Failed. 18a, 18b, 18d, 18e met; six CI checks green at 499c399. 18c not met: the safety poll is removed, but no requests-per-hour figure is restated anywhere, and the only in-tree statement, routes.ts's "120 an hour", is deleted. Restate it, counting the S3 marker read every /view/version answer now makes, cache hits included.
@@ -233,9 +232,6 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     The service answers every figure of a run through run_read, each with its source and its label, carries findings by kind on a verify close against the project's set, and records the three lines the view writes.
     [plan](plans/p6-n011-what-a-run-measures.md), [spec](specs/p6-n011-what-a-run-measures.md)
     Note: Child A of P6-N011, from its plan (docs/plans/p6-n011-what-a-run-measures.md, The children) and its specification (docs/specs/p6-n011-what-a-run-measures.md, Entered by the break down step). Criteria: the specification's Criteria of child A, eleven items. They supersede the plan's ten, nine of the specification's findings having moved them, and 10 and 11 are new (F7, F9). Read the specification's The shapes before any code: it fixes the WriteEvent kind, the three routes and their refusals, the findings field on taskSchema, ANSWER_BUDGETS.runFigures at 16 KB with its fixed reduction order, and the measure section's defaults. All work is in majodali/project-orchestrator-service. D452 is answered, the six finding kinds criterion-unmet, defect, test-gap, process, documentation and cost, which findingKinds takes as its default; D453 (how a reverted pull request is counted) is open and parked on the parent, so take its default, the owner's mark in the view. focus.enabled ships false, on D336's precedent, because each journal line is one commit (F2). Entered by the break down step, T647.
-    - check: **Verification of What a run measures, in the service** (P6-N036, specified, blocked: T784: Not met. Criterion 4: attentionForm (nodePanel.ts) keys only on node.budget, so the form shows before a run's first run-started line; the route's refusal is not the criterion, and presence is untested. Criterion 10: no real run's figure size recorded, only "under 16 KB" over a two-task fixture. Also untested: findings over 20/200, review rounds, rework, usage counts.) [majodali/project-orchestrator-service]
-      P6-N030 is verified against its outcome.
-      [plan](plans/p6-n011-what-a-run-measures.md), [spec](specs/p6-n011-what-a-run-measures.md)
   - **What a run measures, in the process pages** (P6-N031, specified)
     This repository's process and role pages carry the four measures, the end report's shape, the three records and the setting, with the reviewer's page saying how a verify close carries its findings.
     after P6-N030 · [plan](plans/p6-n011-what-a-run-measures.md), [spec](specs/p6-n011-what-a-run-measures.md)
