@@ -491,7 +491,7 @@
       "kind": "work",
       "title": "The fence in the process pages",
       "outcome": "This repository's process pages and role pages carry the fence: the registry, the field and its syntax, which step writes it, who approves a widening, and the refusals at an execute close.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P6-N005",
       "repository": null,
       "after": [
@@ -24909,6 +24909,27 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P5-N057, a node's work shown as iterations with the latest first, against its criteria after the rework that followed T633's failed verification.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T774",
+      "node": "P6-N021",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqDFY4iH2Yb34tZskA",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T21:30:07Z",
+      "closed": null,
+      "base": "521925217ddd7e6abd5f7f833ae19dc5d858032f",
+      "ref": null,
+      "pr": null,
+      "summary": "Add the fence field to this repo's process pages and role pages: registry, syntax, who writes/approves widening, and execute-close refusals.",
       "notes": null,
       "taken": "service"
     }
