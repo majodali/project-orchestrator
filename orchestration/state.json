@@ -2439,10 +2439,7 @@
       "parent": "P5-N050",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T782: Criterion 20 not met: the built-view record names no method and no plan commit, and its figures do not reproduce at pinned f34f28b over the real plan — I measure 52 rows (recorded 85), 30 (68), 6,838 characters (6,156); criterion 4's entry records \"met\", no number. Criteria 1-19 met; all 25 browser checks pass."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -25407,7 +25404,7 @@
       "id": "T791",
       "node": "P5-N050",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqmehZj4XmdUPrx6sG",
@@ -25416,13 +25413,19 @@
         "out": null
       },
       "opened": "2026-12-04T22:23:05Z",
-      "closed": null,
+      "closed": "2026-12-04T22:32:10Z",
       "base": "b3bff0c568722d488ac8df5395d27e5e1bdc6d6a",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix criterion 20's built-view record — name the measurement method, name the plan commit the figures were measured at, and re-measure criteria 1-5 so the figures reproduce at a pinned commit; add a number to criterion 4's entry.",
+      "ref": "1bdad7f297fe62085a3530f788e6098406ac64d0",
+      "pr": "majodali/project-orchestrator#203",
+      "summary": "Fixed criterion 20's record: named the method (Chromium/Playwright, signed in, served by the service pinned at f34f28b) and the plan commit measured at (project-orchestrator 51a99e6), and re-measured criteria 1-5 there, reproducibly: 52 of 259 rows at 1600x1000, 29 of 259 at 1280x800, 8,645 characters. Criterion 4's entry now carries a number.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Criterion 20's fixed record",
+          "path": "docs/plans/p5-n050-view-redesign.md"
+        }
+      ]
     },
     {
       "id": "T792",

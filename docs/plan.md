@@ -19,6 +19,7 @@ Open decisions:
 
 Gated nodes:
 
+- The fence on a node (P6-N005) [majodali/project-orchestrator-service]: parked decision(s) D515 open on P6-N005
 - Verification of The fence on a node (P6-N035) [majodali/project-orchestrator-service]: parked decision(s) D515 open on P6-N005
 - Article 8 amendment proposal (P3-N012): Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.
 - This project's nodes in the outcome-and-edge form (P3-N008): owner review of the plan
@@ -34,7 +35,6 @@ Gated nodes:
 
 - The merge rule in the process pages (P6-N028) [executing] — T793
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [verifying] — T792
-- The view redesigned for comprehension, attention, progress and reach (P5-N050) [verifying] — T791
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying] — T789
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T698
@@ -45,11 +45,11 @@ Gated nodes:
 ## In progress, children carry the work
 
 - Adoption by Allegro (P6-N001) [broken-down]
-- The fence on a node (P6-N005) [majodali/project-orchestrator-service] [verifying]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down]
 - What a run measures (P6-N011) [majodali/project-orchestrator-service] [broken-down]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
+- The view redesigned for comprehension, attention, progress and reach (P5-N050) [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -87,7 +87,6 @@ Gated nodes:
 ## Blocked
 
 - Verification of What a run measures, in the service (P6-N036) [majodali/project-orchestrator-service] [specified] — T784: Not met. Criterion 4: attentionForm (nodePanel.ts) keys only on node.budget, so the form shows before a run's first run-started line; the route's refusal is not the criterion, and presence is untested. Criterion 10: no real run's figure size recorded, only "under 16 KB" over a two-task fixture. Also untested: findings over 20/200, review rounds, rework, usage counts.
-- Verification of The view redesigned for comprehension, attention, progress and reach (P5-N084) [specified] — T782: Criterion 20 not met: the built-view record names no method and no plan commit, and its figures do not reproduce at pinned f34f28b over the real plan — I measure 52 rows (recorded 85), 30 (68), 6,838 characters (6,156); criterion 4's entry records "met", no number. Criteria 1-19 met; all 25 browser checks pass.
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T773: Criteria 2 and 4 not met. PR #125 is 74 commits behind main and conflicts in src/view/nodePanel.ts, src/view/routes.ts and test/viewNodePanel.test.ts, so it cannot be merged. The redesigned panel (P5-N069) merged: Tasks is now a folded details. P5-N056 merged: the latest iteration must show the showcase.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The signed webhook route for pushes (P2-N187) [majodali/project-orchestrator-service] [specified] — T696: Failed. 18a, 18b, 18d, 18e met; six CI checks green at 499c399. 18c not met: the safety poll is removed, but no requests-per-hour figure is restated anywhere, and the only in-tree statement, routes.ts's "120 an hour", is deleted. Restate it, counting the S3 marker read every /view/version answer now makes, cache hits included.
@@ -395,9 +394,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The row above the tree carries "Collapse all" and how many nodes are shown of the total, as the approved layout places them.
     after P5-N067
     Note: Added at the owner's instruction, 2026-12-03 (D476, raised by the implementer of P5-N067 and answered as its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification, with docs/specs/p5-n050-view-redesign.md's contract table and docs/plans/p5-n050/landing.png. One pull request in majodali/project-orchestrator-service. After P5-N067, which builds the search box in the same row. Criteria. 1. The row above the tree carries a "Collapse all" control that folds every branch to its top level, and the next reload keeps that fold state as any other. 2. The same row shows the count of nodes shown of the total, and it follows the search box: with a query it is the matches reachable, with none it is what the fold state shows. 3. Neither adds a row or makes the landing page scroll (P5-N063's three bands hold at the sizes its checks use). 4. Each has a browser check under src/view/preview/. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. D451's leave for view assertions the redesign invalidates applies. Build, tests, lint, format and the browser checks pass.
-  - check: **Verification of The view redesigned for comprehension, attention, progress and reach** (P5-N084, specified, blocked: T782: Criterion 20 not met: the built-view record names no method and no plan commit, and its figures do not reproduce at pinned f34f28b over the real plan — I measure 52 rows (recorded 85), 30 (68), 6,838 characters (6,156); criterion 4's entry records "met", no number. Criteria 1-19 met; all 25 browser checks pass.)
-    P5-N050 is verified against its outcome.
-    [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md)
 - **An open decision in the node panel, with its context or a call to the assistant** (P5-N051, done 2026-12-03) [majodali/project-orchestrator-service]
   For each open decision on a node the owner sees a short summary and can either read enough to answer it in the view or call the attached assistant to discuss it.
   Note: Added at the owner's instruction, 2026-12-03 ("add the nodes"), from the items the owner gave that day, recorded verbatim on P5-N001's note (item 4). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. The owner's words: "Some decisions can be closed in the view, but they don't have the context to make the decision there. Open decisions in the node detail should be listed with a brief comprehensible summary and give the option to either view context in order to make the decision in the view or trigger a message to the assistant session (via the Github PR comment mechanism) to open a discussion there." Criteria. 1. decision_open takes an optional summary, bounded to 200 characters, a plain sentence of what is being asked. The node panel lists each open decision by its summary; where there is none it shows the question's first sentence, cut at the bound. 2. "View context" opens, in the panel, the full question, each option, the default, the rationale, the task that asked with its close summary, and the node's pull requests with their check state. The answer buttons are shown only there, after the context, never beside the summary alone. 3. "Discuss with the assistant" posts one wake comment to the mailbox a session has registered (P5-N043, src/wake/), naming the decision's identifier and nothing else of its content. The button says when no mailbox is registered and posts nothing. A second press within ten minutes for the same decision posts nothing and says a call is already made. 4. The call is recorded in the journal with the decision and the time. It does not close, change or gate anything. 5. The tree no longer prints a decision's full text in a node's row: it shows the count of open decisions on the node, as a mark the redesign may restyle. 6. The role pages' sentence on raising a decision asks for the summary; that page change is in majodali/project-orchestrator and is named at close for the node that carries it, not made here. 7. Tests cover a decision with and without a summary, the context, a call with and without a mailbox, and the repeat within ten minutes; a browser check covers the two choices. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.
