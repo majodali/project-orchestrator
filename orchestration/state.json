@@ -1831,7 +1831,10 @@
       "parent": "P5-N047",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "parked decision(s) D502 open on P5-N047"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -24073,7 +24076,7 @@
       "id": "T746",
       "node": "P5-N079",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mqi5P6PN9dL9VNtKGD",
@@ -24082,11 +24085,11 @@
         "out": null
       },
       "opened": "2026-12-04T05:42:13Z",
-      "closed": null,
+      "closed": "2026-12-04T05:48:23Z",
       "base": "ae9510ca51a87c68763ac9fa15ed2ddcd17dbaad",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N047, The triager's first 24 hours measured, against its criteria and outcome.",
+      "summary": "P5-N047 verified, all four criteria met. Replayed the mayClose method independently: 19 reports, 15/19 full record, 9/19 monthly, and the d1d76cb baseline 17, 13/17, 7/17 — exact matches. Zero triager-fired journal lines confirm the triager never ran. No pull request, no code, no hand-edited service-owned file.",
       "notes": null,
       "taken": "service"
     }
@@ -31826,6 +31829,23 @@
       "rationale": "Asked by T741 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D502",
+      "node": "P5-N047",
+      "question": "Criterion 3 bounds the record at \"fifteen lines\" on a node note, which has no wrapping. The block is 5 newline-separated lines and 1209 characters (about 17 lines if wrapped at 72 columns). Which unit does a line bound on a note mean?",
+      "options": [
+        "The note's own newline-separated lines, as this verification read it",
+        "Wrapped lines at the documents' wrap, which would put this record slightly over",
+        "Set a character or word bound for notes instead of a line bound"
+      ],
+      "default": "The note's own newline-separated lines: a note is one JSON string the view wraps responsively, so its own lines are the only unit the writer controls. This verification read it that way and passed criterion 3.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T746 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "highWater": {
