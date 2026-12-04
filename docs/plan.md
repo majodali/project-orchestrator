@@ -21,7 +21,6 @@ Gated nodes:
 - Re-plan, prune and hand back (P4-N008) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
-- A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing]
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing]
 - An open task gone quiet raised to the triager and the view (P2-N211) [majodali/project-orchestrator-service] [specified]
 
@@ -31,6 +30,7 @@ Gated nodes:
 - The fence in the process pages (P6-N021) [executing] — T774
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T771
 - Verification of The view redesigned for comprehension, attention, progress and reach (P5-N084) [specified] — T772
+- A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T698
 - The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [executing] — T713
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing] — T717
