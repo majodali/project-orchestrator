@@ -24097,7 +24097,7 @@
       "id": "T747",
       "node": "P2-N196",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsBpmMyEEpJHpFSmdr",
@@ -24106,11 +24106,11 @@
         "out": null
       },
       "opened": "2026-12-04T05:49:52Z",
-      "closed": null,
+      "closed": "2026-12-04T05:52:19Z",
       "base": "5c446b8e2c9e652403b677f92ffba72d6d28bd93",
       "ref": null,
-      "pr": null,
-      "summary": "Rework: resolve PR checks, confirm the PlanStateBucket IAM gap's fix via a successful preview deploy, and determine whether criterion 13's end-to-end reset exercise can be recorded pre-merge.",
+      "pr": "majodali/project-orchestrator-service#142",
+      "summary": "Confirmed the 5 failing PR checks are now fixed (6/6 green at a6b44aa) and the preview deploy of this PR's own code, previously blocked by the PlanStateBucket IAM gap (D493), now succeeds end to end. Criterion 13's reset exercise can't run before merge: GitHub dispatches preview.yml only from main's own copy (D151), which still lacks this PR's Reset step.",
       "notes": null,
       "taken": "service"
     }
@@ -31867,6 +31867,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D503",
+      "node": "P2-N196",
+      "question": "P2-N196 changes .github/workflows/preview.yml itself (the fixture-reset step and RESETTABLE_PROJECTS wiring). GitHub only ever dispatches or schedules preview.yml from main's own copy of the file (D151; src/planRegister/previewDispatch.ts always dispatches with ref: base, the default branch) — confirmed again today: run 47275074443 (2026-12-04T05:36Z, owner-triggered) deployed PR #142's own merge ref successfully end to end, but under main's older preview.yml, which still lacks the Reset step and the RESETTABLE_PROJECTS env wiring, so project_reset is unreachable and gated off on that deployment. This is the same 'a workflow change cannot be previewed' limit docs/runbook.md already records from node P2-N099: a workflow-file change can never prove itself by a dispatch against the pull request that makes it. The fixture (majodali/orchestrator-preview, node P1-N002) is already dirtied per D293/D499, left that way on purpose. Criterion 13's end-to-end run (dirty, preview deploy, task_next answers again) structurally cannot be recorded before this pull request merges. This session holds no AWS credentials or the preview's bearer token, so it cannot call project_reset against the live preview endpoint directly either. How should this node close?",
+      "options": [
+        "A: Close this node on criteria 9-12 and the now-resolved checks/IAM gap; treat criterion 13 as exercised by the first scheduled (06:17 UTC daily) or dispatched preview run after merge, recorded as a follow-up note rather than a pre-close record.",
+        "B: The owner merges this pull request by hand now, as node P2-N073's precedent did, then criterion 13 is recorded from the next preview run before the node is marked done.",
+        "C: Hold the node until some other way to record criterion 13 before merge is found."
+      ],
+      "default": "A: Close this node on criteria 9-12 and the now-resolved checks/IAM gap; treat criterion 13 as exercised by the first scheduled (06:17 UTC daily) or dispatched preview run after merge, recorded as a follow-up note rather than a pre-close record.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T747 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "highWater": {

@@ -12,6 +12,7 @@ Open decisions:
 
 - D501 on The triager's first 24 hours measured (P5-N047): D334's allowed-close list, now that mayClose's one kind would close 15 of 19 too-many-attempts reports (79%) over the full record if the triager were enabled (up from 13 of 17 at d1d76cb): re-examine it, or leave it? Default: Leave D334's allowed-close list as it stands: the triager has never run, so this is a hypothetical count, not observed load
 - D502 on The triager's first 24 hours measured (P5-N047): Criterion 3 bounds the record at "fifteen lines" on a node note, which has no wrapping. The block is 5 newline-separated lines and 1209 characters (about 17 lines if wrapped at 72 columns). Which unit does a line bound on a note mean? Default: The note's own newline-separated lines: a note is one JSON string the view wraps responsively, so its own lines are the only unit the writer controls. This verification read it that way and passed criterion 3.
+- D503 on The fixture restored by every preview deploy (P2-N196) [majodali/project-orchestrator-service]: P2-N196 changes .github/workflows/preview.yml itself (the fixture-reset step and RESETTABLE_PROJECTS wiring). GitHub only ever dispatches or schedules preview.yml from main's own copy of the file (D151; src/planRegister/previewDispatch.ts always dispatches with ref: base, the default branch) — confirmed again today: run 47275074443 (2026-12-04T05:36Z, owner-triggered) deployed PR #142's own merge ref successfully end to end, but under main's older preview.yml, which still lacks the Reset step and the RESETTABLE_PROJECTS env wiring, so project_reset is unreachable and gated off on that deployment. This is the same 'a workflow change cannot be previewed' limit docs/runbook.md already records from node P2-N099: a workflow-file change can never prove itself by a dispatch against the pull request that makes it. The fixture (majodali/orchestrator-preview, node P1-N002) is already dirtied per D293/D499, left that way on purpose. Criterion 13's end-to-end run (dirty, preview deploy, task_next answers again) structurally cannot be recorded before this pull request merges. This session holds no AWS credentials or the preview's bearer token, so it cannot call project_reset against the live preview endpoint directly either. How should this node close? Default: A: Close this node on criteria 9-12 and the now-resolved checks/IAM gap; treat criterion 13 as exercised by the first scheduled (06:17 UTC daily) or dispatched preview run after merge, recorded as a follow-up note rather than a pre-close record.
 
 Gated nodes:
 
@@ -24,6 +25,7 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
+- The fixture restored by every preview deploy (P2-N196) [majodali/project-orchestrator-service] [verifying]
 - The deploy role's permissions for the plan state bucket (P2-N188) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
@@ -39,7 +41,6 @@ Gated nodes:
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T698
 - The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [executing] — T713
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing] — T717
-- The fixture restored by every preview deploy (P2-N196) [majodali/project-orchestrator-service] [verifying] — T747
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 - The checks on every push to main (P2-N205) [majodali/project-orchestrator-service] [executing] — T742
 - A committed write replayed when its answer is lost (P2-N206) [majodali/project-orchestrator-service] [executing] — T743
@@ -911,7 +912,7 @@ Documents: [plan](plans/orchestration-service.md).
       Note: Criteria 1 to 8 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. The thin slice that runs end to end: the two journal lines and the derivation (F1, the holder is the earliest unreleased line, not the latest), preview_reserve with its five refusals, the verify claim's dispatch removed and its previewReservation key (F2), and criterion 8's end-to-end run against this pull request's own preview deployment. Starts by itself (D204): nothing new in repository, grant, credential or spending, and the owner's actions are none. D473 answered A, which moves the dispatch here and supersedes P2-N074's criterion 13.
     - **The fixture restored by every preview deploy** (P2-N196, verifying) [majodali/project-orchestrator-service]
       Every preview deploy writes the fixture project back to its reset state in one commit, through project_reset, which refuses any project a deployment's RESETTABLE_PROJECTS does not name.
-      [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
+      [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md) · 1 open decision
       Note: Criteria 9 to 13 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. project_reset on its own store entry point (F5: store.write can neither clear a journal nor write over a base state that does not parse, which is D293's case), RESETTABLE_PROJECTS as configuration and never code (D067), template.yaml's empty default rather than a deploy.yml line (F6), and the preview.yml step that posts the reset state after the endpoint and firedFor checks (F7). Independent of the reservation, P2-N194 (RU-018), so it may be dispatched alongside it. Starts by itself (D204); the owner's actions are none, RESETTABLE_PROJECTS coming from a variable the preview already reads. D474 answered A: project_reset may ship in the production function on its configuration bound.
       - check: **Verification of The fixture restored by every preview deploy** (P2-N202, specified, blocked: T728: Criteria 9-12 met: resetState, project_reset's refusals, template/deploy.sh/preview.yml wiring, the reset state and its step, with tests; build, test, lint, format pass in a clean clone at 56c66e0. Not met: criterion 13, no end-to-end run recorded; and five of six pull-request checks report failure at that head.) [majodali/project-orchestrator-service]
         P2-N196 is verified against its outcome.
