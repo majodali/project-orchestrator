@@ -32973,6 +32973,25 @@
       "source": null
     }
   ],
+  "fences": {
+    "orchestrator-repo": {
+      "patterns": [
+        "docs/",
+        ".claude/",
+        "plugin/",
+        "test/",
+        "package.json",
+        "package-lock.json",
+        "README.md",
+        "CLAUDE.md",
+        "!docs/plan.md",
+        "!docs/plan-register.md",
+        "!docs/backlog.md"
+      ],
+      "derivesFrom": null,
+      "note": "This project's first root fence, patterns approved by D429."
+    }
+  },
   "highWater": {
     "P2": 147,
     "T": 207,
