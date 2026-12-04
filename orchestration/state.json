@@ -24603,7 +24603,7 @@
       "id": "T763",
       "node": "P5-N083",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mrr6cWgFygsqHqDELr",
@@ -24612,11 +24612,11 @@
         "out": null
       },
       "opened": "2026-12-04T19:09:24Z",
-      "closed": null,
+      "closed": "2026-12-04T19:14:46Z",
       "base": "e6b36fbd384d131d208f54120bbd33975aaf7cb6",
-      "ref": null,
+      "ref": "324be5559bde07ccdac39d38980df268d3dbdb67",
       "pr": null,
-      "summary": "Verify P5-N082, the watch tools allowed in a role's session, against its four criteria and its outcome: a role session can set, list and cancel a watch without its own permission check refusing the call.",
+      "summary": "Criteria 1, 2, 4 met at origin/main 324be55: settings.json names only the three watch tools (owner commit 9be402e); no plugin copy; check, typecheck, lint, format, 282 tests pass. Outcome shown first-hand: watch_list succeeded, watch_set and watch_cancel got service refusals, no permission denial. Criterion 3's letter unmet — no journal \"set\" entry. D512 decides.",
       "notes": null,
       "taken": "service"
     }
@@ -32543,6 +32543,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T761 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D513",
+      "node": "P5-N083",
+      "question": "Criterion 3 of P5-N082 wants a fired session's watch_set recorded in the journal as set, or the refusal quoted with what the allow-list did not cover. Neither obtains. This reviewer session, fired for P5-N083 verify, called all three tools: watch_list returned {\"live\":[],\"fired\":[]} with no refusal; watch_set was refused \"refused: no mailbox is registered for this session; pass `mailbox`. Nothing was recorded.\"; watch_cancel was refused \"no live watch WA-999001\". None was a permission-classifier denial, so the node's outcome is shown, but the journal at origin/main carries no watch event of any kind. Does that record satisfy criterion 3 — the same question as open decision D512 — or must a session register a mailbox and get an actual \"set\" entry before P5-N082 verifies?",
+      "options": [
+        "Accept the record: the permission fix, which is the node's whole outcome, is shown first-hand by two fired sessions (T761 and T763); the mailbox and unknown-id refusals are ordinary service behaviour and no allow-list shortfall. P5-N083 then verifies closed. Answer D512 the same way.",
+        "Require a real set: P5-N082 returns to execute, and a session registers a mailbox (a draft pull request) and gets a watch_set recorded in the journal as set before this node verifies."
+      ],
+      "default": "Accept the record: the permission fix, which is the node's whole outcome, is shown first-hand by two fired sessions (T761 and T763); the mailbox and unknown-id refusals are ordinary service behaviour and no allow-list shortfall. P5-N083 then verifies closed. Answer D512 the same way.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T763 at close.",
       "standing": false,
       "source": null
     }
