@@ -22,7 +22,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying]
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying]
 - Re-plan, prune and hand back (P4-N008) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
@@ -31,6 +30,7 @@ Gated nodes:
 
 ## In flight
 
+- The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying] — T783
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T771
 - Verification of The view redesigned for comprehension, attention, progress and reach (P5-N084) [specified] — T782
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
