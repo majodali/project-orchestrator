@@ -5019,7 +5019,7 @@
       "kind": "work",
       "title": "The held state written and mirrored beside the record",
       "outcome": "Under the mirror setting the service writes every accepted version to its own store, takes the version by compare-and-set, and a worker commits it to the record in order with retries, beside today's git write.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5032,6 +5032,25 @@
       },
       "done": null,
       "note": "The thin slice P2-N137's note leads with: the store and the mirror running end to end under HELD_STATE=mirror, with today's git write still in place. Criteria 10, 11, 12 and 14 of docs/plans/p2-n025-service-state-store.md, at the depth docs/specs/p2-n025-held-state.md, \"C4 — the held state\", gives them, and the off and mirror values of criterion 17.\n\nWhat a reviewer checks:\n1. (criterion 10) checkState runs first and unchanged in StateStore.write: a violating write is refused at the store, with no version taken and no commit made.\n2. (criterion 11) Two writes cannot both win: the DynamoDB conditional update on version refuses the second, which reads again and retries, as GitConflictError does today.\n3. (criterion 12) Every accepted version is mirrored as one commit in version order, and a test whose first attempts fail proves the retries, their backoff — the consumer setting visibility to 30, 60, 120, 300 and 600 seconds — and the dead-letter queue behind them, whose depth is itself a divergence report.\n4. (criterion 14) npm run check passes at whatever commit CI reads: the state file, the three renderings and the journal lines go in one commit through commitFiles.\n5. The resources are declared in template.yaml and nowhere else (D243): one DynamoDB table, partition key project, with version, currentKey, mirroredVersion, lastMirroredSha and pendingSince; one SQS FIFO queue with MessageGroupId the project, and its dead-letter queue; the S3 bucket P2-N135's marker created, reused. Each new resource brings its own IAM statement, the function's policy granting only secretsmanager:GetSecretValue today.\n6. A lifecycle rule expires per-version state objects after 30 days and keeps current.json.\n7. (criterion 17, in part) HELD_STATE is read with three values and off is today's path exactly, proven by the existing write tests passing unchanged with HELD_STATE unset or off. The on value belongs to the child that carries criteria 9 and 17.\n\nUnder mirror the worker runs its whole path and advances mirroredVersion, committing only when the record is behind the accepted version, so a write of the live project's does not get a second commit. An ask at this break down's close puts that reading of mirror to the owner, with this as its default.\n\nIts spending is already approved: D243 answered where the held state lives and whether its cost is approved, D242 ratified the direction, and P2-N137 and P2-N138 both start auto, so O-N025-1 is discharged. The figure itself is recorded by the child that carries criterion 20.\n\nRecorded 2026-12-04 at the owner's instruction (\"add the notes\"). The execute step's work already exists: majodali/project-orchestrator-service#143, branch t713-p2-n190-held-state-mirror. T713's session ended its turn waiting for checks and never closed the task; the service then closes T713 as stale. The session that next takes this step takes over that pull request: check out the branch, bring it up to main, confirm the criteria against it, and close the task with #143 as its pull request. It opens no second pull request and rewrites nothing that already meets a criterion."
+    },
+    {
+      "id": "P2-N214",
+      "kind": "check",
+      "title": "Verification of The held state written and mirrored beside the record",
+      "outcome": "P2-N190 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N190",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n025-service-state-store.md",
+        "spec": "docs/specs/p2-n025-held-state.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N191",
@@ -25721,7 +25740,7 @@
       "id": "T804",
       "node": "P2-N190",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtrHLaLBYqKMKqG9QW",
@@ -25730,11 +25749,11 @@
         "out": null
       },
       "opened": "2026-12-04T23:23:09Z",
-      "closed": null,
+      "closed": "2026-12-04T23:28:59Z",
       "base": "45b27ba8b58b8da72400815b28a3d1e5ea23552b",
-      "ref": null,
-      "pr": null,
-      "summary": "Take over PR #143 (branch t713-p2-n190-held-state-mirror): bring it up to main, confirm criteria 10, 11, 12, 14 and the off/mirror values of 17 against it, close with #143.",
+      "ref": "1bba9a8b5e46a003a55ec9fe26152492db2901d1",
+      "pr": "majodali/project-orchestrator-service#143",
+      "summary": "Took over PR #143: merged main into t713-p2-n190-held-state-mirror, resolving conflicts in store.ts, stateTools.ts and view/routes.ts (both sides' additions kept). Build, 1318 tests, lint, format, Lambda bundle and PR CI (incl. SAM lint, Browser checks) all green; PR is clean/mergeable.",
       "notes": null,
       "taken": "service"
     }

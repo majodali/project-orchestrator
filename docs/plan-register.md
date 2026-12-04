@@ -171,7 +171,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N135 [done] The version marker the browser polls — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N136 [verifying] The signed webhook route for pushes — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N137 [broken-down] The held state and its mirror — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
-      - P2-N190 [executing] The held state written and mirrored beside the record — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
+      - P2-N190 [verifying] The held state written and mirrored beside the record — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
       - P2-N191 [specified] The store's cost and what a read at a commit means — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
       - P2-N192 [specified] The divergence the mirror reports — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
       - P2-N193 [specified] The pending version that holds a merge back — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
