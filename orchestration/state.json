@@ -25548,6 +25548,27 @@
       "summary": "Verify P5-N050, the view redesign, against its outcome and its specification's criteria, including criterion 20's built-view measurement record.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T796",
+      "node": "P2-N213",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Munacd47B9MGX7WHEd",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T22:40:20Z",
+      "closed": null,
+      "base": "e7acdde588be2f93719104018e09ef179bd42587",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N176, a write that waits its turn when the plan is busy, against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
