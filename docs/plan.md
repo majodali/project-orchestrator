@@ -35,7 +35,6 @@ Gated nodes:
 ## In flight
 
 - The merge rule in the process pages (P6-N028) [verifying] — T807
-- What a run measures, in the process pages (P6-N031) [executing] — T802
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying] — T801
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T808
@@ -46,6 +45,7 @@ Gated nodes:
 - Adoption by Allegro (P6-N001) [broken-down]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down]
 - What a run measures (P6-N011) [majodali/project-orchestrator-service] [broken-down]
+- What a run measures, in the process pages (P6-N031) [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
@@ -228,7 +228,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     The service answers every figure of a run through run_read, each with its source and its label, carries findings by kind on a verify close against the project's set, and records the three lines the view writes.
     [plan](plans/p6-n011-what-a-run-measures.md), [spec](specs/p6-n011-what-a-run-measures.md)
     Note: Child A of P6-N011, from its plan (docs/plans/p6-n011-what-a-run-measures.md, The children) and its specification (docs/specs/p6-n011-what-a-run-measures.md, Entered by the break down step). Criteria: the specification's Criteria of child A, eleven items. They supersede the plan's ten, nine of the specification's findings having moved them, and 10 and 11 are new (F7, F9). Read the specification's The shapes before any code: it fixes the WriteEvent kind, the three routes and their refusals, the findings field on taskSchema, ANSWER_BUDGETS.runFigures at 16 KB with its fixed reduction order, and the measure section's defaults. All work is in majodali/project-orchestrator-service. D452 is answered, the six finding kinds criterion-unmet, defect, test-gap, process, documentation and cost, which findingKinds takes as its default; D453 (how a reverted pull request is counted) is open and parked on the parent, so take its default, the owner's mark in the view. focus.enabled ships false, on D336's precedent, because each journal line is one commit (F2). Entered by the break down step, T647.
-  - **What a run measures, in the process pages** (P6-N031, executing)
+  - **What a run measures, in the process pages** (P6-N031, verifying)
     This repository's process and role pages carry the four measures, the end report's shape, the three records and the setting, with the reviewer's page saying how a verify close carries its findings.
     after P6-N030 · [plan](plans/p6-n011-what-a-run-measures.md), [spec](specs/p6-n011-what-a-run-measures.md)
     Note: Child B of P6-N011, from its plan (docs/plans/p6-n011-what-a-run-measures.md, The children) and its specification (docs/specs/p6-n011-what-a-run-measures.md, Entered by the break down step). Criteria: the specification's Criteria of child B, five items, which supersede the plan's four; criterion 4, the limits the pages must state, is new. All work is in this repository: docs/process/runs.md gains What a run measures, the task loop links it from Cost capture, how we work names the measures in at most three sentences, the reviewer's page under .claude/agents/ says how a verify close carries its findings, and docs/vocabulary.md carries finding kind. Run node plugin/scripts/sync_agents.ts after editing the reviewer's page. Waits on P6-N030, which builds what these pages describe: write no sentence claiming a figure that node did not build. The line bounds hold (runs.md and the task loop at most 300, how we work at most 209, D420), every added line balanced by a cut the pull request names. D452 is answered, the six finding kinds; D453 (how a reverted pull request is counted) is open and parked on the parent, so take its default, the owner's mark in the view. Entered by the break down step, T647.

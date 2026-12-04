@@ -932,7 +932,7 @@
       "kind": "work",
       "title": "What a run measures, in the process pages",
       "outcome": "This repository's process and role pages carry the four measures, the end report's shape, the three records and the setting, with the reviewer's page saying how a verify close carries its findings.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N011",
       "repository": null,
       "after": [
@@ -947,6 +947,25 @@
       },
       "done": null,
       "note": "Child B of P6-N011, from its plan (docs/plans/p6-n011-what-a-run-measures.md, The children) and its specification (docs/specs/p6-n011-what-a-run-measures.md, Entered by the break down step).\n\nCriteria: the specification's Criteria of child B, five items, which supersede the plan's four; criterion 4, the limits the pages must state, is new. All work is in this repository: docs/process/runs.md gains What a run measures, the task loop links it from Cost capture, how we work names the measures in at most three sentences, the reviewer's page under .claude/agents/ says how a verify close carries its findings, and docs/vocabulary.md carries finding kind. Run node plugin/scripts/sync_agents.ts after editing the reviewer's page.\n\nWaits on P6-N030, which builds what these pages describe: write no sentence claiming a figure that node did not build. The line bounds hold (runs.md and the task loop at most 300, how we work at most 209, D420), every added line balanced by a cut the pull request names. D452 is answered, the six finding kinds; D453 (how a reverted pull request is counted) is open and parked on the parent, so take its default, the owner's mark in the view. Entered by the break down step, T647."
+    },
+    {
+      "id": "P6-N038",
+      "kind": "check",
+      "title": "Verification of What a run measures, in the process pages",
+      "outcome": "P6-N031 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N031",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n011-what-a-run-measures.md",
+        "spec": "docs/specs/p6-n011-what-a-run-measures.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N012",
@@ -25723,7 +25742,7 @@
       "id": "T802",
       "node": "P6-N031",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2MuNhfocMuNm9zSc39N",
@@ -25732,13 +25751,27 @@
         "out": null
       },
       "opened": "2026-12-04T23:22:45Z",
-      "closed": null,
+      "closed": "2026-12-04T23:36:44Z",
       "base": "bbcfc7db0d9adc4548781406788cd8e0cc0de299",
-      "ref": null,
-      "pr": null,
-      "summary": "Write What a run measures into runs.md, link it from the task loop's Cost capture, name the measures in how we work, document findings on the reviewer's page, and add finding kind to the vocabulary.",
+      "ref": "98f530c894c2bebcc338ba089e769a87f46e543c",
+      "pr": "majodali/project-orchestrator#207",
+      "summary": "Documented what a run measures in runs.md (four measures, end report shape, three journal lines, kind on state-written, measure settings); linked from task loop's Cost capture and how we work; reviewer page updated and synced; finding kind added to vocabulary.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "What a run measures (runs.md)",
+          "path": "docs/process/runs.md"
+        },
+        {
+          "title": "Reviewer page: findings on a verify close",
+          "path": ".claude/agents/reviewer.md"
+        },
+        {
+          "title": "Vocabulary: finding kind",
+          "path": "docs/vocabulary.md"
+        }
+      ]
     },
     {
       "id": "T803",
