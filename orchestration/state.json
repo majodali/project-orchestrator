@@ -31615,9 +31615,11 @@
         "leave it: the pages' rule is right and the window is narrow"
       ],
       "default": "add a node in majodali/project-orchestrator-service so a committed write records its idempotency ledger line even when its answer is lost",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T733 at close.",
+      "chosen": "add a node in majodali/project-orchestrator-service so a committed write records its idempotency ledger line even when its answer is lost",
+      "decided": "2026-12-04",
+      "rationale": "The owner answered in the assistant session, 2026-12-04, and the session closed the decision on their words. The session recommended this answer. The node is added the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3. Add all three",
       "standing": false,
       "source": null
     },
