@@ -32369,9 +32369,11 @@
         "Add a node for the permission grant and hold P2-N207 until it is done"
       ],
       "default": "the owner grants the Claude GitHub App the Workflows permission (read and write) on majodali/project-orchestrator-service; verify is then offered again and the service merges #148 itself, so no pull request a task carries is merged by hand",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T757 at close.",
+      "chosen": "The owner merged majodali/project-orchestrator-service#148 by hand and grants no Workflows permission to the service's App: a pull request that changes a workflow file is merged by the owner",
+      "decided": "2026-12-04",
+      "rationale": "The owner answered in the assistant session, 2026-12-04, and the session closed the decision on their words. The session recommended this answer. The session recommended it: workflow files hold the path to the deploy roles. The answer goes beyond the options by declining the grant for later pull requests too.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "#200 merged; I merged #148 but didn't grant a permission; variable set",
       "standing": false,
       "source": null
     },
