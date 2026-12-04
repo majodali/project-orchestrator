@@ -253,7 +253,7 @@ Dependencies are in the state file, not in sibling order.
   - P2-N166 [done] The two process pages rewrapped inside their bounds
   - P2-N171 [done] A write that commits never answers an error
   - P2-N175 [done] The role pages on resending a write and on a task's showcase
-  - P2-N176 [verifying] A write that waits its turn when the plan is busy
+  - P2-N176 [done] A write that waits its turn when the plan is busy
   - P2-N179 [done] A busy hour that stays inside GitHub's limit
   - P2-N188 [done] The deploy role's permissions for the plan state bucket
   - P2-N205 [done] The checks on every push to main
