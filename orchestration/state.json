@@ -25237,6 +25237,27 @@
       "summary": "Rework of T780's failed verification: fix criterion 7 — no test for merge_rule_check's ordering (oldest hold first) and ten-a-pass cap, and heldForMergeRule sorts by earliest closed task, not latest as its comment claims.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T784",
+      "node": "P6-N036",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqGGN9YxK54wTvxcRi",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T22:14:14Z",
+      "closed": null,
+      "base": "ed730c2fe589e19ebba712b7306a0883b3c6a33b",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P6-N030, What a run measures, in the service, against its criteria and outcome: read the work in a read-only clone, change no file, merge nothing, and close with the verdict.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
