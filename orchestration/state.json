@@ -25635,6 +25635,27 @@
       "summary": "Verify P5-N057, a node's work shown as iterations with the latest first, against its criteria, after the rework that followed T773's failed verification.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T800",
+      "node": "P2-N136",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrEDNNedKCGAYy6NU5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T22:58:50Z",
+      "closed": null,
+      "base": "3f09659d38926080a6f68c94b5b26ecf8757fa8c",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of T696: restate the requests-per-hour figure for criterion 18c, counting the S3 marker read every /view/version answer makes, cache hits included.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
