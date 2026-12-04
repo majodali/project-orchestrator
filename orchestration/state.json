@@ -24179,6 +24179,27 @@
       "summary": "Criteria 1, 3, 4, 5 met at d19cb02 (checks green, no service-owned file, branch t744-p2-n207-smoke-env-ref new). Criterion 2's live preview run is not shown and cannot be before #148 is on main; preview_read answers no reading configured for this repository, and the scratch pull request and PREVIEW_SMOKE_TEST_PING_MESSAGE are the owner's.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T749",
+      "node": "P5-N080",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mtz9cBTt37EcCTXdtx",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T06:01:27Z",
+      "closed": null,
+      "base": "36dc5be14df0d5a7dbd29a4ab2e26324d69d1f88",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N033 against its outcome and criteria: watches for the attached assistant and an hourly triager for general events.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
