@@ -24142,6 +24142,27 @@
       "summary": "Confirmed the 5 failing PR checks are now fixed (6/6 green at a6b44aa) and the preview deploy of this PR's own code, previously blocked by the PlanStateBucket IAM gap (D493), now succeeds end to end. Criterion 13's reset exercise can't run before merge: GitHub dispatches preview.yml only from main's own copy (D151), which still lacks this PR's Reset step.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T748",
+      "node": "P2-N208",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrRNqFWMpWZ2BwyMs6",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T05:53:56Z",
+      "closed": null,
+      "base": "e2081ca2a631b569363334de283a8c3400a750b0",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N207, a preview that takes the smoke test's settings from the ref it deploys, against each of its criteria at its pull request's head.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

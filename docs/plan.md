@@ -45,6 +45,7 @@ Gated nodes:
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 - The checks on every push to main (P2-N205) [majodali/project-orchestrator-service] [executing] — T742
 - A committed write replayed when its answer is lost (P2-N206) [majodali/project-orchestrator-service] [executing] — T743
+- Verification of A preview that takes the smoke test's settings from the ref it deploys (P2-N208) [majodali/project-orchestrator-service] [specified] — T748
 
 ## In progress, children carry the work
 
@@ -1066,6 +1067,8 @@ Documents: [plan](plans/orchestration-service.md).
   A pull request that makes a new setting required by the smoke test passes its own preview run, because the preview takes the smoke test's settings from the ref it deploys.
   1 open decision
   Note: Added at the owner's instruction, 2026-12-04 (D488, raised by the implementer of P2-N059 at T671 and T675: "Add all three"). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204). It touches the same workflow as P2-N121's children (the preview reservation); it takes main first and says in its pull request what it leaves to them. Why. workflow_dispatch always runs main's copy of preview.yml. A pull request that makes scripts/smoke-test.sh require a new environment variable therefore fails its own preview run: main's workflow does not pass the variable until the pull request merges. Criteria. 1. preview.yml supplies the smoke test's whole environment in a way that follows the deployed ref: from repository variables read by the script's own list, or from a file in the deployed ref. The pull request names the way and why, and no secret value is written to a log or a file. 2. Shown on this pull request or a scratch one: a ref that adds a required variable to the smoke test passes its preview run with no change to main's preview.yml. 3. deploy.yml is checked for the same trap and the pull request says what it found; a fix there is in scope only if it is the same change. 4. docs/runbook.md, "How a preview is started", says in two sentences how a new smoke-test setting reaches a preview. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the browser checks pass on the pull request.
+  - check: **Verification of A preview that takes the smoke test's settings from the ref it deploys** (P2-N208, specified) [majodali/project-orchestrator-service]
+    P2-N207 is verified against its outcome.
 
 ## Decisions taken
 
