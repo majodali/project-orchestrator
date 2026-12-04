@@ -24956,6 +24956,27 @@
       "summary": "Add check 5 to scripts/smoke-test.sh: a write (task_open/task_close stale) against the fixture project's node, wired before deploy.yml's promote step (criteria 4, 5).",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T776",
+      "node": "P6-N027",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqJtsf9yMa9BXVmc3x",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T21:34:33Z",
+      "closed": null,
+      "base": "b916dbf0a7342e27ef387957edf1d41de6c92e69",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of T625/T640: fix criteria 5, 2/6 lift-hold test, 7 untested branches, 8/10/13 missing tests on PR #126.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
