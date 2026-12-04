@@ -8031,7 +8031,7 @@
       "kind": "work",
       "title": "A preview that takes the smoke test's settings from the ref it deploys",
       "outcome": "A pull request that makes a new setting required by the smoke test passes its own preview run, because the preview takes the smoke test's settings from the ref it deploys.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -8042,7 +8042,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": "Added at the owner's instruction, 2026-12-04 (D488, raised by the implementer of P2-N059 at T671 and T675: \"Add all three\"). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204). It touches the same workflow as P2-N121's children (the preview reservation); it takes main first and says in its pull request what it leaves to them.\n\nWhy. workflow_dispatch always runs main's copy of preview.yml. A pull request that makes scripts/smoke-test.sh require a new environment variable therefore fails its own preview run: main's workflow does not pass the variable until the pull request merges.\n\nCriteria.\n1. preview.yml supplies the smoke test's whole environment in a way that follows the deployed ref: from repository variables read by the script's own list, or from a file in the deployed ref. The pull request names the way and why, and no secret value is written to a log or a file.\n2. Shown on this pull request or a scratch one: a ref that adds a required variable to the smoke test passes its preview run with no change to main's preview.yml.\n3. deploy.yml is checked for the same trap and the pull request says what it found; a fix there is in scope only if it is the same change.\n4. docs/runbook.md, \"How a preview is started\", says in two sentences how a new smoke-test setting reaches a preview.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the browser checks pass on the pull request.\n\nRecorded 2026-12-04 (D504, D509). The owner merged majodali/project-orchestrator-service#148 by hand as c7e4047 and set the repository variable PREVIEW_SMOKE_TEST_PING_MESSAGE. The attached assistant opened the scratch pull request #150 and dispatched preview.yml for it: run 47396574426 succeeded, the smoke test receiving SMOKE_TEST_PING_MESSAGE with no change to main's preview.yml. The record is a comment on #148; #150 is closed unmerged. Criterion 2 is met by that run."
     },
     {
@@ -8050,7 +8050,7 @@
       "kind": "check",
       "title": "Verification of A preview that takes the smoke test's settings from the ref it deploys",
       "outcome": "P2-N207 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N207",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -8061,7 +8061,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": null
     }
   ],
@@ -24504,7 +24504,7 @@
       "id": "T760",
       "node": "P2-N208",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Ms12tYeZndoYSTQGgC",
@@ -24513,13 +24513,27 @@
         "out": null
       },
       "opened": "2026-12-04T18:22:02Z",
-      "closed": null,
+      "closed": "2026-12-04T18:25:17Z",
       "base": "e0f66cec2bab75cf9ab4f847d7401cb10a5f20cc",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N207 against its outcome and criteria: the preview takes the smoke test's settings from the ref it deploys. D505 and D509 are now answered, so re-run the verdict and close.",
+      "ref": "d19cb0289cd495c7019f3c75a2e96dd972a5db3b",
+      "pr": "majodali/project-orchestrator-service#148",
+      "summary": "Pass. Verified #148 at d19cb02 in a read-only clone: criteria 1, 3, 4, 5 met (six checks green, four files, no service-owned file or existing test touched, branch t744-p2-n207-smoke-env-ref used by one pull request in 382 commits, one commit before T744 closed). Criterion 2 deferred by D505; owner merged by hand per D509.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The fix: preview.yml's ref-following smoke-test env step",
+          "path": ".github/workflows/preview.yml"
+        },
+        {
+          "title": "scripts/preview-smoke-env.sh",
+          "path": "scripts/preview-smoke-env.sh"
+        },
+        {
+          "title": "The runbook addition",
+          "path": "docs/runbook.md"
+        }
+      ]
     }
   ],
   "decisions": [
