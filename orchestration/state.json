@@ -334,7 +334,7 @@
       "kind": "work",
       "title": "This project promoted to C2",
       "outcome": "docs/classification.md declares C-tier C2, every obligation methodology v1.6.0 attaches to C2 is met or its omission declared, and the owner's ratification of the declaration is recorded.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N001",
       "repository": null,
       "after": [],
@@ -347,6 +347,25 @@
       },
       "done": null,
       "note": "Slot G2 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md, The children as field values). Read both before planning this node; P6-N001's note holds the owner's words verbatim. Gate 2 of the owner's three, placed here by D403 (\"a child of this line\"): this node drafts the amended declaration and the owner ratifies it. RU-007 ties the promotion to the moment this project begins orchestrating C2+ work, which is this line. Changes docs/classification.md. Criteria are written at this node's own plan step. Entered by the break down step, T559."
+    },
+    {
+      "id": "P6-N032",
+      "kind": "check",
+      "title": "Verification of This project promoted to C2",
+      "outcome": "P6-N003 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N003",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n003-promotion-to-c2.md",
+        "spec": "docs/specs/p6-n003-promotion-to-c2.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N004",
@@ -24624,7 +24643,7 @@
       "id": "T764",
       "node": "P6-N003",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrWvh6DbvHx5SUrdHE",
@@ -24633,11 +24652,11 @@
         "out": null
       },
       "opened": "2026-12-04T19:23:05Z",
-      "closed": null,
+      "closed": "2026-12-04T19:30:12Z",
       "base": "d9b98d2160f38b78d57976c4dbc7de3d644e5ea3",
-      "ref": null,
-      "pr": null,
-      "summary": "Finish P6-N003's execute: record D511's ratification (date and decision id) in the promotion record / classification.md on PR #201, and close out any remaining criteria.",
+      "ref": "8ac850a13e1d87c7ac964620f4ed6c28aabe8f54",
+      "pr": "majodali/project-orchestrator#201",
+      "summary": "Filled the <date> (2026-12-04) and <D-id> (D511) gaps T759 left in docs/classification.md and the promotion record, quoting the owner's ratifying words. All twenty criteria, including 19, are now met; npm run check/test/lint pass on PR #201.",
       "notes": null,
       "taken": "service"
     },

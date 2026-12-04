@@ -23,7 +23,7 @@ Dependencies are in the state file, not in sibling order.
   - P1-N016 [done] Process specification maintenance — plan: archive/plans/p1-n016-process-spec-maintenance.md
 - P6-N001 [broken-down] Adoption by Allegro — plan: plans/p6-n001-adoption-by-allegro.md · spec: specs/p6-n001-adoption-by-allegro.md
   - P6-N002 [identified] The pilot's real tasks recorded
-  - P6-N003 [executing] This project promoted to C2 — plan: plans/p6-n003-promotion-to-c2.md · spec: specs/p6-n003-promotion-to-c2.md
+  - P6-N003 [verifying] This project promoted to C2 — plan: plans/p6-n003-promotion-to-c2.md · spec: specs/p6-n003-promotion-to-c2.md
   - P6-N004 [identified] Allegro's plan state in its own repository
   - P6-N005 [broken-down] The fence on a node — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-on-a-node.md
     - P6-N019 [done] The fence registry and its narrowing rule — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-in-the-service.md
