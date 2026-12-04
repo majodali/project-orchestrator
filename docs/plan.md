@@ -29,13 +29,13 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- What a run measures, in the process pages (P6-N031) [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 - An open task gone quiet raised to the triager and the view (P2-N211) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
-- Verification of What a run measures, in the service (P6-N036) [majodali/project-orchestrator-service] [specified] — T798
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying] — T801
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T800
@@ -48,7 +48,6 @@ Gated nodes:
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down]
 - The merge rule in the process pages (P6-N028) [verifying]
 - What a run measures (P6-N011) [majodali/project-orchestrator-service] [broken-down]
-- What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
@@ -69,7 +68,6 @@ Gated nodes:
 - The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service] [identified] — after The fence on a node (P6-N005) [majodali/project-orchestrator-service]
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [identified] — after The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service]
 - The review rules (P6-N009) [majodali/project-orchestrator-service] [identified] — after The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service]
-- What a run measures, in the process pages (P6-N031) [specified] — after What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service]
 - Allegro's first budgeted run (P6-N012) [majodali/allegro-plan] [identified] — after Allegro's plan state in its own repository (P6-N004), The fence on a node (P6-N005) [majodali/project-orchestrator-service], The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service], The tool points on a node (P6-N007) [majodali/project-orchestrator-service], The merge rule on a node (P6-N008) [majodali/project-orchestrator-service], The review rules (P6-N009) [majodali/project-orchestrator-service], What a run measures (P6-N011) [majodali/project-orchestrator-service]
 - Allegro's migration to the orchestrator's model (P6-N013) [majodali/allegro] [identified] — after Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]
 - The view's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
@@ -223,13 +221,10 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   A run's end report carries the owner's attention in three figures, the pull request and review counts, findings by kind, and usage by pull request and by role, each traced to its source.
   after P6-N010 · [plan](plans/p6-n011-what-a-run-measures.md), [spec](specs/p6-n011-what-a-run-measures.md)
   Note: Slot C7 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of what is measured, 1 to 4 ("3 all agreed. For 3a we can also add a manual estimate for user attention in minutes."). Four measures: the owner's attention in three figures for each run — the owner's actions counted by kind (decisions, approvals, merges), the time the view was in focus, and the owner's own estimate in minutes entered by hand, the first two labelled as estimates; pull requests opened, merged, held and reverted, review rounds and rework from the state and the journal, with findings by kind carried on a verify close from a set the project fixes; usage for each pull request and each role summed from the tokens and model the cost hook records for each task (P4-N010), sessions that open no task counted by number only; and a model for each role in no file of the repository, set on the owner's scheduled tasks and recorded on the cost line, this project's role pages under .claude/agents/ naming models while Allegro's copies omit them. Waits for P6-N010, which defines the run the report closes. Changes docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559.
-  - **What a run measures, in the service** (P6-N030, verifying) [majodali/project-orchestrator-service]
+  - **What a run measures, in the service** (P6-N030, done 2026-12-04) [majodali/project-orchestrator-service]
     The service answers every figure of a run through run_read, each with its source and its label, carries findings by kind on a verify close against the project's set, and records the three lines the view writes.
     [plan](plans/p6-n011-what-a-run-measures.md), [spec](specs/p6-n011-what-a-run-measures.md)
     Note: Child A of P6-N011, from its plan (docs/plans/p6-n011-what-a-run-measures.md, The children) and its specification (docs/specs/p6-n011-what-a-run-measures.md, Entered by the break down step). Criteria: the specification's Criteria of child A, eleven items. They supersede the plan's ten, nine of the specification's findings having moved them, and 10 and 11 are new (F7, F9). Read the specification's The shapes before any code: it fixes the WriteEvent kind, the three routes and their refusals, the findings field on taskSchema, ANSWER_BUDGETS.runFigures at 16 KB with its fixed reduction order, and the measure section's defaults. All work is in majodali/project-orchestrator-service. D452 is answered, the six finding kinds criterion-unmet, defect, test-gap, process, documentation and cost, which findingKinds takes as its default; D453 (how a reverted pull request is counted) is open and parked on the parent, so take its default, the owner's mark in the view. focus.enabled ships false, on D336's precedent, because each journal line is one commit (F2). Entered by the break down step, T647.
-    - check: **Verification of What a run measures, in the service** (P6-N036, specified) [majodali/project-orchestrator-service]
-      P6-N030 is verified against its outcome.
-      [plan](plans/p6-n011-what-a-run-measures.md), [spec](specs/p6-n011-what-a-run-measures.md)
   - **What a run measures, in the process pages** (P6-N031, specified)
     This repository's process and role pages carry the four measures, the end report's shape, the three records and the setting, with the reviewer's page saying how a verify close carries its findings.
     after P6-N030 · [plan](plans/p6-n011-what-a-run-measures.md), [spec](specs/p6-n011-what-a-run-measures.md)

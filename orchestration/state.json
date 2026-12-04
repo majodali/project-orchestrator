@@ -891,7 +891,7 @@
       "kind": "work",
       "title": "What a run measures, in the service",
       "outcome": "The service answers every figure of a run through run_read, each with its source and its label, carries findings by kind on a verify close against the project's set, and records the three lines the view writes.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N011",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -902,7 +902,7 @@
         "plan": "docs/plans/p6-n011-what-a-run-measures.md",
         "spec": "docs/specs/p6-n011-what-a-run-measures.md"
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": "Child A of P6-N011, from its plan (docs/plans/p6-n011-what-a-run-measures.md, The children) and its specification (docs/specs/p6-n011-what-a-run-measures.md, Entered by the break down step).\n\nCriteria: the specification's Criteria of child A, eleven items. They supersede the plan's ten, nine of the specification's findings having moved them, and 10 and 11 are new (F7, F9). Read the specification's The shapes before any code: it fixes the WriteEvent kind, the three routes and their refusals, the findings field on taskSchema, ANSWER_BUDGETS.runFigures at 16 KB with its fixed reduction order, and the measure section's defaults.\n\nAll work is in majodali/project-orchestrator-service. D452 is answered, the six finding kinds criterion-unmet, defect, test-gap, process, documentation and cost, which findingKinds takes as its default; D453 (how a reverted pull request is counted) is open and parked on the parent, so take its default, the owner's mark in the view. focus.enabled ships false, on D336's precedent, because each journal line is one commit (F2). Entered by the break down step, T647."
     },
     {
@@ -910,7 +910,7 @@
       "kind": "check",
       "title": "Verification of What a run measures, in the service",
       "outcome": "P6-N030 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N030",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -921,7 +921,7 @@
         "plan": "docs/plans/p6-n011-what-a-run-measures.md",
         "spec": "docs/specs/p6-n011-what-a-run-measures.md"
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": null
     },
     {
@@ -25598,7 +25598,7 @@
       "id": "T798",
       "node": "P6-N036",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtJ1d9WwZpUCiMH3c3",
@@ -25607,11 +25607,11 @@
         "out": null
       },
       "opened": "2026-12-04T22:57:59Z",
-      "closed": null,
+      "closed": "2026-12-04T23:05:14Z",
       "base": "42d3e0bd0fd2690a52bb7f1c7a99589840539897",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N030, What a run measures, in the service, against its criteria and outcome, re-reviewing after the rework that followed T784's failed verification.",
+      "summary": "Met, all eleven criteria. Checked against #154 at efb38f3f (six checks green; build, lint, format and 1290 tests pass in a read-only clone). T784's two gaps are closed: the attention form now gates on a run-started line, tested present and absent; the figures block records 4458 bytes over a ten-task fixture.",
       "notes": null,
       "taken": "service"
     },
