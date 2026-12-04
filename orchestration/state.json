@@ -1880,6 +1880,25 @@
       "note": null
     },
     {
+      "id": "P5-N082",
+      "kind": "work",
+      "title": "The watch tools allowed in a role's session",
+      "outcome": "A session on a role page can set, list and cancel a watch without its own permission check refusing the call.",
+      "stage": "specified",
+      "parent": "P5-N005",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-04 (D507, raised by the reviewer of P5-N033 and answered as its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator. It starts by itself (D204).\n\nWhy. A reviewer session's one watch_set call was refused by the harness, not by the service: \"Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Destructive or Unwanted Actions]\". watch_list was allowed. All four role pages list the watch tools and tell a session to set a watch instead of waiting idle. The owner switched the watch tier on the same day (majodali/project-orchestrator#200), so the service itself no longer refuses.\n\nCriteria.\n1. .claude/settings.json allows the three tools by name, as the project-orchestrator MCP server exposes them: watch_set, watch_list and watch_cancel. Nothing wider is allowed: no wildcard over the server's tools.\n2. The plugin's copy of the settings, if it carries permissions, is kept in step by the means the repository already uses, and the pull request says which.\n3. Shown, not asserted: after the merge a fired session's watch_set call is recorded in the journal as set, or the refusal is quoted again with what the allow-list did not cover. Either is the record (RU-019); a refusal is an ask at close.\n4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint, format and npm run check pass."
+    },
+    {
       "id": "P5-N048",
       "kind": "work",
       "title": "A project select at the top of the view",
