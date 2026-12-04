@@ -22,6 +22,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying]
 - A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying]
 - Re-plan, prune and hand back (P4-N008) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
@@ -30,7 +31,6 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The merge rule in the service and the view (P6-N029) [majodali/project-orchestrator-service] [specified] — T780
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T771
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T698
@@ -43,7 +43,6 @@ Gated nodes:
 - Adoption by Allegro (P6-N001) [broken-down]
 - The fence on a node (P6-N005) [majodali/project-orchestrator-service] [verifying]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down]
-- The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying]
 - What a run measures (P6-N011) [majodali/project-orchestrator-service] [broken-down]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
@@ -85,6 +84,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of The merge rule in the service and the view (P6-N029) [majodali/project-orchestrator-service] [specified] — T780: Criterion 7: no test covers merge_rule_check's ordering (oldest hold first) or its ten-a-pass cap, and heldForMergeRule sorts by the earliest closed task on the check node, not the last as its own comment says, so a reworked node sorts older than its hold. Criteria 1-6 and 8-14 met.
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T773: Criteria 2 and 4 not met. PR #125 is 74 commits behind main and conflicts in src/view/nodePanel.ts, src/view/routes.ts and test/viewNodePanel.test.ts, so it cannot be merged. The redesigned panel (P5-N069) merged: Tasks is now a folded details. P5-N056 merged: the latest iteration must show the showcase.
 - Verification of Re-plan, prune and hand back (P4-N079) [specified] — T654: Four outcome clauses met (nodes re-planned, documents pruned, three proposals in one batch, pilot started; PRs 39, 44, 45 green, each on its own branch, rebuild.md only). Not met: M6's acceptance line still asks the orientation test for both repositories and the word count under 100,000. Rework: amend it per D460, strike the clause per D461.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
@@ -194,7 +194,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     The service resolves a node's merge rule from the node and the project, defers the done move under owner approves, and finishes the node at the owner's accept, a noticed hand merge or the owner's instruction, recording which.
     [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md)
     Note: Child A of P6-N008, from its plan (docs/plans/p6-n008-merge-rule-on-a-node.md, The children) and its specification (docs/specs/p6-n008-merge-rule-on-a-node.md, Entered by the break down step). Entered specified by the break down step, T617, so it offers execute and needs no planning step of its own. Its criteria are the specification's fourteen, "Criteria of child A (the service and the view)", read against majodali/project-orchestrator-service at c4a143f. They superseded the plan's thirteen, which T617 replaced with a pointer, so the specification's list is the only one: its 2 splits out the settings read, 3 carries D433, 6 follows F2 and F3, 9 follows F4, 12 follows F5, and 13 is named separately. The shapes of the field, the setting, effectiveMergeRule, deferredCauses, what a pass does and its stop, the merge-rule-finished journal line, merge_rule_check and the claim's answer are in the specification's "The shapes". D433 settles who may set the field (any session may set owner-approves, the owner alone on-green), D440 who may clear it (the owner alone), D434 where the process page goes, and D441 that merge_rule_check is a tool the triager session calls on its hourly run, as watch_check_quiet is (D335). Writes majodali/project-orchestrator-service, in the project's permanently approved scope (RU-016). No dependency: independent of P6-N005 to P6-N007 and P6-N009 to P6-N011, touching neither the fence, the acceptance check, the tool points nor the review rules (RU-018), and composing with P6-N014 where both defer the same done move. Child B, P6-N028, waits on this node because it describes what this node enforces.
-    - check: **Verification of The merge rule in the service and the view** (P6-N029, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The merge rule in the service and the view** (P6-N029, specified, blocked: T780: Criterion 7: no test covers merge_rule_check's ordering (oldest hold first) or its ten-a-pass cap, and heldForMergeRule sorts by the earliest closed task on the check node, not the last as its own comment says, so a reworked node sorts older than its hold. Criteria 1-6 and 8-14 met.) [majodali/project-orchestrator-service]
       P6-N027 is verified against its outcome.
       [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md)
   - **The merge rule in the process pages** (P6-N028, specified)
