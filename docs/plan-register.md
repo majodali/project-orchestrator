@@ -88,7 +88,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N056 [done] A node's showcase, opened from the node panel
   - P5-N057 [verifying] A node's work shown as iterations, the latest first
   - P5-N058 [done] The role pages on a decision's summary and a task's showcase
-  - P5-N085 [specified] A node that needs your approval shown as needing you while it waits
+  - P5-N085 [executing] A node that needs your approval shown as needing you while it waits
 - P3-N001 [broken-down] Project comprehension and continuous implementation — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
   - P3-N003 [broken-down] Common risk catalogue — plan: plans/p3-n003-common-risk-catalogue.md · spec: specs/p3-n003-common-risk-catalogue.md
     - P3-N010 [done] First risk class end to end — plan: archive/plans/p3-n010-one-class-end-to-end.md · spec: specs/p3-n003-common-risk-catalogue.md
