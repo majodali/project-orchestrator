@@ -680,10 +680,7 @@
       "parent": "P6-N028",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T803: Criterion 7 not met: docs/process/merging.md claims a verify close whose pull requests are all merged already does the done move in that commit (child A's criterion 8). At the pinned d353ebc, closeOut always holds the check node gated under owner-approves; no seam reads merged state. Criteria 1-6 and 8 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -25951,7 +25948,7 @@
       "id": "T807",
       "node": "P6-N028",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtFZXhV5jcnue1SP9B",
@@ -25960,11 +25957,11 @@
         "out": null
       },
       "opened": "2026-12-04T23:33:18Z",
-      "closed": null,
+      "closed": "2026-12-04T23:47:19Z",
       "base": "0264801774a74ca8fc50601d51d2129411f687bc",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix docs/process/merging.md criterion 7 — remove/correct the claim that a verify close whose pull requests are all merged does the done move in that commit; match what child A (P6-N027) actually built at the pinned service commit.",
+      "ref": "b6b91dc3a2b313184ad63912f7c9748860034c45",
+      "pr": "majodali/project-orchestrator#205",
+      "summary": "Fixed criterion 7 for the rework: corrected docs/process/merging.md's hand-merge bullet, which falsely claimed a verify close with all PRs already merged does the done move at close (child A's unbuilt criterion 8). Confirmed via the pinned service's compiled closeOut/mergesAtClose: no seam reads GitHub's merged state there.",
       "notes": null,
       "taken": "service"
     },
@@ -34220,6 +34217,18 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T806 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D524",
+      "node": "P6-N028",
+      "question": "P6-N027 (child A) is marked done and its task summaries claim all 14 spec criteria were met, including criterion 8 (\"a verify close closed whose pull requests are all merged already does the done move in that commit\"). Reading the pinned project-orchestrator-service commit's compiled model (closeOut's verify case and mergesAtClose) shows criterion 8 was never actually built: both only consult deferredCauses (the merge rule, parked decisions), never GitHub's merged state, so an owner-approves node always holds gated at that close regardless of already-merged pull requests. Should a node be added to build criterion 8 in the service, or should P6-N027's record be corrected to drop the claim?",
+      "options": [],
+      "default": "Add a follow-up node on P6-N027's line (majodali/project-orchestrator-service) to build criterion 8 as specified; docs/process/merging.md already describes the current, narrower behavior correctly after this fix.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T807 at close.",
       "standing": false,
       "source": null
     }
