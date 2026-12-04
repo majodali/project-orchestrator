@@ -2106,10 +2106,7 @@
       "parent": "P5-N067",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T729: All three C5 criteria met at 5c42699: searchCheck.ts's 20 checks, six CI checks, build, 1030 tests, lint, format all pass. The close was refused a second time: #136 conflicts with main in src/view/treePage.ts's docstring, five further merges having landed (main now eed3469). Rework: merge main, resolve that docstring, re-run the browser checks."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -23726,7 +23723,7 @@
       "id": "T734",
       "node": "P5-N067",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuavPeApnLEZuf63Dk",
@@ -23735,11 +23732,11 @@
         "out": null
       },
       "opened": "2026-12-04T00:08:24Z",
-      "closed": null,
+      "closed": "2026-12-04T00:25:56Z",
       "base": "27a0b458527580206b2024a0948475393db3c649",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T729: merge main into PR #136, resolve the treePage.ts docstring conflict, re-run browser checks.",
+      "ref": "9b46d293b9856e58f95537112625dff19b5f88a4",
+      "pr": "majodali/project-orchestrator-service#136",
+      "summary": "Merged main (now eed3469) into #136, resolving the treePage.ts docstring conflict: kept C3's \"children's bar\" removal from the not-built list and C5's \"search box replaces fold presets\" wording. Build, 1128 tests, lint, format and all 6 CI checks (incl. browser) pass on 9b46d29.",
       "notes": null,
       "taken": "service"
     },
