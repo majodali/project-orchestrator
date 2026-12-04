@@ -5191,7 +5191,7 @@
       "kind": "work",
       "title": "The pending version that holds a merge back",
       "outcome": "task_close's merge and pull-request steps, and every answer that cites a commit, read the mirrored version and refuse naming the pending version while the record is behind.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -26234,6 +26234,27 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P5-N057, a node's work shown as iterations with the latest first, against its criteria after the rework that followed T799's failed verification.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T817",
+      "node": "P2-N193",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsevBYdjwqfeJNFL9J",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T23:59:06Z",
+      "closed": null,
+      "base": "cac6d5ec490845e2be0b5d2fb254f4e4d3cabeb3",
+      "ref": null,
+      "pr": null,
+      "summary": "Criterion 13: task_close's merge and pull-request steps, and every write's answer, read mirroredVersion and refuse naming the pending version while the record is behind.",
       "notes": null,
       "taken": "service"
     }

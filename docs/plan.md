@@ -31,7 +31,6 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
-- The pending version that holds a merge back (P2-N193) [majodali/project-orchestrator-service] [specified]
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing]
 - An open task gone quiet raised to the triager and the view (P2-N211) [majodali/project-orchestrator-service] [verifying]
 
@@ -41,6 +40,7 @@ Gated nodes:
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T816
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The divergence the mirror reports (P2-N192) [majodali/project-orchestrator-service] [executing] — T814
+- The pending version that holds a merge back (P2-N193) [majodali/project-orchestrator-service] [executing] — T817
 
 ## In progress, children carry the work
 
@@ -734,7 +734,7 @@ Documents: [plan](plans/orchestration-service.md).
       The mirror compares the branch head with the version it last mirrored and reports a head the service did not write as a divergence naming the commit, the paths and the version, neither overwriting nor adopting it.
       after P2-N190 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
       Note: Divergence detection and its exercise: the service side of criteria 15 and 16 of docs/plans/p2-n025-service-state-store.md, at the depth docs/specs/p2-n025-held-state.md, "C4 — the held state", gives them. D244 makes the held state authoritative and a hand change a divergence, reported and never adopted without the owner. R10 of docs/open-risks.md is this design's central risk, and detection is what replaces its prohibition. What a reviewer checks: 1. (criterion 15) A change to the five owned files that the service did not make is reported as a divergence naming the commit, the paths and the version, and is neither overwritten nor adopted silently. 2. The method: before each commit the mirror compares the branch head with lastMirroredSha; a head the service did not write is the divergence. 3. A version that cannot be mirrored after the stated retries is a divergence report too, naming the version, the error and the time, and every later answer names the same pending state. 4. The report reaches the owner where the owner reads, not only a log: the marker P2-N135 serves already carries an unexpected field for the webhook alert of P2-N136, which is the natural place for it. 5. (criterion 16, in part) Exercised, not argued: a hand-made commit to orchestration/state.json on the fixture repository majodali/orchestrator-preview (D150) is detected and reported. Writing that exercise into R10's entry is the separate child in this repository, because R10 lives here. After the store and the mirror, whose lastMirroredSha it reads. Independent of criterion 13's child, so neither waits on the other (RU-018).
-    - **The pending version that holds a merge back** (P2-N193, specified) [majodali/project-orchestrator-service]
+    - **The pending version that holds a merge back** (P2-N193, executing) [majodali/project-orchestrator-service]
       task_close's merge and pull-request steps, and every answer that cites a commit, read the mirrored version and refuse naming the pending version while the record is behind.
       after P2-N190 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
       Note: Rule 3 of docs/plans/p2-n025-service-state-store.md, nothing irreversible against an unmirrored version: criterion 13, at the depth docs/specs/p2-n025-held-state.md, "C4 — the held state", gives it. What a reviewer checks: 1. (criterion 13) task_close's merge step and its pull-request step read mirroredVersion and refuse, naming the pending version, while the record is behind. 2. Any answer that cites a commit does the same, and every answer names its version and whether it is mirrored. 3. The refusal names the version, not a bare failure: the session is told which version is pending and stops, as it stops today when the service cannot be reached. 4. A version pending past its retries is already the divergence report of criterion 12's dead-letter queue; the refusal still names it rather than falling silent. After the store and the mirror, whose mirroredVersion it reads. Independent of criteria 15 and 16's child (RU-018). It lands before the immediate answer because under mirror today's git write keeps the record level and nothing is ever pending, while under on it can be.
