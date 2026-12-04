@@ -39,7 +39,6 @@ Gated nodes:
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T698
 - The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [executing] — T713
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing] — T717
-- Verification of The fixture restored by every preview deploy (P2-N202) [majodali/project-orchestrator-service] [specified] — T755
 - A write that waits its turn when the plan is busy (P2-N176) [majodali/project-orchestrator-service] [executing] — T656
 - Verification of The deploy role's permissions for the plan state bucket (P2-N203) [majodali/project-orchestrator-service] [specified] — T756
 
@@ -63,7 +62,6 @@ Gated nodes:
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
-- The fixture restored by every preview deploy (P2-N196) [majodali/project-orchestrator-service] [verifying]
 - The deploy role's permissions for the plan state bucket (P2-N188) [majodali/project-orchestrator-service] [verifying]
 - A preview that takes the smoke test's settings from the ref it deploys (P2-N207) [majodali/project-orchestrator-service] [verifying]
 
@@ -90,7 +88,7 @@ Gated nodes:
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [specified] — after The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service], The divergence the mirror reports (P2-N192) [majodali/project-orchestrator-service], The pending version that holds a merge back (P2-N193) [majodali/project-orchestrator-service]
 - The divergence exercise in the risk register (P2-N197) [specified] — after The divergence the mirror reports (P2-N192) [majodali/project-orchestrator-service]
 - The records of where the state lives (P2-N138) [specified] — after The held state and its mirror (P2-N137) [majodali/project-orchestrator-service]
-- The reviewer's page and the process pages on the reservation (P2-N198) [specified] — after The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service], The fixture restored by every preview deploy (P2-N196) [majodali/project-orchestrator-service]
+- The reviewer's page and the process pages on the reservation (P2-N198) [specified] — after The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service]
 
 ## Blocked
 
@@ -903,16 +901,13 @@ Documents: [plan](plans/orchestration-service.md).
       A verification takes the preview stack with preview_reserve, which dispatches its own pull request's build, re-dispatches and releases early, while a verify claim dispatches nothing and names whichever task holds the stack.
       [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
       Note: Criteria 1 to 8 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. The thin slice that runs end to end: the two journal lines and the derivation (F1, the holder is the earliest unreleased line, not the latest), preview_reserve with its five refusals, the verify claim's dispatch removed and its previewReservation key (F2), and criterion 8's end-to-end run against this pull request's own preview deployment. Starts by itself (D204): nothing new in repository, grant, credential or spending, and the owner's actions are none. D473 answered A, which moves the dispatch here and supersedes P2-N074's criterion 13.
-    - **The fixture restored by every preview deploy** (P2-N196, verifying) [majodali/project-orchestrator-service]
+    - **The fixture restored by every preview deploy** (P2-N196, done 2026-12-04) [majodali/project-orchestrator-service]
       Every preview deploy writes the fixture project back to its reset state in one commit, through project_reset, which refuses any project a deployment's RESETTABLE_PROJECTS does not name.
       [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
       Note: Criteria 9 to 13 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. project_reset on its own store entry point (F5: store.write can neither clear a journal nor write over a base state that does not parse, which is D293's case), RESETTABLE_PROJECTS as configuration and never code (D067), template.yaml's empty default rather than a deploy.yml line (F6), and the preview.yml step that posts the reset state after the endpoint and firedFor checks (F7). Independent of the reservation, P2-N194 (RU-018), so it may be dispatched alongside it. Starts by itself (D204); the owner's actions are none, RESETTABLE_PROJECTS coming from a variable the preview already reads. D474 answered A: project_reset may ship in the production function on its configuration bound.
-      - check: **Verification of The fixture restored by every preview deploy** (P2-N202, specified) [majodali/project-orchestrator-service]
-        P2-N196 is verified against its outcome.
-        [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
     - **The reviewer's page and the process pages on the reservation** (P2-N198, specified)
       The reviewer's page and the process pages say that one verification holds the preview stack and that the stack deploys only when a session asks, with the three terms and the daily refresh recorded.
-      after P2-N194, P2-N196 · [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
+      after P2-N194 · [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
       Note: Criteria 14 to 17 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. The reviewer's page on a claim that dispatches nothing, preview_reserve, the unnarrowed watch when another task holds the stack (F4) and the early release; task-loop.md and how-we-work.md within their line bounds; vocabulary rows for preview reservation, reserving task and reset state, and none for baseline, whose row keeps Allegro's meaning (D475); open-risks.md on the daily refresh. Waits for P2-N194 and P2-N196 because criterion 16 pins project-orchestrator-service at the reservation's merge commit. Its work is here, so it carries no repository. Starts by itself (D204); the owner's actions are none.
 - **The break down offer and the planning step's repository** (P2-N071, done 2026-12-02)
   `task_next` offers a planner the break down of a node whose `nextStep` says so, resolves a planning step to the coordinating repository, and answers a fired session the node it was fired for, in the loop and the fire check.

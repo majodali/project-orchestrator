@@ -6433,7 +6433,7 @@
       "kind": "work",
       "title": "The fixture restored by every preview deploy",
       "outcome": "Every preview deploy writes the fixture project back to its reset state in one commit, through project_reset, which refuses any project a deployment's RESETTABLE_PROJECTS does not name.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N121",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -6444,7 +6444,7 @@
         "plan": "docs/plans/p2-n121-preview-reservation.md",
         "spec": "docs/specs/p2-n121-preview-reservation.md"
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": "Criteria 9 to 13 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. project_reset on its own store entry point (F5: store.write can neither clear a journal nor write over a base state that does not parse, which is D293's case), RESETTABLE_PROJECTS as configuration and never code (D067), template.yaml's empty default rather than a deploy.yml line (F6), and the preview.yml step that posts the reset state after the endpoint and firedFor checks (F7).\n\nIndependent of the reservation, P2-N194 (RU-018), so it may be dispatched alongside it. Starts by itself (D204); the owner's actions are none, RESETTABLE_PROJECTS coming from a variable the preview already reads. D474 answered A: project_reset may ship in the production function on its configuration bound."
     },
     {
@@ -6452,7 +6452,7 @@
       "kind": "check",
       "title": "Verification of The fixture restored by every preview deploy",
       "outcome": "P2-N196 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N196",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -6463,7 +6463,7 @@
         "plan": "docs/plans/p2-n121-preview-reservation.md",
         "spec": "docs/specs/p2-n121-preview-reservation.md"
       },
-      "done": null,
+      "done": "2026-12-04",
       "note": null
     },
     {
@@ -24371,7 +24371,7 @@
       "id": "T755",
       "node": "P2-N202",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsbkS7Saca2ZZjPCmu",
@@ -24380,11 +24380,11 @@
         "out": null
       },
       "opened": "2026-12-04T08:07:35Z",
-      "closed": null,
+      "closed": "2026-12-04T08:14:11Z",
       "base": "2b600d04c644eeb0098dccdaf363ec813145f6c1",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N196, the fixture restored by every preview deploy, against its criteria 9-13 and its outcome, bound by D503, D490, D498 and D499.",
+      "summary": "Criteria 9-12 met at a6b44aa: resetState's one commit (journal replaced, previous month emptied, base never parsed), project_reset's three refusals, template/deploy.sh/preview.yml wiring, the reset state and its step after live/endpoint/firedFor. 6/6 PR checks green; build, 1159 tests, lint, format pass in a clean clone. Criterion 13 deferred by D503.",
       "notes": null,
       "taken": "service"
     },
