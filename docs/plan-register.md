@@ -71,7 +71,7 @@ Dependencies are in the state file, not in sibling order.
       - P5-N043 [done] The watch a session sets and the mailbox it wakes — plan: plans/p5-n033-watches-and-triager.md · spec: specs/p5-n033-watches-and-triager.md
       - P5-N044 [done] The triager that sorts the general events — plan: plans/p5-n033-watches-and-triager.md · spec: specs/p5-n033-watches-and-triager.md
       - P5-N047 [done] The triager's first 24 hours measured
-    - P5-N082 [verifying] The watch tools allowed in a role's session
+    - P5-N082 [done] The watch tools allowed in a role's session
   - P5-N048 [done] A project select at the top of the view
   - P5-N049 [done] Node titles that read as the plan
   - P5-N050 [broken-down] The view redesigned for comprehension, attention, progress and reach — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
