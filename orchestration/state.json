@@ -25659,6 +25659,27 @@
       "summary": "Rework of T696: restate the requests-per-hour figure for criterion 18c, counting the S3 marker read every /view/version answer makes, cache hits included.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T801",
+      "node": "P5-N057",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuMbwaPFxuYZPDrxnB",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T23:04:33Z",
+      "closed": null,
+      "base": "bc3ec1f1c0403b38d049bb7eb68c4e4e4140e751",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of T789 (PR #125): fix criteria 2 and 6 — show the latest iteration's PR/check state, remove the stray scratchpad PR description, and restore the P5-N036 five-PR test coverage for one node, one panel.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
