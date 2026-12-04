@@ -25414,6 +25414,27 @@
       "summary": "Rework: fix criterion 20's built-view record — name the measurement method, name the plan commit the figures were measured at, and re-measure criteria 1-5 so the figures reproduce at a pinned commit; add a number to criterion 4's entry.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T792",
+      "node": "P6-N030",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2Mut1HuDUWb2H3hbNMq",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T22:24:13Z",
+      "closed": null,
+      "base": "46a87ff4a66d47cdbb02c7dbc20847999922d889",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework T784's failed verification: fix criterion 4's attentionForm gating and criterion 10's real-run figure-size recording plus the untested refusal/counting paths.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
