@@ -25614,6 +25614,27 @@
       "summary": "Verify P6-N030, What a run measures, in the service, against its criteria and outcome, re-reviewing after the rework that followed T784's failed verification.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T799",
+      "node": "P5-N061",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mr5rpbMV4hZ3FXHozv",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T22:58:16Z",
+      "closed": null,
+      "base": "f84ba75436f71aa61f6ab7a4316a7a18e80ec216",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N057, a node's work shown as iterations with the latest first, against its criteria, after the rework that followed T773's failed verification.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
