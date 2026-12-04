@@ -895,7 +895,10 @@
       "parent": "P6-N030",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T784: Not met. Criterion 4: attentionForm (nodePanel.ts) keys only on node.budget, so the form shows before a run's first run-started line; the route's refusal is not the criterion, and presence is untested. Criterion 10: no real run's figure size recorded, only \"under 16 KB\" over a two-task fixture. Also untested: findings over 20/200, review rounds, rework, usage counts."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -25245,7 +25248,7 @@
       "id": "T784",
       "node": "P6-N036",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqGGN9YxK54wTvxcRi",
@@ -25254,11 +25257,11 @@
         "out": null
       },
       "opened": "2026-12-04T22:14:14Z",
-      "closed": null,
+      "closed": "2026-12-04T22:22:39Z",
       "base": "ed730c2fe589e19ebba712b7306a0883b3c6a33b",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N030, What a run measures, in the service, against its criteria and outcome: read the work in a read-only clone, change no file, merge nothing, and close with the verdict.",
+      "summary": "Not met. Criterion 4: attentionForm (nodePanel.ts) keys only on node.budget, so the form shows before a run's first run-started line; the route's refusal is not the criterion, and presence is untested. Criterion 10: no real run's figure size recorded, only \"under 16 KB\" over a two-task fixture. Also untested: findings over 20/200, review rounds, rework, usage counts.",
       "notes": null,
       "taken": "service"
     },
