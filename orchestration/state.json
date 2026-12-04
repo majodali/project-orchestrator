@@ -397,6 +397,7 @@
       "stage": "broken-down",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
+      "fence": "p6-n005-pages",
       "after": [],
       "hold": null,
       "start": "auto",
