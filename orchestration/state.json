@@ -7942,7 +7942,7 @@
       "kind": "work",
       "title": "A committed write replayed when its answer is lost",
       "outcome": "A write that commits and then loses its answer is replayed, not run again, when the session resends it with the same idempotency key.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -7955,6 +7955,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-04 (D496, raised by the implementer of P2-N175: \"Add all three\"). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204).\n\nWhy. On the deployed commit eed3469, task_open with an idempotencyKey committed T733 and answered {\"message\":\"Internal Server Error\"}; the identical call resent with the same key ran the write again and was refused (\"P2-N204 offers no step: task T733 is open on it\"). The idempotent-result journal line is appended only after perform() returns a non-error result, so a write that commits and then fails to answer leaves no line: the case P2-N171 added the key for, and the case the role pages (P2-N175) tell every session to rely on.\n\nCriteria.\n1. The record a resend is matched against is made with the commit itself, or before the answer is attempted, so every committed write carrying a key is replayable whatever happens to its answer. The pull request says where the record now lives and why a crash between the commit and the record cannot happen, or what a resend does if it does.\n2. A resend with the same key and the same arguments answers the first result and commits nothing. The same key with different arguments is refused, naming that.\n3. The cause of T733's lost answer on eed3469 is found and reported: P2-N171 was to answer straight after the commit, so an Internal Server Error there is a fault of its own. If the cause is small it is fixed here; otherwise it is an ask at close.\n4. Tests cover a commit whose answer is lost and its resend, for task_open, task_close and one node write. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+    },
+    {
+      "id": "P2-N209",
+      "kind": "check",
+      "title": "Verification of A committed write replayed when its answer is lost",
+      "outcome": "P2-N206 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N206",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N207",
@@ -24048,7 +24067,7 @@
       "id": "T743",
       "node": "P2-N206",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mutek8nTSfzqAdQBks",
@@ -24057,11 +24076,11 @@
         "out": null
       },
       "opened": "2026-12-04T05:33:28Z",
-      "closed": null,
+      "closed": "2026-12-04T06:05:04Z",
       "base": "c24b4047e132509a8ee0ac6a96bc14c29ae55ba7",
-      "ref": null,
-      "pr": null,
-      "summary": "Make idempotency-key resends replayable even when a committed write's answer is lost, and investigate T733's lost answer on eed3469",
+      "ref": "40ace6b4d803c8f97775535d85cb358bbd7a4858",
+      "pr": "majodali/project-orchestrator-service#149",
+      "summary": "Moved the idempotency ledger record into afterWrite (and task_cost's own write), right after the commit lands and before the slow post-commit checks — the gap that lost T733's answer on eed3469. Added argsHash: a reused key naming different arguments is now refused. Added tests for task_open, task_close and node_update covering a lost answer and its resend, plus the conflict refusal.",
       "notes": null,
       "taken": "service"
     },
