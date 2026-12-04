@@ -32559,9 +32559,11 @@
         "Require a real set: P5-N082 returns to execute, and a session registers a mailbox (a draft pull request) and gets a watch_set recorded in the journal as set before this node verifies."
       ],
       "default": "Accept the record: the permission fix, which is the node's whole outcome, is shown first-hand by two fired sessions (T761 and T763); the mailbox and unknown-id refusals are ordinary service behaviour and no allow-list shortfall. P5-N083 then verifies closed. Answer D512 the same way.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T763 at close.",
+      "chosen": "Accept the record: the permission fix, which is the node's whole outcome, is shown first-hand by two fired sessions (T761 and T763); the mailbox and unknown-id refusals are ordinary service behaviour and no allow-list shortfall. P5-N083 then verifies closed. Answer D512 the same way.",
+      "decided": "2026-12-04",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to fifty by the owner on 2026-12-03), closure 37 of 50. The same question as D512, answered the same way. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     }
