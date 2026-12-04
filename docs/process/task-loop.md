@@ -223,7 +223,8 @@ twice (invariant 1). A hold or park is for work that will resume.
 
 A task's cost is measured, never estimated by the session (decision 13;
 owner, 2026-11-11): tokens by type (input, output, cache read, cache
-write) and the model, not money — sessions bill to the subscription.
+write) and the model, not money — sessions bill to the subscription;
+[what a run measures](runs.md#what-a-run-measures) sums it.
 
 - The service's `task_cost(taskId, tokens…, model, source)` records it
   on an open or a closed task; a later record replaces an earlier one.
@@ -292,7 +293,6 @@ loop's tools, and the view's actions (the owner's), are unchanged.
 A pull request that changes one of the files the service owns fails this
 repository's checks; a linked file moves only as [the state
 model](state-model.md#changing-and-moving-a-nodes-documents) says.
-
 Every caller holds the same token, so `ownerInstruction` rests on
 honesty, not a credential — none is built.
 

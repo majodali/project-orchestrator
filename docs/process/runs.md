@@ -99,3 +99,97 @@ following fire.
   session's mailbox in the last six hours, as `watch_list` does. A run
   whose `run-started` line lies outside the six months the service
   reads is answered unreadable, its start `null`.
+
+## The end report
+
+The run's wake is read by the attached assistant through `run_read`,
+never the comment (`watch_list`), and written as the project's own
+four-part report (CLAUDE.md, Reporting and writing): asks, from the
+run's parked decisions; what is already covered; what changed, from
+the measures below, each figure carried with its source; and terms
+introduced.
+
+## What a run measures
+
+`run_read`'s answer for a run gains `measures`, once the run has a
+`run-started` line, each figure naming its source and, where the
+owner settled one, its label (P6-N011).
+
+**The owner's attention, in three figures.** *Actions by kind*: the
+`state-written` lines whose `session` is the view's own, inside the
+run, by `kind`, with their total — labelled an estimate, because it
+counts the writes the view made, not the owner's reading, and an
+action taken by hand on GitHub leaves no line; a line with no `kind`
+is counted `other` and named. A write gains `kind` only from the
+view: `decision-close` on the decision route, and the node-action
+route's own name — `approve-start`, `lift-hold`, `accept-review` — on
+the other three. *The time the view was in focus*: off as shipped
+(`focus.enabled` false), so the page's header carries no post path
+and the script posts nothing — the focus figure stays off until the
+owner turns it on. On, the script sums the seconds the page is
+visible and posts them, by `navigator.sendBeacon`, at the settings'
+bucket and again on hide, and the service appends one `view-focus`
+line — the project, the seconds and the time — refusing a post past
+the daily cap (answered capped) or more than twice the bucket (a
+clock jump, not attention). The run's figure sums the lines inside
+its bounds, labelled an estimate, with the posts' count and whether
+the cap was reached; a page read at a named ref posts nothing, and a
+lost post is a gap. *The owner's own minutes*: a form on a budgeted
+node's page, present from the run's first line, writes one
+`run-attention` line — the node, the run's number, the minutes and
+the time; the last line for a run wins, so a figure can be corrected.
+Each of the three answers null, with a reason, when the run has no
+such line (RU-019).
+
+**The counts.** The four pull-request figures count the pull requests
+the run's tasks name. *Opened*: that count. *Merged*: those a
+`merge-watch` line names inside the run's bounds — a hand merge is
+not counted as merged, because it writes no line. *Held*: those whose
+node is not `done` and carries a hold or an open decision at the
+answer's own commit — point-in-time, said so. *Reverted*: those a
+`pr-reverted` line names, written by the owner's mark in the view on
+the node's pull request row; the answer labels the figure the
+owner's mark, so a revert not marked is not counted — read as none
+marked, not as none reverted. *Review rounds* and *rework*: the
+verify tasks of the run's check nodes, and the execute tasks opened
+on a node after a verify on it closed `blocked`, each in all and per
+node. *Findings by kind*: a verify close carries `findings`, up to 20
+entries of a `kind` and one line of up to 200 characters; a kind
+outside the settings' set is refused, naming the kind and the set;
+findings go on every status, a close with none counted as none, and
+they neither pass nor fail the verification. `run_read` sums them by
+kind.
+
+**Usage, by pull request and by role.** The four token types — input,
+output, cache read, cache write — summed separately: no figure here
+is money or a share of a subscription, because nothing in the
+service prices a token. By pull request and by role: the tokens, the
+models the tasks ran on, and how many tasks carried no measured
+cost, named rather than folded in — a total omitting them is a
+floor. *Sessions that opened no task*: the `fired-session` lines
+inside the run whose session matches no task's, counted by number;
+fires that recorded no session, and session bodies the service
+cannot parse, are counted apart, with no figure claimed for their
+tokens.
+
+**The model for each role.** For each role, the models its tasks ran
+on with a count for each, split by whether the task carries a
+measured cost, and the number whose model is null — the only record
+of which model ran which role, since no file names one.
+
+The figures block stays inside its own answer budget, 16 KB, reduced,
+only as far as it must, in a fixed order: the named no-cost tasks
+dropped to a count; then the rework rows dropped to a total; then the
+per-pull-request usage rows dropped to the per-role rows — `shortened`
+naming what was cut.
+
+## The setting
+
+A `measure` section of `orchestration/orchestrator.json`, read as the
+fire, watch and triager sections are: absent, malformed or wrongly
+typed reads as the defaults, never throwing, and the answer above
+names the finding kinds it read. `findingKinds`: the six the owner
+fixed — `criterion-unmet`, `defect`, `test-gap`, `process`,
+`documentation`, `cost`. `focus.enabled`: `false`, as shipped.
+`focus.bucketMinutes`: 15. `focus.perDayCap`: 40.
+`attention.maxMinutes`: 10 080, a week.
