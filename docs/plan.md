@@ -17,6 +17,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The merge rule in the service and the view (P6-N027) [majodali/project-orchestrator-service] [verifying]
+- A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying]
 - Re-plan, prune and hand back (P4-N008) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
@@ -30,7 +31,6 @@ Gated nodes:
 - The fence in the process pages (P6-N021) [executing] — T774
 - What a run measures, in the service (P6-N030) [majodali/project-orchestrator-service] [executing] — T771
 - Verification of The view redesigned for comprehension, attention, progress and reach (P5-N084) [specified] — T772
-- Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T773
 - The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service] [verifying] — T698
 - The held state written and mirrored beside the record (P2-N190) [majodali/project-orchestrator-service] [executing] — T713
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing] — T717
@@ -45,7 +45,6 @@ Gated nodes:
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The view redesigned for comprehension, attention, progress and reach (P5-N050) [verifying]
-- A node's work shown as iterations, the latest first (P5-N057) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -84,6 +83,7 @@ Gated nodes:
 ## Blocked
 
 - Verification of The merge rule in the service and the view (P6-N029) [majodali/project-orchestrator-service] [specified] — T640: Criterion 5: the deferred verify close answers no stop. 2 and 6: the view's updateNode and nodeActions get no resolved setting, so a setting-only node's gated hold is offered and lifted; no lift test. 7: closed-unmerged and no-pull-request cases untested. 8, 10, 13: no test for an already-merged verify close, the answer's bytes, or the accept path's journal line.
+- Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T773: Criteria 2 and 4 not met. PR #125 is 74 commits behind main and conflicts in src/view/nodePanel.ts, src/view/routes.ts and test/viewNodePanel.test.ts, so it cannot be merged. The redesigned panel (P5-N069) merged: Tasks is now a folded details. P5-N056 merged: the latest iteration must show the showcase.
 - Verification of Re-plan, prune and hand back (P4-N079) [specified] — T654: Four outcome clauses met (nodes re-planned, documents pruned, three proposals in one batch, pilot started; PRs 39, 44, 45 green, each on its own branch, rebuild.md only). Not met: M6's acceptance line still asks the orientation test for both repositories and the word count under 100,000. Rework: amend it per D460, strike the clause per D461.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The signed webhook route for pushes (P2-N187) [majodali/project-orchestrator-service] [specified] — T696: Failed. 18a, 18b, 18d, 18e met; six CI checks green at 499c399. 18c not met: the safety poll is removed, but no requests-per-hour figure is restated anywhere, and the only in-tree statement, routes.ts's "120 an hour", is deleted. Restate it, counting the S3 marker read every /view/version answer now makes, cache hits included.
@@ -405,7 +405,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 - **A node's work shown as iterations, the latest first** (P5-N057, verifying) [majodali/project-orchestrator-service]
   A node worked more than once shows its latest iteration — what was delivered, what the reviewer found, its showcase — with earlier iterations folded away.
   Note: Added at the owner's instruction, 2026-12-03 ("Add the showcase and iteration nodes as recommended."). The owner's words, recorded on P5-N001's note: "iterative work cycle (a node is worked iteratively and shows up as the latest iteration with previous iterations hidden by default)". This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service. It needs no new record: the tasks and their order are in the state. Criteria. 1. An iteration is one execute task on a node together with the verify task on its check node that judged it, in order of opening; a planning or specify task before the first execute is shown apart, as preparation. The grouping is computed at read and stored nowhere. 2. The node panel shows the latest iteration open: the execute task's summary and pull request with its check state, the verification's result and summary, any decision either raised, and the showcase where the showcase node has merged. Earlier iterations are folded, each one line: its number, result and date. 3. An iteration still in progress says which half is open and for how long. 4. This replaces the panel's flat list of tasks. In the redesigned panel (P5-N050) it takes the Tasks section's place; if the redesign's panel has not merged when this is built, it takes the present panel's and the pull request says so. 5. Where the review rules of P6-N009 keep a review's full report as a file, the iteration links it; until then it shows the close summary. 6. Tests cover one iteration, three with a failed first, one in progress, and a node with only planning tasks; a browser check covers the fold. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.
-  - check: **Verification of A node's work shown as iterations, the latest first** (P5-N061, specified) [majodali/project-orchestrator-service]
+  - check: **Verification of A node's work shown as iterations, the latest first** (P5-N061, specified, blocked: T773: Criteria 2 and 4 not met. PR #125 is 74 commits behind main and conflicts in src/view/nodePanel.ts, src/view/routes.ts and test/viewNodePanel.test.ts, so it cannot be merged. The redesigned panel (P5-N069) merged: Tasks is now a folded details. P5-N056 merged: the latest iteration must show the showcase.) [majodali/project-orchestrator-service]
     P5-N057 is verified against its outcome.
 - **The role pages on a decision's summary and a task's showcase** (P5-N058, done 2026-12-03)
   A session raising a decision writes its short summary, and a session closing a task with something to show names its showcase, because its role page says so.

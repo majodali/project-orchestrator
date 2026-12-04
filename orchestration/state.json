@@ -2530,7 +2530,10 @@
       "parent": "P5-N057",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T773: Criteria 2 and 4 not met. PR #125 is 74 commits behind main and conflicts in src/view/nodePanel.ts, src/view/routes.ts and test/viewNodePanel.test.ts, so it cannot be merged. The redesigned panel (P5-N069) merged: Tasks is now a folded details. P5-N056 merged: the latest iteration must show the showcase."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -24895,7 +24898,7 @@
       "id": "T773",
       "node": "P5-N061",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtDzn7DrH8XymKm3Sb",
@@ -24904,11 +24907,11 @@
         "out": null
       },
       "opened": "2026-12-04T21:28:50Z",
-      "closed": null,
+      "closed": "2026-12-04T21:32:57Z",
       "base": "8d4247c99d2e6039c02e0302620ea596a9fc012b",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N057, a node's work shown as iterations with the latest first, against its criteria after the rework that followed T633's failed verification.",
+      "summary": "Criteria 2 and 4 not met. PR #125 is 74 commits behind main and conflicts in src/view/nodePanel.ts, src/view/routes.ts and test/viewNodePanel.test.ts, so it cannot be merged. The redesigned panel (P5-N069) merged: Tasks is now a folded details. P5-N056 merged: the latest iteration must show the showcase.",
       "notes": null,
       "taken": "service"
     },
