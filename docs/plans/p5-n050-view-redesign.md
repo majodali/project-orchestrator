@@ -209,17 +209,27 @@ pull-request checks (P5-N031, P5-N039) or by a count, over this
 project's plan at the same widths as the measurements above. A number
 in brackets is what the present view measures, for comparison.
 
+Criteria 1 to 5's built-view measurement, criterion 20's record: taken
+2026-12-04 at `f34f28b`, after the last child, P5-N075, closed, with
+all 25 browser checks passing; the real plan then held 258 rows
+(258 work nodes), against 217 at the measurement above.
+
 1. At 1600 × 1000 the landing page does not scroll: the document's
-   scroll height equals the viewport height. [9,770 px, 9.77 screens]
+   scroll height equals the viewport height. [9,770 px, 9.77 screens;
+   built: no scroll, the document's scroll height equals the viewport
+   height]
 2. At 1600 × 1000, with the default fold, at least 32 node rows are
-   fully inside the first screen. [22]
+   fully inside the first screen. [22; built: 85 of 258]
 3. At 1280 × 800 the page does not scroll and at least 24 node rows
-   are fully inside the first screen. [15, and 14.08 screens]
+   are fully inside the first screen. [15, and 14.08 screens; built:
+   no scroll, 68 of 258]
 4. A node row holds, besides its title, at most two text elements:
    its identifier and, where it has open decisions, their count. No
    stage word, no outcome sentence, no "N … below" flag. [up to five
-   badges, plus a 111-character outcome sentence on 212 rows]
-5. The landing page's text is at most 12,000 characters. [38,733]
+   badges, plus a 111-character outcome sentence on 212 rows; built:
+   met — the check (P5-N031) asserts it on the built row]
+5. The landing page's text is at most 12,000 characters. [38,733;
+   built: 6,156]
 6. No decision's question, default or answer form appears inside the
    tree. [3 blocks, 1,884 characters, 524 px]
 7. Each of the six statuses is carried in the gutter by a mark whose
