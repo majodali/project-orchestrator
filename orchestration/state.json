@@ -1884,7 +1884,7 @@
       "kind": "work",
       "title": "The watch tools allowed in a role's session",
       "outcome": "A session on a role page can set, list and cancel a watch without its own permission check refusing the call.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N005",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -1897,6 +1897,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-04 (D507, raised by the reviewer of P5-N033 and answered as its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator. It starts by itself (D204).\n\nWhy. A reviewer session's one watch_set call was refused by the harness, not by the service: \"Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Destructive or Unwanted Actions]\". watch_list was allowed. All four role pages list the watch tools and tell a session to set a watch instead of waiting idle. The owner switched the watch tier on the same day (majodali/project-orchestrator#200), so the service itself no longer refuses.\n\nCriteria.\n1. .claude/settings.json allows the three tools by name, as the project-orchestrator MCP server exposes them: watch_set, watch_list and watch_cancel. Nothing wider is allowed: no wildcard over the server's tools.\n2. The plugin's copy of the settings, if it carries permissions, is kept in step by the means the repository already uses, and the pull request says which.\n3. Shown, not asserted: after the merge a fired session's watch_set call is recorded in the journal as set, or the refusal is quoted again with what the allow-list did not cover. Either is the record (RU-019); a refusal is an ask at close.\n4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint, format and npm run check pass.\n\nRecorded 2026-12-04 (D510). The owner made the edit themselves, on main: .claude/settings.json's permissions.allow names mcp__project-orchestrator__watch_set, watch_list and watch_cancel, and nothing wider. Criterion 1 is met by that commit, so this node's execute step opens no pull request for it and edits no settings file. The plugin carries no settings file of its own (criterion 2). What remains is criterion 3: one watch_set call from a fired session, recorded as set or its refusal quoted."
+    },
+    {
+      "id": "P5-N083",
+      "kind": "check",
+      "title": "Verification of The watch tools allowed in a role's session",
+      "outcome": "P5-N082 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N082",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N048",
@@ -24542,7 +24561,7 @@
       "id": "T761",
       "node": "P5-N082",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrTwMzZUnkmRcxRigK",
@@ -24551,11 +24570,11 @@
         "out": null
       },
       "opened": "2026-12-04T19:04:22Z",
-      "closed": null,
+      "closed": "2026-12-04T19:07:16Z",
       "base": "62a2a8545d7cd1e440d56ebc992d87a95c244a18",
       "ref": null,
       "pr": null,
-      "summary": "Call watch_set from this fired session to show criterion 3: a fired session's watch_set call recorded as set, or the refusal quoted, now that criterion 1's permissions.allow commit is on main.",
+      "summary": "Criteria 1-2 already met by the owner's main commit (D510) and no plugin settings file. For criterion 3, called watch_set, watch_list, watch_cancel from this fired session: none refused by the harness's permission classifier (T758's bug). watch_list succeeded outright; watch_set and watch_cancel got ordinary service refusals (mailbox, unknown id), quoted in asks. No file changed; no pull request.",
       "notes": null,
       "taken": "service"
     }
@@ -32467,6 +32486,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T759 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D512",
+      "node": "P5-N082",
+      "question": "watch_set from this fired session reached the service (no permission-classifier refusal, unlike T758) but was refused: \"refused: no mailbox is registered for this session; pass `mailbox`. Nothing was recorded.\" watch_cancel on a made-up id got \"no live watch WA-999999\" — also a clean service refusal, not a permission denial. watch_list returned {\"live\":[],\"fired\":[]} with no refusal at all. Does this satisfy criterion 3's record (RU-019), or must a session register a mailbox and get an actual \"set\" journal entry before this node can verify?",
+      "options": [
+        "Accept these three calls, and the quoted refusals, as criterion 3's record: the permission-check fix (this node's whole outcome) is shown; the mailbox and unknown-id refusals are unrelated, ordinary service behaviour.",
+        "Require a registered mailbox and a successful watch_set (journal shows \"set\") before this node verifies."
+      ],
+      "default": "Accept these three calls, and the quoted refusals, as criterion 3's record: the permission-check fix (this node's whole outcome) is shown; the mailbox and unknown-id refusals are unrelated, ordinary service behaviour.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T761 at close.",
       "standing": false,
       "source": null
     }
