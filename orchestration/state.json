@@ -680,10 +680,7 @@
       "parent": "P6-N028",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T794: Criterion 6 not met: the pull request's only check run failed. npm run check on the merge commit reports 2 invariant 9 violations (docs/plan.md, docs/backlog.md) because package.json pins project-orchestrator-service at f34f28b, before P6-N027's gated-classifier change; bumping the pin to d353ebc clears both (tested). Criteria 1, 2, 4, 5, 7, 8 met.</summary>\n<parameter name=\"pr\">majodali/project-orchestrator#205"
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -25580,7 +25577,7 @@
       "id": "T797",
       "node": "P6-N028",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MteGH1DwHg4UNvAECJ",
@@ -25589,11 +25586,11 @@
         "out": null
       },
       "opened": "2026-12-04T22:57:34Z",
-      "closed": null,
+      "closed": "2026-12-04T23:05:01Z",
       "base": "b997c222e1b0aaf5094dcdbe123f5d7e48226bbc",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: bump package.json's pin of project-orchestrator-service to d353ebc to clear the two invariant 9 violations (docs/plan.md, docs/backlog.md) that failed T794's verification.",
+      "ref": "5e2202da428143ea86a690000459a3c80f29baa6",
+      "pr": "majodali/project-orchestrator#205",
+      "summary": "Bumped package.json's project-orchestrator-service pin from f34f28b to d353ebc (merged main into the branch too) to carry P6-N027's gated-classifier fix. check/test/lint/format/typecheck/sync_agents --check all pass; PR #205's check run is green.",
       "notes": null,
       "taken": "delegated"
     },
