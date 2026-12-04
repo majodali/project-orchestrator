@@ -31515,9 +31515,11 @@
         "leave it: the next PR that merges main will surface it, as this one did"
       ],
       "default": "add a node in this repository to run Checks on push to main (or via workflow_run after Deploy), alerting without deploying",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T722 at close.",
+      "chosen": "add a node to run Checks on push to main",
+      "decided": "2026-12-04",
+      "rationale": "The owner answered in the assistant session, 2026-12-04, and the session closed the decision on their words. The session recommended this answer. The node is added the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3. Add all three",
       "standing": false,
       "source": null
     },
