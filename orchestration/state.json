@@ -24309,6 +24309,27 @@
       "summary": "P5-N005 verified. All 18 criteria met against the plan at 4664231. how-we-work.md carries the owner's decisions, the four-part report and the three ways; the role pages carry the ask rule; docs/proposals/w008-surface-exemption.md with its IR is ready to carry. Findings: the path omits P5-N033; the pin drops task `showcase`.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T752",
+      "node": "P2-N196",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrBhJhmqCBoUaRz6N2",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T08:03:23Z",
+      "closed": null,
+      "base": "4a42f2677614d12069ff659802303a99eee3745e",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of P2-N196: resolve criterion 13 pre-close status per D503, confirm PR #142 checks, close.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
