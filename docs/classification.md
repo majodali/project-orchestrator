@@ -24,9 +24,9 @@ vocabulary entry, at the pinned version below.
   (composition ratified by the owner 2026-08-24; reciprocated in the
   lead's Portfolio Families section)
 
-Promoted to C2 on `<date>` by node P6-N003, the moment this
+Promoted to C2 on `2026-12-04` by node P6-N003, the moment this
 project began orchestrating C2+ work (RU-007); the owner
-ratified this declaration in decision `<D-id>`. The obligations
+ratified this declaration in decision `D511`. The obligations
 methodology v1.6.0 attaches to C2 were read in
 majodali/methodology at tag `v1.6.0`, commit `3e34829`, and
 their disposition is in [the promotion
@@ -49,7 +49,7 @@ plan](plans/orchestrator-v1.md)).
   before its release, declared here rather than silently. Ends when
   the amendment is released and pinned here.
 - **K-004 (a Decision register of numbered entries, each with a
-  status and a link to its design note)** — recorded `<date>` at
+  status and a link to its design note)** — recorded `2026-12-04` at
   the promotion to C2 (node P6-N003, decision D415). This
   project's decisions are the numbered entries of
   `orchestration/state.json`, D001 onward and RU-001 onward;
@@ -71,7 +71,7 @@ the corpus, so Article 4's precedence order offers no deviation
 entry against it, and what it bars is silent divergence.
 
 - **Constitution Article 9, human PR review at C2+** — declared
-  `<date>` at the promotion to C2 (node P6-N003, decision D416).
+  `2026-12-04` at the promotion to C2 (node P6-N003, decision D416).
   The clause: "Human PR review at C2+ MUST include following
   traceability links from changed content (performed against the
   branch's rendered tree; source diffs do not resolve links).

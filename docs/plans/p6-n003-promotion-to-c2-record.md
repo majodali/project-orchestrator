@@ -66,7 +66,7 @@ this statement.
 
 | Field | Declared | Read from | Disposition |
 | --- | --- | --- | --- |
-| C-tier | C2 | This node's own outcome; RU-007 (promotion at the moment this project begins orchestrating C2+ work, P6-N001) | changed — evidence: this record and decision `<D-id>` |
+| C-tier | C2 | This node's own outcome; RU-007 (promotion at the moment this project begins orchestrating C2+ work, P6-N001) | changed — evidence: this record and decision `D511` |
 | Pinned methodology version | 1.6.0 | `docs/classification.md`, unchanged since 2026-10-28 | confirmed |
 | S-level | S0 | `docs/classification.md`; no secret or credential this project itself holds beyond what RU-016's grants already cover | confirmed |
 | Type | component/library | `docs/classification.md`; this project ships no deployed service of its own (the service is a separate repository) | confirmed |
@@ -266,10 +266,12 @@ line).
 
 ## 13. The ratification and the terms
 
-Decision `<D-id>` carries the owner's ratification of the amended
-declaration, in the owner's words, once answered; this record's
-`<date>` and `<D-id>` gaps are filled by the second execute task on
-this same pull request, after the owner answers.
+Decision `D511` carries the owner's ratification of the amended
+declaration, decided 2026-12-04, in the owner's own words: "D511
+ratified as it stands." `docs/classification.md`'s promotion
+sentence and this record's §5 now cite `D511`; its date, `2026-12-04`,
+is the date the promotion lands, filled here by the second execute
+task on this same pull request.
 
 No terms are introduced by this node: the plan and the specification
 both say so, and nothing in this record adds one.
