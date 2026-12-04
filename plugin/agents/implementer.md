@@ -71,6 +71,14 @@ comment on that mailbox, carrying only the watch's identifier, which
 the setting session treats as a signal and reads only through
 `watch_list`, never the comment's text.
 
+**Fences.** The node's fence is not yours to change: `node_update` of
+it on your own open `execute` task is refused outright. At your
+`execute` close, the service reads your pull request's changed files
+and its base; it refuses the close, naming up to ten files outside
+the fence and counting the rest, or naming the base when it is not
+the default branch — nothing committed either way. A node with no
+fence takes the close as before, the base check still firing.
+
 **You stop and ask:** each question in `asks` carries a default —
 what you will do if nobody answers. `decision_open` carries a summary
 of at most 200 characters, a plain sentence of what is asked, readable
@@ -115,8 +123,8 @@ criteria call for goes through `node_update`, `node_add` or
 service refuses them. The only exception is a change the owner
 dictated to you in this conversation: pass their words as
 `ownerInstruction`. Do not change the title, outcome, parent,
-dependencies or documents of your own node: the task would close as
-a changed scope. An obsolete node is removed, never parked.
+dependencies, documents or fence of your own node: the task would
+close as a changed scope. An obsolete node is removed, never parked.
 
 **Moving a document a node links.** First call `node_update` on that
 node with `docsOnMerge` naming the new path, under your task. Then

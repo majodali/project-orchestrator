@@ -82,6 +82,15 @@ Field rules:
   step is always claimed from and worked in the coordinating
   repository, whatever the node carries — *the step's repository*
   (P2-N071).
+- `fence` is `null`, or the name of a fence in [the registry](#fences):
+  the one list of paths the node's `execute` task may touch. Absent
+  reads as `null`. Written at the `specify` close, and by `node_add`
+  and `node_update`; it counts as the node's scope, like `repository`.
+  A node may name only a fence whose resolved `roles` include
+  `implementer`, the `execute` close being the only close checked
+  against a fence today. `node_update` of `fence` naming an open
+  `execute` task on that same node is refused outright, naming the
+  task: the fence is not the worker's to widen.
 - `nextStep` is `execute` (the default) or `break down`: which step a
   node at `specified` offers, to the implementer or to the planner.
   `task_close` on a `plan` or `specify` step sets it with `next`; a
@@ -150,6 +159,61 @@ A node's `docs.plan` and `docs.spec` are changed with `node_update`
 - `docsOnMerge` is not for the task's own node: a change to its
   documents is a changed scope.
 
+## Fences
+
+`fences`, a top-level object of the state file, beside `nodes`,
+`tasks`, `decisions` and `highWater` (D421). A key is a name matching
+`^[a-z0-9][a-z0-9-]{1,47}$`. A record is one of two kinds, never both
+and never neither:
+
+- a **root fence**: `patterns`, 1 to 100, `derivesFrom: null`. Adding
+  one needs approval: the write carries `ownerInstruction`, or
+  `approvedBy`, a closed decision's identifier; an open or unknown
+  identifier is refused, naming it.
+- a **derived fence**: `derivesFrom`, another fence's name, and
+  optionally `select` and `exclude`, 0 to 100 each, narrower than its
+  parent by construction. Needs no approval.
+
+Either may carry `roles` — `null` (every role) or a non-empty subset
+of `planner`, `implementer`, `reviewer`, inherited by a derived fence
+that gives none — and a `note`. A fence is never redefined: a write to
+a name already in the registry is refused, naming it, so a name means
+one thing for as long as the file lives; nothing removes a key.
+
+**Resolving** a derived fence D with parent P: `include(D)` is
+`D.select` when given, else `include(P)`; `exclude(D)` is `exclude(P)`
+followed by `D.exclude`, recursing to a root. Include only shrinks and
+exclude only grows, so a derived fence admits a subset of its
+parent's paths.
+
+**The admission rule.** Each entry of a derived fence's `select` is
+admitted only when it is character-identical to an entry of the
+parent's `include`, or it carries no `*` and no `?` and some entry of
+the parent's `include` carries no `*` and no `?`, ends in `/`, and is
+a prefix of it. Any other entry is refused, naming it and both cases
+it failed. An `exclude` entry is always admitted.
+
+**Pattern syntax.** A path is repository-relative, forward slashes, no
+leading `/`. `*` matches within one segment, `?` one character other
+than `/`, `**` across segments, and a pattern ending in `/` expands to
+match that directory and everything under it. A leading `!` excludes.
+Matching is case-sensitive, and a segment beginning with `.` is an
+ordinary segment, matched like any other — the dotted-segment rule, so
+a wildcard never lets `.claude/` or `.mcp.json` through unseen. A
+pattern carrying `{`, `}`, `(`, `)`, `[`, `]`, or a `!` anywhere but
+the first character, is refused by the schema; so is one with a
+leading `/`, a `\`, a `..` segment, or no characters at all. The
+matcher is `picomatch` (D413). **Inside the fence** means at least one
+entry of `include` matches and no entry of `exclude` does; order does
+not matter, and a fence of only excluding patterns includes nothing
+and is refused.
+
+`fenceRequired`, a key of a project's `orchestration/orchestrator.json`
+beside `maxReworkRounds` and `checkAfterMinutes`, false by default,
+refuses — at the write, not as an invariant of the file — a `specify`
+close at status `closed`, and a `node_add` at stage `specified`, that
+leaves the node without a fence.
+
 ## The invariants
 
 Checked by `check`, in the service and in CI. Each names the rule it
@@ -186,3 +250,11 @@ serves when one exists.
     order; the order itself carries no meaning (decision 12).
 11. A check node has a parent, and a node at `verifying` has exactly
     one check node not done.
+12. Every node's `fence` names a key of `fences`.
+13. Every `derivesFrom` names a key of `fences`.
+14. Every chain of `derivesFrom` reaches a root fence, with no cycle.
+15. Every derived fence's `select` is admitted by its parent under
+    *the admission rule*, and its `roles` is a subset of its parent's
+    when the parent has roles. `fenceRequired` adds none of these: it
+    is a write-time refusal, so turning it on cannot wedge a file
+    whose nodes were specified before.
