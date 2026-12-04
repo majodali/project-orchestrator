@@ -1,5 +1,8 @@
 {
-  "limits": { "execute": 2, "plan": 1 },
+  "limits": {
+    "execute": 2,
+    "plan": 1
+  },
   "maxReworkRounds": 2,
   "checkAfterMinutes": 45,
   "weeklyBudget": null,
@@ -34,5 +37,22 @@
         }
       }
     }
+  },
+  "triager": {
+    "enabled": true,
+    "minIntervalMinutes": 60,
+    "perDayCap": 48,
+    "model": "claude-haiku-5-5",
+    "trig": "trig_01ExQeRspHhmCVSCx2t4dL1N",
+    "secret": "agent/project-orchestrator/triager",
+    "events": [
+      "decision-opened",
+      "second-failed-verification",
+      "post-merge-check-failed",
+      "fire-report",
+      "stalled",
+      "highlights-stale"
+    ],
+    "mayClose": []
   }
 }

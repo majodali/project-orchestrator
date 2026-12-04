@@ -276,8 +276,18 @@ export function parseSettings(text: string | null): Read<Settings> {
     "checkAfterMinutes",
     "weeklyBudget",
     "fire",
+    "triager",
+    "watch",
   ]);
   if (extra.length > 0) return bad(`unknown field ${extra.join(", ")}`);
+  // The triager's and the watch tier's sections belong to the service,
+  // which parses them itself (src/triager/settings.ts and
+  // src/watch/settings.ts there). Nothing here reads them, so this
+  // check only requires that each, when present, is an object.
+  for (const section of ["triager", "watch"]) {
+    if (v[section] !== undefined && !isRecord(v[section]))
+      return bad(`\`${section}\` is no object`);
+  }
   const limits = v.limits;
   if (!isRecord(limits)) return bad("`limits` is no object");
   if (unknownKeys(limits, ["execute", "plan"]).length > 0)
