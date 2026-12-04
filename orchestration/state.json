@@ -875,7 +875,7 @@
       "kind": "work",
       "title": "What a run measures, in the service",
       "outcome": "The service answers every figure of a run through run_read, each with its source and its label, carries findings by kind on a verify close against the project's set, and records the three lines the view writes.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N011",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -888,6 +888,25 @@
       },
       "done": null,
       "note": "Child A of P6-N011, from its plan (docs/plans/p6-n011-what-a-run-measures.md, The children) and its specification (docs/specs/p6-n011-what-a-run-measures.md, Entered by the break down step).\n\nCriteria: the specification's Criteria of child A, eleven items. They supersede the plan's ten, nine of the specification's findings having moved them, and 10 and 11 are new (F7, F9). Read the specification's The shapes before any code: it fixes the WriteEvent kind, the three routes and their refusals, the findings field on taskSchema, ANSWER_BUDGETS.runFigures at 16 KB with its fixed reduction order, and the measure section's defaults.\n\nAll work is in majodali/project-orchestrator-service. D452 is answered, the six finding kinds criterion-unmet, defect, test-gap, process, documentation and cost, which findingKinds takes as its default; D453 (how a reverted pull request is counted) is open and parked on the parent, so take its default, the owner's mark in the view. focus.enabled ships false, on D336's precedent, because each journal line is one commit (F2). Entered by the break down step, T647."
+    },
+    {
+      "id": "P6-N036",
+      "kind": "check",
+      "title": "Verification of What a run measures, in the service",
+      "outcome": "P6-N030 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N030",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n011-what-a-run-measures.md",
+        "spec": "docs/specs/p6-n011-what-a-run-measures.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N031",
@@ -24927,7 +24946,7 @@
       "id": "T771",
       "node": "P6-N030",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsLqznTYQgABkFaqfJ",
@@ -24936,11 +24955,11 @@
         "out": null
       },
       "opened": "2026-12-04T21:28:03Z",
-      "closed": null,
+      "closed": "2026-12-04T22:13:21Z",
       "base": "cea9439fe0cf870a827e2cac04b0aa7f7262d89a",
-      "ref": null,
-      "pr": null,
-      "summary": null,
+      "ref": "6da65da6339bbda02885b4e8e0b2173c7589e39c",
+      "pr": "majodali/project-orchestrator-service#154",
+      "summary": "Implemented child A: WriteEvent.kind; view-focus/run-attention/pr-reverted journal lines and their POST routes; findings on a verify close; run_read's new measures block for all eleven criteria; ANSWER_BUDGETS.runFigures reduction; measure settings section; collapsed four settings readers onto one shared module.",
       "notes": null,
       "taken": "service"
     },
