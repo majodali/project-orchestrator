@@ -1706,3 +1706,4 @@
 {"ts":"2026-12-04T05:41:34Z","event":"fired","node":"P5-N079","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MukmDsTbnvXBGj1XuX"}
 {"event":"checks-deferred","ts":"2026-12-04T05:41:41Z","sha":"146a5c51dbd462079d34e6c8a60cf1edd9036bf4","parentSha":"854d0136636a8ea03c812959e6210d6ce6b112f3","session":"session_015Vm2MukmDsTbnvXBGj1XuX","checks":["fire","watch","run-done","triager"]}
 {"ts":"2026-12-04T05:42:13Z","event":"state-written","task":"T746","node":"P5-N079","stage":null,"role":null,"model":null,"session":"session_015Vm2Mqi5P6PN9dL9VNtKGD","ref":"ae9510ca51a87c68763ac9fa15ed2ddcd17dbaad","note":"task_open T746 on P5-N079, verify: Verify P5-N047, The triager's first 24 hours measured, against its criteria and outcome."}
+{"event":"checks-resumed","ts":"2026-12-04T05:42:30Z","sha":"a01d962c1101b714e65f4ee28893ce494955ad6e","parentSha":"c0590254f21f1ae1c852f8f16be3036d6790d34c","checks":["fire","watch","run-done","triager"]}
