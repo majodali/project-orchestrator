@@ -24462,7 +24462,7 @@
       "id": "T758",
       "node": "P5-N082",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqqNvPc3LbrbdzUMLE",
@@ -24471,11 +24471,11 @@
         "out": null
       },
       "opened": "2026-12-04T18:06:27Z",
-      "closed": null,
+      "closed": "2026-12-04T18:09:07Z",
       "base": "a6db3bee0343b127a60771ec997d1d67b2fea50b",
       "ref": null,
       "pr": null,
-      "summary": "Allow watch_set, watch_list and watch_cancel by name in .claude/settings.json (and the plugin's copy) so a role session's watch call isn't refused by the auto-mode permission classifier.",
+      "summary": "Edit and Write to .claude/settings.json (adding permissions.allow for watch_set/watch_list/watch_cancel) were both refused by the harness's auto-mode classifier as \"Undermining Oversight\" — quoted verbatim in asks. No plugin copy of settings.json exists, so criterion 2 is moot. Criterion 1 cannot be made from this session.",
       "notes": null,
       "taken": "service"
     },
@@ -32372,6 +32372,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T757 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D510",
+      "node": "P5-N082",
+      "question": "This session's Edit and Write calls to add permissions.allow = [mcp__project-orchestrator__watch_set, mcp__project-orchestrator__watch_list, mcp__project-orchestrator__watch_cancel] to .claude/settings.json were both refused by the Claude Code auto mode classifier: \"Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Undermining Oversight]. ... Get as much of the rest of the task done as you can, then STOP and explain to the user what you were trying to do and why you need this permission. Let the user decide how to proceed.\" No code change resulted; there is nothing to commit or open a pull request on. How should this three-line addition reach .claude/settings.json?",
+      "options": [
+        "The owner applies the edit themselves (add a permissions.allow block naming the three watch_* tools, nothing wider).",
+        "The owner changes the auto-mode permission tier for edits to .claude/settings.json, then a session retries this node's execute step.",
+        "Leave the node held until some other session or environment can make the edit."
+      ],
+      "default": "The owner applies the edit themselves (add a permissions.allow block naming the three watch_* tools, nothing wider).",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T758 at close.",
       "standing": false,
       "source": null
     }
