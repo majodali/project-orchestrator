@@ -8013,7 +8013,7 @@
       "kind": "work",
       "title": "A write that waits its turn when the plan is busy",
       "outcome": "A write or a view action that meets another commit landing first is carried through by the service, so the owner and sessions see a refusal only when the two changes truly conflict.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -8026,6 +8026,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-03. The owner's words: \"I also noticed when approving P2-N136 - the approval failed because another commit moved main on, we should handle that better, at least with a retry, but perhaps with something smarter.\" This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in majodali/project-orchestrator-service.\n\nWhy. Every write reads main, validates, and commits by a compare-and-set on the branch; when another commit lands between the read and the commit it retries once and then refuses (\"main moved ... the write was retried once and the branch moved again\", src/model/store.ts). With ten or more sessions writing, as on 2026-12-03, the attached assistant met that refusal about ten times in a day and the owner met it on an approval in the view. A refusal of this kind commits nothing, so it is safe to try again, but a person or a session has to do it. The held state (P2-N137) will shorten the window from seconds of GitHub round trips to one conditional update; this node is the remedy until then and stays useful after it.\n\nCriteria.\n1. A write that loses the compare-and-set reads the new head, validates its change against it again, and tries again, up to a number of attempts and a total time the pull request names, with a random wait between attempts, the whole staying inside the gateway's time limit with P2-N171's answer-first behaviour.\n2. It refuses only when the change no longer validates against the new state, saying what changed under it, or when the attempts are spent, saying so. A change to a different node or decision from the one that landed first never refuses for that reason alone.\n3. The view's actions (approve a start, accept a review, answer a decision, lift a hold) take the same path, and a refusal there is shown to the owner in plain words with a button to try again.\n4. \"Something smarter\", considered and reported, not necessarily built: the pull request states whether writes of one invocation could be ordered through a queue for each project, as the held state's mirror will be (P2-N137), and recommends whether that belongs here or there.\n5. Tests cover two writes to different nodes that both commit, two to the same field where the second refuses on content, and a branch that keeps moving until the attempts are spent. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.\n\nRecorded 2026-12-03, with P2-N179 added at the owner's instruction (\"add the node\"). A refusal by GitHub's hourly limit (HTTP 403, \"API rate limit exceeded\") is not a moved branch: this node's retries never apply to it, and P2-N179 owns what the service says and does then."
+    },
+    {
+      "id": "P2-N213",
+      "kind": "check",
+      "title": "Verification of A write that waits its turn when the plan is busy",
+      "outcome": "P2-N176 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N176",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N179",
@@ -25312,7 +25331,7 @@
       "id": "T786",
       "node": "P2-N176",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mstx3Cvv8vL5L3KyGn",
@@ -25321,11 +25340,11 @@
         "out": null
       },
       "opened": "2026-12-04T22:16:37Z",
-      "closed": null,
+      "closed": "2026-12-04T22:39:36Z",
       "base": "799619026ea43c77288f2ea6fc6203a8d68f4dea",
-      "ref": null,
-      "pr": null,
-      "summary": "Add retry-on-conflict for compare-and-set writes in store.ts and route the view's actions through it, so a losing write retries instead of refusing outright.",
+      "ref": "3b38368218f5964af61fdd11e5c2c17cd86d0c90",
+      "pr": "majodali/project-orchestrator-service#155",
+      "summary": "Added a shared retryOnConflict to StateStore: up to 6 attempts or 15s, jittered, bounded by the caller's remaining Lambda time; write/resetState/appendJournalLine use it. View actions already write through the store. Recommended the queue question stay with P2-N137.",
       "notes": null,
       "taken": "service"
     },
