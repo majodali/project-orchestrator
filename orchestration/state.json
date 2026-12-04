@@ -23721,6 +23721,27 @@
       "summary": "Verify P2-N175, the role pages on resending a write and on a task's showcase, against its criteria and outcome.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T734",
+      "node": "P5-N067",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuavPeApnLEZuf63Dk",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T00:08:24Z",
+      "closed": null,
+      "base": "27a0b458527580206b2024a0948475393db3c649",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework T729: merge main into PR #136, resolve the treePage.ts docstring conflict, re-run browser checks.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
