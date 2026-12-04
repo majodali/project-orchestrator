@@ -31697,9 +31697,11 @@
         "leave it for now; the owner will decide when it blocks a merge"
       ],
       "default": "add a node to fix it",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T726 at close.",
+      "chosen": "No node: main is already fixed. At eed3469 the assistant ran all of main's tests on 2026-12-04 and 1128 pass, none failing.",
+      "decided": "2026-12-04",
+      "rationale": "The owner answered in the assistant session, 2026-12-04, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "4. No node for either",
       "standing": false,
       "source": null
     },
