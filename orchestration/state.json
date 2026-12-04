@@ -1806,7 +1806,7 @@
       "kind": "work",
       "title": "The triager's first 24 hours measured",
       "outcome": "The record says what the triager did in its first 24 hours deployed: the events it was fired for, the decisions it closed, and what that cost.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N033",
       "repository": null,
       "after": [
@@ -23885,6 +23885,27 @@
       "ref": "5e0ef9e20063416e7daa6bb18c877fa55052bafe",
       "pr": "majodali/project-orchestrator-service#146",
       "summary": "All four criteria met. On the 129-node fixture \"Collapse all\" folds all 20 branches (10 open by default) and the fold survives a plain reload; the count reads 86 of 129, 4 after collapsing, 1 per search match. Build, lint, format, 1128 tests, all 24 browser checks and all 6 CI checks pass.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T741",
+      "node": "P5-N047",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MukmDsTbnvXBGj1XuX",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T05:30:07Z",
+      "closed": null,
+      "base": "2f1f659067f010de92d71787def9f6ea3c669a8e",
+      "ref": null,
+      "pr": null,
+      "summary": "Measure the triager's first 24 hours deployed from the journal: fires by event, decisions closed under mayClose, fire reports raised/closed, session usage; compare to D391's count; record on P5-N033's note.",
       "notes": null,
       "taken": "service"
     }
