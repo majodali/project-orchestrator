@@ -25777,6 +25777,27 @@
       "summary": "Verify P2-N136, the signed webhook route for pushes, against its criteria; T696 failed on criterion 18c (no requests-per-hour figure restated).",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T806",
+      "node": "P2-N214",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsjXFv3Bx9VQej6DBD",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T23:30:35Z",
+      "closed": null,
+      "base": "afacd30ee4079a547bb0f131a4b6e36fd5c2bd0d",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N190, the held state written and mirrored beside the record, against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
