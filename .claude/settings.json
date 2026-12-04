@@ -11,6 +11,13 @@
     "orchestrator@project-orchestrator": true
   },
   "enableAllProjectMcpServers": true,
+  "permissions": {
+    "allow": [
+      "mcp__project-orchestrator__watch_set",
+      "mcp__project-orchestrator__watch_list",
+      "mcp__project-orchestrator__watch_cancel"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {
