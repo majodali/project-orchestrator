@@ -25508,6 +25508,27 @@
       "summary": "Verify P6-N028, The merge rule in the process pages, against its criteria and outcome.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T795",
+      "node": "P5-N084",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtG33nab8vwzfZTWSP",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-04T22:37:20Z",
+      "closed": null,
+      "base": "916b1fd9436bf67e814a58dab40347cda323938b",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N050, the view redesign, against its outcome and its specification's criteria, including criterion 20's built-view measurement record.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
