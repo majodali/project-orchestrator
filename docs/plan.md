@@ -35,6 +35,7 @@ Gated nodes:
 - A retired address that says where to go (P2-N230) [majodali/project-orchestrator-service] [specified]
 - The deploy roles' policies in source control (P2-N232) [majodali/project-orchestrator-service] [specified]
 - Rerunning a failed run from the view (P2-N234) [majodali/project-orchestrator-service] [specified]
+- A stack's last failure in plain words (P2-N235) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
@@ -1093,6 +1094,10 @@ Documents: [plan](plans/orchestration-service.md).
     The owner reruns a failed run's failed jobs from the view, through one allowlisted operation the service records, and nothing else.
     [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
     Note: Slot C2 of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 1-3 and 8 of docs/specs/p2-n223-aws-operations.md. Waits for nothing (RU-018): the allowlist, the view's route and the journal event stand without the IAM documents, so this is the thin slice that runs end to end first. rerun-failed-run is the allowlist's only member in this slice. Applying the documents is deliberately not in the allowlist: the merge triggers the workflow, and workflow_dispatch is there for the owner (the plan's section 4, item 1, narrowed by the specification). The function holds no AWS power at all (D544): the rerun goes through the App's Actions: Read and write, and no new App permission is asked for. No fence: the service repository has no root fence, which is the owner's to approve.
+  - **A stack's last failure in plain words** (P2-N235, specified) [majodali/project-orchestrator-service]
+    A failed production or preview deploy says in its job summary which resource failed and why, and the view's failure report links it.
+    [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
+    Note: Slot C3 of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 4, 5 and 8 of docs/specs/p2-n223-aws-operations.md. Waits for nothing (RU-018): it reads the stack events the deploy roles already grant and adds no AWS power. owner-approves, added by this break down step and not by the specification, which gave the rule to C1a and C1b alone: criterion 4 changes .github/workflows/deploy.yml and preview.yml, and a pull request that touches a workflow file is merged by the owner, the service's App holding no workflows permission (D509, P6-N008). Without it the service would attempt the merge and GitHub would answer 403, the fault D509 was asked from. What it writes replaces the account number with <ACCOUNT_ID>: a job summary is public where ::add-mask:: does not reach (the specification's finding 2). The step cannot itself fail the run. No fence: the service repository has no root fence.
 
 ## Decisions taken
 
