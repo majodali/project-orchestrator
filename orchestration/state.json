@@ -8662,7 +8662,7 @@
       "kind": "work",
       "title": "The installed package checked against the pin",
       "outcome": "No session runs a script against a service package that is not the pinned commit without being told: the session start hook reinstalls in a cloud session, and where it cannot it names the installed and the pinned commit.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N218",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -8673,7 +8673,7 @@
         "plan": "docs/plans/p2-n218-copies-current.md",
         "spec": "docs/plans/p2-n218-copies-current-spec.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": "Child A of P2-N218, entered by its break down step (T856). Criteria: 1, 2, 3, 10, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work.\n\nWhat it fixes. plugin/scripts/lib/cloud-install.ts's needsInstall is true only when node_modules/project-orchestrator-service/dist/model/check.js is missing, so a package present but older than the pin passes and every script that loads it is then wrong, not only check and render. That is what gave a session the spurious canonical-format warning whose named remedy, npm run render, stripped fence from a working tree (D515, T779).\n\nBoth commits are readable with no network, under the same key (packages[\"node_modules/project-orchestrator-service\"].resolved) in package-lock.json and node_modules/.package-lock.json, so the comparison costs two file reads (criterion 2).\n\nLeads the four: the smallest, one repository, and the fault that has already cost a working tree. Independent of children B and C. Criterion 3 bars a per-script guard where the hook covers the case. Criterion 10 is a measurement, met by the recorded run, the installed commit and the pinned commit whichever way it falls (RU-019)."
     },
     {
@@ -8681,7 +8681,7 @@
       "kind": "check",
       "title": "Verification of The installed package checked against the pin",
       "outcome": "P2-N228 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N228",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -8692,7 +8692,7 @@
         "plan": "docs/plans/p2-n218-copies-current.md",
         "spec": "docs/plans/p2-n218-copies-current-spec.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": null
     },
     {
@@ -28886,7 +28886,7 @@
       "id": "T877",
       "node": "P2-N238",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuQqudTiECFmk1dGTP",
@@ -28895,13 +28895,27 @@
         "out": null
       },
       "opened": "2026-12-05T22:14:59Z",
-      "closed": null,
+      "closed": "2026-12-05T22:23:19Z",
       "base": "9633e66fd7f4b271dbe87c799b29356d244d9741",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N228 (the installed package checked against the pin) against its criteria, with attention to criterion 10, the criterion T866 found not met.",
+      "ref": "36237a1f2e65cee87f4be833a34755d59a51b0d4",
+      "pr": "majodali/project-orchestrator#217",
+      "summary": "Verified P2-N228 on #217 (36237a1f): criteria 1, 2, 3, 10, 13, 14 met. I reproduced criterion 10 in this cloud session — stale install eed3469 against pin 1f124a2 gave 2 violations/2 warnings; the fixed hook reinstalled to the pin; check then 0/1. Tests 286/286, lint, tsc, format, check pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "defect",
+          "text": "resolvedCommit slices after '#', so a resolved value with no '#' is compared whole as a URL. Harmless today: both lockfiles record the same git+ssh#commit form."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 10 cannot be shown by a literal session start until #217 merges: both the record and my run call the fixed installForCloud the way session_start.ts calls it."
+        },
+        {
+          "kind": "process",
+          "text": "My first task_open answered 'Internal Server Error'; the resend with the same idempotencyKey committed once as T877, no duplicate task. R21/D554's pattern, recurring."
+        }
+      ]
     }
   ],
   "decisions": [
