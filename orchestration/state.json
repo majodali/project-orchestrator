@@ -28217,7 +28217,7 @@
       "id": "T859",
       "node": "P2-N234",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mucvh8uzeeRQG3KBCk",
@@ -28226,11 +28226,11 @@
         "out": null
       },
       "opened": "2026-12-05T20:16:49Z",
-      "closed": null,
+      "closed": "2026-12-05T20:42:38Z",
       "base": "dbb83ed7122c7515089120c37da8f39d0f538d8d",
       "ref": null,
-      "pr": null,
-      "summary": "Add one allowlisted operation, rerun-failed-run, over the view's new POST .../operation route: calls GitHub's rerun-failed-jobs through the installed App and writes one operation-started journal event.",
+      "pr": "majodali/project-orchestrator-service#168",
+      "summary": "Added the rerun-failed-run operation route, its allowlist, the App dispatcher, the operation-started journal event and the view's rerun buttons on the report and the decision, with refusals and the stubbed dispatcher tested. All PR checks are green. Criterion 11's one real rerun through the App could not be run from this session: no GITHUB_APP_ID/GITHUB_APP_PRIVATE_KEY here.",
       "notes": null,
       "taken": "service"
     },
@@ -37100,6 +37100,21 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D558",
+      "node": "P2-N234",
+      "question": "Criterion 11 (docs/specs/p2-n223-aws-operations.md) asks for the rerun-failed-run operation to be shown by one real rerun of a failed post-merge check, in addition to a test with the dispatcher stubbed. This implementer session has no GITHUB_APP_ID/GITHUB_APP_PRIVATE_KEY, so it cannot call the deployed App itself; the stubbed test and a direct unit test of the dispatcher's HTTP shape (GithubAppRerunFailedRun) are what this task could produce. How should the real-rerun half of the criterion be satisfied?",
+      "options": [
+        "Once this PR merges and deploys, perform one real rerun on a live failed post-merge check (through the deployed view, with the App's own credentials) and record it against this node before it closes",
+        "Waive the real-rerun half for this slice: the stubbed route test plus the direct HTTP-shape unit test stand in for it"
+      ],
+      "default": "Once this PR merges and deploys, perform one real rerun on a live failed post-merge check (through the deployed view, with the App's own credentials) and record it against this node before it closes",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T859 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
