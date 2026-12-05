@@ -2830,3 +2830,4 @@
 {"ts":"2026-12-05T22:59:51Z","event":"merge-watch-passed","repository":"majodali/project-orchestrator-service","sha":"db37438a395aa215316837f0ebd041255e2d8540"}
 {"ts":"2026-12-05T23:00:24Z","event":"state-written","task":"T885","node":"P2-N220","stage":null,"role":null,"model":null,"session":"session_015Vm2MsnnDHfmzMSqwtkpTU","ref":"027a7059e1cc306faa305c5bacb1495527559999","note":"task_open T885 on P2-N220, verify: Verify P2-N194, the preview reservation and the tool that takes it, against its criteria, with criterion 8 as D561 amended it."}
 {"ts":"2026-12-05T23:00:36Z","event":"fired","node":"P2-N242","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MsevBYdjwqfeJNFL9J"}
+{"ts":"2026-12-05T23:00:36Z","event":"fired-session","node":"P2-N242","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","sessionId":"cse_015Vm2MqihbShNdAFtb3Nc4R","sessionUrl":"https://claude.ai/code/cse_015Vm2MqihbShNdAFtb3Nc4R"}
