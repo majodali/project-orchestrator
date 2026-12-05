@@ -8839,7 +8839,10 @@
       "parent": "P2-N232",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T878: Verified at #169 head 3eb7066 from a read-only clone; all seven repository checks pass. Criteria 1-4, 6-10 and 13 met. Criterion 5 not met: the grants and denials match exactly, but no action in either operations role's document is cited to IAM's actions table, as the spec and plan criterion 4 require."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -28937,7 +28940,7 @@
       "id": "T878",
       "node": "P2-N242",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuZWovUmbrqDpLuYp9",
@@ -28946,13 +28949,39 @@
         "out": null
       },
       "opened": "2026-12-05T22:33:55Z",
-      "closed": null,
+      "closed": "2026-12-05T22:40:05Z",
       "base": "b169f59752b5a576bff8b23bcfd8fb3497d0f328",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N232, the deploy roles' policies in source control, against its criteria in docs/specs/p2-n223-iam-in-source-control.md and its outcome.",
+      "ref": "3eb70664aa219204845e7edc4f195cfa06d12485",
+      "pr": "majodali/project-orchestrator-service#169",
+      "summary": "Verified at #169 head 3eb7066 from a read-only clone; all seven repository checks pass. Criteria 1-4, 6-10 and 13 met. Criterion 5 not met: the grants and denials match exactly, but no action in either operations role's document is cited to IAM's actions table, as the spec and plan criterion 4 require.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5: no action in ops/iam/operations-role.policy.json or operations-read-role.policy.json is cited to IAM's actions table anywhere in #169; both deploy-role pages cite theirs."
+        },
+        {
+          "kind": "documentation",
+          "text": "scripts/ops-apply.sh's header says no rendered document reaches a log line, but plan prints each rendered target (account masked). That bullet and the print-the-diff bullet conflict."
+        },
+        {
+          "kind": "documentation",
+          "text": "O11 sections a-e each carry a Verify line; f, the two repository variables, carries none. AWS_OPS_ROLE_ARN is first exercised only by C1b's apply job."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/runbook.md's own O7 sections still read as a console paste; only the two deploy-role pages carry the derivation, not the thing pasted amendment."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 13 names the route check; the service's checks workflow has no such job, its seventh being Browser checks. All seven jobs passed on 3eb7066."
+        },
+        {
+          "kind": "process",
+          "text": "task_open for T878 answered Internal Server Error after committing the claim; the resend with the same idempotencyKey refused ('task T878 is open on it') instead of the first result."
+        }
+      ]
     },
     {
       "id": "T879",
