@@ -557,7 +557,10 @@
       "after": [
         "P6-N005"
       ],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T840: Specification written in two documents and pushed as PR #213; the plan's service child re-cut into A1 and A2. The close is refused: PR #213's state check is red, and so is clean main's — the renderer pinned at eae58e6 disagrees with the live service's. That is D546 and R21. Bump the pin to unblock."
+      },
       "start": "auto",
       "nextStep": "break down",
       "docs": {
@@ -677,15 +680,50 @@
       "parent": "P6-N028",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T815: Criteria 1-8 met at head b6b91dc: five commands run by hand pass (check 0 violations, 282 tests, lint, format, sync_agents in sync), every page claim checked against the service at d353ebc. The close precondition fails: PR #205 is dirty, package.json and package-lock.json conflicting with main's newer pin eae58e6. Rework merges origin/main, keeping eae58e6."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p6-n008-merge-rule-on-a-node.md",
         "spec": "docs/specs/p6-n008-merge-rule-on-a-node.md"
+      },
+      "done": null,
+      "note": null
+    },
+    {
+      "id": "P6-N040",
+      "kind": "work",
+      "title": "A verify close that finds its pull requests already merged",
+      "outcome": "A verify close whose pull requests are all merged already does the done move in that commit, as criterion 8 of the merge rule's specification says, so an owner-approves node is not held gated for a merge that has happened.",
+      "stage": "verifying",
+      "parent": "P6-N008",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-05 (D524, raised by the implementer of P6-N028 at T807 and answered as its default). This node's plan needs no file (D137, standing): docs/specs/p6-n008-merge-rule-on-a-node.md, criterion 8, is its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204).\n\nWhy. P6-N027 is done and its task summaries say all fourteen criteria of the specification were met. T807's session read the compiled model: closeOut's verify case and mergesAtClose consult only deferredCauses (the merge rule, parked decisions), never GitHub's merged state, so an owner-approves node always holds gated at that close even when every pull request is merged. Criterion 8 was claimed and not built.\n\nCriteria.\n1. Criterion 8 of the specification is built as written: at a verify close closed, when every pull request the node's tasks carry is already merged, the done move happens in that commit and no hold is written.\n2. The merged state is read from where the service already reads it at close, with no new grant; the pull request says how many GitHub requests the read adds.\n3. One pull request unmerged among several keeps today's behaviour. Tests cover all merged, one unmerged, and a node with no pull request.\n4. docs/process/merging.md in majodali/project-orchestrator describes the narrower behaviour today; the pull request names the sentence that must change there, and that change is an ask at close, not made from this repository.\n5. P6-N027's record is not rewritten: this node's own record says what was claimed and what was built.\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+    },
+    {
+      "id": "P6-N041",
+      "kind": "check",
+      "title": "Verification of A verify close that finds its pull requests already merged",
+      "outcome": "P6-N040 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N040",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
       },
       "done": null,
       "note": null
@@ -884,7 +922,7 @@
         "spec": "docs/specs/p6-n011-what-a-run-measures.md"
       },
       "done": null,
-      "note": "Slot C7 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of what is measured, 1 to 4 (\"3 all agreed. For 3a we can also add a manual estimate for user attention in minutes.\").\n\nFour measures: the owner's attention in three figures for each run — the owner's actions counted by kind (decisions, approvals, merges), the time the view was in focus, and the owner's own estimate in minutes entered by hand, the first two labelled as estimates; pull requests opened, merged, held and reverted, review rounds and rework from the state and the journal, with findings by kind carried on a verify close from a set the project fixes; usage for each pull request and each role summed from the tokens and model the cost hook records for each task (P4-N010), sessions that open no task counted by number only; and a model for each role in no file of the repository, set on the owner's scheduled tasks and recorded on the cost line, this project's role pages under .claude/agents/ naming models while Allegro's copies omit them. Waits for P6-N010, which defines the run the report closes. Changes docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559."
+      "note": "Slot C7 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of what is measured, 1 to 4 (\"3 all agreed. For 3a we can also add a manual estimate for user attention in minutes.\").\n\nFour measures: the owner's attention in three figures for each run — the owner's actions counted by kind (decisions, approvals, merges), the time the view was in focus, and the owner's own estimate in minutes entered by hand, the first two labelled as estimates; pull requests opened, merged, held and reverted, review rounds and rework from the state and the journal, with findings by kind carried on a verify close from a set the project fixes; usage for each pull request and each role summed from the tokens and model the cost hook records for each task (P4-N010), sessions that open no task counted by number only; and a model for each role in no file of the repository, set on the owner's scheduled tasks and recorded on the cost line, this project's role pages under .claude/agents/ naming models while Allegro's copies omit them. Waits for P6-N010, which defines the run the report closes. Changes docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559.\n\nRecorded 2026-12-05 at the owner's instruction (D526, raised by the reviewer at T813). No run has ever existed in this project's state: no node carries a budget and the journal has no run-started line. Criterion 2 is therefore read against a run of the service's fixture project, and this project's dispatch is left untouched: no budget is set on a node here to make a run exist. The verification records the fixture run it read."
     },
     {
       "id": "P6-N030",
@@ -973,7 +1011,10 @@
       "parent": "P6-N011",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T843: Criteria 1, 3 and 4 met at main 712d600 and service 1f124a2: check clean, 1410 tests pass, both asks carried. Criterion 2 not met: the fixture project majodali/orchestrator-preview (D526) carries no run — no node has a budget and no run-started line exists in any commit — and only the preview deployment serves it."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -5250,7 +5291,7 @@
       "kind": "work",
       "title": "The divergence exercise in the risk register",
       "outcome": "R10's entry records the hand-made commit on the fixture repository, how the service detected and reported it, and the date, as the 2026-09-07 exercise is recorded there.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N137",
       "repository": null,
       "after": [
@@ -5267,11 +5308,33 @@
       "note": "The record half of criterion 16 of docs/plans/p2-n025-service-state-store.md: the divergence exercise written into R10's entry in docs/open-risks.md, as the 2026-09-07 exercise is recorded there.\n\nWhat a reviewer checks:\n1. R10's entry names the hand-made commit on majodali/orchestrator-preview, what the service did with it, how the divergence was reported, and the date.\n2. It reads as the record of something done, with its evidence, not as a plan to do it.\n\nIt is its own node because R10 lives in this repository while the exercise is the service's, and a node is claimed from one repository. Not P2-N138's work: that child rewrites R10's mitigation under criterion 19, and it waits on all of P2-N137, so it rebases on this entry rather than racing it.\n\nAfter the exercise itself."
     },
     {
+      "id": "P2-N225",
+      "kind": "check",
+      "title": "Verification of The divergence exercise in the risk register",
+      "outcome": "P2-N197 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N197",
+      "repository": null,
+      "after": [],
+      "hold": {
+        "kind": "blocked",
+        "reason": "T837: Both node criteria are met and evidenced against primary sources. Verification fails on the pull request's own check: Tests, state check is red at #211 head 45d5f4d. The cause is R21's stale service pin, reproduced on main at ac1214b with no part of #211, so #211 cannot be merged. Rework: make #211 green, D546's own default bump."
+      },
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n025-service-state-store.md",
+        "spec": "docs/specs/p2-n025-held-state.md"
+      },
+      "done": null,
+      "note": null
+    },
+    {
       "id": "P2-N219",
       "kind": "work",
       "title": "The view's own writes recorded in the held state",
       "outcome": "Under the mirror setting a write made through the view's own routes takes a held-state version like any other write, so the version sequence omits nothing before the cutover.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -5284,7 +5347,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": "Added at the owner's instruction, 2026-12-05 (D522, raised by the implementer of P2-N190 at T806 and answered as its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification, read with docs/specs/p2-n025-held-state.md, \"C4 — the held state\". One pull request in majodali/project-orchestrator-service. It starts by itself (D204). P2-N195, the cutover, waits on it.\n\nWhy. A write made through the view's own routes takes no held-state version, because test/viewSource.test.ts's V6/V17 guard forbids the view's module graph from reaching the DynamoDB and SQS clients. Under HELD_STATE=mirror nothing is harmed, but the held state's version sequence omits those writes, and the cutover would then answer from a store missing every action the owner took in the view.\n\nCriteria.\n1. Under HELD_STATE=mirror, an action from the view (approve a start, lift a hold, accept a review, close a decision) writes the held state and takes its version by the same path a tool write does, in the same order relative to the git write.\n2. The V6/V17 guard's purpose is kept: the pull request says what the guard protects, how the view's writes now reach the store without the view's read path gaining those clients, and names each expectation of the guard it had to change.\n3. With the setting off, the view's writes behave exactly as today; a test pins it.\n4. A test drives one view action and one tool write under the mirror setting and shows consecutive versions, both mirrored in order.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the browser checks pass on the pull request."
     },
     {
@@ -5292,14 +5355,89 @@
       "kind": "check",
       "title": "Verification of The view's own writes recorded in the held state",
       "outcome": "P2-N219 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N219",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "gated",
-        "reason": "held for: parked decision(s) D534 open on P2-N219"
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
       },
+      "done": "2026-12-05",
+      "note": null
+    },
+    {
+      "id": "P2-N222",
+      "kind": "work",
+      "title": "The deploy roles' statements for the held state",
+      "outcome": "Both deploy-role documents carry every statement the held state's queues, table and event source mapping need, proven by a production deploy and a preview deploy that pass, and a template change that needs a new one is caught before merge.",
+      "stage": "verifying",
+      "parent": "P2-N137",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-05 (\"Add a node to update the two IAM roles\"). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204). D529 allows the node: the fault failed main.\n\nWhat this node cannot do. The two deploy roles are not in template.yaml or any other file a deploy applies; the owner edits them by hand in AWS, from docs/deploy-role-permissions.md and docs/deploy-role-permissions-preview.md. No session holds a credential that can change them, and none is to be asked for. This node writes the documents and proves them; the owner applies each statement, which is an ask at close.\n\nWhy. P2-N190 (majodali/project-orchestrator-service#143, merged 2026-12-04T23:38Z) added HeldStateTable, HeldStateMirrorDeadLetterQueue, HeldStateMirrorQueue and HeldStateMirrorEventSourceMapping to template.yaml and named no role change. Every production deploy since has failed and rolled back (ad4689d, 74c911f, 16d3544): \"is not authorized to perform: sqs:createqueue on resource: arn:aws:sqs:us-west-2:<ACCOUNT_ID>:project-orchestrator-service-HeldStateMirrorDeadLetterQueue-...fifo\". The table and bucket steps were cancelled, not refused. The preview deploy of 2026-12-05T02:32Z failed at its Deploy step too, unread. The assistant gave the owner a first draft the same day: an SQS statement over project-orchestrator-service-* (CreateQueue, DeleteQueue, GetQueueAttributes, SetQueueAttributes, GetQueueUrl, TagQueue, UntagQueue, ListQueueTags), a Lambda event source mapping statement, and for the preview role a copy of DynamoDbLeaseTables, which that role lacks entirely. Only sqs:CreateQueue is proven missing. The same fault happened with PlanStateBucket on 2026-12-03 (P2-N188).\n\nCriteria.\n1. Both documents carry the statements for the four resources, each action derived from the resource's CloudFormation handler permissions and cited as the documents already cite theirs, with the naming caveat the documents already give for generated names. A statement the owner already applied from the assistant's draft is recorded as it stands, corrected if the derivation differs, the difference named.\n2. Shown, not asserted: after the owner applies them, a production deploy passes and a preview deploy passes, each recorded with its run. A further refusal is quoted and its action added; that loop is this node's, not a new decision each time.\n3. The cause is removed, not only this instance: a pull request that adds a resource type to template.yaml which neither document's policy covers fails a check, naming the resource type and both documents. The pull request says how the check knows what the documents cover, and what it cannot catch.\n4. Considered and reported, not necessarily built: the two roles' policies kept in a small template of their own that the owner deploys with one command from their own credentials, so a statement is reviewed in a pull request and applied without hand editing. That is a new setting only the owner holds, so it is the owner's decision, asked at close.\n5. No secret, token or account identifier is written to a file or a log; the documents keep <ACCOUNT_ID>.\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and sam validate --lint pass on the pull request.\n\nRecorded 2026-12-05 at the owner's instruction. Criterion 4 is carried by P2-N223, Operations on AWS from source control, with guardrails, which the owner asked for the same day. This node reports nothing under criterion 4 beyond pointing there, and asks no decision about it at close.\n\nRecorded 2026-12-05 at the owner's instruction (D535). The owner applied the three statements to both deploy roles as majodali/project-orchestrator-service#161 documents them, and had to correct the documents' text to do it. The documents are wrong where they differ from what follows, and the next task on this node corrects both files to match what is applied, in #161, before the node is verified:\n1. HeldStateMirrorEventSourceMappingManagement: the condition on lambda:FunctionArn uses the ArnLike operator, not StringLike. The owner's words: \"Use \\\"ArnLike\\\" operator rather than \\\"StringLike\\\" operator\".\n2. The actions apigateway:TagResource and apigateway:UntagResource do not exist; IAM refused them. They are removed from the statement that lists them, and the document's derivation for that statement is corrected to the actions API Gateway does define for tagging, cited as the documents cite theirs. The owner's words: \"The actions \\\"apigateway:TagResource\\\" and \\\"apigateway:UntagResource\\\" don't exist.\"\n3. IAM warned that arn:aws:s3:::aws-sam-cli-managed-default-*/* is already matched by arn:aws:s3:::aws-sam-cli-managed-default-*, so listing both is redundant. The owner left both as they are; the documents keep both and say why, or drop one and say the roles still carry both. No decision is asked on it.\nA document that IAM refuses as written is a defect of this node's criterion 1. Criterion 3's check, if it can, also catches an action name that no AWS service defines."
+    },
+    {
+      "id": "P2-N224",
+      "kind": "check",
+      "title": "Verification of The deploy roles' statements for the held state",
+      "outcome": "P2-N222 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N222",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
+    },
+    {
+      "id": "P2-N226",
+      "kind": "work",
+      "title": "The journal-only view actions in the held state",
+      "outcome": "Under the mirror setting a journal line committed through appendJournalLine takes a held-state version, so the held journal omits no owner action before the cutover.",
+      "stage": "verifying",
+      "parent": "P2-N137",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P2-N219"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-05 (D534, raised by the reviewer of P2-N219 at T828 and answered as its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification, read with docs/specs/p2-n025-held-state.md, \"C4 — the held state\". One pull request in majodali/project-orchestrator-service. It starts by itself (D204). It follows P2-N219, whose path for the view's writes it reuses; P2-N195, the cutover, waits on it.\n\nWhy. Three view routes (view focus, attention in minutes, a pull request marked reverted) commit through StateStore.appendJournalLine in src/model/store.ts, which takes a version marker but no held-state version. P2-N219 gave the view's state writes a version; these journal-only lines were outside its criteria, so the held journal still omits them.\n\nCriteria.\n1. Under HELD_STATE=mirror, every commit appendJournalLine makes takes a held-state version by the path P2-N219 built, in order with the state writes around it, and is mirrored like them.\n2. The pull request lists every caller of appendJournalLine, the three routes and any other, and says for each that it is covered.\n3. With the setting off, behaviour is exactly today's; a test pins it.\n4. A test drives one journal-only action between two state writes under the mirror setting and shows three consecutive versions mirrored in order.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the browser checks pass on the pull request."
+    },
+    {
+      "id": "P2-N227",
+      "kind": "check",
+      "title": "Verification of The journal-only view actions in the held state",
+      "outcome": "P2-N226 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N226",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -5321,7 +5459,8 @@
         "P2-N190",
         "P2-N192",
         "P2-N193",
-        "P2-N219"
+        "P2-N219",
+        "P2-N226"
       ],
       "hold": null,
       "start": "approve",
@@ -5331,45 +5470,7 @@
         "spec": "docs/specs/p2-n025-held-state.md"
       },
       "done": null,
-      "note": "The target form, and the only child here that changes what an answer is made of: criteria 9 and 17 of docs/plans/p2-n025-service-state-store.md, at the depth docs/specs/p2-n025-held-state.md, \"C4 — the held state\", gives them.\n\nWhat a reviewer checks:\n1. (criterion 9) A write tool answers with no GitHub round trip in the answer path: round trips per call counted before and after by the method of test/viewActionLatency.test.ts, against today's 16 for an action that fires a task, and recorded whichever way the number falls (RU-019).\n2. (criterion 17) The cutover leaves no window in which neither copy is trustworthy: the first deployment mirrors before answering, on is turned on once the mirror is proven, and turning the setting back restores today's path.\n3. Every read the answer path uses reads the held state, so a read straight after a write cannot miss it.\n4. That the mirror works is not argued here: it is the verified work of the three children before this one.\n\nIts start is the owner's. This is the moment the live service stops reading the record to answer, and D245 shows the owner places this change; one setting turned back undoes it, so nothing else under P2-N137 waits on a person. D204's test is met by the dependencies, not by a second approval: no new repository, grant or credential, and the spending is D243's.\n\nAfter the store and the mirror (criteria 10 to 14), the divergence report (15, 16) and the pending version's refusal (13), because R10's mitigation and the plan's rule 3 are what make on safe.\n\nRecorded 2026-12-05 at the owner's instruction (D522 and D523, raised by the implementer of P2-N190 at T806, each answered as its default).\n\nIt now also waits on P2-N219, the view's own writes recorded in the held state (D522): without it the store the cutover answers from would omit every action taken in the view.\n\n5. (D483, D523) Before on is turned on, the mirror's commit path is proven on the fixture project, not only by test: HELD_STATE=mirror is deployed where the fixture project is served, one write is made, and the commit the mirror worker made to the fixture's record is recorded with its version. The test half was met at majodali/project-orchestrator-service#143."
-    },
-    {
-      "id": "P2-N222",
-      "kind": "work",
-      "title": "The deploy roles' statements for the held state",
-      "outcome": "Both deploy-role documents carry every statement the held state's queues, table and event source mapping need, proven by a production deploy and a preview deploy that pass, and a template change that needs a new one is caught before merge.",
-      "stage": "verifying",
-      "parent": "P2-N137",
-      "repository": "majodali/project-orchestrator-service",
-      "after": [],
-      "hold": null,
-      "start": "auto",
-      "nextStep": "execute",
-      "docs": {
-        "plan": null,
-        "spec": null
-      },
-      "done": null,
-      "note": "Added at the owner's instruction, 2026-12-05 (\"Add a node to update the two IAM roles\"). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204). D529 allows the node: the fault failed main.\n\nWhat this node cannot do. The two deploy roles are not in template.yaml or any other file a deploy applies; the owner edits them by hand in AWS, from docs/deploy-role-permissions.md and docs/deploy-role-permissions-preview.md. No session holds a credential that can change them, and none is to be asked for. This node writes the documents and proves them; the owner applies each statement, which is an ask at close.\n\nWhy. P2-N190 (majodali/project-orchestrator-service#143, merged 2026-12-04T23:38Z) added HeldStateTable, HeldStateMirrorDeadLetterQueue, HeldStateMirrorQueue and HeldStateMirrorEventSourceMapping to template.yaml and named no role change. Every production deploy since has failed and rolled back (ad4689d, 74c911f, 16d3544): \"is not authorized to perform: sqs:createqueue on resource: arn:aws:sqs:us-west-2:<ACCOUNT_ID>:project-orchestrator-service-HeldStateMirrorDeadLetterQueue-...fifo\". The table and bucket steps were cancelled, not refused. The preview deploy of 2026-12-05T02:32Z failed at its Deploy step too, unread. The assistant gave the owner a first draft the same day: an SQS statement over project-orchestrator-service-* (CreateQueue, DeleteQueue, GetQueueAttributes, SetQueueAttributes, GetQueueUrl, TagQueue, UntagQueue, ListQueueTags), a Lambda event source mapping statement, and for the preview role a copy of DynamoDbLeaseTables, which that role lacks entirely. Only sqs:CreateQueue is proven missing. The same fault happened with PlanStateBucket on 2026-12-03 (P2-N188).\n\nCriteria.\n1. Both documents carry the statements for the four resources, each action derived from the resource's CloudFormation handler permissions and cited as the documents already cite theirs, with the naming caveat the documents already give for generated names. A statement the owner already applied from the assistant's draft is recorded as it stands, corrected if the derivation differs, the difference named.\n2. Shown, not asserted: after the owner applies them, a production deploy passes and a preview deploy passes, each recorded with its run. A further refusal is quoted and its action added; that loop is this node's, not a new decision each time.\n3. The cause is removed, not only this instance: a pull request that adds a resource type to template.yaml which neither document's policy covers fails a check, naming the resource type and both documents. The pull request says how the check knows what the documents cover, and what it cannot catch.\n4. Considered and reported, not necessarily built: the two roles' policies kept in a small template of their own that the owner deploys with one command from their own credentials, so a statement is reviewed in a pull request and applied without hand editing. That is a new setting only the owner holds, so it is the owner's decision, asked at close.\n5. No secret, token or account identifier is written to a file or a log; the documents keep <ACCOUNT_ID>.\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and sam validate --lint pass on the pull request.\n\nRecorded 2026-12-05 at the owner's instruction. Criterion 4 is carried by P2-N223, Operations on AWS from source control, with guardrails, which the owner asked for the same day. This node reports nothing under criterion 4 beyond pointing there, and asks no decision about it at close."
-    },
-    {
-      "id": "P2-N224",
-      "kind": "check",
-      "title": "Verification of The deploy roles' statements for the held state",
-      "outcome": "P2-N222 is verified against its outcome.",
-      "stage": "specified",
-      "parent": "P2-N222",
-      "repository": "majodali/project-orchestrator-service",
-      "after": [],
-      "hold": null,
-      "start": "auto",
-      "nextStep": "execute",
-      "docs": {
-        "plan": null,
-        "spec": null
-      },
-      "done": null,
-      "note": null
+      "note": "The target form, and the only child here that changes what an answer is made of: criteria 9 and 17 of docs/plans/p2-n025-service-state-store.md, at the depth docs/specs/p2-n025-held-state.md, \"C4 — the held state\", gives them.\n\nWhat a reviewer checks:\n1. (criterion 9) A write tool answers with no GitHub round trip in the answer path: round trips per call counted before and after by the method of test/viewActionLatency.test.ts, against today's 16 for an action that fires a task, and recorded whichever way the number falls (RU-019).\n2. (criterion 17) The cutover leaves no window in which neither copy is trustworthy: the first deployment mirrors before answering, on is turned on once the mirror is proven, and turning the setting back restores today's path.\n3. Every read the answer path uses reads the held state, so a read straight after a write cannot miss it.\n4. That the mirror works is not argued here: it is the verified work of the three children before this one.\n\nIts start is the owner's. This is the moment the live service stops reading the record to answer, and D245 shows the owner places this change; one setting turned back undoes it, so nothing else under P2-N137 waits on a person. D204's test is met by the dependencies, not by a second approval: no new repository, grant or credential, and the spending is D243's.\n\nAfter the store and the mirror (criteria 10 to 14), the divergence report (15, 16) and the pending version's refusal (13), because R10's mitigation and the plan's rule 3 are what make on safe.\n\nRecorded 2026-12-05 at the owner's instruction (D522 and D523, raised by the implementer of P2-N190 at T806, each answered as its default).\n\nIt now also waits on P2-N219, the view's own writes recorded in the held state (D522): without it the store the cutover answers from would omit every action taken in the view.\n\n5. (D483, D523) Before on is turned on, the mirror's commit path is proven on the fixture project, not only by test: HELD_STATE=mirror is deployed where the fixture project is served, one write is made, and the commit the mirror worker made to the fixture's record is recorded with its version. The test half was met at majodali/project-orchestrator-service#143.\n\nRecorded 2026-12-05 at the owner's instruction (D534). It also waits on P2-N226, the journal-only view actions in the held state."
     },
     {
       "id": "P2-N138",
@@ -27078,20 +27179,421 @@
       "id": "T836",
       "node": "P2-N197",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
-      "model": null,
+      "model": "claude-sonnet-5",
       "session": "session_015Vm2MqfaKTreezGHSWopi9",
+      "tokens": {
+        "in": 116,
+        "out": 36277,
+        "cacheRead": 8032230,
+        "cacheWrite": 148398
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-05T07:37:02Z",
+      "closed": "2026-12-05T07:47:42Z",
+      "base": "b60a45562ea7955ec88b9abdb1a42752fbae8122",
+      "ref": "45d5f4de8e88358020f7fc70c82d6efc3c6ec5c0",
+      "pr": "majodali/project-orchestrator#211",
+      "summary": "R10's entry in docs/open-risks.md now records the 2026-12-05 divergence exercise: the real hand-made commit 32ffa8d on majodali/orchestrator-preview, how the mirror's check detected and reported it, and the date, per criterion 16. Added R21 for an unrelated pre-existing CI failure found while closing (stale service pin).",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "R10's new paragraph, the 2026-12-05 divergence exercise",
+          "path": "docs/open-risks.md"
+        }
+      ]
+    },
+    {
+      "id": "T837",
+      "node": "P2-N225",
+      "step": "verify",
+      "status": "blocked",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtB2fsEsT7eE68u2Ps",
+      "tokens": {
+        "in": 54,
+        "out": 24028,
+        "cacheRead": 2487293,
+        "cacheWrite": 97946
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-05T07:48:42Z",
+      "closed": "2026-12-05T07:54:27Z",
+      "base": "e7893554a6c3b267cd4dd1de024dd9f9c39e425d",
+      "ref": null,
+      "pr": null,
+      "summary": "Both node criteria are met and evidenced against primary sources. Verification fails on the pull request's own check: Tests, state check is red at #211 head 45d5f4d. The cause is R21's stale service pin, reproduced on main at ac1214b with no part of #211, so #211 cannot be merged. Rework: make #211 green, D546's own default bump.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "#211's only check, 'Tests, state check', is red at head 45d5f4d: the State check step failed and Lint and format was skipped. No commit on #211 postdates T836's close at 07:47Z."
+        },
+        {
+          "kind": "process",
+          "text": "The same two invariant 9 violations (docs/plan.md, docs/backlog.md) reproduce with npm run check on main at ac1214b, which carries no part of #211, so R21's stale pin is the cause, not this change."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 1 checks out against primary sources: 32ffa8d on orchestrator-preview, parent ca2e13e, 2026-12-05 03:38 UTC, one file orchestration/state.json modified; D150 names that fixture repository."
+        },
+        {
+          "kind": "documentation",
+          "text": "The reported shape matches test/mirror.test.ts at service main 1f124a2: unexpected = kind unmirrored-head with version, commit, paths; repo.commits empty and mirroredVersion 1, so nothing adopted."
+        },
+        {
+          "kind": "process",
+          "text": "R21's SHAs check out: package.json pins eae58e6; service main is 1f124a2, the merge of PR #158 at 2026-12-05 04:08:51 UTC. Its precedent T794 (P6-N037) and T797 (P6-N028) exist as described."
+        },
+        {
+          "kind": "process",
+          "text": "CI skipped Lint and format after the failure; prettier over #211's docs/open-risks.md returns it byte-identical, so format would pass. One file changed, no service-owned file, no test touched."
+        },
+        {
+          "kind": "documentation",
+          "text": "R21 rides in the same pull request as the R10 record; D529 puts a process fault in docs/open-risks.md with no node, so that is inside scope, and R10's mitigation and Status/Class lines are untouched."
+        }
+      ]
+    },
+    {
+      "id": "T838",
+      "node": "P2-N223",
+      "step": "specify",
+      "status": "blocked",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrvZk6dF4Jx7LXS9AR",
       "tokens": {
         "in": null,
         "out": null
       },
-      "opened": "2026-12-05T07:37:02Z",
-      "closed": null,
-      "base": "b60a45562ea7955ec88b9abdb1a42752fbae8122",
+      "opened": "2026-12-05T09:26:56Z",
+      "closed": "2026-12-05T09:45:43Z",
+      "base": "556866b71fff10033e0926c2dfd0189322295ba3",
+      "ref": null,
+      "pr": "majodali/project-orchestrator#215",
+      "summary": "Specification delivered in majodali/project-orchestrator#215: two documents, the names, two findings, the children re-cut from five to six, twenty criteria carrying the plan's seventeen. Blocked at the close: #215 cannot be merged because every pull request's Checks fail on the pinned plan-state's renderings of docs/plan.md and docs/backlog.md (R21, D530, D546).",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The node's specification",
+          "path": "docs/specs/p2-n223-aws-operations.md"
+        },
+        {
+          "title": "The IAM documents in source control",
+          "path": "docs/specs/p2-n223-iam-in-source-control.md"
+        }
+      ]
+    },
+    {
+      "id": "T839",
+      "node": "P2-N218",
+      "step": "specify",
+      "status": "needs-judgment",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MszkYhYzD2AqnN517t",
+      "tokens": {
+        "in": 68,
+        "out": 37662,
+        "cacheRead": 3624998,
+        "cacheWrite": 112200
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-05T09:27:27Z",
+      "closed": "2026-12-05T09:37:32Z",
+      "base": "5539e2753f6bb0d2383e6486b42191a19921ce1f",
+      "ref": "459f883",
+      "pr": "majodali/project-orchestrator#212",
+      "summary": "Specification complete on #212: D530's B1 as criterion 4, child B unblocked, criterion 10 amended (a stale install fails the check, 2 violations over clean main), criteria 15-17 added, next is break down. The close cannot merge it: State check fails on pin drift (eae58e6 behind 1f124a2), as on main. Asked.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Specification: the three copies kept current",
+          "path": "docs/plans/p2-n218-copies-current-spec.md"
+        }
+      ]
+    },
+    {
+      "id": "T840",
+      "node": "P6-N006",
+      "step": "specify",
+      "status": "blocked",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuzoafrnFCgx3e1tv5",
+      "tokens": {
+        "in": 94,
+        "out": 46896,
+        "cacheRead": 5574171,
+        "cacheWrite": 128274
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-05T09:29:00Z",
+      "closed": "2026-12-05T09:40:47Z",
+      "base": "4e46ecfbeb45d5dd9cac8556b34ebd240a377aed",
+      "ref": "17f6b07",
+      "pr": "majodali/project-orchestrator#213",
+      "summary": "Specification written in two documents and pushed as PR #213; the plan's service child re-cut into A1 and A2. The close is refused: PR #213's state check is red, and so is clean main's — the renderer pinned at eae58e6 disagrees with the live service's. That is D546 and R21. Bump the pin to unblock.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Specification of P6-N006, the node document",
+          "path": "docs/specs/p6-n006-acceptance-check-on-a-node.md"
+        },
+        {
+          "title": "The acceptance check in the service, children A1 and A2",
+          "path": "docs/specs/p6-n006-acceptance-check-in-the-service.md"
+        }
+      ]
+    },
+    {
+      "id": "T841",
+      "node": "P6-N028",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqFJ5ARct1CqnhKYZA",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T09:32:02Z",
+      "closed": "2026-12-05T09:53:57Z",
+      "base": "b67f6418bb87da1e13b02586e288d8f41e6cd06d",
+      "ref": "69a14760a6be8ac04396606c22c3a9625b94caac",
+      "pr": "majodali/project-orchestrator#205",
+      "summary": "Resolved PR #205's conflict: kept main's newer project-orchestrator-service pin (eae58e6) over package.json/package-lock.json. Merging main also exposed invariant 9 (docs/plan.md, docs/backlog.md stale) at eae58e6; bumped the pin further to the service's current main (1f124a2), the same fix T797 applied before, which clears it. check/test/lint/format/typecheck/sync_agents all pass; PR #205 is clean and green.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T842",
+      "node": "P6-N040",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "session": "session_015Vm2MuWNYc9urgMNEhMVw6",
+      "tokens": {
+        "in": 206,
+        "out": 44779,
+        "cacheRead": 15336187,
+        "cacheWrite": 165755
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-05T09:32:36Z",
+      "closed": "2026-12-05T09:46:09Z",
+      "base": "e3fe1afcbb6b89a17e7b0edc8a6d789f9159983d",
+      "ref": "acc73be24fe247d823ce941b3ce98800ecbc6bd1",
+      "pr": "majodali/project-orchestrator-service#162",
+      "summary": "Built criterion 8: task_close reads, for a verify close on an owner-approves node with no open parked decision, whether every pull request already answers merged on GitHub; closeOut then does the done move in that commit instead of holding gated. Tests cover all merged, one unmerged among several, no pull request, and a parked decision still deferring despite a merge.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T843",
+      "node": "P6-N039",
+      "step": "verify",
+      "status": "blocked",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mt6mSuy1LM6LEy9eJ5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T09:33:40Z",
+      "closed": "2026-12-05T09:44:02Z",
+      "base": "05af6ff201735fd85a37aa88aed7fb47d4efeec7",
       "ref": null,
       "pr": null,
-      "summary": "Write the divergence exercise (hand-made commit 32ffa8d on majodali/orchestrator-preview, detected and reported) into R10's entry in docs/open-risks.md, as the 2026-09-07 exercise is recorded there.",
+      "summary": "Criteria 1, 3 and 4 met at main 712d600 and service 1f124a2: check clean, 1410 tests pass, both asks carried. Criterion 2 not met: the fixture project majodali/orchestrator-preview (D526) carries no run — no node has a budget and no run-started line exists in any commit — and only the preview deployment serves it.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 2: the fixture project majodali/orchestrator-preview carries no run — 5 nodes, none with a budget, and no run-started event in any commit of its journal; run_read answers no run here too."
+        },
+        {
+          "kind": "process",
+          "text": "Only the preview deployment serves the fixture project (PREVIEW_MCP_PROJECTS, runbook l.2022), under its own bearer; both repositories' .mcp.json name production, so no session can run_read it."
+        },
+        {
+          "kind": "process",
+          "text": "The preview-reset workflow wipes the fixture project (12 resets, last 2026-12-04T23:56:12Z), so a fixture run is readable only at the commit it existed at."
+        },
+        {
+          "kind": "process",
+          "text": "D526 could instead be read as run_read over the service's ten-task fixture run (test/runReadMeasures.test.ts), which would meet criterion 2; its options name a project's state, so I read the project."
+        },
+        {
+          "kind": "documentation",
+          "text": "P6-N011's plan (l.261) and spec (l.26, l.272) still say D453 is open; the state records it chosen 2026-12-03 with its default. No criterion changes."
+        },
+        {
+          "kind": "test-gap",
+          "text": "runReadMeasures' ten-task fixture sums implementer over three models but asserts only modelsPerRole's keys and the answer's 4458 bytes, not the per-role models map (criterion 3's fifth item)."
+        },
+        {
+          "kind": "process",
+          "text": "A curl probe of production's endpoint at the fixture project's path was refused by this session's permission classifier; the no-run fact was read from the fixture repository's git instead."
+        }
+      ]
+    },
+    {
+      "id": "T844",
+      "node": "P2-N226",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqPvEVwuXYjSpM74kt",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T09:34:15Z",
+      "closed": "2026-12-05T09:54:08Z",
+      "base": "2d014b2f909b910cd59065d1ff1426987a15c652",
+      "ref": "819858ea939c63d5a60025a68a0825dc0794e690",
+      "pr": "majodali/project-orchestrator-service#163",
+      "summary": "Gave appendJournalLine's three view-only commits, and every other caller, a held-state version under HELD_STATE=mirror, in order with the state writes around it; off behaviour pinned, consecutive-version mirroring tested.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T845",
+      "node": "P6-N037",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrZbvcf6SvPF3EeMqs",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T19:47:49Z",
+      "closed": null,
+      "base": "148610a1ddfafee8ebdd3b3b23d58552fe903387",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P6-N028, The merge rule in the process pages, against its criteria at PR #205's head: the rework after T815 found the pull request dirty against main's newer service pin.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T846",
+      "node": "P2-N197",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsQyo8Gewcy8mWCjQy",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T19:49:26Z",
+      "closed": null,
+      "base": "0749f6bebaa503ee484b14088234ed0266be6319",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of T837: make PR #211 green after R21's stale service pin (fixed on main via #214).",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T847",
+      "node": "P6-N011",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtXE7BFtEB4ZDZBPU9",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T19:49:47Z",
+      "closed": null,
+      "base": "0f3748d2706b0acb9cca6376a0fa598f5f079804",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework P6-N011: make criterion 2 verifiable by getting a real run with a budget to exist in the fixture project majodali/orchestrator-preview, then re-close.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T848",
+      "node": "P2-N227",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtX6vCwkGhnFcCMDks",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T19:49:55Z",
+      "closed": null,
+      "base": "2bb8fe788e21294193ad5b1fd0f610d4b26e426b",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N226 (the journal-only view actions in the held state) against its criteria and outcome, at its pull requests' heads, and close with the verdict.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T849",
+      "node": "P6-N041",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtbDyRRgWHs48vfAL6",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T19:50:09Z",
+      "closed": null,
+      "base": "402ab1b21234d80d5598a6d78eee06564365fd80",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P6-N040 (a verify close that finds its pull requests already merged) against its criteria and outcome, at its pull request's head in majodali/project-orchestrator-service.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T850",
+      "node": "P2-N224",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtLs2PitH3NVXGwSJa",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T19:50:43Z",
+      "closed": null,
+      "base": "814fec029e45ac08a2bb3df17329d5bc7232f8bb",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N222 against its six criteria, re-judging criterion 2 (a production deploy and a preview deploy that pass, each recorded with its run) now that D535 and D537 are answered.",
       "notes": null,
       "taken": "service"
     }
@@ -35228,9 +35730,11 @@
       "question": "P6-N027 (child A) is marked done and its task summaries claim all 14 spec criteria were met, including criterion 8 (\"a verify close closed whose pull requests are all merged already does the done move in that commit\"). Reading the pinned project-orchestrator-service commit's compiled model (closeOut's verify case and mergesAtClose) shows criterion 8 was never actually built: both only consult deferredCauses (the merge rule, parked decisions), never GitHub's merged state, so an owner-approves node always holds gated at that close regardless of already-merged pull requests. Should a node be added to build criterion 8 in the service, or should P6-N027's record be corrected to drop the claim?",
       "options": [],
       "default": "Add a follow-up node on P6-N027's line (majodali/project-orchestrator-service) to build criterion 8 as specified; docs/process/merging.md already describes the current, narrower behavior correctly after this fix.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T807 at close.",
+      "chosen": "Add a follow-up node on P6-N027's line (majodali/project-orchestrator-service) to build criterion 8 as specified; docs/process/merging.md already describes the current, narrower behavior correctly after this fix.",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer. The node is added the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
       "standing": false,
       "source": null
     },
@@ -35262,9 +35766,11 @@
         "Strike criterion 2 as covered by child A's criterion 1 and its tests, and close P6-N011 on criteria 1, 3 and 4"
       ],
       "default": "Set a budget on a node of this project, so a run starts at the next fire; P6-N039's verify is offered again and reads that run's figures",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T813 at close.",
+      "chosen": "Amend criterion 2 to be read against a run of the service's fixture project, leaving this project's dispatch untouched",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer. The owner took the assistant's recommendation over the default: setting a budget on a node here would start a real run and change how this project's work is dispatched. Recorded the same day in P6-N011's note.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
       "standing": false,
       "source": null
     },
@@ -35296,9 +35802,11 @@
         "docs/process/task-loop.md, and this child cuts 9 lines of it so its additions are line-neutral, the 300 read as the bound to approach rather than to reach"
       ],
       "default": "The new page, docs/process/merging.md; amend the plan's wording to say so, and this verification's reading of criterion 3 as met stands.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T815 at close.",
+      "chosen": "The new page, docs/process/merging.md; amend the plan's wording to say so, and this verification's reading of criterion 3 as met stands.",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
       "standing": false,
       "source": null
     },
@@ -35332,9 +35840,11 @@
         "B1 and B2 together"
       ],
       "default": "B1: /health carries the build commit, Checks installs that commit and checks with it, falling back to the pin and saying so",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T825 at close.",
+      "chosen": "B1: /health carries the build commit, Checks installs that commit and checks with it, falling back to the pin and saying so",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
       "standing": false,
       "source": null
     },
@@ -35348,9 +35858,11 @@
         "strike both, the pages describing the rule and the record without naming them"
       ],
       "default": "ratify both, with the plan's wording and a vocabulary row each",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T820 at close.",
+      "chosen": "ratify both, with the plan's wording and a vocabulary row each",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
       "standing": false,
       "source": null
     },
@@ -35400,9 +35912,11 @@
         "Leave it: journal-only lines need no held-state version, and the record keeps them"
       ],
       "default": "A new node under P2-N137, before P2-N195, gives appendJournalLine's commits a held-state version",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T828 at close.",
+      "chosen": "A new node under P2-N137, before P2-N195, gives appendJournalLine's commits a held-state version",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer. The node is added the same day and P2-N195 waits on it.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
       "standing": false,
       "source": null,
       "parked": true
@@ -35416,9 +35930,11 @@
         "Apply them at a different scope than documented"
       ],
       "default": "Apply as this PR documents them, then re-run a production and a preview deploy",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T829 at close.",
+      "chosen": "Apply as this PR documents them, then re-run a production and a preview deploy",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer. The owner applied them to both roles with the corrections recorded in P2-N222's note the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Policies and PREVIEW_DEPLOYS both updated",
       "standing": false,
       "source": null
     },
@@ -35448,9 +35964,11 @@
         "Amend criterion 2 so the two documents plus the coverage check meet it, and carry the deploy proof under a separate node"
       ],
       "default": "Wait: answer D535, apply the statements, then re-offer verify so criterion 2 is judged on the two runs",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T834 at close.",
+      "chosen": "Wait: answer D535, apply the three statements to both roles, let a production and a preview deploy run, and P2-N224 judges criterion 2 on those two runs",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer. The statements are applied (D535, closed the same day), so the verification is offered again and judges criterion 2 on a production and a preview run.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
       "standing": false,
       "source": null
     },
@@ -35460,9 +35978,11 @@
       "question": "Criterion 8 needs PREVIEW_DEPLOYS's repository variable to carry a reading pair (token secret, project path) for majodali/project-orchestrator-service, so preview_read can run against this pull request's own preview deployment; today's item is the 3-field form (docs/runbook.md, O-prev-6), with no reading configured. The token secret O-prev-3 already provisioned, project-orchestrator-service-preview/mcp-auth-token, and the project it serves, majodali/orchestrator-preview (D150), already exist. Add `|project-orchestrator-service-preview/mcp-auth-token|majodali/orchestrator-preview` to that item?",
       "options": [],
       "default": "Yes: the owner appends that pair to the existing PREVIEW_DEPLOYS item for majodali/project-orchestrator-service; criterion 8 is then exercised live at the next verify.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T832 at close.",
+      "chosen": "Yes: the owner appends that pair to the existing PREVIEW_DEPLOYS item for majodali/project-orchestrator-service; criterion 8 is then exercised live at the next verify.",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer. The owner set the variable to the five-field item the assistant checked against src/previewDeploys.ts. It takes effect at the next production deploy.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Policies and PREVIEW_DEPLOYS both updated",
       "standing": false,
       "source": null
     },
@@ -35529,9 +36049,11 @@
         "B: import both roles into a project-orchestrator-service-roles CloudFormation stack and apply change sets, buying drift detection and a real change set as the plan"
       ],
       "default": "A",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T833 at close.",
+      "chosen": "A",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
       "standing": false,
       "source": null
     },
@@ -35544,9 +36066,11 @@
         "B: the merge alone, the apply unattended: one tap less, no look at the diff"
       ],
       "default": "A",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T833 at close.",
+      "chosen": "A",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
       "standing": false,
       "source": null
     },
@@ -35559,9 +36083,11 @@
         "B: grant the function read-only CloudFormation describe rights so an operation answers from the service directly"
       ],
       "default": "A",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T833 at close.",
+      "chosen": "A",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
       "standing": false,
       "source": null
     },
@@ -35574,9 +36100,93 @@
         "Ratify some and strike the rest, naming which"
       ],
       "default": "Ratify all three",
+      "chosen": "Ratify all three",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D546",
+      "node": "P2-N197",
+      "question": "R21 (new, docs/open-risks.md): this and every other pull request's npm run check fails because package.json pins project-orchestrator-service at eae58e6 (PR #154), behind the service's own main at 1f124a2 (PR #158). Bump the pin now in its own dedicated task, as T797 did for the same fault on P6-N028?",
+      "options": [
+        "Bump the pin now in a dedicated task",
+        "Leave it for whichever task next needs green CI",
+        "Something else"
+      ],
+      "default": "Bump package.json's and package-lock.json's project-orchestrator-service pin to the service's current main in a dedicated task, the same fix T797 applied.",
+      "chosen": "The pin is moved: the attached assistant opened majodali/project-orchestrator#214, which moves it to 1f124a2, and the owner merged it on 2026-12-05; no dedicated task was needed",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 48 of 100. A repeat of the same fault the owner answered on 2026-12-04 by merging majodali/project-orchestrator#206. The Checks on main pass again at 8631052. P2-N218 removes the cause (D530). It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D547",
+      "node": null,
+      "question": "The D423 trial reached forty-seven of its fifty closures on 2026-12-05 with none reversed. Does it continue, and to what limit?",
+      "options": [
+        "Continue, and stop to ask again after one hundred closures in all or the first one the owner reverses",
+        "Continue with another twenty",
+        "End the trial: the attached assistant asks on every decision again"
+      ],
+      "default": "Continue with another twenty",
+      "chosen": "Continue, and stop to ask again after one hundred closures in all or the first one the owner reverses",
+      "decided": "2026-12-05",
+      "rationale": "The owner's words: \"1 to 8 all as recommended\", the sixth ask being whether the trial continues, with the assistant recommending one hundred. D423 stands as written with its limit read as one hundred closures in all, counted from the first; the forty-seven so far count toward it. This replaces D486's limit of fifty.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
+      "standing": true,
+      "source": null,
+      "replaces": null,
+      "replacedBy": null
+    },
+    {
+      "id": "D548",
+      "node": "P2-N218",
+      "question": "#212 (this node's specification) cannot merge: State check fails because the pin eae58e6 is behind the deployed service 1f124a2, as it does on main. Bump the pin in a dedicated task, or in #212 itself?",
+      "options": [
+        "Bump the pin in a dedicated task, as D546 already defaults to; this step is then re-offered and closes on #212 unchanged",
+        "Let #212 carry the bump: the re-offered step moves package.json and package-lock.json to 1f124a2 alongside the specification",
+        "Something else"
+      ],
+      "default": "Bump the pin to the deployed commit in a dedicated task, the answer D546 already defaults to, so one fix unblocks every pull request; this step is then re-offered and closes on #212 unchanged.",
       "chosen": null,
       "decided": null,
-      "rationale": "Asked by T833 at close.",
+      "rationale": "Asked by T839 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D549",
+      "node": "P2-N223",
+      "question": "How does majodali/project-orchestrator#215 reach main while every pull request's Checks fail on the pinned plan-state's renderings of docs/plan.md and docs/backlog.md (R21, D530, D546)?",
+      "options": [
+        "Move package.json's pin to the deployed service's commit, as D530 and D546 settle it; this step then closes again on the same pull request",
+        "Merge majodali/project-orchestrator#215 by hand, and the step closes after",
+        "Leave both until D530 and D546 are answered"
+      ],
+      "default": "Move package.json's pin to the deployed service's commit, as D530 and D546 settle it; this step then closes again on the same pull request",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T838 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D550",
+      "node": "P6-N040",
+      "question": "docs/process/merging.md (majodali/project-orchestrator), \"The three paths that finish the node\", bullet 2 (\"The hand merge, noticed\") currently reads: \"A hand merge before the verification closes still holds at that close: no seam there reads GitHub's merged state, so the node waits for this path or the accept, same as any other hand merge.\" This is now wrong: PR #162 (merged) makes a verify close read GitHub's merged state and finish the node at that close when every pull request is already merged and no parked decision is open. Should P6-N028 (or a new node) correct that sentence to describe the new behaviour?",
+      "options": [],
+      "default": "Yes: add a node (or reopen P6-N028 if still open) to correct the sentence in majodali/project-orchestrator, naming PR #162.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T842 at close.",
       "standing": false,
       "source": null
     }
@@ -35606,6 +36216,14 @@
         ".claude/"
       ],
       "note": "Derived from orchestrator-repo, narrowed to the process pages and role pages."
+    },
+    "p2-n223-process-pages": {
+      "derivesFrom": "orchestrator-repo",
+      "select": [
+        "docs/",
+        "package.json"
+      ],
+      "note": "For P2-N223's child C4, the new power's risk and vocabulary entries: this repository's documents and the service pin, nothing else (T838, docs/specs/p2-n223-aws-operations.md)."
     }
   },
   "highWater": {
@@ -35617,9 +36235,9 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-05, 03:20Z. Production deploys of the service still fail: the deploy role may not create the held state's queues. Nothing merged since 2026-12-04T23:38Z is live; the live service runs the last good commit. The owner applies the statements by hand when at a computer. P2-N223 is added at the owner's instruction: operations on AWS from source control, with guardrails, so this is a merge from a phone in future. P2-N222 documents and proves the statements meanwhile. Decisions waiting: D524, D526, D528, D530, D531, D534, and D525, D527, D533 (the failed deploys, answered once the roles are updated). D423 closures: 40 of 50 (D532 today).",
-    "at": "2026-12-05T03:52:57Z",
+    "text": "2026-12-05, 05:30Z. Production deploys work; the service runs a current commit. The design of operations on AWS from source control (P2-N223) is settled on the owner's answers: a script over IAM's API from files in the repository, two gates, the service's function never holding AWS power (D542 to D545). Added: P2-N226 (journal-only view actions in the held state, D534) and P6-N040 (a verify close that finds its pull requests merged, D524). D547, standing: the D423 trial continues to one hundred closures; 47 so far. Waiting on the owner at a computer: D535 (align the roles to the documented statements) and D538 (a repository variable). D537 waits on a preview deploy passing. One new decision, D546, is unread by the owner.",
+    "at": "2026-12-05T09:34:40Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "0f0b48f88fa4b7d62596656f022af0e668b94b51"
+    "sha": "f5ce471c5ad9e4ce0a69c2e8ea80f12624ff4107"
   }
 }
