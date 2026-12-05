@@ -27,6 +27,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- What a run measures (P6-N011) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 - The divergence exercise in the risk register (P2-N197) [verifying]
@@ -37,7 +38,6 @@ Gated nodes:
 
 - The merge rule in the process pages (P6-N028) [verifying] — T841
 - A verify close that finds its pull requests already merged (P6-N040) [majodali/project-orchestrator-service] [executing] — T842
-- Verification of What a run measures (P6-N039) [majodali/project-orchestrator-service] [specified] — T843
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The journal-only view actions in the held state (P2-N226) [majodali/project-orchestrator-service] [executing] — T844
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [planned] — T838
@@ -46,7 +46,6 @@ Gated nodes:
 
 - Adoption by Allegro (P6-N001) [broken-down]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down]
-- What a run measures (P6-N011) [majodali/project-orchestrator-service] [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
@@ -79,6 +78,7 @@ Gated nodes:
 
 - The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service] [planned] — T840: Specification written in two documents and pushed as PR #213; the plan's service child re-cut into A1 and A2. The close is refused: PR #213's state check is red, and so is clean main's — the renderer pinned at eae58e6 disagrees with the live service's. That is D546 and R21. Bump the pin to unblock.
 - Verification of The merge rule in the process pages (P6-N037) [specified] — T815: Criteria 1-8 met at head b6b91dc: five commands run by hand pass (check 0 violations, 282 tests, lint, format, sync_agents in sync), every page claim checked against the service at d353ebc. The close precondition fails: PR #205 is dirty, package.json and package-lock.json conflicting with main's newer pin eae58e6. Rework merges origin/main, keeping eae58e6.
+- Verification of What a run measures (P6-N039) [majodali/project-orchestrator-service] [specified] — T843: Criteria 1, 3 and 4 met at main 712d600 and service 1f124a2: check clean, 1410 tests pass, both asks carried. Criterion 2 not met: the fixture project majodali/orchestrator-preview (D526) carries no run — no node has a budget and no run-started line exists in any commit — and only the preview deployment serves it.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The divergence exercise in the risk register (P2-N225) [specified] — T837: Both node criteria are met and evidenced against primary sources. Verification fails on the pull request's own check: Tests, state check is red at #211 head 45d5f4d. The cause is R21's stale service pin, reproduced on main at ac1214b with no part of #211, so #211 cannot be merged. Rework: make #211 green, D546's own default bump.
 - Verification of The preview reservation and the tool that takes it (P2-N220) [majodali/project-orchestrator-service] [specified] — T831: Criterion 2's test matrix is incomplete: a closed holder is tested for blocked only, not each close status, and no test spreads preview lines over the two months read. Criterion 8 was not exercised: PREVIEW_DEPLOYS carries no token secret or project path for majodali/project-orchestrator-service, so preview_read refuses. Criteria 1, 3-7 met.
@@ -225,7 +225,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's process and role pages carry the four measures, the end report's shape, the three records and the setting, with the reviewer's page saying how a verify close carries its findings.
     after P6-N030 · [plan](plans/p6-n011-what-a-run-measures.md), [spec](specs/p6-n011-what-a-run-measures.md)
     Note: Child B of P6-N011, from its plan (docs/plans/p6-n011-what-a-run-measures.md, The children) and its specification (docs/specs/p6-n011-what-a-run-measures.md, Entered by the break down step). Criteria: the specification's Criteria of child B, five items, which supersede the plan's four; criterion 4, the limits the pages must state, is new. All work is in this repository: docs/process/runs.md gains What a run measures, the task loop links it from Cost capture, how we work names the measures in at most three sentences, the reviewer's page under .claude/agents/ says how a verify close carries its findings, and docs/vocabulary.md carries finding kind. Run node plugin/scripts/sync_agents.ts after editing the reviewer's page. Waits on P6-N030, which builds what these pages describe: write no sentence claiming a figure that node did not build. The line bounds hold (runs.md and the task loop at most 300, how we work at most 209, D420), every added line balanced by a cut the pull request names. D452 is answered, the six finding kinds; D453 (how a reverted pull request is counted) is open and parked on the parent, so take its default, the owner's mark in the view. Entered by the break down step, T647.
-  - check: **Verification of What a run measures** (P6-N039, specified) [majodali/project-orchestrator-service]
+  - check: **Verification of What a run measures** (P6-N039, specified, blocked: T843: Criteria 1, 3 and 4 met at main 712d600 and service 1f124a2: check clean, 1410 tests pass, both asks carried. Criterion 2 not met: the fixture project majodali/orchestrator-preview (D526) carries no run — no node has a budget and no run-started line exists in any commit — and only the preview deployment serves it.) [majodali/project-orchestrator-service]
     P6-N011 is verified against its outcome.
     [plan](plans/p6-n011-what-a-run-measures.md), [spec](specs/p6-n011-what-a-run-measures.md)
 - **Allegro's first budgeted run** (P6-N012, identified) [majodali/allegro-plan]

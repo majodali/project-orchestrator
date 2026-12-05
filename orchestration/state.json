@@ -995,7 +995,10 @@
       "parent": "P6-N011",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T843: Criteria 1, 3 and 4 met at main 712d600 and service 1f124a2: check clean, 1410 tests pass, both asks carried. Criterion 2 not met: the fixture project majodali/orchestrator-preview (D526) carries no run — no node has a budget and no run-started line exists in any commit — and only the preview deployment serves it."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -27352,7 +27355,7 @@
       "id": "T843",
       "node": "P6-N039",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mt6mSuy1LM6LEy9eJ5",
@@ -27361,13 +27364,43 @@
         "out": null
       },
       "opened": "2026-12-05T09:33:40Z",
-      "closed": null,
+      "closed": "2026-12-05T09:44:02Z",
       "base": "05af6ff201735fd85a37aa88aed7fb47d4efeec7",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N011 \"What a run measures\" against its six criteria, reading criterion 2 as D526 amended it: against a run of the service's fixture project.",
+      "summary": "Criteria 1, 3 and 4 met at main 712d600 and service 1f124a2: check clean, 1410 tests pass, both asks carried. Criterion 2 not met: the fixture project majodali/orchestrator-preview (D526) carries no run — no node has a budget and no run-started line exists in any commit — and only the preview deployment serves it.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 2: the fixture project majodali/orchestrator-preview carries no run — 5 nodes, none with a budget, and no run-started event in any commit of its journal; run_read answers no run here too."
+        },
+        {
+          "kind": "process",
+          "text": "Only the preview deployment serves the fixture project (PREVIEW_MCP_PROJECTS, runbook l.2022), under its own bearer; both repositories' .mcp.json name production, so no session can run_read it."
+        },
+        {
+          "kind": "process",
+          "text": "The preview-reset workflow wipes the fixture project (12 resets, last 2026-12-04T23:56:12Z), so a fixture run is readable only at the commit it existed at."
+        },
+        {
+          "kind": "process",
+          "text": "D526 could instead be read as run_read over the service's ten-task fixture run (test/runReadMeasures.test.ts), which would meet criterion 2; its options name a project's state, so I read the project."
+        },
+        {
+          "kind": "documentation",
+          "text": "P6-N011's plan (l.261) and spec (l.26, l.272) still say D453 is open; the state records it chosen 2026-12-03 with its default. No criterion changes."
+        },
+        {
+          "kind": "test-gap",
+          "text": "runReadMeasures' ten-task fixture sums implementer over three models but asserts only modelsPerRole's keys and the answer's 4458 bytes, not the per-role models map (criterion 3's fifth item)."
+        },
+        {
+          "kind": "process",
+          "text": "A curl probe of production's endpoint at the fixture project's path was refused by this session's permission classifier; the no-run fact was read from the fixture repository's git instead."
+        }
+      ]
     },
     {
       "id": "T844",
