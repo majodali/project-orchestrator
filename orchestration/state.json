@@ -35875,12 +35875,12 @@
         "End the trial: the attached assistant asks on every decision again"
       ],
       "default": "Continue with another twenty",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Opened by the attached assistant to record the owner's answer of 2026-12-05.",
-      "answeredBy": null,
-      "ownerWords": null,
-      "standing": false,
+      "chosen": "Continue, and stop to ask again after one hundred closures in all or the first one the owner reverses",
+      "decided": "2026-12-05",
+      "rationale": "The owner's words: \"1 to 8 all as recommended\", the sixth ask being whether the trial continues, with the assistant recommending one hundred. D423 stands as written with its limit read as one hundred closures in all, counted from the first; the forty-seven so far count toward it. This replaces D486's limit of fifty.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
+      "standing": true,
       "source": null,
       "replaces": null,
       "replacedBy": null
