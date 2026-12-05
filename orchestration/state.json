@@ -8899,10 +8899,7 @@
       "parent": "P2-N234",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T876: Criterion 2 not met: the operation reruns on the view's project, not the run's own repository. The form and route carry no repository, so a button on a merge-watch report for project-orchestrator-service (15 of 16 recorded) would 404. Criteria 1, 3 and 8 met. The real rerun remains outstanding under D558."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -29005,7 +29002,7 @@
       "id": "T880",
       "node": "P2-N234",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2MsdpTJveF6mQnAujXE",
@@ -29014,11 +29011,11 @@
         "out": null
       },
       "opened": "2026-12-05T22:36:11Z",
-      "closed": null,
+      "closed": "2026-12-05T22:51:08Z",
       "base": "c9fb1354c66e85974317a37f83df9dcee424cfe6",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: the rerun operation reruns on the view's own project, not the failed run's own repository, so a rerun button on another repository's merge-watch report would 404. Fix the route/form/dispatch to carry and use the run's own repository.",
+      "ref": "c2b098c8d99bc5efd7066deb636ef8c06297637e",
+      "pr": "majodali/project-orchestrator-service#168",
+      "summary": "Fixed criterion 2: the rerun-failed-run button and route now carry the run's own repository, not the viewing project's, so a cross-repository merge-watch report's button reruns on the right repo instead of 404ing. Added tests for the cross-repo case, the malformed-repository refusal and the same-project fallback. All PR checks green (build, test, lint, format, SAM validate --lint, browser checks).",
       "notes": null,
       "taken": "service"
     },
