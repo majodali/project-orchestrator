@@ -37075,9 +37075,11 @@
         "A node in majodali/project-orchestrator-service making a node_add and its idempotency record one commit, so an errored write is replayed or absent"
       ],
       "default": "Stay R21's recorded mitigation, no node (D529: it stopped no task and failed no main)",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T856 at close.",
+      "chosen": "Stay R21's recorded mitigation, no node (D529: it stopped no task and failed no main)",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 52 of 100. Its recommendation is the default, and it applies D529: the duplicate-node risk on a resent node_add stopped no task and failed no main, so it stays the recorded mitigation of its risk. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null,
       "parked": true
