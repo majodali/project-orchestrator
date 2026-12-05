@@ -35,11 +35,11 @@ Gated nodes:
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing]
+- The installed package checked against the pin (P2-N228) [verifying]
 - Rerunning a failed run from the view (P2-N234) [majodali/project-orchestrator-service] [executing]
 
 ## In flight
 
-- Verification of The installed package checked against the pin (P2-N238) [specified] — T866
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
 - The deploy roles' policies in source control (P2-N232) [majodali/project-orchestrator-service] [executing] — T869
 
@@ -60,7 +60,6 @@ Gated nodes:
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [verifying]
 - The plan always checked by the version that wrote it (P2-N218) [broken-down]
-- The installed package checked against the pin (P2-N228) [verifying]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - A stack's last failure in plain words (P2-N235) [majodali/project-orchestrator-service] [verifying]
 
@@ -87,6 +86,7 @@ Gated nodes:
 - Verification of The merge rule on a node (P6-N042) [majodali/project-orchestrator-service] [specified] — T865: Criterion 5 not met: docs/process/task-loop.md (stage-table note, line 31; Pull requests and done, line 191) and docs/process/how-we-work.md (line 20) still say an owner-approves pass does not finish the node, which test/mergeRule.test.ts's criterion-8 cases reverse. merging.md is now correct. Criteria 1, 2, 3, 4, 6, 7 met.
 - Verification of What a run measures (P6-N039) [majodali/project-orchestrator-service] [specified] — T843: Criteria 1, 3 and 4 met at main 712d600 and service 1f124a2: check clean, 1410 tests pass, both asks carried. Criterion 2 not met: the fixture project majodali/orchestrator-preview (D526) carries no run — no node has a budget and no run-started line exists in any commit — and only the preview deployment serves it.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
+- Verification of The installed package checked against the pin (P2-N238) [specified] — T866: Criterion 10 not met: the record shows a pre-fix stale run (eed3469 vs pin 1f124a2) and a matched run, but names no run of the fixed hook or installForCloud bridging them — the session-side reading the specification says is not criterion 10 met. Criteria 1, 2, 3, 13, 14 met; my own runs pass.
 
 ## The plan
 
@@ -1063,7 +1063,7 @@ Documents: [plan](plans/orchestration-service.md).
     No session runs a script against a service package that is not the pinned commit without being told: the session start hook reinstalls in a cloud session, and where it cannot it names the installed and the pinned commit.
     [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
     Note: Child A of P2-N218, entered by its break down step (T856). Criteria: 1, 2, 3, 10, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work. What it fixes. plugin/scripts/lib/cloud-install.ts's needsInstall is true only when node_modules/project-orchestrator-service/dist/model/check.js is missing, so a package present but older than the pin passes and every script that loads it is then wrong, not only check and render. That is what gave a session the spurious canonical-format warning whose named remedy, npm run render, stripped fence from a working tree (D515, T779). Both commits are readable with no network, under the same key (packages["node_modules/project-orchestrator-service"].resolved) in package-lock.json and node_modules/.package-lock.json, so the comparison costs two file reads (criterion 2). Leads the four: the smallest, one repository, and the fault that has already cost a working tree. Independent of children B and C. Criterion 3 bars a per-script guard where the hook covers the case. Criterion 10 is a measurement, met by the recorded run, the installed commit and the pinned commit whichever way it falls (RU-019).
-    - check: **Verification of The installed package checked against the pin** (P2-N238, specified)
+    - check: **Verification of The installed package checked against the pin** (P2-N238, specified, blocked: T866: Criterion 10 not met: the record shows a pre-fix stale run (eed3469 vs pin 1f124a2) and a matched run, but names no run of the fixed hook or installForCloud bridging them — the session-side reading the specification says is not criterion 10 met. Criteria 1, 2, 3, 13, 14 met; my own runs pass.)
       P2-N228 is verified against its outcome.
       [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
   - **The check run by the deployed service's own version** (P2-N229, executing)
