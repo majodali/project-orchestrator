@@ -26930,7 +26930,7 @@
       "id": "T832",
       "node": "P2-N194",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MusQpypKW47VZwgKTR",
@@ -26939,11 +26939,11 @@
         "out": null
       },
       "opened": "2026-12-05T03:50:58Z",
-      "closed": null,
+      "closed": "2026-12-05T04:05:25Z",
       "base": "6fc7eb5a422d896a64955e11211dd3bacf50aa89",
-      "ref": null,
-      "pr": null,
-      "summary": null,
+      "ref": "070675f2b17efca6229612f43fb929dd1b74858d",
+      "pr": "majodali/project-orchestrator-service#144",
+      "summary": "Rebased t717-p2-n194-preview-reserve onto main (3 more merged PRs); fixed the tool-count assertion (24→25, main's own task_check_quiet) and criterion 2's test matrix (each close status, and a reservation read from the previous month's journal file). Criteria 1-7 remain met, CI green on 070675f. Criterion 8 still can't run: PREVIEW_DEPLOYS has no reading pair for this repository.",
       "notes": null,
       "taken": "service"
     },
@@ -35402,6 +35402,18 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T834 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D538",
+      "node": "P2-N194",
+      "question": "Criterion 8 needs PREVIEW_DEPLOYS's repository variable to carry a reading pair (token secret, project path) for majodali/project-orchestrator-service, so preview_read can run against this pull request's own preview deployment; today's item is the 3-field form (docs/runbook.md, O-prev-6), with no reading configured. The token secret O-prev-3 already provisioned, project-orchestrator-service-preview/mcp-auth-token, and the project it serves, majodali/orchestrator-preview (D150), already exist. Add `|project-orchestrator-service-preview/mcp-auth-token|majodali/orchestrator-preview` to that item?",
+      "options": [],
+      "default": "Yes: the owner appends that pair to the existing PREVIEW_DEPLOYS item for majodali/project-orchestrator-service; criterion 8 is then exercised live at the next verify.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T832 at close.",
       "standing": false,
       "source": null
     }
