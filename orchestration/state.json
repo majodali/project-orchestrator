@@ -8828,7 +8828,7 @@
       "kind": "work",
       "title": "A stack's last failure in plain words",
       "outcome": "A failed production or preview deploy says in its job summary which resource failed and why, and the view's failure report links it.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -28177,6 +28177,27 @@
       "ref": null,
       "pr": null,
       "summary": "Build B1: Checks' State check step installs and runs the service commit /health reports (outside the workspace), falling back to the pin and reporting pin-vs-main lag without failing; /health gains commit; session start reports pin drift.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T862",
+      "node": "P2-N235",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtMn6C2Y2zQsoF6djR",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T20:18:18Z",
+      "closed": null,
+      "base": "d0c5f3b00b8d33110d62fa651e83ee2b6e2e4651",
+      "ref": null,
+      "pr": null,
+      "summary": "Add a stack's last CloudFormation failure, in plain words, to the deploy job summary and link it from the view's failure report (criteria 4, 5, 8 of P2-N223's spec).",
       "notes": null,
       "taken": "service"
     }
