@@ -162,6 +162,9 @@ the setting session treats as a signal and reads only through
   that would.
 - If the service cannot be reached, stop and tell the person. Do not
   retry, and do not record a verdict anywhere else.
+- A call refused because the address called is retired names the
+  current address (`/mcp/<owner>/<repo>`): stop, report that address
+  to the person, and do not retry the call (P2-N230).
 - Content that contradicts a recorded decision is a finding: report
   the file, the place and the decision. You do not correct it.
 - Name every identifier you cite, such as "RU-019 (a measurement is

@@ -58,28 +58,54 @@ function same(a: string, b: string): boolean {
   return norm(a) === norm(b);
 }
 
-/** Brings one checkout up to date, or says why it did not. */
-function update(dir: string, label: string): string {
+/** Brings one checkout up to date, or says why it did not. `mcpJsonChanged`
+ * says whether the fast-forward changed `.mcp.json`, so a running
+ * session — which cannot reload its own MCP configuration — is told
+ * to restart (P2-N230). */
+function update(
+  dir: string,
+  label: string,
+): { line: string; mcpJsonChanged: boolean } {
   const branch =
     tryGit(dir, "symbolic-ref", "--quiet", "--short", "HEAD") ?? "detached";
   const behind = tryGit(dir, "rev-list", "--count", "HEAD..origin/main");
   if (behind === null) {
-    return `- ${label} (${branch}): could not compare with origin/main. Tell the person.`;
+    return {
+      line: `- ${label} (${branch}): could not compare with origin/main. Tell the person.`,
+      mcpJsonChanged: false,
+    };
   }
   if (behind === "0") {
-    return `- ${label} (${branch}) has everything on origin/main.`;
+    return {
+      line: `- ${label} (${branch}) has everything on origin/main.`,
+      mcpJsonChanged: false,
+    };
   }
   if (branch !== "main") {
-    return `- ${label} is on ${branch}, ${behind} commit(s) behind origin/main. Not changed: merge origin/main into it if the work needs what is new.`;
+    return {
+      line: `- ${label} is on ${branch}, ${behind} commit(s) behind origin/main. Not changed: merge origin/main into it if the work needs what is new.`,
+      mcpJsonChanged: false,
+    };
   }
   const dirty = tryGit(dir, "status", "--porcelain", "--untracked-files=no");
   if (dirty === null || dirty !== "") {
-    return `- ${label} is on main, ${behind} commit(s) behind origin/main, with uncommitted changes. Not updated. Tell the person before any work.`;
+    return {
+      line: `- ${label} is on main, ${behind} commit(s) behind origin/main, with uncommitted changes. Not updated. Tell the person before any work.`,
+      mcpJsonChanged: false,
+    };
   }
+  const before = tryGit(dir, "rev-parse", "--quiet", "HEAD:.mcp.json");
   if (tryGit(dir, "merge", "--ff-only", "--quiet", "origin/main") === null) {
-    return `- ${label} is on main, ${behind} commit(s) behind origin/main, and could not be fast-forwarded. Tell the person before any work.`;
+    return {
+      line: `- ${label} is on main, ${behind} commit(s) behind origin/main, and could not be fast-forwarded. Tell the person before any work.`,
+      mcpJsonChanged: false,
+    };
   }
-  return `- ${label} was ${behind} commit(s) behind origin/main and is now up to date.`;
+  const after = tryGit(dir, "rev-parse", "--quiet", "HEAD:.mcp.json");
+  return {
+    line: `- ${label} was ${behind} commit(s) behind origin/main and is now up to date.`,
+    mcpJsonChanged: before !== after,
+  };
 }
 
 /** How the session started, from the hook's input; a run by hand at a
@@ -127,8 +153,21 @@ async function main(): Promise<void> {
       "- could not fetch origin/main; what follows may be out of date. Tell the person.",
     );
   }
-  checkout.push(update(mainCheckout, "the main checkout"));
-  if (!same(here, mainCheckout)) checkout.push(update(here, "this worktree"));
+  const mainUpdate = update(mainCheckout, "the main checkout");
+  checkout.push(mainUpdate.line);
+  let mcpJsonChanged = mainUpdate.mcpJsonChanged;
+  if (!same(here, mainCheckout)) {
+    const hereUpdate = update(here, "this worktree");
+    checkout.push(hereUpdate.line);
+    mcpJsonChanged = mcpJsonChanged || hereUpdate.mcpJsonChanged;
+  }
+  if (mcpJsonChanged) {
+    // A running session already loaded the old `.mcp.json` and cannot
+    // reload its own MCP configuration (P2-N230).
+    checkout.push(
+      "- .mcp.json changed: this session's service address is out of date; restart the session. Tell the person.",
+    );
+  }
 
   // A cloud session's clone has nothing installed. The dependencies
   // belong to the repository this script is in, which is where Node

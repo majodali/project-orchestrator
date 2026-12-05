@@ -131,7 +131,14 @@ The state file first arrives by one pull request, written by
 `plan-state import` from the project's Backlog. To confirm an
 enlistment, call `service_identity`. If the service cannot be
 reached, stop and tell the person: there is no git-only fallback
-(D014); do not retry or edit the state file by hand.
+(D014); do not retry or edit the state file by hand. A call to a
+retired address, such as the bare `/mcp` path (P2-N059), is refused
+naming the current one (`/mcp/<owner>/<repo>`) and that the called
+one is retired: stop, report that address to the person, and do not
+retry the call (P2-N230). When the session start hook's fast-forward
+of `main` changes `.mcp.json`, it says so on screen and in the brief
+and says the person should restart the session, because a running
+session cannot reload its own MCP configuration.
 
 ## The three ways a task is taken
 
