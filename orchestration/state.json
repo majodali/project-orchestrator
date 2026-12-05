@@ -34764,6 +34764,25 @@
       "rationale": "Asked by T815 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D529",
+      "node": null,
+      "question": "When does a process fault a session raises at close get a node?",
+      "options": [
+        "A process fault a session raises at close is recorded in docs/open-risks.md and gets no node, unless it has stopped a task or failed main. When two recorded faults share a cause, one node removes the cause",
+        "Every process fault raised at close gets a node, as now"
+      ],
+      "default": "A process fault a session raises at close is recorded in docs/open-risks.md and gets no node, unless it has stopped a task or failed main. When two recorded faults share a cause, one node removes the cause",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Opened by the attached assistant to record a rule the owner ratified in the assistant session on 2026-12-05.",
+      "answeredBy": null,
+      "ownerWords": null,
+      "standing": false,
+      "source": null,
+      "replaces": null,
+      "replacedBy": null
     }
   ],
   "fences": {
