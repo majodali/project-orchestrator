@@ -35471,9 +35471,11 @@
         "accept that the commit is not live"
       ],
       "default": "rerun the failed run",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
+      "chosen": "rerun the failed run",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to fifty by the owner on 2026-12-03), closure 45 of 50. Its recommendation is the default. The owner edited both deploy roles on 2026-12-05 and the assistant reran the failed Deploy run of the head, 1f124a2 (run 47477060298): it passed, and service_identity reports 1f124a2 as the running commit, which contains this commit. The failure was the deploy role lacking sqs:CreateQueue for the held state's queues (P2-N222). It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
