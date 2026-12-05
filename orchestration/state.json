@@ -37429,9 +37429,11 @@
         "Hold this verification until the owner has merged #167, the deploy has landed, and one real merge-watch-failed report naming and linking its run is recorded against P2-N235"
       ],
       "default": "Apply to criterion 5 whatever D558 settles for its twin on P2-N234, and offer this verification again then",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T868 at close.",
+      "chosen": "Apply to criterion 5 whatever D558 settles for its twin on P2-N234, and offer this verification again then",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 57 of 100. Its recommendation is the default, and it repeats D558, which the owner answered on 2026-12-05: once the change is merged and deployed, one real case is performed from the deployed view and recorded before the node closes. The same holds for criterion 5 here; the owner does it and the attached assistant says when it is live. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     }
