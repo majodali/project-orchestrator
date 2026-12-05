@@ -26371,6 +26371,27 @@
       "summary": "task_close's merge and pull-request steps, and every write's own answer (task_close, task_open, node_update, decision_close, etc.), now read the held state's mirroredVersion before proceeding and refuse, naming the pending and mirrored versions, while a project's record is behind.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T818",
+      "node": "P5-N086",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuyeNtVJVeM3ZSSHW5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T02:32:12Z",
+      "closed": null,
+      "base": "b748633bb0a775acfab5639ce2da6b463db47eb0",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N085, a node that needs the owner's approval shown as needing you while it waits, against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
