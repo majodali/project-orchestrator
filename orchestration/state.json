@@ -5416,10 +5416,7 @@
       "parent": "P2-N222",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T850: Criterion 1 not met: both documents still scope HeldStateMirrorEventSourceMappingManagement with StringLike, not the ArnLike the owner applied; the preview document still lists apigateway:TagResource and apigateway:UntagResource, which IAM refuses; neither document says why both aws-sam-cli-managed-default-* ARNs stay. Criteria 2 to 6 met: Deploy 47477060298 and Preview deploy 47538072081 both passed."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -28037,7 +28034,7 @@
       "id": "T855",
       "node": "P2-N222",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqGq6g4McUCeDpyJod",
@@ -28046,11 +28043,11 @@
         "out": null
       },
       "opened": "2026-12-05T20:07:44Z",
-      "closed": null,
+      "closed": "2026-12-05T20:18:31Z",
       "base": "12a3bbe0e7546f2330bb015dad61a8382bc77d27",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix ArnLike condition, remove nonexistent apigateway tag actions, and document the duplicate S3 ARNs in the two deploy-role documents per D535's follow-up and the failed verification T850.",
+      "ref": "2d2804e035db5832a1f8c012225fde3c566e06f0",
+      "pr": "majodali/project-orchestrator-service#161",
+      "summary": "Fixed T850's three defects in both deploy-role documents: the event-source-mapping statement now uses ArnLike, not StringLike (lambda:FunctionArn is ARN-typed); the preview document drops apigateway:TagResource/UntagResource, which don't exist, already covered by existing HTTP-verb actions; both documents now explain why SamManagedArtifactBucket keeps both Resource entries. Checks pass; no test weakened.",
       "notes": null,
       "taken": "service"
     },
@@ -36828,6 +36825,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T847 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D553",
+      "node": "P2-N222",
+      "question": "Apply the three corrected statements (HeldStateMirrorEventSourceMappingManagement's ArnLike condition, the preview document's trimmed ApiGatewayV2AuthoringHasNoResourceLevelPermissions action list, and confirm the kept SamManagedArtifactBucket Resource pair) to the live production and preview deploy roles, then re-run a production and a preview deploy to prove them (criterion 2)?",
+      "options": [
+        "Apply as this PR documents them, then re-run a production and a preview deploy",
+        "Apply differently and report the difference"
+      ],
+      "default": "Apply as this PR documents them, then re-run a production and a preview deploy",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T855 at close.",
       "standing": false,
       "source": null
     }
