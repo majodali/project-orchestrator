@@ -551,7 +551,7 @@
       "kind": "work",
       "title": "The acceptance check on a node",
       "outcome": "A node names its acceptance check as paths plus a command; the service refuses paths inside the node's own fence, an execute close that touches one, and a verify close that carries no output.",
-      "stage": "identified",
+      "stage": "planned",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -559,9 +559,9 @@
       ],
       "hold": null,
       "start": "auto",
-      "nextStep": "execute",
+      "nextStep": "break down",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p6-n006-acceptance-check-on-a-node.md",
         "spec": null
       },
       "done": null,
@@ -26482,7 +26482,7 @@
       "id": "T820",
       "node": "P6-N006",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuYTJqamisk3kZysqj",
@@ -26491,13 +26491,19 @@
         "out": null
       },
       "opened": "2026-12-05T02:33:44Z",
-      "closed": null,
+      "closed": "2026-12-05T02:52:32Z",
       "base": "4f5bf46df2e1409c510209254ade876f62f55c3d",
       "ref": null,
-      "pr": null,
-      "summary": "Plan node P6-N006, the acceptance check on a node: deliver title, outcome, a revised plan document with a criteria list, and one child per repository as the specification asks.",
+      "pr": "majodali/project-orchestrator#209",
+      "summary": "The plan of P6-N006: the acceptanceCheck field of paths, command and note; a structural disjointness rule against the node's fence, enforced at every write and as invariant 16; a fourth check at the execute close; the acceptance record a verify close carries; two children, one per repository; ten criteria; two asks.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan of P6-N006, the acceptance check on a node",
+          "path": "docs/plans/p6-n006-acceptance-check-on-a-node.md"
+        }
+      ]
     },
     {
       "id": "T821",
@@ -34907,6 +34913,38 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T825 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D531",
+      "node": "P6-N006",
+      "question": "Ratify or strike the two terms the plan introduces: disjointness rule, the structural rule that admits a node's acceptance check only when every path of it is provably disjoint from the node's fence; and acceptance record, the command run, its exit code and its bounded output that a verify close carries.",
+      "options": [
+        "ratify both, with the plan's wording and a vocabulary row each",
+        "ratify one and strike the other, the pages then saying what the struck one said",
+        "strike both, the pages describing the rule and the record without naming them"
+      ],
+      "default": "ratify both, with the plan's wording and a vocabulary row each",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T820 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D532",
+      "node": "P6-N006",
+      "question": "Does a node of this project get an acceptance check? Its root fence orchestrator-repo (D429) includes docs/, .claude/, plugin/, test/ and package.json, so under the disjointness rule a node fenced by it can name almost no path here as its acceptance check.",
+      "options": [
+        "none yet: this project's nodes carry none, the criterion is met by the service child's tests, and Allegro is the first user",
+        "adopt one on a node the process-pages child names, under a derived fence narrowed off its paths",
+        "add a root fence keeping a directory free for acceptance checks, which is a widening and so the owner's"
+      ],
+      "default": "none yet: this project's nodes carry none, the criterion is met by the service child's tests, and Allegro is the first user",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T820 at close.",
       "standing": false,
       "source": null
     }
