@@ -35,6 +35,7 @@ Gated nodes:
 ## In flight
 
 - Verification of What a run measures (P6-N039) [majodali/project-orchestrator-service] [specified] — T882
+- Verification of A write check in the deploy (P2-N243) [majodali/project-orchestrator-service] [specified] — T883
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
 - Rerunning a failed run from the view (P2-N234) [majodali/project-orchestrator-service] [verifying] — T880
 
@@ -707,6 +708,9 @@ Documents: [plan](plans/orchestration-service.md).
     The deploy writes the fixture project through the service after the preprod smoke test and before live moves, a failed write stops the promotion, and the check is proven to fail on a deliberate run.
     [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
     Note: Part C2 of P2-N025. Criteria 4 and 5 of docs/plans/p2-n025-service-state-store.md; docs/specs/p2-n025-held-state.md, "C2 — a write check in the deploy". scripts/smoke-test.sh gains check 5: task_open on a named node and step of the fixture project majodali/orchestrator-preview, then task_close with status `stale`, which advances nothing, so the fixture converges back but for the task record and two journal lines. The check names the node and step it expects and fails naming both when the fixture does not offer them (RU-013). It runs after checks 1 to 4 and before .github/workflows/deploy.yml's "Promote — repoint live", and needs the endpoint path /mcp/majodali/orchestrator-preview, which exists only once the fixture is in MCP_PROJECTS (src/projects.ts). Owner action O-N025-2 — add majodali/orchestrator-preview to the deployment's MCP_PROJECTS repository variable — is a setting only the owner holds, so the node starts on approval (D204). Criterion 5 is proven by two Deploy runs on main and a revert, D264's answer: one deliberate pull request that reddens a Deploy run with its revert behind it. The owner, 2026-12-01, on when: "The quiet moment for D264 is now." Across all runs this repository's orchestration/state.json stays unchanged on main, because the write only ever addresses the fixture's endpoint path. Wanted now with C1 (D245). Released to start by itself at the owner's instruction, 2026-12-03 ("Apply D204 to any nodes that are ready and safe to start."). It needs no repository or grant new to the project, no credential or setting only the owner holds, and no spending.
+    - check: **Verification of A write check in the deploy** (P2-N243, specified) [majodali/project-orchestrator-service]
+      P2-N134 is verified against its outcome.
+      [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
   - **The version marker the browser polls** (P2-N135, done 2026-12-03) [majodali/project-orchestrator-service]
     An open page learns the plan changed from a stored version marker, with no GitHub request and no Lambda invocation while the plan does not change, and a hand change in GitHub still reaches it within a stated bound.
     [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
