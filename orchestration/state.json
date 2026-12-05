@@ -35859,9 +35859,11 @@
         "Amend criterion 2 so the two documents plus the coverage check meet it, and carry the deploy proof under a separate node"
       ],
       "default": "Wait: answer D535, apply the statements, then re-offer verify so criterion 2 is judged on the two runs",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T834 at close.",
+      "chosen": "Wait: answer D535, apply the three statements to both roles, let a production and a preview deploy run, and P2-N224 judges criterion 2 on those two runs",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer. The statements are applied (D535, closed the same day), so the verification is offered again and judges criterion 2 on a production and a preview run.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
       "standing": false,
       "source": null
     },
