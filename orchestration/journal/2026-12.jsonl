@@ -2435,3 +2435,4 @@
 {"ts":"2026-12-05T09:24:18Z","event":"triager-fired","events":["decision-opened","second-failed-verification"],"task":"trig_01ExQeRspHhmCVSCx2t4dL1N","session":"https://claude.ai/code/session_015Vm2MuoVSBgfnE49vRLeiU"}
 {"event":"checks-deferred","ts":"2026-12-05T09:24:25Z","sha":"eb48f6b9832a5786668667cc1fc71a0a1de12d4c","parentSha":"8630c8365def3d47eb8636b1f2d5902fd95a082b","session":"session_015Vm2MuBeQZve9M2xraAqcj","checks":["fire","watch","run-done","triager"]}
 {"ts":"2026-12-05T09:24:40Z","event":"state-written","task":null,"node":"P2-N223","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"47d8cc90fd43b3070a81741c3221096fea9f5d94","note":"decision_close D543: A [no task; the owner's instruction: \"1 to 8 all as recommended\"]"}
+{"event":"checks-resumed","ts":"2026-12-05T09:24:50Z","sha":"be5344494d235b7db8fb866d4876fb4a729602a2","parentSha":"2fc52e4202f6f4909837b15f872ec60e482b1fe4","checks":["triager"]}
