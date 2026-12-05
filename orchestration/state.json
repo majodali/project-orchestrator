@@ -37025,9 +37025,11 @@
         "Add it as a criterion to child A, the installed package checked against the pin"
       ],
       "default": "Leave it an open risk with no criterion (D529: it stopped no task)",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T851 at close.",
+      "chosen": "Leave it an open risk with no criterion (D529: it stopped no task)",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 51 of 100. Its recommendation is the default, and it applies D529: the shallow-clone fault stopped no task and failed no main, so it stays an open risk. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null,
       "parked": true
