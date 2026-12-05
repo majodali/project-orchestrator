@@ -43,6 +43,31 @@ links a class in the archived
   cases. The design property behind them: the service never answers
   what the state *is* from its own store, so there is no projection to
   diverge. Its lease table holds a lease and nothing else.
+  **Divergence exercised again, 2026-12-05** (criterion 16 of
+  [docs/plans/p2-n025-service-state-store.md](plans/p2-n025-service-state-store.md),
+  C4, the held state and its mirror): a hand-made commit, bypassing the
+  service entirely, landed on `main` of the fixture repository
+  `majodali/orchestrator-preview` (D150) —
+  [`32ffa8d`](https://github.com/majodali/orchestrator-preview/commit/32ffa8df88ea64d0e801e06c691ee14d95dfc5bf),
+  2026-12-05 03:38 UTC, one file changed, `orchestration/state.json`,
+  over parent
+  [`ca2e13e`](https://github.com/majodali/orchestrator-preview/commit/ca2e13e58c948c086c165323e069b90d602bd39c).
+  GitHub's own compare of the two commits answered `ahead`, one file,
+  `orchestration/state.json`, `modified` — the same content the
+  mirror's commit comparer reads. The mirror's divergence check,
+  replaying that real commit's real SHAs and content, reported it as
+  an unmirrored head, naming the commit, the paths and the version, in
+  the version marker's `unexpected` field, and committed nothing over
+  it and adopted nothing from it. The view's banner renders that
+  report, proven against a real browser, after a defect found in the
+  same verification (task T822: the banner read a field the mirror's
+  report shape does not carry, and threw inside the poll's own
+  `.catch()`, silently) was fixed and reverified (task T835)
+  (majodali/project-orchestrator-service#158). Measured, not argued:
+  no deployed mirror has run against this commit, live or otherwise —
+  the detection and report above ran through the mechanism's own unit
+  tests against the real commit's real data, which is as far as this
+  exercise goes; whether a live run still finds it is open.
   *Status*: open as a standing design constraint; the chunk 1
   exercise is recorded above and the constraint binds every later
   chunk.
@@ -243,6 +268,31 @@ links a class in the archived
   for previews (D157's option C) would remove the risk and was not
   chosen. *Status*: open, accepted by the owner 2026-11-30 (D201,
   raised by T315 at P2-N063's verification).
+- <a id="r21"></a>**R21 — This repository's pin of the service lags its main, and
+  `npm run check` fails for every pull request until someone bumps it.**
+  `package.json` and `package-lock.json` name one commit of
+  `project-orchestrator-service`; `npm run check` and `npm run render`
+  run that pinned build, not the one deployed. When the service's main
+  moves past the pin, the two can render `docs/plan.md` and
+  `docs/backlog.md` differently, and invariant 9 fails on *every*
+  commit of this repository's `main` — not only a pull request's own
+  change — until the pin is bumped. Task T836 (P2-N197) hit this: its
+  pull request's `npm run check` failed with two invariant 9
+  violations; stashing that task's own change and rerunning the check
+  against an unmodified `origin/main` (`2374d27`) failed the same way,
+  so the cause was already present, not introduced. The pin named
+  `eae58e6` (`project-orchestrator-service` pull request #154,
+  2026-12-04 23:05 UTC); the service's main had already moved to
+  `1f124a2` (through pull request #158, 2026-12-05 04:08 UTC — the
+  divergence work R10's 2026-12-05 paragraph records). *Mitigation*:
+  none standing; the one time this has been fixed, it was fixed as its
+  own task rather than folded into an unrelated one — T797 bumped the
+  pin for node P6-N028 after T794's verification named the same two
+  invariant 9 violations for the same reason (package.json pinned
+  before P6-N027's gated-classifier change). *Status*: open; recorded
+  2026-12-05 from T836's real encounter. Whether the pin should track
+  main automatically, on a schedule, or stay a manual bump each time it
+  is found, is for the owner.
 
 - <a id="r20"></a>**R20 — A shallow clone answers a wrong merge base.**
   A cloud session's checkout of this repository is a shallow clone
