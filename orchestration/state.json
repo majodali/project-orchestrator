@@ -26711,6 +26711,27 @@
       "summary": "Merged main into #153 (no criteria change) to resolve conflicts in nodePage.ts, nodePanel.ts, routes.ts from #126's iteration view; threaded the quiet badge through prep rows and the latest iteration's open half. Fixed the tools/list count assertion (23->24: main's own tool plus task_check_quiet). Build, 1390 tests, lint, format and CI (incl. Browser checks) all green; PR is mergeable/clean.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T827",
+      "node": "P2-N192",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtpebyQDrvPXJh8SVs",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T03:31:02Z",
+      "closed": null,
+      "base": "6b48531eae00021cf1e02c7dfe153b081d9a81fa",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of T814: fix the marker renderer so the owner's page alerts on an unexpected divergence report, and exercise criterion 16 with a real commit to the fixture repo instead of a faked one.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
