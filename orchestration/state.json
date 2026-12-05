@@ -37545,9 +37545,11 @@
         "Strike criterion 2 of P6-N011, or accept it permanently unmet, since child A's own criteria and tests (1-9, F7) already cover the mechanics this would merely exercise live"
       ],
       "default": "The owner, or an attached-assistant session already authorized for majodali/orchestrator-preview, confirms no scheduled task is configured for its roles, then performs one claim (task_open on P1-N002 or P1-N003) against the live preview endpoint to start the run",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T847 at close.",
+      "chosen": "Strike criterion 2 of P6-N011, or accept it permanently unmet, since child A's own criteria and tests (1-9, F7) already cover the mechanics this would merely exercise live",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session first recommended the default, tried it with the owner's go-ahead, and found it cannot work: the claim on the preview fixture started no run, because a run starts only at a fire attempt and the fixture has no fire settings. It then recommended this answer. Recorded the same day in P6-N011's note.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. Agreed - strike it for this node",
       "standing": false,
       "source": null
     },
