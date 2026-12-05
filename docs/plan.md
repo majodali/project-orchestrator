@@ -42,6 +42,7 @@ Gated nodes:
 - The merge rule in the process pages (P6-N028) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
+- The divergence exercise in the risk register (P2-N197) [verifying]
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [verifying]
 - The plan always checked by the version that wrote it (P2-N218) [planned]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [planned]
@@ -49,7 +50,6 @@ Gated nodes:
 ## In flight
 
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
-- Verification of The divergence exercise in the risk register (P2-N225) [specified] — T837
 
 ## In progress, children carry the work
 
@@ -67,7 +67,6 @@ Gated nodes:
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
-- The divergence exercise in the risk register (P2-N197) [verifying]
 - The deploy roles' statements for the held state (P2-N222) [majodali/project-orchestrator-service] [verifying]
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
 
@@ -89,6 +88,7 @@ Gated nodes:
 
 - Verification of The merge rule in the process pages (P6-N037) [specified] — T815: Criteria 1-8 met at head b6b91dc: five commands run by hand pass (check 0 violations, 282 tests, lint, format, sync_agents in sync), every page claim checked against the service at d353ebc. The close precondition fails: PR #205 is dirty, package.json and package-lock.json conflicting with main's newer pin eae58e6. Rework merges origin/main, keeping eae58e6.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
+- Verification of The divergence exercise in the risk register (P2-N225) [specified] — T837: Both node criteria are met and evidenced against primary sources. Verification fails on the pull request's own check: Tests, state check is red at #211 head 45d5f4d. The cause is R21's stale service pin, reproduced on main at ac1214b with no part of #211, so #211 cannot be merged. Rework: make #211 green, D546's own default bump.
 - Verification of The preview reservation and the tool that takes it (P2-N220) [majodali/project-orchestrator-service] [specified] — T831: Criterion 2's test matrix is incomplete: a closed holder is tested for blocked only, not each close status, and no test spreads preview lines over the two months read. Criterion 8 was not exercised: PREVIEW_DEPLOYS carries no token secret or project path for majodali/project-orchestrator-service, so preview_read refuses. Criteria 1, 3-7 met.
 
 ## The plan
@@ -740,7 +740,7 @@ Documents: [plan](plans/orchestration-service.md).
       R10's entry records the hand-made commit on the fixture repository, how the service detected and reported it, and the date, as the 2026-09-07 exercise is recorded there.
       after P2-N192 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md) · 1 open decision
       Note: The record half of criterion 16 of docs/plans/p2-n025-service-state-store.md: the divergence exercise written into R10's entry in docs/open-risks.md, as the 2026-09-07 exercise is recorded there. What a reviewer checks: 1. R10's entry names the hand-made commit on majodali/orchestrator-preview, what the service did with it, how the divergence was reported, and the date. 2. It reads as the record of something done, with its evidence, not as a plan to do it. It is its own node because R10 lives in this repository while the exercise is the service's, and a node is claimed from one repository. Not P2-N138's work: that child rewrites R10's mitigation under criterion 19, and it waits on all of P2-N137, so it rebases on this entry rather than racing it. After the exercise itself.
-      - check: **Verification of The divergence exercise in the risk register** (P2-N225, specified)
+      - check: **Verification of The divergence exercise in the risk register** (P2-N225, specified, blocked: T837: Both node criteria are met and evidenced against primary sources. Verification fails on the pull request's own check: Tests, state check is red at #211 head 45d5f4d. The cause is R21's stale service pin, reproduced on main at ac1214b with no part of #211, so #211 cannot be merged. Rework: make #211 green, D546's own default bump.)
         P2-N197 is verified against its outcome.
         [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
     - **The view's own writes recorded in the held state** (P2-N219, verifying) [majodali/project-orchestrator-service]
