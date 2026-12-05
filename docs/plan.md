@@ -33,6 +33,7 @@ Gated nodes:
 
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T871
 - Verification of The preview reservation and the tool that takes it (P2-N220) [majodali/project-orchestrator-service] [specified] — T872
+- Verification of The installed package checked against the pin (P2-N238) [specified] — T877
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
 - The deploy roles' policies in source control (P2-N232) [majodali/project-orchestrator-service] [executing] — T869
 - Verification of Rerunning a failed run from the view (P2-N241) [majodali/project-orchestrator-service] [specified] — T876
@@ -1062,6 +1063,9 @@ Documents: [plan](plans/orchestration-service.md).
     No session runs a script against a service package that is not the pinned commit without being told: the session start hook reinstalls in a cloud session, and where it cannot it names the installed and the pinned commit.
     [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
     Note: Child A of P2-N218, entered by its break down step (T856). Criteria: 1, 2, 3, 10, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work. What it fixes. plugin/scripts/lib/cloud-install.ts's needsInstall is true only when node_modules/project-orchestrator-service/dist/model/check.js is missing, so a package present but older than the pin passes and every script that loads it is then wrong, not only check and render. That is what gave a session the spurious canonical-format warning whose named remedy, npm run render, stripped fence from a working tree (D515, T779). Both commits are readable with no network, under the same key (packages["node_modules/project-orchestrator-service"].resolved) in package-lock.json and node_modules/.package-lock.json, so the comparison costs two file reads (criterion 2). Leads the four: the smallest, one repository, and the fault that has already cost a working tree. Independent of children B and C. Criterion 3 bars a per-script guard where the hook covers the case. Criterion 10 is a measurement, met by the recorded run, the installed commit and the pinned commit whichever way it falls (RU-019).
+    - check: **Verification of The installed package checked against the pin** (P2-N238, specified)
+      P2-N228 is verified against its outcome.
+      [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
   - **The check run by the deployed service's own version** (P2-N229, executing)
     This repository's check runs the service version that wrote the renderings, pin lag is reported rather than fatal, and a session is told at its start when its pin is behind the deployed commit.
     [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)

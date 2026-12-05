@@ -28763,6 +28763,27 @@
       "summary": "Verify P2-N234, Rerunning a failed run from the view, against its criteria in docs/specs/p2-n223-aws-operations.md.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T877",
+      "node": "P2-N238",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuQqudTiECFmk1dGTP",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T22:14:59Z",
+      "closed": null,
+      "base": "9633e66fd7f4b271dbe87c799b29356d244d9741",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N228 (the installed package checked against the pin) against its criteria, with attention to criterion 10, the criterion T866 found not met.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
