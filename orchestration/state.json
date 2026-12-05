@@ -28688,7 +28688,7 @@
       "id": "T872",
       "node": "P2-N220",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mt5qPHWdYWf3UpWUtB",
@@ -28697,13 +28697,53 @@
         "out": null
       },
       "opened": "2026-12-05T22:08:09Z",
-      "closed": null,
+      "closed": "2026-12-05T22:16:51Z",
       "base": "0aeae577e4399b8a35601bdccb61afa2131a202d",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N194, the preview reservation and the tool that takes it, against its criteria: the rework after T831's failure on criteria 2 and 8.",
+      "ref": "8728d9acc68612585f522a2bb5c496f1ef875da4",
+      "pr": "majodali/project-orchestrator-service#144",
+      "summary": "Criteria 1-7 met: the two journal lines and the derivation, preview_reserve's dispatch and reservation, its five refusals, the F1 race, re-dispatch and release, and the claim's dispatch-free previewReservation; 1461 tests and CI green on 8728d9a. Criterion 8 cannot be exercised before merge: the preview stack's PREVIEW_DEPLOYS is empty and production lacks the tool. One ask.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The preview deploy step, which sets no PREVIEW_DEPLOYS",
+          "path": ".github/workflows/preview.yml"
+        },
+        {
+          "title": "preview_reserve and the claim's previewReservation",
+          "path": "src/stateTools.ts"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 8 not exercised: preview_reserve is only in #144, so production lacks it, and the preview stack's PREVIEW_DEPLOYS is empty (preview.yml sets none), so no reserve can succeed there."
+        },
+        {
+          "kind": "defect",
+          "text": "preview_reserve's three skip entries (bad ref, other repository, not open) still lack dispatched: false, which the claim answered before this change; section 2 lists it as a field (T831)."
+        },
+        {
+          "kind": "defect",
+          "text": "A check node whose parent carries no pull request is refused 'has no preview in PREVIEW_DEPLOYS' (resolvePreviewTarget's 'none' collapse) - a reason that is not the cause (RU-013, T831)."
+        },
+        {
+          "kind": "test-gap",
+          "text": "preview_reserve's failed-dispatch path (dispatched: false with error and manualDispatch) has no test: previewDispatch.test.ts's was deleted with the claim's dispatch and not re-added (T831)."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Only the first of the ten refusal tests asserts nothing was committed; criterion 4's 'nothing written' rests for the other nine on the code returning before any appendJournalLine."
+        },
+        {
+          "kind": "process",
+          "text": "The branch t717-p2-n194-preview-reserve is named for stale task T717, not T824, T832 or T870 which carried the work. The node's note directed that takeover, so this is not a failure."
+        },
+        {
+          "kind": "process",
+          "text": "task_open answered HTTP 500 after committing T872; the resend with the same idempotencyKey did not replay it but refused 'P2-N220 offers no step: task T872 is open on it'."
+        }
+      ]
     },
     {
       "id": "T873",
@@ -37580,6 +37620,21 @@
       "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 57 of 100. Its recommendation is the default, and it repeats D558, which the owner answered on 2026-12-05: once the change is merged and deployed, one real case is performed from the deployed view and recorded before the node closes. The same holds for criterion 5 here; the owner does it and the attached assistant says when it is live. It is none of D423's excluded kinds.",
       "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
       "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D561",
+      "node": "P2-N220",
+      "question": "Criterion 8 (the end-to-end reserve) cannot be exercised before this pull request merges. preview_reserve exists only in #144, so the production service does not serve it; the preview deployment does serve it (preview_read confirms commit 460ac29, #144's merge_commit_sha, serves: true) but its PREVIEW_DEPLOYS is empty — preview.yml's Deploy step sets no PREVIEW_DEPLOYS, deploy.sh omits the override when unset and template.yaml defaults it to \"\" — so every reserve there is refused 'has no preview in PREVIEW_DEPLOYS', and the fixture project carries no check node with an open verify task. Which way?",
+      "options": [
+        "A: make the preview stack able to reserve — preview.yml's Deploy step passes PREVIEW_DEPLOYS from a repository variable naming majodali/project-orchestrator-service with preview.yml and the preview endpoint, and the reset state gains two verifying nodes with their check nodes, so the next verify exercises criterion 8 live through preview_read's call. Needs an owner-set variable (D204) and work in C2's reset state; note the self-reference, a reserve there dispatches preview.yml and so redeploys the stack being read and resets the fixture mid-test.",
+        "B: amend criterion 8 so its end-to-end run is recorded at the first verification that runs with preview_reserve live in production — P2-N198's own verification, after C1 merges and deploys — and close P2-N194's verification on criteria 1 to 7."
+      ],
+      "default": "B: amend criterion 8 to be recorded at the first verification that runs with preview_reserve live in production (P2-N198's), and close this verification on criteria 1 to 7. Criterion 8 is unexercisable pre-merge by construction, and production is where the reserve has to work.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T872 at close.",
       "standing": false,
       "source": null
     }
