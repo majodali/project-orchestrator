@@ -1033,10 +1033,7 @@
       "parent": "P6-N011",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T843: Criteria 1, 3 and 4 met at main 712d600 and service 1f124a2: check clean, 1410 tests pass, both asks carried. Criterion 2 not met: the fixture project majodali/orchestrator-preview (D526) carries no run — no node has a budget and no run-started line exists in any commit — and only the preview deployment serves it."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -28942,7 +28939,7 @@
       "id": "T879",
       "node": "P6-N011",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtmEDpqBUFkY8Dsrsz",
@@ -28951,11 +28948,11 @@
         "out": null
       },
       "opened": "2026-12-05T22:34:43Z",
-      "closed": null,
+      "closed": "2026-12-05T22:36:03Z",
       "base": "1b54b3df4082da37a559cf7fd1aabf50b5ecf75e",
       "ref": null,
       "pr": null,
-      "summary": "Close PR #164 unmerged: D552 struck P6-N011's criterion 2 (live preview run exercise), so the fixture-budget change it carried now serves nothing.",
+      "summary": "Closed majodali/project-orchestrator-service#164 unmerged: D552 struck P6-N011's criterion 2 (the live preview-run exercise), so the fixture-budget change #164 carried serves nothing. Child A's own criteria/tests (1-9) already cover the mechanics; criteria 1, 3, 4 already verified per the node's note. Left branch t847-p6-n011-fixture-run-budget in place (session's branch-delete permission was denied).",
       "notes": null,
       "taken": "service"
     }
