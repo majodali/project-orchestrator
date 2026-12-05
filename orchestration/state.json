@@ -35943,9 +35943,9 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-05, 04:50Z. Production deploys work again: the owner edited both deploy roles, the assistant reran the head's deploy, and the service runs 1f124a2. The preview role is not yet proven; the next preview of an open pull request is its proof. Decisions waiting: D542 to D545 (the design of operations on AWS from source control, P2-N223), D535, D537 and D538 (the roles' documented statements, the preview proof, a repository variable), D530 (how the Checks stop failing on pin drift), D531 (two terms), D534, D524, D526, D528. D423 closures: 47 of 50; the assistant asks whether the trial continues.",
-    "at": "2026-12-05T07:39:04Z",
+    "text": "2026-12-05, 05:30Z. Production deploys work; the service runs a current commit. The design of operations on AWS from source control (P2-N223) is settled on the owner's answers: a script over IAM's API from files in the repository, two gates, the service's function never holding AWS power (D542 to D545). Added: P2-N226 (journal-only view actions in the held state, D534) and P6-N040 (a verify close that finds its pull requests merged, D524). D547, standing: the D423 trial continues to one hundred closures; 47 so far. Waiting on the owner at a computer: D535 (align the roles to the documented statements) and D538 (a repository variable). D537 waits on a preview deploy passing. One new decision, D546, is unread by the owner.",
+    "at": "2026-12-05T09:34:40Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "8cec69814f91f0c53bc7bea158dc73ed01b89888"
+    "sha": "f5ce471c5ad9e4ce0a69c2e8ea80f12624ff4107"
   }
 }
