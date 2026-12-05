@@ -5412,7 +5412,7 @@
       "kind": "work",
       "title": "The journal-only view actions in the held state",
       "outcome": "Under the mirror setting a journal line committed through appendJournalLine takes a held-state version, so the held journal omits no owner action before the cutover.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -5427,6 +5427,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-05 (D534, raised by the reviewer of P2-N219 at T828 and answered as its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification, read with docs/specs/p2-n025-held-state.md, \"C4 — the held state\". One pull request in majodali/project-orchestrator-service. It starts by itself (D204). It follows P2-N219, whose path for the view's writes it reuses; P2-N195, the cutover, waits on it.\n\nWhy. Three view routes (view focus, attention in minutes, a pull request marked reverted) commit through StateStore.appendJournalLine in src/model/store.ts, which takes a version marker but no held-state version. P2-N219 gave the view's state writes a version; these journal-only lines were outside its criteria, so the held journal still omits them.\n\nCriteria.\n1. Under HELD_STATE=mirror, every commit appendJournalLine makes takes a held-state version by the path P2-N219 built, in order with the state writes around it, and is mirrored like them.\n2. The pull request lists every caller of appendJournalLine, the three routes and any other, and says for each that it is covered.\n3. With the setting off, behaviour is exactly today's; a test pins it.\n4. A test drives one journal-only action between two state writes under the mirror setting and shows three consecutive versions mirrored in order.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the browser checks pass on the pull request."
+    },
+    {
+      "id": "P2-N227",
+      "kind": "check",
+      "title": "Verification of The journal-only view actions in the held state",
+      "outcome": "P2-N226 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N226",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N195",
@@ -27435,7 +27454,7 @@
       "id": "T844",
       "node": "P2-N226",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqPvEVwuXYjSpM74kt",
@@ -27444,11 +27463,11 @@
         "out": null
       },
       "opened": "2026-12-05T09:34:15Z",
-      "closed": null,
+      "closed": "2026-12-05T09:54:08Z",
       "base": "2d014b2f909b910cd59065d1ff1426987a15c652",
-      "ref": null,
-      "pr": null,
-      "summary": "Give appendJournalLine's three view-only commits a held-state version under HELD_STATE=mirror, in order with surrounding state writes.",
+      "ref": "819858ea939c63d5a60025a68a0825dc0794e690",
+      "pr": "majodali/project-orchestrator-service#163",
+      "summary": "Gave appendJournalLine's three view-only commits, and every other caller, a held-state version under HELD_STATE=mirror, in order with the state writes around it; off behaviour pinned, consecutive-version mirroring tested.",
       "notes": null,
       "taken": "service"
     }
