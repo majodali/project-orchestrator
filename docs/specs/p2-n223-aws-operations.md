@@ -7,7 +7,10 @@ by the specify step T838, 2026-12-05, from
 and the owner's answers D542 (a script over IAM's API), D543 (both
 gates), D544 (no AWS power in the function) and D545 (the three terms
 ratified). Read from majodali/project-orchestrator-service at `1f124a2`
-and this repository at `5539e27`.
+and this repository at `5539e27`. Corrected by the re-offered specify
+step T852, 2026-12-05: C1b's `start` reads `approve`, the value the
+field takes ([the state model](../process/state-model.md), `start`),
+where the table first wrote `owner`. Nothing else changed.
 
 It carries the names, the two findings, the children as field values,
 and the criteria of C2, C3 and C4. The documents, the script, the
@@ -80,7 +83,7 @@ without waiting for it. Every child's `docs.plan` is
 | Slot | Title | `after` | `repository` | `start` | `fence` |
 | --- | --- | --- | --- | --- | --- |
 | C1a | The deploy roles' policies in source control | — | service | `auto` | — |
-| C1b | The first applied change, with the containment shown | C1a | service | `owner` | — |
+| C1b | The first applied change, with the containment shown | C1a | service | `approve` | — |
 | C2 | Rerunning a failed run from the view | — | service | `auto` | — |
 | C3 | A stack's last failure in plain words | — | service | `auto` | — |
 | C4 | The new power's risk and vocabulary entries | C1b | majodali/project-orchestrator | `auto` | `p2-n223-process-pages` |
