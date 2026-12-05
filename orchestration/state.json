@@ -27575,6 +27575,27 @@
       "summary": "Verify P6-N040 (a verify close that finds its pull requests already merged) against its criteria and outcome, at its pull request's head in majodali/project-orchestrator-service.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T850",
+      "node": "P2-N224",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtLs2PitH3NVXGwSJa",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T19:50:43Z",
+      "closed": null,
+      "base": "814fec029e45ac08a2bb3df17329d5bc7232f8bb",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N222 against its six criteria, re-judging criterion 2 (a production deploy and a preview deploy that pass, each recorded with its run) now that D535 and D537 are answered.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
