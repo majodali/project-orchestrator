@@ -34852,9 +34852,9 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-04, 23:50Z. Main's Checks pass again: the owner merged majodali/project-orchestrator#206, which moved the service pin. Four decisions wait: D515 and D516 (process faults; the owner wants a general answer, and the assistant has proposed one node that keeps the checker at the writer's version, and a rule for when a process fault earns a node), D522 and D523 (the held state before cutover, P2-N190). Added today: P5-N085 (a node needing approval shown as needing you, D520) and P2-N211 (the quiet-task signal). P2-N184 carries the second repository's orientation test as its ninth criterion (D519). P6-N003 is done: the project is at C2. D423 closures: 39 of 50.",
-    "at": "2026-12-04T23:39:57Z",
+    "text": "2026-12-05, 02:50Z. Production deploys of the service have failed since 2026-12-04T23:48Z: the deploy role may not create the held state's SQS queues (P2-N190, service #143). The live service still runs the last good commit. The owner adds statements to both deploy roles; D525 and D527 report it. Three more decisions wait: D524 (P6-N027's criterion 8 was never built), D526 (no run exists to read P6-N011's criterion 2 against), D528 (which page the 300-line bound names). Added on the owner's words: P2-N218 (the plan always checked by the version that wrote it, replacing D515's check), P2-N219 (the view's writes in the held state, D522), P5-N085 (D520). D529, standing: a process fault gets no node unless it has stopped a task or failed main. D423 closures: 39 of 50.",
+    "at": "2026-12-05T02:38:44Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "8611d3b857f3d5b12de9a10963e890c5b7e6333f"
+    "sha": "dfd4cc38543461396bfba5bdf5129cafcbb99098"
   }
 }
