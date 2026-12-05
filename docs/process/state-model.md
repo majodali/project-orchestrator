@@ -107,6 +107,18 @@ Field rules:
 - `start` is `auto` (the default: the loop takes the node when its
   dependencies are done) or `approve` (a ready node waits for the
   owner's go-ahead and counts as waiting on the owner). Decision 11.
+- `mergeRule` is absent (most nodes), `"on-green"` or
+  `"owner-approves"`, past a project's own setting of the same two
+  values in `orchestration/orchestrator.json` (absent meaning
+  `on-green`). **The effective rule** — the node's value, else the
+  project's setting, else `on-green` — is read at write time, for who
+  may set it, and at the verification's close, for whether the pass
+  merges ([merging](merging.md)); it is not an invariant, and the
+  invariants below gain none. A session under an open task may only
+  raise it, to `owner-approves`; setting `on-green`, and clearing the
+  field, are the owner's alone, by `ownerInstruction` or the view, a
+  session's write refused naming the effective rule that stands. Not
+  part of a node's scope: changing it alone closes no open task.
 - `outcome` is one sentence, at most 40 words. Required from `planned`
   on.
 - `step` is `plan`, `specify`, `break down`, `execute` or `verify`.

@@ -15,8 +15,12 @@ file, never hand-edited: a pull request changing one fails the checks.
 Git is the only source of truth.
 
 A node is a piece of work: a title, a one-sentence outcome, a stage, the
-nodes it waits for, the documents that plan it, and a fence. A fence
-has a name in the project's registry and may serve several nodes.
+nodes it waits for, the documents that plan it, a fence, and a merge
+rule. A fence has a name in the project's registry and may serve
+several nodes; a merge rule of `on-green` (most nodes) lets a passing
+verification finish the node itself, and `owner-approves` leaves it
+for the owner's accept, a noticed hand merge or the owner's
+instruction instead ([the merge rule](merging.md)).
 [The state model](state-model.md) gives the fields and the
 invariants.
 
@@ -176,8 +180,9 @@ a default; the node offers no step until answered.
   options when none fit, and closes the owner's answer with
   `decision_close`, never its own ask (D227 fallback; P5-N003's panel).
 - **Starts, holds and reviews.** Approving a start (D204), lifting a
-  hold and accepting a review are each one action in the view; a
-  standing decision is a precedent every task receives at `task_open`.
+  hold, accepting a review, and accepting an `owner-approves` node's
+  pass are each one action in the view; a standing decision is a
+  precedent every task receives at `task_open`.
 
 A report to the owner has the four parts CLAUDE.md fixes (Reporting and writing).
 
@@ -189,7 +194,9 @@ quiet — with a comment on the caller's **mailbox**, a draft pull
 request it subscribes to, carrying only the watch's identifier. The
 hourly **triager** closes a decision only when its kind is on
 `mayClose`; otherwise it leaves a reason or sets a watch for the
-assistant, and notifies the owner once a batch. [The task
+assistant, and notifies the owner once a batch. Its hourly run also
+calls `merge_rule_check`, finishing a node held for [the merge
+rule](merging.md) once a hand merge is noticed. [The task
 loop](task-loop.md#watches-the-mailbox-and-the-triager) has the detail.
 
 ## A failed check after a merge
