@@ -34,7 +34,6 @@ Gated nodes:
 
 - Verification of The merge rule on a node (P6-N042) [majodali/project-orchestrator-service] [specified] — T853
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
-- Verification of The divergence exercise in the risk register (P2-N225) [specified] — T854
 - The deploy roles' statements for the held state (P2-N222) [majodali/project-orchestrator-service] [verifying] — T855
 - The plan always checked by the version that wrote it (P2-N218) [specified] — T856
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [specified] — T857
@@ -54,7 +53,6 @@ Gated nodes:
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
-- The divergence exercise in the risk register (P2-N197) [verifying]
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
 
 ## Waiting on a dependency
@@ -731,13 +729,10 @@ Documents: [plan](plans/orchestration-service.md).
       task_close's merge and pull-request steps, and every answer that cites a commit, read the mirrored version and refuse naming the pending version while the record is behind.
       after P2-N190 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
       Note: Rule 3 of docs/plans/p2-n025-service-state-store.md, nothing irreversible against an unmirrored version: criterion 13, at the depth docs/specs/p2-n025-held-state.md, "C4 — the held state", gives it. What a reviewer checks: 1. (criterion 13) task_close's merge step and its pull-request step read mirroredVersion and refuse, naming the pending version, while the record is behind. 2. Any answer that cites a commit does the same, and every answer names its version and whether it is mirrored. 3. The refusal names the version, not a bare failure: the session is told which version is pending and stops, as it stops today when the service cannot be reached. 4. A version pending past its retries is already the divergence report of criterion 12's dead-letter queue; the refusal still names it rather than falling silent. After the store and the mirror, whose mirroredVersion it reads. Independent of criteria 15 and 16's child (RU-018). It lands before the immediate answer because under mirror today's git write keeps the record level and nothing is ever pending, while under on it can be.
-    - **The divergence exercise in the risk register** (P2-N197, verifying)
+    - **The divergence exercise in the risk register** (P2-N197, done 2026-12-05)
       R10's entry records the hand-made commit on the fixture repository, how the service detected and reported it, and the date, as the 2026-09-07 exercise is recorded there.
       after P2-N192 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
       Note: The record half of criterion 16 of docs/plans/p2-n025-service-state-store.md: the divergence exercise written into R10's entry in docs/open-risks.md, as the 2026-09-07 exercise is recorded there. What a reviewer checks: 1. R10's entry names the hand-made commit on majodali/orchestrator-preview, what the service did with it, how the divergence was reported, and the date. 2. It reads as the record of something done, with its evidence, not as a plan to do it. It is its own node because R10 lives in this repository while the exercise is the service's, and a node is claimed from one repository. Not P2-N138's work: that child rewrites R10's mitigation under criterion 19, and it waits on all of P2-N137, so it rebases on this entry rather than racing it. After the exercise itself.
-      - check: **Verification of The divergence exercise in the risk register** (P2-N225, specified)
-        P2-N197 is verified against its outcome.
-        [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
     - **The view's own writes recorded in the held state** (P2-N219, done 2026-12-05) [majodali/project-orchestrator-service]
       Under the mirror setting a write made through the view's own routes takes a held-state version like any other write, so the version sequence omits nothing before the cutover.
       after P2-N190

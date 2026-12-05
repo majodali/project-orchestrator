@@ -5310,7 +5310,7 @@
       "kind": "work",
       "title": "The divergence exercise in the risk register",
       "outcome": "R10's entry records the hand-made commit on the fixture repository, how the service detected and reported it, and the date, as the 2026-09-07 exercise is recorded there.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N137",
       "repository": null,
       "after": [
@@ -5323,7 +5323,7 @@
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": "The record half of criterion 16 of docs/plans/p2-n025-service-state-store.md: the divergence exercise written into R10's entry in docs/open-risks.md, as the 2026-09-07 exercise is recorded there.\n\nWhat a reviewer checks:\n1. R10's entry names the hand-made commit on majodali/orchestrator-preview, what the service did with it, how the divergence was reported, and the date.\n2. It reads as the record of something done, with its evidence, not as a plan to do it.\n\nIt is its own node because R10 lives in this repository while the exercise is the service's, and a node is claimed from one repository. Not P2-N138's work: that child rewrites R10's mitigation under criterion 19, and it waits on all of P2-N137, so it rebases on this entry rather than racing it.\n\nAfter the exercise itself."
     },
     {
@@ -5331,7 +5331,7 @@
       "kind": "check",
       "title": "Verification of The divergence exercise in the risk register",
       "outcome": "P2-N197 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N197",
       "repository": null,
       "after": [],
@@ -5342,7 +5342,7 @@
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": null
     },
     {
@@ -27784,7 +27784,7 @@
       "id": "T854",
       "node": "P2-N225",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqXLxyWyfjSPbNNCgx",
@@ -27793,13 +27793,27 @@
         "out": null
       },
       "opened": "2026-12-05T20:06:20Z",
-      "closed": null,
+      "closed": "2026-12-05T20:09:46Z",
       "base": "bfcfd3dadbfca48fb4c4261b70c4504ac8090348",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N197, the divergence exercise in the risk register, against its criteria and outcome, including the rework that followed T837's blocked close over the red check on pull request #211.",
+      "summary": "Both criteria met against primary sources: commit 32ffa8d is on majodali/orchestrator-preview's main, parent ca2e13e, 2026-12-05 03:38 UTC, one file, and the service's own mirror test replays it, corroborating R10's new paragraph. #211 is green at 54847e6, one file changed, no service-owned file touched.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "R10's Status and Class lines still name only the 2026-09-07 exercise (\"produced no divergence\"), now stale beside the new paragraph; left for P2-N138's criterion 19."
+        },
+        {
+          "kind": "process",
+          "text": "R21 was added to docs/open-risks.md in the same pull request, outside the node's two criteria, as D529 requires a process fault raised at close to be recorded there."
+        },
+        {
+          "kind": "process",
+          "text": "T837's blocking red check is cleared: D546's pin bump landed, and T846 made #211 green by merging main with no content change; Tests, state check succeeds at 54847e6."
+        }
+      ]
     },
     {
       "id": "T855",
