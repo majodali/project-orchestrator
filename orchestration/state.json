@@ -698,7 +698,7 @@
       "kind": "work",
       "title": "A verify close that finds its pull requests already merged",
       "outcome": "A verify close whose pull requests are all merged already does the done move in that commit, as criterion 8 of the merge rule's specification says, so an owner-approves node is not held gated for a merge that has happened.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N008",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -711,6 +711,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-05 (D524, raised by the implementer of P6-N028 at T807 and answered as its default). This node's plan needs no file (D137, standing): docs/specs/p6-n008-merge-rule-on-a-node.md, criterion 8, is its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204).\n\nWhy. P6-N027 is done and its task summaries say all fourteen criteria of the specification were met. T807's session read the compiled model: closeOut's verify case and mergesAtClose consult only deferredCauses (the merge rule, parked decisions), never GitHub's merged state, so an owner-approves node always holds gated at that close even when every pull request is merged. Criterion 8 was claimed and not built.\n\nCriteria.\n1. Criterion 8 of the specification is built as written: at a verify close closed, when every pull request the node's tasks carry is already merged, the done move happens in that commit and no hold is written.\n2. The merged state is read from where the service already reads it at close, with no new grant; the pull request says how many GitHub requests the read adds.\n3. One pull request unmerged among several keeps today's behaviour. Tests cover all merged, one unmerged, and a node with no pull request.\n4. docs/process/merging.md in majodali/project-orchestrator describes the narrower behaviour today; the pull request names the sentence that must change there, and that change is an ask at close, not made from this repository.\n5. P6-N027's record is not rewritten: this node's own record says what was claimed and what was built.\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+    },
+    {
+      "id": "P6-N041",
+      "kind": "check",
+      "title": "Verification of A verify close that finds its pull requests already merged",
+      "outcome": "P6-N040 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N040",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N009",
@@ -27344,7 +27363,7 @@
       "id": "T842",
       "node": "P6-N040",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuWNYc9urgMNEhMVw6",
@@ -27353,11 +27372,11 @@
         "out": null
       },
       "opened": "2026-12-05T09:32:36Z",
-      "closed": null,
+      "closed": "2026-12-05T09:46:09Z",
       "base": "e3fe1afcbb6b89a17e7b0edc8a6d789f9159983d",
-      "ref": null,
-      "pr": null,
-      "summary": "Build criterion 8 of the merge-rule spec: a verify close whose pull requests are all already merged does the done move in that commit instead of holding the node gated.",
+      "ref": "acc73be24fe247d823ce941b3ce98800ecbc6bd1",
+      "pr": "majodali/project-orchestrator-service#162",
+      "summary": "Built criterion 8: task_close reads, for a verify close on an owner-approves node with no open parked decision, whether every pull request already answers merged on GitHub; closeOut then does the done move in that commit instead of holding gated. Tests cover all merged, one unmerged among several, no pull request, and a parked decision still deferring despite a merge.",
       "notes": null,
       "taken": "service"
     },
@@ -36003,6 +36022,18 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T838 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D550",
+      "node": "P6-N040",
+      "question": "docs/process/merging.md (majodali/project-orchestrator), \"The three paths that finish the node\", bullet 2 (\"The hand merge, noticed\") currently reads: \"A hand merge before the verification closes still holds at that close: no seam there reads GitHub's merged state, so the node waits for this path or the accept, same as any other hand merge.\" This is now wrong: PR #162 (merged) makes a verify close read GitHub's merged state and finish the node at that close when every pull request is already merged and no parked decision is open. Should P6-N028 (or a new node) correct that sentence to describe the new behaviour?",
+      "options": [],
+      "default": "Yes: add a node (or reopen P6-N028 if still open) to correct the sentence in majodali/project-orchestrator, naming PR #162.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T842 at close.",
       "standing": false,
       "source": null
     }

@@ -16,6 +16,7 @@ Open decisions:
 - D546 on The divergence exercise in the risk register (P2-N197): R21 (new, docs/open-risks.md): this and every other pull request's npm run check fails because package.json pins project-orchestrator-service at eae58e6 (PR #154), behind the service's own main at 1f124a2 (PR #158). Bump the pin now in its own dedicated task, as T797 did for the same fault on P6-N028? Default: Bump package.json's and package-lock.json's project-orchestrator-service pin to the service's current main in a dedicated task, the same fix T797 applied.
 - D548 on The plan always checked by the version that wrote it (P2-N218): #212 (this node's specification) cannot merge: State check fails because the pin eae58e6 is behind the deployed service 1f124a2, as it does on main. Bump the pin in a dedicated task, or in #212 itself? Default: Bump the pin to the deployed commit in a dedicated task, the answer D546 already defaults to, so one fix unblocks every pull request; this step is then re-offered and closes on #212 unchanged.
 - D549 on Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service]: How does majodali/project-orchestrator#215 reach main while every pull request's Checks fail on the pinned plan-state's renderings of docs/plan.md and docs/backlog.md (R21, D530, D546)? Default: Move package.json's pin to the deployed service's commit, as D530 and D546 settle it; this step then closes again on the same pull request
+- D550 on A verify close that finds its pull requests already merged (P6-N040) [majodali/project-orchestrator-service]: docs/process/merging.md (majodali/project-orchestrator), "The three paths that finish the node", bullet 2 ("The hand merge, noticed") currently reads: "A hand merge before the verification closes still holds at that close: no seam there reads GitHub's merged state, so the node waits for this path or the accept, same as any other hand merge." This is now wrong: PR #162 (merged) makes a verify close read GitHub's merged state and finish the node at that close when every pull request is already merged and no parked decision is open. Should P6-N028 (or a new node) correct that sentence to describe the new behaviour? Default: Yes: add a node (or reopen P6-N028 if still open) to correct the sentence in majodali/project-orchestrator, naming PR #162.
 
 Gated nodes:
 
@@ -39,7 +40,6 @@ Gated nodes:
 ## In flight
 
 - The merge rule in the process pages (P6-N028) [verifying] — T841
-- A verify close that finds its pull requests already merged (P6-N040) [majodali/project-orchestrator-service] [executing] — T842
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The journal-only view actions in the held state (P2-N226) [majodali/project-orchestrator-service] [executing] — T844
 
@@ -47,6 +47,7 @@ Gated nodes:
 
 - Adoption by Allegro (P6-N001) [broken-down]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down]
+- A verify close that finds its pull requests already merged (P6-N040) [majodali/project-orchestrator-service] [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
@@ -192,8 +193,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     - check: **Verification of The merge rule in the process pages** (P6-N037, specified, blocked: T815: Criteria 1-8 met at head b6b91dc: five commands run by hand pass (check 0 violations, 282 tests, lint, format, sync_agents in sync), every page claim checked against the service at d353ebc. The close precondition fails: PR #205 is dirty, package.json and package-lock.json conflicting with main's newer pin eae58e6. Rework merges origin/main, keeping eae58e6.)
       P6-N028 is verified against its outcome.
       [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md)
-  - **A verify close that finds its pull requests already merged** (P6-N040, executing) [majodali/project-orchestrator-service]
+  - **A verify close that finds its pull requests already merged** (P6-N040, verifying) [majodali/project-orchestrator-service]
     A verify close whose pull requests are all merged already does the done move in that commit, as criterion 8 of the merge rule's specification says, so an owner-approves node is not held gated for a merge that has happened.
+    1 open decision
     Note: Added at the owner's instruction, 2026-12-05 (D524, raised by the implementer of P6-N028 at T807 and answered as its default). This node's plan needs no file (D137, standing): docs/specs/p6-n008-merge-rule-on-a-node.md, criterion 8, is its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204). Why. P6-N027 is done and its task summaries say all fourteen criteria of the specification were met. T807's session read the compiled model: closeOut's verify case and mergesAtClose consult only deferredCauses (the merge rule, parked decisions), never GitHub's merged state, so an owner-approves node always holds gated at that close even when every pull request is merged. Criterion 8 was claimed and not built. Criteria. 1. Criterion 8 of the specification is built as written: at a verify close closed, when every pull request the node's tasks carry is already merged, the done move happens in that commit and no hold is written. 2. The merged state is read from where the service already reads it at close, with no new grant; the pull request says how many GitHub requests the read adds. 3. One pull request unmerged among several keeps today's behaviour. Tests cover all merged, one unmerged, and a node with no pull request. 4. docs/process/merging.md in majodali/project-orchestrator describes the narrower behaviour today; the pull request names the sentence that must change there, and that change is an ask at close, not made from this repository. 5. P6-N027's record is not rewritten: this node's own record says what was claimed and what was built. 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.
 - **The review rules** (P6-N009, identified) [majodali/project-orchestrator-service]
   A verify claim can withhold the worker's account, a verify is refused to the session that closed the previous one, a parent is verified against its specification's questions, and every round is kept as a file.
