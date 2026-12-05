@@ -35843,6 +35843,26 @@
       "rationale": "Asked by T836 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D547",
+      "node": null,
+      "question": "The D423 trial reached forty-seven of its fifty closures on 2026-12-05 with none reversed. Does it continue, and to what limit?",
+      "options": [
+        "Continue, and stop to ask again after one hundred closures in all or the first one the owner reverses",
+        "Continue with another twenty",
+        "End the trial: the attached assistant asks on every decision again"
+      ],
+      "default": "Continue with another twenty",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Opened by the attached assistant to record the owner's answer of 2026-12-05.",
+      "answeredBy": null,
+      "ownerWords": null,
+      "standing": false,
+      "source": null,
+      "replaces": null,
+      "replacedBy": null
     }
   ],
   "fences": {
