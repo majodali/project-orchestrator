@@ -37482,9 +37482,9 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-05, 21:00Z. Two pull requests wait for the owner's merge in majodali/project-orchestrator: #222 (one sentence in docs/process/merging.md, D550) and #220 (the companion to P2-N230, D557). Decisions waiting: D552 (one write on the preview deployment so a run exists for P6-N011's criterion 2), D558 (one real rerun of a failed check from the view, after P2-N234 deploys). Production and preview deploys both pass with the roles the owner edited. P6-N040 is done: a verify close whose pull requests are merged finishes the node. D423 closures: 55 of 100.",
-    "at": "2026-12-05T21:58:19Z",
+    "text": "2026-12-05, 22:30Z. One decision waits: D552 (P6-N011). The assistant made the one claim on the preview fixture and no run started: a run starts only at a real fire, and the fixture has no fire settings, so criterion 2 cannot be met there as D552's default supposed. The owner decides between striking the criterion and a real run. Later, for the owner from the view: one real rerun of a failed check once P2-N234 is live (D558), and one real merge-watch report for P2-N235 (D560). Merged today by the owner: majodali/project-orchestrator#214, #220, #222. Production and preview deploys pass. D423 closures: 57 of 100.",
+    "at": "2026-12-05T22:08:50Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "13215678540dec46082d6a286caa9fb6d0a33456"
+    "sha": "6e828cb248f739e25db92824b64ba57362766152"
   }
 }
