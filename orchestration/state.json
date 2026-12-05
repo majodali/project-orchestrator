@@ -8470,10 +8470,7 @@
       "parent": "P2-N211",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T787: All seven criteria met at 2052b6a (checks green; build, 1240 tests, lint, format pass). Blocked only on merge: since #126 landed, #153 conflicts with main in src/view/nodePage.ts, src/view/nodePanel.ts and src/view/routes.ts, so the service refuses the close. Rework: rebase onto main, no criteria change."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -26679,7 +26676,7 @@
       "id": "T826",
       "node": "P2-N211",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqKxcnBTzXrM5sQsBU",
@@ -26688,11 +26685,11 @@
         "out": null
       },
       "opened": "2026-12-05T02:38:14Z",
-      "closed": null,
+      "closed": "2026-12-05T02:54:36Z",
       "base": "931bb4e1cd6fec88c2047a8a8e57541b7218616a",
-      "ref": null,
-      "pr": null,
-      "summary": "Rebase PR #153 onto main to resolve conflicts in src/view/nodePage.ts, nodePanel.ts, routes.ts from #126; no criteria change.",
+      "ref": "cf61cfd20ebeb679f096fed759f6a4d7fd82b224",
+      "pr": "majodali/project-orchestrator-service#153",
+      "summary": "Merged main into #153 (no criteria change) to resolve conflicts in nodePage.ts, nodePanel.ts, routes.ts from #126's iteration view; threaded the quiet badge through prep rows and the latest iteration's open half. Fixed the tools/list count assertion (23->24: main's own tool plus task_check_quiet). Build, 1390 tests, lint, format and CI (incl. Browser checks) all green; PR is mergeable/clean.",
       "notes": null,
       "taken": "service"
     }
