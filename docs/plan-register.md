@@ -271,7 +271,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N230 [done] A retired address that says where to go — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
     - P2-N231 [specified] The three copies named on the one page — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
   - P2-N223 [broken-down] Operations on AWS from source control, with guardrails — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
-    - P2-N232 [executing] The deploy roles' policies in source control — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-iam-in-source-control.md
+    - P2-N232 [verifying] The deploy roles' policies in source control — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-iam-in-source-control.md
     - P2-N233 [specified] The first applied change and the containment AWS enforces — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-iam-in-source-control.md
     - P2-N234 [verifying] Rerunning a failed run from the view — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N235 [verifying] A stack's last failure in plain words — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md

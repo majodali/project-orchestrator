@@ -8799,7 +8799,7 @@
       "kind": "work",
       "title": "The deploy roles' policies in source control",
       "outcome": "The deploy roles' policies and trusts, the operations principals, the apply script and its workflow are checked files in the service repository, and nothing has been applied.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -8813,6 +8813,25 @@
       "done": null,
       "note": "Slot C1a of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 1-10 and 13 of docs/specs/p2-n223-iam-in-source-control.md. Every name it uses is fixed in docs/specs/p2-n223-aws-operations.md, \"The names, fixed once\"; no child invents one.\n\nNothing reaches AWS here. The four deploy-role documents land byte-equal to the pages' blocks, the five bootstrap documents are the owner's to paste at O11, and the apply workflow is not run: C1b is the first apply.\n\nowner-approves, because it adds .github/workflows/ops-apply.yml and the service's App holds no workflows permission (D509, P6-N008). The service repository has no root fence, which is the owner's to approve and the plan declined to ask for, so this node carries none.",
       "mergeRule": "owner-approves"
+    },
+    {
+      "id": "P2-N242",
+      "kind": "check",
+      "title": "Verification of The deploy roles' policies in source control",
+      "outcome": "P2-N232 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N232",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n223-aws-operations.md",
+        "spec": "docs/specs/p2-n223-iam-in-source-control.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N233",
@@ -28600,7 +28619,7 @@
       "id": "T869",
       "node": "P2-N232",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mtj1Xvf8PtWUAHAdse",
@@ -28609,13 +28628,19 @@
         "out": null
       },
       "opened": "2026-12-05T21:57:35Z",
-      "closed": null,
+      "closed": "2026-12-05T22:15:41Z",
       "base": "7f2b8b61d19f0335534f34f1624d1fa3125456af",
-      "ref": null,
-      "pr": null,
-      "summary": "Add ops/iam/ documents (deploy-role + bootstrap JSON + manifest), scripts/ops-apply.sh, .github/workflows/ops-apply.yml, the drift check, runbook O11, and CODEOWNERS — nothing applied to AWS.",
+      "ref": "3eb70664aa219204845e7edc4f195cfa06d12485",
+      "pr": "majodali/project-orchestrator-service#169",
+      "summary": "Added ops/iam/ (4 deploy-role docs byte-equal to the pages, 5 bootstrap docs, manifest.json), scripts/ops-apply.sh, .github/workflows/ops-apply.yml, a drift-check job in checks.yml, docs/runbook.md O11, docs/ops-iam-boundary-review.md, CODEOWNERS, and both pages' O7 amendments. Nothing applied to AWS. Build/test/lint/format pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The operations boundary, checked statement by statement",
+          "path": "docs/ops-iam-boundary-review.md"
+        }
+      ]
     },
     {
       "id": "T870",
