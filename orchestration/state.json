@@ -27842,6 +27842,27 @@
       "summary": "Break P2-N218 into the four children the specification names: the installed package checked against the pin, the plan checked by the version that wrote it, a retired address that says where to go, and the three copies named on the one page.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T857",
+      "node": "P2-N223",
+      "step": "break down",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mt6bn1Nmnzy5d9hWDk",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T20:09:24Z",
+      "closed": null,
+      "base": "150dbee9bcdb1572ba27fdb0955d50f261c8a967",
+      "ref": null,
+      "pr": null,
+      "summary": "Break down P2-N223 into children from the accepted specification: enter the six specified children with their outcomes, criteria, repositories and starts, leading with a thin end-to-end slice.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
