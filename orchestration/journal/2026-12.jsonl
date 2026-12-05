@@ -2520,3 +2520,4 @@
 {"ts":"2026-12-05T19:46:58Z","event":"fired","node":"P6-N037","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MtrHLaLBYqKMKqG9QW"}
 {"ts":"2026-12-05T19:46:58Z","event":"fired-session","node":"P6-N037","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","sessionId":"cse_015Vm2MrZbvcf6SvPF3EeMqs","sessionUrl":"https://claude.ai/code/cse_015Vm2MrZbvcf6SvPF3EeMqs"}
 {"ts":"2026-12-05T19:46:58Z","event":"fired","node":"P6-N041","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MtrHLaLBYqKMKqG9QW"}
+{"ts":"2026-12-05T19:47:29Z","event":"state-written","task":null,"node":"P2-N222","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"374d48d051f9ceb8a3e9cecb54987d55332fbfc2","note":"decision_close D535: Apply as this PR documents them, then re-run a production and a preview deploy [no task; the owner's instruction: \"Policies and PREVIEW_DEPLOYS both updated\"]"}

@@ -35804,9 +35804,11 @@
         "Apply them at a different scope than documented"
       ],
       "default": "Apply as this PR documents them, then re-run a production and a preview deploy",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T829 at close.",
+      "chosen": "Apply as this PR documents them, then re-run a production and a preview deploy",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer. The owner applied them to both roles with the corrections recorded in P2-N222's note the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Policies and PREVIEW_DEPLOYS both updated",
       "standing": false,
       "source": null
     },
