@@ -27243,7 +27243,7 @@
       "id": "T839",
       "node": "P2-N218",
       "step": "specify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MszkYhYzD2AqnN517t",
@@ -27252,13 +27252,19 @@
         "out": null
       },
       "opened": "2026-12-05T09:27:27Z",
-      "closed": null,
+      "closed": "2026-12-05T09:37:32Z",
       "base": "5539e2753f6bb0d2383e6486b42191a19921ce1f",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify P2-N218: write the criteria for keeping the three copies current at the depth the work needs, carry D530's answer into them, and say whether the node offers execute or break down.",
+      "ref": "459f883",
+      "pr": "majodali/project-orchestrator#212",
+      "summary": "Specification complete on #212: D530's B1 as criterion 4, child B unblocked, criterion 10 amended (a stale install fails the check, 2 violations over clean main), criteria 15-17 added, next is break down. The close cannot merge it: State check fails on pin drift (eae58e6 behind 1f124a2), as on main. Asked.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Specification: the three copies kept current",
+          "path": "docs/plans/p2-n218-copies-current-spec.md"
+        }
+      ]
     },
     {
       "id": "T840",
@@ -35905,6 +35911,22 @@
       "source": null,
       "replaces": null,
       "replacedBy": null
+    },
+    {
+      "id": "D548",
+      "node": "P2-N218",
+      "question": "#212 (this node's specification) cannot merge: State check fails because the pin eae58e6 is behind the deployed service 1f124a2, as it does on main. Bump the pin in a dedicated task, or in #212 itself?",
+      "options": [
+        "Bump the pin in a dedicated task, as D546 already defaults to; this step is then re-offered and closes on #212 unchanged",
+        "Let #212 carry the bump: the re-offered step moves package.json and package-lock.json to 1f124a2 alongside the specification",
+        "Something else"
+      ],
+      "default": "Bump the pin to the deployed commit in a dedicated task, the answer D546 already defaults to, so one fix unblocks every pull request; this step is then re-offered and closes on #212 unchanged.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T839 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
