@@ -8685,10 +8685,7 @@
       "parent": "P2-N228",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T866: Criterion 10 not met: the record shows a pre-fix stale run (eed3469 vs pin 1f124a2) and a matched run, but names no run of the fixed hook or installForCloud bridging them — the session-side reading the specification says is not criterion 10 met. Criteria 1, 2, 3, 13, 14 met; my own runs pass."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -28687,7 +28684,7 @@
       "id": "T873",
       "node": "P2-N228",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtEKNMx5qKYYGJxUT1",
@@ -28696,11 +28693,11 @@
         "out": null
       },
       "opened": "2026-12-05T22:09:08Z",
-      "closed": null,
+      "closed": "2026-12-05T22:14:05Z",
       "base": "1e2a5ea5c80143629284cfa2e53e405eb542ba4d",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of T858/#217: record a run of the fixed hook/installForCloud bridging the stale install to the matched state, to satisfy criterion 10.",
+      "ref": "36237a1f2e65cee87f4be833a34755d59a51b0d4",
+      "pr": "majodali/project-orchestrator#217",
+      "summary": "Rework: criterion 10 now records a run of the fixed installForCloud itself, not two separate check states. This real cloud session's own stale install (eed3469 vs pin 1f124a2) was bridged by running the fixed hook, which reinstalled to match the pin; npm run check went from 2 violations/2 warnings to 0/1. No code change; PR #217 body updated.",
       "notes": null,
       "taken": "service"
     },
