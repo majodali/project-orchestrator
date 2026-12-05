@@ -34,6 +34,7 @@ Gated nodes:
 
 - Verification of The preview reservation and the tool that takes it (P2-N220) [majodali/project-orchestrator-service] [specified] — T885
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
+- Verification of The deploy roles' policies in source control (P2-N242) [majodali/project-orchestrator-service] [specified] — T886
 
 ## In progress, children carry the work
 
@@ -1074,6 +1075,9 @@ Documents: [plan](plans/orchestration-service.md).
     The deploy roles' policies and trusts, the operations principals, the apply script and its workflow are checked files in the service repository, and nothing has been applied.
     [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md)
     Note: Slot C1a of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 1-10 and 13 of docs/specs/p2-n223-iam-in-source-control.md. Every name it uses is fixed in docs/specs/p2-n223-aws-operations.md, "The names, fixed once"; no child invents one. Nothing reaches AWS here. The four deploy-role documents land byte-equal to the pages' blocks, the five bootstrap documents are the owner's to paste at O11, and the apply workflow is not run: C1b is the first apply. owner-approves, because it adds .github/workflows/ops-apply.yml and the service's App holds no workflows permission (D509, P6-N008). The service repository has no root fence, which is the owner's to approve and the plan declined to ask for, so this node carries none.
+    - check: **Verification of The deploy roles' policies in source control** (P2-N242, specified) [majodali/project-orchestrator-service]
+      P2-N232 is verified against its outcome.
+      [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md)
   - **The first applied change and the containment AWS enforces** (P2-N233, specified) [majodali/project-orchestrator-service]
     A merged change under ops/iam/ was applied through the operations environment after the owner's bootstrap, and what AWS refuses is recorded.
     after P2-N232 · [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md)
