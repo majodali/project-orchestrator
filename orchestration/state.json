@@ -37373,9 +37373,11 @@
         "Waive the real-rerun half for this slice: the stubbed route test plus the direct HTTP-shape unit test stand in for it"
       ],
       "default": "Once this PR merges and deploys, perform one real rerun on a live failed post-merge check (through the deployed view, with the App's own credentials) and record it against this node before it closes",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T859 at close.",
+      "chosen": "Once this PR merges and deploys, perform one real rerun on a live failed post-merge check (through the deployed view, with the App's own credentials) and record it against this node before it closes",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer. The rerun is the owner's, from the deployed view; the attached assistant tells the owner when the operation is live and which failed check to use.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3 & 4 - go ahead as recommended.",
       "standing": false,
       "source": null
     },
