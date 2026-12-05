@@ -8883,7 +8883,10 @@
       "parent": "P2-N234",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T876: Criterion 2 not met: the operation reruns on the view's project, not the run's own repository. The form and route carry no repository, so a button on a merge-watch report for project-orchestrator-service (15 of 16 recorded) would 404. Criteria 1, 3 and 8 met. The real rerun remains outstanding under D558."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -28841,7 +28844,7 @@
       "id": "T876",
       "node": "P2-N241",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqmBfyBdDTCtxs1nAW",
@@ -28850,13 +28853,31 @@
         "out": null
       },
       "opened": "2026-12-05T22:13:20Z",
-      "closed": null,
+      "closed": "2026-12-05T22:18:24Z",
       "base": "13cab40a648857dbdb9825e38a82bc8f00ef0b71",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N234, Rerunning a failed run from the view, against its criteria in docs/specs/p2-n223-aws-operations.md.",
+      "summary": "Criterion 2 not met: the operation reruns on the view's project, not the run's own repository. The form and route carry no repository, so a button on a merge-watch report for project-orchestrator-service (15 of 16 recorded) would 404. Criteria 1, 3 and 8 met. The real rerun remains outstanding under D558.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "defect",
+          "text": "parts.ts posts the run id to the view project's own operation path; routes.ts reruns on that path's owner/repo, not the run's repository, so a cross-repository run 404s."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 2 (plan 11): no real rerun of a failed post-merge check was performed; D558 defers it to after merge and deploy."
+        },
+        {
+          "kind": "test-gap",
+          "text": "test/viewOperation.test.ts asserts rerun(majodali, project-orchestrator, 47214781659); that run is a project-orchestrator-service run (D477's line), so the test fixes the wrong pairing."
+        },
+        {
+          "kind": "process",
+          "text": "Under on-green, criterion 2's real rerun cannot be evidenced before the node closes: the merge that deploys the code is the service's own act on a closed verification."
+        }
+      ]
     },
     {
       "id": "T877",
