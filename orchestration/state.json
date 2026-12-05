@@ -680,10 +680,7 @@
       "parent": "P6-N028",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T815: Criteria 1-8 met at head b6b91dc: five commands run by hand pass (check 0 violations, 282 tests, lint, format, sync_agents in sync), every page claim checked against the service at d353ebc. The close precondition fails: PR #205 is dirty, package.json and package-lock.json conflicting with main's newer pin eae58e6. Rework merges origin/main, keeping eae58e6."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -27342,7 +27339,7 @@
       "id": "T841",
       "node": "P6-N028",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqFJ5ARct1CqnhKYZA",
@@ -27351,11 +27348,11 @@
         "out": null
       },
       "opened": "2026-12-05T09:32:02Z",
-      "closed": null,
+      "closed": "2026-12-05T09:53:57Z",
       "base": "b67f6418bb87da1e13b02586e288d8f41e6cd06d",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: resolve PR #205's merge conflict against main's newer project-orchestrator-service pin (eae58e6).",
+      "ref": "69a14760a6be8ac04396606c22c3a9625b94caac",
+      "pr": "majodali/project-orchestrator#205",
+      "summary": "Resolved PR #205's conflict: kept main's newer project-orchestrator-service pin (eae58e6) over package.json/package-lock.json. Merging main also exposed invariant 9 (docs/plan.md, docs/backlog.md stale) at eae58e6; bumped the pin further to the service's current main (1f124a2), the same fix T797 applied before, which clears it. check/test/lint/format/typecheck/sync_agents all pass; PR #205 is clean and green.",
       "notes": null,
       "taken": "service"
     },

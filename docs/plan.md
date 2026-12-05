@@ -39,7 +39,6 @@ Gated nodes:
 
 ## In flight
 
-- The merge rule in the process pages (P6-N028) [verifying] — T841
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The journal-only view actions in the held state (P2-N226) [majodali/project-orchestrator-service] [executing] — T844
 
@@ -47,6 +46,7 @@ Gated nodes:
 
 - Adoption by Allegro (P6-N001) [broken-down]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down]
+- The merge rule in the process pages (P6-N028) [verifying]
 - A verify close that finds its pull requests already merged (P6-N040) [majodali/project-orchestrator-service] [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
@@ -79,7 +79,6 @@ Gated nodes:
 ## Blocked
 
 - The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service] [planned] — T840: Specification written in two documents and pushed as PR #213; the plan's service child re-cut into A1 and A2. The close is refused: PR #213's state check is red, and so is clean main's — the renderer pinned at eae58e6 disagrees with the live service's. That is D546 and R21. Bump the pin to unblock.
-- Verification of The merge rule in the process pages (P6-N037) [specified] — T815: Criteria 1-8 met at head b6b91dc: five commands run by hand pass (check 0 violations, 282 tests, lint, format, sync_agents in sync), every page claim checked against the service at d353ebc. The close precondition fails: PR #205 is dirty, package.json and package-lock.json conflicting with main's newer pin eae58e6. Rework merges origin/main, keeping eae58e6.
 - Verification of What a run measures (P6-N039) [majodali/project-orchestrator-service] [specified] — T843: Criteria 1, 3 and 4 met at main 712d600 and service 1f124a2: check clean, 1410 tests pass, both asks carried. Criterion 2 not met: the fixture project majodali/orchestrator-preview (D526) carries no run — no node has a budget and no run-started line exists in any commit — and only the preview deployment serves it.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The divergence exercise in the risk register (P2-N225) [specified] — T837: Both node criteria are met and evidenced against primary sources. Verification fails on the pull request's own check: Tests, state check is red at #211 head 45d5f4d. The cause is R21's stale service pin, reproduced on main at ac1214b with no part of #211, so #211 cannot be merged. Rework: make #211 green, D546's own default bump.
@@ -190,9 +189,6 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's process pages, role pages and vocabulary carry the merge rule: the field, its resolution, what a pass does under owner approves, and the three paths that finish the node.
     after P6-N027 · [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md)
     Note: Child B of P6-N008, from its plan (docs/plans/p6-n008-merge-rule-on-a-node.md, The children) and its specification (docs/specs/p6-n008-merge-rule-on-a-node.md, Entered by the break down step). Entered specified by the break down step, T617, so it offers execute and needs no planning step of its own. Its criteria are the eight of the plan, "Criteria of child B (P6-N028)", which T617 revised to carry the specification's amendments in place, so that list is read on its own: 1 names who may set each value and who may clear it (D433, D440), 2 is the new page docs/process/merging.md with a reader line and four sections (D434), 4 adds that a session may only raise the rule, 5 is the vocabulary row as its own requirement, 6 the checks, 7 that no page claims a behaviour child A did not build, and 8, added by T617, that the triager's description on docs/process/how-we-work.md and docs/process/task-loop.md names merge_rule_check as part of its hourly run (D441). The triager's stored prompt is not this child's: editing it is the owner's alone (D238), carried as the parked decision on P6-N008. Writes majodali/project-orchestrator, this repository, in the project's permanently approved scope (RU-016). Waits on P6-N027, child A, because it describes what child A enforces; no page may claim a behaviour child A did not build (criterion 7). Independent of P6-N005 to P6-N007 and P6-N009 to P6-N011 (RU-018).
-    - check: **Verification of The merge rule in the process pages** (P6-N037, specified, blocked: T815: Criteria 1-8 met at head b6b91dc: five commands run by hand pass (check 0 violations, 282 tests, lint, format, sync_agents in sync), every page claim checked against the service at d353ebc. The close precondition fails: PR #205 is dirty, package.json and package-lock.json conflicting with main's newer pin eae58e6. Rework merges origin/main, keeping eae58e6.)
-      P6-N028 is verified against its outcome.
-      [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md)
   - **A verify close that finds its pull requests already merged** (P6-N040, verifying) [majodali/project-orchestrator-service]
     A verify close whose pull requests are all merged already does the done move in that commit, as criterion 8 of the merge rule's specification says, so an owner-approves node is not held gated for a merge that has happened.
     1 open decision
