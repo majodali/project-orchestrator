@@ -23,6 +23,7 @@ Open decisions:
 - D543 on Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service]: Two gates on an AWS change, or one? The plan job prints the diff before the apply job runs. Default: A
 - D544 on Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service]: May the service's function ever hold AWS power for an operation? Default: A
 - D545 on Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service]: Ratify or strike the three terms the plan introduces: an operation (one named, allowlisted action on the deployment's infrastructure, never a free command), the operations role (the IAM role the apply job assumes), the operations boundary (the managed policy attached as a permissions boundary to those roles). Default: Ratify all three
+- D546 on The divergence exercise in the risk register (P2-N197): R21 (new, docs/open-risks.md): this and every other pull request's npm run check fails because package.json pins project-orchestrator-service at eae58e6 (PR #154), behind the service's own main at 1f124a2 (PR #158). Bump the pin now in its own dedicated task, as T797 did for the same fault on P6-N028? Default: Bump package.json's and package-lock.json's project-orchestrator-service pin to the service's current main in a dedicated task, the same fix T797 applied.
 
 Gated nodes:
 
@@ -48,7 +49,6 @@ Gated nodes:
 ## In flight
 
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
-- The divergence exercise in the risk register (P2-N197) [executing] — T836
 
 ## In progress, children carry the work
 
@@ -66,6 +66,7 @@ Gated nodes:
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
+- The divergence exercise in the risk register (P2-N197) [verifying]
 - The deploy roles' statements for the held state (P2-N222) [majodali/project-orchestrator-service] [verifying]
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
 
@@ -734,9 +735,9 @@ Documents: [plan](plans/orchestration-service.md).
       task_close's merge and pull-request steps, and every answer that cites a commit, read the mirrored version and refuse naming the pending version while the record is behind.
       after P2-N190 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
       Note: Rule 3 of docs/plans/p2-n025-service-state-store.md, nothing irreversible against an unmirrored version: criterion 13, at the depth docs/specs/p2-n025-held-state.md, "C4 — the held state", gives it. What a reviewer checks: 1. (criterion 13) task_close's merge step and its pull-request step read mirroredVersion and refuse, naming the pending version, while the record is behind. 2. Any answer that cites a commit does the same, and every answer names its version and whether it is mirrored. 3. The refusal names the version, not a bare failure: the session is told which version is pending and stops, as it stops today when the service cannot be reached. 4. A version pending past its retries is already the divergence report of criterion 12's dead-letter queue; the refusal still names it rather than falling silent. After the store and the mirror, whose mirroredVersion it reads. Independent of criteria 15 and 16's child (RU-018). It lands before the immediate answer because under mirror today's git write keeps the record level and nothing is ever pending, while under on it can be.
-    - **The divergence exercise in the risk register** (P2-N197, executing)
+    - **The divergence exercise in the risk register** (P2-N197, verifying)
       R10's entry records the hand-made commit on the fixture repository, how the service detected and reported it, and the date, as the 2026-09-07 exercise is recorded there.
-      after P2-N192 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
+      after P2-N192 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md) · 1 open decision
       Note: The record half of criterion 16 of docs/plans/p2-n025-service-state-store.md: the divergence exercise written into R10's entry in docs/open-risks.md, as the 2026-09-07 exercise is recorded there. What a reviewer checks: 1. R10's entry names the hand-made commit on majodali/orchestrator-preview, what the service did with it, how the divergence was reported, and the date. 2. It reads as the record of something done, with its evidence, not as a plan to do it. It is its own node because R10 lives in this repository while the exercise is the service's, and a node is claimed from one repository. Not P2-N138's work: that child rewrites R10's mitigation under criterion 19, and it waits on all of P2-N137, so it rebases on this entry rather than racing it. After the exercise itself.
     - **The view's own writes recorded in the held state** (P2-N219, verifying) [majodali/project-orchestrator-service]
       Under the mirror setting a write made through the view's own routes takes a held-state version like any other write, so the version sequence omits nothing before the cutover.

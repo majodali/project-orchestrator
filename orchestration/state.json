@@ -5250,7 +5250,7 @@
       "kind": "work",
       "title": "The divergence exercise in the risk register",
       "outcome": "R10's entry records the hand-made commit on the fixture repository, how the service detected and reported it, and the date, as the 2026-09-07 exercise is recorded there.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N137",
       "repository": null,
       "after": [
@@ -5265,6 +5265,25 @@
       },
       "done": null,
       "note": "The record half of criterion 16 of docs/plans/p2-n025-service-state-store.md: the divergence exercise written into R10's entry in docs/open-risks.md, as the 2026-09-07 exercise is recorded there.\n\nWhat a reviewer checks:\n1. R10's entry names the hand-made commit on majodali/orchestrator-preview, what the service did with it, how the divergence was reported, and the date.\n2. It reads as the record of something done, with its evidence, not as a plan to do it.\n\nIt is its own node because R10 lives in this repository while the exercise is the service's, and a node is claimed from one repository. Not P2-N138's work: that child rewrites R10's mitigation under criterion 19, and it waits on all of P2-N137, so it rebases on this entry rather than racing it.\n\nAfter the exercise itself."
+    },
+    {
+      "id": "P2-N225",
+      "kind": "check",
+      "title": "Verification of The divergence exercise in the risk register",
+      "outcome": "P2-N197 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N197",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n025-service-state-store.md",
+        "spec": "docs/specs/p2-n025-held-state.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N219",
@@ -27078,7 +27097,7 @@
       "id": "T836",
       "node": "P2-N197",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqfaKTreezGHSWopi9",
@@ -27087,13 +27106,19 @@
         "out": null
       },
       "opened": "2026-12-05T07:37:02Z",
-      "closed": null,
+      "closed": "2026-12-05T07:47:42Z",
       "base": "b60a45562ea7955ec88b9abdb1a42752fbae8122",
-      "ref": null,
-      "pr": null,
-      "summary": "Write the divergence exercise (hand-made commit 32ffa8d on majodali/orchestrator-preview, detected and reported) into R10's entry in docs/open-risks.md, as the 2026-09-07 exercise is recorded there.",
+      "ref": "45d5f4de8e88358020f7fc70c82d6efc3c6ec5c0",
+      "pr": "majodali/project-orchestrator#211",
+      "summary": "R10's entry in docs/open-risks.md now records the 2026-12-05 divergence exercise: the real hand-made commit 32ffa8d on majodali/orchestrator-preview, how the mirror's check detected and reported it, and the date, per criterion 16. Added R21 for an unrelated pre-existing CI failure found while closing (stale service pin).",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "R10's new paragraph, the 2026-12-05 divergence exercise",
+          "path": "docs/open-risks.md"
+        }
+      ]
     }
   ],
   "decisions": [
@@ -35577,6 +35602,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T833 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D546",
+      "node": "P2-N197",
+      "question": "R21 (new, docs/open-risks.md): this and every other pull request's npm run check fails because package.json pins project-orchestrator-service at eae58e6 (PR #154), behind the service's own main at 1f124a2 (PR #158). Bump the pin now in its own dedicated task, as T797 did for the same fault on P6-N028?",
+      "options": [
+        "Bump the pin now in a dedicated task",
+        "Leave it for whichever task next needs green CI",
+        "Something else"
+      ],
+      "default": "Bump package.json's and package-lock.json's project-orchestrator-service pin to the service's current main in a dedicated task, the same fix T797 applied.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T836 at close.",
       "standing": false,
       "source": null
     }
