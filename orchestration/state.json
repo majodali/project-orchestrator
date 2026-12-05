@@ -5271,7 +5271,7 @@
       "kind": "work",
       "title": "The view's own writes recorded in the held state",
       "outcome": "Under the mirror setting a write made through the view's own routes takes a held-state version like any other write, so the version sequence omits nothing before the cutover.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -26496,6 +26496,27 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P2-N192, The divergence the mirror reports, against its criteria and outcome; report the verdict with evidence per criterion.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T823",
+      "node": "P2-N219",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtTtSBYGYeCeF8KyaU",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T02:35:39Z",
+      "closed": null,
+      "base": "a90b02891e51baf00ff59f15440efc2f75ad0ca9",
+      "ref": null,
+      "pr": null,
+      "summary": "Make the view's own writes under HELD_STATE=mirror take a held-state version in order, keeping the V6/V17 guard's intent, per P2-N219's criteria.",
       "notes": null,
       "taken": "service"
     }
