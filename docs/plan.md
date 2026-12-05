@@ -39,11 +39,11 @@ Gated nodes:
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 - The divergence exercise in the risk register (P2-N197) [verifying]
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [verifying]
-- The plan always checked by the version that wrote it (P2-N218) [planned]
 
 ## In flight
 
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
+- The plan always checked by the version that wrote it (P2-N218) [planned] — T839
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [planned] — T838
 
 ## In progress, children carry the work
