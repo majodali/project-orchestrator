@@ -5274,7 +5274,7 @@
       "kind": "work",
       "title": "The view's own writes recorded in the held state",
       "outcome": "Under the mirror setting a write made through the view's own routes takes a held-state version like any other write, so the version sequence omits nothing before the cutover.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -5289,6 +5289,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-05 (D522, raised by the implementer of P2-N190 at T806 and answered as its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification, read with docs/specs/p2-n025-held-state.md, \"C4 — the held state\". One pull request in majodali/project-orchestrator-service. It starts by itself (D204). P2-N195, the cutover, waits on it.\n\nWhy. A write made through the view's own routes takes no held-state version, because test/viewSource.test.ts's V6/V17 guard forbids the view's module graph from reaching the DynamoDB and SQS clients. Under HELD_STATE=mirror nothing is harmed, but the held state's version sequence omits those writes, and the cutover would then answer from a store missing every action the owner took in the view.\n\nCriteria.\n1. Under HELD_STATE=mirror, an action from the view (approve a start, lift a hold, accept a review, close a decision) writes the held state and takes its version by the same path a tool write does, in the same order relative to the git write.\n2. The V6/V17 guard's purpose is kept: the pull request says what the guard protects, how the view's writes now reach the store without the view's read path gaining those clients, and names each expectation of the guard it had to change.\n3. With the setting off, the view's writes behave exactly as today; a test pins it.\n4. A test drives one view action and one tool write under the mirror setting and shows consecutive versions, both mirrored in order.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the browser checks pass on the pull request."
+    },
+    {
+      "id": "P2-N221",
+      "kind": "check",
+      "title": "Verification of The view's own writes recorded in the held state",
+      "outcome": "P2-N219 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N219",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N195",
@@ -26591,7 +26610,7 @@
       "id": "T823",
       "node": "P2-N219",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtTtSBYGYeCeF8KyaU",
@@ -26600,11 +26619,11 @@
         "out": null
       },
       "opened": "2026-12-05T02:35:39Z",
-      "closed": null,
+      "closed": "2026-12-05T02:52:40Z",
       "base": "a90b02891e51baf00ff59f15440efc2f75ad0ca9",
-      "ref": null,
-      "pr": null,
-      "summary": "Make the view's own writes under HELD_STATE=mirror take a held-state version in order, keeping the V6/V17 guard's intent, per P2-N219's criteria.",
+      "ref": "4bccc21caf1e80e9e522528675883ceb69868fb6",
+      "pr": "majodali/project-orchestrator-service#160",
+      "summary": "Wired a held-state writer into the view's own StateStore (ViewOptions.held, built in httpApp.ts, kept out of src/view/'s module graph per V6/V17) so a view action takes a held-state version like a tool write. Added test/viewHeldState.test.ts; all checks green on the PR.",
       "notes": null,
       "taken": "service"
     },

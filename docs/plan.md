@@ -37,7 +37,6 @@ Gated nodes:
 ## In flight
 
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
-- The view's own writes recorded in the held state (P2-N219) [majodali/project-orchestrator-service] [executing] — T823
 - An open task gone quiet raised to the triager and the view (P2-N211) [majodali/project-orchestrator-service] [verifying] — T826
 
 ## In progress, children carry the work
@@ -56,6 +55,7 @@ Gated nodes:
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
+- The view's own writes recorded in the held state (P2-N219) [majodali/project-orchestrator-service] [verifying]
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [verifying]
 
@@ -736,7 +736,7 @@ Documents: [plan](plans/orchestration-service.md).
       R10's entry records the hand-made commit on the fixture repository, how the service detected and reported it, and the date, as the 2026-09-07 exercise is recorded there.
       after P2-N192 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
       Note: The record half of criterion 16 of docs/plans/p2-n025-service-state-store.md: the divergence exercise written into R10's entry in docs/open-risks.md, as the 2026-09-07 exercise is recorded there. What a reviewer checks: 1. R10's entry names the hand-made commit on majodali/orchestrator-preview, what the service did with it, how the divergence was reported, and the date. 2. It reads as the record of something done, with its evidence, not as a plan to do it. It is its own node because R10 lives in this repository while the exercise is the service's, and a node is claimed from one repository. Not P2-N138's work: that child rewrites R10's mitigation under criterion 19, and it waits on all of P2-N137, so it rebases on this entry rather than racing it. After the exercise itself.
-    - **The view's own writes recorded in the held state** (P2-N219, executing) [majodali/project-orchestrator-service]
+    - **The view's own writes recorded in the held state** (P2-N219, verifying) [majodali/project-orchestrator-service]
       Under the mirror setting a write made through the view's own routes takes a held-state version like any other write, so the version sequence omits nothing before the cutover.
       after P2-N190
       Note: Added at the owner's instruction, 2026-12-05 (D522, raised by the implementer of P2-N190 at T806 and answered as its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification, read with docs/specs/p2-n025-held-state.md, "C4 — the held state". One pull request in majodali/project-orchestrator-service. It starts by itself (D204). P2-N195, the cutover, waits on it. Why. A write made through the view's own routes takes no held-state version, because test/viewSource.test.ts's V6/V17 guard forbids the view's module graph from reaching the DynamoDB and SQS clients. Under HELD_STATE=mirror nothing is harmed, but the held state's version sequence omits those writes, and the cutover would then answer from a store missing every action the owner took in the view. Criteria. 1. Under HELD_STATE=mirror, an action from the view (approve a start, lift a hold, accept a review, close a decision) writes the held state and takes its version by the same path a tool write does, in the same order relative to the git write. 2. The V6/V17 guard's purpose is kept: the pull request says what the guard protects, how the view's writes now reach the store without the view's read path gaining those clients, and names each expectation of the guard it had to change. 3. With the setting off, the view's writes behave exactly as today; a test pins it. 4. A test drives one view action and one tool write under the mirror setting and shows consecutive versions, both mirrored in order. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the browser checks pass on the pull request.
