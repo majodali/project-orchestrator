@@ -35986,9 +35986,11 @@
         "Something else"
       ],
       "default": "Bump package.json's and package-lock.json's project-orchestrator-service pin to the service's current main in a dedicated task, the same fix T797 applied.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T836 at close.",
+      "chosen": "The pin is moved: the attached assistant opened majodali/project-orchestrator#214, which moves it to 1f124a2, and the owner merged it on 2026-12-05; no dedicated task was needed",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 48 of 100. A repeat of the same fault the owner answered on 2026-12-04 by merging majodali/project-orchestrator#206. The Checks on main pass again at 8631052. P2-N218 removes the cause (D530). It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
