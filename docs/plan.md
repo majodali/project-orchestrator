@@ -37,6 +37,7 @@ Gated nodes:
 - What a run measures (P6-N011) [majodali/project-orchestrator-service] [verifying] — T847
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The divergence exercise in the risk register (P2-N197) [verifying] — T846
+- Verification of The journal-only view actions in the held state (P2-N227) [majodali/project-orchestrator-service] [specified] — T848
 
 ## In progress, children carry the work
 
@@ -751,6 +752,8 @@ Documents: [plan](plans/orchestration-service.md).
       Under the mirror setting a journal line committed through appendJournalLine takes a held-state version, so the held journal omits no owner action before the cutover.
       after P2-N219
       Note: Added at the owner's instruction, 2026-12-05 (D534, raised by the reviewer of P2-N219 at T828 and answered as its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification, read with docs/specs/p2-n025-held-state.md, "C4 — the held state". One pull request in majodali/project-orchestrator-service. It starts by itself (D204). It follows P2-N219, whose path for the view's writes it reuses; P2-N195, the cutover, waits on it. Why. Three view routes (view focus, attention in minutes, a pull request marked reverted) commit through StateStore.appendJournalLine in src/model/store.ts, which takes a version marker but no held-state version. P2-N219 gave the view's state writes a version; these journal-only lines were outside its criteria, so the held journal still omits them. Criteria. 1. Under HELD_STATE=mirror, every commit appendJournalLine makes takes a held-state version by the path P2-N219 built, in order with the state writes around it, and is mirrored like them. 2. The pull request lists every caller of appendJournalLine, the three routes and any other, and says for each that it is covered. 3. With the setting off, behaviour is exactly today's; a test pins it. 4. A test drives one journal-only action between two state writes under the mirror setting and shows three consecutive versions mirrored in order. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the browser checks pass on the pull request.
+      - check: **Verification of The journal-only view actions in the held state** (P2-N227, specified) [majodali/project-orchestrator-service]
+        P2-N226 is verified against its outcome.
     - **The answer from the held state, and the cutover** (P2-N195, specified) [majodali/project-orchestrator-service]
       With the setting on, a write tool validates, versions and answers from the store with no GitHub round trip in the answer path, and turning the setting back restores today's path.
       after P2-N190, P2-N192, P2-N193, P2-N219, P2-N226 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
