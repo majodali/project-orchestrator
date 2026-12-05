@@ -26732,6 +26732,27 @@
       "summary": "Rework of T814: fix the marker renderer so the owner's page alerts on an unexpected divergence report, and exercise criterion 16 with a real commit to the fixture repo instead of a faked one.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T828",
+      "node": "P2-N221",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsBjK8QkNSnBmnv3F6",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T03:31:38Z",
+      "closed": null,
+      "base": "cecf73756bcb5f790a434eb344a156e4055d5e7b",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N219, the view's own writes recorded in the held state, against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

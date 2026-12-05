@@ -39,6 +39,7 @@ Gated nodes:
 
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The divergence the mirror reports (P2-N192) [majodali/project-orchestrator-service] [verifying] — T827
+- Verification of The view's own writes recorded in the held state (P2-N221) [majodali/project-orchestrator-service] [specified] — T828
 
 ## In progress, children carry the work
 
@@ -742,6 +743,8 @@ Documents: [plan](plans/orchestration-service.md).
       Under the mirror setting a write made through the view's own routes takes a held-state version like any other write, so the version sequence omits nothing before the cutover.
       after P2-N190
       Note: Added at the owner's instruction, 2026-12-05 (D522, raised by the implementer of P2-N190 at T806 and answered as its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification, read with docs/specs/p2-n025-held-state.md, "C4 — the held state". One pull request in majodali/project-orchestrator-service. It starts by itself (D204). P2-N195, the cutover, waits on it. Why. A write made through the view's own routes takes no held-state version, because test/viewSource.test.ts's V6/V17 guard forbids the view's module graph from reaching the DynamoDB and SQS clients. Under HELD_STATE=mirror nothing is harmed, but the held state's version sequence omits those writes, and the cutover would then answer from a store missing every action the owner took in the view. Criteria. 1. Under HELD_STATE=mirror, an action from the view (approve a start, lift a hold, accept a review, close a decision) writes the held state and takes its version by the same path a tool write does, in the same order relative to the git write. 2. The V6/V17 guard's purpose is kept: the pull request says what the guard protects, how the view's writes now reach the store without the view's read path gaining those clients, and names each expectation of the guard it had to change. 3. With the setting off, the view's writes behave exactly as today; a test pins it. 4. A test drives one view action and one tool write under the mirror setting and shows consecutive versions, both mirrored in order. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the browser checks pass on the pull request.
+      - check: **Verification of The view's own writes recorded in the held state** (P2-N221, specified) [majodali/project-orchestrator-service]
+        P2-N219 is verified against its outcome.
     - **The answer from the held state, and the cutover** (P2-N195, specified) [majodali/project-orchestrator-service]
       With the setting on, a write tool validates, versions and answers from the store with no GitHub round trip in the answer path, and turning the setting back restores today's path.
       after P2-N192, P2-N219 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
