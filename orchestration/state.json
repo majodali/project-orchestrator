@@ -26795,6 +26795,27 @@
       "summary": "Verify P2-N211 against its seven criteria at the head of its pull request, after the rebase the previous verification (T787) asked for.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T831",
+      "node": "P2-N220",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrRT399Js1ft8ve4P2",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T03:33:41Z",
+      "closed": null,
+      "base": "ef5d1f2dfdcd403e4a0b7b60c2e0c5f6f72c2206",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N194, the preview reservation and the tool that takes it, against every criterion in its specification, at its pull request's head.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
