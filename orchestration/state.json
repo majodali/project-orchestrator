@@ -27032,6 +27032,27 @@
           "text": "The production naming-caveat heading adds HeldStateTableManagement but not the queue or event-source-mapping statements, whose generated-name reasoning sits only in their own entries."
         }
       ]
+    },
+    {
+      "id": "T835",
+      "node": "P2-N217",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqTqdUSbpMMR81uaww",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T04:04:03Z",
+      "closed": null,
+      "base": "eb18879928c7d0149d425a67916a1616daea5e22",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N192, The divergence the mirror reports, against its criteria and outcome, after the rework that followed T822's blocked verification.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
