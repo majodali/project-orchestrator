@@ -1,6 +1,11 @@
 # The plan always checked by the version that wrote it (P2-N218)
 
-Status: planned (T825, 2026-12-05). Child of
+Status: specified (T839, 2026-12-05); planned by T825 the same day.
+The criteria that bind the work are in
+[the specification](p2-n218-copies-current-spec.md), which amends
+criteria 4 and 10 below, adds three, and enters child B `specified`
+now that D530 has answered the means. This document keeps the fault's
+history and the pricing of the three means. Child of
 [Orchestration service](orchestration-service.md), added at the owner's
 instruction on 2026-12-05 (D515, answered beyond its options: "1 to 5
 all as recommended; rule and term ratified"). Reader: the session that
@@ -162,7 +167,11 @@ its own MCP configuration:
 
 ## Criteria
 
-A reviewer can check each of these.
+Superseded by [the specification](p2-n218-copies-current-spec.md)
+where the two differ: criterion 4's means is settled (B1, D530),
+criterion 10 is amended because a stale install fails the check rather
+than only warning, and criteria 15 to 17 are added there. A reviewer
+can check each of these.
 
 1. A session whose installed service package differs from the pin does
    not run a script against it: in a cloud session the session start
@@ -210,8 +219,9 @@ A reviewer can check each of these.
 
 ## The children, as the break down step will enter them
 
-Each child's repository is given, and each is entered `identified`
-unless noted.
+Each child's repository is given. The specification enters all four
+`specified`, child B included, and gives each child's criteria; the
+list below is this plan step's own reading, kept for its reasons.
 
 **A. The installed package checked against the pin.** Repository
 majodali/project-orchestrator. Outcome: no session runs a script
