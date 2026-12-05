@@ -24,9 +24,11 @@
  * never through a shell.
  *
  * In a cloud session (owner, 2026-11-13) it first installs this
- * repository's dependencies when they are missing: the clone is fresh,
- * so without them the plan could not be read and the person saw no
- * summary. Nowhere else; see ./lib/cloud-install.ts for why.
+ * repository's dependencies when the installed service package is not
+ * the pinned commit: the clone is fresh, so without them the plan
+ * could not be read and the person saw no summary. Nowhere else; see
+ * ./lib/cloud-install.ts for why. Outside a cloud session, where the
+ * two differ, it says so on screen instead of reinstalling.
  */
 
 import { execFileSync } from "node:child_process";
@@ -183,6 +185,10 @@ async function main(): Promise<void> {
   } else if (install.kind === "failed") {
     checkout.push(
       `- dependencies could not be installed: ${install.why}. Tell the person.`,
+    );
+  } else if (install.kind === "mismatched") {
+    checkout.push(
+      `- the installed service package (${install.installed ?? "unreadable"}) is not the pin (${install.pinned ?? "unreadable"}); not a cloud session, so it was not reinstalled. Tell the person.`,
     );
   }
   const trouble = checkout.filter((l) => l.includes("Tell the person"));
