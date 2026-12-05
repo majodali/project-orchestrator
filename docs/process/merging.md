@@ -35,14 +35,19 @@ whether it will finish the node.
 ## What a pass does under owner-approves
 
 At `task_close` on a `verify` step with status `closed`, on a node
-whose effective rule is `owner-approves`, the service defers the done
-move: no pull request merges, nothing is marked `done`, the check
-node is held `gated` with the merge rule named in the reason, and the
-parent stays `verifying`. This is not a failure and not a wait — the
-pass is recorded, the task closed `closed`, and the session returns to
-the person — and the close is never refused for the merge rule. The
-view already offers the accept on the held, `verifying` node; it
-offers no lift of the `gated` hold and refuses one posted.
+whose effective rule is `owner-approves`, the close first reads
+whether every one of the node's pull requests already answers
+`merged` on GitHub. When one does not, or a parked decision is still
+open, the service defers the done move: no pull request merges,
+nothing is marked `done`, the check node is held `gated` with the
+merge rule named in the reason, and the parent stays `verifying`. This
+is not a failure and not a wait — the pass is recorded, the task
+closed `closed`, and the session returns to the person — and the
+close is never refused for the merge rule. The view already offers
+the accept on the held, `verifying` node; it offers no lift of the
+`gated` hold and refuses one posted. When every pull request already
+answers `merged` and no parked decision is open, this close does the
+whole done move itself, in its own commit, the same as path 2 below.
 
 ## The three paths that finish the node
 
@@ -58,9 +63,11 @@ node `done` with the date, and climbs.
    pull requests all answer merged. A node with no pull request, one
    with some unmerged, and one whose pull request was closed unmerged
    stay held, the reason unchanged, and wait for the accept. A hand
-   merge before the verification closes still holds at that close: no
-   seam there reads GitHub's merged state, so the node waits for this
-   path or the accept, same as any other hand merge.
+   merge before the verification closes is read at that close itself
+   now (above), on a node with no open parked decision, finishing it
+   there. `merge_rule_check` still finds the rest: a node left held
+   because a pull request merged only afterward, or because a parked
+   decision was still open at the close.
 3. **The owner's instruction.** A `node_update` to `done` carrying
    `ownerInstruction` is the accept; one naming a task is refused.
 
