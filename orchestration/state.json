@@ -35417,9 +35417,11 @@
         "B1 and B2 together"
       ],
       "default": "B1: /health carries the build commit, Checks installs that commit and checks with it, falling back to the pin and saying so",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T825 at close.",
+      "chosen": "B1: /health carries the build commit, Checks installs that commit and checks with it, falling back to the pin and saying so",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
       "standing": false,
       "source": null
     },
