@@ -28745,6 +28745,27 @@
       "summary": "D558 resolved T859's needs-judgment ask: the live rerun happens after this PR merges and deploys, through the deployed view. No new changes needed — PR #168's checks are all green and the branch is clean against main. Closing so verification and merge can proceed; the owner performs the real rerun afterward.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T876",
+      "node": "P2-N241",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqmBfyBdDTCtxs1nAW",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T22:13:20Z",
+      "closed": null,
+      "base": "13cab40a648857dbdb9825e38a82bc8f00ef0b71",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N234, Rerunning a failed run from the view, against its criteria in docs/specs/p2-n223-aws-operations.md.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
