@@ -36156,9 +36156,11 @@
         "Something else"
       ],
       "default": "Bump the pin to the deployed commit in a dedicated task, the answer D546 already defaults to, so one fix unblocks every pull request; this step is then re-offered and closes on #212 unchanged.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T839 at close.",
+      "chosen": "Bump the pin in a dedicated task, as D546 already defaults to; this step is then re-offered and closes on #212 unchanged",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 49 of 100. A repeat of D546: the pin is already moved. The owner merged majodali/project-orchestrator#214 on 2026-12-05, which pins 1f124a2, the deployed commit, and the Checks on main pass. The step is offered again and closes on its pull request once that takes main. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
