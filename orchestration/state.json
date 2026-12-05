@@ -5213,7 +5213,7 @@
       "kind": "work",
       "title": "The pending version that holds a merge back",
       "outcome": "task_close's merge and pull-request steps, and every answer that cites a commit, read the mirrored version and refuse naming the pending version while the record is behind.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -5226,7 +5226,7 @@
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": "Rule 3 of docs/plans/p2-n025-service-state-store.md, nothing irreversible against an unmirrored version: criterion 13, at the depth docs/specs/p2-n025-held-state.md, \"C4 — the held state\", gives it.\n\nWhat a reviewer checks:\n1. (criterion 13) task_close's merge step and its pull-request step read mirroredVersion and refuse, naming the pending version, while the record is behind.\n2. Any answer that cites a commit does the same, and every answer names its version and whether it is mirrored.\n3. The refusal names the version, not a bare failure: the session is told which version is pending and stops, as it stops today when the service cannot be reached.\n4. A version pending past its retries is already the divergence report of criterion 12's dead-letter queue; the refusal still names it rather than falling silent.\n\nAfter the store and the mirror, whose mirroredVersion it reads. Independent of criteria 15 and 16's child (RU-018). It lands before the immediate answer because under mirror today's git write keeps the record level and nothing is ever pending, while under on it can be."
     },
     {
@@ -5234,7 +5234,7 @@
       "kind": "check",
       "title": "Verification of The pending version that holds a merge back",
       "outcome": "P2-N193 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N193",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5245,7 +5245,7 @@
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": null
     },
     {
@@ -26484,7 +26484,7 @@
       "id": "T821",
       "node": "P2-N216",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtFFRtXDQontzKusmA",
@@ -26493,13 +26493,31 @@
         "out": null
       },
       "opened": "2026-12-05T02:34:23Z",
-      "closed": null,
+      "closed": "2026-12-05T02:41:25Z",
       "base": "550cec8f601f788e31f5064c211c95897690e004",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N193, The pending version that holds a merge back, against its criteria and outcome.",
+      "summary": "P2-N193 verified at majodali/project-orchestrator-service#159, head 8745a227. All four reviewer checks met: refuseIfPending precedes the trial, the merge and pull-request step and the commit; HeldStatePendingError names both versions and is not retried as a conflict; every write answer names heldVersion and heldMirrored. 1356 tests pass, six CI checks green.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "Read answers citing a commit (plan_read, open_decisions, task_next) name no heldVersion; read as P2-N195's cutover scope, since rule 5 and criterion 20 forbid plan_read at a ref refusing."
+        },
+        {
+          "kind": "defect",
+          "text": "task_open answered 500 Internal Server Error having already committed T821; the resend on the same idempotencyKey ran fresh and answered 'offers no step', not the first call's recorded result."
+        },
+        {
+          "kind": "test-gap",
+          "text": "The refusal is proven only against the fake version table and the fakes under src/heldState/; no live DynamoDB or SQS resource exercised, as the pull request itself states."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 12's dead-letter divergence report is sibling P2-N192's work, not built here; check 4 is met only as the refusal naming the version, which test/heldStatePending.test.ts proves."
+        }
+      ]
     },
     {
       "id": "T822",
