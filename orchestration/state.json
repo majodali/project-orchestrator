@@ -28218,6 +28218,27 @@
       "summary": "Add a stack's last CloudFormation failure, in plain words, to the deploy job summary and link it from the view's failure report (criteria 4, 5, 8 of P2-N223's spec).",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T863",
+      "node": "P2-N224",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuGtgb3spHB34o1RUR",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T20:19:23Z",
+      "closed": null,
+      "base": "349eb6604e3243b147a0382bf5022664d9044db6",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N222, the deploy roles' statements for the held state, against its six criteria, after the rework for T850's three unmet points.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
