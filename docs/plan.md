@@ -38,7 +38,6 @@ Gated nodes:
 
 ## In flight
 
-- The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [verifying] — T870
 - Verification of The installed package checked against the pin (P2-N238) [specified] — T866
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
 - The deploy roles' policies in source control (P2-N232) [majodali/project-orchestrator-service] [executing] — T869
@@ -59,6 +58,7 @@ Gated nodes:
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
+- The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [verifying]
 - The plan always checked by the version that wrote it (P2-N218) [broken-down]
 - The installed package checked against the pin (P2-N228) [verifying]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
@@ -87,7 +87,6 @@ Gated nodes:
 - Verification of The merge rule on a node (P6-N042) [majodali/project-orchestrator-service] [specified] — T865: Criterion 5 not met: docs/process/task-loop.md (stage-table note, line 31; Pull requests and done, line 191) and docs/process/how-we-work.md (line 20) still say an owner-approves pass does not finish the node, which test/mergeRule.test.ts's criterion-8 cases reverse. merging.md is now correct. Criteria 1, 2, 3, 4, 6, 7 met.
 - Verification of What a run measures (P6-N039) [majodali/project-orchestrator-service] [specified] — T843: Criteria 1, 3 and 4 met at main 712d600 and service 1f124a2: check clean, 1410 tests pass, both asks carried. Criterion 2 not met: the fixture project majodali/orchestrator-preview (D526) carries no run — no node has a budget and no run-started line exists in any commit — and only the preview deployment serves it.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
-- Verification of The preview reservation and the tool that takes it (P2-N220) [majodali/project-orchestrator-service] [specified] — T831: Criterion 2's test matrix is incomplete: a closed holder is tested for blocked only, not each close status, and no test spreads preview lines over the two months read. Criterion 8 was not exercised: PREVIEW_DEPLOYS carries no token secret or project path for majodali/project-orchestrator-service, so preview_read refuses. Criteria 1, 3-7 met.
 
 ## The plan
 
@@ -904,9 +903,6 @@ Documents: [plan](plans/orchestration-service.md).
       A verification takes the preview stack with preview_reserve, which dispatches its own pull request's build, re-dispatches and releases early, while a verify claim dispatches nothing and names whichever task holds the stack.
       [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
       Note: Criteria 1 to 8 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. The thin slice that runs end to end: the two journal lines and the derivation (F1, the holder is the earliest unreleased line, not the latest), preview_reserve with its five refusals, the verify claim's dispatch removed and its previewReservation key (F2), and criterion 8's end-to-end run against this pull request's own preview deployment. Starts by itself (D204): nothing new in repository, grant, credential or spending, and the owner's actions are none. D473 answered A, which moves the dispatch here and supersedes P2-N074's criterion 13. Recorded 2026-12-04 at the owner's instruction ("add the notes"). The execute step's work already exists: majodali/project-orchestrator-service#144, branch t717-p2-n194-preview-reserve, head 1390613, every check green when its session stopped. T717's session finished it on 2026-12-04 and could not close the task, because its connection still pointed at the retired bare /mcp path; the service then closes T717 as stale. The session that next takes this step takes over that pull request: check out the branch, bring it up to main, confirm the criteria against it, and close the task with #144 as its pull request. It opens no second pull request and rewrites nothing that already meets a criterion. That session's parked question is carried here: #144 folds in three small fixes outside the node (a fixture missing mergeCommitSha in panelLeadsCheck.ts, and two test files still posting to the bare /mcp); say at close whether main already has them.
-      - check: **Verification of The preview reservation and the tool that takes it** (P2-N220, specified, blocked: T831: Criterion 2's test matrix is incomplete: a closed holder is tested for blocked only, not each close status, and no test spreads preview lines over the two months read. Criterion 8 was not exercised: PREVIEW_DEPLOYS carries no token secret or project path for majodali/project-orchestrator-service, so preview_read refuses. Criteria 1, 3-7 met.) [majodali/project-orchestrator-service]
-        P2-N194 is verified against its outcome.
-        [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
     - **The fixture restored by every preview deploy** (P2-N196, done 2026-12-04) [majodali/project-orchestrator-service]
       Every preview deploy writes the fixture project back to its reset state in one commit, through project_reset, which refuses any project a deployment's RESETTABLE_PROJECTS does not name.
       [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)

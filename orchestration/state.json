@@ -6954,10 +6954,7 @@
       "parent": "P2-N194",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T831: Criterion 2's test matrix is incomplete: a closed holder is tested for blocked only, not each close status, and no test spreads preview lines over the two months read. Criterion 8 was not exercised: PREVIEW_DEPLOYS carries no token secret or project path for majodali/project-orchestrator-service, so preview_read refuses. Criteria 1, 3-7 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -28565,7 +28562,7 @@
       "id": "T870",
       "node": "P2-N194",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mt5KNgEwradFCtqH3K",
@@ -28574,11 +28571,11 @@
         "out": null
       },
       "opened": "2026-12-05T21:58:08Z",
-      "closed": null,
+      "closed": "2026-12-05T22:03:40Z",
       "base": "475a6d178c1588de606205a04b798ff0b9e9967c",
-      "ref": null,
-      "pr": null,
-      "summary": "Continue PR #144 now that D538 is answered: confirm criterion 2's test-matrix fix still holds, rebase onto main if needed, confirm CI green, and close so the node moves to verifying for the reviewer to exercise criterion 8 live.",
+      "ref": "8728d9acc68612585f522a2bb5c496f1ef875da4",
+      "pr": "majodali/project-orchestrator-service#144",
+      "summary": "D538 answered; merged main (#161) into t717-p2-n194-preview-reserve, no conflicts. Build, 1461 tests, lint, format, bundle:lambda, and CI all green on 8728d9a. Confirmed criteria 1-7 met (T832's criterion-2 fix holds); main keeps the three folded-in fixes. Criterion 8 awaits the reviewer's live verify.",
       "notes": null,
       "taken": "service"
     }
