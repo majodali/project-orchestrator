@@ -34556,9 +34556,11 @@
         "Decide it is not a gap: retire the view's write routes so every write goes through the MCP surface"
       ],
       "default": "Add a child of P2-N137 that records the view's own writes in the held state, placed before P2-N195",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T806 at close.",
+      "chosen": "Add a child of P2-N137 that records the view's own writes in the held state, placed before P2-N195",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer. The node is added the same day and P2-N195 waits on it.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 5 all as recommended; rule and term ratified",
       "standing": false,
       "source": null
     },
