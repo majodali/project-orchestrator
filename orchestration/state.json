@@ -5195,7 +5195,10 @@
       "parent": "P2-N192",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T822: Blocked. Criterion 4 (the report reaches the owner): the mirror writes {kind,version,commit,paths,at} into the marker's unexpected field, but the page's only renderer reads info.sha and throws, swallowed by the poll's catch, so no alert. Criterion 5: criterion 16's fixture exercise is fakes naming majodali/orchestrator-preview, with no commit on it. Criteria 1 to 3 met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -26502,7 +26505,7 @@
       "id": "T822",
       "node": "P2-N217",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MryDz6QSjbUZxBFhw9",
@@ -26511,13 +26514,35 @@
         "out": null
       },
       "opened": "2026-12-05T02:34:32Z",
-      "closed": null,
+      "closed": "2026-12-05T02:40:12Z",
       "base": "f72727053dd17438b02548f13de8cd771cd19a27",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N192, The divergence the mirror reports, against its criteria and outcome; report the verdict with evidence per criterion.",
+      "summary": "Blocked. Criterion 4 (the report reaches the owner): the mirror writes {kind,version,commit,paths,at} into the marker's unexpected field, but the page's only renderer reads info.sha and throws, swallowed by the poll's catch, so no alert. Criterion 5: criterion 16's fixture exercise is fakes naming majodali/orchestrator-preview, with no commit on it. Criteria 1 to 3 met.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 4: applyUnexpected (src/view/appScript.ts:1186-1207) reads info.sha/info.paths; a MirrorDivergence has commit, not sha, so it throws TypeError and the poll's catch swallows it. No alert."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5: the 'criterion 16' test runs on FakeVersionTable/FakeCommitComparer/FakeVersionMarker and differs from the criterion-15 test only in the strings majodali/orchestrator-preview."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test covers the view's unexpected banner for either shape: git grep data-unexpected over test/ at d522bd7 is empty, so the C5 renderer and the new shape are both unexercised."
+        },
+        {
+          "kind": "documentation",
+          "text": "src/marker/s3Marker.ts says UnexpectedCommit and MirrorDivergence are 'told apart by kind'. No reader reads kind: appScript.ts is the only consumer and it is shape-specific to UnexpectedCommit."
+        },
+        {
+          "kind": "process",
+          "text": "Criteria 1-3 met and evidenced; the pull request's six checks are green at d522bd7, its branch t814-p2-n192-mirror-divergence carries no commit after T814 closed, and no file outside scope changed."
+        }
+      ]
     },
     {
       "id": "T823",
