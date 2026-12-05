@@ -27,7 +27,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service] [identified]
 - The merge rule in the process pages (P6-N028) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
@@ -38,6 +37,7 @@ Gated nodes:
 
 ## In flight
 
+- The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service] [identified] — T820
 - Verification of A node that needs your approval shown as needing you while it waits (P5-N086) [majodali/project-orchestrator-service] [specified] — T818
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - Verification of The store's cost and what a read at a commit means (P2-N215) [majodali/project-orchestrator-service] [specified] — T819
