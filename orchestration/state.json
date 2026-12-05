@@ -35970,6 +35970,14 @@
         ".claude/"
       ],
       "note": "Derived from orchestrator-repo, narrowed to the process pages and role pages."
+    },
+    "p2-n223-process-pages": {
+      "derivesFrom": "orchestrator-repo",
+      "select": [
+        "docs/",
+        "package.json"
+      ],
+      "note": "For P2-N223's child C4, the new power's risk and vocabulary entries: this repository's documents and the service pin, nothing else (T838, docs/specs/p2-n223-aws-operations.md)."
     }
   },
   "highWater": {
