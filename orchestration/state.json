@@ -27179,6 +27179,27 @@
           "text": "R21 rides in the same pull request as the R10 record; D529 puts a process fault in docs/open-risks.md with no node, so that is inside scope, and R10's mitigation and Status/Class lines are untouched."
         }
       ]
+    },
+    {
+      "id": "T838",
+      "node": "P2-N223",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrvZk6dF4Jx7LXS9AR",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T09:26:56Z",
+      "closed": null,
+      "base": "556866b71fff10033e0926c2dfd0189322295ba3",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P2-N223: carry the accepted plan's criteria to the depth the work needs, name the node's fence, and say whether it offers execute or break down next.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
