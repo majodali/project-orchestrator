@@ -39,6 +39,7 @@ Gated nodes:
 
 - Verification of A node that needs your approval shown as needing you while it waits (P5-N086) [majodali/project-orchestrator-service] [specified] — T818
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
+- Verification of The store's cost and what a read at a commit means (P2-N215) [majodali/project-orchestrator-service] [specified] — T819
 
 ## In progress, children carry the work
 
@@ -725,6 +726,9 @@ Documents: [plan](plans/orchestration-service.md).
       The resources created, their monthly cost at the plan's present size and the figure the owner approved are on record in the service's documents, which also say that a read at a commit reads the record.
       after P2-N190 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
       Note: Criterion 20 of docs/plans/p2-n025-service-state-store.md, the one record criterion the specification leaves inside C4. What a reviewer checks: 1. The resources created are listed, each named as template.yaml declares it. 2. Their monthly cost at the plan's present size is read and recorded — the plan measured the state file at 812,564 bytes and the journal at 882,582 — beside the figure the owner approved, D243. Recorded whichever way the number falls (RU-019). 3. plan_read at a ref is documented as a read of the record, not a second truth: rule 5 of the plan, which D014 agrees with and which is not superseded. 4. The record is in the service repository's own documents, which ride with the code they describe. This repository's five superseded records are P2-N138's, under criterion 19, and not this child's. After the store and the mirror, so the cost is measured against resources that exist and have run rather than estimated.
+      - check: **Verification of The store's cost and what a read at a commit means** (P2-N215, specified) [majodali/project-orchestrator-service]
+        P2-N191 is verified against its outcome.
+        [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
     - **The divergence the mirror reports** (P2-N192, verifying) [majodali/project-orchestrator-service]
       The mirror compares the branch head with the version it last mirrored and reports a head the service did not write as a divergence naming the commit, the paths and the version, neither overwriting nor adopting it.
       after P2-N190 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
