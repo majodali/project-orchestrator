@@ -8544,8 +8544,8 @@
       "id": "P2-N223",
       "kind": "work",
       "title": "Operations on AWS from source control, with guardrails",
-      "outcome": "The owner changes the service's AWS configuration, the deploy roles included, by merging a pull request or one action in the view, from a phone, with every change in source control and bounded by guardrails.",
-      "stage": "identified",
+      "outcome": "The owner changes the service's AWS configuration, the deploy roles included, by merging a pull request and approving one GitHub environment, from a phone, with every change in source control and bounded by guardrails AWS enforces.",
+      "stage": "planned",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -8553,7 +8553,7 @@
       "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p2-n223-aws-operations.md",
         "spec": null
       },
       "done": null,
@@ -26951,7 +26951,7 @@
       "id": "T833",
       "node": "P2-N223",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2Ms2BLPQQ3dCuzAc9S3",
@@ -26960,13 +26960,19 @@
         "out": null
       },
       "opened": "2026-12-05T03:52:09Z",
-      "closed": null,
+      "closed": "2026-12-05T04:17:27Z",
       "base": "ba053070ff006f6e69f14df1fd5aee61ee5e924e",
       "ref": null,
-      "pr": null,
-      "summary": "Plan P2-N223: design operations on AWS from source control with guardrails — what moves into source control, who applies it, the guardrails and their enforcers, the first slice of operations, the bootstrap, and cost and risk — with children proposed and the design asked of the owner.",
+      "pr": "majodali/project-orchestrator#210",
+      "summary": "Planned P2-N223: the two deploy roles' policies and trusts as JSON under ops/iam/, applied by a two-job workflow — a read-only diff, then an apply bound to a GitHub environment the owner approves — under a permissions boundary AWS enforces. Three operations in the first slice, five children, 17 criteria, four asks.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan for operations on AWS",
+          "path": "docs/plans/p2-n223-aws-operations.md"
+        }
+      ]
     },
     {
       "id": "T834",
@@ -35476,6 +35482,66 @@
       "chosen": null,
       "decided": null,
       "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D542",
+      "node": "P2-N223",
+      "question": "How are the deploy roles' documents applied from source control? Both roles already exist and CloudFormation would need a resource import before it could manage them.",
+      "options": [
+        "A: a script over IAM's API (iam:PutRolePolicy and iam:UpdateAssumeRolePolicy) over four JSON files under ops/iam/",
+        "B: import both roles into a project-orchestrator-service-roles CloudFormation stack and apply change sets, buying drift detection and a real change set as the plan"
+      ],
+      "default": "A",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T833 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D543",
+      "node": "P2-N223",
+      "question": "Two gates on an AWS change, or one? The plan job prints the diff before the apply job runs.",
+      "options": [
+        "A: both — the owner merges under CODEOWNERS and then approves the operations environment, so the diff is read before anything is applied",
+        "B: the merge alone, the apply unattended: one tap less, no look at the diff"
+      ],
+      "default": "A",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T833 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D544",
+      "node": "P2-N223",
+      "question": "May the service's function ever hold AWS power for an operation?",
+      "options": [
+        "A: never — every AWS operation runs in a GitHub Actions job under an OIDC role, and the service only starts a workflow or reruns a run",
+        "B: grant the function read-only CloudFormation describe rights so an operation answers from the service directly"
+      ],
+      "default": "A",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T833 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D545",
+      "node": "P2-N223",
+      "question": "Ratify or strike the three terms the plan introduces: an operation (one named, allowlisted action on the deployment's infrastructure, never a free command), the operations role (the IAM role the apply job assumes), the operations boundary (the managed policy attached as a permissions boundary to those roles).",
+      "options": [
+        "Ratify all three",
+        "Ratify some and strike the rest, naming which"
+      ],
+      "default": "Ratify all three",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T833 at close.",
       "standing": false,
       "source": null
     }
