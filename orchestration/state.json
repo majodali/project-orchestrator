@@ -557,7 +557,10 @@
       "after": [
         "P6-N005"
       ],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T840: Specification written in two documents and pushed as PR #213; the plan's service child re-cut into A1 and A2. The close is refused: PR #213's state check is red, and so is clean main's — the renderer pinned at eae58e6 disagrees with the live service's. That is D546 and R21. Bump the pin to unblock."
+      },
       "start": "auto",
       "nextStep": "break down",
       "docs": {
@@ -5390,7 +5393,7 @@
       "kind": "work",
       "title": "The journal-only view actions in the held state",
       "outcome": "Under the mirror setting a journal line committed through appendJournalLine takes a held-state version, so the held journal omits no owner action before the cutover.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -27243,43 +27246,65 @@
       "id": "T839",
       "node": "P2-N218",
       "step": "specify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MszkYhYzD2AqnN517t",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 68,
+        "out": 37662,
+        "cacheRead": 3624998,
+        "cacheWrite": 112200
       },
+      "costSource": "transcript",
       "opened": "2026-12-05T09:27:27Z",
-      "closed": null,
+      "closed": "2026-12-05T09:37:32Z",
       "base": "5539e2753f6bb0d2383e6486b42191a19921ce1f",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify P2-N218: write the criteria for keeping the three copies current at the depth the work needs, carry D530's answer into them, and say whether the node offers execute or break down.",
+      "ref": "459f883",
+      "pr": "majodali/project-orchestrator#212",
+      "summary": "Specification complete on #212: D530's B1 as criterion 4, child B unblocked, criterion 10 amended (a stale install fails the check, 2 violations over clean main), criteria 15-17 added, next is break down. The close cannot merge it: State check fails on pin drift (eae58e6 behind 1f124a2), as on main. Asked.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Specification: the three copies kept current",
+          "path": "docs/plans/p2-n218-copies-current-spec.md"
+        }
+      ]
     },
     {
       "id": "T840",
       "node": "P6-N006",
       "step": "specify",
-      "status": "open",
+      "status": "blocked",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuzoafrnFCgx3e1tv5",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 94,
+        "out": 46896,
+        "cacheRead": 5574171,
+        "cacheWrite": 128274
       },
+      "costSource": "transcript",
       "opened": "2026-12-05T09:29:00Z",
-      "closed": null,
+      "closed": "2026-12-05T09:40:47Z",
       "base": "4e46ecfbeb45d5dd9cac8556b34ebd240a377aed",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify P6-N006: write the specification of the acceptance check on a node at the depth the two children need, name the fence, and say whether the node offers execute or break down next.",
+      "ref": "17f6b07",
+      "pr": "majodali/project-orchestrator#213",
+      "summary": "Specification written in two documents and pushed as PR #213; the plan's service child re-cut into A1 and A2. The close is refused: PR #213's state check is red, and so is clean main's — the renderer pinned at eae58e6 disagrees with the live service's. That is D546 and R21. Bump the pin to unblock.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Specification of P6-N006, the node document",
+          "path": "docs/specs/p6-n006-acceptance-check-on-a-node.md"
+        },
+        {
+          "title": "The acceptance check in the service, children A1 and A2",
+          "path": "docs/specs/p6-n006-acceptance-check-in-the-service.md"
+        }
+      ]
     },
     {
       "id": "T841",
@@ -27320,6 +27345,48 @@
       "ref": null,
       "pr": null,
       "summary": "Build criterion 8 of the merge-rule spec: a verify close whose pull requests are all already merged does the done move in that commit instead of holding the node gated.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T843",
+      "node": "P6-N039",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mt6mSuy1LM6LEy9eJ5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T09:33:40Z",
+      "closed": null,
+      "base": "05af6ff201735fd85a37aa88aed7fb47d4efeec7",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P6-N011 \"What a run measures\" against its six criteria, reading criterion 2 as D526 amended it: against a run of the service's fixture project.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T844",
+      "node": "P2-N226",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqPvEVwuXYjSpM74kt",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T09:34:15Z",
+      "closed": null,
+      "base": "2d014b2f909b910cd59065d1ff1426987a15c652",
+      "ref": null,
+      "pr": null,
+      "summary": "Give appendJournalLine's three view-only commits a held-state version under HELD_STATE=mirror, in order with surrounding state writes.",
       "notes": null,
       "taken": "service"
     }
@@ -35843,6 +35910,42 @@
       "rationale": "Asked by T836 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D547",
+      "node": null,
+      "question": "The D423 trial reached forty-seven of its fifty closures on 2026-12-05 with none reversed. Does it continue, and to what limit?",
+      "options": [
+        "Continue, and stop to ask again after one hundred closures in all or the first one the owner reverses",
+        "Continue with another twenty",
+        "End the trial: the attached assistant asks on every decision again"
+      ],
+      "default": "Continue with another twenty",
+      "chosen": "Continue, and stop to ask again after one hundred closures in all or the first one the owner reverses",
+      "decided": "2026-12-05",
+      "rationale": "The owner's words: \"1 to 8 all as recommended\", the sixth ask being whether the trial continues, with the assistant recommending one hundred. D423 stands as written with its limit read as one hundred closures in all, counted from the first; the forty-seven so far count toward it. This replaces D486's limit of fifty.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
+      "standing": true,
+      "source": null,
+      "replaces": null,
+      "replacedBy": null
+    },
+    {
+      "id": "D548",
+      "node": "P2-N218",
+      "question": "#212 (this node's specification) cannot merge: State check fails because the pin eae58e6 is behind the deployed service 1f124a2, as it does on main. Bump the pin in a dedicated task, or in #212 itself?",
+      "options": [
+        "Bump the pin in a dedicated task, as D546 already defaults to; this step is then re-offered and closes on #212 unchanged",
+        "Let #212 carry the bump: the re-offered step moves package.json and package-lock.json to 1f124a2 alongside the specification",
+        "Something else"
+      ],
+      "default": "Bump the pin to the deployed commit in a dedicated task, the answer D546 already defaults to, so one fix unblocks every pull request; this step is then re-offered and closes on #212 unchanged.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T839 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -35870,6 +35973,14 @@
         ".claude/"
       ],
       "note": "Derived from orchestrator-repo, narrowed to the process pages and role pages."
+    },
+    "p2-n223-process-pages": {
+      "derivesFrom": "orchestrator-repo",
+      "select": [
+        "docs/",
+        "package.json"
+      ],
+      "note": "For P2-N223's child C4, the new power's risk and vocabulary entries: this repository's documents and the service pin, nothing else (T838, docs/specs/p2-n223-aws-operations.md)."
     }
   },
   "highWater": {
@@ -35881,9 +35992,9 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-05, 04:50Z. Production deploys work again: the owner edited both deploy roles, the assistant reran the head's deploy, and the service runs 1f124a2. The preview role is not yet proven; the next preview of an open pull request is its proof. Decisions waiting: D542 to D545 (the design of operations on AWS from source control, P2-N223), D535, D537 and D538 (the roles' documented statements, the preview proof, a repository variable), D530 (how the Checks stop failing on pin drift), D531 (two terms), D534, D524, D526, D528. D423 closures: 47 of 50; the assistant asks whether the trial continues.",
-    "at": "2026-12-05T07:39:04Z",
+    "text": "2026-12-05, 05:30Z. Production deploys work; the service runs a current commit. The design of operations on AWS from source control (P2-N223) is settled on the owner's answers: a script over IAM's API from files in the repository, two gates, the service's function never holding AWS power (D542 to D545). Added: P2-N226 (journal-only view actions in the held state, D534) and P6-N040 (a verify close that finds its pull requests merged, D524). D547, standing: the D423 trial continues to one hundred closures; 47 so far. Waiting on the owner at a computer: D535 (align the roles to the documented statements) and D538 (a repository variable). D537 waits on a preview deploy passing. One new decision, D546, is unread by the owner.",
+    "at": "2026-12-05T09:34:40Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "8cec69814f91f0c53bc7bea158dc73ed01b89888"
+    "sha": "f5ce471c5ad9e4ce0a69c2e8ea80f12624ff4107"
   }
 }

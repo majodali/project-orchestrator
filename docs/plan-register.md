@@ -29,7 +29,7 @@ Dependencies are in the state file, not in sibling order.
     - P6-N019 [done] The fence registry and its narrowing rule — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-in-the-service.md
     - P6-N020 [done] A node's fence and the execute close's refusals — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-in-the-service.md
     - P6-N021 [done] The fence in the process pages — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-on-a-node.md
-  - P6-N006 [planned] The acceptance check on a node — plan: plans/p6-n006-acceptance-check-on-a-node.md
+  - P6-N006 [planned] [blocked: T840: Specification written in two documents and pushed as PR #213; the plan's service child re-cut into A1 and A2. The close is refused: PR #213's state check is red, and so is clean main's — the renderer pinned at eae58e6 disagrees with the live service's. That is D546 and R21. Bump the pin to unblock.] The acceptance check on a node — plan: plans/p6-n006-acceptance-check-on-a-node.md
   - P6-N007 [identified] The tool points on a node
   - P6-N008 [broken-down] The merge rule on a node — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
     - P6-N027 [done] The merge rule in the service and the view — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
@@ -180,7 +180,7 @@ Dependencies are in the state file, not in sibling order.
       - P2-N197 [verifying] The divergence exercise in the risk register — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
       - P2-N219 [done] The view's own writes recorded in the held state
       - P2-N222 [verifying] The deploy roles' statements for the held state
-      - P2-N226 [specified] The journal-only view actions in the held state
+      - P2-N226 [executing] The journal-only view actions in the held state
       - P2-N195 [specified] The answer from the held state, and the cutover — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N138 [specified] The records of where the state lives — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N141 [done] The guard on the service's files widened to the monthly journal
