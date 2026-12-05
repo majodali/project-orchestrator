@@ -27470,6 +27470,27 @@
       "summary": "Gave appendJournalLine's three view-only commits, and every other caller, a held-state version under HELD_STATE=mirror, in order with the state writes around it; off behaviour pinned, consecutive-version mirroring tested.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T845",
+      "node": "P6-N037",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrZbvcf6SvPF3EeMqs",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T19:47:49Z",
+      "closed": null,
+      "base": "148610a1ddfafee8ebdd3b3b23d58552fe903387",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P6-N028, The merge rule in the process pages, against its criteria at PR #205's head: the rework after T815 found the pull request dirty against main's newer service pin.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
