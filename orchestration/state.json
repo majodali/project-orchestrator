@@ -34513,9 +34513,11 @@
         "No, leave task/node/decision writes as the only signal"
       ],
       "default": "Yes, add a follow-up node",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T777 at close.",
+      "chosen": "No, leave task/node/decision writes as the only signal",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer. Under the rule the owner ratified the same day: a process fault gets no node unless it has stopped a task or failed main. A pushing session flagged quiet costs one line in the triager's report, and none has been raised yet; it is recorded in docs/open-risks.md by the next task that touches that file.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 5 all as recommended; rule and term ratified",
       "standing": false,
       "source": null
     },
