@@ -5250,7 +5250,7 @@
       "kind": "work",
       "title": "The divergence exercise in the risk register",
       "outcome": "R10's entry records the hand-made commit on the fixture repository, how the service detected and reported it, and the date, as the 2026-09-07 exercise is recorded there.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N137",
       "repository": null,
       "after": [
@@ -27073,6 +27073,27 @@
           "text": "writeDivergence swallows a failed marker write to console.error, so a marker outage leaves the divergence nowhere the owner reads; the commit is still refused."
         }
       ]
+    },
+    {
+      "id": "T836",
+      "node": "P2-N197",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqfaKTreezGHSWopi9",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T07:37:02Z",
+      "closed": null,
+      "base": "b60a45562ea7955ec88b9abdb1a42752fbae8122",
+      "ref": null,
+      "pr": null,
+      "summary": "Write the divergence exercise (hand-made commit 32ffa8d on majodali/orchestrator-preview, detected and reported) into R10's entry in docs/open-risks.md, as the 2026-09-07 exercise is recorded there.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
