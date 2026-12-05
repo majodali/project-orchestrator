@@ -27322,6 +27322,27 @@
       "summary": "Build criterion 8 of the merge-rule spec: a verify close whose pull requests are all already merged does the done move in that commit instead of holding the node gated.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T843",
+      "node": "P6-N039",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mt6mSuy1LM6LEy9eJ5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T09:33:40Z",
+      "closed": null,
+      "base": "05af6ff201735fd85a37aa88aed7fb47d4efeec7",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P6-N011 \"What a run measures\" against its six criteria, reading criterion 2 as D526 amended it: against a run of the service's fixture project.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
