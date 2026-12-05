@@ -37,6 +37,7 @@ Gated nodes:
 
 - Verification of The merge rule on a node (P6-N042) [majodali/project-orchestrator-service] [specified] — T853
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
+- Verification of The divergence exercise in the risk register (P2-N225) [specified] — T854
 
 ## In progress, children carry the work
 
@@ -734,6 +735,9 @@ Documents: [plan](plans/orchestration-service.md).
       R10's entry records the hand-made commit on the fixture repository, how the service detected and reported it, and the date, as the 2026-09-07 exercise is recorded there.
       after P2-N192 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
       Note: The record half of criterion 16 of docs/plans/p2-n025-service-state-store.md: the divergence exercise written into R10's entry in docs/open-risks.md, as the 2026-09-07 exercise is recorded there. What a reviewer checks: 1. R10's entry names the hand-made commit on majodali/orchestrator-preview, what the service did with it, how the divergence was reported, and the date. 2. It reads as the record of something done, with its evidence, not as a plan to do it. It is its own node because R10 lives in this repository while the exercise is the service's, and a node is claimed from one repository. Not P2-N138's work: that child rewrites R10's mitigation under criterion 19, and it waits on all of P2-N137, so it rebases on this entry rather than racing it. After the exercise itself.
+      - check: **Verification of The divergence exercise in the risk register** (P2-N225, specified)
+        P2-N197 is verified against its outcome.
+        [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
     - **The view's own writes recorded in the held state** (P2-N219, done 2026-12-05) [majodali/project-orchestrator-service]
       Under the mirror setting a write made through the view's own routes takes a held-state version like any other write, so the version sequence omits nothing before the cutover.
       after P2-N190
