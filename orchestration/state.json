@@ -5335,10 +5335,7 @@
       "parent": "P2-N197",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T837: Both node criteria are met and evidenced against primary sources. Verification fails on the pull request's own check: Tests, state check is red at #211 head 45d5f4d. The cause is R21's stale service pin, reproduced on main at ac1214b with no part of #211, so #211 cannot be merged. Rework: make #211 green, D546's own default bump."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -27535,7 +27532,7 @@
       "id": "T846",
       "node": "P2-N197",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsQyo8Gewcy8mWCjQy",
@@ -27544,11 +27541,11 @@
         "out": null
       },
       "opened": "2026-12-05T19:49:26Z",
-      "closed": null,
+      "closed": "2026-12-05T19:56:31Z",
       "base": "0749f6bebaa503ee484b14088234ed0266be6319",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of T837: make PR #211 green after R21's stale service pin (fixed on main via #214).",
+      "ref": "54847e6bebe0d7c51cfbe892a2027535355132a2",
+      "pr": "majodali/project-orchestrator#211",
+      "summary": "Rework of T837: merged latest main (carrying D546's pin bump to 1f124a2) into #211 via a non-rewriting merge commit, no content change. Local check, test, lint, format all green; CI's \"Tests, state check\" now reports success at 54847e6b.",
       "notes": null,
       "taken": "service"
     },
