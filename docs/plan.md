@@ -41,6 +41,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of The merge rule on a node (P6-N042) [majodali/project-orchestrator-service] [specified] — T865
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
 
 ## In progress, children carry the work
@@ -197,6 +198,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   - **A verify close that finds its pull requests already merged** (P6-N040, done 2026-12-05) [majodali/project-orchestrator-service]
     A verify close whose pull requests are all merged already does the done move in that commit, as criterion 8 of the merge rule's specification says, so an owner-approves node is not held gated for a merge that has happened.
     Note: Added at the owner's instruction, 2026-12-05 (D524, raised by the implementer of P6-N028 at T807 and answered as its default). This node's plan needs no file (D137, standing): docs/specs/p6-n008-merge-rule-on-a-node.md, criterion 8, is its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204). Why. P6-N027 is done and its task summaries say all fourteen criteria of the specification were met. T807's session read the compiled model: closeOut's verify case and mergesAtClose consult only deferredCauses (the merge rule, parked decisions), never GitHub's merged state, so an owner-approves node always holds gated at that close even when every pull request is merged. Criterion 8 was claimed and not built. Criteria. 1. Criterion 8 of the specification is built as written: at a verify close closed, when every pull request the node's tasks carry is already merged, the done move happens in that commit and no hold is written. 2. The merged state is read from where the service already reads it at close, with no new grant; the pull request says how many GitHub requests the read adds. 3. One pull request unmerged among several keeps today's behaviour. Tests cover all merged, one unmerged, and a node with no pull request. 4. docs/process/merging.md in majodali/project-orchestrator describes the narrower behaviour today; the pull request names the sentence that must change there, and that change is an ask at close, not made from this repository. 5. P6-N027's record is not rewritten: this node's own record says what was claimed and what was built. 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.
+  - check: **Verification of The merge rule on a node** (P6-N042, specified) [majodali/project-orchestrator-service]
+    P6-N008 is verified against its outcome.
+    [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md)
 - **The review rules** (P6-N009, identified) [majodali/project-orchestrator-service]
   A verify claim can withhold the worker's account, a verify is refused to the session that closed the previous one, a parent is verified against its specification's questions, and every round is kept as a file.
   after P6-N006
