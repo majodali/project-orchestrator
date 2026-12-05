@@ -35431,9 +35431,11 @@
         "Build the small owner-deployed template"
       ],
       "default": "Keep hand-applying from the two documents; reconsider if gaps like P2-N188 and this node keep recurring",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T829 at close.",
+      "chosen": "Neither as worded: carried by P2-N223, Operations on AWS from source control, with guardrails, which the owner asked for on 2026-12-05; its plan decides how the roles' policies are applied (D542)",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to fifty by the owner on 2026-12-03), closure 47 of 50. A repeat: the owner answered this question the same day by asking for that capability, and P2-N222's note already points its criterion 4 there. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
