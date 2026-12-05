@@ -27,7 +27,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The merge rule in the process pages (P6-N028) [verifying]
 - A verify close that finds its pull requests already merged (P6-N040) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
@@ -38,6 +37,7 @@ Gated nodes:
 ## In flight
 
 - The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service] [planned] — T840
+- The merge rule in the process pages (P6-N028) [verifying] — T841
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The plan always checked by the version that wrote it (P2-N218) [planned] — T839
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [planned] — T838
