@@ -37299,9 +37299,9 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-05, 20:10Z. Production deploys work and both deploy roles carry the held state's statements, applied by the owner with three corrections now recorded on P2-N222 for its documents. PREVIEW_DEPLOYS carries the reading pair and is live after a rerun deploy. The pin is at the deployed commit (majodali/project-orchestrator#214), so every pull request's Checks can pass again. One decision waits: D550 (a sentence in docs/process/merging.md made wrong by P6-N040's merge). D423 closures: 50 of 100.",
-    "at": "2026-12-05T19:53:23Z",
+    "text": "2026-12-05, 21:00Z. Two pull requests wait for the owner's merge in majodali/project-orchestrator: #222 (one sentence in docs/process/merging.md, D550) and #220 (the companion to P2-N230, D557). Decisions waiting: D552 (one write on the preview deployment so a run exists for P6-N011's criterion 2), D558 (one real rerun of a failed check from the view, after P2-N234 deploys). Production and preview deploys both pass with the roles the owner edited. P6-N040 is done: a verify close whose pull requests are merged finishes the node. D423 closures: 55 of 100.",
+    "at": "2026-12-05T21:58:19Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "462a51060d8f3682861c801f72d8e59f522c3dbb"
+    "sha": "13215678540dec46082d6a286caa9fb6d0a33456"
   }
 }
