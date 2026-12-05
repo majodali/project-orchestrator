@@ -266,4 +266,4 @@ Dependencies are in the state file, not in sibling order.
   - P2-N207 [done] A preview that takes the smoke test's settings from the ref it deploys
   - P2-N211 [done] An open task gone quiet raised to the triager and the view
   - P2-N218 [planned] The plan always checked by the version that wrote it — plan: plans/p2-n218-copies-current.md
-  - P2-N223 [planned] Operations on AWS from source control, with guardrails — plan: plans/p2-n223-aws-operations.md
+  - P2-N223 [specified] Operations on AWS from source control, with guardrails — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
