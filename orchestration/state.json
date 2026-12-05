@@ -5390,7 +5390,7 @@
       "kind": "work",
       "title": "The journal-only view actions in the held state",
       "outcome": "Under the mirror setting a journal line committed through appendJournalLine takes a held-state version, so the held journal omits no owner action before the cutover.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -27341,6 +27341,27 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P6-N011 \"What a run measures\" against its six criteria, reading criterion 2 as D526 amended it: against a run of the service's fixture project.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T844",
+      "node": "P2-N226",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqPvEVwuXYjSpM74kt",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T09:34:15Z",
+      "closed": null,
+      "base": "2d014b2f909b910cd59065d1ff1426987a15c652",
+      "ref": null,
+      "pr": null,
+      "summary": "Give appendJournalLine's three view-only commits a held-state version under HELD_STATE=mirror, in order with surrounding state writes.",
       "notes": null,
       "taken": "service"
     }
