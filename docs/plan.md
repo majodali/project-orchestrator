@@ -30,12 +30,12 @@ Gated nodes:
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing]
-- The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [verifying]
 - Rerunning a failed run from the view (P2-N234) [majodali/project-orchestrator-service] [executing]
 
 ## In flight
 
 - Verification of The merge rule on a node (P6-N042) [majodali/project-orchestrator-service] [specified] — T865
+- The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [verifying] — T870
 - Verification of The installed package checked against the pin (P2-N238) [specified] — T866
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
 - Verification of A retired address that says where to go (P2-N239) [majodali/project-orchestrator-service] [specified] — T867

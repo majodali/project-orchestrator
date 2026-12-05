@@ -28499,6 +28499,27 @@
       "summary": "Add ops/iam/ documents (deploy-role + bootstrap JSON + manifest), scripts/ops-apply.sh, .github/workflows/ops-apply.yml, the drift check, runbook O11, and CODEOWNERS — nothing applied to AWS.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T870",
+      "node": "P2-N194",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mt5KNgEwradFCtqH3K",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T21:58:08Z",
+      "closed": null,
+      "base": "475a6d178c1588de606205a04b798ff0b9e9967c",
+      "ref": null,
+      "pr": null,
+      "summary": "Continue PR #144 now that D538 is answered: confirm criterion 2's test-matrix fix still holds, rebase onto main if needed, confirm CI green, and close so the node moves to verifying for the reviewer to exercise criterion 8 live.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
