@@ -2438,3 +2438,4 @@
 {"event":"checks-resumed","ts":"2026-12-05T09:24:50Z","sha":"be5344494d235b7db8fb866d4876fb4a729602a2","parentSha":"2fc52e4202f6f4909837b15f872ec60e482b1fe4","checks":["triager"]}
 {"event":"checks-resumed","ts":"2026-12-05T09:25:00Z","sha":"676a551defba9d60758c0119044d84835ed7c7c8","parentSha":"63f8a02deb22ee0d9c75395c8aaa3ead8ad6a85c","checks":["fire"]}
 {"ts":"2026-12-05T09:25:19Z","event":"state-written","task":null,"node":"P2-N223","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"ca7d435198602dd34e79b116ef976acd069c03d3","note":"decision_close D544: A [no task; the owner's instruction: \"1 to 8 all as recommended\"]"}
+{"event":"checks-resumed","ts":"2026-12-05T09:25:35Z","sha":"676a551defba9d60758c0119044d84835ed7c7c8","parentSha":"63f8a02deb22ee0d9c75395c8aaa3ead8ad6a85c","checks":["watch","run-done","triager"]}
