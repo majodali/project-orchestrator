@@ -145,6 +145,9 @@ gone. `docs` on `node_update` sets a path that is already a file.
 - Report what you observed. Never state a cause you did not test.
 - If the service cannot be reached, stop and tell the person. Do not
   retry, and do not work around it by editing the state file.
+- A call refused because the address called is retired names the
+  current address (`/mcp/<owner>/<repo>`): stop, report that address
+  to the person, and do not retry the call (P2-N230).
 - A write carries an idempotency key you choose. After a lost answer
   or an error, send the same write again with the same key, once: the
   service answers from the first write, with no second effect. A
