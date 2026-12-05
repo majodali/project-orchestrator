@@ -268,4 +268,5 @@ Dependencies are in the state file, not in sibling order.
   - P2-N218 [broken-down] The plan always checked by the version that wrote it — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
     - P2-N228 [executing] The installed package checked against the pin — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
     - P2-N229 [specified] The check run by the deployed service's own version — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
+    - P2-N230 [specified] A retired address that says where to go — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
   - P2-N223 [specified] Operations on AWS from source control, with guardrails — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
