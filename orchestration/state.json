@@ -27556,7 +27556,7 @@
       "id": "T847",
       "node": "P6-N011",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtXE7BFtEB4ZDZBPU9",
@@ -27565,11 +27565,11 @@
         "out": null
       },
       "opened": "2026-12-05T19:49:47Z",
-      "closed": null,
+      "closed": "2026-12-05T20:04:15Z",
       "base": "0f3748d2706b0acb9cca6376a0fa598f5f079804",
       "ref": null,
-      "pr": null,
-      "summary": "Rework P6-N011: make criterion 2 verifiable by getting a real run with a budget to exist in the fixture project majodali/orchestrator-preview, then re-close.",
+      "pr": "majodali/project-orchestrator-service#164",
+      "summary": "Gave the preview fixture's root (P1-N001) a budget so a run can exist there (D526). Inert alone: project_reset skips post-commit checks, so nothing starts yet. Making the run real needs a write against the live preview endpoint, unreachable from this session, that may call the real routines-fire API. Build, 1417 tests, lint, format, check all pass.",
       "notes": null,
       "taken": "service"
     },
@@ -36372,6 +36372,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D552",
+      "node": "P6-N011",
+      "question": "A real run in the fixture project majodali/orchestrator-preview still needs one write against the LIVE preview deployment that lets the service's own fire check reach an unclaimed, start:auto node under the now-budgeted P1-N001 (ensureRunStarted). This service-fired implementer session has no path to that deployment (no MCP enlistment for /mcp/majodali/orchestrator-preview here, and GitHub access scoped to this repository alone), and that fire check calls the real Anthropic routines-fire API unless no scheduled task is configured for the role/repository pair (no-task-configured) — which I could not confirm from this repository. How should that write be made, and who confirms it is safe?",
+      "options": [
+        "The owner, or an attached-assistant session already authorized for majodali/orchestrator-preview, confirms no scheduled task is configured for its roles, then performs one claim (task_open on P1-N002 or P1-N003) against the live preview endpoint to start the run",
+        "Add a standing step to .github/workflows/preview.yml, after the existing reset step, that performs this same claim on every preview deploy — once the above is confirmed safe",
+        "Strike criterion 2 of P6-N011, or accept it permanently unmet, since child A's own criteria and tests (1-9, F7) already cover the mechanics this would merely exercise live"
+      ],
+      "default": "The owner, or an attached-assistant session already authorized for majodali/orchestrator-preview, confirms no scheduled task is configured for its roles, then performs one claim (task_open on P1-N002 or P1-N003) against the live preview endpoint to start the run",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T847 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
