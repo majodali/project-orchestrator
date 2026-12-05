@@ -26540,6 +26540,27 @@
       "summary": "Take over PR #144 (t717-p2-n194-preview-reserve): bring up to main, confirm criteria 1-8 of the preview-reservation spec, close T717's stale work.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T825",
+      "node": "P2-N218",
+      "step": "plan",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mrr1f1yYgfP52PhJbF",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T02:36:12Z",
+      "closed": null,
+      "base": "8f0d0aaa35ac9004bb08a9633488d6a5cc5ac6c4",
+      "ref": null,
+      "pr": null,
+      "summary": "Plan P2-N218: decide whether the three stale-copy faults (stale install, pin drift, retired address) are one node or children, in which repository each lands, and write the criteria list.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
