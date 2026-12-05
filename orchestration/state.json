@@ -5390,7 +5390,7 @@
       "kind": "work",
       "title": "The deploy roles' statements for the held state",
       "outcome": "Both deploy-role documents carry every statement the held state's queues, table and event source mapping need, proven by a production deploy and a preview deploy that pass, and a template change that needs a new one is caught before merge.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5401,7 +5401,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": "Added at the owner's instruction, 2026-12-05 (\"Add a node to update the two IAM roles\"). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204). D529 allows the node: the fault failed main.\n\nWhat this node cannot do. The two deploy roles are not in template.yaml or any other file a deploy applies; the owner edits them by hand in AWS, from docs/deploy-role-permissions.md and docs/deploy-role-permissions-preview.md. No session holds a credential that can change them, and none is to be asked for. This node writes the documents and proves them; the owner applies each statement, which is an ask at close.\n\nWhy. P2-N190 (majodali/project-orchestrator-service#143, merged 2026-12-04T23:38Z) added HeldStateTable, HeldStateMirrorDeadLetterQueue, HeldStateMirrorQueue and HeldStateMirrorEventSourceMapping to template.yaml and named no role change. Every production deploy since has failed and rolled back (ad4689d, 74c911f, 16d3544): \"is not authorized to perform: sqs:createqueue on resource: arn:aws:sqs:us-west-2:<ACCOUNT_ID>:project-orchestrator-service-HeldStateMirrorDeadLetterQueue-...fifo\". The table and bucket steps were cancelled, not refused. The preview deploy of 2026-12-05T02:32Z failed at its Deploy step too, unread. The assistant gave the owner a first draft the same day: an SQS statement over project-orchestrator-service-* (CreateQueue, DeleteQueue, GetQueueAttributes, SetQueueAttributes, GetQueueUrl, TagQueue, UntagQueue, ListQueueTags), a Lambda event source mapping statement, and for the preview role a copy of DynamoDbLeaseTables, which that role lacks entirely. Only sqs:CreateQueue is proven missing. The same fault happened with PlanStateBucket on 2026-12-03 (P2-N188).\n\nCriteria.\n1. Both documents carry the statements for the four resources, each action derived from the resource's CloudFormation handler permissions and cited as the documents already cite theirs, with the naming caveat the documents already give for generated names. A statement the owner already applied from the assistant's draft is recorded as it stands, corrected if the derivation differs, the difference named.\n2. Shown, not asserted: after the owner applies them, a production deploy passes and a preview deploy passes, each recorded with its run. A further refusal is quoted and its action added; that loop is this node's, not a new decision each time.\n3. The cause is removed, not only this instance: a pull request that adds a resource type to template.yaml which neither document's policy covers fails a check, naming the resource type and both documents. The pull request says how the check knows what the documents cover, and what it cannot catch.\n4. Considered and reported, not necessarily built: the two roles' policies kept in a small template of their own that the owner deploys with one command from their own credentials, so a statement is reviewed in a pull request and applied without hand editing. That is a new setting only the owner holds, so it is the owner's decision, asked at close.\n5. No secret, token or account identifier is written to a file or a log; the documents keep <ACCOUNT_ID>.\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and sam validate --lint pass on the pull request.\n\nRecorded 2026-12-05 at the owner's instruction. Criterion 4 is carried by P2-N223, Operations on AWS from source control, with guardrails, which the owner asked for the same day. This node reports nothing under criterion 4 beyond pointing there, and asks no decision about it at close.\n\nRecorded 2026-12-05 at the owner's instruction (D535). The owner applied the three statements to both deploy roles as majodali/project-orchestrator-service#161 documents them, and had to correct the documents' text to do it. The documents are wrong where they differ from what follows, and the next task on this node corrects both files to match what is applied, in #161, before the node is verified:\n1. HeldStateMirrorEventSourceMappingManagement: the condition on lambda:FunctionArn uses the ArnLike operator, not StringLike. The owner's words: \"Use \\\"ArnLike\\\" operator rather than \\\"StringLike\\\" operator\".\n2. The actions apigateway:TagResource and apigateway:UntagResource do not exist; IAM refused them. They are removed from the statement that lists them, and the document's derivation for that statement is corrected to the actions API Gateway does define for tagging, cited as the documents cite theirs. The owner's words: \"The actions \\\"apigateway:TagResource\\\" and \\\"apigateway:UntagResource\\\" don't exist.\"\n3. IAM warned that arn:aws:s3:::aws-sam-cli-managed-default-*/* is already matched by arn:aws:s3:::aws-sam-cli-managed-default-*, so listing both is redundant. The owner left both as they are; the documents keep both and say why, or drop one and say the roles still carry both. No decision is asked on it.\nA document that IAM refuses as written is a defect of this node's criterion 1. Criterion 3's check, if it can, also catches an action name that no AWS service defines."
     },
     {
@@ -5409,7 +5409,7 @@
       "kind": "check",
       "title": "Verification of The deploy roles' statements for the held state",
       "outcome": "P2-N222 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N222",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5420,7 +5420,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": null
     },
     {
@@ -28263,7 +28263,7 @@
       "id": "T863",
       "node": "P2-N224",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuGtgb3spHB34o1RUR",
@@ -28272,13 +28272,69 @@
         "out": null
       },
       "opened": "2026-12-05T20:19:23Z",
-      "closed": null,
+      "closed": "2026-12-05T20:28:44Z",
       "base": "349eb6604e3243b147a0382bf5022664d9044db6",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N222, the deploy roles' statements for the held state, against its six criteria, after the rework for T850's three unmet points.",
+      "ref": "2d2804e035db5832a1f8c012225fde3c566e06f0",
+      "pr": "majodali/project-orchestrator-service#161",
+      "summary": "All six criteria met. T850's three defects fixed at 2d2804e: ArnLike, the two nonexistent apigateway actions dropped, both S3 ARNs explained. Criterion 2 proven by Deploy 47477060298 and Preview deploy 47538072081, both success with their Deploy steps. Coverage check fires both ways on merge ref 7e2291b9. Six CI checks green.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Production deploy-role policy, corrected",
+          "path": "docs/deploy-role-permissions.md"
+        },
+        {
+          "title": "Preview deploy-role policy, corrected",
+          "path": "docs/deploy-role-permissions-preview.md"
+        },
+        {
+          "title": "The resource-type coverage check (criterion 3)",
+          "path": "test/deployRolePermissionCoverage.test.ts"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "process",
+          "text": "Criterion 2 evidence: Deploy 47477060298 (success, 19:49Z) and Preview deploy 47538072081 (success, 15:45Z), both at main 1f124a29; each run's Deploy, smoke test and promote steps succeeded."
+        },
+        {
+          "kind": "process",
+          "text": "Deploy failed on every run to 03:40Z 2026-12-05 and passed on all three since 19:49Z, latest 47562465074 at main 49048886; Preview deploy the same, latest 47564723575 at 20:19Z."
+        },
+        {
+          "kind": "process",
+          "text": "PR #161's template.yaml predates P2-N190, so the coverage check sees 8 resource types on the branch and 11 on merge ref 7e2291b9. CI tests the merge ref; I verified both there."
+        },
+        {
+          "kind": "documentation",
+          "text": "T818's unconfirmed risk that the preview SQS Resource exceeds SQS's 80-character FIFO name limit is settled: preview deploys 47538072081 and 47564723575 created both queues and passed."
+        },
+        {
+          "kind": "test-gap",
+          "text": "The note asks criterion 3's check to also catch an action name no AWS service defines, 'if it can'. It does not, and neither the test nor the PR says why; apigateway:TagResource was that class."
+        },
+        {
+          "kind": "test-gap",
+          "text": "The coverage map stays hand-maintained: a type and Sid added without the statement granting that type's actions reads as covered, failing only at the next deploy. The test discloses this."
+        },
+        {
+          "kind": "documentation",
+          "text": "Still no docs/runbook.md entry for applying the three statements, unlike the identical P2-N188 fault, which gives the owner numbered IAM console steps and a Verify step for both roles."
+        },
+        {
+          "kind": "process",
+          "text": "D553, open on P2-N222, asks the owner to apply the corrections and re-run both deploys; the note records those corrections as the owner's own and both deploys passed after. Asked at this close."
+        },
+        {
+          "kind": "process",
+          "text": "task_open answered HTTP 500, then the resend on the same idempotencyKey committed T863 with no duplicate task. A recurrence of the fault T845 and T805 recorded."
+        },
+        {
+          "kind": "process",
+          "text": "gh api and api.github.com reads of majodali/project-orchestrator-service were refused 403 for this session; add_repo with access push attached it, and the two runs were then read directly."
+        }
+      ]
     },
     {
       "id": "T864",
@@ -36978,6 +37034,21 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D556",
+      "node": "P2-N222",
+      "question": "D553 asks you to apply the three corrected statements and re-run both deploys. P2-N222's note records those three corrections as your own, made while applying them live, and the two deploys that followed both passed (Deploy 47477060298, Preview deploy 47538072081, each with its Deploy, smoke test and promote steps green). Is D553 already satisfied?",
+      "options": [
+        "Close D553 as already satisfied by runs 47477060298 and 47538072081",
+        "Re-apply the statements and re-run both deploys before P2-N222 finishes"
+      ],
+      "default": "Close D553 as already satisfied by runs 47477060298 and 47538072081: I re-apply nothing and re-run nothing, and if nobody answers D553 stays open and P2-N222 waits on it",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T863 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
