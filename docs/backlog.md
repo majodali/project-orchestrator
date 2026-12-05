@@ -150,6 +150,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The divergence the mirror reports** (P2-N192) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
 - [x] **The pending version that holds a merge back** (P2-N193) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
 - [x] **The view's own writes recorded in the held state** (P2-N219) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The journal-only view actions in the held state** (P2-N226) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The guard on the service's files widened to the monthly journal** (P2-N141) — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Several projects and repositories in one instance** (P2-N026) — When: 2026-12-04. Status: done. Pointer: [plan](plans/p2-n026-several-projects.md), [spec](specs/p2-n026-several-projects.md).
 - [x] **The project on the endpoint path** (P2-N054) — When: 2026-11-23. Status: done. Pointer: `orchestration/state.json`.
@@ -265,8 +266,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The held state and its mirror** (P2-N137) [majodali/project-orchestrator-service] — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
 - [ ] **The divergence exercise in the risk register** (P2-N197) — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
 - [ ] **The deploy roles' statements for the held state** (P2-N222) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, ready, starts automatically. Pointer: `orchestration/state.json`.
-- [ ] **The journal-only view actions in the held state** (P2-N226) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
-- [ ] **The answer from the held state, and the cutover** (P2-N195) [majodali/project-orchestrator-service] — When: after P2-N226. Status: specified, waiting on the owner. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
+- [ ] **The answer from the held state, and the cutover** (P2-N195) [majodali/project-orchestrator-service] — When: not dated. Status: specified, waiting on the owner. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
 - [ ] **The records of where the state lives** (P2-N138) — When: after P2-N137. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
 - [ ] **Scratch project that compares review regimes** (P2-N051) — When: not dated. Status: planned, waiting on the owner. Pointer: [plan](plans/p2-n051-review-regimes.md).
 - [ ] **A preview a verification can rely on for its own pull request** (P2-N121) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md).

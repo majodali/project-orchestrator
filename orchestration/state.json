@@ -5431,7 +5431,7 @@
       "kind": "work",
       "title": "The journal-only view actions in the held state",
       "outcome": "Under the mirror setting a journal line committed through appendJournalLine takes a held-state version, so the held journal omits no owner action before the cutover.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -5444,7 +5444,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": "Added at the owner's instruction, 2026-12-05 (D534, raised by the reviewer of P2-N219 at T828 and answered as its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification, read with docs/specs/p2-n025-held-state.md, \"C4 — the held state\". One pull request in majodali/project-orchestrator-service. It starts by itself (D204). It follows P2-N219, whose path for the view's writes it reuses; P2-N195, the cutover, waits on it.\n\nWhy. Three view routes (view focus, attention in minutes, a pull request marked reverted) commit through StateStore.appendJournalLine in src/model/store.ts, which takes a version marker but no held-state version. P2-N219 gave the view's state writes a version; these journal-only lines were outside its criteria, so the held journal still omits them.\n\nCriteria.\n1. Under HELD_STATE=mirror, every commit appendJournalLine makes takes a held-state version by the path P2-N219 built, in order with the state writes around it, and is mirrored like them.\n2. The pull request lists every caller of appendJournalLine, the three routes and any other, and says for each that it is covered.\n3. With the setting off, behaviour is exactly today's; a test pins it.\n4. A test drives one journal-only action between two state writes under the mirror setting and shows three consecutive versions mirrored in order.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the browser checks pass on the pull request."
     },
     {
@@ -5452,7 +5452,7 @@
       "kind": "check",
       "title": "Verification of The journal-only view actions in the held state",
       "outcome": "P2-N226 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N226",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5463,7 +5463,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": null
     },
     {
@@ -27577,7 +27577,7 @@
       "id": "T848",
       "node": "P2-N227",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtX6vCwkGhnFcCMDks",
@@ -27586,13 +27586,27 @@
         "out": null
       },
       "opened": "2026-12-05T19:49:55Z",
-      "closed": null,
+      "closed": "2026-12-05T19:57:10Z",
       "base": "2bb8fe788e21294193ad5b1fd0f610d4b26e426b",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N226 (the journal-only view actions in the held state) against its criteria and outcome, at its pull requests' heads, and close with the verdict.",
+      "summary": "All five criteria met at #163's head 819858e, the branch's only commit. Ran build, 1413 tests, lint and format in a read-only clone: all pass; CI's six checks green. Only src/model/store.ts and test/heldStateWrite.test.ts changed; no service-owned file, no document moved. Three findings recorded, none a criterion.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "defect",
+          "text": "store.ts:831 reads state with readFileAtSha, which throws on a non-ok read, not readOptional: under mirror an unreadable state file now fails a journal-only commit. Outside this node's criteria."
+        },
+        {
+          "kind": "test-gap",
+          "text": "resetState's state commit calls writeHeldState at neither site (only write:636 and appendJournalLine:844); no test covers a reset taking a held version. Outside this node's criteria."
+        },
+        {
+          "kind": "process",
+          "text": "T844's recorded base 2d014b2 is a commit in majodali/project-orchestrator, not in the service repo's main history; the PR's one commit sits on main's head 1f124a2."
+        }
+      ]
     },
     {
       "id": "T849",
