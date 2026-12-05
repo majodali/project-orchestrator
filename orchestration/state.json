@@ -8665,7 +8665,7 @@
       "kind": "work",
       "title": "The installed package checked against the pin",
       "outcome": "No session runs a script against a service package that is not the pinned commit without being told: the session start hook reinstalls in a cloud session, and where it cannot it names the installed and the pinned commit.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N218",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -8678,6 +8678,25 @@
       },
       "done": null,
       "note": "Child A of P2-N218, entered by its break down step (T856). Criteria: 1, 2, 3, 10, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work.\n\nWhat it fixes. plugin/scripts/lib/cloud-install.ts's needsInstall is true only when node_modules/project-orchestrator-service/dist/model/check.js is missing, so a package present but older than the pin passes and every script that loads it is then wrong, not only check and render. That is what gave a session the spurious canonical-format warning whose named remedy, npm run render, stripped fence from a working tree (D515, T779).\n\nBoth commits are readable with no network, under the same key (packages[\"node_modules/project-orchestrator-service\"].resolved) in package-lock.json and node_modules/.package-lock.json, so the comparison costs two file reads (criterion 2).\n\nLeads the four: the smallest, one repository, and the fault that has already cost a working tree. Independent of children B and C. Criterion 3 bars a per-script guard where the hook covers the case. Criterion 10 is a measurement, met by the recorded run, the installed commit and the pinned commit whichever way it falls (RU-019)."
+    },
+    {
+      "id": "P2-N238",
+      "kind": "check",
+      "title": "Verification of The installed package checked against the pin",
+      "outcome": "P2-N228 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N228",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n218-copies-current.md",
+        "spec": "docs/plans/p2-n218-copies-current-spec.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N229",
@@ -28128,7 +28147,7 @@
       "id": "T858",
       "node": "P2-N228",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuKDLCwF9i5sqK1NsQ",
@@ -28137,11 +28156,11 @@
         "out": null
       },
       "opened": "2026-12-05T20:11:50Z",
-      "closed": null,
+      "closed": "2026-12-05T20:22:33Z",
       "base": "dade83b6c32f444408d3f33b6bb9d458705b5f8c",
-      "ref": null,
-      "pr": null,
-      "summary": "Fix needsInstall to compare installed vs pinned service commit, not just presence of check.js",
+      "ref": "36237a1f2e65cee87f4be833a34755d59a51b0d4",
+      "pr": "majodali/project-orchestrator#217",
+      "summary": "needsInstall now compares the exact commit each lockfile resolves the service package to, no network call; a missing/unreadable record is never assumed to match. Cloud sessions reinstall on mismatch; elsewhere the hook names both commits on screen. Shown live: this session's own stale install (eed3469 vs pin 1f124a2) gave 2 violations/2 warnings; matched, it gives 0/1 (RU-019).",
       "notes": null,
       "taken": "service"
     },
