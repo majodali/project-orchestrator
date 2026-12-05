@@ -5195,10 +5195,7 @@
       "parent": "P2-N192",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T822: Blocked. Criterion 4 (the report reaches the owner): the mirror writes {kind,version,commit,paths,at} into the marker's unexpected field, but the page's only renderer reads info.sha and throws, swallowed by the poll's catch, so no alert. Criterion 5: criterion 16's fixture exercise is fakes naming majodali/orchestrator-preview, with no commit on it. Criteria 1 to 3 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -26760,7 +26757,7 @@
       "id": "T827",
       "node": "P2-N192",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtpebyQDrvPXJh8SVs",
@@ -26769,11 +26766,11 @@
         "out": null
       },
       "opened": "2026-12-05T03:31:02Z",
-      "closed": null,
+      "closed": "2026-12-05T03:53:06Z",
       "base": "6b48531eae00021cf1e02c7dfe153b081d9a81fa",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of T814: fix the marker renderer so the owner's page alerts on an unexpected divergence report, and exercise criterion 16 with a real commit to the fixture repo instead of a faked one.",
+      "ref": "3f987e25ce7be67c30e6d3acf4cc756dc16696c7",
+      "pr": "majodali/project-orchestrator-service#158",
+      "summary": "Fixed the view's divergence banner: it told MirrorDivergence shapes apart by kind instead of assuming `info.sha`, so a mirror report no longer throws silently. Added a real-browser check proving both kinds render and clear. Replaced criterion 16's faked fixture exercise with a real hand-made commit on majodali/orchestrator-preview, whose real SHAs and content now back the test.",
       "notes": null,
       "taken": "service"
     },
