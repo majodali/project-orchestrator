@@ -8466,7 +8466,7 @@
       "kind": "work",
       "title": "An open task gone quiet raised to the triager and the view",
       "outcome": "An open task with no write for a set time raises one event to the triager and shows in the view, so a session that stopped or waits on a permission is seen within the hour.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -8477,7 +8477,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": "Added at the owner's instruction, 2026-12-04 (\"Yes to all asks\", answering the assistant's ask to add a service node for a stalled-task signal). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204).\n\nWhy. On 2026-12-04 the owner found a fired session waiting on a permission prompt by chance; nothing had told them. The assistant then found nine tasks open since 2026-12-03 whose sessions had ended their turns: T629, T644, T651, T656, T657, T658, T698, T713 and T717. Two were read. T629's session finished its work and opened majodali/project-orchestrator-service#122, then its task_close was refused by the harness, not the service (\"Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Destructive or Unwanted Actions]\"). T717's session opened #144, then its task_close met the retired bare /mcp path. Each stopped and reported in its own transcript, where nobody reads. The service sees only writes, so a session that writes nothing is invisible to it, and the triager's existing \"stalled\" event fires only when no task is open.\n\nTerm. A stalled-task signal: an event the service raises when an open task has had no write for a set time. The owner ratified the term with the node.\n\nCriteria.\n1. A task is quiet when it is open and no write under it (a task, node or decision write by its session, or a commit to its pull request if the service can read that without a new grant) has landed for a set number of minutes. The number is a setting in orchestration/orchestrator.json beside the triager's, default 45, and the pull request says which writes count and why.\n2. A quiet task raises one event to the triager, named in TRIAGER_EVENTS, carrying the task, node, step, session and minutes quiet. The same task is not raised again until it has written or a longer set time has passed; the pull request names that rule. The triager's caps still bind.\n3. The view marks a quiet task where the owner already looks for attention, with the minutes quiet and the session's identifier, using the view's existing markers and no new panel.\n4. The check runs where the service already runs after a write or on the watch tier's timer; the pull request says which, and what it costs in GitHub requests per hour, with no new scheduled task and no model call in the service.\n5. plugin/scripts/lib/orchestrate.ts in majodali/project-orchestrator is strict on unknown top-level settings keys: if the setting needs a new top-level key, the pull request says so and the acceptance of that key is an ask at close, not a change made here.\n6. Considered and reported, not necessarily built: what the owner or the assistant can then do with a quiet task in one step (close it stale and re-offer the step, or accept the pull request it left), and whether task_close from another session should be allowed for a quiet task. That is the owner's decision, asked at close.\n7. Tests cover a task going quiet, the single raise, the re-raise rule and a task that writes again. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
     },
     {
@@ -8485,7 +8485,7 @@
       "kind": "check",
       "title": "Verification of An open task gone quiet raised to the triager and the view",
       "outcome": "P2-N211 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N211",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -8496,7 +8496,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": null
     },
     {
@@ -26779,7 +26779,7 @@
       "id": "T830",
       "node": "P2-N212",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtH9Hb7zfwWWTmh8PU",
@@ -26788,13 +26788,27 @@
         "out": null
       },
       "opened": "2026-12-05T03:33:24Z",
-      "closed": null,
+      "closed": "2026-12-05T03:39:22Z",
       "base": "9ee583836c4451670c9f53e47bf9b8bb48e3a28b",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N211 against its seven criteria at the head of its pull request, after the rebase the previous verification (T787) asked for.",
+      "ref": "cf61cfd20ebeb679f096fed759f6a4d7fd82b224",
+      "pr": "majodali/project-orchestrator-service#153",
+      "summary": "All seven criteria met at cf61cfd, the rebase T787 asked for: #153 is mergeable and clean, its six CI checks green, and build, 1390 tests, lint and format pass in a read-only clone. No service-owned file touched. Branch t777-p2-n211-quiet-task-signal; no commit after T826 closed.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "src/triager/ledger.ts:171 names `src/view/quietTasks.ts` as the view's join; the module shipped is src/model/quietTaskBadges.ts. Comment only, no behaviour."
+        },
+        {
+          "kind": "process",
+          "text": "The hourly backstop runs only once the owner edits the triager's saved prompt to call task_check_quiet (D238). Until then task-quiet fires on the write path alone. docs/runbook.md O1.3 records it."
+        },
+        {
+          "kind": "process",
+          "text": "Per D516 a commit to a task's pull request is not a write, so a session pushing commits with no MCP call can be flagged quiet. To be recorded in docs/open-risks.md."
+        }
+      ]
     },
     {
       "id": "T831",

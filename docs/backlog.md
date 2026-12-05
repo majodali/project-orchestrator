@@ -223,6 +223,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The checks on every push to main** (P2-N205) [majodali/project-orchestrator-service] — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A committed write replayed when its answer is lost** (P2-N206) [majodali/project-orchestrator-service] — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A preview that takes the smoke test's settings from the ref it deploys** (P2-N207) [majodali/project-orchestrator-service] — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
+- [x] **An open task gone quiet raised to the triager and the view** (P2-N211) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
 
 ## Upcoming
 
@@ -269,5 +270,4 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **A preview a verification can rely on for its own pull request** (P2-N121) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md).
 - [ ] **The preview reservation and the tool that takes it** (P2-N194) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md).
 - [ ] **The reviewer's page and the process pages on the reservation** (P2-N198) — When: after P2-N194. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md).
-- [ ] **An open task gone quiet raised to the triager and the view** (P2-N211) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **The plan always checked by the version that wrote it** (P2-N218) — When: not dated. Status: planned, ready, starts automatically. Pointer: [plan](plans/p2-n218-copies-current.md).
