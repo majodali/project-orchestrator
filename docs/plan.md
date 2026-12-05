@@ -30,7 +30,6 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The merge rule in the process pages (P6-N037) [specified] — T845
 - Verification of A verify close that finds its pull requests already merged (P6-N041) [majodali/project-orchestrator-service] [specified] — T849
 - What a run measures (P6-N011) [majodali/project-orchestrator-service] [verifying] — T847
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
@@ -43,7 +42,6 @@ Gated nodes:
 
 - Adoption by Allegro (P6-N001) [broken-down]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down]
-- The merge rule in the process pages (P6-N028) [verifying]
 - A verify close that finds its pull requests already merged (P6-N040) [majodali/project-orchestrator-service] [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
@@ -183,13 +181,10 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     The service resolves a node's merge rule from the node and the project, defers the done move under owner approves, and finishes the node at the owner's accept, a noticed hand merge or the owner's instruction, recording which.
     [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md)
     Note: Child A of P6-N008, from its plan (docs/plans/p6-n008-merge-rule-on-a-node.md, The children) and its specification (docs/specs/p6-n008-merge-rule-on-a-node.md, Entered by the break down step). Entered specified by the break down step, T617, so it offers execute and needs no planning step of its own. Its criteria are the specification's fourteen, "Criteria of child A (the service and the view)", read against majodali/project-orchestrator-service at c4a143f. They superseded the plan's thirteen, which T617 replaced with a pointer, so the specification's list is the only one: its 2 splits out the settings read, 3 carries D433, 6 follows F2 and F3, 9 follows F4, 12 follows F5, and 13 is named separately. The shapes of the field, the setting, effectiveMergeRule, deferredCauses, what a pass does and its stop, the merge-rule-finished journal line, merge_rule_check and the claim's answer are in the specification's "The shapes". D433 settles who may set the field (any session may set owner-approves, the owner alone on-green), D440 who may clear it (the owner alone), D434 where the process page goes, and D441 that merge_rule_check is a tool the triager session calls on its hourly run, as watch_check_quiet is (D335). Writes majodali/project-orchestrator-service, in the project's permanently approved scope (RU-016). No dependency: independent of P6-N005 to P6-N007 and P6-N009 to P6-N011, touching neither the fence, the acceptance check, the tool points nor the review rules (RU-018), and composing with P6-N014 where both defer the same done move. Child B, P6-N028, waits on this node because it describes what this node enforces.
-  - **The merge rule in the process pages** (P6-N028, verifying)
+  - **The merge rule in the process pages** (P6-N028, done 2026-12-05)
     This repository's process pages, role pages and vocabulary carry the merge rule: the field, its resolution, what a pass does under owner approves, and the three paths that finish the node.
     after P6-N027 · [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md)
     Note: Child B of P6-N008, from its plan (docs/plans/p6-n008-merge-rule-on-a-node.md, The children) and its specification (docs/specs/p6-n008-merge-rule-on-a-node.md, Entered by the break down step). Entered specified by the break down step, T617, so it offers execute and needs no planning step of its own. Its criteria are the eight of the plan, "Criteria of child B (P6-N028)", which T617 revised to carry the specification's amendments in place, so that list is read on its own: 1 names who may set each value and who may clear it (D433, D440), 2 is the new page docs/process/merging.md with a reader line and four sections (D434), 4 adds that a session may only raise the rule, 5 is the vocabulary row as its own requirement, 6 the checks, 7 that no page claims a behaviour child A did not build, and 8, added by T617, that the triager's description on docs/process/how-we-work.md and docs/process/task-loop.md names merge_rule_check as part of its hourly run (D441). The triager's stored prompt is not this child's: editing it is the owner's alone (D238), carried as the parked decision on P6-N008. Writes majodali/project-orchestrator, this repository, in the project's permanently approved scope (RU-016). Waits on P6-N027, child A, because it describes what child A enforces; no page may claim a behaviour child A did not build (criterion 7). Independent of P6-N005 to P6-N007 and P6-N009 to P6-N011 (RU-018).
-    - check: **Verification of The merge rule in the process pages** (P6-N037, specified)
-      P6-N028 is verified against its outcome.
-      [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md)
   - **A verify close that finds its pull requests already merged** (P6-N040, verifying) [majodali/project-orchestrator-service]
     A verify close whose pull requests are all merged already does the done move in that commit, as criterion 8 of the merge rule's specification says, so an owner-approves node is not held gated for a merge that has happened.
     1 open decision

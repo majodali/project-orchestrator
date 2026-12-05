@@ -655,7 +655,7 @@
       "kind": "work",
       "title": "The merge rule in the process pages",
       "outcome": "This repository's process pages, role pages and vocabulary carry the merge rule: the field, its resolution, what a pass does under owner approves, and the three paths that finish the node.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N008",
       "repository": null,
       "after": [
@@ -668,7 +668,7 @@
         "plan": "docs/plans/p6-n008-merge-rule-on-a-node.md",
         "spec": "docs/specs/p6-n008-merge-rule-on-a-node.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": "Child B of P6-N008, from its plan (docs/plans/p6-n008-merge-rule-on-a-node.md, The children) and its specification (docs/specs/p6-n008-merge-rule-on-a-node.md, Entered by the break down step). Entered specified by the break down step, T617, so it offers execute and needs no planning step of its own.\n\nIts criteria are the eight of the plan, \"Criteria of child B (P6-N028)\", which T617 revised to carry the specification's amendments in place, so that list is read on its own: 1 names who may set each value and who may clear it (D433, D440), 2 is the new page docs/process/merging.md with a reader line and four sections (D434), 4 adds that a session may only raise the rule, 5 is the vocabulary row as its own requirement, 6 the checks, 7 that no page claims a behaviour child A did not build, and 8, added by T617, that the triager's description on docs/process/how-we-work.md and docs/process/task-loop.md names merge_rule_check as part of its hourly run (D441). The triager's stored prompt is not this child's: editing it is the owner's alone (D238), carried as the parked decision on P6-N008.\n\nWrites majodali/project-orchestrator, this repository, in the project's permanently approved scope (RU-016). Waits on P6-N027, child A, because it describes what child A enforces; no page may claim a behaviour child A did not build (criterion 7). Independent of P6-N005 to P6-N007 and P6-N009 to P6-N011 (RU-018)."
     },
     {
@@ -676,7 +676,7 @@
       "kind": "check",
       "title": "Verification of The merge rule in the process pages",
       "outcome": "P6-N028 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N028",
       "repository": null,
       "after": [],
@@ -687,7 +687,7 @@
         "plan": "docs/plans/p6-n008-merge-rule-on-a-node.md",
         "spec": "docs/specs/p6-n008-merge-rule-on-a-node.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": null
     },
     {
@@ -27475,7 +27475,7 @@
       "id": "T845",
       "node": "P6-N037",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrZbvcf6SvPF3EeMqs",
@@ -27484,13 +27484,33 @@
         "out": null
       },
       "opened": "2026-12-05T19:47:49Z",
-      "closed": null,
+      "closed": "2026-12-05T19:54:15Z",
       "base": "148610a1ddfafee8ebdd3b3b23d58552fe903387",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P6-N028, The merge rule in the process pages, against its criteria at PR #205's head: the rework after T815 found the pull request dirty against main's newer service pin.",
+      "ref": "69a14760a6be8ac04396606c22c3a9625b94caac",
+      "pr": "majodali/project-orchestrator#205",
+      "summary": "All eight criteria of child B met at #205's head 69a1476. Five commands pass in a read-only clone: check 0 violations, 282 tests, lint, format, sync_agents in sync. Every page claim checked against the pinned service 1f124a2. T815's blocker is gone: main now carries the same pin and the merge is clean.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The merge rule, the new process page",
+          "path": "docs/process/merging.md"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "D550 calls merging.md's hand-merge sentence wrong; at pinned service 1f124a2, mergesAtClose and closeOut read only deferredCauses, so it is right at this pin."
+        },
+        {
+          "kind": "process",
+          "text": "docs/process/task-loop.md is 350 lines at #205's head, past the 300 D434 cited; D528 read criterion 3's bound as merging.md, 78 lines, so this does not fail the node."
+        },
+        {
+          "kind": "process",
+          "text": "task_open answered HTTP 500 on the first call; the same idempotencyKey resent answered and T845 committed once. No task lost, nothing duplicated."
+        }
+      ]
     },
     {
       "id": "T846",
