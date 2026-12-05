@@ -5173,7 +5173,7 @@
       "kind": "work",
       "title": "The divergence the mirror reports",
       "outcome": "The mirror compares the branch head with the version it last mirrored and reports a head the service did not write as a divergence naming the commit, the paths and the version, neither overwriting nor adopting it.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -5188,6 +5188,25 @@
       },
       "done": null,
       "note": "Divergence detection and its exercise: the service side of criteria 15 and 16 of docs/plans/p2-n025-service-state-store.md, at the depth docs/specs/p2-n025-held-state.md, \"C4 — the held state\", gives them. D244 makes the held state authoritative and a hand change a divergence, reported and never adopted without the owner. R10 of docs/open-risks.md is this design's central risk, and detection is what replaces its prohibition.\n\nWhat a reviewer checks:\n1. (criterion 15) A change to the five owned files that the service did not make is reported as a divergence naming the commit, the paths and the version, and is neither overwritten nor adopted silently.\n2. The method: before each commit the mirror compares the branch head with lastMirroredSha; a head the service did not write is the divergence.\n3. A version that cannot be mirrored after the stated retries is a divergence report too, naming the version, the error and the time, and every later answer names the same pending state.\n4. The report reaches the owner where the owner reads, not only a log: the marker P2-N135 serves already carries an unexpected field for the webhook alert of P2-N136, which is the natural place for it.\n5. (criterion 16, in part) Exercised, not argued: a hand-made commit to orchestration/state.json on the fixture repository majodali/orchestrator-preview (D150) is detected and reported. Writing that exercise into R10's entry is the separate child in this repository, because R10 lives here.\n\nAfter the store and the mirror, whose lastMirroredSha it reads. Independent of criterion 13's child, so neither waits on the other (RU-018)."
+    },
+    {
+      "id": "P2-N217",
+      "kind": "check",
+      "title": "Verification of The divergence the mirror reports",
+      "outcome": "P2-N192 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N192",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n025-service-state-store.md",
+        "spec": "docs/specs/p2-n025-held-state.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N193",
@@ -26200,7 +26219,7 @@
       "id": "T814",
       "node": "P2-N192",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2MuXbTohhL8fMNy3q3i",
@@ -26209,11 +26228,11 @@
         "out": null
       },
       "opened": "2026-12-04T23:49:15Z",
-      "closed": null,
+      "closed": "2026-12-05T00:11:19Z",
       "base": "a7f396bf3c5e62ad1fc9c133de12a5ea6b1eab73",
-      "ref": null,
-      "pr": null,
-      "summary": "Implement the mirror's divergence detection and report (criteria 15, 16): compare branch head with lastMirroredSha before each commit; report an unwritten head and a retries-exhausted mirror failure as a divergence in the version marker, naming the commit/paths/version or version/error/time; never overwrite or adopt a diverged head.",
+      "ref": "d522bd7cccd2554e001b1429bcd6a2de7fcfbb0d",
+      "pr": "majodali/project-orchestrator-service#158",
+      "summary": "Before each commit, the mirror now compares the branch head with lastMirroredSha; a head it did not write is reported as a divergence (commit/paths/version) in the marker's unexpected field and neither overwritten nor adopted. A version that still fails after the stated retries is reported the same way (version/error/time). Unit-tested, incl. against the fixture repo name.",
       "notes": null,
       "taken": "service"
     },

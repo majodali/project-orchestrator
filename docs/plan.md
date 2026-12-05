@@ -39,7 +39,6 @@ Gated nodes:
 ## In flight
 
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
-- The divergence the mirror reports (P2-N192) [majodali/project-orchestrator-service] [executing] — T814
 
 ## In progress, children carry the work
 
@@ -59,6 +58,7 @@ Gated nodes:
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - The store's cost and what a read at a commit means (P2-N191) [majodali/project-orchestrator-service] [verifying]
+- The divergence the mirror reports (P2-N192) [majodali/project-orchestrator-service] [verifying]
 - The pending version that holds a merge back (P2-N193) [majodali/project-orchestrator-service] [verifying]
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
 
@@ -727,7 +727,7 @@ Documents: [plan](plans/orchestration-service.md).
       The resources created, their monthly cost at the plan's present size and the figure the owner approved are on record in the service's documents, which also say that a read at a commit reads the record.
       after P2-N190 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
       Note: Criterion 20 of docs/plans/p2-n025-service-state-store.md, the one record criterion the specification leaves inside C4. What a reviewer checks: 1. The resources created are listed, each named as template.yaml declares it. 2. Their monthly cost at the plan's present size is read and recorded — the plan measured the state file at 812,564 bytes and the journal at 882,582 — beside the figure the owner approved, D243. Recorded whichever way the number falls (RU-019). 3. plan_read at a ref is documented as a read of the record, not a second truth: rule 5 of the plan, which D014 agrees with and which is not superseded. 4. The record is in the service repository's own documents, which ride with the code they describe. This repository's five superseded records are P2-N138's, under criterion 19, and not this child's. After the store and the mirror, so the cost is measured against resources that exist and have run rather than estimated.
-    - **The divergence the mirror reports** (P2-N192, executing) [majodali/project-orchestrator-service]
+    - **The divergence the mirror reports** (P2-N192, verifying) [majodali/project-orchestrator-service]
       The mirror compares the branch head with the version it last mirrored and reports a head the service did not write as a divergence naming the commit, the paths and the version, neither overwriting nor adopting it.
       after P2-N190 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
       Note: Divergence detection and its exercise: the service side of criteria 15 and 16 of docs/plans/p2-n025-service-state-store.md, at the depth docs/specs/p2-n025-held-state.md, "C4 — the held state", gives them. D244 makes the held state authoritative and a hand change a divergence, reported and never adopted without the owner. R10 of docs/open-risks.md is this design's central risk, and detection is what replaces its prohibition. What a reviewer checks: 1. (criterion 15) A change to the five owned files that the service did not make is reported as a divergence naming the commit, the paths and the version, and is neither overwritten nor adopted silently. 2. The method: before each commit the mirror compares the branch head with lastMirroredSha; a head the service did not write is the divergence. 3. A version that cannot be mirrored after the stated retries is a divergence report too, naming the version, the error and the time, and every later answer names the same pending state. 4. The report reaches the owner where the owner reads, not only a log: the marker P2-N135 serves already carries an unexpected field for the webhook alert of P2-N136, which is the natural place for it. 5. (criterion 16, in part) Exercised, not argued: a hand-made commit to orchestration/state.json on the fixture repository majodali/orchestrator-preview (D150) is detected and reported. Writing that exercise into R10's entry is the separate child in this repository, because R10 lives here. After the store and the mirror, whose lastMirroredSha it reads. Independent of criterion 13's child, so neither waits on the other (RU-018).
