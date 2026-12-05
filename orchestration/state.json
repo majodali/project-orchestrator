@@ -8745,7 +8745,10 @@
       "parent": "P2-N230",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: parked decision(s) D557, D559 open on P2-N230"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -28485,7 +28488,7 @@
       "id": "T867",
       "node": "P2-N239",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mtp9MRrtBMfFnZ8m7f",
@@ -28494,13 +28497,27 @@
         "out": null
       },
       "opened": "2026-12-05T21:56:57Z",
-      "closed": null,
+      "closed": "2026-12-05T22:02:25Z",
       "base": "7f87d10fddf116bfa53f1fe3d33a2bea93d64896",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N230, \"A retired address that says where to go\", against its criteria and outcome.",
+      "summary": "All five criteria met. PR #166 (e994c1f): the bare /mcp refusal names the retired address, the current one, and to stop and tell the person. PR #220 (8f20156): role pages, how-we-work.md, and the session-start .mcp.json restart notice. All checks green; sync_agents --check passes.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "Service repo README.md:223 still says the bare /mcp refusal names that a project path is required; PR #166 replaced that message. Outside criteria 7-9, 13, 14, so it fails nothing."
+        },
+        {
+          "kind": "process",
+          "text": "R21 recurred: task_open for T867 answered Internal Server Error twice though the claim had committed; the same-key resend was not replayed. One task only, no duplicate. D529 gives it no node."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/open-risks.md numbers two risks R21: pin lag (line 271) and an errored write that already committed (line 319). D554 cites R21 as the second. No R22 exists."
+        }
+      ]
     },
     {
       "id": "T868",
@@ -37297,6 +37314,22 @@
       "rationale": "Asked by T859 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D559",
+      "node": "P2-N230",
+      "question": "The service repository's README.md:223 still describes the bare /mcp refusal with the wording PR #166 replaced. Where does that correction go?",
+      "options": [
+        "Fold it into the next task that touches the service repository's README",
+        "Give it a node of its own"
+      ],
+      "default": "Fold it into the next task that touches the service repository's README; no node, on D529's precedent that it stopped no task and failed no main.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T867 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
