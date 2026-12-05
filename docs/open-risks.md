@@ -268,6 +268,31 @@ links a class in the archived
   for previews (D157's option C) would remove the risk and was not
   chosen. *Status*: open, accepted by the owner 2026-11-30 (D201,
   raised by T315 at P2-N063's verification).
+- <a id="r21"></a>**R21 — This repository's pin of the service lags its main, and
+  `npm run check` fails for every pull request until someone bumps it.**
+  `package.json` and `package-lock.json` name one commit of
+  `project-orchestrator-service`; `npm run check` and `npm run render`
+  run that pinned build, not the one deployed. When the service's main
+  moves past the pin, the two can render `docs/plan.md` and
+  `docs/backlog.md` differently, and invariant 9 fails on *every*
+  commit of this repository's `main` — not only a pull request's own
+  change — until the pin is bumped. Task T836 (P2-N197) hit this: its
+  pull request's `npm run check` failed with two invariant 9
+  violations; stashing that task's own change and rerunning the check
+  against an unmodified `origin/main` (`2374d27`) failed the same way,
+  so the cause was already present, not introduced. The pin named
+  `eae58e6` (`project-orchestrator-service` pull request #154,
+  2026-12-04 23:05 UTC); the service's main had already moved to
+  `1f124a2` (through pull request #158, 2026-12-05 04:08 UTC — the
+  divergence work R10's 2026-12-05 paragraph records). *Mitigation*:
+  none standing; the one time this has been fixed, it was fixed as its
+  own task rather than folded into an unrelated one — T797 bumped the
+  pin for node P6-N028 after T794's verification named the same two
+  invariant 9 violations for the same reason (package.json pinned
+  before P6-N027's gated-classifier change). *Status*: open; recorded
+  2026-12-05 from T836's real encounter. Whether the pin should track
+  main automatically, on a schedule, or stay a manual bump each time it
+  is found, is for the owner.
 
 Unexpected interplay is by nature not enumerable in advance: the
 pilot (plan chunk 5) treats every failure it hits as a candidate
