@@ -737,10 +737,7 @@
       "parent": "P6-N008",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T853: Criterion 5 not met: docs/process/merging.md's hand-merge bullet says no seam at a verify close reads GitHub's merged state, which PR #162 (merged, service main 4904888) reversed — the passing criterion-8 tests do the done move at that close. Criteria 1, 2, 3, 4, 6, 7 met. Correct that sentence."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -28189,7 +28186,7 @@
       "id": "T860",
       "node": "P6-N008",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mt12fdSzBcfU8f5X5m",
@@ -28198,11 +28195,11 @@
         "out": null
       },
       "opened": "2026-12-05T20:16:58Z",
-      "closed": null,
+      "closed": "2026-12-05T20:25:35Z",
       "base": "087a334dbecf4a064f729b4fb286ee0438df45f1",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: correct merging.md's hand-merge bullet to match PR #162, which moved the done-move to the verify close reading GitHub's merged state rather than a seam.",
+      "ref": "5947998d791a0445ecbf142ba91f30b295774316",
+      "pr": "majodali/project-orchestrator#219",
+      "summary": "Rework: corrected docs/process/merging.md's hand-merge bullet and the owner-approves section to match PR #162 (service main 4904888) — a verify close itself now finishes an owner-approves node whose pull requests are already merged and has no open parked decision; merge_rule_check covers the rest. Criterion 5 met; criteria 1,2,3,4,6,7 stood already met.",
       "notes": null,
       "taken": "service"
     },
