@@ -8665,7 +8665,7 @@
       "kind": "work",
       "title": "The installed package checked against the pin",
       "outcome": "No session runs a script against a service package that is not the pinned commit without being told: the session start hook reinstalls in a cloud session, and where it cannot it names the installed and the pinned commit.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N218",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -27916,6 +27916,27 @@
       "ref": null,
       "pr": null,
       "summary": "Break down P2-N223 into children from the accepted specification: enter the six specified children with their outcomes, criteria, repositories and starts, leading with a thin end-to-end slice.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T858",
+      "node": "P2-N228",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuKDLCwF9i5sqK1NsQ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T20:11:50Z",
+      "closed": null,
+      "base": "dade83b6c32f444408d3f33b6bb9d458705b5f8c",
+      "ref": null,
+      "pr": null,
+      "summary": "Fix needsInstall to compare installed vs pinned service commit, not just presence of check.js",
       "notes": null,
       "taken": "service"
     }
