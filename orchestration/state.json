@@ -35477,9 +35477,11 @@
         "strike both, the pages describing the rule and the record without naming them"
       ],
       "default": "ratify both, with the plan's wording and a vocabulary row each",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T820 at close.",
+      "chosen": "ratify both, with the plan's wording and a vocabulary row each",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
       "standing": false,
       "source": null
     },
