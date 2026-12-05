@@ -14,6 +14,7 @@ Open decisions:
 - D557 on A retired address that says where to go (P2-N230) [majodali/project-orchestrator-service]: Companion PR majodali/project-orchestrator#220 (criteria 8-9: role pages, how-we-work.md, session-start restart notice) is not tracked by this node's task and nothing merges it automatically. Merge it before or alongside this PR, as P2-N059's companion PR was. Default: Merge majodali/project-orchestrator#220 before or alongside this node's PR #166.
 - D558 on Rerunning a failed run from the view (P2-N234) [majodali/project-orchestrator-service]: Criterion 11 (docs/specs/p2-n223-aws-operations.md) asks for the rerun-failed-run operation to be shown by one real rerun of a failed post-merge check, in addition to a test with the dispatcher stubbed. This implementer session has no GITHUB_APP_ID/GITHUB_APP_PRIVATE_KEY, so it cannot call the deployed App itself; the stubbed test and a direct unit test of the dispatcher's HTTP shape (GithubAppRerunFailedRun) are what this task could produce. How should the real-rerun half of the criterion be satisfied? Default: Once this PR merges and deploys, perform one real rerun on a live failed post-merge check (through the deployed view, with the App's own credentials) and record it against this node before it closes
 - D559 on A retired address that says where to go (P2-N230) [majodali/project-orchestrator-service]: The service repository's README.md:223 still describes the bare /mcp refusal with the wording PR #166 replaced. Where does that correction go? Default: Fold it into the next task that touches the service repository's README; no node, on D529's precedent that it stopped no task and failed no main.
+- D560 on Verification of A stack's last failure in plain words (P2-N240) [majodali/project-orchestrator-service]: P2-N235's criterion 5 asks that the view's merge-watch-failed report naming and linking the run be recorded against one real failure or a deliberately failing preview deploy (RU-019). The code and a test are in place and verified at majodali/project-orchestrator-service#167's head. No such record exists and this session cannot make one: a merge-watch-failed report arises only when the deployed service sees a merged commit's checks fail, the deployed service does not carry this code (preview_read answered commit 2c5660cc against the expected 813f13e5, serves false), and the view's tree page is behind its sign-in, which a reviewer session does not reach. D558 holds the same half of criterion 11 open for the sibling P2-N234. How is criterion 5's recorded half satisfied? Default: Apply to criterion 5 whatever D558 settles for its twin on P2-N234, and offer this verification again then
 
 Gated nodes:
 
@@ -41,7 +42,6 @@ Gated nodes:
 - Verification of The installed package checked against the pin (P2-N238) [specified] — T866
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
 - The deploy roles' policies in source control (P2-N232) [majodali/project-orchestrator-service] [executing] — T869
-- Verification of A stack's last failure in plain words (P2-N240) [majodali/project-orchestrator-service] [specified] — T868
 
 ## In progress, children carry the work
 
@@ -1101,9 +1101,6 @@ Documents: [plan](plans/orchestration-service.md).
     A failed production or preview deploy says in its job summary which resource failed and why, and the view's failure report links it.
     [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
     Note: Slot C3 of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 4, 5 and 8 of docs/specs/p2-n223-aws-operations.md. Waits for nothing (RU-018): it reads the stack events the deploy roles already grant and adds no AWS power. owner-approves, added by this break down step and not by the specification, which gave the rule to C1a and C1b alone: criterion 4 changes .github/workflows/deploy.yml and preview.yml, and a pull request that touches a workflow file is merged by the owner, the service's App holding no workflows permission (D509, P6-N008). Without it the service would attempt the merge and GitHub would answer 403, the fault D509 was asked from. What it writes replaces the account number with <ACCOUNT_ID>: a job summary is public where ::add-mask:: does not reach (the specification's finding 2). The step cannot itself fail the run. No fence: the service repository has no root fence.
-    - check: **Verification of A stack's last failure in plain words** (P2-N240, specified) [majodali/project-orchestrator-service]
-      P2-N235 is verified against its outcome.
-      [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
   - **The new power's risk and vocabulary entries** (P2-N236, specified)
     This repository records the new standing power as a risk, the three ratified terms in the vocabulary, and the process page's two sentences.
     after P2-N233 · [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)

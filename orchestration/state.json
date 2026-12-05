@@ -28520,7 +28520,7 @@
       "id": "T868",
       "node": "P2-N240",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MryJTM6yMHtUvN8fkt",
@@ -28529,13 +28529,31 @@
         "out": null
       },
       "opened": "2026-12-05T21:57:19Z",
-      "closed": null,
+      "closed": "2026-12-05T22:04:30Z",
       "base": "7d45f3b7e7141320bc1b590df73d8a39a4b9fc32",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N235, \"A stack's last failure in plain words\", against its criteria and outcome.",
+      "summary": "Criteria 4 and 8 met: I ran scripts/stack-failure-summary.sh against a fake aws (plain words, <ACCOUNT_ID> masking, exit 0 on every guarded path), both workflows set STACK_NAME and AWS_REGION, DescribeStackEvents was already granted, six checks pass. Criterion 5's code and test are met; its recorded-against-a-real-failure half is not, and is D558's twin.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5's recorded half: no merge-watch-failed report naming and linking a run exists against a real failure or a failing preview deploy; only test/viewPages.test.ts asserts it."
+        },
+        {
+          "kind": "documentation",
+          "text": "src/view/parts.ts failedWatchRuns' comment says \"run number\"; the label \"run #<id>\" carries the Actions run_id taken from details_url, not the run's display number."
+        },
+        {
+          "kind": "defect",
+          "text": "stack-failure-summary.sh exits 1 when STACK_NAME or AWS_REGION is unset or empty (its :? guards). Both workflows set them and the step runs only on failure(), so no run's conclusion changes."
+        },
+        {
+          "kind": "process",
+          "text": "T862 closed P2-N235 as closed with criterion 5's live-run half unverified, named in the PR body rather than as an ask; its twin on P2-N234 was raised as D558."
+        }
+      ]
     },
     {
       "id": "T869",
@@ -37327,6 +37345,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D560",
+      "node": "P2-N240",
+      "question": "P2-N235's criterion 5 asks that the view's merge-watch-failed report naming and linking the run be recorded against one real failure or a deliberately failing preview deploy (RU-019). The code and a test are in place and verified at majodali/project-orchestrator-service#167's head. No such record exists and this session cannot make one: a merge-watch-failed report arises only when the deployed service sees a merged commit's checks fail, the deployed service does not carry this code (preview_read answered commit 2c5660cc against the expected 813f13e5, serves false), and the view's tree page is behind its sign-in, which a reviewer session does not reach. D558 holds the same half of criterion 11 open for the sibling P2-N234. How is criterion 5's recorded half satisfied?",
+      "options": [
+        "Apply to criterion 5 whatever D558 settles for its twin on P2-N234, and offer this verification again then",
+        "Waive the recorded half for this slice: the view test asserting \"run #9\" and the href to .../actions/runs/9 stands in for it, and the first real post-merge failure after this deploys is where the report is read",
+        "Hold this verification until the owner has merged #167, the deploy has landed, and one real merge-watch-failed report naming and linking its run is recorded against P2-N235"
+      ],
+      "default": "Apply to criterion 5 whatever D558 settles for its twin on P2-N234, and offer this verification again then",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T868 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
