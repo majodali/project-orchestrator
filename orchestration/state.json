@@ -5338,7 +5338,7 @@
       "kind": "work",
       "title": "The deploy roles' statements for the held state",
       "outcome": "Both deploy-role documents carry every statement the held state's queues, table and event source mapping need, proven by a production deploy and a preview deploy that pass, and a template change that needs a new one is caught before merge.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -26751,6 +26751,27 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P2-N219, the view's own writes recorded in the held state, against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T829",
+      "node": "P2-N222",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsL28qrJ5hhRcUc6c7",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T03:32:01Z",
+      "closed": null,
+      "base": "3f1ecaf1d8e20fa892e66dc4e8986745b4887495",
+      "ref": null,
+      "pr": null,
+      "summary": "Add the SQS, Lambda ESM and table statements the held state's resources need to both deploy-role documents, derived from the CFN handler permissions, and a check that catches an uncovered new resource type.",
       "notes": null,
       "taken": "service"
     }
