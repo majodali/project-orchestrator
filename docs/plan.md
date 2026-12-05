@@ -19,11 +19,14 @@ Open decisions:
 - D531 on The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service]: Ratify or strike the two terms the plan introduces: disjointness rule, the structural rule that admits a node's acceptance check only when every path of it is provably disjoint from the node's fence; and acceptance record, the command run, its exit code and its bounded output that a verify close carries. Default: ratify both, with the plan's wording and a vocabulary row each
 - D532 on The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service]: Does a node of this project get an acceptance check? Its root fence orchestrator-repo (D429) includes docs/, .claude/, plugin/, test/ and package.json, so under the disjointness rule a node fenced by it can name almost no path here as its acceptance check. Default: none yet: this project's nodes carry none, the criterion is met by the service child's tests, and Allegro is the first user
 - D533 on A node that needs your approval shown as needing you while it waits (P5-N085) [majodali/project-orchestrator-service]: Post-merge check failed: repository majodali/project-orchestrator-service, commit 873c044d29bc37b9c9b8501c34ac2b9294925df4, pull request majodali/project-orchestrator-service#157 merged, node P5-N085 completed. Failing: Deploy, smoke test, promote (https://github.com/majodali/project-orchestrator-service/actions/runs/47468772329/job/145512663722). That commit is no longer the default branch's head. Default: rerun the failed run
+- D534 on The view's own writes recorded in the held state (P2-N219) [majodali/project-orchestrator-service]: P2-N219's outcome says the held-state version sequence omits nothing before the cutover. Three view routes (view focus, attention Nm, pr marked reverted) commit through StateStore.appendJournalLine (src/model/store.ts), which takes a version marker but no held-state version, so those owner actions' journal lines stay out of the held state. src/model/store.ts puts them outside this node's criteria, so this does not fail P2-N219. Does the held journal's completeness need its own node before P2-N195 turns the setting on? Default: A new node under P2-N137, before P2-N195, gives appendJournalLine's commits a held-state version
 
 Gated nodes:
 
 - Article 8 amendment proposal (P3-N012): Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.
 - This project's nodes in the outcome-and-edge form (P3-N008): owner review of the plan
+- The view's own writes recorded in the held state (P2-N219) [majodali/project-orchestrator-service]: held for: parked decision(s) D534 open on P2-N219
+- Verification of The view's own writes recorded in the held state (P2-N221) [majodali/project-orchestrator-service]: held for: parked decision(s) D534 open on P2-N219
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
 
 ## Ready, starting automatically when the loop runs
@@ -38,7 +41,6 @@ Gated nodes:
 
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The divergence the mirror reports (P2-N192) [majodali/project-orchestrator-service] [verifying] — T827
-- Verification of The view's own writes recorded in the held state (P2-N221) [majodali/project-orchestrator-service] [specified] — T828
 - The deploy roles' statements for the held state (P2-N222) [majodali/project-orchestrator-service] [executing] — T829
 - Verification of The preview reservation and the tool that takes it (P2-N220) [majodali/project-orchestrator-service] [specified] — T831
 
@@ -58,7 +60,6 @@ Gated nodes:
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
-- The view's own writes recorded in the held state (P2-N219) [majodali/project-orchestrator-service] [verifying]
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [verifying]
 
@@ -741,9 +742,9 @@ Documents: [plan](plans/orchestration-service.md).
       Note: The record half of criterion 16 of docs/plans/p2-n025-service-state-store.md: the divergence exercise written into R10's entry in docs/open-risks.md, as the 2026-09-07 exercise is recorded there. What a reviewer checks: 1. R10's entry names the hand-made commit on majodali/orchestrator-preview, what the service did with it, how the divergence was reported, and the date. 2. It reads as the record of something done, with its evidence, not as a plan to do it. It is its own node because R10 lives in this repository while the exercise is the service's, and a node is claimed from one repository. Not P2-N138's work: that child rewrites R10's mitigation under criterion 19, and it waits on all of P2-N137, so it rebases on this entry rather than racing it. After the exercise itself.
     - **The view's own writes recorded in the held state** (P2-N219, verifying) [majodali/project-orchestrator-service]
       Under the mirror setting a write made through the view's own routes takes a held-state version like any other write, so the version sequence omits nothing before the cutover.
-      after P2-N190
+      after P2-N190 · 1 open decision
       Note: Added at the owner's instruction, 2026-12-05 (D522, raised by the implementer of P2-N190 at T806 and answered as its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification, read with docs/specs/p2-n025-held-state.md, "C4 — the held state". One pull request in majodali/project-orchestrator-service. It starts by itself (D204). P2-N195, the cutover, waits on it. Why. A write made through the view's own routes takes no held-state version, because test/viewSource.test.ts's V6/V17 guard forbids the view's module graph from reaching the DynamoDB and SQS clients. Under HELD_STATE=mirror nothing is harmed, but the held state's version sequence omits those writes, and the cutover would then answer from a store missing every action the owner took in the view. Criteria. 1. Under HELD_STATE=mirror, an action from the view (approve a start, lift a hold, accept a review, close a decision) writes the held state and takes its version by the same path a tool write does, in the same order relative to the git write. 2. The V6/V17 guard's purpose is kept: the pull request says what the guard protects, how the view's writes now reach the store without the view's read path gaining those clients, and names each expectation of the guard it had to change. 3. With the setting off, the view's writes behave exactly as today; a test pins it. 4. A test drives one view action and one tool write under the mirror setting and shows consecutive versions, both mirrored in order. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the browser checks pass on the pull request.
-      - check: **Verification of The view's own writes recorded in the held state** (P2-N221, specified) [majodali/project-orchestrator-service]
+      - check: **Verification of The view's own writes recorded in the held state** (P2-N221, specified, gated: held for: parked decision(s) D534 open on P2-N219) [majodali/project-orchestrator-service]
         P2-N219 is verified against its outcome.
     - **The answer from the held state, and the cutover** (P2-N195, specified) [majodali/project-orchestrator-service]
       With the setting on, a write tool validates, versions and answers from the store with no GitHub round trip in the answer path, and turning the setting back restores today's path.
