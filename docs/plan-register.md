@@ -273,3 +273,4 @@ Dependencies are in the state file, not in sibling order.
   - P2-N223 [broken-down] Operations on AWS from source control, with guardrails — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N232 [specified] The deploy roles' policies in source control — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-iam-in-source-control.md
     - P2-N233 [specified] The first applied change and the containment AWS enforces — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-iam-in-source-control.md
+    - P2-N234 [specified] Rerunning a failed run from the view — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
