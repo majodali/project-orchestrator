@@ -1,16 +1,22 @@
 # Specification of P2-N223, Operations on AWS from source control
 
-Reader: the session that breaks P2-N223 down, the sessions that execute
-children C2, C3 and C4, and the reviewers of their check nodes. Written
-by the specify step T838, 2026-12-05, from
-[the plan](../plans/p2-n223-aws-operations.md) (T833), the node's note
-and the owner's answers D542 (a script over IAM's API), D543 (both
-gates), D544 (no AWS power in the function) and D545 (the three terms
-ratified). Read from majodali/project-orchestrator-service at `1f124a2`
-and this repository at `5539e27`. Corrected by the re-offered specify
-step T852, 2026-12-05: C1b's `start` reads `approve`, the value the
-field takes ([the state model](../process/state-model.md), `start`),
-where the table first wrote `owner`. Nothing else changed.
+Reader: the sessions that execute children C2, C3 and C4, the planner
+of C5, and the reviewers of their check nodes. P2-N223 was broken down
+by T857, 2026-12-05. Written by the specify step T838, 2026-12-05,
+from [the plan](../plans/p2-n223-aws-operations.md) (T833), the node's
+note and the owner's answers D542 (a script over IAM's API), D543
+(both gates), D544 (no AWS power in the function) and D545 (the three
+terms ratified). Read from majodali/project-orchestrator-service at
+`1f124a2` and this repository at `5539e27`. Corrected by the
+re-offered specify step T852, 2026-12-05: C1b's `start` reads
+`approve`, the value the field takes ([the state
+model](../process/state-model.md), `start`), where the table first
+wrote `owner`. Nothing else changed. Corrected again by the break down
+step T857, 2026-12-05, which entered the six children: the slot table
+carries each child's node identifier, C1b's and C5's titles are
+reworded, C3 joins C1a and C1b in carrying `owner-approves`, and
+criterion 6 no longer fixes the risk entry's number. Each correction
+is named where it is made.
 
 It carries the names, the two findings, the children as field values,
 and the criteria of C2, C3 and C4. The documents, the script, the
@@ -80,14 +86,23 @@ without waiting for it. Every child's `docs.plan` is
 `docs/plans/p2-n223-aws-operations.md`. Each enters `specified` with
 `nextStep` `execute`, except C5.
 
-| Slot | Title | `after` | `repository` | `start` | `fence` |
-| --- | --- | --- | --- | --- | --- |
-| C1a | The deploy roles' policies in source control | — | service | `auto` | — |
-| C1b | The first applied change, with the containment shown | C1a | service | `approve` | — |
-| C2 | Rerunning a failed run from the view | — | service | `auto` | — |
-| C3 | A stack's last failure in plain words | — | service | `auto` | — |
-| C4 | The new power's risk and vocabulary entries | C1b | majodali/project-orchestrator | `auto` | `p2-n223-process-pages` |
-| C5 | The rest of the hand-set configuration, declared | C1b | service | `auto` | — |
+| Slot | Node | Title | `after` | `repository` | `start` | `fence` |
+| --- | --- | --- | --- | --- | --- | --- |
+| C1a | P2-N232 | The deploy roles' policies in source control | — | service | `auto` | — |
+| C1b | P2-N233 | The first applied change and the containment AWS enforces | C1a | service | `approve` | — |
+| C2 | P2-N234 | Rerunning a failed run from the view | — | service | `auto` | — |
+| C3 | P2-N235 | A stack's last failure in plain words | — | service | `auto` | — |
+| C4 | P2-N236 | The new power's risk and vocabulary entries | C1b | majodali/project-orchestrator | `auto` | `p2-n223-process-pages` |
+| C5 | P2-N237 | The rest of the hand-set configuration in source control | C1b | service | `auto` | — |
+
+The identifiers are T857's; the slots are how this document and
+[the other](p2-n223-iam-in-source-control.md) name the children, and
+each node's note gives its slot and the criteria it carries. C1b's and
+C5's titles are T857's rewording of "The first applied change, with the
+containment shown" and "The rest of the hand-set configuration,
+declared", each of which tripped the state check's
+"<noun phrase>, <verb>" warning (invariant 4) by naming what was done
+to a thing instead of the thing.
 
 `docs.spec` is
 [the IAM documents in source control](p2-n223-iam-in-source-control.md)
@@ -112,8 +127,12 @@ for C1a and C1b, and this document for C2, C3, C4 and C5.
   are declared in the service repository and checked against what
   GitHub holds.
 
-C1a and C1b change workflow files, so each carries `owner-approves`
-(P6-N008) and is merged by the owner (D509). C1b alone changes live
+C1a, C1b and C3 change workflow files, so each carries
+`owner-approves` (P6-N008) and is merged by the owner (D509). T857
+added C3 to that list, which this document first gave to C1a and C1b
+alone: its criterion 4 changes `deploy.yml` and `preview.yml`, and
+without the rule the service would attempt the merge and GitHub would
+answer 403, the fault D509 was asked from. C1b alone changes live
 IAM, so it alone waits for the owner (D204); the plan's "C1 starts only
 on the owner's approval" is replaced by that. C2 and C3 depend on
 nothing (RU-018). C5 enters `identified`: the App permission its
@@ -165,16 +184,23 @@ C3, a stack's last failure in plain words:
 
 C4, the new power's risk and vocabulary entries:
 
-6. (plan 15) `docs/open-risks.md` carries R20, the standing power to
-   rewrite the deploy roles from a merged pull request, with the bounds
-   that hold it; `docs/vocabulary.md` carries a row for each of the
-   three terms D545 ratified; `package.json`'s pin of the service is
-   kept however D530 settles, and names C1b's merge commit or later
-   while D530 is open.
+6. (plan 15) `docs/open-risks.md` carries, at the next free R-number,
+   the standing power to rewrite the deploy roles from a merged pull
+   request, with the bounds that hold it; `docs/vocabulary.md` carries
+   a row for each of the three terms D545 ratified; `package.json`'s
+   pin of the service is kept however D530 settles, and names C1b's
+   merge commit or later while D530 is open.
 7. (plan 16) `docs/process/how-we-work.md` gains at most two sentences
    saying that an AWS configuration change is a merged pull request
    plus an approval in the `operations` environment, and that the view
    starts operations from an allowlist, within its line bound.
+
+Criterion 6 read "carries R20" as this document was written. R20 is
+taken: `docs/open-risks.md` records it as a shallow clone answering a
+wrong merge base, entered after, and D546's text claims R21 for the
+service-pin fault without the file yet carrying it. The number is
+therefore not fixed, and what is checked is the entry and its bounds
+(T857).
 
 Every child, the same criterion as the other document's thirteenth:
 
@@ -186,7 +212,8 @@ Every child, the same criterion as the other document's thirteenth:
 
 ## What this document does not settle
 
-C5's criteria, which wait on the App permission its comparison needs. A
+C5's criteria, which wait on the App permission its comparison needs:
+C5 (P2-N237) was entered `identified` and its plan step writes them. A
 root fence for the service repository, which the plan declined to ask
 for. Whether `deploy.yml`'s account-number print is worth a risk entry,
 which is C4's to judge.
