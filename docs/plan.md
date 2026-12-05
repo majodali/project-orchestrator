@@ -33,6 +33,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of What a run measures (P6-N039) [majodali/project-orchestrator-service] [specified] — T882
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T881
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
 - Verification of The deploy roles' policies in source control (P2-N242) [majodali/project-orchestrator-service] [specified] — T878
@@ -225,6 +226,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's process and role pages carry the four measures, the end report's shape, the three records and the setting, with the reviewer's page saying how a verify close carries its findings.
     after P6-N030 · [plan](plans/p6-n011-what-a-run-measures.md), [spec](specs/p6-n011-what-a-run-measures.md)
     Note: Child B of P6-N011, from its plan (docs/plans/p6-n011-what-a-run-measures.md, The children) and its specification (docs/specs/p6-n011-what-a-run-measures.md, Entered by the break down step). Criteria: the specification's Criteria of child B, five items, which supersede the plan's four; criterion 4, the limits the pages must state, is new. All work is in this repository: docs/process/runs.md gains What a run measures, the task loop links it from Cost capture, how we work names the measures in at most three sentences, the reviewer's page under .claude/agents/ says how a verify close carries its findings, and docs/vocabulary.md carries finding kind. Run node plugin/scripts/sync_agents.ts after editing the reviewer's page. Waits on P6-N030, which builds what these pages describe: write no sentence claiming a figure that node did not build. The line bounds hold (runs.md and the task loop at most 300, how we work at most 209, D420), every added line balanced by a cut the pull request names. D452 is answered, the six finding kinds; D453 (how a reverted pull request is counted) is open and parked on the parent, so take its default, the owner's mark in the view. Entered by the break down step, T647.
+  - check: **Verification of What a run measures** (P6-N039, specified) [majodali/project-orchestrator-service]
+    P6-N011 is verified against its outcome.
+    [plan](plans/p6-n011-what-a-run-measures.md), [spec](specs/p6-n011-what-a-run-measures.md)
 - **Allegro's first budgeted run** (P6-N012, identified) [majodali/allegro-plan]
   One budgeted parent node in Allegro's plan has been worked end to end under the capabilities C1 to C7 built, and its end report is written.
   after P6-N004, P6-N005, P6-N006, P6-N007, P6-N008, P6-N009, P6-N010, P6-N011
