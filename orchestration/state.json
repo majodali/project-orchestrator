@@ -35365,9 +35365,9 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-05, 02:50Z. Production deploys of the service have failed since 2026-12-04T23:48Z: the deploy role may not create the held state's SQS queues (P2-N190, service #143). The live service still runs the last good commit. The owner adds statements to both deploy roles; D525 and D527 report it. Three more decisions wait: D524 (P6-N027's criterion 8 was never built), D526 (no run exists to read P6-N011's criterion 2 against), D528 (which page the 300-line bound names). Added on the owner's words: P2-N218 (the plan always checked by the version that wrote it, replacing D515's check), P2-N219 (the view's writes in the held state, D522), P5-N085 (D520). D529, standing: a process fault gets no node unless it has stopped a task or failed main. D423 closures: 39 of 50.",
-    "at": "2026-12-05T02:38:44Z",
+    "text": "2026-12-05, 03:20Z. Production deploys of the service still fail: the deploy role may not create the held state's queues. Nothing merged since 2026-12-04T23:38Z is live; the live service runs the last good commit. The owner applies the statements by hand when at a computer. P2-N223 is added at the owner's instruction: operations on AWS from source control, with guardrails, so this is a merge from a phone in future. P2-N222 documents and proves the statements meanwhile. Decisions waiting: D524, D526, D528, D530, D531, D534, and D525, D527, D533 (the failed deploys, answered once the roles are updated). D423 closures: 40 of 50 (D532 today).",
+    "at": "2026-12-05T03:52:57Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "dfd4cc38543461396bfba5bdf5129cafcbb99098"
+    "sha": "0f0b48f88fa4b7d62596656f022af0e668b94b51"
   }
 }
