@@ -35,6 +35,7 @@ Gated nodes:
 - Verification of The preview reservation and the tool that takes it (P2-N220) [majodali/project-orchestrator-service] [specified] — T885
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
 - Verification of The deploy roles' policies in source control (P2-N242) [majodali/project-orchestrator-service] [specified] — T886
+- Verification of Rerunning a failed run from the view (P2-N241) [majodali/project-orchestrator-service] [specified] — T887
 
 ## In progress, children carry the work
 
@@ -1086,6 +1087,9 @@ Documents: [plan](plans/orchestration-service.md).
     The owner reruns a failed run's failed jobs from the view, through one allowlisted operation the service records, and nothing else.
     [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
     Note: Slot C2 of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 1-3 and 8 of docs/specs/p2-n223-aws-operations.md. Waits for nothing (RU-018): the allowlist, the view's route and the journal event stand without the IAM documents, so this is the thin slice that runs end to end first. rerun-failed-run is the allowlist's only member in this slice. Applying the documents is deliberately not in the allowlist: the merge triggers the workflow, and workflow_dispatch is there for the owner (the plan's section 4, item 1, narrowed by the specification). The function holds no AWS power at all (D544): the rerun goes through the App's Actions: Read and write, and no new App permission is asked for. No fence: the service repository has no root fence, which is the owner's to approve.
+    - check: **Verification of Rerunning a failed run from the view** (P2-N241, specified) [majodali/project-orchestrator-service]
+      P2-N234 is verified against its outcome.
+      [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
   - **A stack's last failure in plain words** (P2-N235, verifying) [majodali/project-orchestrator-service]
     A failed production or preview deploy says in its job summary which resource failed and why, and the view's failure report links it.
     [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md) · 1 open decision
