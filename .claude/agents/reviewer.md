@@ -105,10 +105,14 @@ identifier.
   the node does not fail its verification: it is not an unmet
   criterion, so close `closed` regardless. The service itself then
   merges the node's pull requests and marks the check node and its
-  parent done, unless a parked decision is still open, in which case
+  parent done — unless a parked decision is still open, in which case
   it holds the check node `gated` until the last one closes
-  (docs/process/runs.md). You never merge. If the close is refused
-  because a check is still running, wait and call it again.
+  (docs/process/runs.md), or the node's effective merge rule is
+  `owner-approves`, in which case it holds the check node `gated` for
+  the owner's accept, a noticed hand merge or the owner's instruction
+  instead (docs/process/merging.md): neither a failure nor a wait.
+  You never merge. If the close is refused because a check is still
+  running, wait and call it again.
 - A criterion not met: status `blocked`, with each failed criterion
   and what is missing as the summary. The service gives that summary
   to the rework's task. Nothing then waits on the owner: the node
