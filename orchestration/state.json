@@ -27242,6 +27242,27 @@
       "summary": "Specify P2-N218: write the criteria for keeping the three copies current at the depth the work needs, carry D530's answer into them, and say whether the node offers execute or break down.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T840",
+      "node": "P6-N006",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuzoafrnFCgx3e1tv5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T09:29:00Z",
+      "closed": null,
+      "base": "4e46ecfbeb45d5dd9cac8556b34ebd240a377aed",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P6-N006: write the specification of the acceptance check on a node at the depth the two children need, name the fence, and say whether the node offers execute or break down next.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
