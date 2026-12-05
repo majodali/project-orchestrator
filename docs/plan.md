@@ -34,7 +34,6 @@ Gated nodes:
 ## In flight
 
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
-- The deploy roles' policies in source control (P2-N232) [majodali/project-orchestrator-service] [verifying] — T884
 - Rerunning a failed run from the view (P2-N234) [majodali/project-orchestrator-service] [verifying] — T880
 
 ## In progress, children carry the work
@@ -55,6 +54,7 @@ Gated nodes:
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [verifying]
 - The plan always checked by the version that wrote it (P2-N218) [broken-down]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
+- The deploy roles' policies in source control (P2-N232) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
 
@@ -78,7 +78,6 @@ Gated nodes:
 - The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service] [planned] — T840: Specification written in two documents and pushed as PR #213; the plan's service child re-cut into A1 and A2. The close is refused: PR #213's state check is red, and so is clean main's — the renderer pinned at eae58e6 disagrees with the live service's. That is D546 and R21. Bump the pin to unblock.
 - Verification of The merge rule on a node (P6-N042) [majodali/project-orchestrator-service] [specified] — T865: Criterion 5 not met: docs/process/task-loop.md (stage-table note, line 31; Pull requests and done, line 191) and docs/process/how-we-work.md (line 20) still say an owner-approves pass does not finish the node, which test/mergeRule.test.ts's criterion-8 cases reverse. merging.md is now correct. Criteria 1, 2, 3, 4, 6, 7 met.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
-- Verification of The deploy roles' policies in source control (P2-N242) [majodali/project-orchestrator-service] [specified] — T878: Verified at #169 head 3eb7066 from a read-only clone; all seven repository checks pass. Criteria 1-4, 6-10 and 13 met. Criterion 5 not met: the grants and denials match exactly, but no action in either operations role's document is cited to IAM's actions table, as the spec and plan criterion 4 require.
 - Verification of Rerunning a failed run from the view (P2-N241) [majodali/project-orchestrator-service] [specified] — T876: Criterion 2 not met: the operation reruns on the view's project, not the run's own repository. The form and route carry no repository, so a button on a merge-watch report for project-orchestrator-service (15 of 16 recorded) would 404. Criteria 1, 3 and 8 met. The real rerun remains outstanding under D558.
 
 ## The plan
@@ -1073,9 +1072,6 @@ Documents: [plan](plans/orchestration-service.md).
     The deploy roles' policies and trusts, the operations principals, the apply script and its workflow are checked files in the service repository, and nothing has been applied.
     [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md)
     Note: Slot C1a of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 1-10 and 13 of docs/specs/p2-n223-iam-in-source-control.md. Every name it uses is fixed in docs/specs/p2-n223-aws-operations.md, "The names, fixed once"; no child invents one. Nothing reaches AWS here. The four deploy-role documents land byte-equal to the pages' blocks, the five bootstrap documents are the owner's to paste at O11, and the apply workflow is not run: C1b is the first apply. owner-approves, because it adds .github/workflows/ops-apply.yml and the service's App holds no workflows permission (D509, P6-N008). The service repository has no root fence, which is the owner's to approve and the plan declined to ask for, so this node carries none.
-    - check: **Verification of The deploy roles' policies in source control** (P2-N242, specified, blocked: T878: Verified at #169 head 3eb7066 from a read-only clone; all seven repository checks pass. Criteria 1-4, 6-10 and 13 met. Criterion 5 not met: the grants and denials match exactly, but no action in either operations role's document is cited to IAM's actions table, as the spec and plan criterion 4 require.) [majodali/project-orchestrator-service]
-      P2-N232 is verified against its outcome.
-      [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md)
   - **The first applied change and the containment AWS enforces** (P2-N233, specified) [majodali/project-orchestrator-service]
     A merged change under ops/iam/ was applied through the operations environment after the owner's bootstrap, and what AWS refuses is recorded.
     after P2-N232 · [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md)

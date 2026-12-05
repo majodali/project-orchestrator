@@ -8839,10 +8839,7 @@
       "parent": "P2-N232",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T878: Verified at #169 head 3eb7066 from a read-only clone; all seven repository checks pass. Criteria 1-4, 6-10 and 13 met. Criterion 5 not met: the grants and denials match exactly, but no action in either operations role's document is cited to IAM's actions table, as the spec and plan criterion 4 require."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -29134,7 +29131,7 @@
       "id": "T884",
       "node": "P2-N232",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqurJaeWCmtYdrfwUj",
@@ -29143,11 +29140,11 @@
         "out": null
       },
       "opened": "2026-12-05T22:42:32Z",
-      "closed": null,
+      "closed": "2026-12-05T22:49:57Z",
       "base": "45fa6dbc65f9b329b305483160500b213a70b32b",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T878: cite every action in both operations role documents to IAM's actions table per spec criterion 4.",
+      "ref": "2471ae1e4450a0505557f3afcbb0cefd77f377ef",
+      "pr": "majodali/project-orchestrator-service#169",
+      "summary": "Fixed T878's failed criterion 5: added a \"Both roles' actions, cited to IAM's actions table\" section in docs/runbook.md O11, citing every iam: action in operations-role.policy.json and operations-read-role.policy.json to the Service Authorization Reference's IAM actions table (role* vs policy* resource types), matching how the two deploy-role pages cite theirs. All seven repository checks pass on PR #169 at 2471ae1.",
       "notes": null,
       "taken": "service"
     }
