@@ -8922,7 +8922,10 @@
       "parent": "P2-N235",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: parked decision(s) D563 open on P2-N235; the merge rule owner-approves on P2-N235"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -28770,7 +28773,7 @@
       "id": "T874",
       "node": "P2-N240",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mt5ptnbsCZMqyuZviP",
@@ -28779,13 +28782,39 @@
         "out": null
       },
       "opened": "2026-12-05T22:09:35Z",
-      "closed": null,
+      "closed": "2026-12-05T22:18:11Z",
       "base": "e218757acce6a7d68f9946068c36c26b5f58bcfc",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N235, A stack's last failure in plain words, against its criteria, applying D560: criterion 5 takes whatever D558 settles for its twin on P2-N234.",
+      "summary": "Criteria 4 and 8 met: I ran scripts/stack-failure-summary.sh against four fake aws builds (plain words, <ACCOUNT_ID> masking, exit 0 on every guarded path), both workflows carry STACK_NAME and AWS_REGION, DescribeStackEvents was already granted, six checks green, build/lint/format/tests pass in a read-only clone. Criterion 5's code half met; its real-failure record is parked, per D560 and D558.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "Criterion 5's real-failure half cannot be reached before the merge: owner-approves holds the merge, and the merge-watch-failed page sits behind the view's sign-in. Carried as this close's parked ask."
+        },
+        {
+          "kind": "defect",
+          "text": "stack-failure-summary.sh masks only the account number sts get-caller-identity returns; if that call fails while describe-stack-events succeeds, an ARN in the status reason prints unmasked. Observed."
+        },
+        {
+          "kind": "defect",
+          "text": "runSummaryUrl accepts only .../actions/runs/<run>/job/<job>; a details_url carrying a query or another shape silently drops the run from the report. This project's captured examples carry none."
+        },
+        {
+          "kind": "documentation",
+          "text": "parts.ts and PR #167 cite docs/backlog.md for the captured details_url example; the examples are in docs/plan.md and docs/archive/backlog.md, not today's docs/backlog.md."
+        },
+        {
+          "kind": "process",
+          "text": "test/viewPages.test.ts's existing failedWatchRepo fixture had its detailsUrl changed to a job URL, which criterion 5's derivation requires; no existing assertion was changed or weakened."
+        },
+        {
+          "kind": "process",
+          "text": "preview_read answered serves:false twice for PR #167, the endpoint at 782c004 then 3c15804 against expected 813f13e: the shared preview stack lets another PR displace a reviewer's reading."
+        }
+      ]
     },
     {
       "id": "T875",
@@ -37652,6 +37681,22 @@
       "rationale": "Asked by T871 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D563",
+      "node": "P2-N235",
+      "question": "P2-N235's criterion 5 asks that the view's merge-watch-failed report naming and linking the run be recorded against one real failure or a deliberately failing preview deploy (RU-019). D560 applies D558's answer to it, and D558 deferred the real demonstration to after the merge rather than waiving it. This ask is parked so the node cannot close until that record exists. Record it after the hand merge of majodali/project-orchestrator-service#167 deploys?",
+      "options": [
+        "After the hand merge deploys, record the view's merge-watch-failed report naming and linking the run against one real failed deploy, or a deliberately failed preview deploy, then close this decision",
+        "Close this decision on the code half and its tests alone, waiving the real-failure record that D558 declined to waive for criterion 5's twin"
+      ],
+      "default": "After the hand merge deploys, record the view's merge-watch-failed report naming and linking the run against one real failed deploy, or a deliberately failed preview deploy, then close this decision",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T874 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {

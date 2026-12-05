@@ -13,6 +13,7 @@ Open decisions:
 - D552 on What a run measures (P6-N011) [majodali/project-orchestrator-service]: A real run in the fixture project majodali/orchestrator-preview still needs one write against the LIVE preview deployment that lets the service's own fire check reach an unclaimed, start:auto node under the now-budgeted P1-N001 (ensureRunStarted). This service-fired implementer session has no path to that deployment (no MCP enlistment for /mcp/majodali/orchestrator-preview here, and GitHub access scoped to this repository alone), and that fire check calls the real Anthropic routines-fire API unless no scheduled task is configured for the role/repository pair (no-task-configured) — which I could not confirm from this repository. How should that write be made, and who confirms it is safe? Default: The owner, or an attached-assistant session already authorized for majodali/orchestrator-preview, confirms no scheduled task is configured for its roles, then performs one claim (task_open on P1-N002 or P1-N003) against the live preview endpoint to start the run
 - D561 on Verification of The preview reservation and the tool that takes it (P2-N220) [majodali/project-orchestrator-service]: Criterion 8 (the end-to-end reserve) cannot be exercised before this pull request merges. preview_reserve exists only in #144, so the production service does not serve it; the preview deployment does serve it (preview_read confirms commit 460ac29, #144's merge_commit_sha, serves: true) but its PREVIEW_DEPLOYS is empty — preview.yml's Deploy step sets no PREVIEW_DEPLOYS, deploy.sh omits the override when unset and template.yaml defaults it to "" — so every reserve there is refused 'has no preview in PREVIEW_DEPLOYS', and the fixture project carries no check node with an open verify task. Which way? Default: B: amend criterion 8 to be recorded at the first verification that runs with preview_reserve live in production (P2-N198's), and close this verification on criteria 1 to 7. Criterion 8 is unexercisable pre-merge by construction, and production is where the reserve has to work.
 - D562 on A write check in the deploy (P2-N134) [majodali/project-orchestrator-service]: P2-N134 criterion 5 (the check proven to fail on a deliberate run, D264) needs check 5 to exist on main first: it can only be exercised by a second, deliberate pull request after this one merges (pointing check 5 at a project this deployment does not serve, reddening a Deploy run), then a third reverting it — mirroring node P2-N016's own G5 demonstration (docs/runbook.md, "G5 demonstration outcome"). How should this node proceed? Default: A — merge pull request #170 now; prove criterion 5 by a deliberate-break pull request and its revert once it is live, recorded as a follow-up once done.
+- D563 on A stack's last failure in plain words (P2-N235) [majodali/project-orchestrator-service]: P2-N235's criterion 5 asks that the view's merge-watch-failed report naming and linking the run be recorded against one real failure or a deliberately failing preview deploy (RU-019). D560 applies D558's answer to it, and D558 deferred the real demonstration to after the merge rather than waiving it. This ask is parked so the node cannot close until that record exists. Record it after the hand merge of majodali/project-orchestrator-service#167 deploys? Default: After the hand merge deploys, record the view's merge-watch-failed report naming and linking the run against one real failed deploy, or a deliberately failed preview deploy, then close this decision
 
 Gated nodes:
 
@@ -23,6 +24,8 @@ Gated nodes:
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service]: start needs the owner's approval
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service]: start needs the owner's approval
+- A stack's last failure in plain words (P2-N235) [majodali/project-orchestrator-service]: held for: parked decision(s) D563 open on P2-N235; the merge rule owner-approves on P2-N235
+- Verification of A stack's last failure in plain words (P2-N240) [majodali/project-orchestrator-service]: held for: parked decision(s) D563 open on P2-N235; the merge rule owner-approves on P2-N235
 
 ## Ready, starting automatically when the loop runs
 
@@ -37,7 +40,6 @@ Gated nodes:
 - Verification of The installed package checked against the pin (P2-N238) [specified] — T877
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
 - Verification of Rerunning a failed run from the view (P2-N241) [majodali/project-orchestrator-service] [specified] — T876
-- Verification of A stack's last failure in plain words (P2-N240) [majodali/project-orchestrator-service] [specified] — T874
 
 ## In progress, children carry the work
 
@@ -60,7 +62,6 @@ Gated nodes:
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - The deploy roles' policies in source control (P2-N232) [majodali/project-orchestrator-service] [verifying]
 - Rerunning a failed run from the view (P2-N234) [majodali/project-orchestrator-service] [verifying]
-- A stack's last failure in plain words (P2-N235) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
 
@@ -1097,9 +1098,9 @@ Documents: [plan](plans/orchestration-service.md).
       [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
   - **A stack's last failure in plain words** (P2-N235, verifying) [majodali/project-orchestrator-service]
     A failed production or preview deploy says in its job summary which resource failed and why, and the view's failure report links it.
-    [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
+    [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md) · 1 open decision
     Note: Slot C3 of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 4, 5 and 8 of docs/specs/p2-n223-aws-operations.md. Waits for nothing (RU-018): it reads the stack events the deploy roles already grant and adds no AWS power. owner-approves, added by this break down step and not by the specification, which gave the rule to C1a and C1b alone: criterion 4 changes .github/workflows/deploy.yml and preview.yml, and a pull request that touches a workflow file is merged by the owner, the service's App holding no workflows permission (D509, P6-N008). Without it the service would attempt the merge and GitHub would answer 403, the fault D509 was asked from. What it writes replaces the account number with <ACCOUNT_ID>: a job summary is public where ::add-mask:: does not reach (the specification's finding 2). The step cannot itself fail the run. No fence: the service repository has no root fence.
-    - check: **Verification of A stack's last failure in plain words** (P2-N240, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of A stack's last failure in plain words** (P2-N240, specified, gated: held for: parked decision(s) D563 open on P2-N235; the merge rule owner-approves on P2-N235) [majodali/project-orchestrator-service]
       P2-N235 is verified against its outcome.
       [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
   - **The new power's risk and vocabulary entries** (P2-N236, specified)
