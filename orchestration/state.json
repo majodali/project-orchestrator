@@ -6947,7 +6947,7 @@
       "kind": "work",
       "title": "The preview reservation and the tool that takes it",
       "outcome": "A verification takes the preview stack with preview_reserve, which dispatches its own pull request's build, re-dispatches and releases early, while a verify claim dispatches nothing and names whichever task holds the stack.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N121",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -6958,7 +6958,7 @@
         "plan": "docs/plans/p2-n121-preview-reservation.md",
         "spec": "docs/specs/p2-n121-preview-reservation.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": "Criteria 1 to 8 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. The thin slice that runs end to end: the two journal lines and the derivation (F1, the holder is the earliest unreleased line, not the latest), preview_reserve with its five refusals, the verify claim's dispatch removed and its previewReservation key (F2), and criterion 8's end-to-end run against this pull request's own preview deployment.\n\nStarts by itself (D204): nothing new in repository, grant, credential or spending, and the owner's actions are none. D473 answered A, which moves the dispatch here and supersedes P2-N074's criterion 13.\n\nRecorded 2026-12-04 at the owner's instruction (\"add the notes\"). The execute step's work already exists: majodali/project-orchestrator-service#144, branch t717-p2-n194-preview-reserve, head 1390613, every check green when its session stopped. T717's session finished it on 2026-12-04 and could not close the task, because its connection still pointed at the retired bare /mcp path; the service then closes T717 as stale. The session that next takes this step takes over that pull request: check out the branch, bring it up to main, confirm the criteria against it, and close the task with #144 as its pull request. It opens no second pull request and rewrites nothing that already meets a criterion. That session's parked question is carried here: #144 folds in three small fixes outside the node (a fixture missing mergeCommitSha in panelLeadsCheck.ts, and two test files still posting to the bare /mcp); say at close whether main already has them."
     },
     {
@@ -6966,7 +6966,7 @@
       "kind": "check",
       "title": "Verification of The preview reservation and the tool that takes it",
       "outcome": "P2-N194 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N194",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -6977,7 +6977,7 @@
         "plan": "docs/plans/p2-n121-preview-reservation.md",
         "spec": "docs/specs/p2-n121-preview-reservation.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": null
     },
     {
@@ -29149,7 +29149,7 @@
       "id": "T885",
       "node": "P2-N220",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsnnDHfmzMSqwtkpTU",
@@ -29158,13 +29158,57 @@
         "out": null
       },
       "opened": "2026-12-05T23:00:24Z",
-      "closed": null,
+      "closed": "2026-12-05T23:06:30Z",
       "base": "027a7059e1cc306faa305c5bacb1495527559999",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N194, the preview reservation and the tool that takes it, against its criteria, with criterion 8 as D561 amended it.",
+      "ref": "8728d9acc68612585f522a2bb5c496f1ef875da4",
+      "pr": "majodali/project-orchestrator-service#144",
+      "summary": "Criteria 1-7 met against #144 at 8728d9a: the two journal lines and the earliest-unreleased derivation, preview_reserve's dispatch, reservation and five refusals, the F1 race, re-dispatch and release, and the claim's dispatch-free previewReservation. 1461 tests pass in a read-only clone; CI's six checks green. D561 carries criterion 8 to P2-N198's verification.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "preview_reserve and the claim's previewReservation",
+          "path": "src/stateTools.ts"
+        },
+        {
+          "title": "The reservation's tests, including the F1 race",
+          "path": "test/previewReserve.test.ts"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "process",
+          "text": "Criterion 8's carry under D561 reaches no record P2-N198 will read: D561 sits on P2-N220, while P2-N198's note and the spec's criterion 8 still say \"this pull request's own preview deployment\"."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Criterion 6's \"no second line\" rests on reservation.since being unchanged, but the test clock is frozen at NOW, so a second line would not change it; no test reads the journal's lines."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Criterion 5's test never asserts the later writer's own preview-released line; its line is also later than the seeded one, so T002 would hold the stack either way."
+        },
+        {
+          "kind": "test-gap",
+          "text": "preview_reserve's failed-dispatch path (dispatched: false, error, manualDispatch) has no test: previewDispatch.test.ts's was deleted with the claim's dispatch and not re-added (T831, T872)."
+        },
+        {
+          "kind": "defect",
+          "text": "preview_reserve's three skip entries (bad ref, other repository, not open) lack dispatched: false, which section 2 lists among a reserve entry's fields; third record (T831, T872)."
+        },
+        {
+          "kind": "defect",
+          "text": "A check node whose parent carries no pull request is refused 'has no preview in PREVIEW_DEPLOYS' (resolvePreviewTarget's 'none' collapse) - a reason that is not the cause (RU-013); third record."
+        },
+        {
+          "kind": "process",
+          "text": "The branch t717-p2-n194-preview-reserve is named for stale T717, not T824, T832 or T870. No other pull request used it. The node's note directed the takeover, so this is not a failure."
+        },
+        {
+          "kind": "process",
+          "text": "task_open answered HTTP 500 after committing T885, the fault T872 recorded; plan_read showed the task open, so the claim held and no resend was made."
+        }
+      ]
     },
     {
       "id": "T886",
