@@ -35215,9 +35215,11 @@
         "add a root fence keeping a directory free for acceptance checks, which is a widening and so the owner's"
       ],
       "default": "none yet: this project's nodes carry none, the criterion is met by the service child's tests, and Allegro is the first user",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T820 at close.",
+      "chosen": "none yet: this project's nodes carry none, the criterion is met by the service child's tests, and Allegro is the first user",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to fifty by the owner on 2026-12-03), closure 40 of 50. Its recommendation is the default. It adds nothing and widens no fence: this project's nodes carry no acceptance check yet, the criterion is met by the service child's tests, and Allegro is the first user. A later decision can adopt one. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
