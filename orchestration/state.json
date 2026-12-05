@@ -26972,7 +26972,7 @@
       "id": "T834",
       "node": "P2-N224",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrXE45eRwkoUeg8A83",
@@ -26981,13 +26981,57 @@
         "out": null
       },
       "opened": "2026-12-05T03:52:33Z",
-      "closed": null,
+      "closed": "2026-12-05T04:02:27Z",
       "base": "30859cf6bb07db56858d30077edadf87a810b5b0",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N222, the deploy roles' statements for the held state, against its criteria and outcome.",
+      "summary": "Criteria 1, 3, 4, 5 and 6 met: both documents carry the three statements, derived and cited in the documents' own style, and the coverage check fires both ways (proved by injecting AWS::SNS::Topic and by renaming a Sid, at merge commit 5ad3ad4d). Criterion 2 unmet: no deploy has passed, D535 still open. Only the owner can meet it.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Production deploy-role statements",
+          "path": "docs/deploy-role-permissions.md"
+        },
+        {
+          "title": "Preview deploy-role statements",
+          "path": "docs/deploy-role-permissions-preview.md"
+        },
+        {
+          "title": "The resource-type coverage check",
+          "path": "test/deployRolePermissionCoverage.test.ts"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 2 unmet: no production or preview deploy has passed. The deploy roles sit outside source control and D535, to apply the three statements, is open, so no session can meet it."
+        },
+        {
+          "kind": "documentation",
+          "text": "No docs/runbook.md entry for applying the three statements, unlike the identical P2-N188 fault, whose runbook section gives the owner numbered IAM console steps and a Verify step for both roles."
+        },
+        {
+          "kind": "test-gap",
+          "text": "The coverage map is hand-maintained: a type and Sid added without the statement granting the actions that type needs reads as covered, failing only at the next deploy. Disclosed in the test."
+        },
+        {
+          "kind": "documentation",
+          "text": "Preview HeldStateMirrorQueueManagement Resource may exceed SQS's 80-character FIFO name limit (36+1+30+1+12+5=85); flagged unconfirmed because the 2026-12-05T02:32Z preview failure was never read."
+        },
+        {
+          "kind": "documentation",
+          "text": "The Lambda event-source-mapping statement the owner already applied live could not be reconciled word for word: the node's note omits its action list, so the PR offers its own derivation to compare."
+        },
+        {
+          "kind": "process",
+          "text": "P2-N222's note says it asks no decision under criterion 4, which P2-N223 carries, but T829's close opened D536 asking exactly that question."
+        },
+        {
+          "kind": "documentation",
+          "text": "The production naming-caveat heading adds HeldStateTableManagement but not the queue or event-source-mapping statements, whose generated-name reasoning sits only in their own entries."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -35322,6 +35366,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T829 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D537",
+      "node": "P2-N224",
+      "question": "Criterion 2 of P2-N222 (a production deploy and a preview deploy that pass, each recorded with its run) is unmet, and no session can meet it: the two deploy roles are not in template.yaml or any file a deploy applies, and D535, to apply the three statements, is still open. Should P2-N224's verification wait for those two runs, or should criterion 2 be amended?",
+      "options": [
+        "Wait: answer D535, apply the three statements to both roles, let a production and a preview deploy run, and P2-N224 judges criterion 2 on those two runs",
+        "Amend criterion 2 so the two documents plus the coverage check meet it, and carry the deploy proof under a separate node"
+      ],
+      "default": "Wait: answer D535, apply the statements, then re-offer verify so criterion 2 is judged on the two runs",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T834 at close.",
       "standing": false,
       "source": null
     }
