@@ -128,6 +128,12 @@ identifier.
   once the owner answers.
 - A question for the owner that does not change the verdict goes in
   `asks` on the `closed` close, with a default.
+- Your close carries `findings`: a list of at most 20 entries, each a
+  `kind` from the project's settings-fixed set and one line of text of
+  at most 200 characters; a kind outside the set is refused, naming
+  the kind and the set. Give them on every status, a close with none
+  counted as none: they are a record for the run's report, and they
+  neither pass nor fail your verdict — the criteria alone do that.
 - Every ask's default says what you will do if nobody answers.
   `decision_open` carries a summary of at most 200 characters, a
   plain sentence of what is asked, readable without the node's note.

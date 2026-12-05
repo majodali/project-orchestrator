@@ -25,23 +25,24 @@ Dependencies are in the state file, not in sibling order.
   - P6-N002 [identified] The pilot's real tasks recorded
   - P6-N003 [done] This project promoted to C2 — plan: plans/p6-n003-promotion-to-c2.md · spec: specs/p6-n003-promotion-to-c2.md
   - P6-N004 [identified] Allegro's plan state in its own repository
-  - P6-N005 [verifying] The fence on a node — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-on-a-node.md
+  - P6-N005 [done] The fence on a node — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-on-a-node.md
     - P6-N019 [done] The fence registry and its narrowing rule — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-in-the-service.md
     - P6-N020 [done] A node's fence and the execute close's refusals — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-in-the-service.md
     - P6-N021 [done] The fence in the process pages — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-on-a-node.md
-  - P6-N006 [identified] The acceptance check on a node
+  - P6-N006 [planned] The acceptance check on a node — plan: plans/p6-n006-acceptance-check-on-a-node.md
   - P6-N007 [identified] The tool points on a node
   - P6-N008 [broken-down] The merge rule on a node — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
     - P6-N027 [done] The merge rule in the service and the view — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
     - P6-N028 [verifying] The merge rule in the process pages — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
+    - P6-N040 [executing] A verify close that finds its pull requests already merged
   - P6-N009 [identified] The review rules
   - P6-N010 [done] Parked decisions, the budget and the run — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
     - P6-N014 [done] The parked decision, the budget and the run in the service — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
     - P6-N015 [done] The parked decision, the budget and the run in the process pages — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
     - P6-N018 [done] A budget's stop that holds while its decision is open
-  - P6-N011 [broken-down] What a run measures — plan: plans/p6-n011-what-a-run-measures.md · spec: specs/p6-n011-what-a-run-measures.md
-    - P6-N030 [verifying] What a run measures, in the service — plan: plans/p6-n011-what-a-run-measures.md · spec: specs/p6-n011-what-a-run-measures.md
-    - P6-N031 [specified] What a run measures, in the process pages — plan: plans/p6-n011-what-a-run-measures.md · spec: specs/p6-n011-what-a-run-measures.md
+  - P6-N011 [verifying] What a run measures — plan: plans/p6-n011-what-a-run-measures.md · spec: specs/p6-n011-what-a-run-measures.md
+    - P6-N030 [done] What a run measures, in the service — plan: plans/p6-n011-what-a-run-measures.md · spec: specs/p6-n011-what-a-run-measures.md
+    - P6-N031 [done] What a run measures, in the process pages — plan: plans/p6-n011-what-a-run-measures.md · spec: specs/p6-n011-what-a-run-measures.md
   - P6-N012 [identified] Allegro's first budgeted run
   - P6-N013 [identified] Allegro's migration to the orchestrator's model
   - P6-N025 [done] This repository's pin moved past the parked decision
@@ -86,8 +87,9 @@ Dependencies are in the state file, not in sibling order.
   - P5-N051 [done] An open decision in the node panel, with its context or a call to the assistant
   - P5-N052 [done] A highlights panel with the latest account of progress
   - P5-N056 [done] A node's showcase, opened from the node panel
-  - P5-N057 [verifying] A node's work shown as iterations, the latest first
+  - P5-N057 [done] A node's work shown as iterations, the latest first
   - P5-N058 [done] The role pages on a decision's summary and a task's showcase
+  - P5-N085 [done] A node that needs your approval shown as needing you while it waits
 - P3-N001 [broken-down] Project comprehension and continuous implementation — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
   - P3-N003 [broken-down] Common risk catalogue — plan: plans/p3-n003-common-risk-catalogue.md · spec: specs/p3-n003-common-risk-catalogue.md
     - P3-N010 [done] First risk class end to end — plan: archive/plans/p3-n010-one-class-end-to-end.md · spec: specs/p3-n003-common-risk-catalogue.md
@@ -169,14 +171,17 @@ Dependencies are in the state file, not in sibling order.
     - P2-N133 [done] The journal bounded by calendar month — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N134 [executing] A write check in the deploy — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N135 [done] The version marker the browser polls — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
-    - P2-N136 [verifying] The signed webhook route for pushes — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
+    - P2-N136 [done] The signed webhook route for pushes — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N137 [broken-down] The held state and its mirror — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
-      - P2-N190 [executing] The held state written and mirrored beside the record — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
-      - P2-N191 [specified] The store's cost and what a read at a commit means — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
-      - P2-N192 [specified] The divergence the mirror reports — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
-      - P2-N193 [specified] The pending version that holds a merge back — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
+      - P2-N190 [done] The held state written and mirrored beside the record — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
+      - P2-N191 [done] The store's cost and what a read at a commit means — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
+      - P2-N192 [done] The divergence the mirror reports — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
+      - P2-N193 [done] The pending version that holds a merge back — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
+      - P2-N197 [verifying] The divergence exercise in the risk register — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
+      - P2-N219 [done] The view's own writes recorded in the held state
+      - P2-N222 [verifying] The deploy roles' statements for the held state
+      - P2-N226 [specified] The journal-only view actions in the held state
       - P2-N195 [specified] The answer from the held state, and the cutover — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
-      - P2-N197 [specified] The divergence exercise in the risk register — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N138 [specified] The records of where the state lives — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N141 [done] The guard on the service's files widened to the monthly journal
   - P2-N026 [done] Several projects and repositories in one instance — plan: plans/p2-n026-several-projects.md · spec: specs/p2-n026-several-projects.md
@@ -215,7 +220,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N075 [done] Verification against a preview in the process pages
     - P2-N099 [done] Three faults of the first automatic preview dispatch
     - P2-N121 [broken-down] A preview a verification can rely on for its own pull request — plan: plans/p2-n121-preview-reservation.md · spec: specs/p2-n121-preview-reservation.md
-      - P2-N194 [executing] The preview reservation and the tool that takes it — plan: plans/p2-n121-preview-reservation.md · spec: specs/p2-n121-preview-reservation.md
+      - P2-N194 [verifying] The preview reservation and the tool that takes it — plan: plans/p2-n121-preview-reservation.md · spec: specs/p2-n121-preview-reservation.md
       - P2-N196 [done] The fixture restored by every preview deploy — plan: plans/p2-n121-preview-reservation.md · spec: specs/p2-n121-preview-reservation.md
       - P2-N198 [specified] The reviewer's page and the process pages on the reservation — plan: plans/p2-n121-preview-reservation.md · spec: specs/p2-n121-preview-reservation.md
   - P2-N071 [done] The break down offer and the planning step's repository — plan: plans/p2-n071-break-down-and-repository.md · spec: specs/p2-n071-break-down-and-repository.md
@@ -259,4 +264,6 @@ Dependencies are in the state file, not in sibling order.
   - P2-N205 [done] The checks on every push to main
   - P2-N206 [done] A committed write replayed when its answer is lost
   - P2-N207 [done] A preview that takes the smoke test's settings from the ref it deploys
-  - P2-N211 [verifying] An open task gone quiet raised to the triager and the view
+  - P2-N211 [done] An open task gone quiet raised to the triager and the view
+  - P2-N218 [planned] The plan always checked by the version that wrote it — plan: plans/p2-n218-copies-current.md
+  - P2-N223 [planned] Operations on AWS from source control, with guardrails — plan: plans/p2-n223-aws-operations.md

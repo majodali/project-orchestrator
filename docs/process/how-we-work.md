@@ -75,7 +75,9 @@ held node. A task open for over 24 hours is closed `stale`.
 A decision can be `parked` instead, stopping no step and blocking
 only its node's merge until closed; a node's `budget` stops the
 service's fire, not its open tasks, and opens one decision when
-reached. [The run](runs.md) has both.
+reached. [The run](runs.md) has both, and what it measures: the
+owner's attention, pull-request and review counts, findings by kind,
+and usage by role, each traced to its source.
 
 Every other write to the plan (`node_update`, `node_add`, `node_remove`,
 `decision_open`, `decision_close`) names its open task. The one
@@ -182,9 +184,7 @@ a default; the node offers no step until answered.
   pass are each one action in the view; a standing decision is a
   precedent every task receives at `task_open`.
 
-A report to the owner has four parts, in order: asks, what was settled,
-what changed with a pointer to each place, and the terms introduced; an
-empty part is stated, never dropped.
+A report to the owner has the four parts CLAUDE.md fixes (Reporting and writing).
 
 ## Watches and the triager
 
