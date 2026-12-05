@@ -36239,9 +36239,9 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-05, 05:30Z. Production deploys work; the service runs a current commit. The design of operations on AWS from source control (P2-N223) is settled on the owner's answers: a script over IAM's API from files in the repository, two gates, the service's function never holding AWS power (D542 to D545). Added: P2-N226 (journal-only view actions in the held state, D534) and P6-N040 (a verify close that finds its pull requests merged, D524). D547, standing: the D423 trial continues to one hundred closures; 47 so far. Waiting on the owner at a computer: D535 (align the roles to the documented statements) and D538 (a repository variable). D537 waits on a preview deploy passing. One new decision, D546, is unread by the owner.",
-    "at": "2026-12-05T09:34:40Z",
+    "text": "2026-12-05, 20:10Z. Production deploys work and both deploy roles carry the held state's statements, applied by the owner with three corrections now recorded on P2-N222 for its documents. PREVIEW_DEPLOYS carries the reading pair and is live after a rerun deploy. The pin is at the deployed commit (majodali/project-orchestrator#214), so every pull request's Checks can pass again. One decision waits: D550 (a sentence in docs/process/merging.md made wrong by P6-N040's merge). D423 closures: 50 of 100.",
+    "at": "2026-12-05T19:53:23Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "f5ce471c5ad9e4ce0a69c2e8ea80f12624ff4107"
+    "sha": "462a51060d8f3682861c801f72d8e59f522c3dbb"
   }
 }
