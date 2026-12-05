@@ -75,6 +75,7 @@ Gated nodes:
 - The records of where the state lives (P2-N138) [specified] — after The held state and its mirror (P2-N137) [majodali/project-orchestrator-service]
 - The reviewer's page and the process pages on the reservation (P2-N198) [specified] — after The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service]
 - The three copies named on the one page (P2-N231) [specified] — after The installed package checked against the pin (P2-N228), The check run by the deployed service's own version (P2-N229), A retired address that says where to go (P2-N230) [majodali/project-orchestrator-service]
+- The new power's risk and vocabulary entries (P2-N236) [specified] — after The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service]
 
 ## Blocked
 
@@ -1098,6 +1099,10 @@ Documents: [plan](plans/orchestration-service.md).
     A failed production or preview deploy says in its job summary which resource failed and why, and the view's failure report links it.
     [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
     Note: Slot C3 of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 4, 5 and 8 of docs/specs/p2-n223-aws-operations.md. Waits for nothing (RU-018): it reads the stack events the deploy roles already grant and adds no AWS power. owner-approves, added by this break down step and not by the specification, which gave the rule to C1a and C1b alone: criterion 4 changes .github/workflows/deploy.yml and preview.yml, and a pull request that touches a workflow file is merged by the owner, the service's App holding no workflows permission (D509, P6-N008). Without it the service would attempt the merge and GitHub would answer 403, the fault D509 was asked from. What it writes replaces the account number with <ACCOUNT_ID>: a job summary is public where ::add-mask:: does not reach (the specification's finding 2). The step cannot itself fail the run. No fence: the service repository has no root fence.
+  - **The new power's risk and vocabulary entries** (P2-N236, specified)
+    This repository records the new standing power as a risk, the three ratified terms in the vocabulary, and the process page's two sentences.
+    after P2-N233 · [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
+    Note: Slot C4 of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 6, 7 and 8 of docs/specs/p2-n223-aws-operations.md. Its work is in this repository, the coordinating one, so the node names it; no repository is new to the project (RU-016). Fence p2-n223-process-pages, derived from orchestrator-repo over docs/ and package.json, added by the specify step T838. Waits for C1b (P2-N233): criterion 6 asks the service pin to name C1b's merge commit or later while D530 is open, and the risk entry describes a power that is live only once C1b has applied once. Criterion 6 names R20 for the new power's risk entry. R20 was taken after that document was written — docs/open-risks.md records it as "A shallow clone answers a wrong merge base" (P2-N218) — and D546's text claims R21 for the service-pin fault, which the file does not yet carry. The entry takes the next free number at the time it is written, and criterion 6 is met by the entry and its bounds, not by the number. Corrected in the specification by this break down step. Criterion 7 keeps docs/process/how-we-work.md within its line bound: at most two sentences.
 
 ## Decisions taken
 
