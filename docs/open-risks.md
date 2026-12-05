@@ -244,6 +244,28 @@ links a class in the archived
   chosen. *Status*: open, accepted by the owner 2026-11-30 (D201,
   raised by T315 at P2-N063's verification).
 
+- <a id="r20"></a>**R20 — A shallow clone answers a wrong merge base.**
+  A cloud session's checkout of this repository is a shallow clone
+  (`git rev-parse --is-shallow-repository` answered `true` in T851).
+  Over a shallow history `git merge-base` answers a commit that is not
+  the merge base, so `git merge origin/main` on a task branch reports
+  conflicts in files the branch never touched. In T851 it reported
+  eight: `orchestration/state.json`, `docs/plan.md`,
+  `docs/backlog.md`, `docs/plan-register.md`,
+  `orchestration/journal/2026-12.jsonl`, `package.json` and
+  `package-lock.json` among them — all but one service-owned. A
+  session that resolved them by hand would write files only the
+  service may write, and the plan is what it would corrupt. After
+  `git fetch --unshallow` the same merge was clean, against the merge
+  base GitHub reports (`cd218d0d`). *Why no node*: it stopped no task
+  and failed no `main`, so D529 records it here rather than giving it
+  one. *Mitigation*: a session that merges `main` into its branch
+  reads `git rev-parse --is-shallow-repository` first and runs
+  `git fetch --unshallow` when it answers `true`; a reported conflict
+  in a service-owned file is the signal that the history is short,
+  never something to resolve by hand. *Status*: open, raised by T851
+  at P2-N218's specification, 2026-12-05.
+
 Unexpected interplay is by nature not enumerable in advance: the
 pilot (plan chunk 5) treats every failure it hits as a candidate
 entry here, and the semantic-audit questions in
