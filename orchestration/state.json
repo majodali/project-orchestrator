@@ -394,7 +394,7 @@
       "kind": "work",
       "title": "The fence on a node",
       "outcome": "A node carries a fence, written when it is specified, and an execute close is refused when its pull request touches a file outside the fence or its base is not the default branch.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
       "fence": "p6-n005-pages",
@@ -406,7 +406,7 @@
         "plan": "docs/plans/p6-n005-fence-on-a-node.md",
         "spec": "docs/specs/p6-n005-fence-on-a-node.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": "Slot C2 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of the fence (\"A fence on each node, agreed\"; \"1 and 3 agreed\").\n\nImplements the fence, and the base refusal of the plan's section \"What the settlements did not cover\": never a rebase or a forced push, and no task cut from a task not yet merged, both carried by refusing an execute close whose pull request's base is not the project's default branch, naming the base. Changes docs/process/state-model.md and docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository (the specification, Notes on the fields). Waits for no sibling: it is the first of the three things the core holds. Criteria are written at this node's own plan step. Entered by the break down step, T559.\n\nRecorded at the owner's instruction, 2026-12-03 (D421). The owner's words: \"Yes \\\"widening\\\" is ratified and widening must be approved. Fences will need names so they can be used in different nodes. They may also be given role names, and can only be used in nodes with those roles. A planner can construct and use a narrower fence without approval, but can only construct or use a fence that is wider than the fences it has been given with approval.\"\n\nWhat that changes in this node's design, for its next planning or specify step.\n1. A fence is a named thing of the project, not only a list on one node. A node uses a fence by name, and one fence serves several nodes.\n2. A fence may carry role names. A fence that does may be used only where the role matches. The role is that of the session taking the node's task (planner, implementer, reviewer), as the fire settings name roles; the owner confirmed this reading on 2026-12-03 (\"Both confirmed\"). The plan says how a node comes to have a role.\n3. Widening needs the owner's approval. A planner may construct and use a fence narrower than one it has been given, without approval. It may construct or use a fence wider than those it has been given only with approval.\n4. \"Narrower\" must be decidable by the service without judging two arbitrary patterns against each other. The attached assistant's suggestion, not the owner's: a narrower fence is written as a named fence it derives from, plus further exclusions or a selection of that fence's entries and paths beneath them, so the check is structural. The plan decides.\n5. A task that needs a wider fence parks the question (P6-N010) and carries on with the rest."
     },
     {
@@ -532,21 +532,18 @@
       "kind": "check",
       "title": "Verification of The fence on a node",
       "outcome": "P6-N005 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N005",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "gated",
-        "reason": "parked decision(s) D515 open on P6-N005"
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p6-n005-fence-on-a-node.md",
         "spec": "docs/specs/p6-n005-fence-on-a-node.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": null
     },
     {
@@ -34350,9 +34347,11 @@
         "Leave it: CI installs fresh, and a committed rendering fails the checks"
       ],
       "default": "Open a small node in majodali/project-orchestrator so `npm run check` and `npm run render` preflight that the installed build carries the pinned commit and exit non-zero naming both, per RU-013",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T779 at close.",
+      "chosen": "No node for the per-script preflight. One general node instead, The plan always checked by the version that wrote it: the session start hook reinstalls a stale service package, the check stops depending on a hand-moved pin, and a retired service address is answered usefully",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer. The answer goes beyond the options: the owner asked whether a general solution was needed, the assistant proposed this node, and the owner agreed. The node is added the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 5 all as recommended; rule and term ratified",
       "standing": false,
       "source": null,
       "parked": true
