@@ -37153,9 +37153,11 @@
         "Re-apply the statements and re-run both deploys before P2-N222 finishes"
       ],
       "default": "Close D553 as already satisfied by runs 47477060298 and 47538072081: I re-apply nothing and re-run nothing, and if nobody answers D553 stays open and P2-N222 waits on it",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T863 at close.",
+      "chosen": "Close D553 as already satisfied by runs 47477060298 and 47538072081",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 54 of 100. Its recommendation is the default. The owner applied the corrected statements themselves on 2026-12-05 (their words are in the note of P2-N222), and Deploy run 47477060298 and Preview deploy run 47538072081 passed after. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
