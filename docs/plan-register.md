@@ -86,7 +86,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N051 [done] An open decision in the node panel, with its context or a call to the assistant
   - P5-N052 [done] A highlights panel with the latest account of progress
   - P5-N056 [done] A node's showcase, opened from the node panel
-  - P5-N057 [verifying] A node's work shown as iterations, the latest first
+  - P5-N057 [done] A node's work shown as iterations, the latest first
   - P5-N058 [done] The role pages on a decision's summary and a task's showcase
   - P5-N085 [verifying] A node that needs your approval shown as needing you while it waits
 - P3-N001 [broken-down] Project comprehension and continuous implementation — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
