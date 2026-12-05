@@ -28667,7 +28667,7 @@
       "id": "T871",
       "node": "P2-N134",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuKpY4gzdSaoQiJLBg",
@@ -28676,11 +28676,11 @@
         "out": null
       },
       "opened": "2026-12-05T22:05:56Z",
-      "closed": null,
+      "closed": "2026-12-05T22:17:55Z",
       "base": "e985cf2ff6f1316d842fabe5e0b2fe09279901ed",
       "ref": null,
-      "pr": null,
-      "summary": "Add check 5 to scripts/smoke-test.sh: task_open/task_close (stale) against the fixture project's P1-N002, wired before deploy.yml's promote step (criterion 4); flag criterion 5's post-merge proof.",
+      "pr": "majodali/project-orchestrator-service#170",
+      "summary": "Added smoke-test check 5 (task_open/task_close stale against the fixture's P1-N002) wired before the promote step, with tests and docs, meeting criterion 4. Criterion 5 (D264's deliberate failure) needs check 5 merged to main first, so its sequencing is raised as an ask rather than assumed.",
       "notes": null,
       "taken": "service"
     },
@@ -37635,6 +37635,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T872 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D562",
+      "node": "P2-N134",
+      "question": "P2-N134 criterion 5 (the check proven to fail on a deliberate run, D264) needs check 5 to exist on main first: it can only be exercised by a second, deliberate pull request after this one merges (pointing check 5 at a project this deployment does not serve, reddening a Deploy run), then a third reverting it — mirroring node P2-N016's own G5 demonstration (docs/runbook.md, \"G5 demonstration outcome\"). How should this node proceed?",
+      "options": [
+        "A — merge pull request #170 now (criterion 4); prove criterion 5 by a deliberate-break pull request and its revert once it is live on main, recorded as a follow-up once done",
+        "B — hold pull request #170 unmerged until criterion 5 is proven some other way"
+      ],
+      "default": "A — merge pull request #170 now; prove criterion 5 by a deliberate-break pull request and its revert once it is live, recorded as a follow-up once done.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T871 at close.",
       "standing": false,
       "source": null
     }
