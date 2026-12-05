@@ -40,6 +40,7 @@ Gated nodes:
 - Verification of A node that needs your approval shown as needing you while it waits (P5-N086) [majodali/project-orchestrator-service] [specified] — T818
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - Verification of The store's cost and what a read at a commit means (P2-N215) [majodali/project-orchestrator-service] [specified] — T819
+- Verification of The pending version that holds a merge back (P2-N216) [majodali/project-orchestrator-service] [specified] — T821
 
 ## In progress, children carry the work
 
@@ -737,6 +738,9 @@ Documents: [plan](plans/orchestration-service.md).
       task_close's merge and pull-request steps, and every answer that cites a commit, read the mirrored version and refuse naming the pending version while the record is behind.
       after P2-N190 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
       Note: Rule 3 of docs/plans/p2-n025-service-state-store.md, nothing irreversible against an unmirrored version: criterion 13, at the depth docs/specs/p2-n025-held-state.md, "C4 — the held state", gives it. What a reviewer checks: 1. (criterion 13) task_close's merge step and its pull-request step read mirroredVersion and refuse, naming the pending version, while the record is behind. 2. Any answer that cites a commit does the same, and every answer names its version and whether it is mirrored. 3. The refusal names the version, not a bare failure: the session is told which version is pending and stops, as it stops today when the service cannot be reached. 4. A version pending past its retries is already the divergence report of criterion 12's dead-letter queue; the refusal still names it rather than falling silent. After the store and the mirror, whose mirroredVersion it reads. Independent of criteria 15 and 16's child (RU-018). It lands before the immediate answer because under mirror today's git write keeps the record level and nothing is ever pending, while under on it can be.
+      - check: **Verification of The pending version that holds a merge back** (P2-N216, specified) [majodali/project-orchestrator-service]
+        P2-N193 is verified against its outcome.
+        [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
     - **The divergence exercise in the risk register** (P2-N197, specified)
       R10's entry records the hand-made commit on the fixture repository, how the service detected and reported it, and the date, as the 2026-09-07 exercise is recorded there.
       after P2-N192 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
