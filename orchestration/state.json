@@ -8687,7 +8687,7 @@
       "kind": "work",
       "title": "The check run by the deployed service's own version",
       "outcome": "This repository's check runs the service version that wrote the renderings, pin lag is reported rather than fatal, and a session is told at its start when its pin is behind the deployed commit.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N218",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -28156,6 +28156,27 @@
       "ref": null,
       "pr": null,
       "summary": "Rework: correct merging.md's hand-merge bullet to match PR #162, which moved the done-move to the verify close reading GitHub's merged state rather than a seam.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T861",
+      "node": "P2-N229",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2MtEyZ3Zm7GZtKqeRou",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T20:17:42Z",
+      "closed": null,
+      "base": "21f59e1206b3bf350c0131fd8f22b3efc8eca37b",
+      "ref": null,
+      "pr": null,
+      "summary": "Build B1: Checks' State check step installs and runs the service commit /health reports (outside the workspace), falling back to the pin and reporting pin-vs-main lag without failing; /health gains commit; session start reports pin drift.",
       "notes": null,
       "taken": "service"
     }
