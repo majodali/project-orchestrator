@@ -37929,9 +37929,11 @@
         "B: amend criterion 8 so its end-to-end run is recorded at the first verification that runs with preview_reserve live in production — P2-N198's own verification, after C1 merges and deploys — and close P2-N194's verification on criteria 1 to 7."
       ],
       "default": "B: amend criterion 8 to be recorded at the first verification that runs with preview_reserve live in production (P2-N198's), and close this verification on criteria 1 to 7. Criterion 8 is unexercisable pre-merge by construction, and production is where the reserve has to work.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T872 at close.",
+      "chosen": "B: amend criterion 8 so its end-to-end run is recorded at the first verification that runs with preview_reserve live in production — P2-N198's own verification, after C1 merges and deploys — and close P2-N194's verification on criteria 1 to 7.",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer, the default: the preview stack cannot reserve itself while its own PREVIEW_DEPLOYS is empty.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3. Confirmed as recommended",
       "standing": false,
       "source": null
     },
