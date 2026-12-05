@@ -175,7 +175,7 @@ Dependencies are in the state file, not in sibling order.
       - P2-N190 [done] The held state written and mirrored beside the record — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
       - P2-N191 [verifying] The store's cost and what a read at a commit means — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
       - P2-N192 [executing] The divergence the mirror reports — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
-      - P2-N193 [executing] The pending version that holds a merge back — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
+      - P2-N193 [verifying] The pending version that holds a merge back — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
       - P2-N195 [specified] The answer from the held state, and the cutover — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
       - P2-N197 [specified] The divergence exercise in the risk register — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N138 [specified] The records of where the state lives — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md

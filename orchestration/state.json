@@ -5194,7 +5194,7 @@
       "kind": "work",
       "title": "The pending version that holds a merge back",
       "outcome": "task_close's merge and pull-request steps, and every answer that cites a commit, read the mirrored version and refuse naming the pending version while the record is behind.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -5209,6 +5209,25 @@
       },
       "done": null,
       "note": "Rule 3 of docs/plans/p2-n025-service-state-store.md, nothing irreversible against an unmirrored version: criterion 13, at the depth docs/specs/p2-n025-held-state.md, \"C4 — the held state\", gives it.\n\nWhat a reviewer checks:\n1. (criterion 13) task_close's merge step and its pull-request step read mirroredVersion and refuse, naming the pending version, while the record is behind.\n2. Any answer that cites a commit does the same, and every answer names its version and whether it is mirrored.\n3. The refusal names the version, not a bare failure: the session is told which version is pending and stops, as it stops today when the service cannot be reached.\n4. A version pending past its retries is already the divergence report of criterion 12's dead-letter queue; the refusal still names it rather than falling silent.\n\nAfter the store and the mirror, whose mirroredVersion it reads. Independent of criteria 15 and 16's child (RU-018). It lands before the immediate answer because under mirror today's git write keeps the record level and nothing is ever pending, while under on it can be."
+    },
+    {
+      "id": "P2-N216",
+      "kind": "check",
+      "title": "Verification of The pending version that holds a merge back",
+      "outcome": "P2-N193 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N193",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n025-service-state-store.md",
+        "spec": "docs/specs/p2-n025-held-state.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N195",
@@ -26301,7 +26320,7 @@
       "id": "T817",
       "node": "P2-N193",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsevBYdjwqfeJNFL9J",
@@ -26310,11 +26329,11 @@
         "out": null
       },
       "opened": "2026-12-04T23:59:06Z",
-      "closed": null,
+      "closed": "2026-12-05T00:08:40Z",
       "base": "cac6d5ec490845e2be0b5d2fb254f4e4d3cabeb3",
-      "ref": null,
-      "pr": null,
-      "summary": "Criterion 13: task_close's merge and pull-request steps, and every write's answer, read mirroredVersion and refuse naming the pending version while the record is behind.",
+      "ref": "8745a22763bf38ffeb96a7419ea9f06c23964543",
+      "pr": "majodali/project-orchestrator-service#159",
+      "summary": "task_close's merge and pull-request steps, and every write's own answer (task_close, task_open, node_update, decision_close, etc.), now read the held state's mirroredVersion before proceeding and refuse, naming the pending and mirrored versions, while a project's record is behind.",
       "notes": null,
       "taken": "service"
     }
