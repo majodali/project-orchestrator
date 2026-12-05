@@ -8422,6 +8422,25 @@
       },
       "done": null,
       "note": null
+    },
+    {
+      "id": "P2-N218",
+      "kind": "work",
+      "title": "The plan always checked by the version that wrote it",
+      "outcome": "No session, check or address works from a copy older than its source: an installed service package behind the pin, a pin behind the deployed service, or a retired service address each correct themselves or stop and name both.",
+      "stage": "identified",
+      "parent": "P2-N001",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-05 (D515, answered beyond its options: \"1 to 5 all as recommended; rule and term ratified\", the first being the assistant's ask to replace D515's per-script check with one general node). It starts by itself (D204). It enters identified because its three parts fall in two repositories: the plan step says whether it is one node or children, and in which repository each part lands.\n\nWhy. The owner asked whether D515's check was needed for any node in a similar situation, and whether a general solution was. Three faults in two days are one fault, a copy that lags its source.\n- An installed package behind the pin (D515, T779): a session's node_modules/project-orchestrator-service predated the pinned commit, so npm run check gave a spurious warning and npm run render silently stripped fence from the state file in its working tree. plugin/scripts/lib/cloud-install.ts installs only when the package is missing, so a stale one passes, and every script that loads it is then wrong, not only check and render.\n- Pin drift (a term the owner ratified, 2026-12-04: this repository checking the service's renderings with an older service commit than the one deployed): the service deployed d353ebc with a changed renderer at 2026-12-04T22:25Z while this repository pinned f34f28b; the Checks on main failed on every push from 22:27Z to 23:30Z, when the owner merged majodali/project-orchestrator#206, a pin moved by hand. D521 was one report of it.\n- A retired address: T717's session started before the bare /mcp path was retired (P2-N059), finished its work, and could not close its task; the refusal named the new shape but the session had no way to follow it.\n\nCriteria.\n1. A session never runs a script against an installed service package that is not the pinned commit: the session start hook reinstalls when the two differ, in a cloud session and wherever else the plan finds it safe, and where it cannot it says so on screen, naming the installed and the pinned commit (RU-013). No per-script guard is added where the hook covers the case.\n2. The check of this repository's plan on main and on pull requests no longer fails because the deployed service is newer than a hand-moved pin. The plan names the means and what each costs: the check installing the commit the service reports it runs; the service's deploy moving the pin through a pull request of its own; or the rendering comparison left to the service, which is the only writer and checks every write. Any means that removes or narrows a check, or lets the service write outside its allowlist, is the owner's decision, asked before it is built.\n3. A session whose service address has been retired is told at its next call what the address now is, in words its role page tells it to act on, or the retired address answers for a stated time; the plan picks one and says why.\n4. Shown, not asserted: a service merge that changes the renderer, made after this lands, leaves the Checks on main passing with no hand-moved pin; and a session started with a stale install runs npm run check clean. Either is recorded with its run.\n5. docs/process/how-we-work.md says in three sentences what keeps the three copies current.\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint, format and npm run check pass in each repository touched."
     }
   ],
   "tasks": [
