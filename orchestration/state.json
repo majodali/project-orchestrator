@@ -26477,6 +26477,27 @@
       "summary": "Verify P2-N193, The pending version that holds a merge back, against its criteria and outcome.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T822",
+      "node": "P2-N217",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MryDz6QSjbUZxBFhw9",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T02:34:32Z",
+      "closed": null,
+      "base": "f72727053dd17438b02548f13de8cd771cd19a27",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N192, The divergence the mirror reports, against its criteria and outcome; report the verdict with evidence per criterion.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
