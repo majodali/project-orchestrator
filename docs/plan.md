@@ -21,6 +21,8 @@ Gated nodes:
 - This project's nodes in the outcome-and-edge form (P3-N008): owner review of the plan
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service]: start needs the owner's approval
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
+- The deploy roles' policies in source control (P2-N232) [majodali/project-orchestrator-service]: held for: the merge rule owner-approves on P2-N232
+- Verification of The deploy roles' policies in source control (P2-N242) [majodali/project-orchestrator-service]: held for: the merge rule owner-approves on P2-N232
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service]: start needs the owner's approval
 - A stack's last failure in plain words (P2-N235) [majodali/project-orchestrator-service]: held for: parked decision(s) D563 open on P2-N235; the merge rule owner-approves on P2-N235
 - Verification of A stack's last failure in plain words (P2-N240) [majodali/project-orchestrator-service]: held for: parked decision(s) D563 open on P2-N235; the merge rule owner-approves on P2-N235
@@ -36,7 +38,6 @@ Gated nodes:
 ## In flight
 
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
-- Verification of The deploy roles' policies in source control (P2-N242) [majodali/project-orchestrator-service] [specified] — T886
 
 ## In progress, children carry the work
 
@@ -55,7 +56,6 @@ Gated nodes:
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
 - The plan always checked by the version that wrote it (P2-N218) [broken-down]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
-- The deploy roles' policies in source control (P2-N232) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
 
@@ -1072,7 +1072,7 @@ Documents: [plan](plans/orchestration-service.md).
     The deploy roles' policies and trusts, the operations principals, the apply script and its workflow are checked files in the service repository, and nothing has been applied.
     [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md)
     Note: Slot C1a of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 1-10 and 13 of docs/specs/p2-n223-iam-in-source-control.md. Every name it uses is fixed in docs/specs/p2-n223-aws-operations.md, "The names, fixed once"; no child invents one. Nothing reaches AWS here. The four deploy-role documents land byte-equal to the pages' blocks, the five bootstrap documents are the owner's to paste at O11, and the apply workflow is not run: C1b is the first apply. owner-approves, because it adds .github/workflows/ops-apply.yml and the service's App holds no workflows permission (D509, P6-N008). The service repository has no root fence, which is the owner's to approve and the plan declined to ask for, so this node carries none.
-    - check: **Verification of The deploy roles' policies in source control** (P2-N242, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The deploy roles' policies in source control** (P2-N242, specified, gated: held for: the merge rule owner-approves on P2-N232) [majodali/project-orchestrator-service]
       P2-N232 is verified against its outcome.
       [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md)
   - **The first applied change and the containment AWS enforces** (P2-N233, specified) [majodali/project-orchestrator-service]

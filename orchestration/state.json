@@ -8839,7 +8839,10 @@
       "parent": "P2-N232",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: the merge rule owner-approves on P2-N232"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -29217,7 +29220,7 @@
       "id": "T886",
       "node": "P2-N242",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqihbShNdAFtb3Nc4R",
@@ -29226,13 +29229,31 @@
         "out": null
       },
       "opened": "2026-12-05T23:01:40Z",
-      "closed": null,
+      "closed": "2026-12-05T23:08:06Z",
       "base": "9b6d43965ec5f0d1a077086661ece1a0bcbf95bc",
-      "ref": null,
+      "ref": "2471ae1e4450a0505557f3afcbb0cefd77f377ef",
       "pr": null,
-      "summary": "Verify P2-N232, The deploy roles' policies in source control, against its criteria in docs/specs/p2-n223-iam-in-source-control.md and docs/plans/p2-n223-aws-operations.md, at its pull request's head, after T878 failed criterion 5.",
+      "summary": "Verified at #169 head 2471ae1 from a read-only clone; all seven repository checks pass. Criteria 1-10 and 13 met. The rework's runbook section cites every action of both operations roles to IAM's actions table. The boundary review's statement counts re-derived from the JSON and match. No service-owned file changed.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "Spec's ops-apply.sh bullet \"no rendered document reaches a log line\" conflicts with \"plan prints the diff\" (D543); read as no artifact plus the account masked first, as the script does."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 13 names a \"route check\" no job implements; it is test/routeGatewayCoverage.test.ts in the Test job, which passes. The Browser checks job the criterion omits also passes."
+        },
+        {
+          "kind": "documentation",
+          "text": "O11's f (repository variables) and g (CODEOWNERS) carry no Verify line of their own; the whole-O11 verify covers both, and g is a checked file with no owner console step."
+        },
+        {
+          "kind": "documentation",
+          "text": "The boundary admits iam:UpdateAssumeRolePolicy, which neither deploy policy grants; disclosed in docs/ops-iam-boundary-review.md, and a boundary caps rather than grants, so it widens nothing."
+        }
+      ]
     },
     {
       "id": "T887",
