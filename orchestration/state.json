@@ -34616,9 +34616,11 @@
         "Read D483's clause as discharged by the test alone and record that reading"
       ],
       "default": "P2-N195, the cutover child, since it is the first to need a mirror deployment",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T806 at close.",
+      "chosen": "P2-N195, the cutover child, since it is the first to need a mirror deployment",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer. Recorded the same day as P2-N195's fifth criterion.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 5 all as recommended; rule and term ratified",
       "standing": false,
       "source": null
     },
