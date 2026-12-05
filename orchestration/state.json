@@ -37716,9 +37716,11 @@
         "B — hold pull request #170 unmerged until criterion 5 is proven some other way"
       ],
       "default": "A — merge pull request #170 now; prove criterion 5 by a deliberate-break pull request and its revert once it is live, recorded as a follow-up once done.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T871 at close.",
+      "chosen": "A — merge pull request #170 now (criterion 4); prove criterion 5 by a deliberate-break pull request and its revert once it is live on main, recorded as a follow-up once done",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 58 of 100. Its recommendation is the default, and it follows D264, by which the owner already decided that the check is proven to fail on a deliberate run after it is live, as P2-N016 did for its own demonstration. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
