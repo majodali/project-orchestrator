@@ -27596,6 +27596,27 @@
       "summary": "Verify P2-N222 against its six criteria, re-judging criterion 2 (a production deploy and a preview deploy that pass, each recorded with its run) now that D535 and D537 are answered.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T851",
+      "node": "P2-N218",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuCv4QLKMZd1AB9a5U",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T19:53:48Z",
+      "closed": null,
+      "base": "7c67dcb9250af63e595ec1b344616c982f073e76",
+      "ref": null,
+      "pr": null,
+      "summary": "Re-offered specify step after D548/D549 moved the pin. Confirm #212's specification still holds against the current main, then close it unchanged with its documents, next step and fence.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

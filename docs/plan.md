@@ -26,7 +26,6 @@ Gated nodes:
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [verifying]
-- The plan always checked by the version that wrote it (P2-N218) [planned]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [planned]
 
 ## In flight
@@ -38,6 +37,7 @@ Gated nodes:
 - The divergence exercise in the risk register (P2-N197) [verifying] — T846
 - Verification of The deploy roles' statements for the held state (P2-N224) [majodali/project-orchestrator-service] [specified] — T850
 - Verification of The journal-only view actions in the held state (P2-N227) [majodali/project-orchestrator-service] [specified] — T848
+- The plan always checked by the version that wrote it (P2-N218) [planned] — T851
 
 ## In progress, children carry the work
 
