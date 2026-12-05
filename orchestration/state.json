@@ -25745,7 +25745,7 @@
       "id": "T775",
       "node": "P2-N134",
       "step": "execute",
-      "status": "open",
+      "status": "stale",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuNMatmXHzXwFbs4cu",
@@ -25754,7 +25754,7 @@
         "out": null
       },
       "opened": "2026-12-04T21:33:31Z",
-      "closed": null,
+      "closed": "2026-12-05T21:52:46Z",
       "base": "b82a3fb877d16ba4df9074c8e062b66b045d9035",
       "ref": null,
       "pr": null,
