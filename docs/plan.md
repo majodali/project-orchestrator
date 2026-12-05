@@ -27,7 +27,6 @@ Gated nodes:
 - The merge rule in the process pages (P6-N028) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
-- An open task gone quiet raised to the triager and the view (P2-N211) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
@@ -38,6 +37,7 @@ Gated nodes:
 - Verification of The pending version that holds a merge back (P2-N216) [majodali/project-orchestrator-service] [specified] — T821
 - The view's own writes recorded in the held state (P2-N219) [majodali/project-orchestrator-service] [executing] — T823
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing] — T824
+- An open task gone quiet raised to the triager and the view (P2-N211) [majodali/project-orchestrator-service] [verifying] — T826
 - The plan always checked by the version that wrote it (P2-N218) [identified] — T825
 
 ## In progress, children carry the work

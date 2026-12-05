@@ -26571,6 +26571,27 @@
       "summary": "Plan P2-N218: decide whether the three stale-copy faults (stale install, pin drift, retired address) are one node or children, in which repository each lands, and write the criteria list.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T826",
+      "node": "P2-N211",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqKxcnBTzXrM5sQsBU",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T02:38:14Z",
+      "closed": null,
+      "base": "931bb4e1cd6fec88c2047a8a8e57541b7218616a",
+      "ref": null,
+      "pr": null,
+      "summary": "Rebase PR #153 onto main to resolve conflicts in src/view/nodePage.ts, nodePanel.ts, routes.ts from #126; no criteria change.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
