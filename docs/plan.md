@@ -41,13 +41,13 @@ Gated nodes:
 - The merge rule in the process pages (P6-N028) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
+- The divergence exercise in the risk register (P2-N197) [specified]
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [verifying]
 - The plan always checked by the version that wrote it (P2-N218) [planned]
 
 ## In flight
 
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
-- Verification of The divergence the mirror reports (P2-N217) [majodali/project-orchestrator-service] [specified] — T835
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [identified] — T833
 
 ## In progress, children carry the work
@@ -66,7 +66,6 @@ Gated nodes:
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
-- The divergence the mirror reports (P2-N192) [majodali/project-orchestrator-service] [verifying]
 - The deploy roles' statements for the held state (P2-N222) [majodali/project-orchestrator-service] [verifying]
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
 
@@ -83,8 +82,7 @@ Gated nodes:
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
 - The order of work read from the edges (P3-N029) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service], This project's nodes in the outcome-and-edge form (P3-N008)
 - The pilot's first real tasks and the adoption record (P2-N184) [specified] — after Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools]
-- The divergence exercise in the risk register (P2-N197) [specified] — after The divergence the mirror reports (P2-N192) [majodali/project-orchestrator-service]
-- The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [specified] — after The divergence the mirror reports (P2-N192) [majodali/project-orchestrator-service], The view's own writes recorded in the held state (P2-N219) [majodali/project-orchestrator-service]
+- The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [specified] — after The view's own writes recorded in the held state (P2-N219) [majodali/project-orchestrator-service]
 - The records of where the state lives (P2-N138) [specified] — after The held state and its mirror (P2-N137) [majodali/project-orchestrator-service]
 - The reviewer's page and the process pages on the reservation (P2-N198) [specified] — after The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service]
 
@@ -732,13 +730,10 @@ Documents: [plan](plans/orchestration-service.md).
       The resources created, their monthly cost at the plan's present size and the figure the owner approved are on record in the service's documents, which also say that a read at a commit reads the record.
       after P2-N190 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
       Note: Criterion 20 of docs/plans/p2-n025-service-state-store.md, the one record criterion the specification leaves inside C4. What a reviewer checks: 1. The resources created are listed, each named as template.yaml declares it. 2. Their monthly cost at the plan's present size is read and recorded — the plan measured the state file at 812,564 bytes and the journal at 882,582 — beside the figure the owner approved, D243. Recorded whichever way the number falls (RU-019). 3. plan_read at a ref is documented as a read of the record, not a second truth: rule 5 of the plan, which D014 agrees with and which is not superseded. 4. The record is in the service repository's own documents, which ride with the code they describe. This repository's five superseded records are P2-N138's, under criterion 19, and not this child's. After the store and the mirror, so the cost is measured against resources that exist and have run rather than estimated.
-    - **The divergence the mirror reports** (P2-N192, verifying) [majodali/project-orchestrator-service]
+    - **The divergence the mirror reports** (P2-N192, done 2026-12-05) [majodali/project-orchestrator-service]
       The mirror compares the branch head with the version it last mirrored and reports a head the service did not write as a divergence naming the commit, the paths and the version, neither overwriting nor adopting it.
       after P2-N190 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
       Note: Divergence detection and its exercise: the service side of criteria 15 and 16 of docs/plans/p2-n025-service-state-store.md, at the depth docs/specs/p2-n025-held-state.md, "C4 — the held state", gives them. D244 makes the held state authoritative and a hand change a divergence, reported and never adopted without the owner. R10 of docs/open-risks.md is this design's central risk, and detection is what replaces its prohibition. What a reviewer checks: 1. (criterion 15) A change to the five owned files that the service did not make is reported as a divergence naming the commit, the paths and the version, and is neither overwritten nor adopted silently. 2. The method: before each commit the mirror compares the branch head with lastMirroredSha; a head the service did not write is the divergence. 3. A version that cannot be mirrored after the stated retries is a divergence report too, naming the version, the error and the time, and every later answer names the same pending state. 4. The report reaches the owner where the owner reads, not only a log: the marker P2-N135 serves already carries an unexpected field for the webhook alert of P2-N136, which is the natural place for it. 5. (criterion 16, in part) Exercised, not argued: a hand-made commit to orchestration/state.json on the fixture repository majodali/orchestrator-preview (D150) is detected and reported. Writing that exercise into R10's entry is the separate child in this repository, because R10 lives here. After the store and the mirror, whose lastMirroredSha it reads. Independent of criterion 13's child, so neither waits on the other (RU-018).
-      - check: **Verification of The divergence the mirror reports** (P2-N217, specified) [majodali/project-orchestrator-service]
-        P2-N192 is verified against its outcome.
-        [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
     - **The pending version that holds a merge back** (P2-N193, done 2026-12-05) [majodali/project-orchestrator-service]
       task_close's merge and pull-request steps, and every answer that cites a commit, read the mirrored version and refuse naming the pending version while the record is behind.
       after P2-N190 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md) · 1 open decision
@@ -755,7 +750,7 @@ Documents: [plan](plans/orchestration-service.md).
         P2-N219 is verified against its outcome.
     - **The answer from the held state, and the cutover** (P2-N195, specified) [majodali/project-orchestrator-service]
       With the setting on, a write tool validates, versions and answers from the store with no GitHub round trip in the answer path, and turning the setting back restores today's path.
-      after P2-N192, P2-N219 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
+      after P2-N219 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
       Note: The target form, and the only child here that changes what an answer is made of: criteria 9 and 17 of docs/plans/p2-n025-service-state-store.md, at the depth docs/specs/p2-n025-held-state.md, "C4 — the held state", gives them. What a reviewer checks: 1. (criterion 9) A write tool answers with no GitHub round trip in the answer path: round trips per call counted before and after by the method of test/viewActionLatency.test.ts, against today's 16 for an action that fires a task, and recorded whichever way the number falls (RU-019). 2. (criterion 17) The cutover leaves no window in which neither copy is trustworthy: the first deployment mirrors before answering, on is turned on once the mirror is proven, and turning the setting back restores today's path. 3. Every read the answer path uses reads the held state, so a read straight after a write cannot miss it. 4. That the mirror works is not argued here: it is the verified work of the three children before this one. Its start is the owner's. This is the moment the live service stops reading the record to answer, and D245 shows the owner places this change; one setting turned back undoes it, so nothing else under P2-N137 waits on a person. D204's test is met by the dependencies, not by a second approval: no new repository, grant or credential, and the spending is D243's. After the store and the mirror (criteria 10 to 14), the divergence report (15, 16) and the pending version's refusal (13), because R10's mitigation and the plan's rule 3 are what make on safe. Recorded 2026-12-05 at the owner's instruction (D522 and D523, raised by the implementer of P2-N190 at T806, each answered as its default). It now also waits on P2-N219, the view's own writes recorded in the held state (D522): without it the store the cutover answers from would omit every action taken in the view. 5. (D483, D523) Before on is turned on, the mirror's commit path is proven on the fixture project, not only by test: HELD_STATE=mirror is deployed where the fixture project is served, one write is made, and the commit the mirror worker made to the fixture's record is recorded with its version. The test half was met at majodali/project-orchestrator-service#143.
     - **The deploy roles' statements for the held state** (P2-N222, verifying) [majodali/project-orchestrator-service]
       Both deploy-role documents carry every statement the held state's queues, table and event source mapping need, proven by a production deploy and a preview deploy that pass, and a template change that needs a new one is caught before merge.

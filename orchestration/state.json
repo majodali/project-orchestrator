@@ -5170,7 +5170,7 @@
       "kind": "work",
       "title": "The divergence the mirror reports",
       "outcome": "The mirror compares the branch head with the version it last mirrored and reports a head the service did not write as a divergence naming the commit, the paths and the version, neither overwriting nor adopting it.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -5183,7 +5183,7 @@
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": "Divergence detection and its exercise: the service side of criteria 15 and 16 of docs/plans/p2-n025-service-state-store.md, at the depth docs/specs/p2-n025-held-state.md, \"C4 — the held state\", gives them. D244 makes the held state authoritative and a hand change a divergence, reported and never adopted without the owner. R10 of docs/open-risks.md is this design's central risk, and detection is what replaces its prohibition.\n\nWhat a reviewer checks:\n1. (criterion 15) A change to the five owned files that the service did not make is reported as a divergence naming the commit, the paths and the version, and is neither overwritten nor adopted silently.\n2. The method: before each commit the mirror compares the branch head with lastMirroredSha; a head the service did not write is the divergence.\n3. A version that cannot be mirrored after the stated retries is a divergence report too, naming the version, the error and the time, and every later answer names the same pending state.\n4. The report reaches the owner where the owner reads, not only a log: the marker P2-N135 serves already carries an unexpected field for the webhook alert of P2-N136, which is the natural place for it.\n5. (criterion 16, in part) Exercised, not argued: a hand-made commit to orchestration/state.json on the fixture repository majodali/orchestrator-preview (D150) is detected and reported. Writing that exercise into R10's entry is the separate child in this repository, because R10 lives here.\n\nAfter the store and the mirror, whose lastMirroredSha it reads. Independent of criterion 13's child, so neither waits on the other (RU-018)."
     },
     {
@@ -5191,7 +5191,7 @@
       "kind": "check",
       "title": "Verification of The divergence the mirror reports",
       "outcome": "P2-N192 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N192",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5202,7 +5202,7 @@
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": null
     },
     {
@@ -27037,7 +27037,7 @@
       "id": "T835",
       "node": "P2-N217",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqTqdUSbpMMR81uaww",
@@ -27046,13 +27046,27 @@
         "out": null
       },
       "opened": "2026-12-05T04:04:03Z",
-      "closed": null,
+      "closed": "2026-12-05T04:08:54Z",
       "base": "eb18879928c7d0149d425a67916a1616daea5e22",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N192, The divergence the mirror reports, against its criteria and outcome, after the rework that followed T822's blocked verification.",
+      "ref": "3f987e25ce7be67c30e6d3acf4cc756dc16696c7",
+      "pr": "majodali/project-orchestrator-service#158",
+      "summary": "All five checks met at #158 head 3f987e2, every CI check green. The mirror compares head with lastMirroredSha, reports unmirrored-head (commit, paths, version) and mirror-failed (version, error, time), commits nothing and adopts nothing. The view banner now tells both shapes apart, proven in a real browser. Criterion 16 replays the real hand commit 32ffa8d.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "test-gap",
+          "text": "Criterion 16's detection runs through FakeRepository/FakeCommitComparer. The hand commit 32ffa8d on orchestrator-preview is real, but no deployed mirror ran against it."
+        },
+        {
+          "kind": "documentation",
+          "text": "PR #158 says the live deploy exercise is a separate child the note points to. The note defers only R10's entry; P2-N195 check 5 covers the commit path, not divergence."
+        },
+        {
+          "kind": "defect",
+          "text": "writeDivergence swallows a failed marker write to console.error, so a marker outage leaves the divergence nowhere the owner reads; the commit is still refused."
+        }
+      ]
     }
   ],
   "decisions": [
