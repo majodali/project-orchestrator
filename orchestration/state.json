@@ -35423,9 +35423,11 @@
         "docs/process/task-loop.md, and this child cuts 9 lines of it so its additions are line-neutral, the 300 read as the bound to approach rather than to reach"
       ],
       "default": "The new page, docs/process/merging.md; amend the plan's wording to say so, and this verification's reading of criterion 3 as met stands.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T815 at close.",
+      "chosen": "The new page, docs/process/merging.md; amend the plan's wording to say so, and this verification's reading of criterion 3 as met stands.",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
       "standing": false,
       "source": null
     },
