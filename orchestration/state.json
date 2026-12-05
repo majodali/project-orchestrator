@@ -35617,9 +35617,9 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-05, 03:20Z. Production deploys of the service still fail: the deploy role may not create the held state's queues. Nothing merged since 2026-12-04T23:38Z is live; the live service runs the last good commit. The owner applies the statements by hand when at a computer. P2-N223 is added at the owner's instruction: operations on AWS from source control, with guardrails, so this is a merge from a phone in future. P2-N222 documents and proves the statements meanwhile. Decisions waiting: D524, D526, D528, D530, D531, D534, and D525, D527, D533 (the failed deploys, answered once the roles are updated). D423 closures: 40 of 50 (D532 today).",
-    "at": "2026-12-05T03:52:57Z",
+    "text": "2026-12-05, 04:50Z. Production deploys work again: the owner edited both deploy roles, the assistant reran the head's deploy, and the service runs 1f124a2. The preview role is not yet proven; the next preview of an open pull request is its proof. Decisions waiting: D542 to D545 (the design of operations on AWS from source control, P2-N223), D535, D537 and D538 (the roles' documented statements, the preview proof, a repository variable), D530 (how the Checks stop failing on pin drift), D531 (two terms), D534, D524, D526, D528. D423 closures: 47 of 50; the assistant asks whether the trial continues.",
+    "at": "2026-12-05T07:39:04Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "0f0b48f88fa4b7d62596656f022af0e668b94b51"
+    "sha": "8cec69814f91f0c53bc7bea158dc73ed01b89888"
   }
 }
