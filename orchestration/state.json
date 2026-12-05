@@ -5413,7 +5413,10 @@
       "parent": "P2-N222",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T850: Criterion 1 not met: both documents still scope HeldStateMirrorEventSourceMappingManagement with StringLike, not the ArnLike the owner applied; the preview document still lists apigateway:TagResource and apigateway:UntagResource, which IAM refuses; neither document says why both aws-sam-cli-managed-default-* ARNs stay. Criteria 2 to 6 met: Deploy 47477060298 and Preview deploy 47538072081 both passed."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -27634,7 +27637,7 @@
       "id": "T850",
       "node": "P2-N224",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtLs2PitH3NVXGwSJa",
@@ -27643,13 +27646,39 @@
         "out": null
       },
       "opened": "2026-12-05T19:50:43Z",
-      "closed": null,
+      "closed": "2026-12-05T19:56:54Z",
       "base": "814fec029e45ac08a2bb3df17329d5bc7232f8bb",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N222 against its six criteria, re-judging criterion 2 (a production deploy and a preview deploy that pass, each recorded with its run) now that D535 and D537 are answered.",
+      "summary": "Criterion 1 not met: both documents still scope HeldStateMirrorEventSourceMappingManagement with StringLike, not the ArnLike the owner applied; the preview document still lists apigateway:TagResource and apigateway:UntagResource, which IAM refuses; neither document says why both aws-sam-cli-managed-default-* ARNs stay. Criteria 2 to 6 met: Deploy 47477060298 and Preview deploy 47538072081 both passed.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Both docs' HeldStateMirrorEventSourceMappingManagement condition uses StringLike on lambda:FunctionArn, added by #161; P2-N222's note records the owner's applied text as ArnLike."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "docs/deploy-role-permissions-preview.md still lists apigateway:TagResource and apigateway:UntagResource (JSON and prose). Pre-existing at base ed546ec, not added by #161; IAM refused them."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Neither document says why both arn:aws:s3:::aws-sam-cli-managed-default-* and .../* are kept, nor drops one. No occurrence of 'redundant' or IAM's warning in either file."
+        },
+        {
+          "kind": "test-gap",
+          "text": "The coverage check cannot catch an action name no AWS service defines (the note's conditional item); the test's own 'what this cannot catch' list does not mention that limit either."
+        },
+        {
+          "kind": "process",
+          "text": "#161's branch is behind main: template.yaml at head ccec4cb declares none of the four held-state types, so the new map entries are exercised only at the merge ref cded5b0, where I ran them."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 2's passing deploys ran against the policies as the owner corrected them, so the two deploys are evidence the documents' text, not the roles, is what is wrong."
+        }
+      ]
     },
     {
       "id": "T851",
