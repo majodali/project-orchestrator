@@ -270,4 +270,5 @@ Dependencies are in the state file, not in sibling order.
     - P2-N229 [specified] The check run by the deployed service's own version — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
     - P2-N230 [specified] A retired address that says where to go — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
     - P2-N231 [specified] The three copies named on the one page — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
-  - P2-N223 [specified] Operations on AWS from source control, with guardrails — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
+  - P2-N223 [broken-down] Operations on AWS from source control, with guardrails — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
+    - P2-N232 [specified] The deploy roles' policies in source control — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-iam-in-source-control.md
