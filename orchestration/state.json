@@ -8703,7 +8703,7 @@
       "kind": "work",
       "title": "A retired address that says where to go",
       "outcome": "A session that calls a retired service address learns the current one and what to do with it, and a session whose address changed under it is told at its next start.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N218",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -28247,6 +28247,27 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P2-N222, the deploy roles' statements for the held state, against its six criteria, after the rework for T850's three unmet points.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T864",
+      "node": "P2-N230",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtxepjkxZXKLibvDbB",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T20:21:45Z",
+      "closed": null,
+      "base": "990c226ff49f37612a2ca3417542c079eccbf1be",
+      "ref": null,
+      "pr": null,
+      "summary": "Retire-address refusal names the current path, says it's retired, and says to stop and tell the person; companion role-page/how-we-work guidance in the coordinating repository.",
       "notes": null,
       "taken": "service"
     }
