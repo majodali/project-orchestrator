@@ -43,6 +43,31 @@ links a class in the archived
   cases. The design property behind them: the service never answers
   what the state *is* from its own store, so there is no projection to
   diverge. Its lease table holds a lease and nothing else.
+  **Divergence exercised again, 2026-12-05** (criterion 16 of
+  [docs/plans/p2-n025-service-state-store.md](plans/p2-n025-service-state-store.md),
+  C4, the held state and its mirror): a hand-made commit, bypassing the
+  service entirely, landed on `main` of the fixture repository
+  `majodali/orchestrator-preview` (D150) —
+  [`32ffa8d`](https://github.com/majodali/orchestrator-preview/commit/32ffa8df88ea64d0e801e06c691ee14d95dfc5bf),
+  2026-12-05 03:38 UTC, one file changed, `orchestration/state.json`,
+  over parent
+  [`ca2e13e`](https://github.com/majodali/orchestrator-preview/commit/ca2e13e58c948c086c165323e069b90d602bd39c).
+  GitHub's own compare of the two commits answered `ahead`, one file,
+  `orchestration/state.json`, `modified` — the same content the
+  mirror's commit comparer reads. The mirror's divergence check,
+  replaying that real commit's real SHAs and content, reported it as
+  an unmirrored head, naming the commit, the paths and the version, in
+  the version marker's `unexpected` field, and committed nothing over
+  it and adopted nothing from it. The view's banner renders that
+  report, proven against a real browser, after a defect found in the
+  same verification (task T822: the banner read a field the mirror's
+  report shape does not carry, and threw inside the poll's own
+  `.catch()`, silently) was fixed and reverified (task T835)
+  (majodali/project-orchestrator-service#158). Measured, not argued:
+  no deployed mirror has run against this commit, live or otherwise —
+  the detection and report above ran through the mechanism's own unit
+  tests against the real commit's real data, which is as far as this
+  exercise goes; whether a live run still finds it is open.
   *Status*: open as a standing design constraint; the chunk 1
   exercise is recorded above and the constraint binds every later
   chunk.
