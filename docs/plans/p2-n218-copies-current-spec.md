@@ -1,6 +1,7 @@
 # Specification: the plan always checked by the version that wrote it (P2-N218)
 
-Status: specified (T839, 2026-12-05). Specification of node P2-N218,
+Status: broken-down (T856, 2026-12-05); specified by T839 and closed
+by T851 the same day. Specification of node P2-N218,
 child of [Orchestration service](orchestration-service.md). Reader: the
 planner that breaks this node down, the implementer of each child, and
 the reviewer at each child's gate. The plan, with the fault's history
@@ -73,6 +74,30 @@ Each line is a reading taken in this session, not an assumption.
   working tree (D515, T779).
 - **Both commits are readable with no network**, under the same key in
   the two lock files (`packages["node_modules/project-orchestrator-service"].resolved`).
+
+## Observed again at the break down step, 2026-12-05, 20:14Z
+
+The break down session (T856) was itself behind the pin, the fourth
+instance of the fault and the second session to carry it. Readings
+taken in that session, on a worktree of `origin/main` with the
+documents of this pull request the only change:
+
+- `package-lock.json` pinned `1f124a2`;
+  `node_modules/.package-lock.json` recorded `eed3469` installed; the
+  session start hook installed nothing.
+- `npm run check` against that stale install: `2 violation(s), 2
+  warning(s)` — `VIOLATION invariant 9` on `docs/plan.md` and on
+  `docs/backlog.md`, `WARNING invariant 1` (not in the canonical
+  format), and `WARNING invariant 5` on P3-N008.
+- `npm ci` then installed `1f124a2`, and `npm run check` against it:
+  `0 violation(s), 1 warning(s)` — only the P3-N008 warning, which is
+  older than this node and unrelated to it.
+
+So the two invariant 9 violations and the canonical-format warning were
+the install's age, not the plan's state, on a tree whose plan was
+clean. This is the measurement criterion 10 asks child A's implementer
+to record from the hook's side, taken here from the session's side; it
+is not criterion 10 met.
 
 ## Criteria
 
@@ -151,20 +176,38 @@ A reviewer can check every one.
     check`, `Lint and format`, `Service-owned files untouched` and both
     `Cost hook drift` steps are still in the job and still run.
 
-## The children, as the break down step enters them
+## The children, as the break down step entered them
 
 Four, as the plan priced them. Each is `specified`: no child needs a
 further planning step. A, B and C are independent; D waits for all
 three. Both repositories are in this project's standing scope (RU-016),
 so no child is the owner's to start (D204).
 
-**A. The installed package checked against the pin.** Repository
+T856 entered them on 2026-12-05. The letters in the criteria list above
+are these nodes:
+
+| Letter | Node | Title as entered | Repository | Criteria |
+|---|---|---|---|---|
+| A | P2-N228 | The installed package checked against the pin | `majodali/project-orchestrator` | 1, 2, 3, 10, 13, 14 |
+| B | P2-N229 | The check run by the deployed service's own version | `majodali/project-orchestrator` | 4, 5, 6, 11, 13, 14, 15, 16, 17 |
+| C | P2-N230 | A retired address that says where to go | `majodali/project-orchestrator-service` | 7, 8, 9, 13, 14 |
+| D | P2-N231 | The three copies named on the one page | `majodali/project-orchestrator` | 12, 13, 14 |
+
+Child B's title changed at the break down step, from "the plan checked
+by the version that wrote it" below to the one in the table, so that it
+reads beside its siblings and not beside its parent, whose title it
+otherwise repeated. Each child's note carries its own criteria numbers,
+so an implementer reading one node needs this table only to read the
+list from the other direction.
+
+**A. The installed package checked against the pin (P2-N228).** Repository
 `majodali/project-orchestrator`. Outcome: no session runs a script
 against a service package that is not the pinned commit without being
 told. Criteria 1, 2, 3, 10, 13, 14. Leads: smallest, one repository,
 and the fault that has already cost a working tree.
 
-**B. The plan checked by the version that wrote it.** Repository
+**B. The plan checked by the version that wrote it (P2-N229, entered
+as "The check run by the deployed service's own version").** Repository
 `majodali/project-orchestrator`. Outcome: this repository's check runs
 the service version that wrote the renderings, pin lag is reported
 rather than fatal, and a session is told when its pin is behind.
@@ -175,7 +218,7 @@ two pull requests as P2-N059 did it (T646: "fixed project-orchestrator's
 it does criterion 5's fallback keeps `Checks` honest, so the ordering
 is not a trap.
 
-**C. A retired address that says where to go.** Repository
+**C. A retired address that says where to go (P2-N230).** Repository
 `majodali/project-orchestrator-service`. Outcome: a session that calls a
 retired address learns the current one and what to do, and a session
 whose address changed under it is told at its next start. Criteria 7, 8,
@@ -183,8 +226,9 @@ whose address changed under it is told at its next start. Criteria 7, 8,
 `majodali/project-orchestrator` and merges first, as P2-N059's criterion
 1 did.
 
-**D. The three copies named on the one page.** Repository
-`majodali/project-orchestrator`. `after`: A, B, C. Outcome:
+**D. The three copies named on the one page (P2-N231).** Repository
+`majodali/project-orchestrator`. `after`: P2-N228, P2-N229, P2-N230.
+Outcome:
 `docs/process/how-we-work.md` says what keeps the installed package, the
 pin and the address current. Criteria 12, 13, 14.
 

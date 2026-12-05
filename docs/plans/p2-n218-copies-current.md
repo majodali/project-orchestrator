@@ -1,6 +1,9 @@
 # The plan always checked by the version that wrote it (P2-N218)
 
-Status: specified (T839, 2026-12-05); planned by T825 the same day.
+Status: broken-down (T856, 2026-12-05); specified by T839 and T851
+and planned by T825 the same day. The four children A to D below were
+entered as P2-N228, P2-N229, P2-N230 and P2-N231; the specification's
+table maps the letters to them.
 The criteria that bind the work are in
 [the specification](p2-n218-copies-current-spec.md), which amends
 criteria 4 and 10 below, adds three, and enters child B `specified`

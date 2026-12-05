@@ -316,6 +316,29 @@ links a class in the archived
   never something to resolve by hand. *Status*: open, raised by T851
   at P2-N218's specification, 2026-12-05.
 
+- <a id="r21"></a>**R21 — A write that errors may already have
+  committed, and its idempotency key may not be recorded.** Three of
+  the four `node_add` calls of T856 answered `Error POSTing to
+  endpoint: {"message":"Internal Server Error"}`. The service writes
+  such a call as two commits, the node and then `node_add:
+  idempotency key recorded`, and the three errors fell in three
+  different places. For child B nothing had committed, and the
+  prescribed resend with the same key wrote it (`cab616a`). For child
+  D both commits had landed (`62b819d`, `201df48`), so a resend would
+  have been answered from the first write. For child C the node had
+  committed (`d890d4a`) and the key had not, so the resend was not
+  replayed: it attempted a second commit, and only contention on
+  `main` refused it (`refused: main moved ... 3 attempts over
+  19606ms; Nothing was committed`). Had `main` been quiet, P2-N218
+  would carry two child C nodes, entered by the protocol the role
+  pages prescribe. *Why no node*: it stopped no task and failed no
+  `main` (D529), and the duplicate did not happen. *Mitigation*: after
+  a write that errors, read the plan (`plan_read` on the parent)
+  before resending, and resend only if the write is absent; the
+  idempotency key protects against a lost answer, not against an error
+  raised between a write's two commits. *Status*: open, raised by T856
+  at P2-N218's break down, 2026-12-05.
+
 Unexpected interplay is by nature not enumerable in advance: the
 pilot (plan chunk 5) treats every failure it hits as a candidate
 entry here, and the semantic-audit questions in
