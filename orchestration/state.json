@@ -680,7 +680,10 @@
       "parent": "P6-N028",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T815: Criteria 1-8 met at head b6b91dc: five commands run by hand pass (check 0 violations, 282 tests, lint, format, sync_agents in sync), every page claim checked against the service at d353ebc. The close precondition fails: PR #205 is dirty, package.json and package-lock.json conflicting with main's newer pin eae58e6. Rework merges origin/main, keeping eae58e6."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -26199,7 +26202,7 @@
       "id": "T815",
       "node": "P6-N037",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtXdfjgS9Zej8p8Y5S",
@@ -26208,13 +26211,49 @@
         "out": null
       },
       "opened": "2026-12-04T23:50:08Z",
-      "closed": null,
+      "closed": "2026-12-05T00:01:15Z",
       "base": "0602252b5407d8bad0bdca0bd62d2bf0681889c2",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P6-N028, The merge rule in the process pages, against its criteria and outcome: the third round after T794 and T803 closed blocked on criteria 6 and 7.",
+      "ref": "b6b91dc3a2b313184ad63912f7c9748860034c45",
+      "pr": "majodali/project-orchestrator#205",
+      "summary": "Criteria 1-8 met at head b6b91dc: five commands run by hand pass (check 0 violations, 282 tests, lint, format, sync_agents in sync), every page claim checked against the service at d353ebc. The close precondition fails: PR #205 is dirty, package.json and package-lock.json conflicting with main's newer pin eae58e6. Rework merges origin/main, keeping eae58e6.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The merge rule, the new page",
+          "path": "docs/process/merging.md"
+        },
+        {
+          "title": "The task loop, 350 lines after",
+          "path": "docs/process/task-loop.md"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "process",
+          "text": "PR #205 reads mergeable:false, mergeable_state dirty. git merge-tree origin/main pr205 reproduces conflicts in package.json and package-lock.json: its pin d353ebc is behind main's eae58e6."
+        },
+        {
+          "kind": "process",
+          "text": "No CI check run exists for head b6b91dc (pushed 23:39:51Z); heads 2de7edf6 and 5e2202da each ran one. I ran the five commands by hand at b6b91dc instead, all passing."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 3's clause 'the page is at most 300 lines after' is ambiguous: task-loop.md was 341 lines before this node and is 350 after, merging.md is 78. Read as the new page; asked."
+        },
+        {
+          "kind": "documentation",
+          "text": "The PR adds 9 lines to task-loop.md (350) and 7 to how-we-work.md (218) with no balancing cut. P6-N031's note cites D420's bounds, 300 and 209, already breached on main before this node."
+        },
+        {
+          "kind": "process",
+          "text": "D524, open on P6-N028, records child A's criterion 8 as never built. merging.md's path-2 bullet now states the narrower built behaviour; confirmed at d353ebc that no seam there reads merged state."
+        },
+        {
+          "kind": "process",
+          "text": "d353ebc is an ancestor of eae58e6, and the two commits between them (P6-N030, P2-N176) change no merge-rule behaviour a page describes, so criterion 7 holds at the newer pin too."
+        }
+      ]
     },
     {
       "id": "T816",
@@ -34434,6 +34473,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D528",
+      "node": "P6-N037",
+      "question": "Criterion 3 of child B (P6-N028) ends 'and the page is at most 300 lines after'. Which page does 'the page' name? docs/process/task-loop.md was already 341 lines before this node began and is 350 after, so that reading cannot be met without cutting some 50 lines of unrelated content, which is outside the node; the new page docs/process/merging.md is 78 lines. This verification read it as the new page and marked criterion 3 met.",
+      "options": [
+        "The new page, docs/process/merging.md, carrying the 300-line rule for a new hand-written document; amend the plan's wording to say so and criterion 3 stands met",
+        "docs/process/task-loop.md, with a separate node to bring it within 300 lines and the clause dropped from this child's criterion 3",
+        "docs/process/task-loop.md, and this child cuts 9 lines of it so its additions are line-neutral, the 300 read as the bound to approach rather than to reach"
+      ],
+      "default": "The new page, docs/process/merging.md; amend the plan's wording to say so, and this verification's reading of criterion 3 as met stands.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T815 at close.",
       "standing": false,
       "source": null
     }

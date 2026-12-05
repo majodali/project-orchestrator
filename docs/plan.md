@@ -18,6 +18,7 @@ Open decisions:
 - D525 on The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service]: Post-merge check failed: repository majodali/project-orchestrator-service, commit ad4689dc787a1c1cf98aa90299ebf62e98762430, pull request majodali/project-orchestrator-service#138 merged, node P2-N136 completed. Failing: Browser checks (https://github.com/majodali/project-orchestrator-service/actions/runs/47449607554/job/145447729570). That commit is still the default branch's head. Default: rerun the failed run
 - D526 on Verification of What a run measures (P6-N039) [majodali/project-orchestrator-service]: No run has ever existed in this project's state — no node carries a budget and the journal has no run-started line — so criterion 2 of P6-N011 cannot be read. How should it be satisfied? Default: Set a budget on a node of this project, so a run starts at the next fire; P6-N039's verify is offered again and reads that run's figures
 - D527 on The signed webhook route for pushes (P2-N136) [majodali/project-orchestrator-service]: Post-merge check failed: repository majodali/project-orchestrator-service, commit ad4689dc787a1c1cf98aa90299ebf62e98762430, pull request majodali/project-orchestrator-service#138 merged, node P2-N136 completed. Failing: Deploy, smoke test, promote (https://github.com/majodali/project-orchestrator-service/actions/runs/47449607476/job/145447729890); Browser checks (https://github.com/majodali/project-orchestrator-service/actions/runs/47449607554/job/145447729570). That commit is still the default branch's head. Default: rerun the failed run
+- D528 on Verification of The merge rule in the process pages (P6-N037): Criterion 3 of child B (P6-N028) ends 'and the page is at most 300 lines after'. Which page does 'the page' name? docs/process/task-loop.md was already 341 lines before this node began and is 350 after, so that reading cannot be met without cutting some 50 lines of unrelated content, which is outside the node; the new page docs/process/merging.md is 78 lines. This verification read it as the new page and marked criterion 3 met. Default: The new page, docs/process/merging.md; amend the plan's wording to say so, and this verification's reading of criterion 3 as met stands.
 
 Gated nodes:
 
@@ -29,6 +30,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- The merge rule in the process pages (P6-N028) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [executing]
@@ -36,7 +38,6 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The merge rule in the process pages (P6-N037) [specified] — T815
 - Verification of A node's work shown as iterations, the latest first (P5-N061) [majodali/project-orchestrator-service] [specified] — T816
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The divergence the mirror reports (P2-N192) [majodali/project-orchestrator-service] [executing] — T814
@@ -46,7 +47,6 @@ Gated nodes:
 
 - Adoption by Allegro (P6-N001) [broken-down]
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [broken-down]
-- The merge rule in the process pages (P6-N028) [verifying]
 - What a run measures (P6-N011) [majodali/project-orchestrator-service] [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
@@ -85,6 +85,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of The merge rule in the process pages (P6-N037) [specified] — T815: Criteria 1-8 met at head b6b91dc: five commands run by hand pass (check 0 violations, 282 tests, lint, format, sync_agents in sync), every page claim checked against the service at d353ebc. The close precondition fails: PR #205 is dirty, package.json and package-lock.json conflicting with main's newer pin eae58e6. Rework merges origin/main, keeping eae58e6.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of An open task gone quiet raised to the triager and the view (P2-N212) [majodali/project-orchestrator-service] [specified] — T787: All seven criteria met at 2052b6a (checks green; build, 1240 tests, lint, format pass). Blocked only on merge: since #126 landed, #153 conflicts with main in src/view/nodePage.ts, src/view/nodePanel.ts and src/view/routes.ts, so the service refuses the close. Rework: rebase onto main, no criteria change.
 
@@ -196,9 +197,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's process pages, role pages and vocabulary carry the merge rule: the field, its resolution, what a pass does under owner approves, and the three paths that finish the node.
     after P6-N027 · [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md) · 1 open decision
     Note: Child B of P6-N008, from its plan (docs/plans/p6-n008-merge-rule-on-a-node.md, The children) and its specification (docs/specs/p6-n008-merge-rule-on-a-node.md, Entered by the break down step). Entered specified by the break down step, T617, so it offers execute and needs no planning step of its own. Its criteria are the eight of the plan, "Criteria of child B (P6-N028)", which T617 revised to carry the specification's amendments in place, so that list is read on its own: 1 names who may set each value and who may clear it (D433, D440), 2 is the new page docs/process/merging.md with a reader line and four sections (D434), 4 adds that a session may only raise the rule, 5 is the vocabulary row as its own requirement, 6 the checks, 7 that no page claims a behaviour child A did not build, and 8, added by T617, that the triager's description on docs/process/how-we-work.md and docs/process/task-loop.md names merge_rule_check as part of its hourly run (D441). The triager's stored prompt is not this child's: editing it is the owner's alone (D238), carried as the parked decision on P6-N008. Writes majodali/project-orchestrator, this repository, in the project's permanently approved scope (RU-016). Waits on P6-N027, child A, because it describes what child A enforces; no page may claim a behaviour child A did not build (criterion 7). Independent of P6-N005 to P6-N007 and P6-N009 to P6-N011 (RU-018).
-    - check: **Verification of The merge rule in the process pages** (P6-N037, specified)
+    - check: **Verification of The merge rule in the process pages** (P6-N037, specified, blocked: T815: Criteria 1-8 met at head b6b91dc: five commands run by hand pass (check 0 violations, 282 tests, lint, format, sync_agents in sync), every page claim checked against the service at d353ebc. The close precondition fails: PR #205 is dirty, package.json and package-lock.json conflicting with main's newer pin eae58e6. Rework merges origin/main, keeping eae58e6.)
       P6-N028 is verified against its outcome.
-      [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md)
+      [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md) · 1 open decision
 - **The review rules** (P6-N009, identified) [majodali/project-orchestrator-service]
   A verify claim can withhold the worker's account, a verify is refused to the session that closed the previous one, a parent is verified against its specification's questions, and every round is kept as a file.
   after P6-N006
