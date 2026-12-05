@@ -28937,6 +28937,27 @@
       "summary": "Verify P2-N232, the deploy roles' policies in source control, against its criteria in docs/specs/p2-n223-iam-in-source-control.md and its outcome.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T879",
+      "node": "P6-N011",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtmEDpqBUFkY8Dsrsz",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T22:34:43Z",
+      "closed": null,
+      "base": "1b54b3df4082da37a559cf7fd1aabf50b5ecf75e",
+      "ref": null,
+      "pr": null,
+      "summary": "Close PR #164 unmerged: D552 struck P6-N011's criterion 2 (live preview run exercise), so the fixture-budget change it carried now serves nothing.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

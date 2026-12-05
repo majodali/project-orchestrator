@@ -28,7 +28,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The merge rule on a node (P6-N008) [majodali/project-orchestrator-service] [verifying]
-- What a run measures (P6-N011) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing]
@@ -36,6 +35,7 @@ Gated nodes:
 
 ## In flight
 
+- What a run measures (P6-N011) [majodali/project-orchestrator-service] [verifying] — T879
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
 - Verification of The deploy roles' policies in source control (P2-N242) [majodali/project-orchestrator-service] [specified] — T878
 
