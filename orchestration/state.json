@@ -28976,6 +28976,27 @@
       "summary": "Rework: the rerun operation reruns on the view's own project, not the failed run's own repository, so a rerun button on another repository's merge-watch report would 404. Fix the route/form/dispatch to carry and use the run's own repository.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T881",
+      "node": "P2-N134",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsShy1NF3U4iz6DWTg",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T22:36:44Z",
+      "closed": null,
+      "base": "05377e66d1b3b5d6c6b2ab3bfb2cb35d13456b73",
+      "ref": null,
+      "pr": null,
+      "summary": "Continue P2-N134 now that D562 resolves the sequencing ask: proceed to close with PR #170, deferring criterion 5's deliberate-break-and-revert demonstration to a follow-up once this is live on main.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
