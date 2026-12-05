@@ -177,7 +177,7 @@ Dependencies are in the state file, not in sibling order.
       - P2-N192 [done] The divergence the mirror reports — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
       - P2-N193 [done] The pending version that holds a merge back — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
       - P2-N197 [verifying] The divergence exercise in the risk register — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
-      - P2-N219 [verifying] The view's own writes recorded in the held state
+      - P2-N219 [done] The view's own writes recorded in the held state
       - P2-N222 [verifying] The deploy roles' statements for the held state
       - P2-N226 [specified] The journal-only view actions in the held state
       - P2-N195 [specified] The answer from the held state, and the cutover — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
