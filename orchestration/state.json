@@ -26774,6 +26774,27 @@
       "summary": "Add the SQS, Lambda ESM and table statements the held state's resources need to both deploy-role documents, derived from the CFN handler permissions, and a check that catches an uncovered new resource type.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T830",
+      "node": "P2-N212",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtH9Hb7zfwWWTmh8PU",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T03:33:24Z",
+      "closed": null,
+      "base": "9ee583836c4451670c9f53e47bf9b8bb48e3a28b",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N211 against its seven criteria at the head of its pull request, after the rebase the previous verification (T787) asked for.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
