@@ -31,10 +31,10 @@ Dependencies are in the state file, not in sibling order.
     - P6-N021 [done] The fence in the process pages — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-on-a-node.md
   - P6-N006 [planned] [blocked: T840: Specification written in two documents and pushed as PR #213; the plan's service child re-cut into A1 and A2. The close is refused: PR #213's state check is red, and so is clean main's — the renderer pinned at eae58e6 disagrees with the live service's. That is D546 and R21. Bump the pin to unblock.] The acceptance check on a node — plan: plans/p6-n006-acceptance-check-on-a-node.md
   - P6-N007 [identified] The tool points on a node
-  - P6-N008 [broken-down] The merge rule on a node — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
+  - P6-N008 [verifying] The merge rule on a node — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
     - P6-N027 [done] The merge rule in the service and the view — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
     - P6-N028 [done] The merge rule in the process pages — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
-    - P6-N040 [verifying] A verify close that finds its pull requests already merged
+    - P6-N040 [done] A verify close that finds its pull requests already merged
   - P6-N009 [identified] The review rules
   - P6-N010 [done] Parked decisions, the budget and the run — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
     - P6-N014 [done] The parked decision, the budget and the run in the service — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
