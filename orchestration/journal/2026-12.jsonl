@@ -2441,3 +2441,4 @@
 {"event":"checks-resumed","ts":"2026-12-05T09:25:35Z","sha":"676a551defba9d60758c0119044d84835ed7c7c8","parentSha":"63f8a02deb22ee0d9c75395c8aaa3ead8ad6a85c","checks":["watch","run-done","triager"]}
 {"ts":"2026-12-05T09:25:54Z","event":"state-written","task":null,"node":"P2-N223","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"34e78164b63704d410b64116954f4e9d23ffb1f7","note":"decision_close D545: Ratify all three [no task; the owner's instruction: \"1 to 8 all as recommended\"]"}
 {"ts":"2026-12-05T09:26:06Z","event":"fired","node":"P2-N223","step":"specify","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"session_015Vm2MteGH1DwHg4UNvAECJ"}
+{"ts":"2026-12-05T09:26:06Z","event":"fired-session","node":"P2-N223","step":"specify","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2MrvZk6dF4Jx7LXS9AR","sessionUrl":"https://claude.ai/code/cse_015Vm2MrvZk6dF4Jx7LXS9AR"}
