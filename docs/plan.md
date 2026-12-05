@@ -41,6 +41,7 @@ Gated nodes:
 - Verification of The installed package checked against the pin (P2-N238) [specified] — T866
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
 - Verification of A retired address that says where to go (P2-N239) [majodali/project-orchestrator-service] [specified] — T867
+- Verification of A stack's last failure in plain words (P2-N240) [majodali/project-orchestrator-service] [specified] — T868
 
 ## In progress, children carry the work
 
@@ -1105,6 +1106,9 @@ Documents: [plan](plans/orchestration-service.md).
     A failed production or preview deploy says in its job summary which resource failed and why, and the view's failure report links it.
     [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
     Note: Slot C3 of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 4, 5 and 8 of docs/specs/p2-n223-aws-operations.md. Waits for nothing (RU-018): it reads the stack events the deploy roles already grant and adds no AWS power. owner-approves, added by this break down step and not by the specification, which gave the rule to C1a and C1b alone: criterion 4 changes .github/workflows/deploy.yml and preview.yml, and a pull request that touches a workflow file is merged by the owner, the service's App holding no workflows permission (D509, P6-N008). Without it the service would attempt the merge and GitHub would answer 403, the fault D509 was asked from. What it writes replaces the account number with <ACCOUNT_ID>: a job summary is public where ::add-mask:: does not reach (the specification's finding 2). The step cannot itself fail the run. No fence: the service repository has no root fence.
+    - check: **Verification of A stack's last failure in plain words** (P2-N240, specified) [majodali/project-orchestrator-service]
+      P2-N235 is verified against its outcome.
+      [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
   - **The new power's risk and vocabulary entries** (P2-N236, specified)
     This repository records the new standing power as a risk, the three ratified terms in the vocabulary, and the process page's two sentences.
     after P2-N233 · [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
