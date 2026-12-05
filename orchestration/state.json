@@ -5130,7 +5130,7 @@
       "kind": "work",
       "title": "The store's cost and what a read at a commit means",
       "outcome": "The resources created, their monthly cost at the plan's present size and the figure the owner approved are on record in the service's documents, which also say that a read at a commit reads the record.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -5143,7 +5143,7 @@
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": "Criterion 20 of docs/plans/p2-n025-service-state-store.md, the one record criterion the specification leaves inside C4.\n\nWhat a reviewer checks:\n1. The resources created are listed, each named as template.yaml declares it.\n2. Their monthly cost at the plan's present size is read and recorded — the plan measured the state file at 812,564 bytes and the journal at 882,582 — beside the figure the owner approved, D243. Recorded whichever way the number falls (RU-019).\n3. plan_read at a ref is documented as a read of the record, not a second truth: rule 5 of the plan, which D014 agrees with and which is not superseded.\n4. The record is in the service repository's own documents, which ride with the code they describe. This repository's five superseded records are P2-N138's, under criterion 19, and not this child's.\n\nAfter the store and the mirror, so the cost is measured against resources that exist and have run rather than estimated."
     },
     {
@@ -5151,7 +5151,7 @@
       "kind": "check",
       "title": "Verification of The store's cost and what a read at a commit means",
       "outcome": "P2-N191 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N191",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5162,7 +5162,7 @@
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": null
     },
     {
@@ -26419,7 +26419,7 @@
       "id": "T819",
       "node": "P2-N215",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtLNVznunDV8Kw1EKP",
@@ -26428,13 +26428,23 @@
         "out": null
       },
       "opened": "2026-12-05T02:32:27Z",
-      "closed": null,
+      "closed": "2026-12-05T02:37:26Z",
       "base": "cf27347efc0eb15193eb0740d0c4976d7a22b2a6",
-      "ref": null,
+      "ref": "7f6634199920f5a3a76ef5aca18890b35aa1d7ec",
       "pr": null,
-      "summary": "Verify P2-N191, the store's cost and what a read at a commit means, against its criteria and outcome.",
+      "summary": "Criterion 20 met. docs/runbook.md lists HeldStateTable, HeldStateMirrorQueue and HeldStateMirrorDeadLetterQueue as template.yaml declares them, notes PlanStateBucket predates C4, records ≈$0.64/month from 1,131 measured state-written events and state.json at 2,062,818 bytes beside D243, and documents plan_read at a ref as a read of the record. Checks green.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "cost",
+          "text": "The ≈$0.64/month is computed from 1,131 measured state-written events x AWS us-west-2 list prices; no billed Cost Explorer figure was reachable, which the record itself states."
+        },
+        {
+          "kind": "cost",
+          "text": "The stack-wide running cost above the new subsection in docs/runbook.md is still unmeasured, carried by the Backlog entry 'Record the stack's running cost'; criterion 20 covers only C4's resources."
+        }
+      ]
     },
     {
       "id": "T820",
