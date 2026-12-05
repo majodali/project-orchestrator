@@ -35,6 +35,7 @@ Gated nodes:
 - The merge rule in the process pages (P6-N028) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
+- The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [verifying]
 - The plan always checked by the version that wrote it (P2-N218) [planned]
 
 ## In flight
@@ -42,7 +43,6 @@ Gated nodes:
 - A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T775
 - The divergence the mirror reports (P2-N192) [majodali/project-orchestrator-service] [verifying] — T827
 - The deploy roles' statements for the held state (P2-N222) [majodali/project-orchestrator-service] [executing] — T829
-- Verification of The preview reservation and the tool that takes it (P2-N220) [majodali/project-orchestrator-service] [specified] — T831
 
 ## In progress, children carry the work
 
@@ -61,7 +61,6 @@ Gated nodes:
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
-- The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
 
@@ -86,6 +85,7 @@ Gated nodes:
 - Verification of The merge rule in the process pages (P6-N037) [specified] — T815: Criteria 1-8 met at head b6b91dc: five commands run by hand pass (check 0 violations, 282 tests, lint, format, sync_agents in sync), every page claim checked against the service at d353ebc. The close precondition fails: PR #205 is dirty, package.json and package-lock.json conflicting with main's newer pin eae58e6. Rework merges origin/main, keeping eae58e6.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The divergence the mirror reports (P2-N217) [majodali/project-orchestrator-service] [specified] — T822: Blocked. Criterion 4 (the report reaches the owner): the mirror writes {kind,version,commit,paths,at} into the marker's unexpected field, but the page's only renderer reads info.sha and throws, swallowed by the poll's catch, so no alert. Criterion 5: criterion 16's fixture exercise is fakes naming majodali/orchestrator-preview, with no commit on it. Criteria 1 to 3 met.
+- Verification of The preview reservation and the tool that takes it (P2-N220) [majodali/project-orchestrator-service] [specified] — T831: Criterion 2's test matrix is incomplete: a closed holder is tested for blocked only, not each close status, and no test spreads preview lines over the two months read. Criterion 8 was not exercised: PREVIEW_DEPLOYS carries no token secret or project path for majodali/project-orchestrator-service, so preview_read refuses. Criteria 1, 3-7 met.
 
 ## The plan
 
@@ -898,7 +898,7 @@ Documents: [plan](plans/orchestration-service.md).
       A verification takes the preview stack with preview_reserve, which dispatches its own pull request's build, re-dispatches and releases early, while a verify claim dispatches nothing and names whichever task holds the stack.
       [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
       Note: Criteria 1 to 8 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. The thin slice that runs end to end: the two journal lines and the derivation (F1, the holder is the earliest unreleased line, not the latest), preview_reserve with its five refusals, the verify claim's dispatch removed and its previewReservation key (F2), and criterion 8's end-to-end run against this pull request's own preview deployment. Starts by itself (D204): nothing new in repository, grant, credential or spending, and the owner's actions are none. D473 answered A, which moves the dispatch here and supersedes P2-N074's criterion 13. Recorded 2026-12-04 at the owner's instruction ("add the notes"). The execute step's work already exists: majodali/project-orchestrator-service#144, branch t717-p2-n194-preview-reserve, head 1390613, every check green when its session stopped. T717's session finished it on 2026-12-04 and could not close the task, because its connection still pointed at the retired bare /mcp path; the service then closes T717 as stale. The session that next takes this step takes over that pull request: check out the branch, bring it up to main, confirm the criteria against it, and close the task with #144 as its pull request. It opens no second pull request and rewrites nothing that already meets a criterion. That session's parked question is carried here: #144 folds in three small fixes outside the node (a fixture missing mergeCommitSha in panelLeadsCheck.ts, and two test files still posting to the bare /mcp); say at close whether main already has them.
-      - check: **Verification of The preview reservation and the tool that takes it** (P2-N220, specified) [majodali/project-orchestrator-service]
+      - check: **Verification of The preview reservation and the tool that takes it** (P2-N220, specified, blocked: T831: Criterion 2's test matrix is incomplete: a closed holder is tested for blocked only, not each close status, and no test spreads preview lines over the two months read. Criterion 8 was not exercised: PREVIEW_DEPLOYS carries no token secret or project path for majodali/project-orchestrator-service, so preview_read refuses. Criteria 1, 3-7 met.) [majodali/project-orchestrator-service]
         P2-N194 is verified against its outcome.
         [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
     - **The fixture restored by every preview deploy** (P2-N196, done 2026-12-04) [majodali/project-orchestrator-service]

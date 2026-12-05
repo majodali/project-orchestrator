@@ -6818,7 +6818,10 @@
       "parent": "P2-N194",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T831: Criterion 2's test matrix is incomplete: a closed holder is tested for blocked only, not each close status, and no test spreads preview lines over the two months read. Criterion 8 was not exercised: PREVIEW_DEPLOYS carries no token secret or project path for majodali/project-orchestrator-service, so preview_read refuses. Criteria 1, 3-7 met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -26835,7 +26838,7 @@
       "id": "T831",
       "node": "P2-N220",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrRT399Js1ft8ve4P2",
@@ -26844,13 +26847,43 @@
         "out": null
       },
       "opened": "2026-12-05T03:33:41Z",
-      "closed": null,
+      "closed": "2026-12-05T03:41:01Z",
       "base": "ef5d1f2dfdcd403e4a0b7b60c2e0c5f6f72c2206",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N194, the preview reservation and the tool that takes it, against every criterion in its specification, at its pull request's head.",
+      "ref": "5a0bb79c6523dadfbb31562278088f5f964f0cb3",
+      "pr": "majodali/project-orchestrator-service#144",
+      "summary": "Criterion 2's test matrix is incomplete: a closed holder is tested for blocked only, not each close status, and no test spreads preview lines over the two months read. Criterion 8 was not exercised: PREVIEW_DEPLOYS carries no token secret or project path for majodali/project-orchestrator-service, so preview_read refuses. Criteria 1, 3-7 met.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 2: the closed-holder stack is tested for one close status only (blocked, test/previewReserve.test.ts:348); the ledger test passes a task absent from openTasks, so it reads no status at all."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 2: no test spreads preview-reserved lines over the two months readJournalAt reads. NOW is 2026-10-30, and the F1 test seeds orchestration/journal/2026-10.jsonl, the current month."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 8 not exercised: preview_read refused with 'majodali/project-orchestrator-service: no reading configured (PREVIEW_DEPLOYS has no token secret and project path for it)'."
+        },
+        {
+          "kind": "defect",
+          "text": "preview_reserve's three skip entries (unparseable ref, other repository, not open) no longer carry dispatched: false, which section 2 lists among a reserve entry's fields."
+        },
+        {
+          "kind": "defect",
+          "text": "A check node whose parent carries no pull request is refused as 'has no preview in PREVIEW_DEPLOYS' (resolvePreviewTarget's 'none' collapse) - a reason that is not the cause (RU-013)."
+        },
+        {
+          "kind": "test-gap",
+          "text": "previewDispatch.test.ts's failed-dispatch test (dispatched: false with manualDispatch) was deleted with the claim's dispatch and not re-added for preview_reserve, so that path has no test."
+        },
+        {
+          "kind": "process",
+          "text": "The branch t717-p2-n194-preview-reserve is named for stale task T717, not T824, which closed the work. The node's note directed that takeover, so this is not a failure."
+        }
+      ]
     }
   ],
   "decisions": [
