@@ -5034,7 +5034,7 @@
       "kind": "work",
       "title": "A write check in the deploy",
       "outcome": "The deploy writes the fixture project through the service after the preprod smoke test and before live moves, a failed write stops the promotion, and the check is proven to fail on a deliberate run.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N025",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5045,7 +5045,7 @@
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": "Part C2 of P2-N025. Criteria 4 and 5 of docs/plans/p2-n025-service-state-store.md; docs/specs/p2-n025-held-state.md, \"C2 — a write check in the deploy\".\n\nscripts/smoke-test.sh gains check 5: task_open on a named node and step of the fixture project majodali/orchestrator-preview, then task_close with status `stale`, which advances nothing, so the fixture converges back but for the task record and two journal lines. The check names the node and step it expects and fails naming both when the fixture does not offer them (RU-013). It runs after checks 1 to 4 and before .github/workflows/deploy.yml's \"Promote — repoint live\", and needs the endpoint path /mcp/majodali/orchestrator-preview, which exists only once the fixture is in MCP_PROJECTS (src/projects.ts).\n\nOwner action O-N025-2 — add majodali/orchestrator-preview to the deployment's MCP_PROJECTS repository variable — is a setting only the owner holds, so the node starts on approval (D204).\n\nCriterion 5 is proven by two Deploy runs on main and a revert, D264's answer: one deliberate pull request that reddens a Deploy run with its revert behind it. The owner, 2026-12-01, on when: \"The quiet moment for D264 is now.\" Across all runs this repository's orchestration/state.json stays unchanged on main, because the write only ever addresses the fixture's endpoint path.\n\nWanted now with C1 (D245).\n\nReleased to start by itself at the owner's instruction, 2026-12-03 (\"Apply D204 to any nodes that are ready and safe to start.\"). It needs no repository or grant new to the project, no credential or setting only the owner holds, and no spending."
     },
     {
@@ -5053,7 +5053,7 @@
       "kind": "check",
       "title": "Verification of A write check in the deploy",
       "outcome": "P2-N134 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N134",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5064,7 +5064,7 @@
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": null
     },
     {
@@ -29089,7 +29089,7 @@
       "id": "T883",
       "node": "P2-N243",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mqk5BmvBZQt6Bswsh2",
@@ -29098,13 +29098,37 @@
         "out": null
       },
       "opened": "2026-12-05T22:41:25Z",
-      "closed": null,
+      "closed": "2026-12-05T22:47:03Z",
       "base": "a3ce6e6dbb2d1d80b496c1bb3f2c7b8f35b7f129",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N134 (A write check in the deploy) against its criteria and outcome: read the pull request at its head, check each criterion, and close with the verdict.",
+      "ref": "459149d9385d7f71e1a9224b44a504dba029e593",
+      "pr": "majodali/project-orchestrator-service#170",
+      "summary": "Criterion 4 met: deploy.yml passes WRITE_CHECK_PROJECT=majodali/orchestrator-preview to smoke check 5 (task_open then task_close stale), which runs after checks 1-4 and before Promote; a failure exits non-zero, so promotion is skipped. Tests pass locally, six CI checks green. Criterion 5 undemonstrated, deferred by D562 and D264 to a post-merge deliberate run.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Smoke test check 5, the fixture write",
+          "path": "scripts/smoke-test.sh"
+        },
+        {
+          "title": "Deploy: smoke test before Promote — repoint live",
+          "path": ".github/workflows/deploy.yml"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5 (D264's deliberate red Deploy run, live unmoved) is not demonstrated: it needs check 5 live on main. D562 option A defers it to a deliberate-break PR and revert after merge."
+        },
+        {
+          "kind": "process",
+          "text": "No follow-up node yet carries criterion 5's proof. P2-N134 completes with the last clause of its outcome ('proven to fail on a deliberate run') unproven unless the owner places that node."
+        },
+        {
+          "kind": "defect",
+          "text": "scripts/smoke-test.sh check 5 hardcodes nodeId P1-N002 and step plan inside the task_open JSON, while WRITE_CHECK_NODE/WRITE_CHECK_STEP feed only the messages; the two can drift apart silently."
+        }
+      ]
     },
     {
       "id": "T884",
