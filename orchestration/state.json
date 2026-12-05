@@ -5034,7 +5034,7 @@
       "kind": "work",
       "title": "A write check in the deploy",
       "outcome": "The deploy writes the fixture project through the service after the preprod smoke test and before live moves, a failed write stops the promotion, and the check is proven to fail on a deliberate run.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N025",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5047,6 +5047,25 @@
       },
       "done": null,
       "note": "Part C2 of P2-N025. Criteria 4 and 5 of docs/plans/p2-n025-service-state-store.md; docs/specs/p2-n025-held-state.md, \"C2 — a write check in the deploy\".\n\nscripts/smoke-test.sh gains check 5: task_open on a named node and step of the fixture project majodali/orchestrator-preview, then task_close with status `stale`, which advances nothing, so the fixture converges back but for the task record and two journal lines. The check names the node and step it expects and fails naming both when the fixture does not offer them (RU-013). It runs after checks 1 to 4 and before .github/workflows/deploy.yml's \"Promote — repoint live\", and needs the endpoint path /mcp/majodali/orchestrator-preview, which exists only once the fixture is in MCP_PROJECTS (src/projects.ts).\n\nOwner action O-N025-2 — add majodali/orchestrator-preview to the deployment's MCP_PROJECTS repository variable — is a setting only the owner holds, so the node starts on approval (D204).\n\nCriterion 5 is proven by two Deploy runs on main and a revert, D264's answer: one deliberate pull request that reddens a Deploy run with its revert behind it. The owner, 2026-12-01, on when: \"The quiet moment for D264 is now.\" Across all runs this repository's orchestration/state.json stays unchanged on main, because the write only ever addresses the fixture's endpoint path.\n\nWanted now with C1 (D245).\n\nReleased to start by itself at the owner's instruction, 2026-12-03 (\"Apply D204 to any nodes that are ready and safe to start.\"). It needs no repository or grant new to the project, no credential or setting only the owner holds, and no spending."
+    },
+    {
+      "id": "P2-N243",
+      "kind": "check",
+      "title": "Verification of A write check in the deploy",
+      "outcome": "P2-N134 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N134",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n025-service-state-store.md",
+        "spec": "docs/specs/p2-n025-held-state.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N135",
@@ -28981,7 +29000,7 @@
       "id": "T881",
       "node": "P2-N134",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsShy1NF3U4iz6DWTg",
@@ -28990,11 +29009,11 @@
         "out": null
       },
       "opened": "2026-12-05T22:36:44Z",
-      "closed": null,
+      "closed": "2026-12-05T22:37:47Z",
       "base": "05377e66d1b3b5d6c6b2ab3bfb2cb35d13456b73",
-      "ref": null,
-      "pr": null,
-      "summary": "Continue P2-N134 now that D562 resolves the sequencing ask: proceed to close with PR #170, deferring criterion 5's deliberate-break-and-revert demonstration to a follow-up once this is live on main.",
+      "ref": "459149d9385d7f71e1a9224b44a504dba029e593",
+      "pr": "majodali/project-orchestrator-service#170",
+      "summary": "D562 resolved the sequencing ask (option A): no new code needed. PR #170 still implements smoke-test check 5 (criterion 4), CI green, mergeable. Criterion 5 (D264's deliberate failure, mirroring P2-N016's G5) needs check 5 live on main first, so it is proven by a separate deliberate-break pull request and revert once this merges, recorded then as a follow-up.",
       "notes": null,
       "taken": "service"
     },

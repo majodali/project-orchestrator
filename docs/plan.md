@@ -34,7 +34,6 @@ Gated nodes:
 ## In flight
 
 - Verification of What a run measures (P6-N039) [majodali/project-orchestrator-service] [specified] — T882
-- A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T881
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
 - Verification of The deploy roles' policies in source control (P2-N242) [majodali/project-orchestrator-service] [specified] — T878
 - Rerunning a failed run from the view (P2-N234) [majodali/project-orchestrator-service] [verifying] — T880
@@ -53,6 +52,7 @@ Gated nodes:
 - Orchestration service (P2-N001) [broken-down]
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
+- A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [verifying]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
 - The preview reservation and the tool that takes it (P2-N194) [majodali/project-orchestrator-service] [verifying]
@@ -703,7 +703,7 @@ Documents: [plan](plans/orchestration-service.md).
     The journal rotates into one file per calendar month, so a write reads and commits only the current month's file and the fire ledger still finds an earlier period's line, with the existing journal frozen as the record.
     [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
     Note: Part C1 of P2-N025. Criteria 1, 2 and 3 of docs/plans/p2-n025-service-state-store.md; the shape, the code and the methods in docs/specs/p2-n025-held-state.md, "C1 — a bounded journal". The journal rotates by calendar month into orchestration/journal/YYYY-MM.jsonl, and a write appends to the current month's file only. orchestration/journal.jsonl (882,582 bytes, 1,916 lines from 2026-08-25) is frozen in place as the record up to the cutover commit and never written again, because commitFiles has no delete and criterion 2 is met by a file still there. JOURNAL_PATH (src/model/store.ts) becomes a function of the write's date and WRITABLE_PATHS a predicate widened to the journal's directory only. Both append paths change, `write` and `appendJournalLine`. src/fire/run.ts's store.readJournalAt reads the current and previous month's files concatenated, which bounds its read at two periods (criterion 3). Needs no new resource and nothing else here: wanted now with C2 (D245). Criterion 1 is a measurement, met by its recorded number whichever way it falls (RU-019); today a write reads 1,695,146 bytes and commits 2,057,248.
-  - **A write check in the deploy** (P2-N134, executing) [majodali/project-orchestrator-service]
+  - **A write check in the deploy** (P2-N134, verifying) [majodali/project-orchestrator-service]
     The deploy writes the fixture project through the service after the preprod smoke test and before live moves, a failed write stops the promotion, and the check is proven to fail on a deliberate run.
     [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
     Note: Part C2 of P2-N025. Criteria 4 and 5 of docs/plans/p2-n025-service-state-store.md; docs/specs/p2-n025-held-state.md, "C2 — a write check in the deploy". scripts/smoke-test.sh gains check 5: task_open on a named node and step of the fixture project majodali/orchestrator-preview, then task_close with status `stale`, which advances nothing, so the fixture converges back but for the task record and two journal lines. The check names the node and step it expects and fails naming both when the fixture does not offer them (RU-013). It runs after checks 1 to 4 and before .github/workflows/deploy.yml's "Promote — repoint live", and needs the endpoint path /mcp/majodali/orchestrator-preview, which exists only once the fixture is in MCP_PROJECTS (src/projects.ts). Owner action O-N025-2 — add majodali/orchestrator-preview to the deployment's MCP_PROJECTS repository variable — is a setting only the owner holds, so the node starts on approval (D204). Criterion 5 is proven by two Deploy runs on main and a revert, D264's answer: one deliberate pull request that reddens a Deploy run with its revert behind it. The owner, 2026-12-01, on when: "The quiet moment for D264 is now." Across all runs this repository's orchestration/state.json stays unchanged on main, because the write only ever addresses the fixture's endpoint path. Wanted now with C1 (D245). Released to start by itself at the owner's instruction, 2026-12-03 ("Apply D204 to any nodes that are ready and safe to start."). It needs no repository or grant new to the project, no credential or setting only the owner holds, and no spending.

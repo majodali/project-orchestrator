@@ -169,7 +169,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N184 [specified] The pilot's first real tasks and the adoption record — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
   - P2-N025 [broken-down] The service's state store, a bounded journal and a deploy write test — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N133 [done] The journal bounded by calendar month — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
-    - P2-N134 [executing] A write check in the deploy — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
+    - P2-N134 [verifying] A write check in the deploy — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N135 [done] The version marker the browser polls — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N136 [done] The signed webhook route for pushes — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N137 [broken-down] The held state and its mirror — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
