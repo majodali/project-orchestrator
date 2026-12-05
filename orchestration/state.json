@@ -28624,6 +28624,27 @@
       "summary": "D538 answered; merged main (#161) into t717-p2-n194-preview-reserve, no conflicts. Build, 1461 tests, lint, format, bundle:lambda, and CI all green on 8728d9a. Confirmed criteria 1-7 met (T832's criterion-2 fix holds); main keeps the three folded-in fixes. Criterion 8 awaits the reviewer's live verify.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T871",
+      "node": "P2-N134",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuKpY4gzdSaoQiJLBg",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T22:05:56Z",
+      "closed": null,
+      "base": "e985cf2ff6f1316d842fabe5e0b2fe09279901ed",
+      "ref": null,
+      "pr": null,
+      "summary": "Add check 5 to scripts/smoke-test.sh: task_open/task_close (stale) against the fixture project's P1-N002, wired before deploy.yml's promote step (criterion 4); flag criterion 5's post-merge proof.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

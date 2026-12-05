@@ -34,12 +34,12 @@ Gated nodes:
 - What a run measures (P6-N011) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [specified]
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [specified]
-- A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing]
 - The installed package checked against the pin (P2-N228) [verifying]
 - Rerunning a failed run from the view (P2-N234) [majodali/project-orchestrator-service] [executing]
 
 ## In flight
 
+- A write check in the deploy (P2-N134) [majodali/project-orchestrator-service] [executing] — T871
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
 - The deploy roles' policies in source control (P2-N232) [majodali/project-orchestrator-service] [executing] — T869
 
