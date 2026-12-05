@@ -34774,12 +34774,12 @@
         "Every process fault raised at close gets a node, as now"
       ],
       "default": "A process fault a session raises at close is recorded in docs/open-risks.md and gets no node, unless it has stopped a task or failed main. When two recorded faults share a cause, one node removes the cause",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Opened by the attached assistant to record a rule the owner ratified in the assistant session on 2026-12-05.",
-      "answeredBy": null,
-      "ownerWords": null,
-      "standing": false,
+      "chosen": "A process fault a session raises at close is recorded in docs/open-risks.md and gets no node, unless it has stopped a task or failed main. When two recorded faults share a cause, one node removes the cause",
+      "decided": "2026-12-05",
+      "rationale": "The owner's words: \"1 to 5 all as recommended; rule and term ratified\". The rule is the assistant's ask 2, verbatim. The term it uses, ratified with it. Process fault: a defect in how sessions, the service or the checks work together, as distinct from a defect in a node's deliverable. First applied to D516 (no node) and D515 (one node for a shared cause, since pin drift failed main on 2026-12-04).",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 5 all as recommended; rule and term ratified",
+      "standing": true,
       "source": null,
       "replaces": null,
       "replacedBy": null
