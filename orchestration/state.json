@@ -35471,9 +35471,11 @@
         "Strike criterion 2 as covered by child A's criterion 1 and its tests, and close P6-N011 on criteria 1, 3 and 4"
       ],
       "default": "Set a budget on a node of this project, so a run starts at the next fire; P6-N039's verify is offered again and reads that run's figures",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T813 at close.",
+      "chosen": "Amend criterion 2 to be read against a run of the service's fixture project, leaving this project's dispatch untouched",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer. The owner took the assistant's recommendation over the default: setting a budget on a node here would start a real run and change how this project's work is dispatched. Recorded the same day in P6-N011's note.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 to 8 all as recommended",
       "standing": false,
       "source": null
     },
