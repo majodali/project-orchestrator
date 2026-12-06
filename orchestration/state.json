@@ -734,10 +734,7 @@
       "parent": "P6-N008",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T895: Criterion 5 not met: docs/process/merging.md's \"What a pass does under owner-approves\" still states the deferral unconditionally on main, contradicting the criterion-8 tests; its only fix, PR #219, conflicts with main in that file (commit 60e243fc, D550) and cannot merge. PR #223 is correct. Criteria 1, 2, 3, 4, 6, 7 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -29628,7 +29625,7 @@
       "id": "T897",
       "node": "P6-N008",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuukUXktxR3wxSycSC",
@@ -29637,11 +29634,11 @@
         "out": null
       },
       "opened": "2026-12-06T00:30:26Z",
-      "closed": null,
+      "closed": "2026-12-06T00:34:33Z",
       "base": "1f67a9994ddb0447d9d34d18241070b88d161ca9",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix docs/process/merging.md's \"What a pass does under owner-approves\" section on main, reapplying PR #219's correct conditional text (blocked by a conflict), since main still states the deferral unconditionally.",
+      "ref": "b1b65579a043e4fd0ffc5761d18ad746cf017a80",
+      "pr": "majodali/project-orchestrator#226",
+      "summary": "Fixed merging.md's \"What a pass does under owner-approves\" on main: it now reads whether pull requests are already merged before deferring, matching \"three paths\" and criterion 8. Reapplied PR #219's correct, verified text (that PR can't merge — its branch predates merging.md landing on main). Criterion 5 met; PRs #223 and #226 together cover all three pages.",
       "notes": null,
       "taken": "service"
     },
