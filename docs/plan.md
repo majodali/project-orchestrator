@@ -26,6 +26,7 @@ Gated nodes:
 
 - The acceptance check in the process pages (P6-N045) [executing]
 - A run waiting for the owner's approval shown in the view (P5-N096) [majodali/project-orchestrator-service] [identified]
+- A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [identified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [specified]
@@ -439,6 +440,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 - **A run waiting for the owner's approval shown in the view** (P5-N096, identified) [majodali/project-orchestrator-service]
   When a workflow run waits on an environment's required reviewer, the view shows the node as needing the owner and links the page on GitHub where the owner approves it.
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "We should probably add a state to the view to say an approval is pending, and a link to the PR review." The case: Ops apply's Apply job is bound to the operations environment (P2-N223, O11). GitHub holds the run as waiting until the owner approves it on the run's page, under Review deployments; it is not a pull request review. Nothing in the view says so today. The plan step settles how the service learns a run is waiting (the App's permissions today, or a webhook, P2-N136), and whether the wait counts under needs you. A permission new to the App is an ask of the owner (D204).
+- **A name and a purpose for each plan line** (P5-N099, identified) [majodali/project-orchestrator-service]
+  Each plan line, P1 to P6, carries a name and a one-sentence purpose in the state file, shown above its roots in the view and in docs/plan.md.
+  Note: Added at the owner's instruction, 2026-12-06 (D583, raised by the planner of P5-N093 in T924 and answered with the default). The planner's finding: the plan's top level is 105 root nodes in one flat list (9 in P1, 13 in P6, 19 in P5, 4 in P3, 21 in P4, 39 in P2), and a plan line has no title or purpose sentence in the state file, in docs/plan.md or in the view. No node title can fix that. The plan step settles the field in the state file and who writes the six names and purposes; the words themselves are the owner's to approve.
 
 ### Project comprehension and continuous implementation (P3-N001)
 
