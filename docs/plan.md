@@ -40,7 +40,7 @@ Gated nodes:
 
 ## In flight
 
-- Verification of Search in the view that finds decisions and verifications (P5-N097) [majodali/project-orchestrator-service] [specified] — T928
+None.
 
 ## In progress, children carry the work
 
@@ -48,7 +48,6 @@ Gated nodes:
 - The acceptance check on a node (P6-N006) [broken-down]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
-- Search in the view that finds decisions and verifications (P5-N088) [majodali/project-orchestrator-service] [verifying]
 - GitHub in a new tab and each task linked to its session (P5-N089) [majodali/project-orchestrator-service] [verifying]
 - The counts at the top of the view opening a list of their nodes (P5-N090) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
@@ -415,11 +414,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 - **An operation's answer shown on the page** (P5-N087, done 2026-12-06) [majodali/project-orchestrator-service]
   Pressing an operation's button in the view, such as Rerun run, shows its answer on the page beside the button, never a bare JSON document, with or without the page's script.
   Note: Added at the owner's instruction, 2026-12-06. On 2026-12-06 the owner pressed Rerun run 47585969278 on the plan page's section Failed post-merge checks, on a phone, and the page was replaced by the bare answer {"operation":{"started":true,"message":"Restarting run 47585969278."}}. The rerun itself started (journal line operation-started, 06:08:22Z). Criteria: 1. The cause is found and named in the pull request: why the page's script did not take the submit of that button in that section. 2. A press of the button in each place it is rendered (the section Failed post-merge checks, the decision in the node panel, the node page) shows the answer's message beside the button and leaves the page in place. 3. With the script absent, the same press answers a page a person can read, with a way back, not JSON. 4. A browser check covers criterion 2 for the section Failed post-merge checks. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
-- **Search in the view that finds decisions and verifications** (P5-N088, verifying) [majodali/project-orchestrator-service]
+- **Search in the view that finds decisions and verifications** (P5-N088, done 2026-12-06) [majodali/project-orchestrator-service]
   The view's search finds a decision by its id or its text and a verification by its id, and each result opens the node that carries it in the node panel.
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "The search bar should support searching for decisions by id and text." Also from the owner, the same day: "After using the search bar and then reading through every P2 node I can't find P2-N247 in the view." P2-N247 is a check node, the verification of P2-N195; the tree lists no check node, so the search could not reach it. Criteria: 1. Typing a decision's id, such as D577, finds it, open or closed, and choosing the result opens the node that carries it in the node panel with the decision in sight. 2. Typing words from a decision's question or summary finds it the same way. 3. Typing a check node's id finds it and opens its parent in the node panel with the verification in sight; a decision on a check node is reached the same way. 4. Searching nodes by title and id works as before. 5. A browser check covers criteria 1 and 3. 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
-  - check: **Verification of Search in the view that finds decisions and verifications** (P5-N097, specified) [majodali/project-orchestrator-service]
-    P5-N088 is verified against its outcome.
 - **GitHub in a new tab and each task linked to its session** (P5-N089, verifying) [majodali/project-orchestrator-service]
   Every GitHub link in a node's details opens in a new tab, and every task shown links to the session that is running it or ran it.
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Github links in node details should open in new tabs" And: "Tasks should include links to the scheduled task session that is or was running the task." Criteria: 1. Every link to github.com in the node panel and the node page opens in a new tab, with rel noopener. 2. Every task shown, open or closed, carries a link to its session when the state holds one; a session a scheduled task fired is linked the same way as one a person started. 3. The pull request says which tasks today show no link and why (P5-N024 shipped the session on the task), and how many tasks in the live state hold no session. 4. A browser check covers criteria 1 and 2. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).

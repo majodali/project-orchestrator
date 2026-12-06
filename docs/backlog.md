@@ -86,6 +86,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The role pages on a decision's summary and a task's showcase** (P5-N058) — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A node that needs your approval shown as needing you while it waits** (P5-N085) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
 - [x] **An operation's answer shown on the page** (P5-N087) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: `orchestration/state.json`.
+- [x] **Search in the view that finds decisions and verifications** (P5-N088) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: `orchestration/state.json`.
 - [x] **First risk class end to end** (P3-N010) — When: 2026-10-30. Status: done. Pointer: [plan](archive/plans/p3-n010-one-class-end-to-end.md), [spec](specs/p3-n003-common-risk-catalogue.md).
 - [x] **Catalogue sweep and omission list** (P3-N011) — When: 2026-10-31. Status: done. Pointer: [plan](archive/plans/p3-n011-sweep-and-omission-list.md), [spec](specs/p3-n003-common-risk-catalogue.md).
 - [x] **Sequence mode** (P3-N005) — When: 2026-12-01. Status: done. Pointer: [plan](plans/p3-n005-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md).
@@ -262,7 +263,6 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The view and the owner's experience** (P5-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **Analysis of the view's layout, comprehensibility and workflows** (P5-N003) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p5-n003-view-faults.md), [spec](specs/p5-n003-view-target-form.md).
 - [ ] **The view's reads served without a read of GitHub** (P5-N022) [majodali/project-orchestrator-service] — When: after P2-N025. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
-- [ ] **Search in the view that finds decisions and verifications** (P5-N088) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **GitHub in a new tab and each task linked to its session** (P5-N089) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **The counts at the top of the view opening a list of their nodes** (P5-N090) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **A node's criteria shown as a table** (P5-N091) [majodali/project-orchestrator-service] — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p5-n091-criteria-table.md), [spec](specs/p5-n091-criteria-table.md).
