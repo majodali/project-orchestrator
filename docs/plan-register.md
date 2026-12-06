@@ -94,7 +94,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N058 [done] The role pages on a decision's summary and a task's showcase
   - P5-N085 [done] A node that needs your approval shown as needing you while it waits
   - P5-N087 [specified] An operation's answer shown on the page
-  - P5-N088 [specified] Search in the view that finds decisions and verifications
+  - P5-N088 [executing] Search in the view that finds decisions and verifications
   - P5-N089 [specified] GitHub in a new tab and each task linked to its session
 - P3-N001 [broken-down] Project comprehension and continuous implementation — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
   - P3-N003 [broken-down] Common risk catalogue — plan: plans/p3-n003-common-risk-catalogue.md · spec: specs/p3-n003-common-risk-catalogue.md
