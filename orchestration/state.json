@@ -4928,7 +4928,7 @@
       "kind": "work",
       "title": "A check that guards methodology-tools' service-owned files",
       "outcome": "A pull request in methodology-tools that hand-edits a file the service owns fails a check there.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N006",
       "repository": "majodali/methodology-tools",
       "after": [
@@ -4944,6 +4944,25 @@
       },
       "done": null,
       "note": "Child C4 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, \"C4 — A check that guards methodology-tools' service-owned files\"). Its criteria are that section's five, carrying the plan's criterion 11. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own.\n\nWrites majodali/methodology-tools under D463, adding that repository's first .github/workflows file. The specification's O1 is due before it works, as for C3 (P2-N181) and C2 (P2-N182).\n\nWaits for C1 (P2-N180) because criterion 2 runs the guard from the vendored copies that generator ships, not a second source, and for C3 (P2-N181) because criterion 4's plan-state check reads the pin C3 moves. Both are real dependencies (RU-018); it is independent of C2 (P2-N182) and joins the slice late only because it ships vendored files too.\n\nCriterion 1 fixes the workflow's shape — pull_request, permissions contents: read, checkout at fetch-depth 2, and the difference to the merge commit's first parent — and says why. Criterion 3 shows the check failing on a deliberate edit to orchestration/state.json and passing when restored. Criterion 5 leaves whether the check is a required check to the owner's setting, and the pull request body says so rather than claiming it."
+    },
+    {
+      "id": "P2-N245",
+      "kind": "check",
+      "title": "Verification of A check that guards methodology-tools' service-owned files",
+      "outcome": "P2-N183 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N183",
+      "repository": "majodali/methodology-tools",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n006-pilot-adoption.md",
+        "spec": "docs/specs/p2-n006-pilot-adoption.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N184",
@@ -29413,7 +29432,7 @@
       "id": "T892",
       "node": "P2-N183",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MraAAeEPhWpy3iUHqZ",
@@ -29422,11 +29441,11 @@
         "out": null
       },
       "opened": "2026-12-06T00:12:06Z",
-      "closed": null,
+      "closed": "2026-12-06T00:21:56Z",
       "base": "1feb996d9665c9e7e0547caaaad00bb4e3042c82",
-      "ref": null,
-      "pr": null,
-      "summary": "Add a check in methodology-tools that guards its service-owned files, modelled on this repo's check.",
+      "ref": "7976c7db05a09354d8b60a9df762f8ba71fd36fb",
+      "pr": "majodali/methodology-tools#29",
+      "summary": "Added methodology-tools' first workflow, checks.yml: pull_request, contents: read, fetch-depth 2, vendored service-owned-files guard over the diff to HEAD^1, plus plan-state check. Guard files are generator output. Failed on a deliberate state.json edit, passed on revert. Workflow change: owner merges by hand (D509); required-check setting is the owner's.",
       "notes": null,
       "taken": "delegated"
     },
@@ -38398,6 +38417,30 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T890 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D568",
+      "node": "P2-N183",
+      "question": "Merge majodali/methodology-tools#29 by hand: it changes .github/workflows/checks.yml, which the service's App may not merge (D509).",
+      "options": [],
+      "default": "Owner merges it by hand.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T892 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D569",
+      "node": "P2-N183",
+      "question": "Make the check 'Service-owned files, state check' a required check on methodology-tools' main?",
+      "options": [],
+      "default": "Yes, once #29 has merged and the check has run on main's next pull request.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T892 at close.",
       "standing": false,
       "source": null
     }
