@@ -40041,6 +40041,17 @@
         "package-lock.json"
       ],
       "note": "Derived from orchestrator-repo, narrowed to the process pages, the role pages and the manifest the service pin lives in. For P6-N006's child B (its specification, The fences)."
+    },
+    "p6-n006-pages-and-copies": {
+      "derivesFrom": "orchestrator-repo",
+      "select": [
+        "docs/",
+        ".claude/",
+        "plugin/agents/",
+        "package.json",
+        "package-lock.json"
+      ],
+      "note": "Derived from orchestrator-repo: p6-n006-pages plus plugin/agents/, the generated copies of the role pages, so a node that edits .claude/agents/ can sync them in the same pull request (D580)."
     }
   },
   "highWater": {
