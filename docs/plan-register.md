@@ -30,7 +30,7 @@ Dependencies are in the state file, not in sibling order.
     - P6-N020 [done] A node's fence and the execute close's refusals — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-in-the-service.md
     - P6-N021 [done] The fence in the process pages — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-on-a-node.md
   - P6-N006 [broken-down] The acceptance check on a node — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-on-a-node.md
-    - P6-N043 [specified] A node's acceptance check and the disjointness rule — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-in-the-service.md
+    - P6-N043 [executing] A node's acceptance check and the disjointness rule — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-in-the-service.md
     - P6-N044 [specified] The acceptance check's refusals at the two closes — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-in-the-service.md
     - P6-N045 [specified] The acceptance check in the process pages — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-on-a-node.md
   - P6-N007 [identified] The tool points on a node
