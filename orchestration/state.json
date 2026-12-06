@@ -7166,7 +7166,10 @@
       "parent": "P2-N121",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: parked decision(s) D575 open on P2-N121"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -29950,7 +29953,7 @@
       "id": "T903",
       "node": "P2-N248",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrRXGEJfjCTco22STE",
@@ -29959,13 +29962,35 @@
         "out": null
       },
       "opened": "2026-12-06T00:48:15Z",
-      "closed": null,
+      "closed": "2026-12-06T00:54:02Z",
       "base": "526ad75a1b6d3e0c201263555697eae4b0789b41",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N121 (a preview a verification can rely on for its own pull request) against its criteria in docs/plans/p2-n121-preview-reservation.md and its specification.",
+      "summary": "P2-N121 verified against its outcome. preview_reserve, its reservation and the dispatch-free verify claim are merged, tested and live: production serves 16abee5 and refused my reserve in its own specified wording, nothing written. Pages, vocabulary rows, R22 and the pin c6c946a are in place. Criterion 8's live end-to-end was never recorded; parked ask.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "D561 placed criterion 8's live end-to-end at P2-N198's verification; T898 closed on criteria 14-17 only. The record was never made and P2-N121 is the last node that could carry it."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 8 is unexercisable from this verification: preview_reserve refused 'majodali/project-orchestrator has no preview in PREVIEW_DEPLOYS'. Only the service repository is previewed."
+        },
+        {
+          "kind": "defect",
+          "text": "Still in main at 16abee5: previewRunEntries' three skip entries (bad ref, other repo, not open) carry no dispatched: false, which spec section 2 lists as a field. Fourth record (T831, T872, T885)."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 13's deferred post-merge record (D503) found nowhere. The service repository's workflow-run history is unreadable from this session: gh api answered 403, GitHub access not enabled."
+        },
+        {
+          "kind": "process",
+          "text": "task_open of P2-N248 answered HTTP 500 twice though the first call committed T903; the keyed resend did not replay it. plan_read showed the task open. Third record after T872 and T898 (D529)."
+        }
+      ]
     },
     {
       "id": "T904",
@@ -38972,6 +38997,23 @@
       "rationale": "Asked by T900 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D575",
+      "node": "P2-N121",
+      "question": "D561 placed criterion 8's live end-to-end record (one task reserves, a second verify claim names it as holder, the first releases, the second reserves) at P2-N198's verification, but T898 closed on criteria 14 to 17 only, so the record was never made. It cannot be made from P2-N121's own verification: P2-N121 resolves to majodali/project-orchestrator, which has no preview, confirmed by preview_reserve's live refusal. Where does that record now go?",
+      "options": [
+        "A: a node of its own in majodali/project-orchestrator-service, carrying criterion 8's end-to-end as its whole criteria list, so the record reaches a session that reads it",
+        "B: record it at the next verification of any node whose pull requests are in majodali/project-orchestrator-service, by a line added to the reviewer's page",
+        "C: accept the mechanism as proven by its tests and its live deployment, and strike criterion 8's live record"
+      ],
+      "default": "A: a node of its own in majodali/project-orchestrator-service. D561's carry already lapsed once because it reached no record a session would read (T885's finding); a node is the only form that a session cannot miss. Unanswered, this parked decision leaves P2-N121 gated and nothing else waiting.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T903 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
