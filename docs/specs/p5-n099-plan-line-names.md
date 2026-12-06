@@ -105,6 +105,13 @@ In this repository at `b379aef`:
    existing registry name **`p6-n006-pages-and-copies`**; the break
    down step sets it on child B and sets none on child A.
 
+   For the same reason this node carries **no acceptance check**: an
+   acceptance check is an execute step's oracle, and a node that
+   offers `break down` runs no execute step. The break down step may
+   give each child one over paths disjoint from its fence — child A's
+   the service repository's own test command, child B's `npm run
+   check` — and neither is this node's.
+
 ## Where the six entries are actually written
 
 The plan puts "the six entries are written with `line_set` under the
