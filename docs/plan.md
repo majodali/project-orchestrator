@@ -12,6 +12,7 @@ Open decisions:
 
 - D577 on Verification of The answer from the held state, and the cutover (P2-N247) [majodali/project-orchestrator-service]: Fire: too many bare attempts: P2-N247 verify has been fired twice since its last close with no task opened by the sessions those fires started. Default: acknowledge
 - D579 on The preview reservation shown end to end, recorded (P2-N249) [majodali/project-orchestrator-service]: P2-N249's record needs a reviewer-role verify claim on a second check node while this session's own holds a verify claim on another: Claude Code's auto-mode permission classifier refused that call outright ("Destructive or Unwanted Actions"), before it reached the service, so nothing was attempted against the orchestration service itself. How should this record now be produced? Default: A: run this node again from a session, or in a permission mode, that will not block an implementer's claim on a second node's verify step for this one purpose, then retry the same sequence
+- D580 on The acceptance check in the process pages (P6-N045): Criterion 13 needs plugin/agents/*.md resynced after this PR's edits to .claude/agents/*.md, but this node's fence (p6-n006-pages) selects only docs/, .claude/ package.json and package-lock.json from orchestrator-repo — plugin/ is outside it, and a fence record is never redefined, so widening it isn't mine to do on my own open execute task. How should this be resolved? Default: Add a new derived fence that also selects plugin/agents/, point this node at it, then a rework task syncs plugin/agents/ in the same pull request
 
 Gated nodes:
 
@@ -23,13 +24,14 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- The acceptance check in the process pages (P6-N045) [executing]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - The preview reservation shown end to end, recorded (P2-N249) [majodali/project-orchestrator-service] [executing]
 
 ## In flight
 
-- The acceptance check in the process pages (P6-N045) [executing] — T917
+None.
 
 ## In progress, children carry the work
 
@@ -169,7 +171,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     Note: Slot A2 of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the fourteen of docs/specs/p6-n006-acceptance-check-in-the-service.md, Criteria of child A2. What each close refuses is docs/plans/p6-n006-acceptance-check-on-a-node.md, The refusals at two closes, which neither specification reopens; read it first. After P6-N043: there is no field to check a close against before A1. Entered specified by the break down step, T902, so it needs no plan or specify step of its own and offers execute. Carries no fence, for the reason P6-N043's note gives.
   - **The acceptance check in the process pages** (P6-N045, executing)
     This repository's process pages, role pages and vocabulary carry the acceptance check: the field, the disjointness rule, both closes' refusals, and the reviewer's duty to run the command and report its output; the service pin is bumped.
-    after P6-N044 · [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-on-a-node.md)
+    after P6-N044 · [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-on-a-node.md) · 1 open decision
     Note: Slot B of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the fifteen of that document, Criteria of child B. Its repository is this one. After P6-N044: it describes what A1 and A2 enforce, so neither its pages nor the service pin it bumps (criterion 12) can be written before them. Its fence is p6-n006-pages, derived from orchestrator-repo by the break down step, T902, with fence_add. Under D532 this project's state file gains no acceptance check: criterion 14 records that. Entered specified by T902, so it needs no plan or specify step of its own and offers execute.
 - **The tool points on a node** (P6-N007, identified) [majodali/project-orchestrator-service]
   A node names its custom tools at three points — before an execute close, at verification, and after the merge — with a project default, and the service starts each workflow with the node's attributes and reads its pass or fail.
