@@ -31300,7 +31300,7 @@
       "id": "T936",
       "node": "P2-N233",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Msv8Ey3XSCRxfngNh3",
@@ -31309,11 +31309,11 @@
         "out": null
       },
       "opened": "2026-12-06T22:55:56Z",
-      "closed": null,
+      "closed": "2026-12-06T22:59:41Z",
       "base": "1ad3c6a7c192c7df3ce1cacefcbf271ecc8fb0bd",
       "ref": null,
       "pr": null,
-      "summary": "Round 2 of C1b: now that O11 is done (D578), trigger the real plan/apply of ops/iam/ end to end and add the containment-demonstration probes (criteria 11-12), recording AWS's answers.",
+      "summary": "Reran ops-apply.yml's plan (run 47585969278) now O11 is done: operations-read credentials assume cleanly, confirming O11. But plan's stray-inline-policy guard failed: role project-orchestrator-service-deploy carries an inline policy literally named \"project-orchestrator-service-deploy\" beside the managed \"project-orchestrator-service-deploy-permissions\". No diff produced, apply never ran. Criterion 12's four probes are unbuilt, pending this.",
       "notes": null,
       "taken": "service"
     }
@@ -40510,6 +40510,21 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D587",
+      "node": "P2-N233",
+      "question": "ops-apply.sh's plan step (node P2-N223 specification) refuses to proceed because role project-orchestrator-service-deploy carries a second inline policy named literally \"project-orchestrator-service-deploy\" (not the manifest's \"project-orchestrator-service-deploy-permissions\"), seen live in run https://github.com/majodali/project-orchestrator-service/actions/runs/47585969278 (job 146283295217) after O11. The script never deletes a policy by design. Delete the stray inline policy from the role in the IAM console (keeping only the \"-permissions\" one), or tell us why it is there if it should stay?",
+      "options": [
+        "Delete the stray inline policy named \"project-orchestrator-service-deploy\" from the role in the IAM console",
+        "It is there deliberately for a reason this document should record instead"
+      ],
+      "default": "Delete the stray inline policy named \"project-orchestrator-service-deploy\" from the role in the IAM console; P2-N233 then offers execute again to run plan, apply and the four containment attempts",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T936 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
