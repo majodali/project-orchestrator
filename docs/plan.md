@@ -35,7 +35,6 @@ Gated nodes:
 
 ## In flight
 
-- Verification of GitHub in a new tab and each task linked to its session (P5-N095) [majodali/project-orchestrator-service] [specified] — T929
 - The counts at the top of the view opening a list of their nodes (P5-N090) [majodali/project-orchestrator-service] [verifying] — T940
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [executing] — T931
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing] — T938
@@ -50,7 +49,6 @@ Gated nodes:
 - The acceptance check on a node (P6-N006) [broken-down]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
-- GitHub in a new tab and each task linked to its session (P5-N089) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -421,11 +419,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 - **Search in the view that finds decisions and verifications** (P5-N088, done 2026-12-06) [majodali/project-orchestrator-service]
   The view's search finds a decision by its id or its text and a verification by its id, and each result opens the node that carries it in the node panel.
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "The search bar should support searching for decisions by id and text." Also from the owner, the same day: "After using the search bar and then reading through every P2 node I can't find P2-N247 in the view." P2-N247 is a check node, the verification of P2-N195; the tree lists no check node, so the search could not reach it. Criteria: 1. Typing a decision's id, such as D577, finds it, open or closed, and choosing the result opens the node that carries it in the node panel with the decision in sight. 2. Typing words from a decision's question or summary finds it the same way. 3. Typing a check node's id finds it and opens its parent in the node panel with the verification in sight; a decision on a check node is reached the same way. 4. Searching nodes by title and id works as before. 5. A browser check covers criteria 1 and 3. 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
-- **GitHub in a new tab and each task linked to its session** (P5-N089, verifying) [majodali/project-orchestrator-service]
+- **GitHub in a new tab and each task linked to its session** (P5-N089, done 2026-12-06) [majodali/project-orchestrator-service]
   Every GitHub link in a node's details opens in a new tab, and every task shown links to the session that is running it or ran it.
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Github links in node details should open in new tabs" And: "Tasks should include links to the scheduled task session that is or was running the task." Criteria: 1. Every link to github.com in the node panel and the node page opens in a new tab, with rel noopener. 2. Every task shown, open or closed, carries a link to its session when the state holds one; a session a scheduled task fired is linked the same way as one a person started. 3. The pull request says which tasks today show no link and why (P5-N024 shipped the session on the task), and how many tasks in the live state hold no session. 4. A browser check covers criteria 1 and 2. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
-  - check: **Verification of GitHub in a new tab and each task linked to its session** (P5-N095, specified) [majodali/project-orchestrator-service]
-    P5-N089 is verified against its outcome.
 - **The counts at the top of the view opening a list of their nodes** (P5-N090, verifying) [majodali/project-orchestrator-service]
   Each count at the top of the view, needs you, blocked, running and ready, opens a list of its nodes, and choosing one shows that node in the node panel.
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "The buttons at the top of the page ("N needs you", "N blocked", "N running", "N ready") don't do anything when clicked. They should display a dropdown list that enables navigating directly to the node and the node gets displayed in the detail panel." Criteria: 1. A press of each of the four counts opens a list under it naming every node it counts, by id and title; the list's length equals the count. 2. Choosing a node closes the list, shows the node in the node panel and brings its row into sight in the tree, unfolding its ancestors. 3. A node counted because of its verification or a decision on its check node is listed as the node the panel shows. 4. The list works by keyboard and on a phone's width, and a press outside closes it. 5. A browser check covers criteria 1 and 2. 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
