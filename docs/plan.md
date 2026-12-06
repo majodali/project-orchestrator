@@ -40,12 +40,12 @@ Gated nodes:
 
 ## In flight
 
-- The acceptance check on a node (P6-N006) [broken-down] — T902
 - A node's acceptance check and the disjointness rule (P6-N043) [majodali/project-orchestrator-service] [executing] — T904
 
 ## In progress, children carry the work
 
 - Adoption by Allegro (P6-N001) [broken-down]
+- The acceptance check on a node (P6-N006) [broken-down]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
