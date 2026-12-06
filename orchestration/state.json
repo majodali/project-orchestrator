@@ -38158,9 +38158,11 @@
         "Hand-carry the two doc edits yourself"
       ],
       "default": "Correct this node's repository field to majodali/project-orchestrator and dispatch the rework from a session scoped there",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T888 at close.",
+      "chosen": "Correct this node's repository field to majodali/project-orchestrator (matching where its work has always landed) and dispatch the rework from a session scoped there",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The session recommended this answer, the default. The node's repository field is corrected the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. yes",
       "standing": false,
       "source": null
     }
