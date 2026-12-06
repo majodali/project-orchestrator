@@ -30,6 +30,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The acceptance check in the process pages (P6-N045) [executing]
+- A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [specified]
 - The review of the entire tree's titles and when it recurs (P5-N093) [planned]
 - A run waiting for the owner's approval shown in the view (P5-N096) [majodali/project-orchestrator-service] [identified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
@@ -41,7 +42,6 @@ Gated nodes:
 
 - Verification of An operation's answer shown on the page (P5-N094) [majodali/project-orchestrator-service] [specified] — T926
 - Verification of Search in the view that finds decisions and verifications (P5-N097) [majodali/project-orchestrator-service] [specified] — T928
-- A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [planned] — T925
 
 ## In progress, children carry the work
 
@@ -430,9 +430,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 - **The counts at the top of the view opening a list of their nodes** (P5-N090, verifying) [majodali/project-orchestrator-service]
   Each count at the top of the view, needs you, blocked, running and ready, opens a list of its nodes, and choosing one shows that node in the node panel.
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "The buttons at the top of the page ("N needs you", "N blocked", "N running", "N ready") don't do anything when clicked. They should display a dropdown list that enables navigating directly to the node and the node gets displayed in the detail panel." Criteria: 1. A press of each of the four counts opens a list under it naming every node it counts, by id and title; the list's length equals the count. 2. Choosing a node closes the list, shows the node in the node panel and brings its row into sight in the tree, unfolding its ancestors. 3. A node counted because of its verification or a decision on its check node is listed as the node the panel shows. 4. The list works by keyboard and on a phone's width, and a press outside closes it. 5. A browser check covers criteria 1 and 2. 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
-- **A node's criteria shown as a table** (P5-N091, planned) [majodali/project-orchestrator-service]
+- **A node's criteria shown as a table** (P5-N091, specified) [majodali/project-orchestrator-service]
   The node panel shows a node's criteria as a table, one row per criterion read from the node's note by one stated rule, and says where the criteria are when the rule answers none.
-  [plan](plans/p5-n091-criteria-table.md) · 1 open decision
+  [plan](plans/p5-n091-criteria-table.md), [spec](specs/p5-n091-criteria-table.md) · 1 open decision
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks." This node is the first chunk: the table alone, with no status. Criteria live today as numbered lists in a node's note or its plan or specification document; the plan step decides how they are read and whether their form must change. The status on each criterion is the next node, which waits on this one and on the owner.
 - **A status shown on each criterion** (P5-N092, identified) [majodali/project-orchestrator-service]
   Each criterion in a node's table shows a status: for one an automated test implements, the result of its last run; for a node under review, the reviewer's verdict on it.
