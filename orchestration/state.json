@@ -588,6 +588,27 @@
       "note": "Slot A1 of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the thirteen of docs/specs/p6-n006-acceptance-check-in-the-service.md, Criteria of child A1. What the field is and what the disjointness rule is are docs/plans/p6-n006-acceptance-check-on-a-node.md, The field and The disjointness rule, which neither specification reopens; read them first. Entered specified by the break down step, T902, so it needs no plan or specify step of its own and offers execute. Carries no fence: the registry holds no fence for majodali/project-orchestrator-service, and a root fence for it is a widening and so the owner's (the specification, Known limits)."
     },
     {
+      "id": "P6-N044",
+      "kind": "work",
+      "title": "The acceptance check's refusals at the two closes",
+      "outcome": "An execute close whose pull request touches a file inside the node's acceptance check is refused, and a closed verify close on such a node carries the command, its exit code and its bounded output or is refused.",
+      "stage": "specified",
+      "parent": "P6-N006",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P6-N043"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n006-acceptance-check-on-a-node.md",
+        "spec": "docs/specs/p6-n006-acceptance-check-in-the-service.md"
+      },
+      "done": null,
+      "note": "Slot A2 of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the fourteen of docs/specs/p6-n006-acceptance-check-in-the-service.md, Criteria of child A2. What each close refuses is docs/plans/p6-n006-acceptance-check-on-a-node.md, The refusals at two closes, which neither specification reopens; read it first. After P6-N043: there is no field to check a close against before A1. Entered specified by the break down step, T902, so it needs no plan or specify step of its own and offers execute. Carries no fence, for the reason P6-N043's note gives."
+    },
+    {
       "id": "P6-N007",
       "kind": "work",
       "title": "The tool points on a node",
