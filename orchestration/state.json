@@ -38334,9 +38334,9 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-05, 23:10Z. Two service pull requests change a workflow file, so the owner merges them by hand (D509): #167 (P2-N235, a stack's last failure in plain words) and #170 (P2-N134, a write check in the deploy smoke test). One decision waits: D561 (P2-N220, how criterion 8's end-to-end reserve is recorded). D563 is parked until the owner records one real merge-watch report after #167 deploys. Criterion 2 of P6-N011 is struck for that node (D552): the fixture project cannot carry a run. The assistant watches P2-N234 and P2-N235 to tell the owner when each is live. D423 closures: 58 of 100.",
-    "at": "2026-12-05T22:33:09Z",
+    "text": "2026-12-06, 00:20Z. One decision is open, D563, parked until the owner confirms one real failure report in the view. The owner accepted P2-N232 (the deploy roles' policies in source control) and approved the start of P2-N195, the cutover to the held state. P6-N006's hold is lifted and P6-N008's repository corrected (D564), so both can move. Two delegated sessions are working P2-N182 and P2-N183 in majodali/methodology-tools. Five superseded pull requests are closed. D423 closures: 58 of 100.",
+    "at": "2026-12-06T00:12:48Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "a6ecf2dff504a9e56eee7f6268d329f49bbf5fed"
+    "sha": "5a21e54789354f53f8bd96d0b92daf6c9a7618ae"
   }
 }
