@@ -37,7 +37,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- Verification of A node's acceptance check and the disjointness rule (P6-N046) [majodali/project-orchestrator-service] [specified] — T905
 
 ## In progress, children carry the work
 
@@ -177,6 +177,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     A node carries an acceptance check of paths and a command, written at its specify close, and every write of it or of the node's fence is refused unless each path is provably disjoint from that fence.
     [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-in-the-service.md)
     Note: Slot A1 of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the thirteen of docs/specs/p6-n006-acceptance-check-in-the-service.md, Criteria of child A1. What the field is and what the disjointness rule is are docs/plans/p6-n006-acceptance-check-on-a-node.md, The field and The disjointness rule, which neither specification reopens; read them first. Entered specified by the break down step, T902, so it needs no plan or specify step of its own and offers execute. Carries no fence: the registry holds no fence for majodali/project-orchestrator-service, and a root fence for it is a widening and so the owner's (the specification, Known limits).
+    - check: **Verification of A node's acceptance check and the disjointness rule** (P6-N046, specified) [majodali/project-orchestrator-service]
+      P6-N043 is verified against its outcome.
+      [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-in-the-service.md)
   - **The acceptance check's refusals at the two closes** (P6-N044, specified) [majodali/project-orchestrator-service]
     An execute close whose pull request touches a file inside the node's acceptance check is refused, and a closed verify close on such a node carries the command, its exit code and its bounded output or is refused.
     after P6-N043 · [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-in-the-service.md)
