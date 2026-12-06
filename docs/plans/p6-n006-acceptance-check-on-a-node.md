@@ -1,9 +1,10 @@
 # The acceptance check on a node (P6-N006)
 
-Status: planned (T820, 2026-12-05). Slot C3 of
+Status: broken down (T902, 2026-12-06); planned by T820, 2026-12-05,
+and specified by T890, 2026-12-06. Slot C3 of
 [P6-N001](p6-n001-adoption-by-allegro.md). Reader: the session that
-specifies or breaks this node down, the session that executes either
-child, and the reviewer of their check nodes and of this node's own.
+executes any of its three children, and the reviewer of their check
+nodes and of this node's own.
 From the node's note, P6-N001's [plan](p6-n001-adoption-by-allegro.md)
 (The children, C3) and
 [specification](../specs/p6-n001-adoption-by-allegro.md), [the
@@ -20,7 +21,7 @@ check, requiring only the record, which the reviewer judges against
 the node's criteria (RU-019); and the command is the reviewer's to
 run, never the service's. What it fixes is the field's shape, the rule
 that decides whether its paths lie outside the node's fence, the
-refusals at two closes, and two children, one per repository.
+refusals at two closes, and the children, one per repository.
 
 ## Outcome
 
@@ -189,90 +190,89 @@ three tool points are slot C3a, P6-N007.
 - **A broad fence leaves little room.** This project's root fence
   `orchestrator-repo` (D429) includes `docs/`, `.claude/`, `plugin/`,
   `test/` and `package.json`, so a node fenced by it can name almost
-  no path here. Ask 2.
+  no path here. Ask 2, answered by D532: none yet.
 
 ## The children
 
-Two, one per repository, as P6-N001's specification requires: a node
-carries one repository, so an interior node's plan step cuts one child
-per repository rather than reaching across (Notes on the fields).
-Both repositories are in this project's permanently approved scope
-(RU-016), so neither child waits for the owner (D204).
+**Re-cut from two to three.** [The
+specification](../specs/p6-n006-acceptance-check-on-a-node.md) (The
+children as field values) re-cut this section's two children into
+three. The plan's child A carries a node field whose value is an
+object of three keys, a structural rule with its own algorithm and its
+own invariant, three write refusals, a fourth check at the execute
+close, and a record on a second close with its own two refusals and
+its own bounding, which will not fit one pull request ([the acceptance
+check in the
+service](../specs/p6-n006-acceptance-check-in-the-service.md), Why
+there are two service children). The one-repository-per-child cut
+survives, which is P6-N001's requirement (its
+[specification](../specs/p6-n001-adoption-by-allegro.md), Notes on the
+fields): a node carries one repository, so an interior node's plan
+step cuts one child per repository rather than reaching across.
 
-- **A. A node's acceptance check and the two closes it binds.**
-  `repository`: majodali/project-orchestrator-service. `after`: none.
-  Outcome: a node carries an acceptance check of paths and a command,
-  written at the specify close and provably disjoint from its fence;
-  an execute close touching one is refused, and a verify close without
-  its output is refused. It carries everything above that is the
-  service's: the field, the rule and its test, invariant 16, the write
-  refusals and both close checks.
-- **B. The acceptance check in the process pages.** `repository`:
-  null, this repository. `after`: A, describing what A enforces.
-  Outcome: this repository's process pages, role pages and vocabulary
-  carry the acceptance check — the field, the disjointness rule, the
-  refusals at both closes, and the reviewer's duty to run the command
-  and report what it printed. It also bumps the service pin and
-  carries out ask 2.
+The break down step, T902, 2026-12-06, entered all three `specified`,
+with this document as each child's `docs.plan`, so none needs a plan
+or a specify step of its own and each offers `execute`.
 
-**Each child's criteria are the specify step's**, written in a
-specification as P6-N005's were, this document standing at the
-300-line bound ([how we work](../process/how-we-work.md), Documents).
-Child A carries about what P6-N020 carried; if the specify step finds
-it will not fit one pull request, it re-cuts A as P6-N005's
-specification re-cut its own, the one-repository-per-child cut
-surviving. Nothing else of P6-N001 waits on either child; P6-N012
-(C8) is `after` this node, and so is P6-N009 (C5), whose review rule
-1 gives the verify claim the acceptance check this node adds.
+- **P6-N043**, slot A1, a node's acceptance check and the disjointness
+  rule. `repository`: majodali/project-orchestrator-service. `after`:
+  none. `fence`: none.
+- **P6-N044**, slot A2, the acceptance check's refusals at the two
+  closes. `repository`: majodali/project-orchestrator-service.
+  `after`: P6-N043, there being no field to check a close against
+  before A1. `fence`: none.
+- **P6-N045**, slot B, the acceptance check in the process pages.
+  `repository`: this repository. `after`: P6-N044, because it
+  describes what A1 and A2 enforce. `fence`: `p6-n006-pages`, derived
+  from `orchestrator-repo` by T902 with `fence_add`, needing no
+  approval.
 
-## Criteria of P6-N006
+Each child's outcome and criteria are where the specification put
+them: A1's thirteen and A2's fourteen in [the acceptance check in the
+service](../specs/p6-n006-acceptance-check-in-the-service.md), B's
+fifteen in [the node's
+specification](../specs/p6-n006-acceptance-check-on-a-node.md). Both
+repositories are in this project's permanently approved scope
+(RU-016), so no child waits for the owner (D204). A1 and A2 carry no
+fence: the registry holds none for
+majodali/project-orchestrator-service, and a root fence for it is a
+widening and so the owner's, which this node does not ask for.
+Nothing else of P6-N001 waits on the three; P6-N012 (C8) is `after`
+this node, and so is P6-N009 (C5), whose review rule 1 gives the
+verify claim the acceptance check this node adds.
 
-Read at this node's own check node, after both children.
+## Criteria of P6-N006, superseded
 
-1. Both children are done, and the pull request of each merged.
-2. The service's test output at the verification's commit carries a
-   refused node write naming a path not provably disjoint from the
-   node's fence, and an accepted write whose paths are, so the refusal
-   is not unconditional.
-3. The same output carries a refused execute close naming a file
-   inside the node's acceptance check, and an execute close that
-   passed all four checks.
-4. The same output carries a refused `closed` verify close on a node
-   with an acceptance check and no record, and an accepted one
-   carrying the command, the exit code and the bounded output.
-5. The same output carries a verification closed `closed` whose check
-   exited non-zero, the service judging the result nowhere, and a
-   refused verify close whose `command` differs from the node's.
-6. The process pages describe the field, the disjointness rule and
-   each of the four refusals — the node write, the execute close, the
-   missing record, the differing command — and contradict no test.
-7. The vocabulary's **acceptance check** row matches what was built,
-   and each term of ask 1 is ratified with a row or struck.
-8. `plan-state check` passes at the verification's commit, and
-   invariant 16 is in the state model's invariants list.
-9. Ask 2's answer is carried out, or the record says this project's
-   nodes carry no acceptance check and why.
-10. No page here says a session may change its node's acceptance check
-    or touch its files, and none says the service runs it.
+This node's check node reads the ten criteria of [the
+specification](../specs/p6-n006-acceptance-check-on-a-node.md),
+Criteria of P6-N006, which restate this list to read D531 and D532:
+criterion 1 counts three children, criterion 7 names **disjointness
+rule** and **acceptance record** in place of "each term of ask 1", and
+criterion 9 records that this project's nodes carry no acceptance
+check and that criterion 2's evidence is P6-N043's tests. Read that
+list, not this section; git holds the superseded one.
 
-## Asks
+## Asks, answered
 
-1. **The terms.** Ratify **disjointness rule** and **acceptance
-   record**, below, or strike them. Options: ratify both, with this
-   document's wording and a vocabulary row each; ratify one and strike
-   the other, the pages then saying what the struck one said; strike
-   both, the pages describing the rule and the record without naming
-   them. Default: ratify both, as D411, D414 and D430 ratified this
-   line's other terms.
-2. **An acceptance check for a node of this project.** D429 gave this
-   project the root fence `orchestrator-repo`, which includes `docs/`,
-   `.claude/`, `plugin/`, `test/` and `package.json`; under the
-   disjointness rule a node fenced by it can name almost no path here.
-   Options: none yet — this project's nodes carry none, criterion 9 is
-   met by child A's tests, and Allegro is the first user; adopt one on
-   a node child B names, under a derived fence narrowed off its paths;
-   add a root fence keeping a directory free for acceptance checks,
-   which is a widening and so the owner's. Default: none yet.
+Both were answered on 2026-12-05, each taking its default.
+
+1. **The terms** — D531: ratify both, with this document's wording and
+   a vocabulary row each. **disjointness rule** and **acceptance
+   record** stand as Terms introduced gives them, and child B's
+   criterion 11 adds the two rows to [the
+   vocabulary](../vocabulary.md). No branch of any criterion is left
+   for a striking.
+2. **An acceptance check for a node of this project** — D532: none
+   yet. This project's nodes carry none, criterion 9 of the
+   specification is met by P6-N043's tests, and Allegro is the first
+   user; the reason is D429's root fence `orchestrator-repo`, which
+   leaves a node fenced by it almost no path here. P6-N045 records
+   that, its criterion 14, and adopts nothing.
+
+One decision came after the specify step: **D567**, 2026-12-06 — this
+node's `repository` is majodali/project-orchestrator, the repository
+its own steps land in, and P6-N043 and P6-N044 name
+majodali/project-orchestrator-service themselves, which T902 did.
 
 ## Terms introduced
 
@@ -283,8 +283,8 @@ Read at this node's own check node, after both children.
   acceptance check — the command run, its exit code and its bounded
   output.
 
-Ask 1 asks for the ratification or the striking of both. No other term
-is new: **acceptance check**, **oracle** and **baseline** have rows,
+D531 ratified both, with this wording, and child B's criterion 11
+gives each a vocabulary row. No other term is new: **acceptance check**, **oracle** and **baseline** have rows,
 ratified 2026-12-02, and the fence's five are P6-N005's.
 
 ## References
@@ -296,5 +296,5 @@ children's cut. [The fence](p6-n005-fence-on-a-node.md) and its two
 specifications, for the registry, the matcher and the admission rule.
 [The state model](../process/state-model.md), Fences and The
 invariants; [the task loop](../process/task-loop.md); [the
-vocabulary](../vocabulary.md). D204, D421, D429, P2-N081, P6-N007,
-P6-N009, P6-N010, RU-013, RU-016, RU-019.
+vocabulary](../vocabulary.md). D204, D421, D429, D531, D532, D567,
+P2-N081, P6-N007, P6-N009, P6-N010, RU-013, RU-016, RU-019.

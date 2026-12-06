@@ -97,9 +97,9 @@ Four role agents live in `.claude/agents/`, each a page to follow:
 - **Implementer**: the `execute` step, doing the work against the node's
   criteria and opening the pull request.
 - **Reviewer**: the `verify` step, checking every criterion itself and
-  reporting; it never fixes. A criterion needing a live deployment is
-  read from a preview by the service, on the reviewer's behalf; a
-  reviewer session calls it not at all.
+  reporting; it never fixes. One verification holds the preview stack
+  at a time, and the stack deploys only when a session calls it, with
+  `preview_reserve`.
 - **Orchestrator**: takes no task. The owner starts one session and
   names the role; a script says which to start or message, and a
   watcher wakes it on a new action or due check, returning it to the
@@ -131,7 +131,14 @@ The state file first arrives by one pull request, written by
 `plan-state import` from the project's Backlog. To confirm an
 enlistment, call `service_identity`. If the service cannot be
 reached, stop and tell the person: there is no git-only fallback
-(D014); do not retry or edit the state file by hand.
+(D014); do not retry or edit the state file by hand. A call to a
+retired address, such as the bare `/mcp` path (P2-N059), is refused
+naming the current one (`/mcp/<owner>/<repo>`) and that the called
+one is retired: stop, report that address to the person, and do not
+retry the call (P2-N230). When the session start hook's fast-forward
+of `main` changes `.mcp.json`, it says so on screen and in the brief
+and says the person should restart the session, because a running
+session cannot reload its own MCP configuration.
 
 ## The three ways a task is taken
 

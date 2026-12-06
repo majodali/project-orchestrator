@@ -551,24 +551,103 @@
       "kind": "work",
       "title": "The acceptance check on a node",
       "outcome": "A node names its acceptance check as paths plus a command; the service refuses paths inside the node's own fence, an execute close that touches one, and a verify close that carries no output.",
-      "stage": "planned",
+      "stage": "broken-down",
       "parent": "P6-N001",
-      "repository": "majodali/project-orchestrator-service",
+      "repository": "majodali/project-orchestrator",
       "after": [
         "P6-N005"
       ],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T840: Specification written in two documents and pushed as PR #213; the plan's service child re-cut into A1 and A2. The close is refused: PR #213's state check is red, and so is clean main's — the renderer pinned at eae58e6 disagrees with the live service's. That is D546 and R21. Bump the pin to unblock."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "break down",
       "docs": {
         "plan": "docs/plans/p6-n006-acceptance-check-on-a-node.md",
-        "spec": null
+        "spec": "docs/specs/p6-n006-acceptance-check-on-a-node.md"
       },
       "done": null,
       "note": "Slot C3 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of the acceptance check, the orchestrator's word for Allegro's oracle.\n\nThe owner's note there: an acceptance check may be any command that shows a metric moving the right way, a ratchet included, not only a test suite, and that flexibility is wanted. Waits for P6-N005, the fence: the acceptance check is defined against it. Changes docs/process/state-model.md and docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository (the specification, Notes on the fields). Criteria are written at this node's own plan step. Entered by the break down step, T559."
+    },
+    {
+      "id": "P6-N043",
+      "kind": "work",
+      "title": "A node's acceptance check and the disjointness rule",
+      "outcome": "A node carries an acceptance check of paths and a command, written at its specify close, and every write of it or of the node's fence is refused unless each path is provably disjoint from that fence.",
+      "stage": "verifying",
+      "parent": "P6-N006",
+      "repository": "majodali/project-orchestrator-service",
+      "fence": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n006-acceptance-check-on-a-node.md",
+        "spec": "docs/specs/p6-n006-acceptance-check-in-the-service.md"
+      },
+      "done": null,
+      "note": "Slot A1 of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the thirteen of docs/specs/p6-n006-acceptance-check-in-the-service.md, Criteria of child A1. What the field is and what the disjointness rule is are docs/plans/p6-n006-acceptance-check-on-a-node.md, The field and The disjointness rule, which neither specification reopens; read them first. Entered specified by the break down step, T902, so it needs no plan or specify step of its own and offers execute. Carries no fence: the registry holds no fence for majodali/project-orchestrator-service, and a root fence for it is a widening and so the owner's (the specification, Known limits)."
+    },
+    {
+      "id": "P6-N046",
+      "kind": "check",
+      "title": "Verification of A node's acceptance check and the disjointness rule",
+      "outcome": "P6-N043 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N043",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n006-acceptance-check-on-a-node.md",
+        "spec": "docs/specs/p6-n006-acceptance-check-in-the-service.md"
+      },
+      "done": null,
+      "note": null
+    },
+    {
+      "id": "P6-N044",
+      "kind": "work",
+      "title": "The acceptance check's refusals at the two closes",
+      "outcome": "An execute close whose pull request touches a file inside the node's acceptance check is refused, and a closed verify close on such a node carries the command, its exit code and its bounded output or is refused.",
+      "stage": "specified",
+      "parent": "P6-N006",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P6-N043"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n006-acceptance-check-on-a-node.md",
+        "spec": "docs/specs/p6-n006-acceptance-check-in-the-service.md"
+      },
+      "done": null,
+      "note": "Slot A2 of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the fourteen of docs/specs/p6-n006-acceptance-check-in-the-service.md, Criteria of child A2. What each close refuses is docs/plans/p6-n006-acceptance-check-on-a-node.md, The refusals at two closes, which neither specification reopens; read it first. After P6-N043: there is no field to check a close against before A1. Entered specified by the break down step, T902, so it needs no plan or specify step of its own and offers execute. Carries no fence, for the reason P6-N043's note gives."
+    },
+    {
+      "id": "P6-N045",
+      "kind": "work",
+      "title": "The acceptance check in the process pages",
+      "outcome": "This repository's process pages, role pages and vocabulary carry the acceptance check: the field, the disjointness rule, both closes' refusals, and the reviewer's duty to run the command and report its output; the service pin is bumped.",
+      "stage": "specified",
+      "parent": "P6-N006",
+      "repository": "majodali/project-orchestrator",
+      "fence": "p6-n006-pages",
+      "after": [
+        "P6-N044"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n006-acceptance-check-on-a-node.md",
+        "spec": "docs/specs/p6-n006-acceptance-check-on-a-node.md"
+      },
+      "done": null,
+      "note": "Slot B of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the fifteen of that document, Criteria of child B. Its repository is this one. After P6-N044: it describes what A1 and A2 enforce, so neither its pages nor the service pin it bumps (criterion 12) can be written before them. Its fence is p6-n006-pages, derived from orchestrator-repo by the break down step, T902, with fence_add. Under D532 this project's state file gains no acceptance check: criterion 14 records that. Entered specified by T902, so it needs no plan or specify step of its own and offers execute."
     },
     {
       "id": "P6-N007",
@@ -598,7 +677,7 @@
       "outcome": "Every node carries a merge rule of two values with a project default; under owner approves the verification's pass leaves the node for the owner, whose accept or hand merge finishes it.",
       "stage": "verifying",
       "parent": "P6-N001",
-      "repository": "majodali/project-orchestrator-service",
+      "repository": "majodali/project-orchestrator",
       "after": [
         "P2-N057"
       ],
@@ -739,7 +818,7 @@
       "after": [],
       "hold": {
         "kind": "blocked",
-        "reason": "T853: Criterion 5 not met: docs/process/merging.md's hand-merge bullet says no seam at a verify close reads GitHub's merged state, which PR #162 (merged, service main 4904888) reversed — the passing criterion-8 tests do the done move at that close. Criteria 1, 2, 3, 4, 6, 7 met. Correct that sentence."
+        "reason": "T901: All seven criteria met; the close was refused only because PR #219 (T860) conflicts with main in docs/process/merging.md. Rework: merge origin/main into branch t860-p6-n008-merging-doc-fix, keeping main's text — #226 carries #219's merging.md byte-identical, so it is a no-op. Reopen no criterion."
       },
       "start": "auto",
       "nextStep": "execute",
@@ -930,7 +1009,7 @@
       "kind": "work",
       "title": "What a run measures",
       "outcome": "A run's end report carries the owner's attention in three figures, the pull request and review counts, findings by kind, and usage by pull request and by role, each traced to its source.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -943,8 +1022,8 @@
         "plan": "docs/plans/p6-n011-what-a-run-measures.md",
         "spec": "docs/specs/p6-n011-what-a-run-measures.md"
       },
-      "done": null,
-      "note": "Slot C7 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of what is measured, 1 to 4 (\"3 all agreed. For 3a we can also add a manual estimate for user attention in minutes.\").\n\nFour measures: the owner's attention in three figures for each run — the owner's actions counted by kind (decisions, approvals, merges), the time the view was in focus, and the owner's own estimate in minutes entered by hand, the first two labelled as estimates; pull requests opened, merged, held and reverted, review rounds and rework from the state and the journal, with findings by kind carried on a verify close from a set the project fixes; usage for each pull request and each role summed from the tokens and model the cost hook records for each task (P4-N010), sessions that open no task counted by number only; and a model for each role in no file of the repository, set on the owner's scheduled tasks and recorded on the cost line, this project's role pages under .claude/agents/ naming models while Allegro's copies omit them. Waits for P6-N010, which defines the run the report closes. Changes docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559.\n\nRecorded 2026-12-05 at the owner's instruction (D526, raised by the reviewer at T813). No run has ever existed in this project's state: no node carries a budget and the journal has no run-started line. Criterion 2 is therefore read against a run of the service's fixture project, and this project's dispatch is left untouched: no budget is set on a node here to make a run exist. The verification records the fixture run it read."
+      "done": "2026-12-05",
+      "note": "Slot C7 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of what is measured, 1 to 4 (\"3 all agreed. For 3a we can also add a manual estimate for user attention in minutes.\").\n\nFour measures: the owner's attention in three figures for each run — the owner's actions counted by kind (decisions, approvals, merges), the time the view was in focus, and the owner's own estimate in minutes entered by hand, the first two labelled as estimates; pull requests opened, merged, held and reverted, review rounds and rework from the state and the journal, with findings by kind carried on a verify close from a set the project fixes; usage for each pull request and each role summed from the tokens and model the cost hook records for each task (P4-N010), sessions that open no task counted by number only; and a model for each role in no file of the repository, set on the owner's scheduled tasks and recorded on the cost line, this project's role pages under .claude/agents/ naming models while Allegro's copies omit them. Waits for P6-N010, which defines the run the report closes. Changes docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559.\n\nRecorded 2026-12-05 at the owner's instruction (D526, raised by the reviewer at T813). No run has ever existed in this project's state: no node carries a budget and the journal has no run-started line. Criterion 2 is therefore read against a run of the service's fixture project, and this project's dispatch is left untouched: no budget is set on a node here to make a run exist. The verification records the fixture run it read.\n\nRecorded 2026-12-05 at the owner's instruction (D552: \"Agreed - strike it for this node\"). Criterion 2 is struck for this node and replaces the D526 reading above. The fixture project cannot carry a run: the attached assistant deployed majodali/project-orchestrator-service#164 to the preview (run 47574581490), confirmed the fixture root's budget, claimed P1-N002 there as T001, and run_read answered \"no run on P1-N001\". A run starts only inside the fire check's loop over fire attempts (src/fire/run.ts), and that check returns early where a project has no fire settings, as majodali/orchestrator-preview has none; giving it some would fire real sessions at a test project. Child A's own criteria and tests cover the mechanics, and Allegro's first run is the live proof. The node is verified on criteria 1, 3 and 4. #164's fixture budget now serves nothing: the next task on this node closes that pull request unmerged, or says at close why it should stay."
     },
     {
       "id": "P6-N030",
@@ -1029,21 +1108,18 @@
       "kind": "check",
       "title": "Verification of What a run measures",
       "outcome": "P6-N011 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N011",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T843: Criteria 1, 3 and 4 met at main 712d600 and service 1f124a2: check clean, 1410 tests pass, both asks carried. Criterion 2 not met: the fixture project majodali/orchestrator-preview (D526) carries no run — no node has a budget and no run-started line exists in any commit — and only the preview deployment serves it."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p6-n011-what-a-run-measures.md",
         "spec": "docs/specs/p6-n011-what-a-run-measures.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": null
     },
     {
@@ -4915,7 +4991,7 @@
       "kind": "work",
       "title": "Both hooks and the role pages in methodology-tools",
       "outcome": "A session started in methodology-tools shows the checkout summary and the plan's brief, and has the three role pages.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N006",
       "repository": "majodali/methodology-tools",
       "after": [
@@ -4937,7 +5013,7 @@
       "kind": "work",
       "title": "A check that guards methodology-tools' service-owned files",
       "outcome": "A pull request in methodology-tools that hand-edits a file the service owns fails a check there.",
-      "stage": "specified",
+      "stage": "verifying",
       "parent": "P2-N006",
       "repository": "majodali/methodology-tools",
       "after": [
@@ -4953,6 +5029,25 @@
       },
       "done": null,
       "note": "Child C4 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, \"C4 — A check that guards methodology-tools' service-owned files\"). Its criteria are that section's five, carrying the plan's criterion 11. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own.\n\nWrites majodali/methodology-tools under D463, adding that repository's first .github/workflows file. The specification's O1 is due before it works, as for C3 (P2-N181) and C2 (P2-N182).\n\nWaits for C1 (P2-N180) because criterion 2 runs the guard from the vendored copies that generator ships, not a second source, and for C3 (P2-N181) because criterion 4's plan-state check reads the pin C3 moves. Both are real dependencies (RU-018); it is independent of C2 (P2-N182) and joins the slice late only because it ships vendored files too.\n\nCriterion 1 fixes the workflow's shape — pull_request, permissions contents: read, checkout at fetch-depth 2, and the difference to the merge commit's first parent — and says why. Criterion 3 shows the check failing on a deliberate edit to orchestration/state.json and passing when restored. Criterion 5 leaves whether the check is a required check to the owner's setting, and the pull request body says so rather than claiming it."
+    },
+    {
+      "id": "P2-N245",
+      "kind": "check",
+      "title": "Verification of A check that guards methodology-tools' service-owned files",
+      "outcome": "P2-N183 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N183",
+      "repository": "majodali/methodology-tools",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n006-pilot-adoption.md",
+        "spec": "docs/specs/p2-n006-pilot-adoption.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N184",
@@ -5037,7 +5132,7 @@
       "kind": "work",
       "title": "A write check in the deploy",
       "outcome": "The deploy writes the fixture project through the service after the preprod smoke test and before live moves, a failed write stops the promotion, and the check is proven to fail on a deliberate run.",
-      "stage": "executing",
+      "stage": "done",
       "parent": "P2-N025",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5048,8 +5143,27 @@
         "plan": "docs/plans/p2-n025-service-state-store.md",
         "spec": "docs/specs/p2-n025-held-state.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": "Part C2 of P2-N025. Criteria 4 and 5 of docs/plans/p2-n025-service-state-store.md; docs/specs/p2-n025-held-state.md, \"C2 — a write check in the deploy\".\n\nscripts/smoke-test.sh gains check 5: task_open on a named node and step of the fixture project majodali/orchestrator-preview, then task_close with status `stale`, which advances nothing, so the fixture converges back but for the task record and two journal lines. The check names the node and step it expects and fails naming both when the fixture does not offer them (RU-013). It runs after checks 1 to 4 and before .github/workflows/deploy.yml's \"Promote — repoint live\", and needs the endpoint path /mcp/majodali/orchestrator-preview, which exists only once the fixture is in MCP_PROJECTS (src/projects.ts).\n\nOwner action O-N025-2 — add majodali/orchestrator-preview to the deployment's MCP_PROJECTS repository variable — is a setting only the owner holds, so the node starts on approval (D204).\n\nCriterion 5 is proven by two Deploy runs on main and a revert, D264's answer: one deliberate pull request that reddens a Deploy run with its revert behind it. The owner, 2026-12-01, on when: \"The quiet moment for D264 is now.\" Across all runs this repository's orchestration/state.json stays unchanged on main, because the write only ever addresses the fixture's endpoint path.\n\nWanted now with C1 (D245).\n\nReleased to start by itself at the owner's instruction, 2026-12-03 (\"Apply D204 to any nodes that are ready and safe to start.\"). It needs no repository or grant new to the project, no credential or setting only the owner holds, and no spending."
+    },
+    {
+      "id": "P2-N243",
+      "kind": "check",
+      "title": "Verification of A write check in the deploy",
+      "outcome": "P2-N134 is verified against its outcome.",
+      "stage": "done",
+      "parent": "P2-N134",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n025-service-state-store.md",
+        "spec": "docs/specs/p2-n025-held-state.md"
+      },
+      "done": "2026-12-05",
+      "note": null
     },
     {
       "id": "P2-N135",
@@ -5393,7 +5507,7 @@
       "kind": "work",
       "title": "The deploy roles' statements for the held state",
       "outcome": "Both deploy-role documents carry every statement the held state's queues, table and event source mapping need, proven by a production deploy and a preview deploy that pass, and a template change that needs a new one is caught before merge.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5404,7 +5518,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": "Added at the owner's instruction, 2026-12-05 (\"Add a node to update the two IAM roles\"). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204). D529 allows the node: the fault failed main.\n\nWhat this node cannot do. The two deploy roles are not in template.yaml or any other file a deploy applies; the owner edits them by hand in AWS, from docs/deploy-role-permissions.md and docs/deploy-role-permissions-preview.md. No session holds a credential that can change them, and none is to be asked for. This node writes the documents and proves them; the owner applies each statement, which is an ask at close.\n\nWhy. P2-N190 (majodali/project-orchestrator-service#143, merged 2026-12-04T23:38Z) added HeldStateTable, HeldStateMirrorDeadLetterQueue, HeldStateMirrorQueue and HeldStateMirrorEventSourceMapping to template.yaml and named no role change. Every production deploy since has failed and rolled back (ad4689d, 74c911f, 16d3544): \"is not authorized to perform: sqs:createqueue on resource: arn:aws:sqs:us-west-2:<ACCOUNT_ID>:project-orchestrator-service-HeldStateMirrorDeadLetterQueue-...fifo\". The table and bucket steps were cancelled, not refused. The preview deploy of 2026-12-05T02:32Z failed at its Deploy step too, unread. The assistant gave the owner a first draft the same day: an SQS statement over project-orchestrator-service-* (CreateQueue, DeleteQueue, GetQueueAttributes, SetQueueAttributes, GetQueueUrl, TagQueue, UntagQueue, ListQueueTags), a Lambda event source mapping statement, and for the preview role a copy of DynamoDbLeaseTables, which that role lacks entirely. Only sqs:CreateQueue is proven missing. The same fault happened with PlanStateBucket on 2026-12-03 (P2-N188).\n\nCriteria.\n1. Both documents carry the statements for the four resources, each action derived from the resource's CloudFormation handler permissions and cited as the documents already cite theirs, with the naming caveat the documents already give for generated names. A statement the owner already applied from the assistant's draft is recorded as it stands, corrected if the derivation differs, the difference named.\n2. Shown, not asserted: after the owner applies them, a production deploy passes and a preview deploy passes, each recorded with its run. A further refusal is quoted and its action added; that loop is this node's, not a new decision each time.\n3. The cause is removed, not only this instance: a pull request that adds a resource type to template.yaml which neither document's policy covers fails a check, naming the resource type and both documents. The pull request says how the check knows what the documents cover, and what it cannot catch.\n4. Considered and reported, not necessarily built: the two roles' policies kept in a small template of their own that the owner deploys with one command from their own credentials, so a statement is reviewed in a pull request and applied without hand editing. That is a new setting only the owner holds, so it is the owner's decision, asked at close.\n5. No secret, token or account identifier is written to a file or a log; the documents keep <ACCOUNT_ID>.\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and sam validate --lint pass on the pull request.\n\nRecorded 2026-12-05 at the owner's instruction. Criterion 4 is carried by P2-N223, Operations on AWS from source control, with guardrails, which the owner asked for the same day. This node reports nothing under criterion 4 beyond pointing there, and asks no decision about it at close.\n\nRecorded 2026-12-05 at the owner's instruction (D535). The owner applied the three statements to both deploy roles as majodali/project-orchestrator-service#161 documents them, and had to correct the documents' text to do it. The documents are wrong where they differ from what follows, and the next task on this node corrects both files to match what is applied, in #161, before the node is verified:\n1. HeldStateMirrorEventSourceMappingManagement: the condition on lambda:FunctionArn uses the ArnLike operator, not StringLike. The owner's words: \"Use \\\"ArnLike\\\" operator rather than \\\"StringLike\\\" operator\".\n2. The actions apigateway:TagResource and apigateway:UntagResource do not exist; IAM refused them. They are removed from the statement that lists them, and the document's derivation for that statement is corrected to the actions API Gateway does define for tagging, cited as the documents cite theirs. The owner's words: \"The actions \\\"apigateway:TagResource\\\" and \\\"apigateway:UntagResource\\\" don't exist.\"\n3. IAM warned that arn:aws:s3:::aws-sam-cli-managed-default-*/* is already matched by arn:aws:s3:::aws-sam-cli-managed-default-*, so listing both is redundant. The owner left both as they are; the documents keep both and say why, or drop one and say the roles still carry both. No decision is asked on it.\nA document that IAM refuses as written is a defect of this node's criterion 1. Criterion 3's check, if it can, also catches an action name that no AWS service defines."
     },
     {
@@ -5412,7 +5526,7 @@
       "kind": "check",
       "title": "Verification of The deploy roles' statements for the held state",
       "outcome": "P2-N222 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N222",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5423,7 +5537,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": null
     },
     {
@@ -5471,7 +5585,7 @@
       "kind": "work",
       "title": "The answer from the held state, and the cutover",
       "outcome": "With the setting on, a write tool validates, versions and answers from the store with no GitHub round trip in the answer path, and turning the setting back restores today's path.",
-      "stage": "specified",
+      "stage": "verifying",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -5482,7 +5596,7 @@
         "P2-N226"
       ],
       "hold": null,
-      "start": "approve",
+      "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n025-service-state-store.md",
@@ -5490,6 +5604,25 @@
       },
       "done": null,
       "note": "The target form, and the only child here that changes what an answer is made of: criteria 9 and 17 of docs/plans/p2-n025-service-state-store.md, at the depth docs/specs/p2-n025-held-state.md, \"C4 — the held state\", gives them.\n\nWhat a reviewer checks:\n1. (criterion 9) A write tool answers with no GitHub round trip in the answer path: round trips per call counted before and after by the method of test/viewActionLatency.test.ts, against today's 16 for an action that fires a task, and recorded whichever way the number falls (RU-019).\n2. (criterion 17) The cutover leaves no window in which neither copy is trustworthy: the first deployment mirrors before answering, on is turned on once the mirror is proven, and turning the setting back restores today's path.\n3. Every read the answer path uses reads the held state, so a read straight after a write cannot miss it.\n4. That the mirror works is not argued here: it is the verified work of the three children before this one.\n\nIts start is the owner's. This is the moment the live service stops reading the record to answer, and D245 shows the owner places this change; one setting turned back undoes it, so nothing else under P2-N137 waits on a person. D204's test is met by the dependencies, not by a second approval: no new repository, grant or credential, and the spending is D243's.\n\nAfter the store and the mirror (criteria 10 to 14), the divergence report (15, 16) and the pending version's refusal (13), because R10's mitigation and the plan's rule 3 are what make on safe.\n\nRecorded 2026-12-05 at the owner's instruction (D522 and D523, raised by the implementer of P2-N190 at T806, each answered as its default).\n\nIt now also waits on P2-N219, the view's own writes recorded in the held state (D522): without it the store the cutover answers from would omit every action taken in the view.\n\n5. (D483, D523) Before on is turned on, the mirror's commit path is proven on the fixture project, not only by test: HELD_STATE=mirror is deployed where the fixture project is served, one write is made, and the commit the mirror worker made to the fixture's record is recorded with its version. The test half was met at majodali/project-orchestrator-service#143.\n\nRecorded 2026-12-05 at the owner's instruction (D534). It also waits on P2-N226, the journal-only view actions in the held state."
+    },
+    {
+      "id": "P2-N247",
+      "kind": "check",
+      "title": "Verification of The answer from the held state, and the cutover",
+      "outcome": "P2-N195 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N195",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n025-service-state-store.md",
+        "spec": "docs/specs/p2-n025-held-state.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N138",
@@ -6912,7 +7045,7 @@
       "kind": "work",
       "title": "A preview a verification can rely on for its own pull request",
       "outcome": "A verification that needs the preview is answered by its own pull request's build for as long as it checks, whatever other verifications start meanwhile.",
-      "stage": "broken-down",
+      "stage": "verifying",
       "parent": "P2-N063",
       "repository": null,
       "after": [],
@@ -6931,7 +7064,7 @@
       "kind": "work",
       "title": "The preview reservation and the tool that takes it",
       "outcome": "A verification takes the preview stack with preview_reserve, which dispatches its own pull request's build, re-dispatches and releases early, while a verify claim dispatches nothing and names whichever task holds the stack.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N121",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -6942,7 +7075,7 @@
         "plan": "docs/plans/p2-n121-preview-reservation.md",
         "spec": "docs/specs/p2-n121-preview-reservation.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": "Criteria 1 to 8 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. The thin slice that runs end to end: the two journal lines and the derivation (F1, the holder is the earliest unreleased line, not the latest), preview_reserve with its five refusals, the verify claim's dispatch removed and its previewReservation key (F2), and criterion 8's end-to-end run against this pull request's own preview deployment.\n\nStarts by itself (D204): nothing new in repository, grant, credential or spending, and the owner's actions are none. D473 answered A, which moves the dispatch here and supersedes P2-N074's criterion 13.\n\nRecorded 2026-12-04 at the owner's instruction (\"add the notes\"). The execute step's work already exists: majodali/project-orchestrator-service#144, branch t717-p2-n194-preview-reserve, head 1390613, every check green when its session stopped. T717's session finished it on 2026-12-04 and could not close the task, because its connection still pointed at the retired bare /mcp path; the service then closes T717 as stale. The session that next takes this step takes over that pull request: check out the branch, bring it up to main, confirm the criteria against it, and close the task with #144 as its pull request. It opens no second pull request and rewrites nothing that already meets a criterion. That session's parked question is carried here: #144 folds in three small fixes outside the node (a fixture missing mergeCommitSha in panelLeadsCheck.ts, and two test files still posting to the bare /mcp); say at close whether main already has them."
     },
     {
@@ -6950,21 +7083,18 @@
       "kind": "check",
       "title": "Verification of The preview reservation and the tool that takes it",
       "outcome": "P2-N194 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N194",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T831: Criterion 2's test matrix is incomplete: a closed holder is tested for blocked only, not each close status, and no test spreads preview lines over the two months read. Criterion 8 was not exercised: PREVIEW_DEPLOYS carries no token secret or project path for majodali/project-orchestrator-service, so preview_read refuses. Criteria 1, 3-7 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n121-preview-reservation.md",
         "spec": "docs/specs/p2-n121-preview-reservation.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": null
     },
     {
@@ -7010,7 +7140,7 @@
       "kind": "work",
       "title": "The reviewer's page and the process pages on the reservation",
       "outcome": "The reviewer's page and the process pages say that one verification holds the preview stack and that the stack deploys only when a session asks, with the three terms and the daily refresh recorded.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N121",
       "repository": null,
       "after": [
@@ -7024,8 +7154,49 @@
         "plan": "docs/plans/p2-n121-preview-reservation.md",
         "spec": "docs/specs/p2-n121-preview-reservation.md"
       },
-      "done": null,
+      "done": "2026-12-06",
       "note": "Criteria 14 to 17 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. The reviewer's page on a claim that dispatches nothing, preview_reserve, the unnarrowed watch when another task holds the stack (F4) and the early release; task-loop.md and how-we-work.md within their line bounds; vocabulary rows for preview reservation, reserving task and reset state, and none for baseline, whose row keeps Allegro's meaning (D475); open-risks.md on the daily refresh.\n\nWaits for P2-N194 and P2-N196 because criterion 16 pins project-orchestrator-service at the reservation's merge commit. Its work is here, so it carries no repository. Starts by itself (D204); the owner's actions are none."
+    },
+    {
+      "id": "P2-N244",
+      "kind": "check",
+      "title": "Verification of The reviewer's page and the process pages on the reservation",
+      "outcome": "P2-N198 is verified against its outcome.",
+      "stage": "done",
+      "parent": "P2-N198",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n121-preview-reservation.md",
+        "spec": "docs/specs/p2-n121-preview-reservation.md"
+      },
+      "done": "2026-12-06",
+      "note": null
+    },
+    {
+      "id": "P2-N248",
+      "kind": "check",
+      "title": "Verification of A preview a verification can rely on for its own pull request",
+      "outcome": "P2-N121 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N121",
+      "repository": null,
+      "after": [],
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: parked decision(s) D575 open on P2-N121"
+      },
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n121-preview-reservation.md",
+        "spec": "docs/specs/p2-n121-preview-reservation.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N071",
@@ -8665,7 +8836,7 @@
       "kind": "work",
       "title": "The installed package checked against the pin",
       "outcome": "No session runs a script against a service package that is not the pinned commit without being told: the session start hook reinstalls in a cloud session, and where it cannot it names the installed and the pinned commit.",
-      "stage": "executing",
+      "stage": "done",
       "parent": "P2-N218",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -8676,15 +8847,34 @@
         "plan": "docs/plans/p2-n218-copies-current.md",
         "spec": "docs/plans/p2-n218-copies-current-spec.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": "Child A of P2-N218, entered by its break down step (T856). Criteria: 1, 2, 3, 10, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work.\n\nWhat it fixes. plugin/scripts/lib/cloud-install.ts's needsInstall is true only when node_modules/project-orchestrator-service/dist/model/check.js is missing, so a package present but older than the pin passes and every script that loads it is then wrong, not only check and render. That is what gave a session the spurious canonical-format warning whose named remedy, npm run render, stripped fence from a working tree (D515, T779).\n\nBoth commits are readable with no network, under the same key (packages[\"node_modules/project-orchestrator-service\"].resolved) in package-lock.json and node_modules/.package-lock.json, so the comparison costs two file reads (criterion 2).\n\nLeads the four: the smallest, one repository, and the fault that has already cost a working tree. Independent of children B and C. Criterion 3 bars a per-script guard where the hook covers the case. Criterion 10 is a measurement, met by the recorded run, the installed commit and the pinned commit whichever way it falls (RU-019)."
+    },
+    {
+      "id": "P2-N238",
+      "kind": "check",
+      "title": "Verification of The installed package checked against the pin",
+      "outcome": "P2-N228 is verified against its outcome.",
+      "stage": "done",
+      "parent": "P2-N228",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n218-copies-current.md",
+        "spec": "docs/plans/p2-n218-copies-current-spec.md"
+      },
+      "done": "2026-12-05",
+      "note": null
     },
     {
       "id": "P2-N229",
       "kind": "work",
       "title": "The check run by the deployed service's own version",
       "outcome": "This repository's check runs the service version that wrote the renderings, pin lag is reported rather than fatal, and a session is told at its start when its pin is behind the deployed commit.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N218",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -8699,11 +8889,30 @@
       "note": "Child B of P2-N218, entered by its break down step (T856). Criteria: 4, 5, 6, 11, 13, 14, 15, 16 and 17 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work.\n\nThe means is B1, the owner's answer (D530, 2026-12-05): /health carries the build commit, the Checks workflow installs that commit and checks with it, falling back to the pin and saying so. The plan document prices B2 and B3 and says why B1 was recommended; neither is to be built.\n\nTwo pull requests, one node, as P2-N059 did it (T646). Criterion 15 is the companion pull request in majodali/project-orchestrator-service: GET /health answers commit, the value service_identity already answers, unauthenticated and carrying no plan state. It merges and deploys first; until it does, criterion 5's fallback to the pin, named in the log, keeps the Checks honest, so the ordering is not a trap.\n\nCriterion 17 holds B1 to the checked workspace: the pin stays where it is, the install of the reported commit lands outside the workspace, and every other step of the job still runs. Criterion 11 waits for a service deploy that changes a renderer, which is not ours to schedule; the node is not held for it and the criterion is met by the recorded run whenever it happens (RU-019).\n\nThe work changes .github/, which the root fence orchestrator-repo (D429) does not admit. No child of P2-N218 carries a fence and none waits on one: fenceRequired is absent from orchestration/orchestrator.json, and the specification records the question as belonging to whichever node turns fenceRequired on.\n\nIndependent of children A and C."
     },
     {
+      "id": "P2-N246",
+      "kind": "check",
+      "title": "Verification of The check run by the deployed service's own version",
+      "outcome": "P2-N229 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N229",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n218-copies-current.md",
+        "spec": "docs/plans/p2-n218-copies-current-spec.md"
+      },
+      "done": null,
+      "note": null
+    },
+    {
       "id": "P2-N230",
       "kind": "work",
       "title": "A retired address that says where to go",
       "outcome": "A session that calls a retired service address learns the current one and what to do with it, and a session whose address changed under it is told at its next start.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N218",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -8714,8 +8923,27 @@
         "plan": "docs/plans/p2-n218-copies-current.md",
         "spec": "docs/plans/p2-n218-copies-current-spec.md"
       },
-      "done": null,
+      "done": "2026-12-05",
       "note": "Child C of P2-N218, entered by its break down step (T856). Criteria: 7, 8, 9, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work.\n\nA redirect, not a grace period; the plan document says why. P2-N059 removed the bare /mcp route on purpose, because it served the first project in the list and a repository left on it wrote the wrong project's plan; an address that keeps answering for a stated time reinstates that risk for its whole length, and for the sessions most likely to be pointed at the wrong project. The refusal names the current address (/mcp/<owner>/<repo>, the scheme D225 fixed), says the called address is retired, and says to stop and tell the person. T717's session is the case: it finished its work and could not close its task.\n\nTwo pull requests, one node. Criterion 8's change to .claude/agents/planner.md, implementer.md and reviewer.md and to docs/process/how-we-work.md is the companion pull request in majodali/project-orchestrator, and merges first, as P2-N059's criterion 1 did; criterion 14 wants node plugin/scripts/sync_agents.ts --check to pass there. Criterion 9's half is in plugin/scripts/session_start.ts: it says on screen and in the brief when its update of main changed .mcp.json, and that the person should restart the session, because a running session cannot reload its own MCP configuration.\n\nIndependent of children A and B. Writing to majodali/project-orchestrator-service is no reason to wait for the owner (D204), and both repositories are in this project's standing scope (RU-016)."
+    },
+    {
+      "id": "P2-N239",
+      "kind": "check",
+      "title": "Verification of A retired address that says where to go",
+      "outcome": "P2-N230 is verified against its outcome.",
+      "stage": "done",
+      "parent": "P2-N230",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n218-copies-current.md",
+        "spec": "docs/plans/p2-n218-copies-current-spec.md"
+      },
+      "done": "2026-12-05",
+      "note": null
     },
     {
       "id": "P2-N231",
@@ -8764,7 +8992,7 @@
       "kind": "work",
       "title": "The deploy roles' policies in source control",
       "outcome": "The deploy roles' policies and trusts, the operations principals, the apply script and its workflow are checked files in the service repository, and nothing has been applied.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -8775,9 +9003,28 @@
         "plan": "docs/plans/p2-n223-aws-operations.md",
         "spec": "docs/specs/p2-n223-iam-in-source-control.md"
       },
-      "done": null,
+      "done": "2026-12-06",
       "note": "Slot C1a of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 1-10 and 13 of docs/specs/p2-n223-iam-in-source-control.md. Every name it uses is fixed in docs/specs/p2-n223-aws-operations.md, \"The names, fixed once\"; no child invents one.\n\nNothing reaches AWS here. The four deploy-role documents land byte-equal to the pages' blocks, the five bootstrap documents are the owner's to paste at O11, and the apply workflow is not run: C1b is the first apply.\n\nowner-approves, because it adds .github/workflows/ops-apply.yml and the service's App holds no workflows permission (D509, P6-N008). The service repository has no root fence, which is the owner's to approve and the plan declined to ask for, so this node carries none.",
       "mergeRule": "owner-approves"
+    },
+    {
+      "id": "P2-N242",
+      "kind": "check",
+      "title": "Verification of The deploy roles' policies in source control",
+      "outcome": "P2-N232 is verified against its outcome.",
+      "stage": "done",
+      "parent": "P2-N232",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n223-aws-operations.md",
+        "spec": "docs/specs/p2-n223-iam-in-source-control.md"
+      },
+      "done": "2026-12-06",
+      "note": null
     },
     {
       "id": "P2-N233",
@@ -8806,7 +9053,7 @@
       "kind": "work",
       "title": "Rerunning a failed run from the view",
       "outcome": "The owner reruns a failed run's failed jobs from the view, through one allowlisted operation the service records, and nothing else.",
-      "stage": "executing",
+      "stage": "done",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -8817,15 +9064,34 @@
         "plan": "docs/plans/p2-n223-aws-operations.md",
         "spec": "docs/specs/p2-n223-aws-operations.md"
       },
-      "done": null,
+      "done": "2026-12-06",
       "note": "Slot C2 of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 1-3 and 8 of docs/specs/p2-n223-aws-operations.md.\n\nWaits for nothing (RU-018): the allowlist, the view's route and the journal event stand without the IAM documents, so this is the thin slice that runs end to end first.\n\nrerun-failed-run is the allowlist's only member in this slice. Applying the documents is deliberately not in the allowlist: the merge triggers the workflow, and workflow_dispatch is there for the owner (the plan's section 4, item 1, narrowed by the specification). The function holds no AWS power at all (D544): the rerun goes through the App's Actions: Read and write, and no new App permission is asked for.\n\nNo fence: the service repository has no root fence, which is the owner's to approve."
+    },
+    {
+      "id": "P2-N241",
+      "kind": "check",
+      "title": "Verification of Rerunning a failed run from the view",
+      "outcome": "P2-N234 is verified against its outcome.",
+      "stage": "done",
+      "parent": "P2-N234",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n223-aws-operations.md",
+        "spec": "docs/specs/p2-n223-aws-operations.md"
+      },
+      "done": "2026-12-06",
+      "note": null
     },
     {
       "id": "P2-N235",
       "kind": "work",
       "title": "A stack's last failure in plain words",
       "outcome": "A failed production or preview deploy says in its job summary which resource failed and why, and the view's failure report links it.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -8839,6 +9105,28 @@
       "done": null,
       "note": "Slot C3 of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 4, 5 and 8 of docs/specs/p2-n223-aws-operations.md.\n\nWaits for nothing (RU-018): it reads the stack events the deploy roles already grant and adds no AWS power.\n\nowner-approves, added by this break down step and not by the specification, which gave the rule to C1a and C1b alone: criterion 4 changes .github/workflows/deploy.yml and preview.yml, and a pull request that touches a workflow file is merged by the owner, the service's App holding no workflows permission (D509, P6-N008). Without it the service would attempt the merge and GitHub would answer 403, the fault D509 was asked from.\n\nWhat it writes replaces the account number with <ACCOUNT_ID>: a job summary is public where ::add-mask:: does not reach (the specification's finding 2). The step cannot itself fail the run.\n\nNo fence: the service repository has no root fence.",
       "mergeRule": "owner-approves"
+    },
+    {
+      "id": "P2-N240",
+      "kind": "check",
+      "title": "Verification of A stack's last failure in plain words",
+      "outcome": "P2-N235 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N235",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: parked decision(s) D563 open on P2-N235; the merge rule owner-approves on P2-N235"
+      },
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n223-aws-operations.md",
+        "spec": "docs/specs/p2-n223-aws-operations.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N236",
@@ -25691,7 +25979,7 @@
       "id": "T775",
       "node": "P2-N134",
       "step": "execute",
-      "status": "open",
+      "status": "stale",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuNMatmXHzXwFbs4cu",
@@ -25700,7 +25988,7 @@
         "out": null
       },
       "opened": "2026-12-04T21:33:31Z",
-      "closed": null,
+      "closed": "2026-12-05T21:52:46Z",
       "base": "b82a3fb877d16ba4df9074c8e062b66b045d9035",
       "ref": null,
       "pr": null,
@@ -28107,7 +28395,7 @@
       "id": "T857",
       "node": "P2-N223",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mt6bn1Nmnzy5d9hWDk",
@@ -28116,19 +28404,33 @@
         "out": null
       },
       "opened": "2026-12-05T20:09:24Z",
-      "closed": null,
+      "closed": "2026-12-05T20:28:10Z",
       "base": "150dbee9bcdb1572ba27fdb0955d50f261c8a967",
-      "ref": null,
-      "pr": null,
-      "summary": "Break down P2-N223 into children from the accepted specification: enter the six specified children with their outcomes, criteria, repositories and starts, leading with a thin end-to-end slice.",
+      "ref": "2ce2968",
+      "pr": "majodali/project-orchestrator#218",
+      "summary": "Six children entered: P2-N232 (C1a), P2-N233 (C1b, waiting for the owner), P2-N234 (C2) and P2-N235 (C3) as the slices that lead, P2-N236 (C4, this repository, fenced), P2-N237 (C5, identified). #218 corrects the specification: node identifiers in the slot table, two titles reworded, C3 given owner-approves, criterion 6's risk number freed. Checks green.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The specification, corrected: the six children by node identifier",
+          "path": "docs/specs/p2-n223-aws-operations.md"
+        },
+        {
+          "title": "The IAM documents in source control: C1a's and C1b's criteria",
+          "path": "docs/specs/p2-n223-iam-in-source-control.md"
+        },
+        {
+          "title": "The plan for operations on AWS",
+          "path": "docs/plans/p2-n223-aws-operations.md"
+        }
+      ]
     },
     {
       "id": "T858",
       "node": "P2-N228",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuKDLCwF9i5sqK1NsQ",
@@ -28137,11 +28439,11 @@
         "out": null
       },
       "opened": "2026-12-05T20:11:50Z",
-      "closed": null,
+      "closed": "2026-12-05T20:22:33Z",
       "base": "dade83b6c32f444408d3f33b6bb9d458705b5f8c",
-      "ref": null,
-      "pr": null,
-      "summary": "Fix needsInstall to compare installed vs pinned service commit, not just presence of check.js",
+      "ref": "36237a1f2e65cee87f4be833a34755d59a51b0d4",
+      "pr": "majodali/project-orchestrator#217",
+      "summary": "needsInstall now compares the exact commit each lockfile resolves the service package to, no network call; a missing/unreadable record is never assumed to match. Cloud sessions reinstall on mismatch; elsewhere the hook names both commits on screen. Shown live: this session's own stale install (eed3469 vs pin 1f124a2) gave 2 violations/2 warnings; matched, it gives 0/1 (RU-019).",
       "notes": null,
       "taken": "service"
     },
@@ -28149,7 +28451,7 @@
       "id": "T859",
       "node": "P2-N234",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mucvh8uzeeRQG3KBCk",
@@ -28158,11 +28460,11 @@
         "out": null
       },
       "opened": "2026-12-05T20:16:49Z",
-      "closed": null,
+      "closed": "2026-12-05T20:42:38Z",
       "base": "dbb83ed7122c7515089120c37da8f39d0f538d8d",
       "ref": null,
-      "pr": null,
-      "summary": "Add one allowlisted operation, rerun-failed-run, over the view's new POST .../operation route: calls GitHub's rerun-failed-jobs through the installed App and writes one operation-started journal event.",
+      "pr": "majodali/project-orchestrator-service#168",
+      "summary": "Added the rerun-failed-run operation route, its allowlist, the App dispatcher, the operation-started journal event and the view's rerun buttons on the report and the decision, with refusals and the stubbed dispatcher tested. All PR checks are green. Criterion 11's one real rerun through the App could not be run from this session: no GITHUB_APP_ID/GITHUB_APP_PRIVATE_KEY here.",
       "notes": null,
       "taken": "service"
     },
@@ -28170,7 +28472,7 @@
       "id": "T860",
       "node": "P6-N008",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mt12fdSzBcfU8f5X5m",
@@ -28179,11 +28481,11 @@
         "out": null
       },
       "opened": "2026-12-05T20:16:58Z",
-      "closed": null,
+      "closed": "2026-12-05T20:25:35Z",
       "base": "087a334dbecf4a064f729b4fb286ee0438df45f1",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: correct merging.md's hand-merge bullet to match PR #162, which moved the done-move to the verify close reading GitHub's merged state rather than a seam.",
+      "ref": "5947998d791a0445ecbf142ba91f30b295774316",
+      "pr": "majodali/project-orchestrator#219",
+      "summary": "Rework: corrected docs/process/merging.md's hand-merge bullet and the owner-approves section to match PR #162 (service main 4904888) — a verify close itself now finishes an owner-approves node whose pull requests are already merged and has no open parked decision; merge_rule_check covers the rest. Criterion 5 met; criteria 1,2,3,4,6,7 stood already met.",
       "notes": null,
       "taken": "service"
     },
@@ -28191,28 +28493,49 @@
       "id": "T861",
       "node": "P2-N229",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
-      "model": null,
+      "model": "claude-sonnet-5",
       "session": "https://claude.ai/code/session_015Vm2MtEyZ3Zm7GZtKqeRou",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 206,
+        "out": 62425,
+        "cacheRead": 17920826,
+        "cacheWrite": 419702
       },
+      "costSource": "transcript",
       "opened": "2026-12-05T20:17:42Z",
-      "closed": null,
+      "closed": "2026-12-06T00:33:34Z",
       "base": "21f59e1206b3bf350c0131fd8f22b3efc8eca37b",
-      "ref": null,
-      "pr": null,
-      "summary": "Build B1: Checks' State check step installs and runs the service commit /health reports (outside the workspace), falling back to the pin and reporting pin-vs-main lag without failing; /health gains commit; session start reports pin drift.",
+      "ref": "8990974e199a84b946ca7e67b72b1faf8b97884a",
+      "pr": "majodali/project-orchestrator#221",
+      "summary": "B1: State check now runs the service commit /health reports (installed outside the workspace), falls back to the pin naming why, and reports pin-vs-service-main lag without failing. Session start reports the same drift. Companion #165 adds /health's commit field.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The State check and pin-drift change",
+          "path": ".github/workflows/checks.yml"
+        },
+        {
+          "title": "The CI entry point",
+          "path": "plugin/scripts/ci_state_check.ts"
+        },
+        {
+          "title": "The decision logic (install, fallback, pin-vs-main)",
+          "path": "plugin/scripts/lib/ci-state-check.ts"
+        },
+        {
+          "title": "The session start pin-drift line",
+          "path": "plugin/scripts/lib/pin-drift.ts"
+        }
+      ]
     },
     {
       "id": "T862",
       "node": "P2-N235",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtMn6C2Y2zQsoF6djR",
@@ -28221,11 +28544,11 @@
         "out": null
       },
       "opened": "2026-12-05T20:18:18Z",
-      "closed": null,
+      "closed": "2026-12-05T20:34:37Z",
       "base": "d0c5f3b00b8d33110d62fa651e83ee2b6e2e4651",
-      "ref": null,
-      "pr": null,
-      "summary": "Add a stack's last CloudFormation failure, in plain words, to the deploy job summary and link it from the view's failure report (criteria 4, 5, 8 of P2-N223's spec).",
+      "ref": "f32f51a8d138b89b2467a56652b9806112935b94",
+      "pr": "majodali/project-orchestrator-service#167",
+      "summary": "Added a failure-reporting step to deploy.yml and preview.yml: writes the stack's first *_FAILED event (resource, reason, stack status, rollback) to the job summary in plain words, masking the account number, never failing the run. The view's merge-watch-failed report now also names and links the failing run's own summary page. All six CI checks pass.",
       "notes": null,
       "taken": "service"
     },
@@ -28233,7 +28556,7 @@
       "id": "T863",
       "node": "P2-N224",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuGtgb3spHB34o1RUR",
@@ -28242,11 +28565,1547 @@
         "out": null
       },
       "opened": "2026-12-05T20:19:23Z",
-      "closed": null,
+      "closed": "2026-12-05T20:28:44Z",
       "base": "349eb6604e3243b147a0382bf5022664d9044db6",
+      "ref": "2d2804e035db5832a1f8c012225fde3c566e06f0",
+      "pr": "majodali/project-orchestrator-service#161",
+      "summary": "All six criteria met. T850's three defects fixed at 2d2804e: ArnLike, the two nonexistent apigateway actions dropped, both S3 ARNs explained. Criterion 2 proven by Deploy 47477060298 and Preview deploy 47538072081, both success with their Deploy steps. Coverage check fires both ways on merge ref 7e2291b9. Six CI checks green.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Production deploy-role policy, corrected",
+          "path": "docs/deploy-role-permissions.md"
+        },
+        {
+          "title": "Preview deploy-role policy, corrected",
+          "path": "docs/deploy-role-permissions-preview.md"
+        },
+        {
+          "title": "The resource-type coverage check (criterion 3)",
+          "path": "test/deployRolePermissionCoverage.test.ts"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "process",
+          "text": "Criterion 2 evidence: Deploy 47477060298 (success, 19:49Z) and Preview deploy 47538072081 (success, 15:45Z), both at main 1f124a29; each run's Deploy, smoke test and promote steps succeeded."
+        },
+        {
+          "kind": "process",
+          "text": "Deploy failed on every run to 03:40Z 2026-12-05 and passed on all three since 19:49Z, latest 47562465074 at main 49048886; Preview deploy the same, latest 47564723575 at 20:19Z."
+        },
+        {
+          "kind": "process",
+          "text": "PR #161's template.yaml predates P2-N190, so the coverage check sees 8 resource types on the branch and 11 on merge ref 7e2291b9. CI tests the merge ref; I verified both there."
+        },
+        {
+          "kind": "documentation",
+          "text": "T818's unconfirmed risk that the preview SQS Resource exceeds SQS's 80-character FIFO name limit is settled: preview deploys 47538072081 and 47564723575 created both queues and passed."
+        },
+        {
+          "kind": "test-gap",
+          "text": "The note asks criterion 3's check to also catch an action name no AWS service defines, 'if it can'. It does not, and neither the test nor the PR says why; apigateway:TagResource was that class."
+        },
+        {
+          "kind": "test-gap",
+          "text": "The coverage map stays hand-maintained: a type and Sid added without the statement granting that type's actions reads as covered, failing only at the next deploy. The test discloses this."
+        },
+        {
+          "kind": "documentation",
+          "text": "Still no docs/runbook.md entry for applying the three statements, unlike the identical P2-N188 fault, which gives the owner numbered IAM console steps and a Verify step for both roles."
+        },
+        {
+          "kind": "process",
+          "text": "D553, open on P2-N222, asks the owner to apply the corrections and re-run both deploys; the note records those corrections as the owner's own and both deploys passed after. Asked at this close."
+        },
+        {
+          "kind": "process",
+          "text": "task_open answered HTTP 500, then the resend on the same idempotencyKey committed T863 with no duplicate task. A recurrence of the fault T845 and T805 recorded."
+        },
+        {
+          "kind": "process",
+          "text": "gh api and api.github.com reads of majodali/project-orchestrator-service were refused 403 for this session; add_repo with access push attached it, and the two runs were then read directly."
+        }
+      ]
+    },
+    {
+      "id": "T864",
+      "node": "P2-N230",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtxepjkxZXKLibvDbB",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T20:21:45Z",
+      "closed": "2026-12-05T20:29:48Z",
+      "base": "990c226ff49f37612a2ca3417542c079eccbf1be",
+      "ref": "e994c1f644923fc4819e7aada881c8ca6f06fca3",
+      "pr": "majodali/project-orchestrator-service#166",
+      "summary": "The bare /mcp refusal now names the current address, says it's retired, and says to stop and tell the person (criterion 7). Companion PR #220 in majodali/project-orchestrator covers criteria 8-9 (role pages, how-we-work.md, session-start restart notice); all checks green on both.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T865",
+      "node": "P6-N042",
+      "step": "verify",
+      "status": "blocked",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuBQGnNnWJWGkR7RtD",
+      "tokens": {
+        "in": 76,
+        "out": 26638,
+        "cacheRead": 3904226,
+        "cacheWrite": 109040
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-05T21:53:38Z",
+      "closed": "2026-12-05T22:00:02Z",
+      "base": "b5070daee9021820edb32ea606c149334a59b389",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N222, the deploy roles' statements for the held state, against its six criteria, after the rework for T850's three unmet points.",
+      "summary": "Criterion 5 not met: docs/process/task-loop.md (stage-table note, line 31; Pull requests and done, line 191) and docs/process/how-we-work.md (line 20) still say an owner-approves pass does not finish the node, which test/mergeRule.test.ts's criterion-8 cases reverse. merging.md is now correct. Criteria 1, 2, 3, 4, 6, 7 met.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "docs/process/task-loop.md:31-33 \"under owner-approves the pass does not finish the node\" contradicts test/mergeRule.test.ts:1123: all PRs merged, no parked decision, the close does the done move."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "docs/process/task-loop.md:190-193 (Pull requests and done) makes the same unqualified claim: \"under owner-approves, a passing verify close holds the node for the owner instead\"."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "docs/process/how-we-work.md:20-23: \"owner-approves leaves it for the owner's accept, a noticed hand merge or the owner's instruction instead\" - same unqualified claim."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/vocabulary.md:250's merge rule row carries the same unqualified claim. It is child B's criterion 5, not criterion 5's pages, so it does not fail this verification."
+        },
+        {
+          "kind": "process",
+          "text": "Child B's criterion 3 demands the sentence that now contradicts the tests. The rework needs a qualifying clause, not a deletion, to satisfy both it and P6-N008's criterion 5."
+        },
+        {
+          "kind": "documentation",
+          "text": "merging.md says the close \"first reads\" merged state; src/stateTools.ts:2834 reads it only when no parked decision is open and the rule is owner-approves. Same outcome, the order is imprecise."
+        },
+        {
+          "kind": "process",
+          "text": "D550 chose that the attached assistant open the one-sentence pull request and the owner merge it; the correction instead came as P6-N008's execute rework T860 (PR #219), which the service merges."
+        },
+        {
+          "kind": "test-gap",
+          "text": "The hand-merge journal assertion, test/mergeRule.test.ts:753, checks event, node and path but not rule, unlike the accept (675) and instruction (581) cases."
+        },
+        {
+          "kind": "process",
+          "text": "gh api to majodali/project-orchestrator-service is refused for this session; the service was read from a git clone at main 3afb40e instead, and its merge commits used in place of the PR API."
+        }
+      ]
+    },
+    {
+      "id": "T866",
+      "node": "P2-N238",
+      "step": "verify",
+      "status": "blocked",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqzjVdi2D54sD8ycHv",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T21:56:21Z",
+      "closed": "2026-12-05T22:05:12Z",
+      "base": "10486829f5956c1aecbd16ce9eb3c44b9b99a99b",
+      "ref": null,
+      "pr": null,
+      "summary": "Criterion 10 not met: the record shows a pre-fix stale run (eed3469 vs pin 1f124a2) and a matched run, but names no run of the fixed hook or installForCloud bridging them — the session-side reading the specification says is not criterion 10 met. Criteria 1, 2, 3, 13, 14 met; my own runs pass.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 10: no run of the fixed hook or installForCloud is recorded. #217's 'before' reading is pre-fix, and its 'after' reading names no mechanism for how the install came to match the pin."
+        },
+        {
+          "kind": "defect",
+          "text": "cloud-install.ts: a cloud session whose npm ci fails reports only '`npm ci` finished, but the installed commit still does not match the pin' and names neither commit, unlike the non-cloud line."
+        },
+        {
+          "kind": "defect",
+          "text": "resolvedCommit slices after indexOf('#'), so a resolved value with no '#' yields the whole URL as the commit. It fails safe toward mismatch, but no test covers it."
+        },
+        {
+          "kind": "process",
+          "text": "A checkout with package-lock.json absent still answers not-needed, so a missing pin record is not reported there. Pre-existing not-a-checkout guard, kept unchanged by this work."
+        },
+        {
+          "kind": "process",
+          "text": "Untested here: whether npm ci in a cloud session can fetch git+ssh://.../project-orchestrator-service. If it cannot, criterion 1's reinstall fails in situ, and criterion 10's run would show it."
+        }
+      ]
+    },
+    {
+      "id": "T867",
+      "node": "P2-N239",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mtp9MRrtBMfFnZ8m7f",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T21:56:57Z",
+      "closed": "2026-12-05T22:02:25Z",
+      "base": "7f87d10fddf116bfa53f1fe3d33a2bea93d64896",
+      "ref": null,
+      "pr": null,
+      "summary": "All five criteria met. PR #166 (e994c1f): the bare /mcp refusal names the retired address, the current one, and to stop and tell the person. PR #220 (8f20156): role pages, how-we-work.md, and the session-start .mcp.json restart notice. All checks green; sync_agents --check passes.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "Service repo README.md:223 still says the bare /mcp refusal names that a project path is required; PR #166 replaced that message. Outside criteria 7-9, 13, 14, so it fails nothing."
+        },
+        {
+          "kind": "process",
+          "text": "R21 recurred: task_open for T867 answered Internal Server Error twice though the claim had committed; the same-key resend was not replayed. One task only, no duplicate. D529 gives it no node."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/open-risks.md numbers two risks R21: pin lag (line 271) and an errored write that already committed (line 319). D554 cites R21 as the second. No R22 exists."
+        }
+      ]
+    },
+    {
+      "id": "T868",
+      "node": "P2-N240",
+      "step": "verify",
+      "status": "needs-judgment",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MryJTM6yMHtUvN8fkt",
+      "tokens": {
+        "in": 68,
+        "out": 25174,
+        "cacheRead": 3068771,
+        "cacheWrite": 90194
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-05T21:57:19Z",
+      "closed": "2026-12-05T22:04:30Z",
+      "base": "7d45f3b7e7141320bc1b590df73d8a39a4b9fc32",
+      "ref": null,
+      "pr": null,
+      "summary": "Criteria 4 and 8 met: I ran scripts/stack-failure-summary.sh against a fake aws (plain words, <ACCOUNT_ID> masking, exit 0 on every guarded path), both workflows set STACK_NAME and AWS_REGION, DescribeStackEvents was already granted, six checks pass. Criterion 5's code and test are met; its recorded-against-a-real-failure half is not, and is D558's twin.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5's recorded half: no merge-watch-failed report naming and linking a run exists against a real failure or a failing preview deploy; only test/viewPages.test.ts asserts it."
+        },
+        {
+          "kind": "documentation",
+          "text": "src/view/parts.ts failedWatchRuns' comment says \"run number\"; the label \"run #<id>\" carries the Actions run_id taken from details_url, not the run's display number."
+        },
+        {
+          "kind": "defect",
+          "text": "stack-failure-summary.sh exits 1 when STACK_NAME or AWS_REGION is unset or empty (its :? guards). Both workflows set them and the step runs only on failure(), so no run's conclusion changes."
+        },
+        {
+          "kind": "process",
+          "text": "T862 closed P2-N235 as closed with criterion 5's live-run half unverified, named in the PR body rather than as an ask; its twin on P2-N234 was raised as D558."
+        }
+      ]
+    },
+    {
+      "id": "T869",
+      "node": "P2-N232",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mtj1Xvf8PtWUAHAdse",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T21:57:35Z",
+      "closed": "2026-12-05T22:15:41Z",
+      "base": "7f2b8b61d19f0335534f34f1624d1fa3125456af",
+      "ref": "3eb70664aa219204845e7edc4f195cfa06d12485",
+      "pr": "majodali/project-orchestrator-service#169",
+      "summary": "Added ops/iam/ (4 deploy-role docs byte-equal to the pages, 5 bootstrap docs, manifest.json), scripts/ops-apply.sh, .github/workflows/ops-apply.yml, a drift-check job in checks.yml, docs/runbook.md O11, docs/ops-iam-boundary-review.md, CODEOWNERS, and both pages' O7 amendments. Nothing applied to AWS. Build/test/lint/format pass.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The operations boundary, checked statement by statement",
+          "path": "docs/ops-iam-boundary-review.md"
+        }
+      ]
+    },
+    {
+      "id": "T870",
+      "node": "P2-N194",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mt5KNgEwradFCtqH3K",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T21:58:08Z",
+      "closed": "2026-12-05T22:03:40Z",
+      "base": "475a6d178c1588de606205a04b798ff0b9e9967c",
+      "ref": "8728d9acc68612585f522a2bb5c496f1ef875da4",
+      "pr": "majodali/project-orchestrator-service#144",
+      "summary": "D538 answered; merged main (#161) into t717-p2-n194-preview-reserve, no conflicts. Build, 1461 tests, lint, format, bundle:lambda, and CI all green on 8728d9a. Confirmed criteria 1-7 met (T832's criterion-2 fix holds); main keeps the three folded-in fixes. Criterion 8 awaits the reviewer's live verify.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T871",
+      "node": "P2-N134",
+      "step": "execute",
+      "status": "needs-judgment",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuKpY4gzdSaoQiJLBg",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T22:05:56Z",
+      "closed": "2026-12-05T22:17:55Z",
+      "base": "e985cf2ff6f1316d842fabe5e0b2fe09279901ed",
+      "ref": null,
+      "pr": "majodali/project-orchestrator-service#170",
+      "summary": "Added smoke-test check 5 (task_open/task_close stale against the fixture's P1-N002) wired before the promote step, with tests and docs, meeting criterion 4. Criterion 5 (D264's deliberate failure) needs check 5 merged to main first, so its sequencing is raised as an ask rather than assumed.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T872",
+      "node": "P2-N220",
+      "step": "verify",
+      "status": "needs-judgment",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mt5qPHWdYWf3UpWUtB",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T22:08:09Z",
+      "closed": "2026-12-05T22:16:51Z",
+      "base": "0aeae577e4399b8a35601bdccb61afa2131a202d",
+      "ref": "8728d9acc68612585f522a2bb5c496f1ef875da4",
+      "pr": "majodali/project-orchestrator-service#144",
+      "summary": "Criteria 1-7 met: the two journal lines and the derivation, preview_reserve's dispatch and reservation, its five refusals, the F1 race, re-dispatch and release, and the claim's dispatch-free previewReservation; 1461 tests and CI green on 8728d9a. Criterion 8 cannot be exercised before merge: the preview stack's PREVIEW_DEPLOYS is empty and production lacks the tool. One ask.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The preview deploy step, which sets no PREVIEW_DEPLOYS",
+          "path": ".github/workflows/preview.yml"
+        },
+        {
+          "title": "preview_reserve and the claim's previewReservation",
+          "path": "src/stateTools.ts"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 8 not exercised: preview_reserve is only in #144, so production lacks it, and the preview stack's PREVIEW_DEPLOYS is empty (preview.yml sets none), so no reserve can succeed there."
+        },
+        {
+          "kind": "defect",
+          "text": "preview_reserve's three skip entries (bad ref, other repository, not open) still lack dispatched: false, which the claim answered before this change; section 2 lists it as a field (T831)."
+        },
+        {
+          "kind": "defect",
+          "text": "A check node whose parent carries no pull request is refused 'has no preview in PREVIEW_DEPLOYS' (resolvePreviewTarget's 'none' collapse) - a reason that is not the cause (RU-013, T831)."
+        },
+        {
+          "kind": "test-gap",
+          "text": "preview_reserve's failed-dispatch path (dispatched: false with error and manualDispatch) has no test: previewDispatch.test.ts's was deleted with the claim's dispatch and not re-added (T831)."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Only the first of the ten refusal tests asserts nothing was committed; criterion 4's 'nothing written' rests for the other nine on the code returning before any appendJournalLine."
+        },
+        {
+          "kind": "process",
+          "text": "The branch t717-p2-n194-preview-reserve is named for stale task T717, not T824, T832 or T870 which carried the work. The node's note directed that takeover, so this is not a failure."
+        },
+        {
+          "kind": "process",
+          "text": "task_open answered HTTP 500 after committing T872; the resend with the same idempotencyKey did not replay it but refused 'P2-N220 offers no step: task T872 is open on it'."
+        }
+      ]
+    },
+    {
+      "id": "T873",
+      "node": "P2-N228",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtEKNMx5qKYYGJxUT1",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T22:09:08Z",
+      "closed": "2026-12-05T22:14:05Z",
+      "base": "1e2a5ea5c80143629284cfa2e53e405eb542ba4d",
+      "ref": "36237a1f2e65cee87f4be833a34755d59a51b0d4",
+      "pr": "majodali/project-orchestrator#217",
+      "summary": "Rework: criterion 10 now records a run of the fixed installForCloud itself, not two separate check states. This real cloud session's own stale install (eed3469 vs pin 1f124a2) was bridged by running the fixed hook, which reinstalled to match the pin; npm run check went from 2 violations/2 warnings to 0/1. No code change; PR #217 body updated.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T874",
+      "node": "P2-N240",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mt5ptnbsCZMqyuZviP",
+      "tokens": {
+        "in": 72,
+        "out": 29063,
+        "cacheRead": 3444868,
+        "cacheWrite": 98850
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-05T22:09:35Z",
+      "closed": "2026-12-05T22:18:11Z",
+      "base": "e218757acce6a7d68f9946068c36c26b5f58bcfc",
+      "ref": null,
+      "pr": null,
+      "summary": "Criteria 4 and 8 met: I ran scripts/stack-failure-summary.sh against four fake aws builds (plain words, <ACCOUNT_ID> masking, exit 0 on every guarded path), both workflows carry STACK_NAME and AWS_REGION, DescribeStackEvents was already granted, six checks green, build/lint/format/tests pass in a read-only clone. Criterion 5's code half met; its real-failure record is parked, per D560 and D558.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "Criterion 5's real-failure half cannot be reached before the merge: owner-approves holds the merge, and the merge-watch-failed page sits behind the view's sign-in. Carried as this close's parked ask."
+        },
+        {
+          "kind": "defect",
+          "text": "stack-failure-summary.sh masks only the account number sts get-caller-identity returns; if that call fails while describe-stack-events succeeds, an ARN in the status reason prints unmasked. Observed."
+        },
+        {
+          "kind": "defect",
+          "text": "runSummaryUrl accepts only .../actions/runs/<run>/job/<job>; a details_url carrying a query or another shape silently drops the run from the report. This project's captured examples carry none."
+        },
+        {
+          "kind": "documentation",
+          "text": "parts.ts and PR #167 cite docs/backlog.md for the captured details_url example; the examples are in docs/plan.md and docs/archive/backlog.md, not today's docs/backlog.md."
+        },
+        {
+          "kind": "process",
+          "text": "test/viewPages.test.ts's existing failedWatchRepo fixture had its detailsUrl changed to a job URL, which criterion 5's derivation requires; no existing assertion was changed or weakened."
+        },
+        {
+          "kind": "process",
+          "text": "preview_read answered serves:false twice for PR #167, the endpoint at 782c004 then 3c15804 against expected 813f13e: the shared preview stack lets another PR displace a reviewer's reading."
+        }
+      ]
+    },
+    {
+      "id": "T875",
+      "node": "P2-N234",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mqc1kf1JCVXS3ZU4nP",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T22:10:16Z",
+      "closed": "2026-12-05T22:12:18Z",
+      "base": "c98c7204f46b101909738a8b5a5410d53b195473",
+      "ref": "d91e485ed8685bd3bdbff08da46189aef577644c",
+      "pr": "majodali/project-orchestrator-service#168",
+      "summary": "D558 resolved T859's needs-judgment ask: the live rerun happens after this PR merges and deploys, through the deployed view. No new changes needed — PR #168's checks are all green and the branch is clean against main. Closing so verification and merge can proceed; the owner performs the real rerun afterward.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T876",
+      "node": "P2-N241",
+      "step": "verify",
+      "status": "blocked",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqmBfyBdDTCtxs1nAW",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T22:13:20Z",
+      "closed": "2026-12-05T22:18:24Z",
+      "base": "13cab40a648857dbdb9825e38a82bc8f00ef0b71",
+      "ref": null,
+      "pr": null,
+      "summary": "Criterion 2 not met: the operation reruns on the view's project, not the run's own repository. The form and route carry no repository, so a button on a merge-watch report for project-orchestrator-service (15 of 16 recorded) would 404. Criteria 1, 3 and 8 met. The real rerun remains outstanding under D558.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "defect",
+          "text": "parts.ts posts the run id to the view project's own operation path; routes.ts reruns on that path's owner/repo, not the run's repository, so a cross-repository run 404s."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 2 (plan 11): no real rerun of a failed post-merge check was performed; D558 defers it to after merge and deploy."
+        },
+        {
+          "kind": "test-gap",
+          "text": "test/viewOperation.test.ts asserts rerun(majodali, project-orchestrator, 47214781659); that run is a project-orchestrator-service run (D477's line), so the test fixes the wrong pairing."
+        },
+        {
+          "kind": "process",
+          "text": "Under on-green, criterion 2's real rerun cannot be evidenced before the node closes: the merge that deploys the code is the service's own act on a closed verification."
+        }
+      ]
+    },
+    {
+      "id": "T877",
+      "node": "P2-N238",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuQqudTiECFmk1dGTP",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T22:14:59Z",
+      "closed": "2026-12-05T22:23:19Z",
+      "base": "9633e66fd7f4b271dbe87c799b29356d244d9741",
+      "ref": "36237a1f2e65cee87f4be833a34755d59a51b0d4",
+      "pr": "majodali/project-orchestrator#217",
+      "summary": "Verified P2-N228 on #217 (36237a1f): criteria 1, 2, 3, 10, 13, 14 met. I reproduced criterion 10 in this cloud session — stale install eed3469 against pin 1f124a2 gave 2 violations/2 warnings; the fixed hook reinstalled to the pin; check then 0/1. Tests 286/286, lint, tsc, format, check pass.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "defect",
+          "text": "resolvedCommit slices after '#', so a resolved value with no '#' is compared whole as a URL. Harmless today: both lockfiles record the same git+ssh#commit form."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 10 cannot be shown by a literal session start until #217 merges: both the record and my run call the fixed installForCloud the way session_start.ts calls it."
+        },
+        {
+          "kind": "process",
+          "text": "My first task_open answered 'Internal Server Error'; the resend with the same idempotencyKey committed once as T877, no duplicate task. R21/D554's pattern, recurring."
+        }
+      ]
+    },
+    {
+      "id": "T878",
+      "node": "P2-N242",
+      "step": "verify",
+      "status": "blocked",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuZWovUmbrqDpLuYp9",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T22:33:55Z",
+      "closed": "2026-12-05T22:40:05Z",
+      "base": "b169f59752b5a576bff8b23bcfd8fb3497d0f328",
+      "ref": "3eb70664aa219204845e7edc4f195cfa06d12485",
+      "pr": "majodali/project-orchestrator-service#169",
+      "summary": "Verified at #169 head 3eb7066 from a read-only clone; all seven repository checks pass. Criteria 1-4, 6-10 and 13 met. Criterion 5 not met: the grants and denials match exactly, but no action in either operations role's document is cited to IAM's actions table, as the spec and plan criterion 4 require.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5: no action in ops/iam/operations-role.policy.json or operations-read-role.policy.json is cited to IAM's actions table anywhere in #169; both deploy-role pages cite theirs."
+        },
+        {
+          "kind": "documentation",
+          "text": "scripts/ops-apply.sh's header says no rendered document reaches a log line, but plan prints each rendered target (account masked). That bullet and the print-the-diff bullet conflict."
+        },
+        {
+          "kind": "documentation",
+          "text": "O11 sections a-e each carry a Verify line; f, the two repository variables, carries none. AWS_OPS_ROLE_ARN is first exercised only by C1b's apply job."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/runbook.md's own O7 sections still read as a console paste; only the two deploy-role pages carry the derivation, not the thing pasted amendment."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 13 names the route check; the service's checks workflow has no such job, its seventh being Browser checks. All seven jobs passed on 3eb7066."
+        },
+        {
+          "kind": "process",
+          "text": "task_open for T878 answered Internal Server Error after committing the claim; the resend with the same idempotencyKey refused ('task T878 is open on it') instead of the first result."
+        }
+      ]
+    },
+    {
+      "id": "T879",
+      "node": "P6-N011",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtmEDpqBUFkY8Dsrsz",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T22:34:43Z",
+      "closed": "2026-12-05T22:36:03Z",
+      "base": "1b54b3df4082da37a559cf7fd1aabf50b5ecf75e",
+      "ref": null,
+      "pr": null,
+      "summary": "Closed majodali/project-orchestrator-service#164 unmerged: D552 struck P6-N011's criterion 2 (the live preview-run exercise), so the fixture-budget change #164 carried serves nothing. Child A's own criteria/tests (1-9) already cover the mechanics; criteria 1, 3, 4 already verified per the node's note. Left branch t847-p6-n011-fixture-run-budget in place (session's branch-delete permission was denied).",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T880",
+      "node": "P2-N234",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2MsdpTJveF6mQnAujXE",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T22:36:11Z",
+      "closed": "2026-12-05T22:51:08Z",
+      "base": "c9fb1354c66e85974317a37f83df9dcee424cfe6",
+      "ref": "c2b098c8d99bc5efd7066deb636ef8c06297637e",
+      "pr": "majodali/project-orchestrator-service#168",
+      "summary": "Fixed criterion 2: the rerun-failed-run button and route now carry the run's own repository, not the viewing project's, so a cross-repository merge-watch report's button reruns on the right repo instead of 404ing. Added tests for the cross-repo case, the malformed-repository refusal and the same-project fallback. All PR checks green (build, test, lint, format, SAM validate --lint, browser checks).",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T881",
+      "node": "P2-N134",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsShy1NF3U4iz6DWTg",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T22:36:44Z",
+      "closed": "2026-12-05T22:37:47Z",
+      "base": "05377e66d1b3b5d6c6b2ab3bfb2cb35d13456b73",
+      "ref": "459149d9385d7f71e1a9224b44a504dba029e593",
+      "pr": "majodali/project-orchestrator-service#170",
+      "summary": "D562 resolved the sequencing ask (option A): no new code needed. PR #170 still implements smoke-test check 5 (criterion 4), CI green, mergeable. Criterion 5 (D264's deliberate failure, mirroring P2-N016's G5) needs check 5 live on main first, so it is proven by a separate deliberate-break pull request and revert once this merges, recorded then as a follow-up.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T882",
+      "node": "P6-N039",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqrD2xr8crr14ZMZBn",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T22:37:31Z",
+      "closed": "2026-12-05T22:44:49Z",
+      "base": "bcc092d188e2e9c13a18d4a07c068619c20d3b3a",
+      "ref": null,
+      "pr": null,
+      "summary": "Criteria 1, 3 and 4 met at main 4fa8f2c and service 0f3b2bf: both children done, #154 and #207 merged with green checks, plan-state check clean, all six test items pass (1429 tests, 4 skipped), both asks carried in the settings and the pages. Criterion 2 struck by D552.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "P6-N011's plan still carries criterion 2 unamended and its Asks say ask 2 is open; D552 struck it and D453 was answered 2026-12-03. Only the node's note records either. Third report (T813, T843)."
+        },
+        {
+          "kind": "test-gap",
+          "text": "runReadMeasures' ten-task fixture sums implementer over three models but asserts only modelsPerRole's keys and 4458 bytes; usageAndModels' own test gives each role one model. Third report."
+        },
+        {
+          "kind": "process",
+          "text": "Branch t847-p6-n011-fixture-run-budget is still on the service remote at ae51e5a after T879 closed #164 unmerged; T879 records its branch-delete permission was denied."
+        },
+        {
+          "kind": "process",
+          "text": "task_open answered \"Internal Server Error\" although it committed T882; the next plan_read failed once the same way, then succeeded. No write was lost; the claim was confirmed by reading the plan."
+        }
+      ]
+    },
+    {
+      "id": "T883",
+      "node": "P2-N243",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mqk5BmvBZQt6Bswsh2",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T22:41:25Z",
+      "closed": "2026-12-05T22:47:03Z",
+      "base": "a3ce6e6dbb2d1d80b496c1bb3f2c7b8f35b7f129",
+      "ref": "459149d9385d7f71e1a9224b44a504dba029e593",
+      "pr": "majodali/project-orchestrator-service#170",
+      "summary": "Criterion 4 met: deploy.yml passes WRITE_CHECK_PROJECT=majodali/orchestrator-preview to smoke check 5 (task_open then task_close stale), which runs after checks 1-4 and before Promote; a failure exits non-zero, so promotion is skipped. Tests pass locally, six CI checks green. Criterion 5 undemonstrated, deferred by D562 and D264 to a post-merge deliberate run.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Smoke test check 5, the fixture write",
+          "path": "scripts/smoke-test.sh"
+        },
+        {
+          "title": "Deploy: smoke test before Promote — repoint live",
+          "path": ".github/workflows/deploy.yml"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5 (D264's deliberate red Deploy run, live unmoved) is not demonstrated: it needs check 5 live on main. D562 option A defers it to a deliberate-break PR and revert after merge."
+        },
+        {
+          "kind": "process",
+          "text": "No follow-up node yet carries criterion 5's proof. P2-N134 completes with the last clause of its outcome ('proven to fail on a deliberate run') unproven unless the owner places that node."
+        },
+        {
+          "kind": "defect",
+          "text": "scripts/smoke-test.sh check 5 hardcodes nodeId P1-N002 and step plan inside the task_open JSON, while WRITE_CHECK_NODE/WRITE_CHECK_STEP feed only the messages; the two can drift apart silently."
+        }
+      ]
+    },
+    {
+      "id": "T884",
+      "node": "P2-N232",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqurJaeWCmtYdrfwUj",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T22:42:32Z",
+      "closed": "2026-12-05T22:49:57Z",
+      "base": "45fa6dbc65f9b329b305483160500b213a70b32b",
+      "ref": "2471ae1e4450a0505557f3afcbb0cefd77f377ef",
+      "pr": "majodali/project-orchestrator-service#169",
+      "summary": "Fixed T878's failed criterion 5: added a \"Both roles' actions, cited to IAM's actions table\" section in docs/runbook.md O11, citing every iam: action in operations-role.policy.json and operations-read-role.policy.json to the Service Authorization Reference's IAM actions table (role* vs policy* resource types), matching how the two deploy-role pages cite theirs. All seven repository checks pass on PR #169 at 2471ae1.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T885",
+      "node": "P2-N220",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsnnDHfmzMSqwtkpTU",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T23:00:24Z",
+      "closed": "2026-12-05T23:06:30Z",
+      "base": "027a7059e1cc306faa305c5bacb1495527559999",
+      "ref": "8728d9acc68612585f522a2bb5c496f1ef875da4",
+      "pr": "majodali/project-orchestrator-service#144",
+      "summary": "Criteria 1-7 met against #144 at 8728d9a: the two journal lines and the earliest-unreleased derivation, preview_reserve's dispatch, reservation and five refusals, the F1 race, re-dispatch and release, and the claim's dispatch-free previewReservation. 1461 tests pass in a read-only clone; CI's six checks green. D561 carries criterion 8 to P2-N198's verification.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "preview_reserve and the claim's previewReservation",
+          "path": "src/stateTools.ts"
+        },
+        {
+          "title": "The reservation's tests, including the F1 race",
+          "path": "test/previewReserve.test.ts"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "process",
+          "text": "Criterion 8's carry under D561 reaches no record P2-N198 will read: D561 sits on P2-N220, while P2-N198's note and the spec's criterion 8 still say \"this pull request's own preview deployment\"."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Criterion 6's \"no second line\" rests on reservation.since being unchanged, but the test clock is frozen at NOW, so a second line would not change it; no test reads the journal's lines."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Criterion 5's test never asserts the later writer's own preview-released line; its line is also later than the seeded one, so T002 would hold the stack either way."
+        },
+        {
+          "kind": "test-gap",
+          "text": "preview_reserve's failed-dispatch path (dispatched: false, error, manualDispatch) has no test: previewDispatch.test.ts's was deleted with the claim's dispatch and not re-added (T831, T872)."
+        },
+        {
+          "kind": "defect",
+          "text": "preview_reserve's three skip entries (bad ref, other repository, not open) lack dispatched: false, which section 2 lists among a reserve entry's fields; third record (T831, T872)."
+        },
+        {
+          "kind": "defect",
+          "text": "A check node whose parent carries no pull request is refused 'has no preview in PREVIEW_DEPLOYS' (resolvePreviewTarget's 'none' collapse) - a reason that is not the cause (RU-013); third record."
+        },
+        {
+          "kind": "process",
+          "text": "The branch t717-p2-n194-preview-reserve is named for stale T717, not T824, T832 or T870. No other pull request used it. The node's note directed the takeover, so this is not a failure."
+        },
+        {
+          "kind": "process",
+          "text": "task_open answered HTTP 500 after committing T885, the fault T872 recorded; plan_read showed the task open, so the claim held and no resend was made."
+        }
+      ]
+    },
+    {
+      "id": "T886",
+      "node": "P2-N242",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqihbShNdAFtb3Nc4R",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T23:01:40Z",
+      "closed": "2026-12-05T23:08:06Z",
+      "base": "9b6d43965ec5f0d1a077086661ece1a0bcbf95bc",
+      "ref": "2471ae1e4450a0505557f3afcbb0cefd77f377ef",
+      "pr": null,
+      "summary": "Verified at #169 head 2471ae1 from a read-only clone; all seven repository checks pass. Criteria 1-10 and 13 met. The rework's runbook section cites every action of both operations roles to IAM's actions table. The boundary review's statement counts re-derived from the JSON and match. No service-owned file changed.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "Spec's ops-apply.sh bullet \"no rendered document reaches a log line\" conflicts with \"plan prints the diff\" (D543); read as no artifact plus the account masked first, as the script does."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 13 names a \"route check\" no job implements; it is test/routeGatewayCoverage.test.ts in the Test job, which passes. The Browser checks job the criterion omits also passes."
+        },
+        {
+          "kind": "documentation",
+          "text": "O11's f (repository variables) and g (CODEOWNERS) carry no Verify line of their own; the whole-O11 verify covers both, and g is a checked file with no owner console step."
+        },
+        {
+          "kind": "documentation",
+          "text": "The boundary admits iam:UpdateAssumeRolePolicy, which neither deploy policy grants; disclosed in docs/ops-iam-boundary-review.md, and a boundary caps rather than grants, so it widens nothing."
+        }
+      ]
+    },
+    {
+      "id": "T887",
+      "node": "P2-N241",
+      "step": "verify",
+      "status": "blocked",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Msq4PengE19j127SNP",
+      "tokens": {
+        "in": 48,
+        "out": 17306,
+        "cacheRead": 2066666,
+        "cacheWrite": 82750
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-05T23:03:03Z",
+      "closed": "2026-12-05T23:07:10Z",
+      "base": "91fd557872d5d7d1a122a255af84523d15a04a01",
+      "ref": null,
+      "pr": null,
+      "summary": "Criterion 8 not met: PR #168 cannot be merged — src/view/parts.ts conflicts with main at d466c2a, where #167 (P2-N235) rewrote the same failedWatchLine, merged 22:56Z after T880 closed. Its green checks predate that. Criteria 1, 2 and 3 are met; criterion 2's rework is correct. Rework: merge main, keep both the job-summary link and the rerun button.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 8: PR #168 is unmergeable (mergeableState dirty). Content conflict in src/view/parts.ts, failedWatchLine, against main d466c2a; confirmed by git merge-tree in a read-only clone."
+        },
+        {
+          "kind": "process",
+          "text": "The conflict is a sibling race, not the implementer's error: #167 (P2-N235, C3) merged 22:56Z, after T880 closed 22:51Z. Both C2 and C3 edit the same failedWatchLine in parts.ts."
+        },
+        {
+          "kind": "defect",
+          "text": "The operation-started line's project field is the view's project, by a deliberate test. A cross-repository rerun's own repository is in no field, so the line does not say where the run ran."
+        },
+        {
+          "kind": "defect",
+          "text": "The form's repository field is parsed but not checked against the deployment's project list; only the view's owner/repo is. The target repo is bounded only by where the App is installed."
+        },
+        {
+          "kind": "defect",
+          "text": "routes.ts: appendJournalLine is inside the try, so a journal write that throws after a successful rerun answers started:false though GitHub already restarted the run."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Criterion 2's one real rerun of a failed post-merge check is still unperformed; D558 defers it to the owner after merge and deploy. Covered only by the stubbed route test and the unit test."
+        }
+      ]
+    },
+    {
+      "id": "T888",
+      "node": "P6-N008",
+      "step": "execute",
+      "status": "blocked",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsYe9wKo61cGwT9Gkf",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-05T23:04:53Z",
+      "closed": "2026-12-05T23:06:02Z",
+      "base": "6bab629c7723f2216d679f41ec7811aed1389a54",
+      "ref": null,
+      "pr": null,
+      "summary": "Criterion 5's fix (task-loop.md x2, how-we-work.md) lives entirely in majodali/project-orchestrator's docs/process/, absent from this repository; test/mergeRule.test.ts already matches the correct behavior. This session has no write scope to project-orchestrator. Blocked pending the owner's choice on where the fix lands.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T889",
+      "node": "P6-N008",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "session": "session_015Vm2MsR1XQeRJSUhAzgN9X",
+      "tokens": {
+        "in": 66,
+        "out": 17591,
+        "cacheRead": 3633840,
+        "cacheWrite": 95525
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-06T00:10:36Z",
+      "closed": "2026-12-06T00:16:34Z",
+      "base": "849bdfa216eb4fe8d75c8368e1bb72f144fa1acc",
+      "ref": "8e67a450d6c125b3ed385a4f8f24c14d51296a35",
+      "pr": "majodali/project-orchestrator#223",
+      "summary": "Fixed task-loop.md's stage-table note and \"Pull requests and done\" section, and how-we-work.md's merge-rule paragraph: all three now say a verify close under owner-approves finishes the node itself when its pull requests are already merged and no parked decision is open, matching merging.md. Criterion 5 met; 1,2,3,4,6,7 stood already met.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T890",
+      "node": "P6-N006",
+      "step": "specify",
+      "status": "closed",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Msj3VUgydWKozZMi4m",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T00:11:32Z",
+      "closed": "2026-12-06T00:21:30Z",
+      "base": "2e49fea140e8148048d8529463ea4b776704d044",
+      "ref": "a41eecfa",
+      "pr": "majodali/project-orchestrator#224",
+      "summary": "T840's specification re-delivered as PR #224 after the owner bumped the service pin and lifted the hold: two documents, three children as field values, child A1's thirteen criteria, A2's fourteen, B's fifteen, and P6-N006's ten. Changed from T840: both provenances and A2's criterion 9, for P6-N008's merge rule. Checks green.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The specification of P6-N006",
+          "path": "docs/specs/p6-n006-acceptance-check-on-a-node.md"
+        },
+        {
+          "title": "The acceptance check in the service (A1 and A2)",
+          "path": "docs/specs/p6-n006-acceptance-check-in-the-service.md"
+        }
+      ]
+    },
+    {
+      "id": "T891",
+      "node": "P2-N182",
+      "step": "execute",
+      "status": "needs-judgment",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mum5pRPxR1BRNku1R9",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T00:11:49Z",
+      "closed": "2026-12-06T00:13:19Z",
+      "base": "c21aa424a13fa2771f5ee63cd22b71fe4646776e",
+      "ref": null,
+      "pr": "majodali/methodology-tools#28",
+      "summary": "Settings hooks and 11 vendored files installed via the generator; drift check, plan-state check, tests pass. Criteria 1,2,3,5,7 met. Criterion 4 (post-merge session quote) cannot be met before merge; 6 answered via vendored copies, untested as a started session.",
+      "notes": null,
+      "taken": "delegated"
+    },
+    {
+      "id": "T892",
+      "node": "P2-N183",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MraAAeEPhWpy3iUHqZ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T00:12:06Z",
+      "closed": "2026-12-06T00:21:56Z",
+      "base": "1feb996d9665c9e7e0547caaaad00bb4e3042c82",
+      "ref": "7976c7db05a09354d8b60a9df762f8ba71fd36fb",
+      "pr": "majodali/methodology-tools#29",
+      "summary": "Added methodology-tools' first workflow, checks.yml: pull_request, contents: read, fetch-depth 2, vendored service-owned-files guard over the diff to HEAD^1, plus plan-state check. Guard files are generator output. Failed on a deliberate state.json edit, passed on revert. Workflow change: owner merges by hand (D509); required-check setting is the owner's.",
+      "notes": null,
+      "taken": "delegated"
+    },
+    {
+      "id": "T893",
+      "node": "P2-N198",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mr7DfyeUNW3HK228A5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T00:12:14Z",
+      "closed": "2026-12-06T00:20:52Z",
+      "base": "a0694f48f2575aec6610323e8f6f9f6f12e88c6f",
+      "ref": "4186c8cc6eca20b4f61f5b22880aeee338524adb",
+      "pr": "majodali/project-orchestrator#225",
+      "summary": "Criteria 14-17: reviewer.md (resynced to plugin/) states the verify claim dispatches no preview, preview_reserve takes/re-dispatches the stack, the unnarrowed F4 watch and blocked path when another holds it, and early release. task-loop.md/how-we-work.md say the same, net-zero lines. vocabulary.md ratifies the three D475 terms. open-risks.md adds R22. package.json pins the service at C1's merge commit c6c946a. All checks pass.",
+      "notes": null,
+      "taken": "delegated"
+    },
+    {
+      "id": "T894",
+      "node": "P2-N234",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuE6G9PXMZn7s6Sk6R",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T00:12:23Z",
+      "closed": "2026-12-06T00:18:40Z",
+      "base": "874bfefe2c81dc078a03fb9a9631101d3e87e9f6",
+      "ref": "ea153fbe80b2869c8e1e28f25766907b59a7f2a9",
+      "pr": "majodali/project-orchestrator-service#168",
+      "summary": "Resolved PR #168's conflict with main in src/view/parts.ts: failedWatchLine now carries both #167's job-summary run link and the rerun-failed-run button, in that order, before the node link. Build, test (1497 passed), lint, format and SAM validate all green; PR #168 is clean and mergeable (ea153fb).",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T895",
+      "node": "P6-N042",
+      "step": "verify",
+      "status": "blocked",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mu8a7ZgrxgvtvuKSA3",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T00:17:53Z",
+      "closed": "2026-12-06T00:24:54Z",
+      "base": "d5b6b99c7cd84cbf8ee07ae3bb3c79aa61420c77",
+      "ref": null,
+      "pr": null,
+      "summary": "Criterion 5 not met: docs/process/merging.md's \"What a pass does under owner-approves\" still states the deferral unconditionally on main, contradicting the criterion-8 tests; its only fix, PR #219, conflicts with main in that file (commit 60e243fc, D550) and cannot merge. PR #223 is correct. Criteria 1, 2, 3, 4, 6, 7 met.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5: merging.md on main, 'What a pass does under owner-approves', states the deferral unconditionally; the criterion-8 tests do the done move at that close when every PR is already merged."
+        },
+        {
+          "kind": "process",
+          "text": "PR #219 (T860) cannot merge: content conflict in docs/process/merging.md with main's 60e243fc, the attached assistant's direct D550 edit made 2026-12-05 21:54, after T860's branch was cut."
+        },
+        {
+          "kind": "process",
+          "text": "D550 routed a one-sentence fix straight to main while T860's rework of the same bullet was open on PR #219. Two paths edited one sentence; D529 may call for a node, as it stopped a task."
+        },
+        {
+          "kind": "test-gap",
+          "text": "test/mergeRule.test.ts:753 asserts the hand-merge journal line's path but not its rule, unlike accept and instruction; MergeRuleFinishedLine's type makes rule mandatory, so the line does name it."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/vocabulary.md:250's merge rule row omits the already-merged-at-close exception. Criterion 3's wording does not require it and criterion 5 does not cover the vocabulary, so neither fails."
+        },
+        {
+          "kind": "process",
+          "text": "P6-N042's repository field still reads majodali/project-orchestrator-service though D564 corrected P6-N008's to majodali/project-orchestrator; this run's fire payload named the service repo."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 7 is met on the record only: the triager's stored prompt is a scheduled trigger outside the repository, unreadable here. D450, which held it, is closed."
+        }
+      ]
+    },
+    {
+      "id": "T896",
+      "node": "P2-N241",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqPE4eQQAvivMTuLrF",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T00:19:43Z",
+      "closed": "2026-12-06T00:26:40Z",
+      "base": "6a966ed00a6b2676e6d37778aef015f2b7ded3d3",
+      "ref": null,
+      "pr": null,
+      "summary": "Criteria 1-3 and 8 met at PR #168 head ea153fb: allowlist and four refusals, the App call and its answer, the journal event with state.json untouched, buttons on report and decision. Build, 1497 tests, lint, format pass locally; all seven PR checks green; mergeable clean. Criterion 2's real rerun deferred by D558.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 2's \"one real rerun of a failed post-merge check\" is not shown. D558 defers it past this merge, so the close carries it as an ask, not as evidence."
+        },
+        {
+          "kind": "defect",
+          "text": "The operation-started journal line names the view's project but not the run's own repository, so after T880's rework a run on another repository cannot be located from the journal alone."
+        },
+        {
+          "kind": "documentation",
+          "text": "T894's summary says the rerun button renders before the node link in failedWatchLine; in the merged text it renders after it. Both #167's run links and the button are present."
+        },
+        {
+          "kind": "process",
+          "text": "GitHub API access to majodali/project-orchestrator-service is not enabled for this session, so open pull requests could not be listed by head branch; main's 158 merge commits were read instead."
+        }
+      ]
+    },
+    {
+      "id": "T897",
+      "node": "P6-N008",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuukUXktxR3wxSycSC",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T00:30:26Z",
+      "closed": "2026-12-06T00:34:33Z",
+      "base": "1f67a9994ddb0447d9d34d18241070b88d161ca9",
+      "ref": "b1b65579a043e4fd0ffc5761d18ad746cf017a80",
+      "pr": "majodali/project-orchestrator#226",
+      "summary": "Fixed merging.md's \"What a pass does under owner-approves\" on main: it now reads whether pull requests are already merged before deferring, matching \"three paths\" and criterion 8. Reapplied PR #219's correct, verified text (that PR can't merge — its branch predates merging.md landing on main). Criterion 5 met; PRs #223 and #226 together cover all three pages.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T898",
+      "node": "P2-N244",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mui9iDp2PwMuAXKq5q",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T00:31:43Z",
+      "closed": "2026-12-06T00:39:05Z",
+      "base": "cd40a595b0ac7661bdf82a0766097f05abe29347",
+      "ref": "4186c8cc6eca20b4f61f5b22880aeee338524adb",
+      "pr": "majodali/project-orchestrator#225",
+      "summary": "P2-N198 verified at majodali/project-orchestrator#225 head 4186c8c: criteria 14-17 all met. Reviewer page states the undispatched claim, preview_reserve, the unnarrowed F4 watch and early release; both process pages say it line-neutral (225, 350); three D475 vocabulary rows, R22, pin c6c946a = #144's merge; five checks pass; no service-owned file touched.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "Pre-existing: how-we-work.md 225 lines/1858 words, task-loop.md 350/2932 - over D420's 209-line and D407's ~1750/~2750 word bounds. This PR is line-neutral; D528 reads such a bound as no growth."
+        },
+        {
+          "kind": "process",
+          "text": "task_open of P2-N244 answered HTTP 500 but committed T898; the resend with the same idempotencyKey did not replay it, refusing \"P2-N244 offers no step\". D529 routes it to open-risks."
+        }
+      ]
+    },
+    {
+      "id": "T899",
+      "node": "P2-N195",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsRDRmFBCGy9cREGzN",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T00:33:54Z",
+      "closed": "2026-12-06T00:37:32Z",
+      "base": "9601f8ce1f2c7b112ab4fdad51830dd0046f7ded",
+      "ref": "97984f9638804758d9e4abbe99e4caf34a384cc5",
+      "pr": "majodali/project-orchestrator-service#171",
+      "summary": "Wired HELD_STATE=on: StateStore.write takes a version via held.takePending with no git call, answering with the last mirrored sha; a bare read() also answers from the held state. Refuses on with no mirrored version. off/mirror unchanged. Tests, build, lint, format, CI all green.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T900",
+      "node": "P2-N246",
+      "step": "verify",
+      "status": "needs-judgment",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtRhUjfFCZezg4uSPs",
+      "tokens": {
+        "in": 50,
+        "out": 24066,
+        "cacheRead": 2270244,
+        "cacheWrite": 92334
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-06T00:34:42Z",
+      "closed": "2026-12-06T00:42:35Z",
+      "base": "a98914567b0804be7014a158d54a73f0ed8e2912",
+      "ref": "8990974e199a84b946ca7e67b72b1faf8b97884a",
+      "pr": null,
+      "summary": "Verified P2-N229 at #221 head 8990974. Criteria 4, 5, 6, 13, 14, 15, 16 and 17 met, on the real CI run and my own end-to-end install of a non-pin commit outside the workspace. Criterion 11 is unmet and cannot be met before #221 itself merges; how verification treats it is the owner's.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The criteria list that binds this work (criterion 11)",
+          "path": "docs/plans/p2-n218-copies-current-spec.md"
+        },
+        {
+          "title": "The State check and pin-drift change",
+          "path": ".github/workflows/checks.yml"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 11: no recorded run exists showing Checks on main passing after a service merge that changes a renderer; it cannot exist until #221 itself merges."
+        },
+        {
+          "kind": "process",
+          "text": "checks.yml moves the anonymous service clone ahead of State check, so a failed clone now skips the state check entirely, not only the pin-vs-main drift report."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 4's install path has not run in production: live /health still answered no commit at 2026-12-05T20:29:21Z and CI fell back to the pin. #165 is open (D571)."
+        },
+        {
+          "kind": "defect",
+          "text": "decideCli falls back to pinnedCliPath without checking it exists; a missing pinned CLI fails the step with node's own module error rather than a named preflight (RU-013)."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 16's 'comparison not made' line reaches the agent's context only, never the screen. The criterion does not say which, so it is met as written."
+        }
+      ]
+    },
+    {
+      "id": "T901",
+      "node": "P6-N042",
+      "step": "verify",
+      "status": "blocked",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqMU9caS9mwnJSDba9",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T00:47:07Z",
+      "closed": "2026-12-06T00:53:19Z",
+      "base": "4d2ba3c6f1f07a769756f21d7716e4c19910bc83",
+      "ref": null,
+      "pr": null,
+      "summary": "All seven criteria met; the close was refused only because PR #219 (T860) conflicts with main in docs/process/merging.md. Rework: merge origin/main into branch t860-p6-n008-merging-doc-fix, keeping main's text — #226 carries #219's merging.md byte-identical, so it is a no-op. Reopen no criterion.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "The close was refused, not failed: GitHub answers mergeable false, mergeable_state dirty for #219. No criterion of P6-N008 is unmet. The blocked status is the rework route to clear the stale branch."
+        },
+        {
+          "kind": "process",
+          "text": "PR #219 (T860) conflicts with main in docs/process/merging.md (git merge-tree against main b8edac2). PR #226 reapplies byte-identical text, so #219 carries nothing main will not already have."
+        },
+        {
+          "kind": "process",
+          "text": "#219 merges clean against a simulated main+#226 (git merge-tree). Landing #226 first, or merging main into #219's branch under a new execute task, both clear it."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/vocabulary.md:250's merge rule row omits the already-merged-at-close exception. Criterion 3 asks only for the two values, the project default and the pass leaving the node, so it does not fail."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/process/task-loop.md is 354 lines, past the 300-line bound how-we-work.md states and past child B criterion 3's \"at most 300 lines after\". Recorded by T853 too; still unaddressed."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test drives the deferral from the project setting alone through task_close: it is covered only by effectiveMergeRule's unit test (mergeRule.test.ts:220) and the view's lift-hold refusal (:630)."
+        },
+        {
+          "kind": "test-gap",
+          "text": "test/mergeRule.test.ts:753 asserts the hand-merge journal line's event, node and path but not its rule, unlike the accept (:655) and instruction (:536) cases."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 7's first clause is unreadable from a session: the triager's stored prompt is a scheduled trigger outside the repository, with no committed copy. Met on the record only, D450 being closed."
+        },
+        {
+          "kind": "process",
+          "text": "P6-N042's repository field still reads majodali/project-orchestrator-service though D564 corrected P6-N008's to majodali/project-orchestrator. This run's fire payload named the service repository too."
+        },
+        {
+          "kind": "process",
+          "text": "P2-N240 is held \"the merge rule owner-approves on P2-N235\". Criterion 1's \"no node here held for it\" is read as the project setting, not a node's own raised field."
+        },
+        {
+          "kind": "process",
+          "text": "task_open answered Internal Server Error after committing T901 (main b8edac2); the resend with the same idempotencyKey did not replay, answering that T901 is open. No task lost."
+        },
+        {
+          "kind": "process",
+          "text": "gh api to majodali/project-orchestrator-service is out of this session's scope; the service was read and its tests run in a read-only clone at main 16abee5, not through the pull request API."
+        }
+      ]
+    },
+    {
+      "id": "T902",
+      "node": "P6-N006",
+      "step": "break down",
+      "status": "closed",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mrd341DX55oJ7AnLWB",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T00:47:46Z",
+      "closed": "2026-12-06T00:57:57Z",
+      "base": "57ec08d564a74bd77aec60509bb42fe7b9f14e4f",
+      "ref": "6b3b1a5",
+      "pr": "majodali/project-orchestrator#227",
+      "summary": "P6-N006 broken down into the three children its specification cut: P6-N043 (A1, the field and the disjointness rule), P6-N044 (A2, the refusals at the two closes), P6-N045 (B, the process pages), each specified and offering execute. The derived fence p6-n006-pages added. The three documents now name them. Checks green.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan of P6-N006, its children re-cut to three",
+          "path": "docs/plans/p6-n006-acceptance-check-on-a-node.md"
+        },
+        {
+          "title": "The specification of P6-N006, the children as field values",
+          "path": "docs/specs/p6-n006-acceptance-check-on-a-node.md"
+        },
+        {
+          "title": "The acceptance check in the service (P6-N043 and P6-N044)",
+          "path": "docs/specs/p6-n006-acceptance-check-in-the-service.md"
+        }
+      ]
+    },
+    {
+      "id": "T903",
+      "node": "P2-N248",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrRXGEJfjCTco22STE",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T00:48:15Z",
+      "closed": "2026-12-06T00:54:02Z",
+      "base": "526ad75a1b6d3e0c201263555697eae4b0789b41",
+      "ref": null,
+      "pr": null,
+      "summary": "P2-N121 verified against its outcome. preview_reserve, its reservation and the dispatch-free verify claim are merged, tested and live: production serves 16abee5 and refused my reserve in its own specified wording, nothing written. Pages, vocabulary rows, R22 and the pin c6c946a are in place. Criterion 8's live end-to-end was never recorded; parked ask.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "D561 placed criterion 8's live end-to-end at P2-N198's verification; T898 closed on criteria 14-17 only. The record was never made and P2-N121 is the last node that could carry it."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 8 is unexercisable from this verification: preview_reserve refused 'majodali/project-orchestrator has no preview in PREVIEW_DEPLOYS'. Only the service repository is previewed."
+        },
+        {
+          "kind": "defect",
+          "text": "Still in main at 16abee5: previewRunEntries' three skip entries (bad ref, other repo, not open) carry no dispatched: false, which spec section 2 lists as a field. Fourth record (T831, T872, T885)."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 13's deferred post-merge record (D503) found nowhere. The service repository's workflow-run history is unreadable from this session: gh api answered 403, GitHub access not enabled."
+        },
+        {
+          "kind": "process",
+          "text": "task_open of P2-N248 answered HTTP 500 twice though the first call committed T903; the keyed resend did not replay it. plan_read showed the task open. Third record after T872 and T898 (D529)."
+        }
+      ]
+    },
+    {
+      "id": "T904",
+      "node": "P6-N043",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqGQYdfpdqxN4X33Yh",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T00:53:11Z",
+      "closed": "2026-12-06T01:11:39Z",
+      "base": "d73b00d41768c60b0cee7ff0d889c6ba1286fbf4",
+      "ref": "7fc600c864e1b2819c01aa763a8476e2c2eebf96",
+      "pr": "majodali/project-orchestrator-service#172",
+      "summary": "Added acceptanceCheck (paths, command, note) to a node; applied at specify close, node_add and node_update; the disjointness rule (exclusion-covered or divergent-from-every-include) refuses a non-disjoint pair at those four write paths and as invariant 16; acceptanceCheck counts as scope and is refused while execute/verify is open. PR #172, 29 new tests, full suite green.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T905",
+      "node": "P6-N046",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MufQmAcKvbTmPgAkgq",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T01:27:19Z",
+      "closed": null,
+      "base": "46ed46976e2bd1af9ad17fc780042cd7268a3fbf",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P6-N043, a node's acceptance check and the disjointness rule, against its criteria and outcome in majodali/project-orchestrator-service.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T906",
+      "node": "P6-N008",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2Mqr2s1vJjNQso12841",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T01:28:31Z",
+      "closed": null,
+      "base": "7edf1502d935ac9760ff56f17842e330ff81b31d",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework T901: resolve PR #219's merge conflict with main in docs/process/merging.md by merging origin/main into branch t860-p6-n008-merging-doc-fix, keeping main's text (no-op, since PR #226 already carries the same text).",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T907",
+      "node": "P2-N246",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuT4NAmt5MhVxNdE19",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T01:29:11Z",
+      "closed": null,
+      "base": "259487d00b9bd5bbbd848d60a064e5a020f1d668",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N229 (the check run by the deployed service's own version) against its criteria, now that D574 has answered how criterion 11 is treated.",
       "notes": null,
       "taken": "service"
     }
@@ -36841,9 +38700,11 @@
       "question": "docs/process/merging.md (majodali/project-orchestrator), \"The three paths that finish the node\", bullet 2 (\"The hand merge, noticed\") currently reads: \"A hand merge before the verification closes still holds at that close: no seam there reads GitHub's merged state, so the node waits for this path or the accept, same as any other hand merge.\" This is now wrong: PR #162 (merged) makes a verify close read GitHub's merged state and finish the node at that close when every pull request is already merged and no parked decision is open. Should P6-N028 (or a new node) correct that sentence to describe the new behaviour?",
       "options": [],
       "default": "Yes: add a node (or reopen P6-N028 if still open) to correct the sentence in majodali/project-orchestrator, naming PR #162.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T842 at close.",
+      "chosen": "No node: the attached assistant opens a one-sentence pull request in majodali/project-orchestrator once majodali/project-orchestrator-service#162 has merged, and the owner merges it",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this over a node: one sentence does not need a session and a review. The edit waits for #162 because the page describes what the service does today, and #162 was open, not merged as the question says. The sentence is in docs/process/merging.md, \"The three paths that finish the node\", bullet 2.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Ok, this is simple enough. Confirmed.",
       "standing": false,
       "source": null
     },
@@ -36857,9 +38718,11 @@
         "Add it as a criterion to child A, the installed package checked against the pin"
       ],
       "default": "Leave it an open risk with no criterion (D529: it stopped no task)",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T851 at close.",
+      "chosen": "Leave it an open risk with no criterion (D529: it stopped no task)",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 51 of 100. Its recommendation is the default, and it applies D529: the shallow-clone fault stopped no task and failed no main, so it stays an open risk. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null,
       "parked": true
@@ -36874,9 +38737,11 @@
         "Strike criterion 2 of P6-N011, or accept it permanently unmet, since child A's own criteria and tests (1-9, F7) already cover the mechanics this would merely exercise live"
       ],
       "default": "The owner, or an attached-assistant session already authorized for majodali/orchestrator-preview, confirms no scheduled task is configured for its roles, then performs one claim (task_open on P1-N002 or P1-N003) against the live preview endpoint to start the run",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T847 at close.",
+      "chosen": "Strike criterion 2 of P6-N011, or accept it permanently unmet, since child A's own criteria and tests (1-9, F7) already cover the mechanics this would merely exercise live",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session first recommended the default, tried it with the owner's go-ahead, and found it cannot work: the claim on the preview fixture started no run, because a run starts only at a fire attempt and the fixture has no fire settings. It then recommended this answer. Recorded the same day in P6-N011's note.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. Agreed - strike it for this node",
       "standing": false,
       "source": null
     },
@@ -36889,9 +38754,11 @@
         "Apply differently and report the difference"
       ],
       "default": "Apply as this PR documents them, then re-run a production and a preview deploy",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T855 at close.",
+      "chosen": "Apply as this PR documents them, then re-run a production and a preview deploy",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 55 of 100. A repeat of D535, which the owner answered on 2026-12-05 by applying the statements with these same three corrections; the corrections in the documents are the owner’s own. Both deploys have passed since (D556), so nothing is applied or rerun again. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
@@ -36905,9 +38772,353 @@
         "A node in majodali/project-orchestrator-service making a node_add and its idempotency record one commit, so an errored write is replayed or absent"
       ],
       "default": "Stay R21's recorded mitigation, no node (D529: it stopped no task and failed no main)",
+      "chosen": "Stay R21's recorded mitigation, no node (D529: it stopped no task and failed no main)",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 52 of 100. Its recommendation is the default, and it applies D529: the duplicate-node risk on a resent node_add stopped no task and failed no main, so it stays the recorded mitigation of its risk. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D555",
+      "node": "P2-N223",
+      "question": "Does the service repository get a root fence, now that five of P2-N223's six children execute there? The plan and the specification both left this open, and a root fence is the owner's to approve.",
+      "options": [
+        "Leave the service repository without a root fence, as every node there stands today; ask again when a node needs a narrower one",
+        "Add a root fence over the service repository, the patterns proposed in a node of its own"
+      ],
+      "default": "Leave the service repository without a root fence, as every node there stands today; ask again when a node needs a narrower one",
+      "chosen": "Leave the service repository without a root fence, as every node there stands today; ask again when a node needs a narrower one",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 53 of 100. Its recommendation is the default: it adds no fence and changes nothing, and the question is asked again when a node there needs a narrower one. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D556",
+      "node": "P2-N222",
+      "question": "D553 asks you to apply the three corrected statements and re-run both deploys. P2-N222's note records those three corrections as your own, made while applying them live, and the two deploys that followed both passed (Deploy 47477060298, Preview deploy 47538072081, each with its Deploy, smoke test and promote steps green). Is D553 already satisfied?",
+      "options": [
+        "Close D553 as already satisfied by runs 47477060298 and 47538072081",
+        "Re-apply the statements and re-run both deploys before P2-N222 finishes"
+      ],
+      "default": "Close D553 as already satisfied by runs 47477060298 and 47538072081: I re-apply nothing and re-run nothing, and if nobody answers D553 stays open and P2-N222 waits on it",
+      "chosen": "Close D553 as already satisfied by runs 47477060298 and 47538072081",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 54 of 100. Its recommendation is the default. The owner applied the corrected statements themselves on 2026-12-05 (their words are in the note of P2-N222), and Deploy run 47477060298 and Preview deploy run 47538072081 passed after. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D557",
+      "node": "P2-N230",
+      "question": "Companion PR majodali/project-orchestrator#220 (criteria 8-9: role pages, how-we-work.md, session-start restart notice) is not tracked by this node's task and nothing merges it automatically. Merge it before or alongside this PR, as P2-N059's companion PR was.",
+      "options": [],
+      "default": "Merge majodali/project-orchestrator#220 before or alongside this node's PR #166.",
+      "chosen": "Merge majodali/project-orchestrator#220 before or alongside this node's PR #166.",
+      "decided": "2026-12-05",
+      "rationale": "The owner merged majodali/project-orchestrator#220 on 2026-12-05 and said so in the assistant session; the attached assistant read the pull request as merged before closing.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 & 2 done",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D558",
+      "node": "P2-N234",
+      "question": "Criterion 11 (docs/specs/p2-n223-aws-operations.md) asks for the rerun-failed-run operation to be shown by one real rerun of a failed post-merge check, in addition to a test with the dispatcher stubbed. This implementer session has no GITHUB_APP_ID/GITHUB_APP_PRIVATE_KEY, so it cannot call the deployed App itself; the stubbed test and a direct unit test of the dispatcher's HTTP shape (GithubAppRerunFailedRun) are what this task could produce. How should the real-rerun half of the criterion be satisfied?",
+      "options": [
+        "Once this PR merges and deploys, perform one real rerun on a live failed post-merge check (through the deployed view, with the App's own credentials) and record it against this node before it closes",
+        "Waive the real-rerun half for this slice: the stubbed route test plus the direct HTTP-shape unit test stand in for it"
+      ],
+      "default": "Once this PR merges and deploys, perform one real rerun on a live failed post-merge check (through the deployed view, with the App's own credentials) and record it against this node before it closes",
+      "chosen": "Once this PR merges and deploys, perform one real rerun on a live failed post-merge check (through the deployed view, with the App's own credentials) and record it against this node before it closes",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer. The rerun is the owner's, from the deployed view; the attached assistant tells the owner when the operation is live and which failed check to use.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3 & 4 - go ahead as recommended.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D559",
+      "node": "P2-N230",
+      "question": "The service repository's README.md:223 still describes the bare /mcp refusal with the wording PR #166 replaced. Where does that correction go?",
+      "options": [
+        "Fold it into the next task that touches the service repository's README",
+        "Give it a node of its own"
+      ],
+      "default": "Fold it into the next task that touches the service repository's README; no node, on D529's precedent that it stopped no task and failed no main.",
+      "chosen": "Fold it into the next task that touches the service repository's README",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 56 of 100. Its recommendation is the default, and it applies D529: a stale README line stopped no task and failed no main, so it is folded into the next task that touches that file. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D560",
+      "node": "P2-N240",
+      "question": "P2-N235's criterion 5 asks that the view's merge-watch-failed report naming and linking the run be recorded against one real failure or a deliberately failing preview deploy (RU-019). The code and a test are in place and verified at majodali/project-orchestrator-service#167's head. No such record exists and this session cannot make one: a merge-watch-failed report arises only when the deployed service sees a merged commit's checks fail, the deployed service does not carry this code (preview_read answered commit 2c5660cc against the expected 813f13e5, serves false), and the view's tree page is behind its sign-in, which a reviewer session does not reach. D558 holds the same half of criterion 11 open for the sibling P2-N234. How is criterion 5's recorded half satisfied?",
+      "options": [
+        "Apply to criterion 5 whatever D558 settles for its twin on P2-N234, and offer this verification again then",
+        "Waive the recorded half for this slice: the view test asserting \"run #9\" and the href to .../actions/runs/9 stands in for it, and the first real post-merge failure after this deploys is where the report is read",
+        "Hold this verification until the owner has merged #167, the deploy has landed, and one real merge-watch-failed report naming and linking its run is recorded against P2-N235"
+      ],
+      "default": "Apply to criterion 5 whatever D558 settles for its twin on P2-N234, and offer this verification again then",
+      "chosen": "Apply to criterion 5 whatever D558 settles for its twin on P2-N234, and offer this verification again then",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 57 of 100. Its recommendation is the default, and it repeats D558, which the owner answered on 2026-12-05: once the change is merged and deployed, one real case is performed from the deployed view and recorded before the node closes. The same holds for criterion 5 here; the owner does it and the attached assistant says when it is live. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D561",
+      "node": "P2-N220",
+      "question": "Criterion 8 (the end-to-end reserve) cannot be exercised before this pull request merges. preview_reserve exists only in #144, so the production service does not serve it; the preview deployment does serve it (preview_read confirms commit 460ac29, #144's merge_commit_sha, serves: true) but its PREVIEW_DEPLOYS is empty — preview.yml's Deploy step sets no PREVIEW_DEPLOYS, deploy.sh omits the override when unset and template.yaml defaults it to \"\" — so every reserve there is refused 'has no preview in PREVIEW_DEPLOYS', and the fixture project carries no check node with an open verify task. Which way?",
+      "options": [
+        "A: make the preview stack able to reserve — preview.yml's Deploy step passes PREVIEW_DEPLOYS from a repository variable naming majodali/project-orchestrator-service with preview.yml and the preview endpoint, and the reset state gains two verifying nodes with their check nodes, so the next verify exercises criterion 8 live through preview_read's call. Needs an owner-set variable (D204) and work in C2's reset state; note the self-reference, a reserve there dispatches preview.yml and so redeploys the stack being read and resets the fixture mid-test.",
+        "B: amend criterion 8 so its end-to-end run is recorded at the first verification that runs with preview_reserve live in production — P2-N198's own verification, after C1 merges and deploys — and close P2-N194's verification on criteria 1 to 7."
+      ],
+      "default": "B: amend criterion 8 to be recorded at the first verification that runs with preview_reserve live in production (P2-N198's), and close this verification on criteria 1 to 7. Criterion 8 is unexercisable pre-merge by construction, and production is where the reserve has to work.",
+      "chosen": "B: amend criterion 8 so its end-to-end run is recorded at the first verification that runs with preview_reserve live in production — P2-N198's own verification, after C1 merges and deploys — and close P2-N194's verification on criteria 1 to 7.",
+      "decided": "2026-12-05",
+      "rationale": "The owner answered in the assistant session, 2026-12-05, and the session closed the decision on their words. The session recommended this answer, the default: the preview stack cannot reserve itself while its own PREVIEW_DEPLOYS is empty.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3. Confirmed as recommended",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D562",
+      "node": "P2-N134",
+      "question": "P2-N134 criterion 5 (the check proven to fail on a deliberate run, D264) needs check 5 to exist on main first: it can only be exercised by a second, deliberate pull request after this one merges (pointing check 5 at a project this deployment does not serve, reddening a Deploy run), then a third reverting it — mirroring node P2-N016's own G5 demonstration (docs/runbook.md, \"G5 demonstration outcome\"). How should this node proceed?",
+      "options": [
+        "A — merge pull request #170 now (criterion 4); prove criterion 5 by a deliberate-break pull request and its revert once it is live on main, recorded as a follow-up once done",
+        "B — hold pull request #170 unmerged until criterion 5 is proven some other way"
+      ],
+      "default": "A — merge pull request #170 now; prove criterion 5 by a deliberate-break pull request and its revert once it is live, recorded as a follow-up once done.",
+      "chosen": "A — merge pull request #170 now (criterion 4); prove criterion 5 by a deliberate-break pull request and its revert once it is live on main, recorded as a follow-up once done",
+      "decided": "2026-12-05",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 58 of 100. Its recommendation is the default, and it follows D264, by which the owner already decided that the check is proven to fail on a deliberate run after it is live, as P2-N016 did for its own demonstration. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D563",
+      "node": "P2-N235",
+      "question": "P2-N235's criterion 5 asks that the view's merge-watch-failed report naming and linking the run be recorded against one real failure or a deliberately failing preview deploy (RU-019). D560 applies D558's answer to it, and D558 deferred the real demonstration to after the merge rather than waiving it. This ask is parked so the node cannot close until that record exists. Record it after the hand merge of majodali/project-orchestrator-service#167 deploys?",
+      "options": [
+        "After the hand merge deploys, record the view's merge-watch-failed report naming and linking the run against one real failed deploy, or a deliberately failed preview deploy, then close this decision",
+        "Close this decision on the code half and its tests alone, waiving the real-failure record that D558 declined to waive for criterion 5's twin"
+      ],
+      "default": "After the hand merge deploys, record the view's merge-watch-failed report naming and linking the run against one real failed deploy, or a deliberately failed preview deploy, then close this decision",
       "chosen": null,
       "decided": null,
-      "rationale": "Asked by T856 at close.",
+      "rationale": "Asked by T874 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D564",
+      "node": "P6-N008",
+      "question": "Criterion 5's two remaining doc fixes are in majodali/project-orchestrator's docs/process/task-loop.md (stage-table note, and Pull requests and done) and docs/process/how-we-work.md — add the already-merged-at-verify-close exception merging.md now states, so they stop contradicting test/mergeRule.test.ts's criterion-8 cases. This node's repository field names majodali/project-orchestrator-service, but all four of its pull requests (171, 176, 179, 219), including the prior rework, landed in majodali/project-orchestrator instead, and this fix needs that repo too. How should it land?",
+      "options": [
+        "Correct this node's repository field to majodali/project-orchestrator (matching where its work has always landed) and dispatch the rework from a session scoped there",
+        "Keep the field as majodali/project-orchestrator-service and grant this repository's implementer sessions write scope to majodali/project-orchestrator for this fix",
+        "Hand-carry the two doc edits yourself"
+      ],
+      "default": "Correct this node's repository field to majodali/project-orchestrator and dispatch the rework from a session scoped there",
+      "chosen": "Correct this node's repository field to majodali/project-orchestrator (matching where its work has always landed) and dispatch the rework from a session scoped there",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The session recommended this answer, the default. The node's repository field is corrected the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. yes",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D565",
+      "node": "P2-N182",
+      "question": "Criterion 4 needs a session started in methodology-tools after the merge; it cannot be met before the pull request merges. Accept the pre-merge run quoted in PR #28 for C2 and have C5 (P2-N184) take the post-merge quote?",
+      "options": [],
+      "default": "Accept the pre-merge run; C5 quotes the post-merge session.",
+      "chosen": "Accept the pre-merge run; C5 quotes the post-merge session.",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The session recommended the default: the pre-merge run quoted in majodali/methodology-tools#28 is accepted for criterion 4, and P2-N184 quotes the post-merge session.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "5,6. Agreed as you recommend",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D566",
+      "node": "P2-N232",
+      "question": "Post-merge check failed: repository majodali/project-orchestrator-service, commit 32898736d90bb3c427f7324d604d3b51f34344e9, pull request majodali/project-orchestrator-service#169 merged, node P2-N232 completed. Failing: Plan (https://github.com/majodali/project-orchestrator-service/actions/runs/47585969278/job/145880937426). That commit is still the default branch's head.",
+      "options": [
+        "rerun the failed run",
+        "add a node for the fix",
+        "accept that the commit is not live"
+      ],
+      "default": "rerun the failed run",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D567",
+      "node": "P6-N006",
+      "question": "P6-N006's repository field is majodali/project-orchestrator-service, but the node's own steps land in this repository: task_open refused the specify claim under -service and took it under majodali/project-orchestrator. Its check node, which the service creates when the last child is done, would inherit -service, yet criteria 6, 7, 9 and 10 read this repository's process pages, role pages and vocabulary. Which repository should the node carry?",
+      "options": [
+        "Set it to majodali/project-orchestrator, children A1 and A2 naming majodali/project-orchestrator-service explicitly at break down as the specification's table already does",
+        "Leave it at majodali/project-orchestrator-service, child B naming null explicitly, and the reviewer of the check node attaches this repository to read the pages",
+        "Leave it and correct the check node's repository when the service creates it"
+      ],
+      "default": "Set it to majodali/project-orchestrator, children A1 and A2 naming majodali/project-orchestrator-service explicitly at break down as the specification's table already does",
+      "chosen": "Set it to majodali/project-orchestrator, children A1 and A2 naming majodali/project-orchestrator-service explicitly at break down as the specification's table already does",
+      "decided": "2026-12-06",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 61 of 100. Its recommendation is the default, and it is the question the owner answered for P6-N008 in D564: the node carries the repository its own steps land in. The children name the service repository themselves. The field is corrected the same day. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D568",
+      "node": "P2-N183",
+      "question": "Merge majodali/methodology-tools#29 by hand: it changes .github/workflows/checks.yml, which the service's App may not merge (D509).",
+      "options": [],
+      "default": "Owner merges it by hand.",
+      "chosen": "Owner merges it by hand.",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The owner merged majodali/methodology-tools#29 by hand (D509).",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2,3,4. Done",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D569",
+      "node": "P2-N183",
+      "question": "Make the check 'Service-owned files, state check' a required check on methodology-tools' main?",
+      "options": [],
+      "default": "Yes, once #29 has merged and the check has run on main's next pull request.",
+      "chosen": "Yes: the owner made it a required check after #29 merged",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The session recommended yes.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2,3,4. Done",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D570",
+      "node": "P2-N234",
+      "question": "D558 asks that one real rerun of a failed post-merge check, through the deployed view, be recorded against P2-N234 before it closes, but the rerun needs the deploy this merge produces, so the node completes first. How is criterion 2's real-rerun half recorded now?",
+      "options": [
+        "The owner performs one rerun from the deployed view on the next failed post-merge check and records the run id against P2-N234, after it is done",
+        "Open a new node under P2-N223 that carries the real rerun and its record",
+        "Accept the stubbed route test and the GithubAppRerunFailedRun HTTP-shape unit test as the whole showing, as D558's option B would have"
+      ],
+      "default": "The owner performs one rerun from the deployed view on the next failed post-merge check and records the run id against P2-N234, after it is done",
+      "chosen": "The owner performs one rerun from the deployed view on the next failed post-merge check and records the run id against P2-N234, after it is done",
+      "decided": "2026-12-06",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 59 of 100. A repeat of D558, which the owner answered on 2026-12-05: one real rerun is performed from the deployed view and recorded. The node finished first only because the rerun needs the deploy its merge produces. D566 is a real failed post-merge check, so the owner can perform the rerun there. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D571",
+      "node": "P2-N229",
+      "question": "Criterion 15's companion pull request, majodali/project-orchestrator-service#165 (GET /health answers commit), is open but not merged or deployed. Merge and deploy it so this node's criterion 4/5/6 behaviour runs the real install path in production rather than the fallback.",
+      "options": [],
+      "default": "Merge and deploy #165 whenever convenient; this node's own pull request (#221) does not depend on it landing first, since criterion 5's fallback already keeps Checks honest either way.",
+      "chosen": "Merge and deploy #165 whenever convenient; this node's own pull request (#221) does not depend on it landing first, since criterion 5's fallback already keeps Checks honest either way.",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The owner merged majodali/project-orchestrator-service#165 by hand.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2,3,4. Done",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D572",
+      "node": "P2-N229",
+      "question": "Criterion 11 (a recorded run, once a service deploy changes a renderer, showing Checks on main pass with no pin moved by hand) cannot be produced by this task: it waits on a future service deploy outside this session's control.",
+      "options": [],
+      "default": "Leave the node to record criterion 11 whenever such a deploy happens (RU-019); no action needed now.",
+      "chosen": "Leave the node to record criterion 11 whenever such a deploy happens (RU-019); no action needed now.",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The same question as D574, answered the same way: criterion 11's run is recorded against P2-N218 when a service deploy changes a renderer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "5,6. Agreed as you recommend",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D573",
+      "node": "P2-N195",
+      "question": "Criterion 9 is measured here at the StateStore level (zero GitHub calls for write/read under on). Should it also be reproduced end-to-end through the full HTTP action test/viewActionLatency.test.ts exercises (e.g. decision-close with the fire check, seeded with a held table), recording that number too?",
+      "options": [],
+      "default": "No — the StateStore-level tests are the right-sized proof for this node; the fire/triager checks' own git reads are explicitly the next layer out, not this node's job (the node's own note point 4).",
+      "chosen": "No — the StateStore-level tests are the right-sized proof for this node; the fire/triager checks' own git reads are explicitly the next layer out, not this node's job (the node's own note point 4).",
+      "decided": "2026-12-06",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 60 of 100. Its recommendation is the default: it adds no test and changes no criterion. The node's own note names the fire and triager checks' git reads as the next layer out, and a later decision can ask for the end-to-end number. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D574",
+      "node": "P2-N246",
+      "question": "Criterion 11 of docs/plans/p2-n218-copies-current-spec.md is P2-N229's only unmet criterion: a recorded run showing Checks on main passing after a service merge that changes a renderer, made after child B lands. It cannot exist until #221 itself merges, and rework cannot produce it, so the criteria cannot decide this verification. How should P2-N229's verification treat criterion 11?",
+      "options": [
+        "Pass verification with criterion 11 deferred: merge #221, mark P2-N229 done, and record criterion 11's run against P2-N218 or a new node when a service deploy changes a renderer",
+        "Hold P2-N229 in verifying until such a service deploy happens; verify is re-offered then",
+        "Strike criterion 11 from P2-N229 and carry it on P2-N231 (child D) or a new node"
+      ],
+      "default": "Pass verification with criterion 11 deferred: merge #221, mark P2-N229 done, and record criterion 11's run against P2-N218 or a new node when a service deploy changes a renderer",
+      "chosen": "Pass verification with criterion 11 deferred: merge #221, mark P2-N229 done, and record criterion 11's run against P2-N218 or a new node when a service deploy changes a renderer",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The session recommended the default: verification passes with criterion 11 deferred; its run is recorded against P2-N218 when a service deploy changes a renderer.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "5,6. Agreed as you recommend",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D575",
+      "node": "P2-N121",
+      "question": "D561 placed criterion 8's live end-to-end record (one task reserves, a second verify claim names it as holder, the first releases, the second reserves) at P2-N198's verification, but T898 closed on criteria 14 to 17 only, so the record was never made. It cannot be made from P2-N121's own verification: P2-N121 resolves to majodali/project-orchestrator, which has no preview, confirmed by preview_reserve's live refusal. Where does that record now go?",
+      "options": [
+        "A: a node of its own in majodali/project-orchestrator-service, carrying criterion 8's end-to-end as its whole criteria list, so the record reaches a session that reads it",
+        "B: record it at the next verification of any node whose pull requests are in majodali/project-orchestrator-service, by a line added to the reviewer's page",
+        "C: accept the mechanism as proven by its tests and its live deployment, and strike criterion 8's live record"
+      ],
+      "default": "A: a node of its own in majodali/project-orchestrator-service. D561's carry already lapsed once because it reached no record a session would read (T885's finding); a node is the only form that a session cannot miss. Unanswered, this parked decision leaves P2-N121 gated and nothing else waiting.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T903 at close.",
       "standing": false,
       "source": null,
       "parked": true
@@ -36946,6 +39157,16 @@
         "package.json"
       ],
       "note": "For P2-N223's child C4, the new power's risk and vocabulary entries: this repository's documents and the service pin, nothing else (T838, docs/specs/p2-n223-aws-operations.md)."
+    },
+    "p6-n006-pages": {
+      "derivesFrom": "orchestrator-repo",
+      "select": [
+        "docs/",
+        ".claude/",
+        "package.json",
+        "package-lock.json"
+      ],
+      "note": "Derived from orchestrator-repo, narrowed to the process pages, the role pages and the manifest the service pin lives in. For P6-N006's child B (its specification, The fences)."
     }
   },
   "highWater": {
@@ -36957,9 +39178,9 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-05, 20:10Z. Production deploys work and both deploy roles carry the held state's statements, applied by the owner with three corrections now recorded on P2-N222 for its documents. PREVIEW_DEPLOYS carries the reading pair and is live after a rerun deploy. The pin is at the deployed commit (majodali/project-orchestrator#214), so every pull request's Checks can pass again. One decision waits: D550 (a sentence in docs/process/merging.md made wrong by P6-N040's merge). D423 closures: 50 of 100.",
-    "at": "2026-12-05T19:53:23Z",
+    "text": "2026-12-06, 00:20Z. One decision is open, D563, parked until the owner confirms one real failure report in the view. The owner accepted P2-N232 (the deploy roles' policies in source control) and approved the start of P2-N195, the cutover to the held state. P6-N006's hold is lifted and P6-N008's repository corrected (D564), so both can move. Two delegated sessions are working P2-N182 and P2-N183 in majodali/methodology-tools. Five superseded pull requests are closed. D423 closures: 58 of 100.",
+    "at": "2026-12-06T00:12:48Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "462a51060d8f3682861c801f72d8e59f522c3dbb"
+    "sha": "5a21e54789354f53f8bd96d0b92daf6c9a7618ae"
   }
 }

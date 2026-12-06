@@ -56,6 +56,27 @@ function staleClone(): { clone: string; root: string } {
   return { clone, root };
 }
 
+/** An origin whose one commit changes `.mcp.json`, with a clone one
+ * commit behind it. */
+function staleCloneWithMcpJsonChange(): { clone: string; root: string } {
+  const root = mkdtempSync(path.join(tmpdir(), "session-start-mcp-"));
+  dirs.push(root);
+  const seed = path.join(root, "seed");
+  execFileSync("git", ["init", "-q", "-b", "main", seed], { env: ENV });
+  writeFileSync(path.join(seed, ".mcp.json"), '{"url":"old"}\n');
+  git(seed, "add", "-A");
+  git(seed, "commit", "-q", "-m", "seed");
+  const origin = path.join(root, "origin.git");
+  execFileSync("git", ["clone", "-q", "--bare", seed, origin], { env: ENV });
+  const clone = path.join(root, "clone");
+  execFileSync("git", ["clone", "-q", origin, clone], { env: ENV });
+  writeFileSync(path.join(seed, ".mcp.json"), '{"url":"new"}\n');
+  git(seed, "add", "-A");
+  git(seed, "commit", "-q", "-m", "retarget .mcp.json");
+  git(seed, "push", "-q", origin, "main");
+  return { clone, root };
+}
+
 interface HookOutput {
   hookSpecificOutput: { hookEventName: string; additionalContext: string };
   systemMessage?: string;
@@ -163,6 +184,26 @@ describe("plugin/scripts/session_start.ts", () => {
     const later = run(clone, "compact");
     expect(later.out).toContain("has everything on origin/main.");
     expect(later.screen).toBeUndefined();
+  });
+
+  it("says, on screen and in the brief, when its update of main changed .mcp.json, and that the person should restart the session (P2-N230)", () => {
+    const { clone } = staleCloneWithMcpJsonChange();
+    const { status, out, screen } = run(clone);
+    expect(status).toBe(0);
+    expect(out).toContain(
+      "- .mcp.json changed: this session's service address is out of date; restart the session. Tell the person.",
+    );
+    expect(screen).toContain(
+      "this session's service address is out of date; restart the session.",
+    );
+    expect(behind(clone)).toBe("0");
+  });
+
+  it("says nothing about .mcp.json when the update does not touch it", () => {
+    const { clone } = staleClone();
+    const { out, screen } = run(clone);
+    expect(out).not.toContain(".mcp.json changed");
+    expect(screen).not.toContain(".mcp.json");
   });
 
   it("is registered, with the cost hook, in a form that works under bash and PowerShell", async () => {
