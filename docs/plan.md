@@ -34,6 +34,7 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [specified]
+- The preview reservation shown end to end, recorded (P2-N249) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
@@ -1113,6 +1114,9 @@ Documents: [plan](plans/orchestration-service.md).
     The repository variables, the secrets' names and the webhook are declared in the service repository and checked against what GitHub holds.
     after P2-N233 · [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
     Note: Slot C5 of P2-N223's breakdown (T857, 2026-12-05). The only child entering identified: its criteria are not written, because the GitHub App permission its comparison needs must be settled first (docs/specs/p2-n223-aws-operations.md, "What this document does not settle"). Its plan step settles that and asks the owner if a new App permission is wanted; the outcome above is the specification's sentence, to be confirmed or reframed there. docs/specs/p2-n223-aws-operations.md carries its scope, not its criteria. Never a secret value, only a secret's name (S-001); the node's first item is the two repository variables AWS_OPS_ROLE_ARN and AWS_OPS_READ_ROLE_ARN, which the owner sets at O11. Waits for C1b (P2-N233): the variables it declares are the ones O11 creates.
+- **The preview reservation shown end to end, recorded** (P2-N249, specified) [majodali/project-orchestrator-service]
+  One record, made against a live preview deployment, shows a task reserving the preview, a second verify claim naming it as holder, the first releasing and the second reserving.
+  Note: Added at the owner's instruction, 2026-12-06 (D575, raised by the reviewer of P2-N121 in T903 and answered A). It carries criterion 8 of docs/specs/p2-n121-preview-reservation.md, which D561 placed at P2-N198's verification and T898 never made. Criteria: 1. End to end against a preview deployment of a pull request in majodali/project-orchestrator-service: one task reserves and the run deploys its commit; a second verify claim names the first as holder and dispatches nothing; the first releases and the second reserves. 2. The record quotes each answer and names the run, and is recorded whichever way it falls (RU-019). 3. If it shows a defect, the defect is named in the close and nothing is fixed here. It changes no behaviour. A plan that fits this note needs no file (D137).
 
 ## Decisions taken
 
