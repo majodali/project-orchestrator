@@ -29424,6 +29424,27 @@
       "summary": "Write reviewer's page and process-page updates for the preview reservation: criteria 14-17 of the P2-N121 spec.",
       "notes": null,
       "taken": "delegated"
+    },
+    {
+      "id": "T894",
+      "node": "P2-N234",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuE6G9PXMZn7s6Sk6R",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T00:12:23Z",
+      "closed": null,
+      "base": "874bfefe2c81dc078a03fb9a9631101d3e87e9f6",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: resolve PR #168's merge conflict with main in src/view/parts.ts, keeping both #167's job-summary link and the rerun button, per T887's finding.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

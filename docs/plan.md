@@ -26,7 +26,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [specified]
-- Rerunning a failed run from the view (P2-N234) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
@@ -36,6 +35,7 @@ Gated nodes:
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [executing] — T892
 - The reviewer's page and the process pages on the reservation (P2-N198) [executing] — T893
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
+- Rerunning a failed run from the view (P2-N234) [majodali/project-orchestrator-service] [verifying] — T894
 
 ## In progress, children carry the work
 
