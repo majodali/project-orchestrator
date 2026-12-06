@@ -99,7 +99,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N090 [verifying] The counts at the top of the view opening a list of their nodes
   - P5-N091 [executing] A node's criteria shown as a table — plan: plans/p5-n091-criteria-table.md · spec: specs/p5-n091-criteria-table.md
   - P5-N092 [identified] A status shown on each criterion
-  - P5-N093 [specified] The review of the entire tree's titles and when it recurs — plan: plans/p5-n093-whole-tree-titles.md · spec: specs/p5-n093-whole-tree-titles.md
+  - P5-N093 [executing] The review of the entire tree's titles and when it recurs — plan: plans/p5-n093-whole-tree-titles.md · spec: specs/p5-n093-whole-tree-titles.md
   - P5-N096 [identified] A run waiting for the owner's approval shown in the view
   - P5-N099 [identified] A name and a purpose for each plan line
   - P5-N100 [executing] A node's verification and each step's firing shown in the view
