@@ -2948,7 +2948,7 @@
       "kind": "work",
       "title": "GitHub in a new tab and each task linked to its session",
       "outcome": "Every GitHub link in a node's details opens in a new tab, and every task shown links to the session that is running it or ran it.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -2961,6 +2961,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"Github links in node details should open in new tabs\"\n\nAnd: \"Tasks should include links to the scheduled task session that is or was running the task.\"\n\nCriteria:\n1. Every link to github.com in the node panel and the node page opens in a new tab, with rel noopener.\n2. Every task shown, open or closed, carries a link to its session when the state holds one; a session a scheduled task fired is linked the same way as one a person started.\n3. The pull request says which tasks today show no link and why (P5-N024 shipped the session on the task), and how many tasks in the live state hold no session.\n4. A browser check covers criteria 1 and 2.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137)."
+    },
+    {
+      "id": "P5-N095",
+      "kind": "check",
+      "title": "Verification of GitHub in a new tab and each task linked to its session",
+      "outcome": "P5-N089 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N089",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N090",
@@ -30691,7 +30710,7 @@
       "id": "T920",
       "node": "P5-N089",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqG4xCXfntUTdwdsuf",
@@ -30700,11 +30719,11 @@
         "out": null
       },
       "opened": "2026-12-06T20:42:02Z",
-      "closed": null,
+      "closed": "2026-12-06T21:07:39Z",
       "base": "2307894e61b968010ba264963f3df80e71651d5b",
-      "ref": null,
-      "pr": null,
-      "summary": "Make GitHub links in node details open in a new tab, and link each shown task to its running/ran session.",
+      "ref": "cf39e22d06da6dc1dfb2c6cbf12742ab7bf30eb4",
+      "pr": "majodali/project-orchestrator-service#174",
+      "summary": "Every github.com link in the node page and panel now opens target=_blank rel=noopener. Every shown task links its session via a shared helper, restoring what P5-N057's panel redesign had dropped. Added a real-browser check for both. Build, lint, format, 1555 tests, and all PR checks pass.",
       "notes": null,
       "taken": "service"
     },

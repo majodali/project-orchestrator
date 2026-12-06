@@ -263,7 +263,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The view's reads served without a read of GitHub** (P5-N022) [majodali/project-orchestrator-service] — When: after P2-N025. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **An operation's answer shown on the page** (P5-N087) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **Search in the view that finds decisions and verifications** (P5-N088) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
-- [ ] **GitHub in a new tab and each task linked to its session** (P5-N089) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
+- [ ] **GitHub in a new tab and each task linked to its session** (P5-N089) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **The counts at the top of the view opening a list of their nodes** (P5-N090) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
 - [ ] **A node's criteria shown as a table** (P5-N091) [majodali/project-orchestrator-service] — When: not dated. Status: planned, ready, starts automatically. Pointer: [plan](plans/p5-n091-criteria-table.md).
 - [ ] **A status shown on each criterion** (P5-N092) [majodali/project-orchestrator-service] — When: after P5-N091. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.

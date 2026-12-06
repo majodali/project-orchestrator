@@ -95,7 +95,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N085 [done] A node that needs your approval shown as needing you while it waits
   - P5-N087 [verifying] An operation's answer shown on the page
   - P5-N088 [executing] Search in the view that finds decisions and verifications
-  - P5-N089 [executing] GitHub in a new tab and each task linked to its session
+  - P5-N089 [verifying] GitHub in a new tab and each task linked to its session
   - P5-N090 [executing] The counts at the top of the view opening a list of their nodes
   - P5-N091 [planned] A node's criteria shown as a table — plan: plans/p5-n091-criteria-table.md
   - P5-N092 [identified] A status shown on each criterion
