@@ -37,6 +37,7 @@ Gated nodes:
 ## In flight
 
 - Verification of The acceptance check's refusals at the two closes (P6-N047) [majodali/project-orchestrator-service] [specified] — T910
+- Verification of A check that guards methodology-tools' service-owned files (P2-N245) [majodali/methodology-tools] [specified] — T911
 
 ## In progress, children carry the work
 
@@ -696,6 +697,9 @@ Documents: [plan](plans/orchestration-service.md).
     A pull request in methodology-tools that hand-edits a file the service owns fails a check there.
     after P2-N180, P2-N181 · [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
     Note: Child C4 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, "C4 — A check that guards methodology-tools' service-owned files"). Its criteria are that section's five, carrying the plan's criterion 11. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own. Writes majodali/methodology-tools under D463, adding that repository's first .github/workflows file. The specification's O1 is due before it works, as for C3 (P2-N181) and C2 (P2-N182). Waits for C1 (P2-N180) because criterion 2 runs the guard from the vendored copies that generator ships, not a second source, and for C3 (P2-N181) because criterion 4's plan-state check reads the pin C3 moves. Both are real dependencies (RU-018); it is independent of C2 (P2-N182) and joins the slice late only because it ships vendored files too. Criterion 1 fixes the workflow's shape — pull_request, permissions contents: read, checkout at fetch-depth 2, and the difference to the merge commit's first parent — and says why. Criterion 3 shows the check failing on a deliberate edit to orchestration/state.json and passing when restored. Criterion 5 leaves whether the check is a required check to the owner's setting, and the pull request body says so rather than claiming it.
+    - check: **Verification of A check that guards methodology-tools' service-owned files** (P2-N245, specified) [majodali/methodology-tools]
+      P2-N183 is verified against its outcome.
+      [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
   - **The pilot's first real tasks and the adoption record** (P2-N184, specified)
     One node of methodology-tools' plan is done through the loop, and this repository carries the record of every task it took, with each task's measured cost.
     after P2-N182 · [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
