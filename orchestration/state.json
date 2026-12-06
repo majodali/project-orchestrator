@@ -30843,6 +30843,27 @@
           "path": "docs/plans/p5-n093-whole-tree-titles.md"
         }
       ]
+    },
+    {
+      "id": "T925",
+      "node": "P5-N091",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqK24HiKToRh1pQPwG",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T21:09:12Z",
+      "closed": null,
+      "base": "ce0932245140fb764ac6e1373d7f001d73fa8173",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify step on P5-N091: settle the criteria list for the node panel's criteria table at the depth the execute step needs, name its fence, and say which step it offers next.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
