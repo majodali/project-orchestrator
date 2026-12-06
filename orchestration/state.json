@@ -39248,9 +39248,11 @@
         "Close this decision on the code half and its tests alone, waiving the real-failure record that D558 declined to waive for criterion 5's twin"
       ],
       "default": "After the hand merge deploys, record the view's merge-watch-failed report naming and linking the run against one real failed deploy, or a deliberately failed preview deploy, then close this decision",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T874 at close.",
+      "chosen": "After the hand merge deploys, record the view's merge-watch-failed report naming and linking the run against one real failed deploy, or a deliberately failed preview deploy, then close this decision",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The record: against D566, a real failed post-merge check, the plan page's section Failed post-merge checks showed majodali/project-orchestrator-service@3289873, the failing check Plan linked to its job, run #47585969278 linked to its summary page, node P2-N232 and the rerun button. The owner confirmed each.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. All checks out. Clicked the rerun button at the page was refreshed with the response \"{\"operation\":{\"started\":true,\"message\":\"Restarting run 47585969278.\"}}\"",
       "standing": false,
       "source": null,
       "parked": true
