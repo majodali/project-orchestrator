@@ -164,7 +164,7 @@ Dependencies are in the state file, not in sibling order.
   - P2-N006 [broken-down] Methodology-tools' own sessions on the task loop — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
     - P2-N180 [done] The vendoring generator widened to both hooks — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
     - P2-N181 [done] Methodology-tools' instructions on the task loop — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
-    - P2-N182 [specified] Both hooks and the role pages in methodology-tools — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
+    - P2-N182 [executing] Both hooks and the role pages in methodology-tools — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
     - P2-N183 [specified] A check that guards methodology-tools' service-owned files — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
     - P2-N184 [specified] The pilot's first real tasks and the adoption record — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
   - P2-N025 [broken-down] The service's state store, a bounded journal and a deploy write test — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
