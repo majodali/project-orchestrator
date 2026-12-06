@@ -26,7 +26,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [specified]
-- The reviewer's page and the process pages on the reservation (P2-N198) [specified]
 - Rerunning a failed run from the view (P2-N234) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
@@ -35,6 +34,7 @@ Gated nodes:
 - The merge rule on a node (P6-N008) [verifying] — T889
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing] — T891
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [executing] — T892
+- The reviewer's page and the process pages on the reservation (P2-N198) [executing] — T893
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
 
 ## In progress, children carry the work
@@ -893,7 +893,7 @@ Documents: [plan](plans/orchestration-service.md).
       Every preview deploy writes the fixture project back to its reset state in one commit, through project_reset, which refuses any project a deployment's RESETTABLE_PROJECTS does not name.
       [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
       Note: Criteria 9 to 13 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. project_reset on its own store entry point (F5: store.write can neither clear a journal nor write over a base state that does not parse, which is D293's case), RESETTABLE_PROJECTS as configuration and never code (D067), template.yaml's empty default rather than a deploy.yml line (F6), and the preview.yml step that posts the reset state after the endpoint and firedFor checks (F7). Independent of the reservation, P2-N194 (RU-018), so it may be dispatched alongside it. Starts by itself (D204); the owner's actions are none, RESETTABLE_PROJECTS coming from a variable the preview already reads. D474 answered A: project_reset may ship in the production function on its configuration bound.
-    - **The reviewer's page and the process pages on the reservation** (P2-N198, specified)
+    - **The reviewer's page and the process pages on the reservation** (P2-N198, executing)
       The reviewer's page and the process pages say that one verification holds the preview stack and that the stack deploys only when a session asks, with the three terms and the daily refresh recorded.
       after P2-N194, P2-N196 · [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
       Note: Criteria 14 to 17 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. The reviewer's page on a claim that dispatches nothing, preview_reserve, the unnarrowed watch when another task holds the stack (F4) and the early release; task-loop.md and how-we-work.md within their line bounds; vocabulary rows for preview reservation, reserving task and reset state, and none for baseline, whose row keeps Allegro's meaning (D475); open-risks.md on the daily refresh. Waits for P2-N194 and P2-N196 because criterion 16 pins project-orchestrator-service at the reservation's merge commit. Its work is here, so it carries no repository. Starts by itself (D204); the owner's actions are none.

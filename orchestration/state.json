@@ -7020,7 +7020,7 @@
       "kind": "work",
       "title": "The reviewer's page and the process pages on the reservation",
       "outcome": "The reviewer's page and the process pages say that one verification holds the preview stack and that the stack deploys only when a session asks, with the three terms and the daily refresh recorded.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N121",
       "repository": null,
       "after": [
@@ -29401,6 +29401,27 @@
       "ref": null,
       "pr": null,
       "summary": "Add a check in methodology-tools that guards its service-owned files, modelled on this repo's check.",
+      "notes": null,
+      "taken": "delegated"
+    },
+    {
+      "id": "T893",
+      "node": "P2-N198",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mr7DfyeUNW3HK228A5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T00:12:14Z",
+      "closed": null,
+      "base": "a0694f48f2575aec6610323e8f6f9f6f12e88c6f",
+      "ref": null,
+      "pr": null,
+      "summary": "Write reviewer's page and process-page updates for the preview reservation: criteria 14-17 of the P2-N121 spec.",
       "notes": null,
       "taken": "delegated"
     }
