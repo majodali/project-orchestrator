@@ -38,6 +38,7 @@ Gated nodes:
 - GitHub in a new tab and each task linked to its session (P5-N089) [majodali/project-orchestrator-service] [executing] — T920
 - The counts at the top of the view opening a list of their nodes (P5-N090) [majodali/project-orchestrator-service] [executing] — T921
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [identified] — T922
+- Verification of The three copies named on the one page (P2-N250) [specified] — T923
 
 ## In progress, children carry the work
 
@@ -1093,6 +1094,9 @@ Documents: [plan](plans/orchestration-service.md).
     docs/process/how-we-work.md says in three sentences what keeps the installed service package, this repository's pin of it and the service address a session holds current.
     after P2-N228, P2-N229, P2-N230 · [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
     Note: Child D of P2-N218, entered by its break down step (T856). Criteria: 12, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work. It waits for P2-N228, P2-N229 and P2-N230 (after), so the page describes the three copies as they were built rather than as they were planned. That is its whole reason for being a child of its own. Criterion 12 wants three sentences, not a section: docs/process/how-we-work.md is the one page on the process and stays readable.
+    - check: **Verification of The three copies named on the one page** (P2-N250, specified)
+      P2-N231 is verified against its outcome.
+      [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
 - **Operations on AWS from source control, with guardrails** (P2-N223, broken-down) [majodali/project-orchestrator-service]
   The owner changes the service's AWS configuration, the deploy roles included, by merging a pull request and approving one GitHub environment, from a phone, with every change in source control and bounded by guardrails AWS enforces.
   [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)

@@ -30721,6 +30721,27 @@
       "summary": "Plan P5-N091: decide how the node panel reads a node's criteria and shows them as a table, with criteria and a revised plan document.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T923",
+      "node": "P2-N250",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtbCyVgDZpny9is5aM",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T20:44:28Z",
+      "closed": null,
+      "base": "f09ed07df76ff8f1f1562ca2e75dc77780e490b3",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N231, The three copies named on the one page, against its criteria in docs/plans/p2-n218-copies-current-spec.md.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
