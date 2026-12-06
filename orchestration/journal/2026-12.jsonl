@@ -3235,3 +3235,4 @@
 {"ts":"2026-12-06T22:59:52Z","event":"fired","node":"P5-N093","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","session":"session_015Vm2MsL28qrJ5hhRcUc6c7"}
 {"ts":"2026-12-06T22:59:52Z","event":"fired-session","node":"P5-N093","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","sessionId":"cse_015Vm2MsoXcKSSHk3JkzjWJ4","sessionUrl":"https://claude.ai/code/cse_015Vm2MsoXcKSSHk3JkzjWJ4"}
 {"ts":"2026-12-06T22:59:52Z","event":"fired","node":"P5-N100","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","session":"session_015Vm2MsL28qrJ5hhRcUc6c7"}
+{"ts":"2026-12-06T23:00:48Z","event":"merge-refused","node":"P5-N099","task":"T935","session":"session_015Vm2MunUuuszPEFVnwgLvY","ref":"majodali/project-orchestrator#235","mergeable":true,"mergeableState":"unstable","mergeCall":null,"reason":"its checks are failing or still running","rules":null}
