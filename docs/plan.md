@@ -13,6 +13,7 @@ Open decisions:
 - D563 on A stack's last failure in plain words (P2-N235) [majodali/project-orchestrator-service]: P2-N235's criterion 5 asks that the view's merge-watch-failed report naming and linking the run be recorded against one real failure or a deliberately failing preview deploy (RU-019). D560 applies D558's answer to it, and D558 deferred the real demonstration to after the merge rather than waiving it. This ask is parked so the node cannot close until that record exists. Record it after the hand merge of majodali/project-orchestrator-service#167 deploys? Default: After the hand merge deploys, record the view's merge-watch-failed report naming and linking the run against one real failed deploy, or a deliberately failed preview deploy, then close this decision
 - D566 on The deploy roles' policies in source control (P2-N232) [majodali/project-orchestrator-service]: Post-merge check failed: repository majodali/project-orchestrator-service, commit 32898736d90bb3c427f7324d604d3b51f34344e9, pull request majodali/project-orchestrator-service#169 merged, node P2-N232 completed. Failing: Plan (https://github.com/majodali/project-orchestrator-service/actions/runs/47585969278/job/145880937426). That commit is still the default branch's head. Default: rerun the failed run
 - D577 on Verification of The answer from the held state, and the cutover (P2-N247) [majodali/project-orchestrator-service]: Fire: too many bare attempts: P2-N247 verify has been fired twice since its last close with no task opened by the sessions those fires started. Default: acknowledge
+- D578 on The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service]: Has O11 (docs/runbook.md § "Operations on AWS from source control: owner action O11") been completed in the AWS console and in GitHub — the boundary policy, the two operations roles, the `operations` environment with the owner as required reviewer, and the two repository variables AWS_OPS_ROLE_ARN / AWS_OPS_READ_ROLE_ARN? Run https://github.com/majodali/project-orchestrator-service/actions/runs/47585969278 (triggered by C1a's merge) failed assuming AWS_OPS_READ_ROLE_ARN, which is what an unset variable or missing role looks like. Default: Owner completes O11 in one sitting per docs/runbook.md; P2-N233 then offers execute again and runs the first real apply and the four containment attempts.
 
 Gated nodes:
 
@@ -27,13 +28,13 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - The preview reservation shown end to end, recorded (P2-N249) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
 - The acceptance check's refusals at the two closes (P6-N044) [majodali/project-orchestrator-service] [verifying] — T912
 - The three copies named on the one page (P2-N231) [executing] — T914
-- The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing] — T913
 
 ## In progress, children carry the work
 
@@ -1081,7 +1082,7 @@ Documents: [plan](plans/orchestration-service.md).
     Note: Slot C1a of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 1-10 and 13 of docs/specs/p2-n223-iam-in-source-control.md. Every name it uses is fixed in docs/specs/p2-n223-aws-operations.md, "The names, fixed once"; no child invents one. Nothing reaches AWS here. The four deploy-role documents land byte-equal to the pages' blocks, the five bootstrap documents are the owner's to paste at O11, and the apply workflow is not run: C1b is the first apply. owner-approves, because it adds .github/workflows/ops-apply.yml and the service's App holds no workflows permission (D509, P6-N008). The service repository has no root fence, which is the owner's to approve and the plan declined to ask for, so this node carries none.
   - **The first applied change and the containment AWS enforces** (P2-N233, executing) [majodali/project-orchestrator-service]
     A merged change under ops/iam/ was applied through the operations environment after the owner's bootstrap, and what AWS refuses is recorded.
-    after P2-N232 · [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md)
+    after P2-N232 · [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md) · 1 open decision
     Note: Slot C1b of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 11, 12 and 13 of docs/specs/p2-n223-iam-in-source-control.md. Waits for the owner's approval to start (D204): it is the only child that changes live IAM, and the owner's bootstrap O11 stands in its middle — the boundary, the two operations roles, the operations environment, the two repository variables and CODEOWNERS cannot create themselves, and O11 is written by C1a. The plan's "C1 starts only on the owner's approval" is replaced by this split: C1a's files land without waiting for the console sitting (docs/specs/p2-n223-aws-operations.md, "The children as field values"). owner-approves (D509, P6-N008): its change under ops/iam/ runs the workflow, and a pull request touching a workflow file is merged by the owner. Criterion 12 is a measurement: AWS's answer to each of the four attempts is recorded whichever way it falls (RU-019).
   - **Rerunning a failed run from the view** (P2-N234, done 2026-12-06) [majodali/project-orchestrator-service]
     The owner reruns a failed run's failed jobs from the view, through one allowlisted operation the service records, and nothing else.

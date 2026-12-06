@@ -30355,7 +30355,7 @@
       "id": "T913",
       "node": "P2-N233",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqWC1gXuxaBkdFtQho",
@@ -30364,11 +30364,11 @@
         "out": null
       },
       "opened": "2026-12-06T04:10:10Z",
-      "closed": null,
+      "closed": "2026-12-06T04:11:17Z",
       "base": "2956c2cfaf809314b0fa81c2019cff161dcb8628",
       "ref": null,
       "pr": null,
-      "summary": "Verify C1b (P2-N233) can run end to end; found the owner's O11 bootstrap not yet done and the node blocked on it.",
+      "summary": "Checked whether C1b can run end to end. The one ops-apply.yml run so far (C1a's PR #169 merge) failed at \"Configure AWS credentials (operations-read)\": \"Credentials could not be loaded... from any providers.\" The owner's O11 bootstrap (docs/runbook.md) is not done. Criteria 11-12 need a real apply and AWS's answer to four live calls; neither is possible before O11 exists.",
       "notes": null,
       "taken": "service"
     },
@@ -39440,6 +39440,18 @@
       "chosen": null,
       "decided": null,
       "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D578",
+      "node": "P2-N233",
+      "question": "Has O11 (docs/runbook.md § \"Operations on AWS from source control: owner action O11\") been completed in the AWS console and in GitHub — the boundary policy, the two operations roles, the `operations` environment with the owner as required reviewer, and the two repository variables AWS_OPS_ROLE_ARN / AWS_OPS_READ_ROLE_ARN? Run https://github.com/majodali/project-orchestrator-service/actions/runs/47585969278 (triggered by C1a's merge) failed assuming AWS_OPS_READ_ROLE_ARN, which is what an unset variable or missing role looks like.",
+      "options": [],
+      "default": "Owner completes O11 in one sitting per docs/runbook.md; P2-N233 then offers execute again and runs the first real apply and the four containment attempts.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T913 at close.",
       "standing": false,
       "source": null
     }
