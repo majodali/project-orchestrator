@@ -38709,9 +38709,11 @@
         "Accept the stubbed route test and the GithubAppRerunFailedRun HTTP-shape unit test as the whole showing, as D558's option B would have"
       ],
       "default": "The owner performs one rerun from the deployed view on the next failed post-merge check and records the run id against P2-N234, after it is done",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T896 at close.",
+      "chosen": "The owner performs one rerun from the deployed view on the next failed post-merge check and records the run id against P2-N234, after it is done",
+      "decided": "2026-12-06",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 59 of 100. A repeat of D558, which the owner answered on 2026-12-05: one real rerun is performed from the deployed view and recorded. The node finished first only because the rerun needs the deploy its merge produces. D566 is a real failed post-merge check, so the owner can perform the rerun there. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
