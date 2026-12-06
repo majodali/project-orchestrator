@@ -2891,7 +2891,7 @@
       "kind": "work",
       "title": "An operation's answer shown on the page",
       "outcome": "Pressing an operation's button in the view, such as Rerun run, shows its answer on the page beside the button, never a bare JSON document, with or without the page's script.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -2904,6 +2904,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-06. On 2026-12-06 the owner pressed Rerun run 47585969278 on the plan page's section Failed post-merge checks, on a phone, and the page was replaced by the bare answer {\"operation\":{\"started\":true,\"message\":\"Restarting run 47585969278.\"}}. The rerun itself started (journal line operation-started, 06:08:22Z).\n\nCriteria:\n1. The cause is found and named in the pull request: why the page's script did not take the submit of that button in that section.\n2. A press of the button in each place it is rendered (the section Failed post-merge checks, the decision in the node panel, the node page) shows the answer's message beside the button and leaves the page in place.\n3. With the script absent, the same press answers a page a person can read, with a way back, not JSON.\n4. A browser check covers criterion 2 for the section Failed post-merge checks.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137)."
+    },
+    {
+      "id": "P5-N094",
+      "kind": "check",
+      "title": "Verification of An operation's answer shown on the page",
+      "outcome": "P5-N087 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N087",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N088",
@@ -30645,7 +30664,7 @@
       "id": "T919",
       "node": "P5-N087",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsT2pCj5xCrmfzegk1",
@@ -30654,13 +30673,19 @@
         "out": null
       },
       "opened": "2026-12-06T20:40:35Z",
-      "closed": null,
+      "closed": "2026-12-06T21:05:04Z",
       "base": "aa268a60a433c535cab118552d73edd997e729a5",
-      "ref": null,
-      "pr": null,
-      "summary": "Fix the view's operation buttons (Rerun run etc.) to show the answer inline instead of navigating to bare JSON.",
+      "ref": "0af14dbb0cd61ec4091e4fa91b49a0f974069939",
+      "pr": "majodali/project-orchestrator-service#175",
+      "summary": "Operation route answers JSON only when the script's own fetch marks Accept: application/json; otherwise (no script yet attached, or scripts off) it renders a readable page naming the message with a link back. Added a browser check for the Failed-post-merge-checks section.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The operation answer fix and its browser check",
+          "path": "src/view/preview/operationAnswerCheck.ts"
+        }
+      ]
     },
     {
       "id": "T920",
