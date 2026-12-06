@@ -9454,6 +9454,27 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-06 (D575, raised by the reviewer of P2-N121 in T903 and answered A). It carries criterion 8 of docs/specs/p2-n121-preview-reservation.md, which D561 placed at P2-N198's verification and T898 never made.\n\nCriteria:\n1. End to end against a preview deployment of a pull request in majodali/project-orchestrator-service: one task reserves and the run deploys its commit; a second verify claim names the first as holder and dispatches nothing; the first releases and the second reserves.\n2. The record quotes each answer and names the run, and is recorded whichever way it falls (RU-019).\n3. If it shows a defect, the defect is named in the close and nothing is fixed here.\n\nIt changes no behaviour. A plan that fits this note needs no file (D137)."
+    },
+    {
+      "id": "P2-N251",
+      "kind": "work",
+      "title": "Preview stacks made on demand, one for each verification",
+      "outcome": "A verification that needs a preview gets a stack of its own, made when asked for and deleted when the verification is done, several at once, with no reservation to wait for.",
+      "stage": "identified",
+      "parent": "P2-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P2-N233"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"We should consider having preview stacks spun up on demand, including allowing multiple simultaneously. I would have been concerned about spin up time, but if a reservation takes 30m or so, then there's really no question. Preview stacks should be deleted once the preview is done. Preview reservations look like an unnecessary bottleneck.\" The 30 minutes was the assistant's estimate for one hand-made record, not a reservation's length; the owner confirmed the node after that correction.\n\nIt replaces the preview reservation (P2-N121). What its plan step must settle, from docs/plans/p2-n121-preview-reservation.md, Option C: the fixture, since every preview writes to majodali/orchestrator-preview and two at once collide there; the endpoint, since PREVIEW_DEPLOYS names one fixed endpoint and the service holds no AWS credential to read a stack's outputs (D544); the preview deploy role, scoped to one stack name and with no right to delete, which P2-N223 now changes by a pull request the owner approves; names against IAM's 64-character limit; a sweep for stacks a failed run leaves behind; and the measured time to make a new stack. It waits for P2-N233, the first apply of the roles from source control."
     }
   ],
   "tasks": [
