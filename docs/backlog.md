@@ -245,7 +245,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Allegro's plan state in its own repository** (P6-N004) — When: after P6-N002. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **The acceptance check on a node** (P6-N006) [majodali/project-orchestrator-service] — When: not dated. Status: planned, blocked. Pointer: [plan](plans/p6-n006-acceptance-check-on-a-node.md).
 - [ ] **The tool points on a node** (P6-N007) [majodali/project-orchestrator-service] — When: after P6-N006. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
-- [ ] **The merge rule on a node** (P6-N008) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, ready, starts automatically. Pointer: [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md).
+- [ ] **The merge rule on a node** (P6-N008) — When: not dated. Status: verifying, ready, starts automatically. Pointer: [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md).
 - [ ] **The review rules** (P6-N009) [majodali/project-orchestrator-service] — When: after P6-N006. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **Allegro's first budgeted run** (P6-N012) [majodali/allegro-plan] — When: after P6-N004, P6-N006, P6-N007, P6-N008, P6-N009. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Allegro's migration to the orchestrator's model** (P6-N013) [majodali/allegro] — When: after P6-N012. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.

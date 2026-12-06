@@ -598,7 +598,7 @@
       "outcome": "Every node carries a merge rule of two values with a project default; under owner approves the verification's pass leaves the node for the owner, whose accept or hand merge finishes it.",
       "stage": "verifying",
       "parent": "P6-N001",
-      "repository": "majodali/project-orchestrator-service",
+      "repository": "majodali/project-orchestrator",
       "after": [
         "P2-N057"
       ],
