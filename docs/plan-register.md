@@ -97,7 +97,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N088 [executing] Search in the view that finds decisions and verifications
   - P5-N089 [executing] GitHub in a new tab and each task linked to its session
   - P5-N090 [executing] The counts at the top of the view opening a list of their nodes
-  - P5-N091 [identified] A node's criteria shown as a table
+  - P5-N091 [planned] A node's criteria shown as a table — plan: plans/p5-n091-criteria-table.md
   - P5-N092 [identified] A status shown on each criterion
   - P5-N093 [identified] The tree's titles reviewed as a whole
 - P3-N001 [broken-down] Project comprehension and continuous implementation — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
