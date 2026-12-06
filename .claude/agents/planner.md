@@ -95,6 +95,10 @@ naming your task as `task`:
   its criteria are already written, `identified` when it still needs
   planning.
 - `after` lists only real dependencies. Sibling order means nothing.
+- A child writes to one repository. A change a second repository
+  needs, such as a companion pull request, is its own child there,
+  ordered with `after`: a fired session never adds a second
+  repository (the implementer's page, One repository).
 - A child that writes to another repository says which, in the plan.
   Pass that repository as `repository` in the same `node_add` call,
   so the service never offers or fires the child under its parent's.
