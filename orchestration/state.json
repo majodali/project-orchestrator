@@ -557,10 +557,7 @@
       "after": [
         "P6-N005"
       ],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T840: Specification written in two documents and pushed as PR #213; the plan's service child re-cut into A1 and A2. The close is refused: PR #213's state check is red, and so is clean main's — the renderer pinned at eae58e6 disagrees with the live service's. That is D546 and R21. Bump the pin to unblock."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "break down",
       "docs": {
