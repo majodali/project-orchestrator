@@ -31,6 +31,7 @@ Gated nodes:
 
 - The acceptance check in the process pages (P6-N045) [executing]
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [planned]
+- A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [specified]
 - Continual improvement built into the orchestrator (P5-N101) [identified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying]
@@ -40,7 +41,6 @@ Gated nodes:
 
 - The counts at the top of the view opening a list of their nodes (P5-N090) [majodali/project-orchestrator-service] [verifying] — T940
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing] — T938
-- A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [planned] — T942
 - A node's verification and each step's firing shown in the view (P5-N100) [majodali/project-orchestrator-service] [executing] — T937
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing] — T941
 
@@ -445,9 +445,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   A workflow run held by an environment's required reviewer is named on the plan page, in the owner's queue and on its commit's node, each with a link to the run's page on GitHub, where the owner approves it.
   [plan](plans/p5-n096-deployment-wait.md) · 2 open decisions
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "We should probably add a state to the view to say an approval is pending, and a link to the PR review." The case: Ops apply's Apply job is bound to the operations environment (P2-N223, O11). GitHub holds the run as waiting until the owner approves it on the run's page, under Review deployments; it is not a pull request review. Nothing in the view says so today. The plan step settles how the service learns a run is waiting (the App's permissions today, or a webhook, P2-N136), and whether the wait counts under needs you. A permission new to the App is an ask of the owner (D204).
-- **A name and a purpose for each plan line** (P5-N099, planned) [majodali/project-orchestrator-service]
+- **A name and a purpose for each plan line** (P5-N099, specified) [majodali/project-orchestrator-service]
   Each plan line carries a name and a one-sentence purpose in the state file, written by a service tool, and docs/plan.md and the view show them above that line's roots.
-  [plan](plans/p5-n099-plan-line-names.md) · 1 open decision
+  [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md) · 1 open decision
   Note: Added at the owner's instruction, 2026-12-06 (D583, raised by the planner of P5-N093 in T924 and answered with the default). The planner's finding: the plan's top level is 105 root nodes in one flat list (9 in P1, 13 in P6, 19 in P5, 4 in P3, 21 in P4, 39 in P2), and a plan line has no title or purpose sentence in the state file, in docs/plan.md or in the view. No node title can fix that. The plan step settles the field in the state file and who writes the six names and purposes; the words themselves are the owner's to approve.
 - **A node's verification and each step's firing shown in the view** (P5-N100, executing) [majodali/project-orchestrator-service]
   A node's row and panel say in plain words where its verification stands and whether each offered step was fired and taken, and a fire that started no session can be fired again from the view.
