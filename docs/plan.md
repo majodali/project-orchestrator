@@ -28,12 +28,12 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The three copies named on the one page (P2-N231) [specified]
-- The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [specified]
 - The preview reservation shown end to end, recorded (P2-N249) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
 - The acceptance check's refusals at the two closes (P6-N044) [majodali/project-orchestrator-service] [verifying] — T912
+- The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing] — T913
 
 ## In progress, children carry the work
 
@@ -1079,7 +1079,7 @@ Documents: [plan](plans/orchestration-service.md).
     The deploy roles' policies and trusts, the operations principals, the apply script and its workflow are checked files in the service repository, and nothing has been applied.
     [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md) · 1 open decision
     Note: Slot C1a of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 1-10 and 13 of docs/specs/p2-n223-iam-in-source-control.md. Every name it uses is fixed in docs/specs/p2-n223-aws-operations.md, "The names, fixed once"; no child invents one. Nothing reaches AWS here. The four deploy-role documents land byte-equal to the pages' blocks, the five bootstrap documents are the owner's to paste at O11, and the apply workflow is not run: C1b is the first apply. owner-approves, because it adds .github/workflows/ops-apply.yml and the service's App holds no workflows permission (D509, P6-N008). The service repository has no root fence, which is the owner's to approve and the plan declined to ask for, so this node carries none.
-  - **The first applied change and the containment AWS enforces** (P2-N233, specified) [majodali/project-orchestrator-service]
+  - **The first applied change and the containment AWS enforces** (P2-N233, executing) [majodali/project-orchestrator-service]
     A merged change under ops/iam/ was applied through the operations environment after the owner's bootstrap, and what AWS refuses is recorded.
     after P2-N232 · [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md)
     Note: Slot C1b of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 11, 12 and 13 of docs/specs/p2-n223-iam-in-source-control.md. Waits for the owner's approval to start (D204): it is the only child that changes live IAM, and the owner's bootstrap O11 stands in its middle — the boundary, the two operations roles, the operations environment, the two repository variables and CODEOWNERS cannot create themselves, and O11 is written by C1a. The plan's "C1 starts only on the owner's approval" is replaced by this split: C1a's files land without waiting for the console sitting (docs/specs/p2-n223-aws-operations.md, "The children as field values"). owner-approves (D509, P6-N008): its change under ops/iam/ runs the workflow, and a pull request touching a workflow file is merged by the owner. Criterion 12 is a measurement: AWS's answer to each of the four attempts is recorded whichever way it falls (RU-019).
