@@ -654,7 +654,7 @@
       "stage": "executing",
       "parent": "P6-N006",
       "repository": "majodali/project-orchestrator",
-      "fence": "p6-n006-pages",
+      "fence": "p6-n006-pages-and-copies",
       "after": [
         "P6-N044"
       ],
