@@ -38669,9 +38669,11 @@
         "Leave it and correct the check node's repository when the service creates it"
       ],
       "default": "Set it to majodali/project-orchestrator, children A1 and A2 naming majodali/project-orchestrator-service explicitly at break down as the specification's table already does",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T890 at close.",
+      "chosen": "Set it to majodali/project-orchestrator, children A1 and A2 naming majodali/project-orchestrator-service explicitly at break down as the specification's table already does",
+      "decided": "2026-12-06",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 61 of 100. Its recommendation is the default, and it is the question the owner answered for P6-N008 in D564: the node carries the repository its own steps land in. The children name the service repository themselves. The field is corrected the same day. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
