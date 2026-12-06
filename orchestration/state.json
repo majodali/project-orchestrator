@@ -38870,6 +38870,16 @@
         "package.json"
       ],
       "note": "For P2-N223's child C4, the new power's risk and vocabulary entries: this repository's documents and the service pin, nothing else (T838, docs/specs/p2-n223-aws-operations.md)."
+    },
+    "p6-n006-pages": {
+      "derivesFrom": "orchestrator-repo",
+      "select": [
+        "docs/",
+        ".claude/",
+        "package.json",
+        "package-lock.json"
+      ],
+      "note": "Derived from orchestrator-repo, narrowed to the process pages, the role pages and the manifest the service pin lives in. For P6-N006's child B (its specification, The fences)."
     }
   },
   "highWater": {
