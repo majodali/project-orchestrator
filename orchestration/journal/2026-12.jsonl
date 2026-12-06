@@ -2856,3 +2856,4 @@
 {"event":"merge-rule-finished","ts":"2026-12-06T00:06:39Z","node":"P2-N232","rule":"owner-approves","path":"accept"}
 {"ts":"2026-12-06T00:07:05Z","event":"state-written","task":null,"node":"P2-N195","stage":null,"role":null,"model":null,"session":"the owner, in the view","ref":"c04ce9209faaacbde361a8b1e9ba7e380763d5b3","note":"node_update P2-N195: start auto. Approve the start","kind":"approve-start"}
 {"ts":"2026-12-06T00:07:16Z","event":"fired","node":"P2-N195","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","session":"the owner, in the view"}
+{"ts":"2026-12-06T00:07:16Z","event":"fired-session","node":"P2-N195","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","sessionId":"cse_015Vm2MsRDRmFBCGy9cREGzN","sessionUrl":"https://claude.ai/code/cse_015Vm2MsRDRmFBCGy9cREGzN"}
