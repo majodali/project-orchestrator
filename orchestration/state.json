@@ -29604,6 +29604,27 @@
       "summary": "Rework: fix docs/process/merging.md's \"What a pass does under owner-approves\" section on main, reapplying PR #219's correct conditional text (blocked by a conflict), since main still states the deferral unconditionally.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T898",
+      "node": "P2-N244",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mui9iDp2PwMuAXKq5q",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T00:31:43Z",
+      "closed": null,
+      "base": "cd40a595b0ac7661bdf82a0766097f05abe29347",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N198, the reviewer's page and the process pages on the preview reservation, against its criteria in docs/specs/p2-n121-preview-reservation.md.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
