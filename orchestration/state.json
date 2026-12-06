@@ -31150,6 +31150,27 @@
       "summary": "Specify the whole-tree title review: criteria at the depth the work needs, the fence, and whether the node next offers execute or break down.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T933",
+      "node": "P2-N195",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mt6MtStUYwNM4ar4zv",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T22:49:17Z",
+      "closed": null,
+      "base": "ee27b0fbc8dd5d912a4cc5e049d79c7dbb0fe245",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of T927: record the mirror's commit path proven on the fixture project (criterion 5), and fix the HELD_STATE=on gaps the verification found: no version marker written for a write, and project_reset writes no held state.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

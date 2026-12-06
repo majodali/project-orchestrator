@@ -27,7 +27,6 @@ Gated nodes:
 - The acceptance check in the process pages (P6-N045) [executing]
 - A run waiting for the owner's approval shown in the view (P5-N096) [majodali/project-orchestrator-service] [identified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [specified]
 
@@ -37,6 +36,7 @@ Gated nodes:
 - Verification of The counts at the top of the view opening a list of their nodes (P5-N098) [majodali/project-orchestrator-service] [specified] — T930
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [executing] — T931
 - The review of the entire tree's titles and when it recurs (P5-N093) [planned] — T932
+- The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying] — T933
 
 ## In progress, children carry the work
 
