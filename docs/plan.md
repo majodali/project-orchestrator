@@ -38,6 +38,7 @@ Gated nodes:
 
 - The acceptance check on a node (P6-N006) [specified] — T902
 - Verification of The merge rule on a node (P6-N042) [majodali/project-orchestrator-service] [specified] — T901
+- Verification of A preview a verification can rely on for its own pull request (P2-N248) [specified] — T903
 
 ## In progress, children carry the work
 
@@ -901,6 +902,9 @@ Documents: [plan](plans/orchestration-service.md).
       The reviewer's page and the process pages say that one verification holds the preview stack and that the stack deploys only when a session asks, with the three terms and the daily refresh recorded.
       after P2-N194, P2-N196 · [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
       Note: Criteria 14 to 17 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. The reviewer's page on a claim that dispatches nothing, preview_reserve, the unnarrowed watch when another task holds the stack (F4) and the early release; task-loop.md and how-we-work.md within their line bounds; vocabulary rows for preview reservation, reserving task and reset state, and none for baseline, whose row keeps Allegro's meaning (D475); open-risks.md on the daily refresh. Waits for P2-N194 and P2-N196 because criterion 16 pins project-orchestrator-service at the reservation's merge commit. Its work is here, so it carries no repository. Starts by itself (D204); the owner's actions are none.
+    - check: **Verification of A preview a verification can rely on for its own pull request** (P2-N248, specified)
+      P2-N121 is verified against its outcome.
+      [plan](plans/p2-n121-preview-reservation.md), [spec](specs/p2-n121-preview-reservation.md)
 - **The break down offer and the planning step's repository** (P2-N071, done 2026-12-02)
   `task_next` offers a planner the break down of a node whose `nextStep` says so, resolves a planning step to the coordinating repository, and answers a fired session the node it was fired for, in the loop and the fire check.
   [plan](plans/p2-n071-break-down-and-repository.md), [spec](specs/p2-n071-break-down-and-repository.md)
