@@ -636,10 +636,7 @@
       "parent": "P6-N044",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T910: Criterion 11 unmet: a blocked or needs-judgment verify close with no acceptance notes its absence nowhere, in code or in test. Criterion 5 has no test for a plan, specify or break down close on a node with an acceptance check. Criteria 1-4, 6-10 and 12-14 met; build, lint, format and 1549 tests pass."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -30353,7 +30350,7 @@
       "id": "T912",
       "node": "P6-N044",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mur8vV2dwwdm9kc6E2",
@@ -30362,11 +30359,11 @@
         "out": null
       },
       "opened": "2026-12-06T04:05:10Z",
-      "closed": null,
+      "closed": "2026-12-06T04:16:13Z",
       "base": "6c17052ca73339eafdde92eb6043ffdd7bbf494c",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of T909/PR #173: fix criterion 11 (absence of acceptance notes on a blocked/needs-judgment verify close must be noted in code or test) and criterion 5 (add a test for a plan/specify/break-down close on a node with an acceptance check).",
+      "ref": "99023f53b262723c0a5a5bc0e65950babbeade88",
+      "pr": "majodali/project-orchestrator-service#173",
+      "summary": "Rework of T909/PR #173: criterion 11 now sets task.acceptanceAbsent on a blocked or needs-judgment verify close with no acceptance given, on a node with an acceptance check; added its test. Added the missing criterion 5 test for a plan, specify or break-down close on such a node. Build, 1551 tests, lint and format pass.",
       "notes": null,
       "taken": "service"
     },
