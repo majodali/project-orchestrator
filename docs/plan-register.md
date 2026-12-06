@@ -280,4 +280,4 @@ Dependencies are in the state file, not in sibling order.
     - P2-N235 [verifying] A stack's last failure in plain words — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N236 [specified] The new power's risk and vocabulary entries — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N237 [identified] The rest of the hand-set configuration in source control — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
-  - P2-N249 [specified] The preview reservation shown end to end, recorded
+  - P2-N249 [executing] The preview reservation shown end to end, recorded
