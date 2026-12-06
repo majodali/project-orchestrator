@@ -40369,9 +40369,11 @@
         "No: leave the top level as it is; the node titles alone carry navigation"
       ],
       "default": "Yes: a node under P5-N001 that gives each plan line a name and a one-sentence purpose, shown above its roots in the view and in docs/plan.md",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T924 at close.",
+      "chosen": "Yes: a node under P5-N001 that gives each plan line a name and a one-sentence purpose, shown above its roots in the view and in docs/plan.md",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The session recommended the default. The node is added the same day under P5-N001.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-4 as recommended.",
       "standing": false,
       "source": null,
       "parked": true
