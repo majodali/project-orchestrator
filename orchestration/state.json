@@ -611,7 +611,7 @@
       "kind": "work",
       "title": "The acceptance check's refusals at the two closes",
       "outcome": "An execute close whose pull request touches a file inside the node's acceptance check is refused, and a closed verify close on such a node carries the command, its exit code and its bounded output or is refused.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N006",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -624,7 +624,7 @@
         "plan": "docs/plans/p6-n006-acceptance-check-on-a-node.md",
         "spec": "docs/specs/p6-n006-acceptance-check-in-the-service.md"
       },
-      "done": null,
+      "done": "2026-12-06",
       "note": "Slot A2 of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the fourteen of docs/specs/p6-n006-acceptance-check-in-the-service.md, Criteria of child A2. What each close refuses is docs/plans/p6-n006-acceptance-check-on-a-node.md, The refusals at two closes, which neither specification reopens; read it first. After P6-N043: there is no field to check a close against before A1. Entered specified by the break down step, T902, so it needs no plan or specify step of its own and offers execute. Carries no fence, for the reason P6-N043's note gives."
     },
     {
@@ -632,7 +632,7 @@
       "kind": "check",
       "title": "Verification of The acceptance check's refusals at the two closes",
       "outcome": "P6-N044 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N044",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -643,7 +643,7 @@
         "plan": "docs/plans/p6-n006-acceptance-check-on-a-node.md",
         "spec": "docs/specs/p6-n006-acceptance-check-in-the-service.md"
       },
-      "done": null,
+      "done": "2026-12-06",
       "note": null
     },
     {
@@ -30434,7 +30434,7 @@
       "id": "T916",
       "node": "P6-N047",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MteZt7unAZXt9e4H14",
@@ -30443,13 +30443,23 @@
         "out": null
       },
       "opened": "2026-12-06T06:11:52Z",
-      "closed": null,
+      "closed": "2026-12-06T06:18:15Z",
       "base": "2b55aceeab3e8279d00146a2f26161655e2de20c",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N044, the acceptance check's refusals at the two closes, against its criteria in the P6-N006 specification, reading the service repository in a read-only clone. Report the verdict at close; change no file and merge nothing.",
+      "summary": "All fourteen criteria met on PR #173 at 99023f53, branch t909-p6-n044-close-refusals: the execute close's third check in order, reusing one changed-files read, and the verify close's acceptance record with both refusals and the 8,000/200,000 bounds. T910's two gaps now have tests. Build, lint, format and 1551 tests pass; CI green.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "test-gap",
+          "text": "Criterion 9: the owner-approves half has no test in PR #173; the gated hold at a verify close rests on test/mergeRule.test.ts:399 (P6-N008). The on-green half is tested, so the criterion is met."
+        },
+        {
+          "kind": "process",
+          "text": "task_open of P6-N047 answered HTTP 500; the resend with the same idempotencyKey committed T916 once, no duplicate. D529 sends this to docs/open-risks.md, which a reviewer does not edit."
+        }
+      ]
     }
   ],
   "decisions": [

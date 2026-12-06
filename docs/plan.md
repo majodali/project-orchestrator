@@ -26,19 +26,19 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- The acceptance check in the process pages (P6-N045) [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - The preview reservation shown end to end, recorded (P2-N249) [majodali/project-orchestrator-service] [executing]
 
 ## In flight
 
-- Verification of The acceptance check's refusals at the two closes (P6-N047) [majodali/project-orchestrator-service] [specified] — T916
+None.
 
 ## In progress, children carry the work
 
 - Adoption by Allegro (P6-N001) [broken-down]
 - The acceptance check on a node (P6-N006) [broken-down]
-- The acceptance check's refusals at the two closes (P6-N044) [majodali/project-orchestrator-service] [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
@@ -58,7 +58,6 @@ Gated nodes:
 ## Waiting on a dependency
 
 - The pilot's real tasks recorded (P6-N002) [identified] — after Methodology-tools' own sessions on the task loop (P2-N006)
-- The acceptance check in the process pages (P6-N045) [specified] — after The acceptance check's refusals at the two closes (P6-N044) [majodali/project-orchestrator-service]
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [identified] — after The acceptance check on a node (P6-N006)
 - The review rules (P6-N009) [majodali/project-orchestrator-service] [identified] — after The acceptance check on a node (P6-N006)
 - Allegro's migration to the orchestrator's model (P6-N013) [majodali/allegro] [identified] — after Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]
@@ -168,13 +167,10 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     A node carries an acceptance check of paths and a command, written at its specify close, and every write of it or of the node's fence is refused unless each path is provably disjoint from that fence.
     [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-in-the-service.md)
     Note: Slot A1 of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the thirteen of docs/specs/p6-n006-acceptance-check-in-the-service.md, Criteria of child A1. What the field is and what the disjointness rule is are docs/plans/p6-n006-acceptance-check-on-a-node.md, The field and The disjointness rule, which neither specification reopens; read them first. Entered specified by the break down step, T902, so it needs no plan or specify step of its own and offers execute. Carries no fence: the registry holds no fence for majodali/project-orchestrator-service, and a root fence for it is a widening and so the owner's (the specification, Known limits).
-  - **The acceptance check's refusals at the two closes** (P6-N044, verifying) [majodali/project-orchestrator-service]
+  - **The acceptance check's refusals at the two closes** (P6-N044, done 2026-12-06) [majodali/project-orchestrator-service]
     An execute close whose pull request touches a file inside the node's acceptance check is refused, and a closed verify close on such a node carries the command, its exit code and its bounded output or is refused.
     after P6-N043 · [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-in-the-service.md)
     Note: Slot A2 of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the fourteen of docs/specs/p6-n006-acceptance-check-in-the-service.md, Criteria of child A2. What each close refuses is docs/plans/p6-n006-acceptance-check-on-a-node.md, The refusals at two closes, which neither specification reopens; read it first. After P6-N043: there is no field to check a close against before A1. Entered specified by the break down step, T902, so it needs no plan or specify step of its own and offers execute. Carries no fence, for the reason P6-N043's note gives.
-    - check: **Verification of The acceptance check's refusals at the two closes** (P6-N047, specified) [majodali/project-orchestrator-service]
-      P6-N044 is verified against its outcome.
-      [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-in-the-service.md)
   - **The acceptance check in the process pages** (P6-N045, specified)
     This repository's process pages, role pages and vocabulary carry the acceptance check: the field, the disjointness rule, both closes' refusals, and the reviewer's duty to run the command and report its output; the service pin is bumped.
     after P6-N044 · [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-on-a-node.md)
