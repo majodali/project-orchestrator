@@ -30,7 +30,6 @@ Gated nodes:
 
 - The acceptance check in the process pages (P6-N045) [executing]
 - The counts at the top of the view opening a list of their nodes (P5-N090) [majodali/project-orchestrator-service] [verifying]
-- A run waiting for the owner's approval shown in the view (P5-N096) [majodali/project-orchestrator-service] [identified]
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [planned]
 - Continual improvement built into the orchestrator (P5-N101) [identified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
@@ -43,6 +42,7 @@ Gated nodes:
 - Verification of GitHub in a new tab and each task linked to its session (P5-N095) [majodali/project-orchestrator-service] [specified] — T929
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [executing] — T931
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing] — T938
+- A run waiting for the owner's approval shown in the view (P5-N096) [majodali/project-orchestrator-service] [identified] — T939
 - A node's verification and each step's firing shown in the view (P5-N100) [majodali/project-orchestrator-service] [executing] — T937
 
 ## In progress, children carry the work
