@@ -3072,7 +3072,7 @@
         "P5-N091"
       ],
       "hold": null,
-      "start": "approve",
+      "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": null,
