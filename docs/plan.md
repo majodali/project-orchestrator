@@ -67,6 +67,7 @@ Gated nodes:
 
 - The pilot's real tasks recorded (P6-N002) [identified] — after Methodology-tools' own sessions on the task loop (P2-N006)
 - The acceptance check's refusals at the two closes (P6-N044) [majodali/project-orchestrator-service] [specified] — after A node's acceptance check and the disjointness rule (P6-N043) [majodali/project-orchestrator-service]
+- The acceptance check in the process pages (P6-N045) [specified] — after The acceptance check's refusals at the two closes (P6-N044) [majodali/project-orchestrator-service]
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [identified] — after The acceptance check on a node (P6-N006)
 - The review rules (P6-N009) [majodali/project-orchestrator-service] [identified] — after The acceptance check on a node (P6-N006)
 - Allegro's migration to the orchestrator's model (P6-N013) [majodali/allegro] [identified] — after Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]
@@ -181,6 +182,10 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     An execute close whose pull request touches a file inside the node's acceptance check is refused, and a closed verify close on such a node carries the command, its exit code and its bounded output or is refused.
     after P6-N043 · [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-in-the-service.md)
     Note: Slot A2 of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the fourteen of docs/specs/p6-n006-acceptance-check-in-the-service.md, Criteria of child A2. What each close refuses is docs/plans/p6-n006-acceptance-check-on-a-node.md, The refusals at two closes, which neither specification reopens; read it first. After P6-N043: there is no field to check a close against before A1. Entered specified by the break down step, T902, so it needs no plan or specify step of its own and offers execute. Carries no fence, for the reason P6-N043's note gives.
+  - **The acceptance check in the process pages** (P6-N045, specified)
+    This repository's process pages, role pages and vocabulary carry the acceptance check: the field, the disjointness rule, both closes' refusals, and the reviewer's duty to run the command and report its output; the service pin is bumped.
+    after P6-N044 · [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-on-a-node.md)
+    Note: Slot B of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the fifteen of that document, Criteria of child B. Its repository is this one. After P6-N044: it describes what A1 and A2 enforce, so neither its pages nor the service pin it bumps (criterion 12) can be written before them. Its fence is p6-n006-pages, derived from orchestrator-repo by the break down step, T902, with fence_add. Under D532 this project's state file gains no acceptance check: criterion 14 records that. Entered specified by T902, so it needs no plan or specify step of its own and offers execute.
 - **The tool points on a node** (P6-N007, identified) [majodali/project-orchestrator-service]
   A node names its custom tools at three points — before an execute close, at verification, and after the merge — with a project default, and the service starts each workflow with the node's attributes and reads its pass or fail.
   after P6-N006
