@@ -37,7 +37,6 @@ Gated nodes:
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [executing] — T892
 - The reviewer's page and the process pages on the reservation (P2-N198) [executing] — T893
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
-- Rerunning a failed run from the view (P2-N234) [majodali/project-orchestrator-service] [verifying] — T894
 
 ## In progress, children carry the work
 
@@ -57,6 +56,7 @@ Gated nodes:
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
 - The plan always checked by the version that wrote it (P2-N218) [broken-down]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
+- Rerunning a failed run from the view (P2-N234) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
 
@@ -77,7 +77,6 @@ Gated nodes:
 ## Blocked
 
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
-- Verification of Rerunning a failed run from the view (P2-N241) [majodali/project-orchestrator-service] [specified] — T887: Criterion 8 not met: PR #168 cannot be merged — src/view/parts.ts conflicts with main at d466c2a, where #167 (P2-N235) rewrote the same failedWatchLine, merged 22:56Z after T880 closed. Its green checks predate that. Criteria 1, 2 and 3 are met; criterion 2's rework is correct. Rework: merge main, keep both the job-summary link and the rerun button.
 
 ## The plan
 
@@ -1079,9 +1078,6 @@ Documents: [plan](plans/orchestration-service.md).
     The owner reruns a failed run's failed jobs from the view, through one allowlisted operation the service records, and nothing else.
     [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
     Note: Slot C2 of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 1-3 and 8 of docs/specs/p2-n223-aws-operations.md. Waits for nothing (RU-018): the allowlist, the view's route and the journal event stand without the IAM documents, so this is the thin slice that runs end to end first. rerun-failed-run is the allowlist's only member in this slice. Applying the documents is deliberately not in the allowlist: the merge triggers the workflow, and workflow_dispatch is there for the owner (the plan's section 4, item 1, narrowed by the specification). The function holds no AWS power at all (D544): the rerun goes through the App's Actions: Read and write, and no new App permission is asked for. No fence: the service repository has no root fence, which is the owner's to approve.
-    - check: **Verification of Rerunning a failed run from the view** (P2-N241, specified, blocked: T887: Criterion 8 not met: PR #168 cannot be merged — src/view/parts.ts conflicts with main at d466c2a, where #167 (P2-N235) rewrote the same failedWatchLine, merged 22:56Z after T880 closed. Its green checks predate that. Criteria 1, 2 and 3 are met; criterion 2's rework is correct. Rework: merge main, keep both the job-summary link and the rerun button.) [majodali/project-orchestrator-service]
-      P2-N234 is verified against its outcome.
-      [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
   - **A stack's last failure in plain words** (P2-N235, verifying) [majodali/project-orchestrator-service]
     A failed production or preview deploy says in its job summary which resource failed and why, and the view's failure report links it.
     [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md) · 1 open decision

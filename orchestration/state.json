@@ -8893,10 +8893,7 @@
       "parent": "P2-N234",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T887: Criterion 8 not met: PR #168 cannot be merged — src/view/parts.ts conflicts with main at d466c2a, where #167 (P2-N235) rewrote the same failedWatchLine, merged 22:56Z after T880 closed. Its green checks predate that. Criteria 1, 2 and 3 are met; criterion 2's rework is correct. Rework: merge main, keep both the job-summary link and the rerun button."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -29429,7 +29426,7 @@
       "id": "T894",
       "node": "P2-N234",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuE6G9PXMZn7s6Sk6R",
@@ -29438,11 +29435,11 @@
         "out": null
       },
       "opened": "2026-12-06T00:12:23Z",
-      "closed": null,
+      "closed": "2026-12-06T00:18:40Z",
       "base": "874bfefe2c81dc078a03fb9a9631101d3e87e9f6",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: resolve PR #168's merge conflict with main in src/view/parts.ts, keeping both #167's job-summary link and the rerun button, per T887's finding.",
+      "ref": "ea153fbe80b2869c8e1e28f25766907b59a7f2a9",
+      "pr": "majodali/project-orchestrator-service#168",
+      "summary": "Resolved PR #168's conflict with main in src/view/parts.ts: failedWatchLine now carries both #167's job-summary run link and the rerun-failed-run button, in that order, before the node link. Build, test (1497 passed), lint, format and SAM validate all green; PR #168 is clean and mergeable (ea153fb).",
       "notes": null,
       "taken": "service"
     },
