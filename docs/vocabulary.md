@@ -288,6 +288,19 @@ all four with the specification's wording (ask 4).
 | <a id="def-narrowing"></a>narrowing | A change that removes a path a fence included, as against widening, which adds one. | [the specification of P6-N005](specs/p6-n005-fence-on-a-node.md), Terms introduced; D430 |
 | <a id="def-registry"></a>registry | `fences`, the project's named fences, in the state file. | [the specification of P6-N005](specs/p6-n005-fence-on-a-node.md), Terms introduced; D430 |
 
+## Ratified 2026-12-03, the preview reservation
+
+Introduced by [the specification of P2-N121](specs/p2-n121-preview-reservation.md),
+T703 on node P2-N121; ratified by the owner as **D475**, option B,
+2026-12-03, which struck *baseline* (the existing row keeps Allegro's
+meaning) and named the reset document *the reset state* instead.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-preview-reservation"></a>preview reservation | The one open task that holds a previewed repository's preview stack. | [the specification of P2-N121](specs/p2-n121-preview-reservation.md), §1; D475 |
+| <a id="def-reserving-task"></a>reserving task | The task that holds a preview reservation. | [the specification of P2-N121](specs/p2-n121-preview-reservation.md), §1; D475 |
+| <a id="def-reset-state"></a>reset state | The state document a reset writes a fixture project back to. | [the specification of P2-N121](specs/p2-n121-preview-reservation.md), §4; D475 |
+
 ## Ratified 2026-12-03, finding kind
 
 Introduced by [the specification of P6-N011](specs/p6-n011-what-a-run-measures.md),

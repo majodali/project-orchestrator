@@ -339,6 +339,20 @@ links a class in the archived
   raised between a write's two commits. *Status*: open, raised by T856
   at P2-N218's break down, 2026-12-05.
 
+- <a id="r22"></a>**R22 — The daily refresh overwrites a reservation.**
+  `preview.yml`'s scheduled run (06:17 UTC) redeploys `main` to the one
+  preview stack and knows nothing of a preview reservation (D475): a
+  stack held at that time is overwritten like any other deploy.
+  *Mitigation*: none standing — carrying the production service's
+  token into the preview workflow, the one way to make the schedule
+  reservation-aware, is the direction D151 bars; the holder's own
+  reading (P2-N116) names the mismatched commit and `preview_reserve`
+  re-dispatches to recover it, and `PREVIEW_SCHEDULE_ENABLED` stays the
+  owner's switch. *Status*: open, accepted by design; recorded
+  2026-12-03 at [the specification of
+  P2-N121](specs/p2-n121-preview-reservation.md), "What stays
+  impossible this way".
+
 Unexpected interplay is by nature not enumerable in advance: the
 pilot (plan chunk 5) treats every failure it hits as a candidate
 entry here, and the semantic-audit questions in

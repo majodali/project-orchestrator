@@ -185,8 +185,8 @@ tool's answer saying why:
 A node is done only when its pull requests are merged, and the service
 merges them itself when the done decision is taken, so no merge waits on
 a person (owner, 2026-11-11): a criterion needing a live deployment is
-verified against a preview first, read by the service itself on the
-reviewer's behalf through `preview_read`, never by a reviewer session.
+verified against the one preview stack, held by one verification's
+reservation at a time; it deploys only when a session calls `preview_reserve`.
 A session opens a pull request and never merges it. A node's **merge
 rule** decides whether the verification's close merges at all: under
 `owner-approves`, a passing `verify` close holds the node for the
