@@ -3028,10 +3028,7 @@
       "parent": "P5-N090",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T930: Criterion 4 not met: on a phone's width the lists are cut off. At 320/360/390/414px viewports the \"ready\" list spans 249-478px and \"running\" 178-398px, adding 64-129px of horizontal page overflow. .chip-list is pinned left:0 with no flip at the right edge. Criteria 1, 2, 3, 5, 6 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -31461,7 +31458,7 @@
       "id": "T940",
       "node": "P5-N090",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrvHdBTDJ5f8x1dVRV",
@@ -31470,11 +31467,11 @@
         "out": null
       },
       "opened": "2026-12-06T23:04:46Z",
-      "closed": null,
+      "closed": "2026-12-06T23:20:12Z",
       "base": "6e02cc38ea7bc78d555655ae6b36dbb347f0e44c",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix phone-width chip-list overflow at the right edge on P5-N090 (T930 verification failure), on PR #176.",
+      "ref": "c56cf92b0da485fa16089da3a60c64b5a808aca5",
+      "pr": "majodali/project-orchestrator-service#176",
+      "summary": "Fixed T930's rework: at a phone's width the chip-list dropdown ran past the viewport's right edge (64-129px overflow). appScript.ts now measures the list's right edge at open and flips it onto the chip's right edge via a CSS class (CSP blocks inline styles). Build, tests, lint, format and CI's browser checks all pass.",
       "notes": null,
       "taken": "service"
     },
@@ -40823,6 +40820,21 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D593",
+      "node": "P5-N090",
+      "question": "No automated check opens a chip list at a phone-width viewport (criterion 4's phone case, as opposed to its outside-press case); criterion 5 only requires a browser check for criteria 1 and 2, so none is required here. Add a check that does, for future regressions?",
+      "options": [
+        "add a phone-width chip-list browser check",
+        "leave as is"
+      ],
+      "default": "leave as is: criterion 5 doesn't ask for it, and the fix directly addresses T930's reported pixel ranges.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T940 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
