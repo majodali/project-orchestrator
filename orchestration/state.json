@@ -551,7 +551,7 @@
       "kind": "work",
       "title": "The acceptance check on a node",
       "outcome": "A node names its acceptance check as paths plus a command; the service refuses paths inside the node's own fence, an execute close that touches one, and a verify close that carries no output.",
-      "stage": "specified",
+      "stage": "broken-down",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator",
       "after": [
@@ -566,6 +566,26 @@
       },
       "done": null,
       "note": "Slot C3 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of the acceptance check, the orchestrator's word for Allegro's oracle.\n\nThe owner's note there: an acceptance check may be any command that shows a metric moving the right way, a ratchet included, not only a test suite, and that flexibility is wanted. Waits for P6-N005, the fence: the acceptance check is defined against it. Changes docs/process/state-model.md and docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository (the specification, Notes on the fields). Criteria are written at this node's own plan step. Entered by the break down step, T559."
+    },
+    {
+      "id": "P6-N043",
+      "kind": "work",
+      "title": "A node's acceptance check and the disjointness rule",
+      "outcome": "A node carries an acceptance check of paths and a command, written at its specify close, and every write of it or of the node's fence is refused unless each path is provably disjoint from that fence.",
+      "stage": "specified",
+      "parent": "P6-N006",
+      "repository": "majodali/project-orchestrator-service",
+      "fence": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n006-acceptance-check-on-a-node.md",
+        "spec": "docs/specs/p6-n006-acceptance-check-in-the-service.md"
+      },
+      "done": null,
+      "note": "Slot A1 of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the thirteen of docs/specs/p6-n006-acceptance-check-in-the-service.md, Criteria of child A1. What the field is and what the disjointness rule is are docs/plans/p6-n006-acceptance-check-on-a-node.md, The field and The disjointness rule, which neither specification reopens; read them first. Entered specified by the break down step, T902, so it needs no plan or specify step of its own and offers execute. Carries no fence: the registry holds no fence for majodali/project-orchestrator-service, and a root fence for it is a widening and so the owner's (the specification, Known limits)."
     },
     {
       "id": "P6-N007",
