@@ -29,7 +29,6 @@ Gated nodes:
 - The acceptance check in the process pages (P6-N045) [executing]
 - The review of the entire tree's titles and when it recurs (P5-N093) [specified]
 - A run waiting for the owner's approval shown in the view (P5-N096) [majodali/project-orchestrator-service] [identified]
-- A node's verification and each step's firing shown in the view (P5-N100) [majodali/project-orchestrator-service] [specified]
 - Continual improvement built into the orchestrator (P5-N101) [identified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
@@ -41,6 +40,7 @@ Gated nodes:
 - Verification of The counts at the top of the view opening a list of their nodes (P5-N098) [majodali/project-orchestrator-service] [specified] — T930
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [executing] — T931
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [identified] — T935
+- A node's verification and each step's firing shown in the view (P5-N100) [majodali/project-orchestrator-service] [executing] — T937
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying] — T933
 
 ## In progress, children carry the work
@@ -447,7 +447,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 - **A name and a purpose for each plan line** (P5-N099, identified) [majodali/project-orchestrator-service]
   Each plan line, P1 to P6, carries a name and a one-sentence purpose in the state file, shown above its roots in the view and in docs/plan.md.
   Note: Added at the owner's instruction, 2026-12-06 (D583, raised by the planner of P5-N093 in T924 and answered with the default). The planner's finding: the plan's top level is 105 root nodes in one flat list (9 in P1, 13 in P6, 19 in P5, 4 in P3, 21 in P4, 39 in P2), and a plan line has no title or purpose sentence in the state file, in docs/plan.md or in the view. No node title can fix that. The plan step settles the field in the state file and who writes the six names and purposes; the words themselves are the owner's to approve.
-- **A node's verification and each step's firing shown in the view** (P5-N100, specified) [majodali/project-orchestrator-service]
+- **A node's verification and each step's firing shown in the view** (P5-N100, executing) [majodali/project-orchestrator-service]
   A node's row and panel say in plain words where its verification stands and whether each offered step was fired and taken, and a fire that started no session can be fired again from the view.
   Note: Added at the owner's instruction, 2026-12-06. The owner asked: "Check nodes and interactions with scheduled tasks. How should we make this work in the view?" and confirmed the assistant's three proposed changes. The case behind it: D577 told the owner to "fire it by hand with Run now" for P2-N247, a check node the tree does not list, and Run now is a button in the Claude app, not in the view. Criteria: 1. A verification stays out of the tree. Its parent's row and panel say where it stands in plain words: waiting for a reviewer, being reviewed, failed, passed. 2. A decision on a check node shows on the parent's panel, marked as being on its verification. 3. Each offered step on the panel shows its firing: when the service fired it and the session's link, or that it was fired and no session started. 4. A step fired with no session started carries a Fire again button in the view; the press is journalled as the owner's. 5. A decision the fire check opens names that button and the node whose panel holds it, never a button of another application. 6. A browser check covers criteria 1, 3 and 4. 7. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137). P5-N088 makes a check node findable by its id.
 - **Continual improvement built into the orchestrator** (P5-N101, identified)
