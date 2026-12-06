@@ -4931,7 +4931,7 @@
       "kind": "work",
       "title": "A check that guards methodology-tools' service-owned files",
       "outcome": "A pull request in methodology-tools that hand-edits a file the service owns fails a check there.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N006",
       "repository": "majodali/methodology-tools",
       "after": [
@@ -29380,6 +29380,27 @@
       "ref": null,
       "pr": null,
       "summary": null,
+      "notes": null,
+      "taken": "delegated"
+    },
+    {
+      "id": "T892",
+      "node": "P2-N183",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MraAAeEPhWpy3iUHqZ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T00:12:06Z",
+      "closed": null,
+      "base": "1feb996d9665c9e7e0547caaaad00bb4e3042c82",
+      "ref": null,
+      "pr": null,
+      "summary": "Add a check in methodology-tools that guards its service-owned files, modelled on this repo's check.",
       "notes": null,
       "taken": "delegated"
     }
