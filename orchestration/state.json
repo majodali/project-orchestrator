@@ -9063,7 +9063,7 @@
       "kind": "work",
       "title": "The plan always checked by the version that wrote it",
       "outcome": "No session, check or address works from a copy older than its source: an installed service package behind the pin, a pin behind the deployed service, or a retired service address each correct themselves or stop and name both.",
-      "stage": "broken-down",
+      "stage": "verifying",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -9196,7 +9196,7 @@
       "kind": "work",
       "title": "The three copies named on the one page",
       "outcome": "docs/process/how-we-work.md says in three sentences what keeps the installed service package, this repository's pin of it and the service address a session holds current.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N218",
       "repository": "majodali/project-orchestrator",
       "after": [
@@ -9211,7 +9211,7 @@
         "plan": "docs/plans/p2-n218-copies-current.md",
         "spec": "docs/plans/p2-n218-copies-current-spec.md"
       },
-      "done": null,
+      "done": "2026-12-06",
       "note": "Child D of P2-N218, entered by its break down step (T856). Criteria: 12, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work.\n\nIt waits for P2-N228, P2-N229 and P2-N230 (after), so the page describes the three copies as they were built rather than as they were planned. That is its whole reason for being a child of its own.\n\nCriterion 12 wants three sentences, not a section: docs/process/how-we-work.md is the one page on the process and stays readable."
     },
     {
@@ -9219,14 +9219,30 @@
       "kind": "check",
       "title": "Verification of The three copies named on the one page",
       "outcome": "P2-N231 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N231",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "gated",
-        "reason": "held for: parked decision(s) D581 open on P2-N231"
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n218-copies-current.md",
+        "spec": "docs/plans/p2-n218-copies-current-spec.md"
       },
+      "done": "2026-12-06",
+      "note": null
+    },
+    {
+      "id": "P2-N253",
+      "kind": "check",
+      "title": "Verification of The plan always checked by the version that wrote it",
+      "outcome": "P2-N218 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N218",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -40191,9 +40207,11 @@
         "Nothing: naming `taken` explicitly is the remedy, and the role pages can say so"
       ],
       "default": "Record it in docs/open-risks.md as a new open risk, no node (D529: it stopped no task here)",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T923 at close.",
+      "chosen": "Give it a node: D577's two bare fires on P2-N247 verify may share this cause, which D529's second sentence makes a node",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The session recommended B, not the default: the same gap left P2-N247 unverified for 20 hours and holds P2-N233, and D529 gives a fault a node when it has stopped a task. The node is added the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-4 as recommended.",
       "standing": false,
       "source": null,
       "parked": true
