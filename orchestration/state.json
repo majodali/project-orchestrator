@@ -7017,7 +7017,7 @@
       "kind": "work",
       "title": "The reviewer's page and the process pages on the reservation",
       "outcome": "The reviewer's page and the process pages say that one verification holds the preview stack and that the stack deploys only when a session asks, with the three terms and the daily refresh recorded.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N121",
       "repository": null,
       "after": [
@@ -7033,6 +7033,25 @@
       },
       "done": null,
       "note": "Criteria 14 to 17 of docs/specs/p2-n121-preview-reservation.md, which supersede the plan's list. The reviewer's page on a claim that dispatches nothing, preview_reserve, the unnarrowed watch when another task holds the stack (F4) and the early release; task-loop.md and how-we-work.md within their line bounds; vocabulary rows for preview reservation, reserving task and reset state, and none for baseline, whose row keeps Allegro's meaning (D475); open-risks.md on the daily refresh.\n\nWaits for P2-N194 and P2-N196 because criterion 16 pins project-orchestrator-service at the reservation's merge commit. Its work is here, so it carries no repository. Starts by itself (D204); the owner's actions are none."
+    },
+    {
+      "id": "P2-N244",
+      "kind": "check",
+      "title": "Verification of The reviewer's page and the process pages on the reservation",
+      "outcome": "P2-N198 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N198",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n121-preview-reservation.md",
+        "spec": "docs/specs/p2-n121-preview-reservation.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N071",
@@ -29405,7 +29424,7 @@
       "id": "T893",
       "node": "P2-N198",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mr7DfyeUNW3HK228A5",
@@ -29414,11 +29433,11 @@
         "out": null
       },
       "opened": "2026-12-06T00:12:14Z",
-      "closed": null,
+      "closed": "2026-12-06T00:20:52Z",
       "base": "a0694f48f2575aec6610323e8f6f9f6f12e88c6f",
-      "ref": null,
-      "pr": null,
-      "summary": "Write reviewer's page and process-page updates for the preview reservation: criteria 14-17 of the P2-N121 spec.",
+      "ref": "4186c8cc6eca20b4f61f5b22880aeee338524adb",
+      "pr": "majodali/project-orchestrator#225",
+      "summary": "Criteria 14-17: reviewer.md (resynced to plugin/) states the verify claim dispatches no preview, preview_reserve takes/re-dispatches the stack, the unnarrowed F4 watch and blocked path when another holds it, and early release. task-loop.md/how-we-work.md say the same, net-zero lines. vocabulary.md ratifies the three D475 terms. open-risks.md adds R22. package.json pins the service at C1's merge commit c6c946a. All checks pass.",
       "notes": null,
       "taken": "delegated"
     },
