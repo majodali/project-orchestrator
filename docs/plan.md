@@ -12,6 +12,7 @@ Open decisions:
 
 - D584 on The acceptance check's refusals at the two closes (P6-N044) [majodali/project-orchestrator-service]: Post-merge check failed: repository majodali/project-orchestrator-service, commit a8bf8808232493a4af52383bbde5b882c7cc6986, pull request majodali/project-orchestrator-service#173 merged, node P6-N044 completed. Failing: Deploy to the preview stack (https://github.com/majodali/project-orchestrator-service/actions/runs/47669142127/job/146143927209). That commit is still the default branch's head. Default: rerun the failed run
 - D585 on Verification of The plan always checked by the version that wrote it (P2-N253): Criterion 11 of P2-N218 wants a recorded run after a service deploy that changes a renderer, left to this node's verification by D576. No such deploy has happened since child B (P2-N229, #221) merged at 2026-12-06T00:41Z: src/model/render.ts is byte-identical between the pin c6c946a and the deployed 44edf3f, whose only src/model change the renderer could see is check.ts's new fence-disjointness helpers, none of the seven symbols render.ts imports. The mechanism itself is proved live under drift (run 47712495855 on main, 2026-12-06T22:52Z: installed 44edf3f over pin c6c946a, 0 violations, lag reported without failing, no pin moved by hand since 00:19Z). How should P2-N218's verification treat criterion 11? Default: Accept run 47712495855 as criterion 11's record and have a task add it to docs/plans/p2-n218-copies-current.md. The install path is proved live under real drift with no pin moved by hand, and the half a renderer change would add — that the stale pin fails invariant 9 — main already showed on 2026-12-04 and 2026-12-05. Holding the node waits on an event nobody here schedules, which the specification's own risk note says the node is not held for.
+- D586 on The review of the entire tree's titles and when it recurs (P5-N093): Ratify the term "title round": one pass in which every work-node title is read in tree order against this node's six tests, the renames that pass them are proposed to the owner as one decision, and the answer is applied. Or strike it and have the documents say it in plain words each time? Default: Ratify "title round" as written, and add it to docs/vocabulary.md when the round's files land
 
 Gated nodes:
 
@@ -25,6 +26,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The acceptance check in the process pages (P6-N045) [executing]
+- The review of the entire tree's titles and when it recurs (P5-N093) [specified]
 - A run waiting for the owner's approval shown in the view (P5-N096) [majodali/project-orchestrator-service] [identified]
 - A node's verification and each step's firing shown in the view (P5-N100) [majodali/project-orchestrator-service] [specified]
 - Continual improvement built into the orchestrator (P5-N101) [identified]
@@ -36,7 +38,6 @@ Gated nodes:
 - Verification of GitHub in a new tab and each task linked to its session (P5-N095) [majodali/project-orchestrator-service] [specified] — T929
 - Verification of The counts at the top of the view opening a list of their nodes (P5-N098) [majodali/project-orchestrator-service] [specified] — T930
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [executing] — T931
-- The review of the entire tree's titles and when it recurs (P5-N093) [planned] — T932
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [identified] — T935
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying] — T933
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing] — T936
@@ -435,9 +436,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   Each criterion in a node's table shows a status: for one an automated test implements, the result of its last run; for a node under review, the reviewer's verdict on it.
   after P5-N091
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks." The second chunk, after the table. It waits for the owner's approval to start, because the owner asked that it be prioritised separately. Its plan step cuts it further: the reviewer's verdict per criterion is likely the smaller part, and a test's result per criterion the larger, since it needs a link from a criterion to a test and a place the result is written.
-- **The review of the entire tree's titles and when it recurs** (P5-N093, planned)
+- **The review of the entire tree's titles and when it recurs** (P5-N093, specified)
   The titles, read down the whole tree, give the owner a picture they can navigate by; the renames that achieve it are the owner's to approve, and the process says when the tree is read again.
-  [plan](plans/p5-n093-whole-tree-titles.md)
+  [plan](plans/p5-n093-whole-tree-titles.md), [spec](specs/p5-n093-whole-tree-titles.md) · 1 open decision
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node names are still not descriptive or distinct enough to make the project comprehensible or allow intuitive navigation. I don't think this can be fixed at an individual node level, we need to occasionally review the entire tree and get a sense that the node titles form a cohesive comprehensible picture." P5-N049, Node titles that read as the plan, set the rule for one title. This node reviews all of them together. Its plan step decides how the review is done (who reads the tree, what they judge it against, how renames are proposed to the owner and applied), does it once, and says what makes it recur. Renames are the owner's to approve.
 - **A run waiting for the owner's approval shown in the view** (P5-N096, identified) [majodali/project-orchestrator-service]
   When a workflow run waits on an environment's required reviewer, the view shows the node as needing the owner and links the page on GitHub where the owner approves it.
