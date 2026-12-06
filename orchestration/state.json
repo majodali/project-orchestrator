@@ -31052,6 +31052,27 @@
       "summary": "Verify P5-N089 \"GitHub in a new tab and each task linked to its session\" against its criteria and outcome, reading the work in a read-only clone; report the verdict at close.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T930",
+      "node": "P5-N098",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrZNnnKnoGPzbxaWW3",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T22:46:49Z",
+      "closed": null,
+      "base": "0868f5a0c161f449b5a22ebcd83e388f6d2e8bbd",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N090, the counts at the top of the view opening a list of their nodes, against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
