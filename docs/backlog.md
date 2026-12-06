@@ -267,6 +267,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The counts at the top of the view opening a list of their nodes** (P5-N090) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
 - [ ] **A node's criteria shown as a table** (P5-N091) [majodali/project-orchestrator-service] — When: not dated. Status: identified, ready, starts automatically. Pointer: `orchestration/state.json`.
 - [ ] **A status shown on each criterion** (P5-N092) [majodali/project-orchestrator-service] — When: after P5-N091. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
+- [ ] **The tree's titles reviewed as a whole** (P5-N093) — When: not dated. Status: identified, ready, starts automatically. Pointer: `orchestration/state.json`.
 - [ ] **Project comprehension and continuous implementation** (P3-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/comprehension-and-continuous-implementation.md), [spec](specs/p3-n001-comprehension-and-continuous-implementation.md).
 - [ ] **Common risk catalogue** (P3-N003) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n003-common-risk-catalogue.md), [spec](specs/p3-n003-common-risk-catalogue.md).
 - [ ] **Article 8 amendment proposal** (P3-N012) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.

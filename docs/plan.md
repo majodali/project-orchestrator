@@ -27,6 +27,7 @@ Gated nodes:
 
 - The acceptance check in the process pages (P6-N045) [executing]
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [identified]
+- The tree's titles reviewed as a whole (P5-N093) [identified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - The preview reservation shown end to end, recorded (P2-N249) [majodali/project-orchestrator-service] [executing]
@@ -425,6 +426,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   Each criterion in a node's table shows a status: for one an automated test implements, the result of its last run; for a node under review, the reviewer's verdict on it.
   after P5-N091
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks." The second chunk, after the table. It waits for the owner's approval to start, because the owner asked that it be prioritised separately. Its plan step cuts it further: the reviewer's verdict per criterion is likely the smaller part, and a test's result per criterion the larger, since it needs a link from a criterion to a test and a place the result is written.
+- **The tree's titles reviewed as a whole** (P5-N093, identified)
+  The node titles, read together down the tree, give a coherent picture of the project that a reader can navigate by, and the process says when the whole tree is reviewed again.
+  Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node names are still not descriptive or distinct enough to make the project comprehensible or allow intuitive navigation. I don't think this can be fixed at an individual node level, we need to occasionally review the entire tree and get a sense that the node titles form a cohesive comprehensible picture." P5-N049, Node titles that read as the plan, set the rule for one title. This node reviews all of them together. Its plan step decides how the review is done (who reads the tree, what they judge it against, how renames are proposed to the owner and applied), does it once, and says what makes it recur. Renames are the owner's to approve.
 
 ### Project comprehension and continuous implementation (P3-N001)
 
