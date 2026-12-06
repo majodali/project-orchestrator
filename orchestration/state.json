@@ -30429,6 +30429,27 @@
       "summary": "Only one check node (P2-N247) was actionable in majodali/project-orchestrator-service when a second (P6-N047) also became actionable, I attempted to claim its verify step to exercise the stack's contention; the claim was refused by this session's own permission classifier as a destructive/unwanted action, before reaching the service. No preview_reserve call was made; no part of the record exists.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T916",
+      "node": "P6-N047",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MteZt7unAZXt9e4H14",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T06:11:52Z",
+      "closed": null,
+      "base": "2b55aceeab3e8279d00146a2f26161655e2de20c",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P6-N044, the acceptance check's refusals at the two closes, against its criteria in the P6-N006 specification, reading the service repository in a read-only clone. Report the verdict at close; change no file and merge nothing.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

@@ -32,7 +32,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- Verification of The acceptance check's refusals at the two closes (P6-N047) [majodali/project-orchestrator-service] [specified] — T916
 
 ## In progress, children carry the work
 
@@ -172,6 +172,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     An execute close whose pull request touches a file inside the node's acceptance check is refused, and a closed verify close on such a node carries the command, its exit code and its bounded output or is refused.
     after P6-N043 · [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-in-the-service.md)
     Note: Slot A2 of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the fourteen of docs/specs/p6-n006-acceptance-check-in-the-service.md, Criteria of child A2. What each close refuses is docs/plans/p6-n006-acceptance-check-on-a-node.md, The refusals at two closes, which neither specification reopens; read it first. After P6-N043: there is no field to check a close against before A1. Entered specified by the break down step, T902, so it needs no plan or specify step of its own and offers execute. Carries no fence, for the reason P6-N043's note gives.
+    - check: **Verification of The acceptance check's refusals at the two closes** (P6-N047, specified) [majodali/project-orchestrator-service]
+      P6-N044 is verified against its outcome.
+      [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-in-the-service.md)
   - **The acceptance check in the process pages** (P6-N045, specified)
     This repository's process pages, role pages and vocabulary carry the acceptance check: the field, the disjointness rule, both closes' refusals, and the reviewer's duty to run the command and report its output; the service pin is bumped.
     after P6-N044 · [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-on-a-node.md)
