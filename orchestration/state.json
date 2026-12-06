@@ -31190,6 +31190,27 @@
       "summary": "Rework of T927: record the mirror's commit path proven on the fixture project (criterion 5), and fix the HELD_STATE=on gaps the verification found: no version marker written for a write, and project_reset writes no held state.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T934",
+      "node": "P2-N253",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqrMiPCDe8kNqPdK4b",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T22:50:33Z",
+      "closed": null,
+      "base": "edd43087f4caba3d31b339733ffe054dae6e9bcb",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N218, the plan always checked by the version that wrote it, against its outcome and the criteria in its specification.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
