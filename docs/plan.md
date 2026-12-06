@@ -11,6 +11,7 @@ its stage and its outcome. The state file holds the rest.
 Open decisions:
 
 - D584 on The acceptance check's refusals at the two closes (P6-N044) [majodali/project-orchestrator-service]: Post-merge check failed: repository majodali/project-orchestrator-service, commit a8bf8808232493a4af52383bbde5b882c7cc6986, pull request majodali/project-orchestrator-service#173 merged, node P6-N044 completed. Failing: Deploy to the preview stack (https://github.com/majodali/project-orchestrator-service/actions/runs/47669142127/job/146143927209). That commit is still the default branch's head. Default: rerun the failed run
+- D585 on Verification of The plan always checked by the version that wrote it (P2-N253): Criterion 11 of P2-N218 wants a recorded run after a service deploy that changes a renderer, left to this node's verification by D576. No such deploy has happened since child B (P2-N229, #221) merged at 2026-12-06T00:41Z: src/model/render.ts is byte-identical between the pin c6c946a and the deployed 44edf3f, whose only src/model change the renderer could see is check.ts's new fence-disjointness helpers, none of the seven symbols render.ts imports. The mechanism itself is proved live under drift (run 47712495855 on main, 2026-12-06T22:52Z: installed 44edf3f over pin c6c946a, 0 violations, lag reported without failing, no pin moved by hand since 00:19Z). How should P2-N218's verification treat criterion 11? Default: Accept run 47712495855 as criterion 11's record and have a task add it to docs/plans/p2-n218-copies-current.md. The install path is proved live under real drift with no pin moved by hand, and the half a renderer change would add — that the stale pin fails invariant 9 — main already showed on 2026-12-04 and 2026-12-05. Holding the node waits on an event nobody here schedules, which the specification's own risk note says the node is not held for.
 
 Gated nodes:
 
@@ -38,7 +39,6 @@ Gated nodes:
 - The review of the entire tree's titles and when it recurs (P5-N093) [planned] — T932
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [identified] — T935
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying] — T933
-- Verification of The plan always checked by the version that wrote it (P2-N253) [specified] — T934
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing] — T936
 
 ## In progress, children carry the work
@@ -1118,9 +1118,6 @@ Documents: [plan](plans/orchestration-service.md).
     docs/process/how-we-work.md says in three sentences what keeps the installed service package, this repository's pin of it and the service address a session holds current.
     after P2-N228, P2-N229, P2-N230 · [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
     Note: Child D of P2-N218, entered by its break down step (T856). Criteria: 12, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work. It waits for P2-N228, P2-N229 and P2-N230 (after), so the page describes the three copies as they were built rather than as they were planned. That is its whole reason for being a child of its own. Criterion 12 wants three sentences, not a section: docs/process/how-we-work.md is the one page on the process and stays readable.
-  - check: **Verification of The plan always checked by the version that wrote it** (P2-N253, specified)
-    P2-N218 is verified against its outcome.
-    [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
 - **Operations on AWS from source control, with guardrails** (P2-N223, broken-down) [majodali/project-orchestrator-service]
   The owner changes the service's AWS configuration, the deploy roles included, by merging a pull request and approving one GitHub environment, from a phone, with every change in source control and bounded by guardrails AWS enforces.
   [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
