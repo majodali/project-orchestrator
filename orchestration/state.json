@@ -9125,7 +9125,10 @@
       "parent": "P2-N231",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: parked decision(s) D581 open on P2-N231"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -30726,7 +30729,7 @@
       "id": "T923",
       "node": "P2-N250",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtbCyVgDZpny9is5aM",
@@ -30735,13 +30738,33 @@
         "out": null
       },
       "opened": "2026-12-06T20:44:28Z",
-      "closed": null,
+      "closed": "2026-12-06T20:49:40Z",
       "base": "f09ed07df76ff8f1f1562ca2e75dc77780e490b3",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N231, The three copies named on the one page, against its criteria in docs/plans/p2-n218-copies-current-spec.md.",
+      "ref": "f73b712b5058cd2cf3c96fbaebc503d946021c32",
+      "pr": "majodali/project-orchestrator#229",
+      "summary": "Criteria 12, 13, 14 met. #229 adds exactly three sentences to how-we-work.md naming what keeps the installed package (P2-N228), the pin (P2-N229) and the address (P2-N230) current. One doc file, no service-owned file, branch unique to T914, checks green. Re-ran at its head: 315 tests, typecheck, lint, format, check 0 violations.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The three sentences, in The checks",
+          "path": "docs/process/how-we-work.md"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "process",
+          "text": "task_open for P2-N250 answered HTTP 500 twice with `taken` omitted; the same call naming taken:\"service\" committed as T923. A fired session can lose its claim this way (cf. D577's bare fires)."
+        },
+        {
+          "kind": "documentation",
+          "text": "New sentence 1 credits a cloud session's hook with naming both commits, but cloud-install.ts names them on the non-cloud `mismatched` path; the cloud path reinstalls. Wording, not substance."
+        },
+        {
+          "kind": "process",
+          "text": "This checkout is shallow, so git merge-base gave a wrong base and #229 first appeared to touch service-owned files; the commit's own diff and GitHub's files API show one file (R20, D551)."
+        }
+      ]
     },
     {
       "id": "T924",
@@ -39863,6 +39886,23 @@
       "rationale": "Asked by T917 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D581",
+      "node": "P2-N231",
+      "question": "task_open for P2-N250 was answered twice with HTTP 500 Internal Server Error when `taken` was omitted (no fired-session journal event for it to read); the same call naming taken:\"service\" committed as T923. Where does this fault go?",
+      "options": [
+        "Record it in docs/open-risks.md as a new open risk, no node (D529: it stopped no task here)",
+        "Give it a node: D577's two bare fires on P2-N247 verify may share this cause, which D529's second sentence makes a node",
+        "Nothing: naming `taken` explicitly is the remedy, and the role pages can say so"
+      ],
+      "default": "Record it in docs/open-risks.md as a new open risk, no node (D529: it stopped no task here)",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T923 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {

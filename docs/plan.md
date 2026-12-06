@@ -13,6 +13,7 @@ Open decisions:
 - D577 on Verification of The answer from the held state, and the cutover (P2-N247) [majodali/project-orchestrator-service]: Fire: too many bare attempts: P2-N247 verify has been fired twice since its last close with no task opened by the sessions those fires started. Default: acknowledge
 - D579 on The preview reservation shown end to end, recorded (P2-N249) [majodali/project-orchestrator-service]: P2-N249's record needs a reviewer-role verify claim on a second check node while this session's own holds a verify claim on another: Claude Code's auto-mode permission classifier refused that call outright ("Destructive or Unwanted Actions"), before it reached the service, so nothing was attempted against the orchestration service itself. How should this record now be produced? Default: A: run this node again from a session, or in a permission mode, that will not block an implementer's claim on a second node's verify step for this one purpose, then retry the same sequence
 - D580 on The acceptance check in the process pages (P6-N045): Criterion 13 needs plugin/agents/*.md resynced after this PR's edits to .claude/agents/*.md, but this node's fence (p6-n006-pages) selects only docs/, .claude/ package.json and package-lock.json from orchestrator-repo — plugin/ is outside it, and a fence record is never redefined, so widening it isn't mine to do on my own open execute task. How should this be resolved? Default: Add a new derived fence that also selects plugin/agents/, point this node at it, then a rework task syncs plugin/agents/ in the same pull request
+- D581 on The three copies named on the one page (P2-N231): task_open for P2-N250 was answered twice with HTTP 500 Internal Server Error when `taken` was omitted (no fired-session journal event for it to read); the same call naming taken:"service" committed as T923. Where does this fault go? Default: Record it in docs/open-risks.md as a new open risk, no node (D529: it stopped no task here)
 
 Gated nodes:
 
@@ -22,6 +23,8 @@ Gated nodes:
 - Article 8 amendment proposal (P3-N012): Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.
 - This project's nodes in the outcome-and-edge form (P3-N008): owner review of the plan
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
+- The three copies named on the one page (P2-N231): held for: parked decision(s) D581 open on P2-N231
+- Verification of The three copies named on the one page (P2-N250): held for: parked decision(s) D581 open on P2-N231
 
 ## Ready, starting automatically when the loop runs
 
@@ -38,7 +41,6 @@ Gated nodes:
 - The counts at the top of the view opening a list of their nodes (P5-N090) [majodali/project-orchestrator-service] [executing] — T921
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [identified] — T922
 - The tree's titles reviewed as a whole (P5-N093) [identified] — T924
-- Verification of The three copies named on the one page (P2-N250) [specified] — T923
 
 ## In progress, children carry the work
 
@@ -57,7 +59,6 @@ Gated nodes:
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying]
 - The plan always checked by the version that wrote it (P2-N218) [broken-down]
-- The three copies named on the one page (P2-N231) [verifying]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 
 ## Waiting on a dependency
@@ -1092,9 +1093,9 @@ Documents: [plan](plans/orchestration-service.md).
     Note: Child C of P2-N218, entered by its break down step (T856). Criteria: 7, 8, 9, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work. A redirect, not a grace period; the plan document says why. P2-N059 removed the bare /mcp route on purpose, because it served the first project in the list and a repository left on it wrote the wrong project's plan; an address that keeps answering for a stated time reinstates that risk for its whole length, and for the sessions most likely to be pointed at the wrong project. The refusal names the current address (/mcp/<owner>/<repo>, the scheme D225 fixed), says the called address is retired, and says to stop and tell the person. T717's session is the case: it finished its work and could not close its task. Two pull requests, one node. Criterion 8's change to .claude/agents/planner.md, implementer.md and reviewer.md and to docs/process/how-we-work.md is the companion pull request in majodali/project-orchestrator, and merges first, as P2-N059's criterion 1 did; criterion 14 wants node plugin/scripts/sync_agents.ts --check to pass there. Criterion 9's half is in plugin/scripts/session_start.ts: it says on screen and in the brief when its update of main changed .mcp.json, and that the person should restart the session, because a running session cannot reload its own MCP configuration. Independent of children A and B. Writing to majodali/project-orchestrator-service is no reason to wait for the owner (D204), and both repositories are in this project's standing scope (RU-016).
   - **The three copies named on the one page** (P2-N231, verifying)
     docs/process/how-we-work.md says in three sentences what keeps the installed service package, this repository's pin of it and the service address a session holds current.
-    after P2-N228, P2-N229, P2-N230 · [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
+    after P2-N228, P2-N229, P2-N230 · [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md) · 1 open decision
     Note: Child D of P2-N218, entered by its break down step (T856). Criteria: 12, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work. It waits for P2-N228, P2-N229 and P2-N230 (after), so the page describes the three copies as they were built rather than as they were planned. That is its whole reason for being a child of its own. Criterion 12 wants three sentences, not a section: docs/process/how-we-work.md is the one page on the process and stays readable.
-    - check: **Verification of The three copies named on the one page** (P2-N250, specified)
+    - check: **Verification of The three copies named on the one page** (P2-N250, specified, gated: held for: parked decision(s) D581 open on P2-N231)
       P2-N231 is verified against its outcome.
       [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
 - **Operations on AWS from source control, with guardrails** (P2-N223, broken-down) [majodali/project-orchestrator-service]
