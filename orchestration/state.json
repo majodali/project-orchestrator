@@ -40188,9 +40188,9 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-06. Waiting on you: (1) D566, on the plan page under Failed post-merge checks: confirm the line names the check Plan and links run #47585969278, then press Rerun run 47585969278. The rerun fails again until P2-N233's bootstrap. Tell the assistant what you saw; it closes D563. (2) D577: press Run now for P2-N247's verify; two fires started no session. (3) Merge majodali/project-orchestrator#228 (a fired session never adds a second repository). Done today: P2-N229, P2-N121, P2-N183; P2-N249 added (D575). D423 closures: 62 of 100.",
-    "at": "2026-12-06T04:08:37Z",
+    "text": "2026-12-06, evening. Waiting on you: (1) D579 (P2-N249) and whether previews are built on demand; (2) D581: a node for fires that start no session, which now hold P2-N233 and P2-N247; (3) D582: criteria as a field of the node; (4) D583: a name and purpose for each plan line; (5) the continual improvement proposal in the assistant session. No approval request from GitHub exists yet: no Ops apply run has started since O11. Added today: P5-N087 to P5-N093 and P5-N096 on the view. D423 closures: 63 of 100, none new.",
+    "at": "2026-12-06T21:13:16Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "a5b746ca1a9d9bbb81d4bea9f1744c7136a31688"
+    "sha": "35241395ab8bce2bc0ae2144d890d69fba74c2b8"
   }
 }
