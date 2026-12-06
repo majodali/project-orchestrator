@@ -7064,7 +7064,7 @@
       "kind": "work",
       "title": "A preview a verification can rely on for its own pull request",
       "outcome": "A verification that needs the preview is answered by its own pull request's build for as long as it checks, whatever other verifications start meanwhile.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N063",
       "repository": null,
       "after": [],
@@ -7075,7 +7075,7 @@
         "plan": "docs/plans/p2-n121-preview-reservation.md",
         "spec": "docs/specs/p2-n121-preview-reservation.md"
       },
-      "done": null,
+      "done": "2026-12-06",
       "note": "Added at the owner's instruction, 2026-12-01 (D294, raised by the reviewer of P2-N111 in T388 and answered A). It carries no repository because its work falls in both: P2-N194 and P2-N196 in majodali/project-orchestrator-service, P2-N198 here. It starts by itself: D204 (standing) keeps the owner's approval for a repository, grant, credential or spending new to the project, and the plan this node carries needs none of those.\n\nWhy. There is one preview stack, under one concurrency group, and the service dispatches a preview run at task_open of every verify step on a node that carries a pull request in the previewed repository (P2-N074). With the service firing verifications minutes apart, one verification's deploy overwrites another's. On 2026-12-01 the preview answered #83's merge commit 508794e at 10:54:36Z and from 10:57Z to 11:12Z answered another pull request's build, after #84 merged at 10:56:48Z; the reviewer could not exercise P2-N111's criterion 12, and the criterion was later exercised from an attached assistant session in a quiet moment. A reviewer today can only compare `service_identity` before and after, and stop if it changed.\n\nWhat the plan settles, in docs/plans/p2-n121-preview-reservation.md (T677): a preview reservation, the one open task that holds a previewed repository's preview stack, derived from a pair of journal lines; the dispatch moved out of the verify claim into a tool the reviewer calls, `preview_reserve`, which also re-dispatches and releases early; why not a stack per pull request (the preview deploy role's one stack name, the 64-character name cut, the endpoint that stops being configuration, R19); that `PREVIEW_DEPLOYS` and the endpoint are unchanged; the fixture restored to its reset state by every preview deploy (D293); and how it fits P2-N116. Three children, and no owner action.\n\nWhat the specification adds, in docs/specs/p2-n121-preview-reservation.md (T703): seven findings, and a criteria list of 17 that supersedes the plan's 15, keeping its C1/C2/C3 split. The holder is the earliest unreleased line and a reserve derives again at its own commit (F1); the claim reads the journal before its own commit and names that commit (F2); the waiting reviewer's watch is unnarrowed (F4); project_reset gets its own store entry point, over both journal months (F5).\n\nRecorded at the owner's instruction, 2026-12-03 (D473, D474, D475: \"3 to 8 as recommended\"). D473: A, the dispatch moves into preview_reserve. D474: A, project_reset may ship in the production function on its configuration bound. D475: \"preview reservation\" and \"reserving task\" are ratified; \"baseline\" is struck for this plan, because the owner ratified that word on 2026-12-02 for Allegro's committed count that may only fall, and the plan and specification use \"reset state\" for the state document a reset writes a fixture project back to.\n\nBroken down by T712 into three children, each entered `specified` on these documents' criteria: P2-N194, the preview reservation and the tool that takes it (criteria 1 to 8, the thin slice that runs end to end); P2-N196, the fixture restored by every preview deploy (9 to 13, independent of P2-N194, RU-018); and P2-N198, the reviewer's page and the process pages on the reservation (14 to 17, after both, criterion 16 pinning the service at P2-N194's merge commit)."
     },
     {
@@ -7200,21 +7200,18 @@
       "kind": "check",
       "title": "Verification of A preview a verification can rely on for its own pull request",
       "outcome": "P2-N121 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N121",
       "repository": null,
       "after": [],
-      "hold": {
-        "kind": "gated",
-        "reason": "held for: parked decision(s) D575 open on P2-N121"
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n121-preview-reservation.md",
         "spec": "docs/specs/p2-n121-preview-reservation.md"
       },
-      "done": null,
+      "done": "2026-12-06",
       "note": null
     },
     {
@@ -39364,9 +39361,11 @@
         "C: accept the mechanism as proven by its tests and its live deployment, and strike criterion 8's live record"
       ],
       "default": "A: a node of its own in majodali/project-orchestrator-service. D561's carry already lapsed once because it reached no record a session would read (T885's finding); a node is the only form that a session cannot miss. Unanswered, this parked decision leaves P2-N121 gated and nothing else waiting.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T903 at close.",
+      "chosen": "A: a node of its own in majodali/project-orchestrator-service, carrying criterion 8's end-to-end as its whole criteria list, so the record reaches a session that reads it",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The session recommended A, the default. The node is P2-N249.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1 & 2 - confirmed as recommended.",
       "standing": false,
       "source": null,
       "parked": true

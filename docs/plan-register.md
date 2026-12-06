@@ -222,7 +222,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N074 [done] Preview dispatch from the service
     - P2-N075 [done] Verification against a preview in the process pages
     - P2-N099 [done] Three faults of the first automatic preview dispatch
-    - P2-N121 [verifying] A preview a verification can rely on for its own pull request — plan: plans/p2-n121-preview-reservation.md · spec: specs/p2-n121-preview-reservation.md
+    - P2-N121 [done] A preview a verification can rely on for its own pull request — plan: plans/p2-n121-preview-reservation.md · spec: specs/p2-n121-preview-reservation.md
       - P2-N194 [done] The preview reservation and the tool that takes it — plan: plans/p2-n121-preview-reservation.md · spec: specs/p2-n121-preview-reservation.md
       - P2-N196 [done] The fixture restored by every preview deploy — plan: plans/p2-n121-preview-reservation.md · spec: specs/p2-n121-preview-reservation.md
       - P2-N198 [done] The reviewer's page and the process pages on the reservation — plan: plans/p2-n121-preview-reservation.md · spec: specs/p2-n121-preview-reservation.md
