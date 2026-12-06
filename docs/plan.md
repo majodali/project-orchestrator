@@ -33,6 +33,7 @@ Gated nodes:
 - The review of the entire tree's titles and when it recurs (P5-N093) [planned]
 - A run waiting for the owner's approval shown in the view (P5-N096) [majodali/project-orchestrator-service] [identified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - The preview reservation shown end to end, recorded (P2-N249) [majodali/project-orchestrator-service] [executing]
 
@@ -41,7 +42,6 @@ Gated nodes:
 - Verification of An operation's answer shown on the page (P5-N094) [majodali/project-orchestrator-service] [specified] — T926
 - Verification of Search in the view that finds decisions and verifications (P5-N097) [majodali/project-orchestrator-service] [specified] — T928
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [planned] — T925
-- Verification of The answer from the held state, and the cutover (P2-N247) [majodali/project-orchestrator-service] [specified] — T927
 
 ## In progress, children carry the work
 
@@ -62,7 +62,6 @@ Gated nodes:
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
-- The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying]
 - The plan always checked by the version that wrote it (P2-N218) [broken-down]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 
@@ -84,6 +83,7 @@ Gated nodes:
 ## Blocked
 
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
+- Verification of The answer from the held state, and the cutover (P2-N247) [majodali/project-orchestrator-service] [specified] — T927: Criterion 5 unmet: nothing records the mirror's commit path proven on the fixture project (D483, D523); the PR declares the mirror out of scope. Criteria 9, 17 and note point 3 met. Also under `on`: no version marker is written for a write, and project_reset writes no held state.
 
 ## The plan
 
@@ -792,7 +792,7 @@ Documents: [plan](plans/orchestration-service.md).
       With the setting on, a write tool validates, versions and answers from the store with no GitHub round trip in the answer path, and turning the setting back restores today's path.
       after P2-N190, P2-N192, P2-N193, P2-N219, P2-N226 · [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
       Note: The target form, and the only child here that changes what an answer is made of: criteria 9 and 17 of docs/plans/p2-n025-service-state-store.md, at the depth docs/specs/p2-n025-held-state.md, "C4 — the held state", gives them. What a reviewer checks: 1. (criterion 9) A write tool answers with no GitHub round trip in the answer path: round trips per call counted before and after by the method of test/viewActionLatency.test.ts, against today's 16 for an action that fires a task, and recorded whichever way the number falls (RU-019). 2. (criterion 17) The cutover leaves no window in which neither copy is trustworthy: the first deployment mirrors before answering, on is turned on once the mirror is proven, and turning the setting back restores today's path. 3. Every read the answer path uses reads the held state, so a read straight after a write cannot miss it. 4. That the mirror works is not argued here: it is the verified work of the three children before this one. Its start is the owner's. This is the moment the live service stops reading the record to answer, and D245 shows the owner places this change; one setting turned back undoes it, so nothing else under P2-N137 waits on a person. D204's test is met by the dependencies, not by a second approval: no new repository, grant or credential, and the spending is D243's. After the store and the mirror (criteria 10 to 14), the divergence report (15, 16) and the pending version's refusal (13), because R10's mitigation and the plan's rule 3 are what make on safe. Recorded 2026-12-05 at the owner's instruction (D522 and D523, raised by the implementer of P2-N190 at T806, each answered as its default). It now also waits on P2-N219, the view's own writes recorded in the held state (D522): without it the store the cutover answers from would omit every action taken in the view. 5. (D483, D523) Before on is turned on, the mirror's commit path is proven on the fixture project, not only by test: HELD_STATE=mirror is deployed where the fixture project is served, one write is made, and the commit the mirror worker made to the fixture's record is recorded with its version. The test half was met at majodali/project-orchestrator-service#143. Recorded 2026-12-05 at the owner's instruction (D534). It also waits on P2-N226, the journal-only view actions in the held state.
-      - check: **Verification of The answer from the held state, and the cutover** (P2-N247, specified) [majodali/project-orchestrator-service]
+      - check: **Verification of The answer from the held state, and the cutover** (P2-N247, specified, blocked: T927: Criterion 5 unmet: nothing records the mirror's commit path proven on the fixture project (D483, D523); the PR declares the mirror out of scope. Criteria 9, 17 and note point 3 met. Also under `on`: no version marker is written for a write, and project_reset writes no held state.) [majodali/project-orchestrator-service]
         P2-N195 is verified against its outcome.
         [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md)
   - **The records of where the state lives** (P2-N138, specified)

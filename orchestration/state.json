@@ -5860,7 +5860,10 @@
       "parent": "P2-N195",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T927: Criterion 5 unmet: nothing records the mirror's commit path proven on the fixture project (D483, D523); the PR declares the mirror out of scope. Criteria 9, 17 and note point 3 met. Also under `on`: no version marker is written for a write, and project_reset writes no held state."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -30950,7 +30953,7 @@
       "id": "T927",
       "node": "P2-N247",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtYVGSWowf7kPy8t1a",
@@ -30959,13 +30962,31 @@
         "out": null
       },
       "opened": "2026-12-06T21:10:02Z",
-      "closed": null,
+      "closed": "2026-12-06T21:18:28Z",
       "base": "2e234a943d97f6359220445bc8fc6dc9dab9f11b",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N195 \"The answer from the held state, and the cutover\" against its criteria and outcome, in a read-only clone of the service repository; report the verdict at close.",
+      "ref": "97984f9638804758d9e4abbe99e4caf34a384cc5",
+      "pr": "majodali/project-orchestrator-service#171",
+      "summary": "Criterion 5 unmet: nothing records the mirror's commit path proven on the fixture project (D483, D523); the PR declares the mirror out of scope. Criteria 9, 17 and note point 3 met. Also under `on`: no version marker is written for a write, and project_reset writes no held state.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5 (D483, D523): no record of the mirror's commit path proven on the fixture project majodali/orchestrator-preview - no deployed mirror run, commit or version recorded in #171 or any doc."
+        },
+        {
+          "kind": "defect",
+          "text": "Under HELD_STATE=on, attemptHeldFirst never calls writeMarker and mirrorOne writes the marker only on divergence, so the view's marker poll (C3, criteria 6-7) sees no change after a write."
+        },
+        {
+          "kind": "defect",
+          "text": "StateStore.resetState (project_reset) touches no held state, so under on a reset commits to git while the held state keeps its old version; the next on write answers from and mirrors over it."
+        },
+        {
+          "kind": "documentation",
+          "text": "P2-N195's note and the plan cite today's 16 round trips for an action that fires a task; test/viewActionLatency.test.ts records 17 (resolve 5, read 9, commit 3) at this head."
+        }
+      ]
     },
     {
       "id": "T928",
