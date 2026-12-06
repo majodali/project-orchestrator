@@ -63,10 +63,11 @@ node `done` with the date, and climbs.
    pull requests all answer merged. A node with no pull request, one
    with some unmerged, and one whose pull request was closed unmerged
    stay held, the reason unchanged, and wait for the accept. A hand
-   merge before the verification closes does not hold the node: the
-   close reads GitHub's merged state and, when every pull request is
-   merged and no parked decision is open, finishes the node in that
-   commit.
+   merge before the verification closes is read at that close itself
+   now (above), on a node with no open parked decision, finishing it
+   there. `merge_rule_check` still finds the rest: a node left held
+   because a pull request merged only afterward, or because a parked
+   decision was still open at the close.
 3. **The owner's instruction.** A `node_update` to `done` carrying
    `ownerInstruction` is the accept; one naming a task is refused.
 
