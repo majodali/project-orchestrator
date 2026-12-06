@@ -32,13 +32,12 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The acceptance check's refusals at the two closes (P6-N044) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
-None.
+- The acceptance check's refusals at the two closes (P6-N044) [majodali/project-orchestrator-service] [verifying] — T912
 
 ## In progress, children carry the work
 
