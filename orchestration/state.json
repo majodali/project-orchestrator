@@ -2887,6 +2887,25 @@
       "note": null
     },
     {
+      "id": "P5-N087",
+      "kind": "work",
+      "title": "An operation's answer shown on the page",
+      "outcome": "Pressing an operation's button in the view, such as Rerun run, shows its answer on the page beside the button, never a bare JSON document, with or without the page's script.",
+      "stage": "specified",
+      "parent": "P5-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-06. On 2026-12-06 the owner pressed Rerun run 47585969278 on the plan page's section Failed post-merge checks, on a phone, and the page was replaced by the bare answer {\"operation\":{\"started\":true,\"message\":\"Restarting run 47585969278.\"}}. The rerun itself started (journal line operation-started, 06:08:22Z).\n\nCriteria:\n1. The cause is found and named in the pull request: why the page's script did not take the submit of that button in that section.\n2. A press of the button in each place it is rendered (the section Failed post-merge checks, the decision in the node panel, the node page) shows the answer's message beside the button and leaves the page in place.\n3. With the script absent, the same press answers a page a person can read, with a way back, not JSON.\n4. A browser check covers criterion 2 for the section Failed post-merge checks.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137)."
+    },
+    {
       "id": "P3-N001",
       "kind": "work",
       "title": "Project comprehension and continuous implementation",
