@@ -611,7 +611,7 @@
       "kind": "work",
       "title": "The acceptance check's refusals at the two closes",
       "outcome": "An execute close whose pull request touches a file inside the node's acceptance check is refused, and a closed verify close on such a node carries the command, its exit code and its bounded output or is refused.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N006",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -626,6 +626,25 @@
       },
       "done": null,
       "note": "Slot A2 of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the fourteen of docs/specs/p6-n006-acceptance-check-in-the-service.md, Criteria of child A2. What each close refuses is docs/plans/p6-n006-acceptance-check-on-a-node.md, The refusals at two closes, which neither specification reopens; read it first. After P6-N043: there is no field to check a close against before A1. Entered specified by the break down step, T902, so it needs no plan or specify step of its own and offers execute. Carries no fence, for the reason P6-N043's note gives."
+    },
+    {
+      "id": "P6-N047",
+      "kind": "check",
+      "title": "Verification of The acceptance check's refusals at the two closes",
+      "outcome": "P6-N044 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N044",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n006-acceptance-check-on-a-node.md",
+        "spec": "docs/specs/p6-n006-acceptance-check-in-the-service.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N045",
@@ -30197,7 +30216,7 @@
       "id": "T909",
       "node": "P6-N044",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrWoznsNjqFrkxsoM7",
@@ -30206,11 +30225,11 @@
         "out": null
       },
       "opened": "2026-12-06T01:41:19Z",
-      "closed": null,
+      "closed": "2026-12-06T01:57:16Z",
       "base": "6638971a452732616148b8b40a520fc8e809396d",
-      "ref": null,
-      "pr": null,
-      "summary": "Add the two refusals: execute close refusing a file inside the acceptance check, verify close recording the acceptance record (command/exitCode/output) with its own refusals.",
+      "ref": "b3d88677466d64ceadb476e657f2bd0ab61f7008",
+      "pr": "majodali/project-orchestrator-service#173",
+      "summary": "Added the execute close's third check (a file inside the acceptance check, before the fence check, reusing the same changed-files read) and the verify close's acceptance record (command/exitCode/output, its two refusals, and output bounding). 21 new tests cover all 14 criteria; build, tests, lint and format all pass.",
       "notes": null,
       "taken": "service"
     }
