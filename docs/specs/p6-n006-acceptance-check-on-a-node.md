@@ -1,8 +1,9 @@
 # Specification of P6-N006, The acceptance check on a node
 
-Reader: the session that breaks this node down, the session that
-executes child B, and the reviewer of their check nodes and of this
-node's own. Node P6-N006, slot C3 of
+Reader: the session that executes child B, P6-N045, and the reviewer
+of its check node and of this node's own. The break down step, T902,
+2026-12-06, entered the three children this document cuts and added
+the fence it names. Node P6-N006, slot C3 of
 [P6-N001](../plans/p6-n001-adoption-by-allegro.md). Written by the
 specify step T840, 2026-12-05, from [the
 plan](../plans/p6-n006-acceptance-check-on-a-node.md) (T820), the
@@ -70,16 +71,22 @@ changes.
 
 ## The children as field values
 
-Three. The break down step enters all three with `node_add` under its
-own task, in the order below, each `specified`, `nextStep` `execute`,
-`start` `auto`, and `docs.plan`
-`docs/plans/p6-n006-acceptance-check-on-a-node.md`.
+Three. The break down step, T902, entered all three with `node_add`
+under its own task, in the order below, each `specified`, `nextStep`
+`execute`, `start` `auto`, and `docs.plan`
+`docs/plans/p6-n006-acceptance-check-on-a-node.md`. The `Node` column
+holds the identifier each took.
 
-| Slot | Title | `after` | `repository` | `fence` | `docs.spec` |
-| --- | --- | --- | --- | --- | --- |
-| A1 | A node's acceptance check and the disjointness rule | — | majodali/project-orchestrator-service | none | `p6-n006-acceptance-check-in-the-service.md` |
-| A2 | The acceptance check's refusals at the two closes | A1 | majodali/project-orchestrator-service | none | `p6-n006-acceptance-check-in-the-service.md` |
-| B | The acceptance check in the process pages | A2 | null | `p6-n006-pages` | this document |
+| Slot | Node | Title | `after` | `repository` | `fence` | `docs.spec` |
+| --- | --- | --- | --- | --- | --- | --- |
+| A1 | P6-N043 | A node's acceptance check and the disjointness rule | — | majodali/project-orchestrator-service | none | `p6-n006-acceptance-check-in-the-service.md` |
+| A2 | P6-N044 | The acceptance check's refusals at the two closes | P6-N043 | majodali/project-orchestrator-service | none | `p6-n006-acceptance-check-in-the-service.md` |
+| B | P6-N045 | The acceptance check in the process pages | P6-N044 | this repository | `p6-n006-pages` | this document |
+
+P6-N045's `repository` reads `majodali/project-orchestrator`, this
+repository, where the table said `null`: the two are the same node's
+repository, `null` taking the project's, and D567 had meanwhile set
+P6-N006's own field to it, from which a child takes its default.
 
 Outcomes:
 
@@ -106,14 +113,14 @@ on them: P6-N009 (C5) and P6-N012 (C8) are `after` this node.
 `select` `docs/`, `.claude/`, `package.json`, `package-lock.json` —
 each character-identical to an entry of the parent's `include`, so the
 admission rule takes it, and `roles` is inherited as `null`, every
-role. The break down step adds it with `fence_add` under its own task,
-needing no approval, before the `node_add` that names it. A1 and A2
+role. T902 added it with `fence_add` under its own task, needing no
+approval, before the `node_add` that names it. A1 and A2
 carry none: the registry holds no fence for
 majodali/project-orchestrator-service, and a root fence for it is a
 widening and so the owner's, which this node does not ask for.
 P6-N006 itself carries none, having no execute step of its own.
 
-## Criteria of child B
+## Criteria of child B (P6-N045)
 
 1. [The state model](../process/state-model.md)'s field rules list
    `acceptanceCheck`: the three keys and their bounds, the refused
@@ -219,7 +226,10 @@ Read at this node's own check node, after all three children.
 
 Both of the plan's were answered on 2026-12-05, each taking the ask's
 default: D531, ratify both terms; D532, no acceptance check for a node
-of this project yet. This document opens none. The re-cut is the
+of this project yet. D567, 2026-12-06, set P6-N006's `repository` to
+majodali/project-orchestrator, the children naming
+majodali/project-orchestrator-service themselves, which T902 did. This
+document opens none. The re-cut is the
 specify step's to make, the plan having asked for it where child A
 will not fit one pull request; `p6-n006-pages` is a derived fence and
 so needs no approval; and both repositories are already in scope.

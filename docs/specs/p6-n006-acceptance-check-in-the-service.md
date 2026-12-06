@@ -1,7 +1,11 @@
-# The acceptance check in the service (P6-N006, children A1 and A2)
+# The acceptance check in the service (P6-N006, children A1 and A2:
+P6-N043 and P6-N044)
 
-Reader: the session that executes child A1 or child A2 of P6-N006, and
-the reviewer of their check nodes. Written by the specify step T840,
+Reader: the session that executes child A1, P6-N043, or child A2,
+P6-N044, of P6-N006, and the reviewer of their check nodes. The break
+down step, T902, 2026-12-06, entered both `specified`, each offering
+`execute`, with no fence and with majodali/project-orchestrator-service
+as its `repository`. Written by the specify step T840,
 2026-12-05, and re-delivered by T890, 2026-12-06, with criterion 9 of
 child A2 changed for the merge rule; [the specification of
 P6-N006](p6-n006-acceptance-check-on-a-node.md), *Two tasks wrote
@@ -33,7 +37,7 @@ close refuses. Each child still has one repository, which is
 P6-N001's requirement, and A2 waits for A1, there being no field to
 check a close against before A1.
 
-## Criteria of child A1
+## Criteria of child A1 (P6-N043)
 
 1. `acceptanceCheck` is a node field in the schema: `null`, or an
    object of `paths`, `command` and an optional `note`. `paths` is 1
@@ -84,7 +88,7 @@ check a close against before A1.
 13. The service's tests, lint and type-check pass, and no test is
     skipped, weakened or deleted to reach green.
 
-## Criteria of child A2
+## Criteria of child A2 (P6-N044)
 
 1. `task_close` on an `execute` step at status `closed` applies four
    checks in this order, before anything commits, stopping at the
