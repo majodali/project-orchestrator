@@ -40247,9 +40247,11 @@
         "C. No: leave them as text and show no status at all"
       ],
       "default": "A. Yes: a criteria list on the node, written at task_close, the 76 lists in notes migrated",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T922 at close.",
+      "chosen": "A. Yes: a criteria list on the node, written at task_close, the 76 lists in notes migrated",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The session recommended A: a status on each criterion (P5-N092) needs the criteria as a field of the node record.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-4 as recommended.",
       "standing": false,
       "source": null,
       "parked": true
