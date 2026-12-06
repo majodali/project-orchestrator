@@ -30,12 +30,12 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The merge rule on a node (P6-N008) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 
 ## In flight
 
 - Verification of A node's acceptance check and the disjointness rule (P6-N046) [majodali/project-orchestrator-service] [specified] — T905
+- The merge rule on a node (P6-N008) [verifying] — T906
 
 ## In progress, children carry the work
 
