@@ -31031,6 +31031,27 @@
           "text": "Browser check cannot launch in a cloud container as committed: playwright 1.65.2 wants chromium 1255, /opt/pw-browsers holds 1243. A PLAYWRIGHT_BROWSERS_PATH alias dir let it run unchanged."
         }
       ]
+    },
+    {
+      "id": "T929",
+      "node": "P5-N095",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsWaPabMVdkQDuvZxQ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T22:46:32Z",
+      "closed": null,
+      "base": "8e8aefdd9873484b68884b393be92486af658616",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N089 \"GitHub in a new tab and each task linked to its session\" against its criteria and outcome, reading the work in a read-only clone; report the verdict at close.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

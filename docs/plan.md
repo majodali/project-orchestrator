@@ -38,7 +38,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- Verification of GitHub in a new tab and each task linked to its session (P5-N095) [majodali/project-orchestrator-service] [specified] — T929
 
 ## In progress, children carry the work
 
@@ -419,6 +419,8 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 - **GitHub in a new tab and each task linked to its session** (P5-N089, verifying) [majodali/project-orchestrator-service]
   Every GitHub link in a node's details opens in a new tab, and every task shown links to the session that is running it or ran it.
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Github links in node details should open in new tabs" And: "Tasks should include links to the scheduled task session that is or was running the task." Criteria: 1. Every link to github.com in the node panel and the node page opens in a new tab, with rel noopener. 2. Every task shown, open or closed, carries a link to its session when the state holds one; a session a scheduled task fired is linked the same way as one a person started. 3. The pull request says which tasks today show no link and why (P5-N024 shipped the session on the task), and how many tasks in the live state hold no session. 4. A browser check covers criteria 1 and 2. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
+  - check: **Verification of GitHub in a new tab and each task linked to its session** (P5-N095, specified) [majodali/project-orchestrator-service]
+    P5-N089 is verified against its outcome.
 - **The counts at the top of the view opening a list of their nodes** (P5-N090, verifying) [majodali/project-orchestrator-service]
   Each count at the top of the view, needs you, blocked, running and ready, opens a list of its nodes, and choosing one shows that node in the node panel.
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "The buttons at the top of the page ("N needs you", "N blocked", "N running", "N ready") don't do anything when clicked. They should display a dropdown list that enables navigating directly to the node and the node gets displayed in the detail panel." Criteria: 1. A press of each of the four counts opens a list under it naming every node it counts, by id and title; the list's length equals the count. 2. Choosing a node closes the list, shows the node in the node panel and brings its row into sight in the tree, unfolding its ancestors. 3. A node counted because of its verification or a decision on its check node is listed as the node the panel shows. 4. The list works by keyboard and on a phone's width, and a press outside closes it. 5. A browser check covers criteria 1 and 2. 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
