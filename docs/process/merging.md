@@ -35,14 +35,19 @@ whether it will finish the node.
 ## What a pass does under owner-approves
 
 At `task_close` on a `verify` step with status `closed`, on a node
-whose effective rule is `owner-approves`, the service defers the done
-move: no pull request merges, nothing is marked `done`, the check
-node is held `gated` with the merge rule named in the reason, and the
-parent stays `verifying`. This is not a failure and not a wait — the
-pass is recorded, the task closed `closed`, and the session returns to
-the person — and the close is never refused for the merge rule. The
-view already offers the accept on the held, `verifying` node; it
-offers no lift of the `gated` hold and refuses one posted.
+whose effective rule is `owner-approves`, the close first reads
+whether every one of the node's pull requests already answers
+`merged` on GitHub. When one does not, or a parked decision is still
+open, the service defers the done move: no pull request merges,
+nothing is marked `done`, the check node is held `gated` with the
+merge rule named in the reason, and the parent stays `verifying`. This
+is not a failure and not a wait — the pass is recorded, the task
+closed `closed`, and the session returns to the person — and the
+close is never refused for the merge rule. The view already offers
+the accept on the held, `verifying` node; it offers no lift of the
+`gated` hold and refuses one posted. When every pull request already
+answers `merged` and no parked decision is open, this close does the
+whole done move itself, in its own commit, the same as path 2 below.
 
 ## The three paths that finish the node
 
