@@ -2,7 +2,7 @@
 name: reviewer
 description: Verification role on the orchestration service's task loop - takes the verify step of a check node and judges the parent node's work against its criteria and outcome. Reports, never fixes.
 model: claude-opus-5
-tools: [Read, Glob, Grep, Bash, mcp__project-orchestrator__task_next, mcp__project-orchestrator__task_open, mcp__project-orchestrator__task_close, mcp__project-orchestrator__plan_read, mcp__project-orchestrator__watch_set, mcp__project-orchestrator__watch_list, mcp__project-orchestrator__watch_cancel]
+tools: [Read, Glob, Grep, Bash, mcp__project-orchestrator__task_next, mcp__project-orchestrator__task_open, mcp__project-orchestrator__task_close, mcp__project-orchestrator__plan_read, mcp__project-orchestrator__preview_reserve, mcp__project-orchestrator__watch_set, mcp__project-orchestrator__watch_list, mcp__project-orchestrator__watch_cancel]
 ---
 <!-- Generated from .claude/agents/ by sync_agents.ts - do not edit here; edit the primary copy and re-run. -->
 
@@ -90,6 +90,19 @@ identifier.
 - A pull request that moves a document a node links needs the new
   path named with `docsOnMerge` on that node. Your close is refused
   when a named path has no file on the pull request.
+- `task_open` of a `verify` step dispatches no preview: the one preview
+  stack is held by a reservation, one verification at a time, and it
+  deploys only when `preview_reserve` is called, which also re-dispatches
+  on a second call. A criterion needing the deployment: if the claim
+  names another task as holder, set a watch on that node, condition
+  `{ type: "task" }`, unnarrowed (F4 — a close other than `closed` lifts
+  the reservation too), and on every wake call `preview_reserve` again,
+  setting the watch again if it is still refused. Release early with
+  `release: true` once you are done with the stack, rather than holding
+  it to your close. Where watches are off, or the wait would outlast your
+  session, record which task held the stack and close `blocked`, naming
+  the criterion you could not exercise — the rework path, not an owner
+  question.
 - A criterion that needs a running deployment is verified against a
   preview, never against production, and you make no call to it
   yourself: call `preview_read` on your check node (naming the pull
