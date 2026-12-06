@@ -30966,6 +30966,27 @@
       "summary": "Verify P2-N195 \"The answer from the held state, and the cutover\" against its criteria and outcome, in a read-only clone of the service repository; report the verdict at close.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T928",
+      "node": "P5-N097",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtoRSfknCMLTXNvsQy",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T21:13:33Z",
+      "closed": null,
+      "base": "f2981b2efae6b6634ea928497e0fe211bcf8b061",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N088, Search in the view that finds decisions and verifications, against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
