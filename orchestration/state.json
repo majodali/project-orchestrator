@@ -8815,7 +8815,7 @@
       "kind": "work",
       "title": "The deploy roles' policies in source control",
       "outcome": "The deploy roles' policies and trusts, the operations principals, the apply script and its workflow are checked files in the service repository, and nothing has been applied.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -8826,7 +8826,7 @@
         "plan": "docs/plans/p2-n223-aws-operations.md",
         "spec": "docs/specs/p2-n223-iam-in-source-control.md"
       },
-      "done": null,
+      "done": "2026-12-06",
       "note": "Slot C1a of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 1-10 and 13 of docs/specs/p2-n223-iam-in-source-control.md. Every name it uses is fixed in docs/specs/p2-n223-aws-operations.md, \"The names, fixed once\"; no child invents one.\n\nNothing reaches AWS here. The four deploy-role documents land byte-equal to the pages' blocks, the five bootstrap documents are the owner's to paste at O11, and the apply workflow is not run: C1b is the first apply.\n\nowner-approves, because it adds .github/workflows/ops-apply.yml and the service's App holds no workflows permission (D509, P6-N008). The service repository has no root fence, which is the owner's to approve and the plan declined to ask for, so this node carries none.",
       "mergeRule": "owner-approves"
     },
@@ -8835,21 +8835,18 @@
       "kind": "check",
       "title": "Verification of The deploy roles' policies in source control",
       "outcome": "P2-N232 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N232",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "gated",
-        "reason": "held for: the merge rule owner-approves on P2-N232"
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n223-aws-operations.md",
         "spec": "docs/specs/p2-n223-iam-in-source-control.md"
       },
-      "done": null,
+      "done": "2026-12-06",
       "note": null
     },
     {
