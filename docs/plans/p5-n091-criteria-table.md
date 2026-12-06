@@ -185,5 +185,8 @@ today. The question, for the node that follows this one:
 - **C. Leave criteria as text and show no status.** The table stands
   and the owner's second sentence goes unbuilt.
 
-This plan asks no decision of the owner, so the table is not gated on
-the answer. The question stands here until the status node is added.
+The question is asked at this close as a parked decision
+(docs/process/runs.md): it stops no step, so the table's execute and
+verify go ahead unanswered, and it holds only this node's own done
+move until the owner answers in the view. The status node is added
+once it is answered.
