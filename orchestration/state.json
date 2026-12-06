@@ -29366,7 +29366,7 @@
       "id": "T891",
       "node": "P2-N182",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mum5pRPxR1BRNku1R9",
@@ -29375,11 +29375,11 @@
         "out": null
       },
       "opened": "2026-12-06T00:11:49Z",
-      "closed": null,
+      "closed": "2026-12-06T00:13:19Z",
       "base": "c21aa424a13fa2771f5ee63cd22b71fe4646776e",
       "ref": null,
-      "pr": null,
-      "summary": null,
+      "pr": "majodali/methodology-tools#28",
+      "summary": "Settings hooks and 11 vendored files installed via the generator; drift check, plan-state check, tests pass. Criteria 1,2,3,5,7 met. Criterion 4 (post-merge session quote) cannot be met before merge; 6 answered via vendored copies, untested as a started session.",
       "notes": null,
       "taken": "delegated"
     },
@@ -38286,6 +38286,18 @@
       "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The session recommended this answer, the default. The node's repository field is corrected the same day.",
       "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
       "ownerWords": "1. yes",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D565",
+      "node": "P2-N182",
+      "question": "Criterion 4 needs a session started in methodology-tools after the merge; it cannot be met before the pull request merges. Accept the pre-merge run quoted in PR #28 for C2 and have C5 (P2-N184) take the post-merge quote?",
+      "options": [],
+      "default": "Accept the pre-merge run; C5 quotes the post-merge session.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T891 at close.",
       "standing": false,
       "source": null
     }

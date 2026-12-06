@@ -11,6 +11,7 @@ its stage and its outcome. The state file holds the rest.
 Open decisions:
 
 - D563 on A stack's last failure in plain words (P2-N235) [majodali/project-orchestrator-service]: P2-N235's criterion 5 asks that the view's merge-watch-failed report naming and linking the run be recorded against one real failure or a deliberately failing preview deploy (RU-019). D560 applies D558's answer to it, and D558 deferred the real demonstration to after the merge rather than waiving it. This ask is parked so the node cannot close until that record exists. Record it after the hand merge of majodali/project-orchestrator-service#167 deploys? Default: After the hand merge deploys, record the view's merge-watch-failed report naming and linking the run against one real failed deploy, or a deliberately failed preview deploy, then close this decision
+- D565 on Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools]: Criterion 4 needs a session started in methodology-tools after the merge; it cannot be met before the pull request merges. Accept the pre-merge run quoted in PR #28 for C2 and have C5 (P2-N184) take the post-merge quote? Default: Accept the pre-merge run; C5 quotes the post-merge session.
 
 Gated nodes:
 
@@ -25,13 +26,13 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
 - The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service] [planned] — T890
 - The merge rule on a node (P6-N008) [verifying] — T889
-- Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing] — T891
 - A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools] [executing] — T892
 - The reviewer's page and the process pages on the reservation (P2-N198) [executing] — T893
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
@@ -675,7 +676,7 @@ Documents: [plan](plans/orchestration-service.md).
     Note: Child C3 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, "C3 — Methodology-tools' instructions on the task loop"). Its criteria are that section's seven, carrying the plan's criteria 8, 9 and 10. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own. Writes majodali/methodology-tools, so its pull request is opened there: D463 extends D065's grant from P4-N027 to P2-N006 and its children and leaves start auto, and RU-016 asks the owner only for a repository new to the project. Waits for nothing (RU-018): CLAUDE.md, docs/classification.md and the service pin need nothing C1 (P2-N180) produces. It is the first child that pushes a branch to methodology-tools, so the specification's O1 is due before it works — that repository in the claiming session's repository scope, with git write access, which the P4-N047 trial never needed because it wrote there only as the GitHub App. A session that finds it cannot push closes needs-judgment with the refusal quoted and does not work around it. Criterion 3 amends K-003 there for an orchestrated project (RU-021). Criterion 4 moves the pin, which D458 settled; criterion 6's canonical-format warning is a measurement met by the recorded number whichever way it falls (RU-019). Criterion 5 commits nothing from either plan-state run.
   - **Both hooks and the role pages in methodology-tools** (P2-N182, executing) [majodali/methodology-tools]
     A session started in methodology-tools shows the checkout summary and the plan's brief, and has the three role pages.
-    after P2-N180, P2-N181 · [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
+    after P2-N180, P2-N181 · [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md) · 1 open decision
     Note: Child C2 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, "C2 — Both hooks and the role pages in methodology-tools"). Its criteria are that section's seven, carrying the plan's criteria 1, 2, 5, 6 and 7. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own. The settings lines criterion 1 installs are quoted verbatim there. Writes majodali/methodology-tools under D463, which extends D065's grant to this node's children and leaves start auto. The specification's O1 is due before it works, as for C3 (P2-N181): that repository in the claiming session's repository scope, with git write access. A session that finds it cannot push closes needs-judgment with the refusal quoted. Two real dependencies, not sibling order (RU-018). It waits for C1 (P2-N180) because every copy it installs is what that generator writes, and no copy may be hand-edited (criterion 3). It waits for C3 (P2-N181) because plugin/scripts/lib/session-brief.ts imports dist/model/check.js and dist/model/loop.js from the project-orchestrator-service package pinned in methodology-tools' package.json, so that pin must be level with this repository's before the brief is measured, and C3 moves it. Criterion 4 quotes the session's own systemMessage summary and additionalContext brief with the node it offered. Criterion 5 quotes a Node preflight refusal with what was required and what was found (RU-013). Criterion 6 records how the role pages were reached, the plugin loading from checked-in settings or the vendored copies, and either answer meets it (RU-019).
   - **A check that guards methodology-tools' service-owned files** (P2-N183, executing) [majodali/methodology-tools]
     A pull request in methodology-tools that hand-edits a file the service owns fails a check there.
