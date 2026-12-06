@@ -2944,6 +2944,25 @@
       "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"Github links in node details should open in new tabs\"\n\nAnd: \"Tasks should include links to the scheduled task session that is or was running the task.\"\n\nCriteria:\n1. Every link to github.com in the node panel and the node page opens in a new tab, with rel noopener.\n2. Every task shown, open or closed, carries a link to its session when the state holds one; a session a scheduled task fired is linked the same way as one a person started.\n3. The pull request says which tasks today show no link and why (P5-N024 shipped the session on the task), and how many tasks in the live state hold no session.\n4. A browser check covers criteria 1 and 2.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137)."
     },
     {
+      "id": "P5-N090",
+      "kind": "work",
+      "title": "The counts at the top of the view opening a list of their nodes",
+      "outcome": "Each count at the top of the view, needs you, blocked, running and ready, opens a list of its nodes, and choosing one shows that node in the node panel.",
+      "stage": "specified",
+      "parent": "P5-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"The buttons at the top of the page (\"N needs you\", \"N blocked\", \"N running\", \"N ready\") don't do anything when clicked. They should display a dropdown list that enables navigating directly to the node and the node gets displayed in the detail panel.\"\n\nCriteria:\n1. A press of each of the four counts opens a list under it naming every node it counts, by id and title; the list's length equals the count.\n2. Choosing a node closes the list, shows the node in the node panel and brings its row into sight in the tree, unfolding its ancestors.\n3. A node counted because of its verification or a decision on its check node is listed as the node the panel shows.\n4. The list works by keyboard and on a phone's width, and a press outside closes it.\n5. A browser check covers criteria 1 and 2.\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137)."
+    },
+    {
       "id": "P3-N001",
       "kind": "work",
       "title": "Project comprehension and continuous implementation",
