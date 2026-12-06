@@ -20,8 +20,6 @@ Gated nodes:
 - Article 8 amendment proposal (P3-N012): Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.
 - This project's nodes in the outcome-and-edge form (P3-N008): owner review of the plan
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
-- A stack's last failure in plain words (P2-N235) [majodali/project-orchestrator-service]: held for: parked decision(s) D563 open on P2-N235; the merge rule owner-approves on P2-N235
-- Verification of A stack's last failure in plain words (P2-N240) [majodali/project-orchestrator-service]: held for: parked decision(s) D563 open on P2-N235; the merge rule owner-approves on P2-N235
 
 ## Ready, starting automatically when the loop runs
 
@@ -1082,13 +1080,10 @@ Documents: [plan](plans/orchestration-service.md).
     The owner reruns a failed run's failed jobs from the view, through one allowlisted operation the service records, and nothing else.
     [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
     Note: Slot C2 of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 1-3 and 8 of docs/specs/p2-n223-aws-operations.md. Waits for nothing (RU-018): the allowlist, the view's route and the journal event stand without the IAM documents, so this is the thin slice that runs end to end first. rerun-failed-run is the allowlist's only member in this slice. Applying the documents is deliberately not in the allowlist: the merge triggers the workflow, and workflow_dispatch is there for the owner (the plan's section 4, item 1, narrowed by the specification). The function holds no AWS power at all (D544): the rerun goes through the App's Actions: Read and write, and no new App permission is asked for. No fence: the service repository has no root fence, which is the owner's to approve. Recorded 2026-12-06 at the owner's instruction (D558, D570). The real rerun: the owner pressed Rerun run 47585969278 in the deployed view, on D566's failed post-merge check (Ops apply, service commit 3289873). The journal holds operation-started at 2026-12-06T06:08:22Z, operation rerun-failed-run, node P2-N232, status 201, and GitHub shows attempt 2 of the run. The view answered with the bare JSON {"operation":{"started":true,"message":"Restarting run 47585969278."}} in place of a page.
-  - **A stack's last failure in plain words** (P2-N235, verifying) [majodali/project-orchestrator-service]
+  - **A stack's last failure in plain words** (P2-N235, done 2026-12-06) [majodali/project-orchestrator-service]
     A failed production or preview deploy says in its job summary which resource failed and why, and the view's failure report links it.
     [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
     Note: Slot C3 of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 4, 5 and 8 of docs/specs/p2-n223-aws-operations.md. Waits for nothing (RU-018): it reads the stack events the deploy roles already grant and adds no AWS power. owner-approves, added by this break down step and not by the specification, which gave the rule to C1a and C1b alone: criterion 4 changes .github/workflows/deploy.yml and preview.yml, and a pull request that touches a workflow file is merged by the owner, the service's App holding no workflows permission (D509, P6-N008). Without it the service would attempt the merge and GitHub would answer 403, the fault D509 was asked from. What it writes replaces the account number with <ACCOUNT_ID>: a job summary is public where ::add-mask:: does not reach (the specification's finding 2). The step cannot itself fail the run. No fence: the service repository has no root fence.
-    - check: **Verification of A stack's last failure in plain words** (P2-N240, specified, gated: held for: parked decision(s) D563 open on P2-N235; the merge rule owner-approves on P2-N235) [majodali/project-orchestrator-service]
-      P2-N235 is verified against its outcome.
-      [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
   - **The new power's risk and vocabulary entries** (P2-N236, specified)
     This repository records the new standing power as a risk, the three ratified terms in the vocabulary, and the process page's two sentences.
     after P2-N233 · [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)

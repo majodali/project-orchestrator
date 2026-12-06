@@ -245,6 +245,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **A retired address that says where to go** (P2-N230) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md).
 - [x] **The deploy roles' policies in source control** (P2-N232) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md).
 - [x] **Rerunning a failed run from the view** (P2-N234) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
+- [x] **A stack's last failure in plain words** (P2-N235) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
 
 ## Upcoming
 
@@ -284,7 +285,6 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The three copies named on the one page** (P2-N231) — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md).
 - [ ] **Operations on AWS from source control, with guardrails** (P2-N223) [majodali/project-orchestrator-service] — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
 - [ ] **The first applied change and the containment AWS enforces** (P2-N233) [majodali/project-orchestrator-service] — When: not dated. Status: executing, ready, starts automatically. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md).
-- [ ] **A stack's last failure in plain words** (P2-N235) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, waiting on the owner. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
 - [ ] **The new power's risk and vocabulary entries** (P2-N236) — When: after P2-N233. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
 - [ ] **The rest of the hand-set configuration in source control** (P2-N237) [majodali/project-orchestrator-service] — When: after P2-N233. Status: identified, waiting on a dependency. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
 - [ ] **The preview reservation shown end to end, recorded** (P2-N249) [majodali/project-orchestrator-service] — When: not dated. Status: executing, ready, starts automatically. Pointer: `orchestration/state.json`.
