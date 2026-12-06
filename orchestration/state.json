@@ -5500,7 +5500,7 @@
       "kind": "work",
       "title": "The answer from the held state, and the cutover",
       "outcome": "With the setting on, a write tool validates, versions and answers from the store with no GitHub round trip in the answer path, and turning the setting back restores today's path.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -5519,6 +5519,25 @@
       },
       "done": null,
       "note": "The target form, and the only child here that changes what an answer is made of: criteria 9 and 17 of docs/plans/p2-n025-service-state-store.md, at the depth docs/specs/p2-n025-held-state.md, \"C4 — the held state\", gives them.\n\nWhat a reviewer checks:\n1. (criterion 9) A write tool answers with no GitHub round trip in the answer path: round trips per call counted before and after by the method of test/viewActionLatency.test.ts, against today's 16 for an action that fires a task, and recorded whichever way the number falls (RU-019).\n2. (criterion 17) The cutover leaves no window in which neither copy is trustworthy: the first deployment mirrors before answering, on is turned on once the mirror is proven, and turning the setting back restores today's path.\n3. Every read the answer path uses reads the held state, so a read straight after a write cannot miss it.\n4. That the mirror works is not argued here: it is the verified work of the three children before this one.\n\nIts start is the owner's. This is the moment the live service stops reading the record to answer, and D245 shows the owner places this change; one setting turned back undoes it, so nothing else under P2-N137 waits on a person. D204's test is met by the dependencies, not by a second approval: no new repository, grant or credential, and the spending is D243's.\n\nAfter the store and the mirror (criteria 10 to 14), the divergence report (15, 16) and the pending version's refusal (13), because R10's mitigation and the plan's rule 3 are what make on safe.\n\nRecorded 2026-12-05 at the owner's instruction (D522 and D523, raised by the implementer of P2-N190 at T806, each answered as its default).\n\nIt now also waits on P2-N219, the view's own writes recorded in the held state (D522): without it the store the cutover answers from would omit every action taken in the view.\n\n5. (D483, D523) Before on is turned on, the mirror's commit path is proven on the fixture project, not only by test: HELD_STATE=mirror is deployed where the fixture project is served, one write is made, and the commit the mirror worker made to the fixture's record is recorded with its version. The test half was met at majodali/project-orchestrator-service#143.\n\nRecorded 2026-12-05 at the owner's instruction (D534). It also waits on P2-N226, the journal-only view actions in the held state."
+    },
+    {
+      "id": "P2-N247",
+      "kind": "check",
+      "title": "Verification of The answer from the held state, and the cutover",
+      "outcome": "P2-N195 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N195",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n025-service-state-store.md",
+        "spec": "docs/specs/p2-n025-held-state.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N138",
@@ -29667,7 +29686,7 @@
       "id": "T899",
       "node": "P2-N195",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsRDRmFBCGy9cREGzN",
@@ -29676,11 +29695,11 @@
         "out": null
       },
       "opened": "2026-12-06T00:33:54Z",
-      "closed": null,
+      "closed": "2026-12-06T00:37:32Z",
       "base": "9601f8ce1f2c7b112ab4fdad51830dd0046f7ded",
-      "ref": null,
-      "pr": null,
-      "summary": "Wire HELD_STATE=on: StateStore.write/read answer from the held state with no GitHub round trip, refusing the cutover outright until a project has a proven mirrored version.",
+      "ref": "97984f9638804758d9e4abbe99e4caf34a384cc5",
+      "pr": "majodali/project-orchestrator-service#171",
+      "summary": "Wired HELD_STATE=on: StateStore.write takes a version via held.takePending with no git call, answering with the last mirrored sha; a bare read() also answers from the held state. Refuses on with no mirrored version. off/mirror unchanged. Tests, build, lint, format, CI all green.",
       "notes": null,
       "taken": "service"
     },
@@ -38653,6 +38672,18 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T861 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D573",
+      "node": "P2-N195",
+      "question": "Criterion 9 is measured here at the StateStore level (zero GitHub calls for write/read under on). Should it also be reproduced end-to-end through the full HTTP action test/viewActionLatency.test.ts exercises (e.g. decision-close with the fire check, seeded with a held table), recording that number too?",
+      "options": [],
+      "default": "No — the StateStore-level tests are the right-sized proof for this node; the fire/triager checks' own git reads are explicitly the next layer out, not this node's job (the node's own note point 4).",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T899 at close.",
       "standing": false,
       "source": null
     }
