@@ -30,6 +30,7 @@ Gated nodes:
 
 - The acceptance check in the process pages (P6-N045) [executing]
 - The review of the entire tree's titles and when it recurs (P5-N093) [planned]
+- A run waiting for the owner's approval shown in the view (P5-N096) [majodali/project-orchestrator-service] [identified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - The preview reservation shown end to end, recorded (P2-N249) [majodali/project-orchestrator-service] [executing]
@@ -437,6 +438,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   The titles, read down the whole tree, give the owner a picture they can navigate by; the renames that achieve it are the owner's to approve, and the process says when the tree is read again.
   [plan](plans/p5-n093-whole-tree-titles.md) · 1 open decision
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node names are still not descriptive or distinct enough to make the project comprehensible or allow intuitive navigation. I don't think this can be fixed at an individual node level, we need to occasionally review the entire tree and get a sense that the node titles form a cohesive comprehensible picture." P5-N049, Node titles that read as the plan, set the rule for one title. This node reviews all of them together. Its plan step decides how the review is done (who reads the tree, what they judge it against, how renames are proposed to the owner and applied), does it once, and says what makes it recur. Renames are the owner's to approve.
+- **A run waiting for the owner's approval shown in the view** (P5-N096, identified) [majodali/project-orchestrator-service]
+  When a workflow run waits on an environment's required reviewer, the view shows the node as needing the owner and links the page on GitHub where the owner approves it.
+  Note: Added at the owner's instruction, 2026-12-06. The owner's words: "We should probably add a state to the view to say an approval is pending, and a link to the PR review." The case: Ops apply's Apply job is bound to the operations environment (P2-N223, O11). GitHub holds the run as waiting until the owner approves it on the run's page, under Review deployments; it is not a pull request review. Nothing in the view says so today. The plan step settles how the service learns a run is waiting (the App's permissions today, or a webhook, P2-N136), and whether the wait counts under needs you. A permission new to the App is an ask of the owner (D204).
 
 ### Project comprehension and continuous implementation (P3-N001)
 

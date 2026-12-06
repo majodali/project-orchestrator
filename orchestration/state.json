@@ -3060,6 +3060,25 @@
       "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"Node names are still not descriptive or distinct enough to make the project comprehensible or allow intuitive navigation. I don't think this can be fixed at an individual node level, we need to occasionally review the entire tree and get a sense that the node titles form a cohesive comprehensible picture.\"\n\nP5-N049, Node titles that read as the plan, set the rule for one title. This node reviews all of them together. Its plan step decides how the review is done (who reads the tree, what they judge it against, how renames are proposed to the owner and applied), does it once, and says what makes it recur. Renames are the owner's to approve."
     },
     {
+      "id": "P5-N096",
+      "kind": "work",
+      "title": "A run waiting for the owner's approval shown in the view",
+      "outcome": "When a workflow run waits on an environment's required reviewer, the view shows the node as needing the owner and links the page on GitHub where the owner approves it.",
+      "stage": "identified",
+      "parent": "P5-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"We should probably add a state to the view to say an approval is pending, and a link to the PR review.\"\n\nThe case: Ops apply's Apply job is bound to the operations environment (P2-N223, O11). GitHub holds the run as waiting until the owner approves it on the run's page, under Review deployments; it is not a pull request review. Nothing in the view says so today.\n\nThe plan step settles how the service learns a run is waiting (the App's permissions today, or a webhook, P2-N136), and whether the wait counts under needs you. A permission new to the App is an ask of the owner (D204)."
+    },
+    {
       "id": "P3-N001",
       "kind": "work",
       "title": "Project comprehension and continuous implementation",
