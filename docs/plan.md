@@ -26,7 +26,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The acceptance check in the process pages (P6-N045) [executing]
-- The tree's titles reviewed as a whole (P5-N093) [identified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - The preview reservation shown end to end, recorded (P2-N249) [majodali/project-orchestrator-service] [executing]
@@ -38,6 +37,7 @@ Gated nodes:
 - GitHub in a new tab and each task linked to its session (P5-N089) [majodali/project-orchestrator-service] [executing] — T920
 - The counts at the top of the view opening a list of their nodes (P5-N090) [majodali/project-orchestrator-service] [executing] — T921
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [identified] — T922
+- The tree's titles reviewed as a whole (P5-N093) [identified] — T924
 - Verification of The three copies named on the one page (P2-N250) [specified] — T923
 
 ## In progress, children carry the work
