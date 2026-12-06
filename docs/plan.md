@@ -17,6 +17,8 @@ Open decisions:
 - D568 on A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools]: Merge majodali/methodology-tools#29 by hand: it changes .github/workflows/checks.yml, which the service's App may not merge (D509). Default: Owner merges it by hand.
 - D569 on A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools]: Make the check 'Service-owned files, state check' a required check on methodology-tools' main? Default: Yes, once #29 has merged and the check has run on main's next pull request.
 - D570 on Rerunning a failed run from the view (P2-N234) [majodali/project-orchestrator-service]: D558 asks that one real rerun of a failed post-merge check, through the deployed view, be recorded against P2-N234 before it closes, but the rerun needs the deploy this merge produces, so the node completes first. How is criterion 2's real-rerun half recorded now? Default: The owner performs one rerun from the deployed view on the next failed post-merge check and records the run id against P2-N234, after it is done
+- D571 on The check run by the deployed service's own version (P2-N229): Criterion 15's companion pull request, majodali/project-orchestrator-service#165 (GET /health answers commit), is open but not merged or deployed. Merge and deploy it so this node's criterion 4/5/6 behaviour runs the real install path in production rather than the fallback. Default: Merge and deploy #165 whenever convenient; this node's own pull request (#221) does not depend on it landing first, since criterion 5's fallback already keeps Checks honest either way.
+- D572 on The check run by the deployed service's own version (P2-N229): Criterion 11 (a recorded run, once a service deploy changes a renderer, showing Checks on main pass with no pin moved by hand) cannot be produced by this task: it waits on a future service deploy outside this session's control. Default: Leave the node to record criterion 11 whenever such a deploy happens (RU-019); no action needed now.
 
 Gated nodes:
 
@@ -39,7 +41,6 @@ Gated nodes:
 
 - The merge rule on a node (P6-N008) [verifying] — T897
 - Verification of The reviewer's page and the process pages on the reservation (P2-N244) [specified] — T898
-- The check run by the deployed service's own version (P2-N229) [executing] — T861
 
 ## In progress, children carry the work
 
@@ -59,6 +60,7 @@ Gated nodes:
 - A preview a verification can rely on for its own pull request (P2-N121) [broken-down]
 - The reviewer's page and the process pages on the reservation (P2-N198) [verifying]
 - The plan always checked by the version that wrote it (P2-N218) [broken-down]
+- The check run by the deployed service's own version (P2-N229) [verifying]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 
 ## Waiting on a dependency
@@ -1057,9 +1059,9 @@ Documents: [plan](plans/orchestration-service.md).
     No session runs a script against a service package that is not the pinned commit without being told: the session start hook reinstalls in a cloud session, and where it cannot it names the installed and the pinned commit.
     [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
     Note: Child A of P2-N218, entered by its break down step (T856). Criteria: 1, 2, 3, 10, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work. What it fixes. plugin/scripts/lib/cloud-install.ts's needsInstall is true only when node_modules/project-orchestrator-service/dist/model/check.js is missing, so a package present but older than the pin passes and every script that loads it is then wrong, not only check and render. That is what gave a session the spurious canonical-format warning whose named remedy, npm run render, stripped fence from a working tree (D515, T779). Both commits are readable with no network, under the same key (packages["node_modules/project-orchestrator-service"].resolved) in package-lock.json and node_modules/.package-lock.json, so the comparison costs two file reads (criterion 2). Leads the four: the smallest, one repository, and the fault that has already cost a working tree. Independent of children B and C. Criterion 3 bars a per-script guard where the hook covers the case. Criterion 10 is a measurement, met by the recorded run, the installed commit and the pinned commit whichever way it falls (RU-019).
-  - **The check run by the deployed service's own version** (P2-N229, executing)
+  - **The check run by the deployed service's own version** (P2-N229, verifying)
     This repository's check runs the service version that wrote the renderings, pin lag is reported rather than fatal, and a session is told at its start when its pin is behind the deployed commit.
-    [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
+    [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md) · 2 open decisions
     Note: Child B of P2-N218, entered by its break down step (T856). Criteria: 4, 5, 6, 11, 13, 14, 15, 16 and 17 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work. The means is B1, the owner's answer (D530, 2026-12-05): /health carries the build commit, the Checks workflow installs that commit and checks with it, falling back to the pin and saying so. The plan document prices B2 and B3 and says why B1 was recommended; neither is to be built. Two pull requests, one node, as P2-N059 did it (T646). Criterion 15 is the companion pull request in majodali/project-orchestrator-service: GET /health answers commit, the value service_identity already answers, unauthenticated and carrying no plan state. It merges and deploys first; until it does, criterion 5's fallback to the pin, named in the log, keeps the Checks honest, so the ordering is not a trap. Criterion 17 holds B1 to the checked workspace: the pin stays where it is, the install of the reported commit lands outside the workspace, and every other step of the job still runs. Criterion 11 waits for a service deploy that changes a renderer, which is not ours to schedule; the node is not held for it and the criterion is met by the recorded run whenever it happens (RU-019). The work changes .github/, which the root fence orchestrator-repo (D429) does not admit. No child of P2-N218 carries a fence and none waits on one: fenceRequired is absent from orchestration/orchestrator.json, and the specification records the question as belonging to whichever node turns fenceRequired on. Independent of children A and C.
   - **A retired address that says where to go** (P2-N230, done 2026-12-05) [majodali/project-orchestrator-service]
     A session that calls a retired service address learns the current one and what to do with it, and a session whose address changed under it is told at its next start.

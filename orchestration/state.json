@@ -8751,7 +8751,7 @@
       "kind": "work",
       "title": "The check run by the deployed service's own version",
       "outcome": "This repository's check runs the service version that wrote the renderings, pin lag is reported rather than fatal, and a session is told at its start when its pin is behind the deployed commit.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N218",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -8764,6 +8764,25 @@
       },
       "done": null,
       "note": "Child B of P2-N218, entered by its break down step (T856). Criteria: 4, 5, 6, 11, 13, 14, 15, 16 and 17 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work.\n\nThe means is B1, the owner's answer (D530, 2026-12-05): /health carries the build commit, the Checks workflow installs that commit and checks with it, falling back to the pin and saying so. The plan document prices B2 and B3 and says why B1 was recommended; neither is to be built.\n\nTwo pull requests, one node, as P2-N059 did it (T646). Criterion 15 is the companion pull request in majodali/project-orchestrator-service: GET /health answers commit, the value service_identity already answers, unauthenticated and carrying no plan state. It merges and deploys first; until it does, criterion 5's fallback to the pin, named in the log, keeps the Checks honest, so the ordering is not a trap.\n\nCriterion 17 holds B1 to the checked workspace: the pin stays where it is, the install of the reported commit lands outside the workspace, and every other step of the job still runs. Criterion 11 waits for a service deploy that changes a renderer, which is not ours to schedule; the node is not held for it and the criterion is met by the recorded run whenever it happens (RU-019).\n\nThe work changes .github/, which the root fence orchestrator-repo (D429) does not admit. No child of P2-N218 carries a fence and none waits on one: fenceRequired is absent from orchestration/orchestrator.json, and the specification records the question as belonging to whichever node turns fenceRequired on.\n\nIndependent of children A and C."
+    },
+    {
+      "id": "P2-N246",
+      "kind": "check",
+      "title": "Verification of The check run by the deployed service's own version",
+      "outcome": "P2-N229 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N229",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n218-copies-current.md",
+        "spec": "docs/plans/p2-n218-copies-current-spec.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N230",
@@ -28351,7 +28370,7 @@
       "id": "T861",
       "node": "P2-N229",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2MtEyZ3Zm7GZtKqeRou",
@@ -28360,13 +28379,31 @@
         "out": null
       },
       "opened": "2026-12-05T20:17:42Z",
-      "closed": null,
+      "closed": "2026-12-06T00:33:34Z",
       "base": "21f59e1206b3bf350c0131fd8f22b3efc8eca37b",
-      "ref": null,
-      "pr": null,
-      "summary": "Build B1: Checks' State check step installs and runs the service commit /health reports (outside the workspace), falling back to the pin and reporting pin-vs-main lag without failing; /health gains commit; session start reports pin drift.",
+      "ref": "8990974e199a84b946ca7e67b72b1faf8b97884a",
+      "pr": "majodali/project-orchestrator#221",
+      "summary": "B1: State check now runs the service commit /health reports (installed outside the workspace), falls back to the pin naming why, and reports pin-vs-service-main lag without failing. Session start reports the same drift. Companion #165 adds /health's commit field.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The State check and pin-drift change",
+          "path": ".github/workflows/checks.yml"
+        },
+        {
+          "title": "The CI entry point",
+          "path": "plugin/scripts/ci_state_check.ts"
+        },
+        {
+          "title": "The decision logic (install, fallback, pin-vs-main)",
+          "path": "plugin/scripts/lib/ci-state-check.ts"
+        },
+        {
+          "title": "The session start pin-drift line",
+          "path": "plugin/scripts/lib/pin-drift.ts"
+        }
+      ]
     },
     {
       "id": "T862",
@@ -38550,6 +38587,30 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T896 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D571",
+      "node": "P2-N229",
+      "question": "Criterion 15's companion pull request, majodali/project-orchestrator-service#165 (GET /health answers commit), is open but not merged or deployed. Merge and deploy it so this node's criterion 4/5/6 behaviour runs the real install path in production rather than the fallback.",
+      "options": [],
+      "default": "Merge and deploy #165 whenever convenient; this node's own pull request (#221) does not depend on it landing first, since criterion 5's fallback already keeps Checks honest either way.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T861 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D572",
+      "node": "P2-N229",
+      "question": "Criterion 11 (a recorded run, once a service deploy changes a renderer, showing Checks on main pass with no pin moved by hand) cannot be produced by this task: it waits on a future service deploy outside this session's control.",
+      "options": [],
+      "default": "Leave the node to record criterion 11 whenever such a deploy happens (RU-019); no action needed now.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T861 at close.",
       "standing": false,
       "source": null
     }
