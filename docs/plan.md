@@ -26,7 +26,6 @@ Gated nodes:
 - Verification of A preview a verification can rely on for its own pull request (P2-N248): held for: parked decision(s) D575 open on P2-N121
 - The check run by the deployed service's own version (P2-N229): held for: parked decision(s) D576 open on P2-N229
 - Verification of The check run by the deployed service's own version (P2-N246): held for: parked decision(s) D576 open on P2-N229
-- The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service]: start needs the owner's approval
 - A stack's last failure in plain words (P2-N235) [majodali/project-orchestrator-service]: held for: parked decision(s) D563 open on P2-N235; the merge rule owner-approves on P2-N235
 - Verification of A stack's last failure in plain words (P2-N240) [majodali/project-orchestrator-service]: held for: parked decision(s) D563 open on P2-N235; the merge rule owner-approves on P2-N235
 
@@ -34,6 +33,7 @@ Gated nodes:
 
 - The acceptance check's refusals at the two closes (P6-N044) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
