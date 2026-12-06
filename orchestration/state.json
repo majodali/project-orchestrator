@@ -30087,6 +30087,27 @@
       "summary": "Rework T901: resolve PR #219's merge conflict with main in docs/process/merging.md by merging origin/main into branch t860-p6-n008-merging-doc-fix, keeping main's text (no-op, since PR #226 already carries the same text).",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T907",
+      "node": "P2-N246",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuT4NAmt5MhVxNdE19",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T01:29:11Z",
+      "closed": null,
+      "base": "259487d00b9bd5bbbd848d60a064e5a020f1d668",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N229 (the check run by the deployed service's own version) against its criteria, now that D574 has answered how criterion 11 is treated.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

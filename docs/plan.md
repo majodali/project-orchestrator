@@ -35,6 +35,7 @@ Gated nodes:
 
 - Verification of A node's acceptance check and the disjointness rule (P6-N046) [majodali/project-orchestrator-service] [specified] — T905
 - The merge rule on a node (P6-N008) [verifying] — T906
+- Verification of The check run by the deployed service's own version (P2-N246) [specified] — T907
 
 ## In progress, children carry the work
 
@@ -1075,6 +1076,9 @@ Documents: [plan](plans/orchestration-service.md).
     This repository's check runs the service version that wrote the renderings, pin lag is reported rather than fatal, and a session is told at its start when its pin is behind the deployed commit.
     [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
     Note: Child B of P2-N218, entered by its break down step (T856). Criteria: 4, 5, 6, 11, 13, 14, 15, 16 and 17 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work. The means is B1, the owner's answer (D530, 2026-12-05): /health carries the build commit, the Checks workflow installs that commit and checks with it, falling back to the pin and saying so. The plan document prices B2 and B3 and says why B1 was recommended; neither is to be built. Two pull requests, one node, as P2-N059 did it (T646). Criterion 15 is the companion pull request in majodali/project-orchestrator-service: GET /health answers commit, the value service_identity already answers, unauthenticated and carrying no plan state. It merges and deploys first; until it does, criterion 5's fallback to the pin, named in the log, keeps the Checks honest, so the ordering is not a trap. Criterion 17 holds B1 to the checked workspace: the pin stays where it is, the install of the reported commit lands outside the workspace, and every other step of the job still runs. Criterion 11 waits for a service deploy that changes a renderer, which is not ours to schedule; the node is not held for it and the criterion is met by the recorded run whenever it happens (RU-019). The work changes .github/, which the root fence orchestrator-repo (D429) does not admit. No child of P2-N218 carries a fence and none waits on one: fenceRequired is absent from orchestration/orchestrator.json, and the specification records the question as belonging to whichever node turns fenceRequired on. Independent of children A and C.
+    - check: **Verification of The check run by the deployed service's own version** (P2-N246, specified)
+      P2-N229 is verified against its outcome.
+      [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
   - **A retired address that says where to go** (P2-N230, done 2026-12-05) [majodali/project-orchestrator-service]
     A session that calls a retired service address learns the current one and what to do with it, and a session whose address changed under it is told at its next start.
     [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
