@@ -27,6 +27,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The acceptance check in the process pages (P6-N045) [executing]
+- The counts at the top of the view opening a list of their nodes (P5-N090) [majodali/project-orchestrator-service] [verifying]
 - A run waiting for the owner's approval shown in the view (P5-N096) [majodali/project-orchestrator-service] [identified]
 - Continual improvement built into the orchestrator (P5-N101) [identified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
@@ -36,7 +37,6 @@ Gated nodes:
 ## In flight
 
 - Verification of GitHub in a new tab and each task linked to its session (P5-N095) [majodali/project-orchestrator-service] [specified] — T929
-- Verification of The counts at the top of the view opening a list of their nodes (P5-N098) [majodali/project-orchestrator-service] [specified] — T930
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [executing] — T931
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing] — T938
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [identified] — T935
@@ -50,7 +50,6 @@ Gated nodes:
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - GitHub in a new tab and each task linked to its session (P5-N089) [majodali/project-orchestrator-service] [verifying]
-- The counts at the top of the view opening a list of their nodes (P5-N090) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -81,6 +80,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of The counts at the top of the view opening a list of their nodes (P5-N098) [majodali/project-orchestrator-service] [specified] — T930: Criterion 4 not met: on a phone's width the lists are cut off. At 320/360/390/414px viewports the "ready" list spans 249-478px and "running" 178-398px, adding 64-129px of horizontal page overflow. .chip-list is pinned left:0 with no flip at the right edge. Criteria 1, 2, 3, 5, 6 met.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The answer from the held state, and the cutover (P2-N247) [majodali/project-orchestrator-service] [specified] — T927: Criterion 5 unmet: nothing records the mirror's commit path proven on the fixture project (D483, D523); the PR declares the mirror out of scope. Criteria 9, 17 and note point 3 met. Also under `on`: no version marker is written for a write, and project_reset writes no held state.
 
@@ -427,7 +427,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 - **The counts at the top of the view opening a list of their nodes** (P5-N090, verifying) [majodali/project-orchestrator-service]
   Each count at the top of the view, needs you, blocked, running and ready, opens a list of its nodes, and choosing one shows that node in the node panel.
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "The buttons at the top of the page ("N needs you", "N blocked", "N running", "N ready") don't do anything when clicked. They should display a dropdown list that enables navigating directly to the node and the node gets displayed in the detail panel." Criteria: 1. A press of each of the four counts opens a list under it naming every node it counts, by id and title; the list's length equals the count. 2. Choosing a node closes the list, shows the node in the node panel and brings its row into sight in the tree, unfolding its ancestors. 3. A node counted because of its verification or a decision on its check node is listed as the node the panel shows. 4. The list works by keyboard and on a phone's width, and a press outside closes it. 5. A browser check covers criteria 1 and 2. 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
-  - check: **Verification of The counts at the top of the view opening a list of their nodes** (P5-N098, specified) [majodali/project-orchestrator-service]
+  - check: **Verification of The counts at the top of the view opening a list of their nodes** (P5-N098, specified, blocked: T930: Criterion 4 not met: on a phone's width the lists are cut off. At 320/360/390/414px viewports the "ready" list spans 249-478px and "running" 178-398px, adding 64-129px of horizontal page overflow. .chip-list is pinned left:0 with no flip at the right edge. Criteria 1, 2, 3, 5, 6 met.) [majodali/project-orchestrator-service]
     P5-N090 is verified against its outcome.
 - **A node's criteria shown as a table** (P5-N091, executing) [majodali/project-orchestrator-service]
   The node panel shows a node's criteria as a table, one row per criterion read from the node's note by one stated rule, and says where the criteria are when the rule answers none.

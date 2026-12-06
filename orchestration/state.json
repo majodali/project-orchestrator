@@ -3028,7 +3028,10 @@
       "parent": "P5-N090",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T930: Criterion 4 not met: on a phone's width the lists are cut off. At 320/360/390/414px viewports the \"ready\" list spans 249-478px and \"running\" 178-398px, adding 64-129px of horizontal page overflow. .chip-list is pinned left:0 with no flip at the right edge. Criteria 1, 2, 3, 5, 6 met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -31150,7 +31153,7 @@
       "id": "T930",
       "node": "P5-N098",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrZNnnKnoGPzbxaWW3",
@@ -31159,13 +31162,35 @@
         "out": null
       },
       "opened": "2026-12-06T22:46:49Z",
-      "closed": null,
+      "closed": "2026-12-06T23:02:37Z",
       "base": "0868f5a0c161f449b5a22ebcd83e388f6d2e8bbd",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N090, the counts at the top of the view opening a list of their nodes, against its criteria and outcome.",
+      "summary": "Criterion 4 not met: on a phone's width the lists are cut off. At 320/360/390/414px viewports the \"ready\" list spans 249-478px and \"running\" 178-398px, adding 64-129px of horizontal page overflow. .chip-list is pinned left:0 with no flip at the right edge. Criteria 1, 2, 3, 5, 6 met.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 4, phone width: at 320/360/390/414px the ready list runs to 449/478/478/478px and running to 378/398/398/398px, past the viewport."
+        },
+        {
+          "kind": "defect",
+          "text": "src/view/html.ts .chip-list sets left:0 with max-width only; a chip near the right edge is never flipped to right:0, so its list leaves the viewport."
+        },
+        {
+          "kind": "defect",
+          "text": "The overflow adds 64-129px of document horizontal scroll, so part of each right-hand list is off screen until the page is scrolled sideways."
+        },
+        {
+          "kind": "test-gap",
+          "text": "countsDropdownCheck.ts runs only at 1200x800 and asserts nothing about fitting the viewport, so no check catches the phone-width failure."
+        },
+        {
+          "kind": "process",
+          "text": "PR #176 marks criterion 4 met while stating the phone viewport was not checked by hand; the unchecked half is the half that fails."
+        }
+      ]
     },
     {
       "id": "T931",
