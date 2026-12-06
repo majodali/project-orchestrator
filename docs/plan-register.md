@@ -99,7 +99,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N090 [executing] The counts at the top of the view opening a list of their nodes
   - P5-N091 [planned] A node's criteria shown as a table — plan: plans/p5-n091-criteria-table.md
   - P5-N092 [identified] A status shown on each criterion
-  - P5-N093 [identified] The tree's titles reviewed as a whole
+  - P5-N093 [planned] The review of the entire tree's titles and when it recurs — plan: plans/p5-n093-whole-tree-titles.md
 - P3-N001 [broken-down] Project comprehension and continuous implementation — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
   - P3-N003 [broken-down] Common risk catalogue — plan: plans/p3-n003-common-risk-catalogue.md · spec: specs/p3-n003-common-risk-catalogue.md
     - P3-N010 [done] First risk class end to end — plan: archive/plans/p3-n010-one-class-end-to-end.md · spec: specs/p3-n003-common-risk-catalogue.md

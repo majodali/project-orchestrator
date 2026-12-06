@@ -15,6 +15,7 @@ Open decisions:
 - D580 on The acceptance check in the process pages (P6-N045): Criterion 13 needs plugin/agents/*.md resynced after this PR's edits to .claude/agents/*.md, but this node's fence (p6-n006-pages) selects only docs/, .claude/ package.json and package-lock.json from orchestrator-repo — plugin/ is outside it, and a fence record is never redefined, so widening it isn't mine to do on my own open execute task. How should this be resolved? Default: Add a new derived fence that also selects plugin/agents/, point this node at it, then a rework task syncs plugin/agents/ in the same pull request
 - D581 on The three copies named on the one page (P2-N231): task_open for P2-N250 was answered twice with HTTP 500 Internal Server Error when `taken` was omitted (no fired-session journal event for it to read); the same call naming taken:"service" committed as T923. Where does this fault go? Default: Record it in docs/open-risks.md as a new open risk, no node (D529: it stopped no task here)
 - D582 on A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service]: Do criteria become a field of the node record - a criteria list written by the planner at task_close, with the 76 lists now in notes migrated - so a status can attach to each one? Default: A. Yes: a criteria list on the node, written at task_close, the 76 lists in notes migrated
+- D583 on The review of the entire tree's titles and when it recurs (P5-N093): The plan's top level is 105 root nodes in one flat list (9 in P1, 13 in P6, 19 in P5, 4 in P3, 21 in P4, 39 in P2), and a plan line has no title or purpose sentence in the state file, in docs/plan.md or in the view. No node title can fix that. Does it get a node of its own? Default: Yes: a node under P5-N001 that gives each plan line a name and a one-sentence purpose, shown above its roots in the view and in docs/plan.md
 
 Gated nodes:
 
@@ -31,6 +32,7 @@ Gated nodes:
 
 - The acceptance check in the process pages (P6-N045) [executing]
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [planned]
+- The review of the entire tree's titles and when it recurs (P5-N093) [planned]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - The preview reservation shown end to end, recorded (P2-N249) [majodali/project-orchestrator-service] [executing]
@@ -41,7 +43,6 @@ Gated nodes:
 - Search in the view that finds decisions and verifications (P5-N088) [majodali/project-orchestrator-service] [executing] — T918
 - GitHub in a new tab and each task linked to its session (P5-N089) [majodali/project-orchestrator-service] [executing] — T920
 - The counts at the top of the view opening a list of their nodes (P5-N090) [majodali/project-orchestrator-service] [executing] — T921
-- The tree's titles reviewed as a whole (P5-N093) [identified] — T924
 
 ## In progress, children carry the work
 
@@ -430,8 +431,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   Each criterion in a node's table shows a status: for one an automated test implements, the result of its last run; for a node under review, the reviewer's verdict on it.
   after P5-N091
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks." The second chunk, after the table. It waits for the owner's approval to start, because the owner asked that it be prioritised separately. Its plan step cuts it further: the reviewer's verdict per criterion is likely the smaller part, and a test's result per criterion the larger, since it needs a link from a criterion to a test and a place the result is written.
-- **The tree's titles reviewed as a whole** (P5-N093, identified)
-  The node titles, read together down the tree, give a coherent picture of the project that a reader can navigate by, and the process says when the whole tree is reviewed again.
+- **The review of the entire tree's titles and when it recurs** (P5-N093, planned)
+  The titles, read down the whole tree, give the owner a picture they can navigate by; the renames that achieve it are the owner's to approve, and the process says when the tree is read again.
+  [plan](plans/p5-n093-whole-tree-titles.md) · 1 open decision
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node names are still not descriptive or distinct enough to make the project comprehensible or allow intuitive navigation. I don't think this can be fixed at an individual node level, we need to occasionally review the entire tree and get a sense that the node titles form a cohesive comprehensible picture." P5-N049, Node titles that read as the plan, set the rule for one title. This node reviews all of them together. Its plan step decides how the review is done (who reads the tree, what they judge it against, how renames are proposed to the owner and applied), does it once, and says what makes it recur. Renames are the owner's to approve.
 
 ### Project comprehension and continuous implementation (P3-N001)
