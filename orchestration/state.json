@@ -797,7 +797,10 @@
       "parent": "P6-N008",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T901: All seven criteria met; the close was refused only because PR #219 (T860) conflicts with main in docs/process/merging.md. Rework: merge origin/main into branch t860-p6-n008-merging-doc-fix, keeping main's text — #226 carries #219's merging.md byte-identical, so it is a no-op. Reopen no criterion."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -29855,7 +29858,7 @@
       "id": "T901",
       "node": "P6-N042",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqMU9caS9mwnJSDba9",
@@ -29864,13 +29867,63 @@
         "out": null
       },
       "opened": "2026-12-06T00:47:07Z",
-      "closed": null,
+      "closed": "2026-12-06T00:53:19Z",
       "base": "4d2ba3c6f1f07a769756f21d7716e4c19910bc83",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N008 (The merge rule on a node) against its criteria: the fourth verification after T853, T865 and T895 each found criterion 5 unmet in the process pages.",
+      "summary": "All seven criteria met; the close was refused only because PR #219 (T860) conflicts with main in docs/process/merging.md. Rework: merge origin/main into branch t860-p6-n008-merging-doc-fix, keeping main's text — #226 carries #219's merging.md byte-identical, so it is a no-op. Reopen no criterion.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "The close was refused, not failed: GitHub answers mergeable false, mergeable_state dirty for #219. No criterion of P6-N008 is unmet. The blocked status is the rework route to clear the stale branch."
+        },
+        {
+          "kind": "process",
+          "text": "PR #219 (T860) conflicts with main in docs/process/merging.md (git merge-tree against main b8edac2). PR #226 reapplies byte-identical text, so #219 carries nothing main will not already have."
+        },
+        {
+          "kind": "process",
+          "text": "#219 merges clean against a simulated main+#226 (git merge-tree). Landing #226 first, or merging main into #219's branch under a new execute task, both clear it."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/vocabulary.md:250's merge rule row omits the already-merged-at-close exception. Criterion 3 asks only for the two values, the project default and the pass leaving the node, so it does not fail."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/process/task-loop.md is 354 lines, past the 300-line bound how-we-work.md states and past child B criterion 3's \"at most 300 lines after\". Recorded by T853 too; still unaddressed."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test drives the deferral from the project setting alone through task_close: it is covered only by effectiveMergeRule's unit test (mergeRule.test.ts:220) and the view's lift-hold refusal (:630)."
+        },
+        {
+          "kind": "test-gap",
+          "text": "test/mergeRule.test.ts:753 asserts the hand-merge journal line's event, node and path but not its rule, unlike the accept (:655) and instruction (:536) cases."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 7's first clause is unreadable from a session: the triager's stored prompt is a scheduled trigger outside the repository, with no committed copy. Met on the record only, D450 being closed."
+        },
+        {
+          "kind": "process",
+          "text": "P6-N042's repository field still reads majodali/project-orchestrator-service though D564 corrected P6-N008's to majodali/project-orchestrator. This run's fire payload named the service repository too."
+        },
+        {
+          "kind": "process",
+          "text": "P2-N240 is held \"the merge rule owner-approves on P2-N235\". Criterion 1's \"no node here held for it\" is read as the project setting, not a node's own raised field."
+        },
+        {
+          "kind": "process",
+          "text": "task_open answered Internal Server Error after committing T901 (main b8edac2); the resend with the same idempotencyKey did not replay, answering that T901 is open. No task lost."
+        },
+        {
+          "kind": "process",
+          "text": "gh api to majodali/project-orchestrator-service is out of this session's scope; the service was read and its tests run in a read-only clone at main 16abee5, not through the pull request API."
+        }
+      ]
     },
     {
       "id": "T902",
