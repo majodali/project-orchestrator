@@ -636,7 +636,10 @@
       "parent": "P6-N044",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T910: Criterion 11 unmet: a blocked or needs-judgment verify close with no acceptance notes its absence nowhere, in code or in test. Criterion 5 has no test for a plan, specify or break down close on a node with an acceptance check. Criteria 1-4, 6-10 and 12-14 met; build, lint, format and 1549 tests pass."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -30237,7 +30240,7 @@
       "id": "T910",
       "node": "P6-N047",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mt5exxNYNWeJGik7nR",
@@ -30246,13 +30249,31 @@
         "out": null
       },
       "opened": "2026-12-06T01:58:45Z",
-      "closed": null,
+      "closed": "2026-12-06T02:05:11Z",
       "base": "c34ac464249bcfd3cc2a32a4e77cfd5e2fe09ba0",
-      "ref": null,
+      "ref": "b3d88677466d64ceadb476e657f2bd0ab61f7008",
       "pr": null,
-      "summary": "Verify P6-N044, the acceptance check's refusals at the two closes, against its criteria and outcome.",
+      "summary": "Criterion 11 unmet: a blocked or needs-judgment verify close with no acceptance notes its absence nowhere, in code or in test. Criterion 5 has no test for a plan, specify or break down close on a node with an acceptance check. Criteria 1-4, 6-10 and 12-14 met; build, lint, format and 1549 tests pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 11: nothing notes a missing acceptance at a blocked or needs-judgment verify close. src/model/loop.ts records only when given; no answer field, no note, no test."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Criterion 5: no test that a plan, specify or break down close on a node with an acceptance check is not refused. The step gate in src/stateTools.ts is right but untested."
+        },
+        {
+          "kind": "test-gap",
+          "text": "The needs-judgment case of criterion 5 (test/acceptanceCheckCloses.test.ts:373) asserts only the status, not filesInsideAcceptanceCheck, which the blocked case at :355 does assert."
+        },
+        {
+          "kind": "process",
+          "text": "PR #173's description says \"all 14 of child A2's criteria have a test in this pull request\". Criteria 5 and 11 are not fully covered; the claim in a close is not evidence."
+        }
+      ]
     },
     {
       "id": "T911",
