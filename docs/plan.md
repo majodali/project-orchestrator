@@ -28,7 +28,6 @@ Gated nodes:
 - A node's verification and each step's firing shown in the view (P5-N100) [majodali/project-orchestrator-service] [specified]
 - Continual improvement built into the orchestrator (P5-N101) [identified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -40,6 +39,7 @@ Gated nodes:
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [identified] — T935
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying] — T933
 - Verification of The plan always checked by the version that wrote it (P2-N253) [specified] — T934
+- The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing] — T936
 
 ## In progress, children carry the work
 

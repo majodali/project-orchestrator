@@ -31270,6 +31270,27 @@
       "summary": "Plan the node: settle how a plan line carries a name and a one-sentence purpose in the state file, where the view and docs/plan.md show them, and who writes the six words; deliver title, outcome, a plan document with criteria, and the owner's asks.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T936",
+      "node": "P2-N233",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Msv8Ey3XSCRxfngNh3",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T22:55:56Z",
+      "closed": null,
+      "base": "1ad3c6a7c192c7df3ce1cacefcbf271ecc8fb0bd",
+      "ref": null,
+      "pr": null,
+      "summary": "Round 2 of C1b: now that O11 is done (D578), trigger the real plan/apply of ops/iam/ end to end and add the containment-demonstration probes (criteria 11-12), recording AWS's answers.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
