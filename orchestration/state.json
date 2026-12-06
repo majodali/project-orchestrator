@@ -8966,7 +8966,7 @@
       "kind": "work",
       "title": "The three copies named on the one page",
       "outcome": "docs/process/how-we-work.md says in three sentences what keeps the installed service package, this repository's pin of it and the service address a session holds current.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N218",
       "repository": "majodali/project-orchestrator",
       "after": [
@@ -8983,6 +8983,25 @@
       },
       "done": null,
       "note": "Child D of P2-N218, entered by its break down step (T856). Criteria: 12, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work.\n\nIt waits for P2-N228, P2-N229 and P2-N230 (after), so the page describes the three copies as they were built rather than as they were planned. That is its whole reason for being a child of its own.\n\nCriterion 12 wants three sentences, not a section: docs/process/how-we-work.md is the one page on the process and stays readable."
+    },
+    {
+      "id": "P2-N250",
+      "kind": "check",
+      "title": "Verification of The three copies named on the one page",
+      "outcome": "P2-N231 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N231",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n218-copies-current.md",
+        "spec": "docs/plans/p2-n218-copies-current-spec.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N223",
@@ -30376,7 +30395,7 @@
       "id": "T914",
       "node": "P2-N231",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2Mt8yA6XshTxpYUZH5Z",
@@ -30385,11 +30404,11 @@
         "out": null
       },
       "opened": "2026-12-06T04:10:37Z",
-      "closed": null,
+      "closed": "2026-12-06T04:15:26Z",
       "base": "82426982a29ae5cf5c0f99aa164e9351c160260f",
-      "ref": null,
-      "pr": null,
-      "summary": "Add three sentences to docs/process/how-we-work.md saying what keeps the installed package, the pin, and the service address current.",
+      "ref": "f73b712b5058cd2cf3c96fbaebc503d946021c32",
+      "pr": "majodali/project-orchestrator#229",
+      "summary": "Added three sentences to docs/process/how-we-work.md, in \"The checks\" section, naming what keeps the installed service package (P2-N228), this repository's pin of it (P2-N229) and the service address (P2-N230) current. No section heading, per the node's own note. All checks and tests pass.",
       "notes": null,
       "taken": "service"
     },

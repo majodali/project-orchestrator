@@ -33,7 +33,6 @@ Gated nodes:
 ## In flight
 
 - The acceptance check's refusals at the two closes (P6-N044) [majodali/project-orchestrator-service] [verifying] — T912
-- The three copies named on the one page (P2-N231) [executing] — T914
 - The preview reservation shown end to end, recorded (P2-N249) [majodali/project-orchestrator-service] [executing] — T915
 
 ## In progress, children carry the work
@@ -53,6 +52,7 @@ Gated nodes:
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying]
 - The plan always checked by the version that wrote it (P2-N218) [broken-down]
+- The three copies named on the one page (P2-N231) [verifying]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 
 ## Waiting on a dependency
@@ -1068,7 +1068,7 @@ Documents: [plan](plans/orchestration-service.md).
     A session that calls a retired service address learns the current one and what to do with it, and a session whose address changed under it is told at its next start.
     [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
     Note: Child C of P2-N218, entered by its break down step (T856). Criteria: 7, 8, 9, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work. A redirect, not a grace period; the plan document says why. P2-N059 removed the bare /mcp route on purpose, because it served the first project in the list and a repository left on it wrote the wrong project's plan; an address that keeps answering for a stated time reinstates that risk for its whole length, and for the sessions most likely to be pointed at the wrong project. The refusal names the current address (/mcp/<owner>/<repo>, the scheme D225 fixed), says the called address is retired, and says to stop and tell the person. T717's session is the case: it finished its work and could not close its task. Two pull requests, one node. Criterion 8's change to .claude/agents/planner.md, implementer.md and reviewer.md and to docs/process/how-we-work.md is the companion pull request in majodali/project-orchestrator, and merges first, as P2-N059's criterion 1 did; criterion 14 wants node plugin/scripts/sync_agents.ts --check to pass there. Criterion 9's half is in plugin/scripts/session_start.ts: it says on screen and in the brief when its update of main changed .mcp.json, and that the person should restart the session, because a running session cannot reload its own MCP configuration. Independent of children A and B. Writing to majodali/project-orchestrator-service is no reason to wait for the owner (D204), and both repositories are in this project's standing scope (RU-016).
-  - **The three copies named on the one page** (P2-N231, executing)
+  - **The three copies named on the one page** (P2-N231, verifying)
     docs/process/how-we-work.md says in three sentences what keeps the installed service package, this repository's pin of it and the service address a session holds current.
     after P2-N228, P2-N229, P2-N230 · [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
     Note: Child D of P2-N218, entered by its break down step (T856). Criteria: 12, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work. It waits for P2-N228, P2-N229 and P2-N230 (after), so the page describes the three copies as they were built rather than as they were planned. That is its whole reason for being a child of its own. Criterion 12 wants three sentences, not a section: docs/process/how-we-work.md is the one page on the process and stays readable.
