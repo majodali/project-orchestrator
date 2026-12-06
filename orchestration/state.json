@@ -3046,7 +3046,7 @@
       "kind": "work",
       "title": "A node's criteria shown as a table",
       "outcome": "The node panel shows a node's criteria as a table, one row per criterion read from the node's note by one stated rule, and says where the criteria are when the rule answers none.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3059,6 +3059,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks.\"\n\nThis node is the first chunk: the table alone, with no status. Criteria live today as numbered lists in a node's note or its plan or specification document; the plan step decides how they are read and whether their form must change. The status on each criterion is the next node, which waits on this one and on the owner."
+    },
+    {
+      "id": "P5-N102",
+      "kind": "check",
+      "title": "Verification of A node's criteria shown as a table",
+      "outcome": "P5-N091 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N091",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n091-criteria-table.md",
+        "spec": "docs/specs/p5-n091-criteria-table.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N092",
@@ -31214,7 +31233,7 @@
       "id": "T931",
       "node": "P5-N091",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuvXMrt8sd13qgXW4g",
@@ -31223,11 +31242,11 @@
         "out": null
       },
       "opened": "2026-12-06T22:47:53Z",
-      "closed": null,
+      "closed": "2026-12-06T23:11:26Z",
       "base": "a743e0f2577ef329e124ee423b19247831cd7843",
-      "ref": null,
-      "pr": null,
-      "summary": "Add a criteria table to the node panel: parse a node's note by the stated rule and render one row per criterion, with a pointer to the criteria's location when the rule finds none.",
+      "ref": "f9b407e1a9cabd56b2f0f7e88979abc3e78c713e",
+      "pr": "majodali/project-orchestrator-service#178",
+      "summary": "Added src/view/criteria.ts, which reads a node's criteria from its note (Form A, Form B, or none with a reason). The panel shows an answered list as a table; the three prior branches are unchanged, now carrying the reason. Added unit, panel and browser-check tests; build, tests, lint, format and browser checks pass (one pre-existing failure noted in the PR).",
       "notes": null,
       "taken": "service"
     },
