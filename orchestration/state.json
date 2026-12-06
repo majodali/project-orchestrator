@@ -8897,7 +8897,10 @@
       "parent": "P2-N229",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: parked decision(s) D576 open on P2-N229"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -30116,7 +30119,7 @@
       "id": "T907",
       "node": "P2-N246",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuT4NAmt5MhVxNdE19",
@@ -30125,13 +30128,31 @@
         "out": null
       },
       "opened": "2026-12-06T01:29:11Z",
-      "closed": null,
+      "closed": "2026-12-06T01:37:02Z",
       "base": "259487d00b9bd5bbbd848d60a064e5a020f1d668",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N229 (the check run by the deployed service's own version) against its criteria, now that D574 has answered how criterion 11 is treated.",
+      "summary": "Verified P2-N229 at #221 head 8990974, its one commit. Criteria 4, 5, 6, 13, 14, 15, 16, 17 met on live evidence: main's 01:30Z run checked with deployed 8b87521 against pin c6c946a, 0 violations; my own fallback run; /health answers commit; the service clone's checks pass. Criterion 11 deferred by D574.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 11 still unexercised: no service merge since #221 landed touched src/model/render.ts (pin c6c946a to deploy 8b87521 changes no renderer). Deferred by D574."
+        },
+        {
+          "kind": "process",
+          "text": "#221 was merged by hand by the owner (majodali) at 2026-12-06T00:41:26Z under D574, before this verification; the service has no merge of it left to make."
+        },
+        {
+          "kind": "process",
+          "text": "GitHub API for majodali/project-orchestrator-service is refused here (403, gh and api.github.com), so #165's checks were unreadable; ran build, lint, format, tests in a clone."
+        },
+        {
+          "kind": "process",
+          "text": "This session's checkout is a shallow clone grafted at 4d2ba3c6, so pin history and local ancestry of #221's head could not be computed; used the GitHub compare API (main ahead 351, behind 0)."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -39143,6 +39164,23 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T903 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D576",
+      "node": "P2-N229",
+      "question": "D574 says criterion 11's run is recorded \"against P2-N218 or a new node\" when a service deploy next changes a renderer, but names neither. P2-N218 is interior and is verified against its own outcome, not its children's criteria, so without a carrier nothing will record the run. Which carries it?",
+      "options": [
+        "Record it against P2-N218 at its own verification, adding the run to docs/plans/p2-n218-copies-current.md; no new node",
+        "A new child of P2-N218 whose single criterion is that run, entered when a renderer-changing deploy happens",
+        "Strike criterion 11: the drift case is already proved on main and the renderer-change case adds nothing"
+      ],
+      "default": "Record it against P2-N218 at its own verification, adding the run to docs/plans/p2-n218-copies-current.md; no new node",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T907 at close.",
       "standing": false,
       "source": null,
       "parked": true

@@ -13,6 +13,7 @@ Open decisions:
 - D563 on A stack's last failure in plain words (P2-N235) [majodali/project-orchestrator-service]: P2-N235's criterion 5 asks that the view's merge-watch-failed report naming and linking the run be recorded against one real failure or a deliberately failing preview deploy (RU-019). D560 applies D558's answer to it, and D558 deferred the real demonstration to after the merge rather than waiving it. This ask is parked so the node cannot close until that record exists. Record it after the hand merge of majodali/project-orchestrator-service#167 deploys? Default: After the hand merge deploys, record the view's merge-watch-failed report naming and linking the run against one real failed deploy, or a deliberately failed preview deploy, then close this decision
 - D566 on The deploy roles' policies in source control (P2-N232) [majodali/project-orchestrator-service]: Post-merge check failed: repository majodali/project-orchestrator-service, commit 32898736d90bb3c427f7324d604d3b51f34344e9, pull request majodali/project-orchestrator-service#169 merged, node P2-N232 completed. Failing: Plan (https://github.com/majodali/project-orchestrator-service/actions/runs/47585969278/job/145880937426). That commit is still the default branch's head. Default: rerun the failed run
 - D575 on A preview a verification can rely on for its own pull request (P2-N121): D561 placed criterion 8's live end-to-end record (one task reserves, a second verify claim names it as holder, the first releases, the second reserves) at P2-N198's verification, but T898 closed on criteria 14 to 17 only, so the record was never made. It cannot be made from P2-N121's own verification: P2-N121 resolves to majodali/project-orchestrator, which has no preview, confirmed by preview_reserve's live refusal. Where does that record now go? Default: A: a node of its own in majodali/project-orchestrator-service. D561's carry already lapsed once because it reached no record a session would read (T885's finding); a node is the only form that a session cannot miss. Unanswered, this parked decision leaves P2-N121 gated and nothing else waiting.
+- D576 on The check run by the deployed service's own version (P2-N229): D574 says criterion 11's run is recorded "against P2-N218 or a new node" when a service deploy next changes a renderer, but names neither. P2-N218 is interior and is verified against its own outcome, not its children's criteria, so without a carrier nothing will record the run. Which carries it? Default: Record it against P2-N218 at its own verification, adding the run to docs/plans/p2-n218-copies-current.md; no new node
 
 Gated nodes:
 
@@ -23,6 +24,8 @@ Gated nodes:
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
 - A preview a verification can rely on for its own pull request (P2-N121): held for: parked decision(s) D575 open on P2-N121
 - Verification of A preview a verification can rely on for its own pull request (P2-N248): held for: parked decision(s) D575 open on P2-N121
+- The check run by the deployed service's own version (P2-N229): held for: parked decision(s) D576 open on P2-N229
+- Verification of The check run by the deployed service's own version (P2-N246): held for: parked decision(s) D576 open on P2-N229
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service]: start needs the owner's approval
 - A stack's last failure in plain words (P2-N235) [majodali/project-orchestrator-service]: held for: parked decision(s) D563 open on P2-N235; the merge rule owner-approves on P2-N235
 - Verification of A stack's last failure in plain words (P2-N240) [majodali/project-orchestrator-service]: held for: parked decision(s) D563 open on P2-N235; the merge rule owner-approves on P2-N235
@@ -35,7 +38,6 @@ Gated nodes:
 ## In flight
 
 - The merge rule on a node (P6-N008) [verifying] — T906
-- Verification of The check run by the deployed service's own version (P2-N246) [specified] — T907
 
 ## In progress, children carry the work
 
@@ -55,7 +57,6 @@ Gated nodes:
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying]
 - The plan always checked by the version that wrote it (P2-N218) [broken-down]
-- The check run by the deployed service's own version (P2-N229) [verifying]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 
 ## Waiting on a dependency
@@ -1069,9 +1070,9 @@ Documents: [plan](plans/orchestration-service.md).
     Note: Child A of P2-N218, entered by its break down step (T856). Criteria: 1, 2, 3, 10, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work. What it fixes. plugin/scripts/lib/cloud-install.ts's needsInstall is true only when node_modules/project-orchestrator-service/dist/model/check.js is missing, so a package present but older than the pin passes and every script that loads it is then wrong, not only check and render. That is what gave a session the spurious canonical-format warning whose named remedy, npm run render, stripped fence from a working tree (D515, T779). Both commits are readable with no network, under the same key (packages["node_modules/project-orchestrator-service"].resolved) in package-lock.json and node_modules/.package-lock.json, so the comparison costs two file reads (criterion 2). Leads the four: the smallest, one repository, and the fault that has already cost a working tree. Independent of children B and C. Criterion 3 bars a per-script guard where the hook covers the case. Criterion 10 is a measurement, met by the recorded run, the installed commit and the pinned commit whichever way it falls (RU-019).
   - **The check run by the deployed service's own version** (P2-N229, verifying)
     This repository's check runs the service version that wrote the renderings, pin lag is reported rather than fatal, and a session is told at its start when its pin is behind the deployed commit.
-    [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
+    [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md) · 1 open decision
     Note: Child B of P2-N218, entered by its break down step (T856). Criteria: 4, 5, 6, 11, 13, 14, 15, 16 and 17 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work. The means is B1, the owner's answer (D530, 2026-12-05): /health carries the build commit, the Checks workflow installs that commit and checks with it, falling back to the pin and saying so. The plan document prices B2 and B3 and says why B1 was recommended; neither is to be built. Two pull requests, one node, as P2-N059 did it (T646). Criterion 15 is the companion pull request in majodali/project-orchestrator-service: GET /health answers commit, the value service_identity already answers, unauthenticated and carrying no plan state. It merges and deploys first; until it does, criterion 5's fallback to the pin, named in the log, keeps the Checks honest, so the ordering is not a trap. Criterion 17 holds B1 to the checked workspace: the pin stays where it is, the install of the reported commit lands outside the workspace, and every other step of the job still runs. Criterion 11 waits for a service deploy that changes a renderer, which is not ours to schedule; the node is not held for it and the criterion is met by the recorded run whenever it happens (RU-019). The work changes .github/, which the root fence orchestrator-repo (D429) does not admit. No child of P2-N218 carries a fence and none waits on one: fenceRequired is absent from orchestration/orchestrator.json, and the specification records the question as belonging to whichever node turns fenceRequired on. Independent of children A and C.
-    - check: **Verification of The check run by the deployed service's own version** (P2-N246, specified)
+    - check: **Verification of The check run by the deployed service's own version** (P2-N246, specified, gated: held for: parked decision(s) D576 open on P2-N229)
       P2-N229 is verified against its outcome.
       [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
   - **A retired address that says where to go** (P2-N230, done 2026-12-05) [majodali/project-orchestrator-service]
