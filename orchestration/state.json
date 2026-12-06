@@ -816,10 +816,7 @@
       "parent": "P6-N008",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T901: All seven criteria met; the close was refused only because PR #219 (T860) conflicts with main in docs/process/merging.md. Rework: merge origin/main into branch t860-p6-n008-merging-doc-fix, keeping main's text — #226 carries #219's merging.md byte-identical, so it is a no-op. Reopen no criterion."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -30098,7 +30095,7 @@
       "id": "T906",
       "node": "P6-N008",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2Mqr2s1vJjNQso12841",
@@ -30107,11 +30104,11 @@
         "out": null
       },
       "opened": "2026-12-06T01:28:31Z",
-      "closed": null,
+      "closed": "2026-12-06T01:39:20Z",
       "base": "7edf1502d935ac9760ff56f17842e330ff81b31d",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T901: resolve PR #219's merge conflict with main in docs/process/merging.md by merging origin/main into branch t860-p6-n008-merging-doc-fix, keeping main's text (no-op, since PR #226 already carries the same text).",
+      "ref": "b9b4c87b263e17691cdba668c2df384f8f1a037d",
+      "pr": "majodali/project-orchestrator#219",
+      "summary": "Rework of T901: the apparent conflict was R20's shallow-clone false merge-base; git fetch --unshallow fixed it, leaving one real conflict in merging.md's path-2 wording (two independent fixes). Resolved by keeping main's wording; the still-missing \"What a pass does\" fix (PR #226 not yet merged) carried through cleanly. Checks, tests, lint, format pass; PR #219 now mergeable, clean, CI green.",
       "notes": null,
       "taken": "service"
     },
