@@ -3124,8 +3124,8 @@
       "id": "P5-N099",
       "kind": "work",
       "title": "A name and a purpose for each plan line",
-      "outcome": "Each plan line, P1 to P6, carries a name and a one-sentence purpose in the state file, shown above its roots in the view and in docs/plan.md.",
-      "stage": "identified",
+      "outcome": "Each plan line carries a name and a one-sentence purpose in the state file, written by a service tool, and docs/plan.md and the view show them above that line's roots.",
+      "stage": "planned",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3133,7 +3133,7 @@
       "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p5-n099-plan-line-names.md",
         "spec": null
       },
       "done": null,
@@ -31304,7 +31304,7 @@
       "id": "T935",
       "node": "P5-N099",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MunUuuszPEFVnwgLvY",
@@ -31313,13 +31313,19 @@
         "out": null
       },
       "opened": "2026-12-06T22:50:59Z",
-      "closed": null,
+      "closed": "2026-12-06T23:04:01Z",
       "base": "35c8dbb9b0761b2e2000138a1662ba2978d74848",
       "ref": null,
-      "pr": null,
-      "summary": "Plan the node: settle how a plan line carries a name and a one-sentence purpose in the state file, where the view and docs/plan.md show them, and who writes the six words; deliver title, outcome, a plan document with criteria, and the owner's asks.",
+      "pr": "majodali/project-orchestrator#235",
+      "summary": "Settles the state file's optional `lines` section, its writer `line_set`, two check warnings, what docs/plan.md and the view show above a line's roots, numeric line order, and a split into a service child and a process-pages child. Eighteen criteria. The six drafted names and purposes are the owner's, asked parked.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The six names and purposes, drafted",
+          "path": "docs/plans/p5-n099-plan-line-names.md"
+        }
+      ]
     },
     {
       "id": "T936",
@@ -40624,6 +40630,23 @@
       "rationale": "Asked by T933 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D590",
+      "node": "P5-N099",
+      "question": "Are the six plan-line names and purposes drafted in the plan document right: P1 The first orchestrator, P2 The service the sessions call, P3 Outcomes, evidence and edges, P4 The checked plan state, P5 What the owner sees and does, P6 Use by another project?",
+      "options": [
+        "approve all six as drafted",
+        "approve with amendments, naming the lines and the words you want",
+        "give your own six names and purposes"
+      ],
+      "default": "approve all six as drafted: they are written with line_set under the execute task, and amending one later is a single call",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T935 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
