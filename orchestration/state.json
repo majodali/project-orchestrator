@@ -39456,9 +39456,9 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-06, 00:20Z. One decision is open, D563, parked until the owner confirms one real failure report in the view. The owner accepted P2-N232 (the deploy roles' policies in source control) and approved the start of P2-N195, the cutover to the held state. P6-N006's hold is lifted and P6-N008's repository corrected (D564), so both can move. Two delegated sessions are working P2-N182 and P2-N183 in majodali/methodology-tools. Five superseded pull requests are closed. D423 closures: 58 of 100.",
-    "at": "2026-12-06T00:12:48Z",
+    "text": "2026-12-06. Waiting on you: (1) D566, on the plan page under Failed post-merge checks: confirm the line names the check Plan and links run #47585969278, then press Rerun run 47585969278. The rerun fails again until P2-N233's bootstrap. Tell the assistant what you saw; it closes D563. (2) D577: press Run now for P2-N247's verify; two fires started no session. (3) Merge majodali/project-orchestrator#228 (a fired session never adds a second repository). Done today: P2-N229, P2-N121, P2-N183; P2-N249 added (D575). D423 closures: 62 of 100.",
+    "at": "2026-12-06T04:08:37Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "5a21e54789354f53f8bd96d0b92daf6c9a7618ae"
+    "sha": "a5b746ca1a9d9bbb81d4bea9f1744c7136a31688"
   }
 }
