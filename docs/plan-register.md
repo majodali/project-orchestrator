@@ -93,7 +93,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N057 [done] A node's work shown as iterations, the latest first
   - P5-N058 [done] The role pages on a decision's summary and a task's showcase
   - P5-N085 [done] A node that needs your approval shown as needing you while it waits
-  - P5-N087 [verifying] An operation's answer shown on the page
+  - P5-N087 [done] An operation's answer shown on the page
   - P5-N088 [verifying] Search in the view that finds decisions and verifications
   - P5-N089 [verifying] GitHub in a new tab and each task linked to its session
   - P5-N090 [verifying] The counts at the top of the view opening a list of their nodes
