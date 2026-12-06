@@ -3005,7 +3005,7 @@
       "kind": "work",
       "title": "The counts at the top of the view opening a list of their nodes",
       "outcome": "Each count at the top of the view, needs you, blocked, running and ready, opens a list of its nodes, and choosing one shows that node in the node panel.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3018,6 +3018,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"The buttons at the top of the page (\"N needs you\", \"N blocked\", \"N running\", \"N ready\") don't do anything when clicked. They should display a dropdown list that enables navigating directly to the node and the node gets displayed in the detail panel.\"\n\nCriteria:\n1. A press of each of the four counts opens a list under it naming every node it counts, by id and title; the list's length equals the count.\n2. Choosing a node closes the list, shows the node in the node panel and brings its row into sight in the tree, unfolding its ancestors.\n3. A node counted because of its verification or a decision on its check node is listed as the node the panel shows.\n4. The list works by keyboard and on a phone's width, and a press outside closes it.\n5. A browser check covers criteria 1 and 2.\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137)."
+    },
+    {
+      "id": "P5-N098",
+      "kind": "check",
+      "title": "Verification of The counts at the top of the view opening a list of their nodes",
+      "outcome": "P5-N090 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N090",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N091",
@@ -30772,7 +30791,7 @@
       "id": "T921",
       "node": "P5-N090",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MteTwLF2uBXmXd9M7V",
@@ -30781,11 +30800,11 @@
         "out": null
       },
       "opened": "2026-12-06T20:42:45Z",
-      "closed": null,
+      "closed": "2026-12-06T21:12:50Z",
       "base": "1333d74e187ea7763c614b8b0e5a8afc54064931",
-      "ref": null,
-      "pr": null,
-      "summary": "Make the four counts at the top of the view (needs you, blocked, running, ready) open a dropdown list of their nodes; choosing one shows that node in the node panel and reveals it in the tree.",
+      "ref": "e6c7dbcc86bb28d370a1514af0a27627824adc35",
+      "pr": "majodali/project-orchestrator-service#176",
+      "summary": "Each status chip (needs you, blocked, running, ready) opens a dropdown naming every node it counts; choosing one closes the list, unfolds its row's ancestors, scrolls it into view and selects it in the panel. New browser check covers criteria 1, 2 and 4.",
       "notes": null,
       "taken": "service"
     },
