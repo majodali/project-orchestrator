@@ -5029,7 +5029,7 @@
       "kind": "work",
       "title": "A check that guards methodology-tools' service-owned files",
       "outcome": "A pull request in methodology-tools that hand-edits a file the service owns fails a check there.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N006",
       "repository": "majodali/methodology-tools",
       "after": [
@@ -5043,7 +5043,7 @@
         "plan": "docs/plans/p2-n006-pilot-adoption.md",
         "spec": "docs/specs/p2-n006-pilot-adoption.md"
       },
-      "done": null,
+      "done": "2026-12-06",
       "note": "Child C4 of P2-N006, from its specification (docs/specs/p2-n006-pilot-adoption.md, \"C4 — A check that guards methodology-tools' service-owned files\"). Its criteria are that section's five, carrying the plan's criterion 11. Entered specified by the break down step, T667, so it offers execute and needs no plan or specify step of its own.\n\nWrites majodali/methodology-tools under D463, adding that repository's first .github/workflows file. The specification's O1 is due before it works, as for C3 (P2-N181) and C2 (P2-N182).\n\nWaits for C1 (P2-N180) because criterion 2 runs the guard from the vendored copies that generator ships, not a second source, and for C3 (P2-N181) because criterion 4's plan-state check reads the pin C3 moves. Both are real dependencies (RU-018); it is independent of C2 (P2-N182) and joins the slice late only because it ships vendored files too.\n\nCriterion 1 fixes the workflow's shape — pull_request, permissions contents: read, checkout at fetch-depth 2, and the difference to the merge commit's first parent — and says why. Criterion 3 shows the check failing on a deliberate edit to orchestration/state.json and passing when restored. Criterion 5 leaves whether the check is a required check to the owner's setting, and the pull request body says so rather than claiming it."
     },
     {
@@ -5051,7 +5051,7 @@
       "kind": "check",
       "title": "Verification of A check that guards methodology-tools' service-owned files",
       "outcome": "P2-N183 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N183",
       "repository": "majodali/methodology-tools",
       "after": [],
@@ -5062,7 +5062,7 @@
         "plan": "docs/plans/p2-n006-pilot-adoption.md",
         "spec": "docs/specs/p2-n006-pilot-adoption.md"
       },
-      "done": null,
+      "done": "2026-12-06",
       "note": null
     },
     {
@@ -30258,7 +30258,7 @@
       "id": "T911",
       "node": "P2-N245",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrXh5VHuuZLcgyH1sB",
@@ -30267,13 +30267,31 @@
         "out": null
       },
       "opened": "2026-12-06T01:59:54Z",
-      "closed": null,
+      "closed": "2026-12-06T02:04:19Z",
       "base": "699e5c5576c6e9b8ab156adac0d820a7416d1585",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N183, a check that guards methodology-tools' service-owned files, against each criterion in its plan document and the work on its pull requests. Report only; change no file and merge nothing.",
+      "summary": "All five of C4's criteria met. methodology-tools' first workflow guards service-owned files on pull_request: contents read, fetch-depth 2, vendored guard over HEAD^1..HEAD, plus plan-state check. CI shows the check failing on the deliberate state.json edit (a53a007) and passing on its revert (7976c7d). Net diff touches no service-owned file.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "Fire payload named P2-N247, but task_next answered no firedFor; took the first candidate P2-N245 as the routine directs. P2-N247 is still offered for verify."
+        },
+        {
+          "kind": "process",
+          "text": "gh api refused majodali/methodology-tools (HTTP 403) until add_repo attached it. Files read from a read-only clone, check runs from the API. No file changed, nothing pushed, nothing merged."
+        },
+        {
+          "kind": "process",
+          "text": "methodology-tools' checks.yml has no push:main trigger, so plan-state check never runs on its main, unlike project-orchestrator's. Criterion 1 asked only pull_request, so this is not unmet."
+        },
+        {
+          "kind": "process",
+          "text": "vendor_cost_hook --check reports 8 files out of sync in methodology-tools (cost hook, session_start, three role pages), exempt pending P2-N182; the three guard files C4 ships are in sync."
+        }
+      ]
     }
   ],
   "decisions": [
