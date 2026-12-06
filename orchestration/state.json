@@ -553,7 +553,7 @@
       "outcome": "A node names its acceptance check as paths plus a command; the service refuses paths inside the node's own fence, an execute close that touches one, and a verify close that carries no output.",
       "stage": "specified",
       "parent": "P6-N001",
-      "repository": "majodali/project-orchestrator-service",
+      "repository": "majodali/project-orchestrator",
       "after": [
         "P6-N005"
       ],
