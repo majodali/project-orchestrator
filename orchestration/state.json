@@ -675,7 +675,7 @@
       "kind": "work",
       "title": "The merge rule on a node",
       "outcome": "Every node carries a merge rule of two values with a project default; under owner approves the verification's pass leaves the node for the owner, whose accept or hand merge finishes it.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator",
       "after": [
@@ -688,7 +688,7 @@
         "plan": "docs/plans/p6-n008-merge-rule-on-a-node.md",
         "spec": "docs/specs/p6-n008-merge-rule-on-a-node.md"
       },
-      "done": null,
+      "done": "2026-12-06",
       "note": "Slot C4 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of gate 3, who merges (\"Agreed\").\n\nGate 3 of the owner's three. Allegro's project default is \"owner approves\"; the rule is on the node, not the task, because the service merges a node's pull requests together. Waits for P2-N057, the view over several projects, which gives Allegro's project a view to accept in: D404 chose to approve P2-N057's start and let this node wait for it. Changes docs/process/task-loop.md and the view as well as the service, so its plan step cuts one child per repository. Independent of P6-N005 and P6-N006 (RU-018). Criteria are written at this node's own plan step. Entered by the break down step, T559."
     },
     {
@@ -812,7 +812,7 @@
       "kind": "check",
       "title": "Verification of The merge rule on a node",
       "outcome": "P6-N008 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N008",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -823,7 +823,7 @@
         "plan": "docs/plans/p6-n008-merge-rule-on-a-node.md",
         "spec": "docs/specs/p6-n008-merge-rule-on-a-node.md"
       },
-      "done": null,
+      "done": "2026-12-06",
       "note": null
     },
     {
@@ -30158,7 +30158,7 @@
       "id": "T908",
       "node": "P6-N042",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqM4qEvcv4QQnr2nv1",
@@ -30167,13 +30167,31 @@
         "out": null
       },
       "opened": "2026-12-06T01:40:57Z",
-      "closed": null,
+      "closed": "2026-12-06T01:48:28Z",
       "base": "73f346005695119a902d337e608ef9c64dc362ff",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N008 \"The merge rule on a node\" against its seven criteria, after the rework for criterion 5's doc fixes and the PR #219 conflict that refused the last close.",
+      "summary": "All seven criteria met. PR #219's conflict is gone: #219, #223 and #226 are mergeable, clean, CI green, and merge in either order; the three pages now carry criterion 8's already-merged exception. 31 mergeRule tests pass at service a9e7b625. D450, parked and open, still holds this node's merge.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "docs/vocabulary.md's merge rule row says owner-approves leaves the node for the owner, without merging.md's already-merged-at-close exception. Criterion 3 fixes that wording, so it is not a failure."
+        },
+        {
+          "kind": "documentation",
+          "text": ".claude/agents/reviewer.md and plugin/agents/reviewer.md say an owner-approves pass holds the check node gated, omitting the already-merged exception test/mergeRule.test.ts criterion 8 asserts."
+        },
+        {
+          "kind": "process",
+          "text": "P6-N042's repository is majodali/project-orchestrator-service, but D564 corrected its parent P6-N008's to majodali/project-orchestrator, where all three of its pull requests live."
+        },
+        {
+          "kind": "process",
+          "text": "merge_rule_check is deployed (service main a9e7b625; the tool is live), so D450's condition is reached: the owner's edit of the triager's stored prompt now alone holds this node's merge."
+        }
+      ]
     },
     {
       "id": "T909",
