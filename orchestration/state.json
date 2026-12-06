@@ -40003,9 +40003,11 @@
         "Leave plugin/agents/ to drift until some later node touches it, and strike the sync_agents clause of criterion 13 as not meant for this child"
       ],
       "default": "Add a new derived fence that also selects plugin/agents/, point this node at it, then a rework task syncs plugin/agents/ in the same pull request",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T917 at close.",
+      "chosen": "Add a new derived fence (from orchestrator-repo) that also selects plugin/agents/, point this node at it, then a rework task syncs plugin/agents/ in the same pull request",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The session recommended the default. The fence is p6-n006-pages-and-copies, and P6-N045 points at it; a rework task syncs plugin/agents/ in the same pull request.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3. D580 - agreed",
       "standing": false,
       "source": null
     },
