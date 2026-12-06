@@ -8966,7 +8966,7 @@
       "kind": "work",
       "title": "The three copies named on the one page",
       "outcome": "docs/process/how-we-work.md says in three sentences what keeps the installed service package, this repository's pin of it and the service address a session holds current.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N218",
       "repository": "majodali/project-orchestrator",
       "after": [
@@ -30369,6 +30369,27 @@
       "ref": null,
       "pr": null,
       "summary": "Verify C1b (P2-N233) can run end to end; found the owner's O11 bootstrap not yet done and the node blocked on it.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T914",
+      "node": "P2-N231",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2Mt8yA6XshTxpYUZH5Z",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T04:10:37Z",
+      "closed": null,
+      "base": "82426982a29ae5cf5c0f99aa164e9351c160260f",
+      "ref": null,
+      "pr": null,
+      "summary": "Add three sentences to docs/process/how-we-work.md saying what keeps the installed package, the pin, and the service address current.",
       "notes": null,
       "taken": "service"
     }
