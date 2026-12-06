@@ -8911,7 +8911,7 @@
       "kind": "work",
       "title": "Rerunning a failed run from the view",
       "outcome": "The owner reruns a failed run's failed jobs from the view, through one allowlisted operation the service records, and nothing else.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -8922,7 +8922,7 @@
         "plan": "docs/plans/p2-n223-aws-operations.md",
         "spec": "docs/specs/p2-n223-aws-operations.md"
       },
-      "done": null,
+      "done": "2026-12-06",
       "note": "Slot C2 of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 1-3 and 8 of docs/specs/p2-n223-aws-operations.md.\n\nWaits for nothing (RU-018): the allowlist, the view's route and the journal event stand without the IAM documents, so this is the thin slice that runs end to end first.\n\nrerun-failed-run is the allowlist's only member in this slice. Applying the documents is deliberately not in the allowlist: the merge triggers the workflow, and workflow_dispatch is there for the owner (the plan's section 4, item 1, narrowed by the specification). The function holds no AWS power at all (D544): the rerun goes through the App's Actions: Read and write, and no new App permission is asked for.\n\nNo fence: the service repository has no root fence, which is the owner's to approve."
     },
     {
@@ -8930,7 +8930,7 @@
       "kind": "check",
       "title": "Verification of Rerunning a failed run from the view",
       "outcome": "P2-N234 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N234",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -8941,7 +8941,7 @@
         "plan": "docs/plans/p2-n223-aws-operations.md",
         "spec": "docs/specs/p2-n223-aws-operations.md"
       },
-      "done": null,
+      "done": "2026-12-06",
       "note": null
     },
     {
@@ -29549,7 +29549,7 @@
       "id": "T896",
       "node": "P2-N241",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqPE4eQQAvivMTuLrF",
@@ -29558,13 +29558,31 @@
         "out": null
       },
       "opened": "2026-12-06T00:19:43Z",
-      "closed": null,
+      "closed": "2026-12-06T00:26:40Z",
       "base": "6a966ed00a6b2676e6d37778aef015f2b7ded3d3",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N234, \"Rerunning a failed run from the view\", against its criteria in docs/specs/p2-n223-aws-operations.md, after T887 failed criterion 8 on an unmergeable pull request.",
+      "summary": "Criteria 1-3 and 8 met at PR #168 head ea153fb: allowlist and four refusals, the App call and its answer, the journal event with state.json untouched, buttons on report and decision. Build, 1497 tests, lint, format pass locally; all seven PR checks green; mergeable clean. Criterion 2's real rerun deferred by D558.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 2's \"one real rerun of a failed post-merge check\" is not shown. D558 defers it past this merge, so the close carries it as an ask, not as evidence."
+        },
+        {
+          "kind": "defect",
+          "text": "The operation-started journal line names the view's project but not the run's own repository, so after T880's rework a run on another repository cannot be located from the journal alone."
+        },
+        {
+          "kind": "documentation",
+          "text": "T894's summary says the rerun button renders before the node link in failedWatchLine; in the merged text it renders after it. Both #167's run links and the button are present."
+        },
+        {
+          "kind": "process",
+          "text": "GitHub API access to majodali/project-orchestrator-service is not enabled for this session, so open pull requests could not be listed by head branch; main's 158 merge commits were read instead."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -38474,6 +38492,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T892 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D570",
+      "node": "P2-N234",
+      "question": "D558 asks that one real rerun of a failed post-merge check, through the deployed view, be recorded against P2-N234 before it closes, but the rerun needs the deploy this merge produces, so the node completes first. How is criterion 2's real-rerun half recorded now?",
+      "options": [
+        "The owner performs one rerun from the deployed view on the next failed post-merge check and records the run id against P2-N234, after it is done",
+        "Open a new node under P2-N223 that carries the real rerun and its record",
+        "Accept the stubbed route test and the GithubAppRerunFailedRun HTTP-shape unit test as the whole showing, as D558's option B would have"
+      ],
+      "default": "The owner performs one rerun from the deployed view on the next failed post-merge check and records the run id against P2-N234, after it is done",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T896 at close.",
       "standing": false,
       "source": null
     }

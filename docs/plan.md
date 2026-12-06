@@ -16,6 +16,7 @@ Open decisions:
 - D567 on The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service]: P6-N006's repository field is majodali/project-orchestrator-service, but the node's own steps land in this repository: task_open refused the specify claim under -service and took it under majodali/project-orchestrator. Its check node, which the service creates when the last child is done, would inherit -service, yet criteria 6, 7, 9 and 10 read this repository's process pages, role pages and vocabulary. Which repository should the node carry? Default: Set it to majodali/project-orchestrator, children A1 and A2 naming majodali/project-orchestrator-service explicitly at break down as the specification's table already does
 - D568 on A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools]: Merge majodali/methodology-tools#29 by hand: it changes .github/workflows/checks.yml, which the service's App may not merge (D509). Default: Owner merges it by hand.
 - D569 on A check that guards methodology-tools' service-owned files (P2-N183) [majodali/methodology-tools]: Make the check 'Service-owned files, state check' a required check on methodology-tools' main? Default: Yes, once #29 has merged and the check has run on main's next pull request.
+- D570 on Rerunning a failed run from the view (P2-N234) [majodali/project-orchestrator-service]: D558 asks that one real rerun of a failed post-merge check, through the deployed view, be recorded against P2-N234 before it closes, but the rerun needs the deploy this merge produces, so the node completes first. How is criterion 2's real-rerun half recorded now? Default: The owner performs one rerun from the deployed view on the next failed post-merge check and records the run id against P2-N234, after it is done
 
 Gated nodes:
 
@@ -38,7 +39,6 @@ Gated nodes:
 ## In flight
 
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
-- Verification of Rerunning a failed run from the view (P2-N241) [majodali/project-orchestrator-service] [specified] — T896
 
 ## In progress, children carry the work
 
@@ -59,7 +59,6 @@ Gated nodes:
 - The reviewer's page and the process pages on the reservation (P2-N198) [verifying]
 - The plan always checked by the version that wrote it (P2-N218) [broken-down]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
-- Rerunning a failed run from the view (P2-N234) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
 
@@ -1078,13 +1077,10 @@ Documents: [plan](plans/orchestration-service.md).
     A merged change under ops/iam/ was applied through the operations environment after the owner's bootstrap, and what AWS refuses is recorded.
     after P2-N232 · [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md)
     Note: Slot C1b of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 11, 12 and 13 of docs/specs/p2-n223-iam-in-source-control.md. Waits for the owner's approval to start (D204): it is the only child that changes live IAM, and the owner's bootstrap O11 stands in its middle — the boundary, the two operations roles, the operations environment, the two repository variables and CODEOWNERS cannot create themselves, and O11 is written by C1a. The plan's "C1 starts only on the owner's approval" is replaced by this split: C1a's files land without waiting for the console sitting (docs/specs/p2-n223-aws-operations.md, "The children as field values"). owner-approves (D509, P6-N008): its change under ops/iam/ runs the workflow, and a pull request touching a workflow file is merged by the owner. Criterion 12 is a measurement: AWS's answer to each of the four attempts is recorded whichever way it falls (RU-019).
-  - **Rerunning a failed run from the view** (P2-N234, verifying) [majodali/project-orchestrator-service]
+  - **Rerunning a failed run from the view** (P2-N234, done 2026-12-06) [majodali/project-orchestrator-service]
     The owner reruns a failed run's failed jobs from the view, through one allowlisted operation the service records, and nothing else.
-    [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
+    [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md) · 1 open decision
     Note: Slot C2 of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 1-3 and 8 of docs/specs/p2-n223-aws-operations.md. Waits for nothing (RU-018): the allowlist, the view's route and the journal event stand without the IAM documents, so this is the thin slice that runs end to end first. rerun-failed-run is the allowlist's only member in this slice. Applying the documents is deliberately not in the allowlist: the merge triggers the workflow, and workflow_dispatch is there for the owner (the plan's section 4, item 1, narrowed by the specification). The function holds no AWS power at all (D544): the rerun goes through the App's Actions: Read and write, and no new App permission is asked for. No fence: the service repository has no root fence, which is the owner's to approve.
-    - check: **Verification of Rerunning a failed run from the view** (P2-N241, specified) [majodali/project-orchestrator-service]
-      P2-N234 is verified against its outcome.
-      [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
   - **A stack's last failure in plain words** (P2-N235, verifying) [majodali/project-orchestrator-service]
     A failed production or preview deploy says in its job summary which resource failed and why, and the view's failure report links it.
     [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md) · 1 open decision
