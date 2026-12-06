@@ -2982,6 +2982,27 @@
       "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks.\"\n\nThis node is the first chunk: the table alone, with no status. Criteria live today as numbered lists in a node's note or its plan or specification document; the plan step decides how they are read and whether their form must change. The status on each criterion is the next node, which waits on this one and on the owner."
     },
     {
+      "id": "P5-N092",
+      "kind": "work",
+      "title": "A status shown on each criterion",
+      "outcome": "Each criterion in a node's table shows a status: for one an automated test implements, the result of its last run; for a node under review, the reviewer's verdict on it.",
+      "stage": "identified",
+      "parent": "P5-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P5-N091"
+      ],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks.\"\n\nThe second chunk, after the table. It waits for the owner's approval to start, because the owner asked that it be prioritised separately. Its plan step cuts it further: the reviewer's verdict per criterion is likely the smaller part, and a test's result per criterion the larger, since it needs a link from a criterion to a test and a place the result is written."
+    },
+    {
       "id": "P3-N001",
       "kind": "work",
       "title": "Project comprehension and continuous implementation",

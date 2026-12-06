@@ -18,6 +18,7 @@ Gated nodes:
 
 - Allegro's plan state in its own repository (P6-N004): start needs the owner's approval
 - Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]: start needs the owner's approval
+- A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service]: start needs the owner's approval
 - Article 8 amendment proposal (P3-N012): Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.
 - This project's nodes in the outcome-and-edge form (P3-N008): owner review of the plan
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
@@ -420,6 +421,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 - **A node's criteria shown as a table** (P5-N091, identified) [majodali/project-orchestrator-service]
   The node panel shows a node's criteria as a table, one row per criterion, read from where the criteria are written today.
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks." This node is the first chunk: the table alone, with no status. Criteria live today as numbered lists in a node's note or its plan or specification document; the plan step decides how they are read and whether their form must change. The status on each criterion is the next node, which waits on this one and on the owner.
+- **A status shown on each criterion** (P5-N092, identified) [majodali/project-orchestrator-service]
+  Each criterion in a node's table shows a status: for one an automated test implements, the result of its last run; for a node under review, the reviewer's verdict on it.
+  after P5-N091
+  Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks." The second chunk, after the table. It waits for the owner's approval to start, because the owner asked that it be prioritised separately. Its plan step cuts it further: the reviewer's verdict per criterion is likely the smaller part, and a test's result per criterion the larger, since it needs a link from a criterion to a test and a place the result is written.
 
 ### Project comprehension and continuous implementation (P3-N001)
 
