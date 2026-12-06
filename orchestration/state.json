@@ -39347,6 +39347,21 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D577",
+      "node": "P2-N247",
+      "question": "Fire: too many bare attempts: P2-N247 verify has been fired twice since its last close with no task opened by the sessions those fires started.",
+      "options": [
+        "acknowledge",
+        "fire it by hand with Run now"
+      ],
+      "default": "acknowledge",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
