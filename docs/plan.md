@@ -20,6 +20,7 @@ Open decisions:
 - D571 on The check run by the deployed service's own version (P2-N229): Criterion 15's companion pull request, majodali/project-orchestrator-service#165 (GET /health answers commit), is open but not merged or deployed. Merge and deploy it so this node's criterion 4/5/6 behaviour runs the real install path in production rather than the fallback. Default: Merge and deploy #165 whenever convenient; this node's own pull request (#221) does not depend on it landing first, since criterion 5's fallback already keeps Checks honest either way.
 - D572 on The check run by the deployed service's own version (P2-N229): Criterion 11 (a recorded run, once a service deploy changes a renderer, showing Checks on main pass with no pin moved by hand) cannot be produced by this task: it waits on a future service deploy outside this session's control. Default: Leave the node to record criterion 11 whenever such a deploy happens (RU-019); no action needed now.
 - D573 on The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service]: Criterion 9 is measured here at the StateStore level (zero GitHub calls for write/read under on). Should it also be reproduced end-to-end through the full HTTP action test/viewActionLatency.test.ts exercises (e.g. decision-close with the fire check, seeded with a held table), recording that number too? Default: No — the StateStore-level tests are the right-sized proof for this node; the fire/triager checks' own git reads are explicitly the next layer out, not this node's job (the node's own note point 4).
+- D574 on Verification of The check run by the deployed service's own version (P2-N246): Criterion 11 of docs/plans/p2-n218-copies-current-spec.md is P2-N229's only unmet criterion: a recorded run showing Checks on main passing after a service merge that changes a renderer, made after child B lands. It cannot exist until #221 itself merges, and rework cannot produce it, so the criteria cannot decide this verification. How should P2-N229's verification treat criterion 11? Default: Pass verification with criterion 11 deferred: merge #221, mark P2-N229 done, and record criterion 11's run against P2-N218 or a new node when a service deploy changes a renderer
 
 Gated nodes:
 
@@ -39,7 +40,7 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The check run by the deployed service's own version (P2-N246) [specified] — T900
+None.
 
 ## In progress, children carry the work
 
@@ -1056,9 +1057,6 @@ Documents: [plan](plans/orchestration-service.md).
     This repository's check runs the service version that wrote the renderings, pin lag is reported rather than fatal, and a session is told at its start when its pin is behind the deployed commit.
     [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md) · 2 open decisions
     Note: Child B of P2-N218, entered by its break down step (T856). Criteria: 4, 5, 6, 11, 13, 14, 15, 16 and 17 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work. The means is B1, the owner's answer (D530, 2026-12-05): /health carries the build commit, the Checks workflow installs that commit and checks with it, falling back to the pin and saying so. The plan document prices B2 and B3 and says why B1 was recommended; neither is to be built. Two pull requests, one node, as P2-N059 did it (T646). Criterion 15 is the companion pull request in majodali/project-orchestrator-service: GET /health answers commit, the value service_identity already answers, unauthenticated and carrying no plan state. It merges and deploys first; until it does, criterion 5's fallback to the pin, named in the log, keeps the Checks honest, so the ordering is not a trap. Criterion 17 holds B1 to the checked workspace: the pin stays where it is, the install of the reported commit lands outside the workspace, and every other step of the job still runs. Criterion 11 waits for a service deploy that changes a renderer, which is not ours to schedule; the node is not held for it and the criterion is met by the recorded run whenever it happens (RU-019). The work changes .github/, which the root fence orchestrator-repo (D429) does not admit. No child of P2-N218 carries a fence and none waits on one: fenceRequired is absent from orchestration/orchestrator.json, and the specification records the question as belonging to whichever node turns fenceRequired on. Independent of children A and C.
-    - check: **Verification of The check run by the deployed service's own version** (P2-N246, specified)
-      P2-N229 is verified against its outcome.
-      [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
   - **A retired address that says where to go** (P2-N230, done 2026-12-05) [majodali/project-orchestrator-service]
     A session that calls a retired service address learns the current one and what to do with it, and a session whose address changed under it is told at its next start.
     [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)

@@ -29736,7 +29736,7 @@
       "id": "T900",
       "node": "P2-N246",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtRhUjfFCZezg4uSPs",
@@ -29745,13 +29745,45 @@
         "out": null
       },
       "opened": "2026-12-06T00:34:42Z",
-      "closed": null,
+      "closed": "2026-12-06T00:42:35Z",
       "base": "a98914567b0804be7014a158d54a73f0ed8e2912",
-      "ref": null,
+      "ref": "8990974e199a84b946ca7e67b72b1faf8b97884a",
       "pr": null,
-      "summary": "Verify P2-N229, the check run by the deployed service's own version, against its criteria and outcome.",
+      "summary": "Verified P2-N229 at #221 head 8990974. Criteria 4, 5, 6, 13, 14, 15, 16 and 17 met, on the real CI run and my own end-to-end install of a non-pin commit outside the workspace. Criterion 11 is unmet and cannot be met before #221 itself merges; how verification treats it is the owner's.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The criteria list that binds this work (criterion 11)",
+          "path": "docs/plans/p2-n218-copies-current-spec.md"
+        },
+        {
+          "title": "The State check and pin-drift change",
+          "path": ".github/workflows/checks.yml"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 11: no recorded run exists showing Checks on main passing after a service merge that changes a renderer; it cannot exist until #221 itself merges."
+        },
+        {
+          "kind": "process",
+          "text": "checks.yml moves the anonymous service clone ahead of State check, so a failed clone now skips the state check entirely, not only the pin-vs-main drift report."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 4's install path has not run in production: live /health still answered no commit at 2026-12-05T20:29:21Z and CI fell back to the pin. #165 is open (D571)."
+        },
+        {
+          "kind": "defect",
+          "text": "decideCli falls back to pinnedCliPath without checking it exists; a missing pinned CLI fails the step with node's own module error rather than a named preflight (RU-013)."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 16's 'comparison not made' line reaches the agent's context only, never the screen. The criterion does not say which, so it is met as written."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -38713,6 +38745,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T899 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D574",
+      "node": "P2-N246",
+      "question": "Criterion 11 of docs/plans/p2-n218-copies-current-spec.md is P2-N229's only unmet criterion: a recorded run showing Checks on main passing after a service merge that changes a renderer, made after child B lands. It cannot exist until #221 itself merges, and rework cannot produce it, so the criteria cannot decide this verification. How should P2-N229's verification treat criterion 11?",
+      "options": [
+        "Pass verification with criterion 11 deferred: merge #221, mark P2-N229 done, and record criterion 11's run against P2-N218 or a new node when a service deploy changes a renderer",
+        "Hold P2-N229 in verifying until such a service deploy happens; verify is re-offered then",
+        "Strike criterion 11 from P2-N229 and carry it on P2-N231 (child D) or a new node"
+      ],
+      "default": "Pass verification with criterion 11 deferred: merge #221, mark P2-N229 done, and record criterion 11's run against P2-N218 or a new node when a service deploy changes a renderer",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T900 at close.",
       "standing": false,
       "source": null
     }
