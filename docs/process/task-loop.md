@@ -141,33 +141,83 @@ document from `plan`, the specification from `specify`. Then:
   check node is held, as above.
 - `stale`: the record only.
 
-### The execute close's three checks
+### The execute close's four checks
 
 `task_close` on an `execute` step at status `closed` applies these, in
 order, before anything commits, stopping at the first that fires:
 
-1. **Scope changed** (the rule above, now counting `fence`): the task
-   closes `needs-judgment` and the node is gated. Not a refusal —
-   something is committed.
+1. **Scope changed** (the rule above, now counting `fence` and
+   `acceptanceCheck`): the task closes `needs-judgment` and the node
+   is gated. Not a refusal — something is committed.
 2. **The base**: refused, naming both, when the pull request's base is
    not the default branch of its own repository. Fires whether or not
-   the node has a fence.
-3. **A file outside the fence**: when the node has a fence, refused,
+   the node has a fence or an acceptance check.
+3. **A file inside the acceptance check**: when the node has one,
+   refused, naming up to ten such files and counting the rest. A
+   rename counts both its paths; a deleted file counts like any
+   other. It fires whether or not the node has a fence, and before
+   the fence check: where a node has both, [the disjointness
+   rule](state-model.md#the-disjointness-rule) puts every
+   acceptance-check path outside the fence, so either refusal would
+   fire, and this is the one a session can act on — the file is never
+   permitted, where a file merely outside the fence may instead park
+   a widening question.
+4. **A file outside the fence**: when the node has a fence, refused,
    naming up to ten such files and counting the rest. A rename counts
    both its paths; a deleted file counts like any other.
 
 Not refused: a close at `blocked` or `needs-judgment` — recorded, and
-the files outside the fence named in the answer, so the next task
-knows; a `plan`, `specify` or `break down` close — its pull request is
-in the coordinating repository and is checked against no fence; a
-node with no fence — takes the close as before, the base check still
-firing.
+the files inside the acceptance check and outside the fence both
+named in the answer, so the next task knows; a `plan`, `specify` or
+`break down` close — its pull request is in the coordinating
+repository and is checked against neither; a node with no fence and
+no acceptance check — takes the close as before, the base check
+still firing.
 
 The service reads the pull request's changed files and its base from
-GitHub (`Pull requests: Read`, `Metadata: Read`; no new permission).
-Either read failing, or more than 3000 changed files (the endpoint's
-cap), refuses the close naming the reason: the check never passes for
-want of an answer (RU-013).
+GitHub (`Pull requests: Read`, `Metadata: Read`; no new permission —
+the third check reuses the same read). Either read failing, or more
+than 3000 changed files (the endpoint's cap), refuses the close
+naming the reason: the check never passes for want of an answer
+(RU-013).
+
+### The verify close's acceptance record
+
+`task_close` on a `verify` step, at status `closed`, on a node with an
+acceptance check, carries `acceptance`: `command`, `exitCode` and
+`output`.
+
+- `command` must be character-identical to the node's
+  `acceptanceCheck.command` or the close is refused, naming both: an
+  oracle a reviewer may quietly substitute is no oracle.
+- A `closed` close on such a node with no `acceptance` is refused,
+  naming the node's command.
+- `output`, what the command printed, is stored bounded: over 8,000
+  characters the first 4,000 and the last 4,000 are kept and the
+  middle replaced by one line counting what was dropped; over 200,000
+  given, the close is refused, naming the cap.
+- `exitCode` is recorded and read by nothing: a non-zero exit refuses
+  no close and changes no stage, the node finishing as its effective
+  merge rule decides ([the merge rule](merging.md)) — the reviewer
+  judges the result against the node's criteria, whichever way it
+  falls (RU-019).
+- A close at `blocked` or `needs-judgment` records `acceptance` when
+  given and notes its absence when not, and is never refused for want
+  of it, so a failed verification is never held up by a command that
+  would not run. A verify close on a node with no acceptance check is
+  unchanged.
+
+The acceptance record lives on the task, so `task_open`, `task_next`
+and `plan_read` answer it within the node's own record, which
+P2-N081's bound answers whole, never reducing it, so a reviewer is
+given what to run.
+
+The service itself runs no acceptance check and holds no checkout:
+the command is the reviewer's to run, in the reviewer's own session,
+under that session's own limits, and the service judges the result
+nowhere (RU-019). The three points where a project's own custom tool
+could run one before, at or after a close are tool points, P6-N007's,
+not this loop's.
 
 ### Stop conditions as code
 
