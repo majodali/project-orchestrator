@@ -31129,6 +31129,27 @@
       "summary": "Add a criteria table to the node panel: parse a node's note by the stated rule and render one row per criterion, with a pointer to the criteria's location when the rule finds none.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T932",
+      "node": "P5-N093",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrSUZYdFLzZhPebk4Q",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T22:48:32Z",
+      "closed": null,
+      "base": "c8f54c6790431a47f318466f3f7585fb8d340f64",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify the whole-tree title review: criteria at the depth the work needs, the fence, and whether the node next offers execute or break down.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

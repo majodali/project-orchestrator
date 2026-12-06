@@ -25,7 +25,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The acceptance check in the process pages (P6-N045) [executing]
-- The review of the entire tree's titles and when it recurs (P5-N093) [planned]
 - A run waiting for the owner's approval shown in the view (P5-N096) [majodali/project-orchestrator-service] [identified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying]
@@ -37,6 +36,7 @@ Gated nodes:
 - Verification of GitHub in a new tab and each task linked to its session (P5-N095) [majodali/project-orchestrator-service] [specified] — T929
 - Verification of The counts at the top of the view opening a list of their nodes (P5-N098) [majodali/project-orchestrator-service] [specified] — T930
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [executing] — T931
+- The review of the entire tree's titles and when it recurs (P5-N093) [planned] — T932
 
 ## In progress, children carry the work
 
