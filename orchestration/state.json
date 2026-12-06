@@ -40142,6 +40142,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D584",
+      "node": "P6-N044",
+      "question": "Post-merge check failed: repository majodali/project-orchestrator-service, commit a8bf8808232493a4af52383bbde5b882c7cc6986, pull request majodali/project-orchestrator-service#173 merged, node P6-N044 completed. Failing: Deploy to the preview stack (https://github.com/majodali/project-orchestrator-service/actions/runs/47669142127/job/146143927209). That commit is still the default branch's head.",
+      "options": [
+        "rerun the failed run",
+        "add a node for the fix",
+        "accept that the commit is not live"
+      ],
+      "default": "rerun the failed run",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
