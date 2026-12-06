@@ -97,6 +97,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N088 [executing] Search in the view that finds decisions and verifications
   - P5-N089 [specified] GitHub in a new tab and each task linked to its session
   - P5-N090 [specified] The counts at the top of the view opening a list of their nodes
+  - P5-N091 [identified] A node's criteria shown as a table
 - P3-N001 [broken-down] Project comprehension and continuous implementation — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
   - P3-N003 [broken-down] Common risk catalogue — plan: plans/p3-n003-common-risk-catalogue.md · spec: specs/p3-n003-common-risk-catalogue.md
     - P3-N010 [done] First risk class end to end — plan: archive/plans/p3-n010-one-class-end-to-end.md · spec: specs/p3-n003-common-risk-catalogue.md
