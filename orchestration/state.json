@@ -31410,7 +31410,7 @@
       "id": "T938",
       "node": "P5-N093",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsoXcKSSHk3JkzjWJ4",
@@ -31419,13 +31419,23 @@
         "out": null
       },
       "opened": "2026-12-06T23:01:49Z",
-      "closed": null,
+      "closed": "2026-12-06T23:22:37Z",
       "base": "642439541436df8a11ec234ce9aa44eb0fbd8cb2",
       "ref": null,
-      "pr": null,
-      "summary": "Read the whole tree's titles against the plan's six tests, build the rename table, and propose it to the owner as one decision.",
+      "pr": "majodali/project-orchestrator#238",
+      "summary": "Read all 286 work-node titles in tree order against the plan's six tests, done included. Proposed 22 renames (5 cross-parent near-duplicates, 9 label-bearing titles, 6 others), with per-line counts and the other 264 standing titles named with reasons, in docs/title-rounds/2026-12-06.md. Planner's page gained the whole-tree-review section.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The title round's record",
+          "path": "docs/title-rounds/2026-12-06.md"
+        },
+        {
+          "title": "The title rounds index",
+          "path": "docs/title-rounds.md"
+        }
+      ]
     },
     {
       "id": "T939",
@@ -40833,6 +40843,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T940 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D594",
+      "node": "P5-N093",
+      "question": "Apply the 22-rename table in docs/title-rounds/2026-12-06.md as this title round's proposal: 6 clear up a version/decision-number/internal label (P1-N001, P1-N003, P1-N004, P1-N005, P1-N008, P2-N008, P2-N021, P4-N001, P4-N014 — the \"Plain words\" test), 5 fix titles that read as a full sentence or an imperative verb list rather than a noun phrase (P1-N014, P4-N002, P4-N005, P4-N008, P4-N016, P4-N017 — \"One voice\"), 4 separate the five cross-parent near-duplicate titles the plan's first read found (P2-N128, P2-N175, P2-N198, P4-N012 — \"Distinct\"), 1 brings a parent's title in line with its own children's established wording (P6-N010 — \"Thread\"), and 1 clears the one standing invariant-4 checker warning (P2-N252), plus P6-N001 for direction (\"Self-standing\"). Apply all, apply some (naming which), or apply none?",
+      "options": [
+        "Apply the table as shown",
+        "Apply some, naming which",
+        "Apply none"
+      ],
+      "default": "Apply the table as shown",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T938 at close.",
       "standing": false,
       "source": null
     }

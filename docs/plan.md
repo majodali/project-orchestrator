@@ -19,6 +19,7 @@ Open decisions:
 - D591 on The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service]: Ratify the term "deployment wait": the period in which GitHub holds a workflow run at a job whose environment requires a reviewer, from the service first reading it to the first read that no longer finds it held. Default: ratify as written
 - D592 on The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service]: Should a deployment wait also mark its node's row in the tree and count in the view's needs-you chip, on a node that is already done when the run is held? Default: no: the plan-page section, the owner's queue and the node's panel only, leaving D438's six statuses closed
 - D593 on The counts at the top of the view opening a list of their nodes (P5-N090) [majodali/project-orchestrator-service]: No automated check opens a chip list at a phone-width viewport (criterion 4's phone case, as opposed to its outside-press case); criterion 5 only requires a browser check for criteria 1 and 2, so none is required here. Add a check that does, for future regressions? Default: leave as is: criterion 5 doesn't ask for it, and the fix directly addresses T930's reported pixel ranges.
+- D594 on The review of the entire tree's titles and when it recurs (P5-N093): Apply the 22-rename table in docs/title-rounds/2026-12-06.md as this title round's proposal: 6 clear up a version/decision-number/internal label (P1-N001, P1-N003, P1-N004, P1-N005, P1-N008, P2-N008, P2-N021, P4-N001, P4-N014 — the "Plain words" test), 5 fix titles that read as a full sentence or an imperative verb list rather than a noun phrase (P1-N014, P4-N002, P4-N005, P4-N008, P4-N016, P4-N017 — "One voice"), 4 separate the five cross-parent near-duplicate titles the plan's first read found (P2-N128, P2-N175, P2-N198, P4-N012 — "Distinct"), 1 brings a parent's title in line with its own children's established wording (P6-N010 — "Thread"), and 1 clears the one standing invariant-4 checker warning (P2-N252), plus P6-N001 for direction ("Self-standing"). Apply all, apply some (naming which), or apply none? Default: Apply the table as shown
 
 Gated nodes:
 
@@ -31,6 +32,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The acceptance check in the process pages (P6-N045) [executing]
+- The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [planned]
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [specified]
 - Continual improvement built into the orchestrator (P5-N101) [identified]
@@ -40,7 +42,6 @@ Gated nodes:
 
 ## In flight
 
-- The review of the entire tree's titles and when it recurs (P5-N093) [executing] — T938
 - A node's verification and each step's firing shown in the view (P5-N100) [majodali/project-orchestrator-service] [executing] — T937
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing] — T941
 
@@ -438,7 +439,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks." The second chunk, after the table. It waits for the owner's approval to start, because the owner asked that it be prioritised separately. Its plan step cuts it further: the reviewer's verdict per criterion is likely the smaller part, and a test's result per criterion the larger, since it needs a link from a criterion to a test and a place the result is written.
 - **The review of the entire tree's titles and when it recurs** (P5-N093, executing)
   The titles, read down the whole tree, give the owner a picture they can navigate by; the renames that achieve it are the owner's to approve, and the process says when the tree is read again.
-  [plan](plans/p5-n093-whole-tree-titles.md), [spec](specs/p5-n093-whole-tree-titles.md) · 1 open decision
+  [plan](plans/p5-n093-whole-tree-titles.md), [spec](specs/p5-n093-whole-tree-titles.md) · 2 open decisions
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node names are still not descriptive or distinct enough to make the project comprehensible or allow intuitive navigation. I don't think this can be fixed at an individual node level, we need to occasionally review the entire tree and get a sense that the node titles form a cohesive comprehensible picture." P5-N049, Node titles that read as the plan, set the rule for one title. This node reviews all of them together. Its plan step decides how the review is done (who reads the tree, what they judge it against, how renames are proposed to the owner and applied), does it once, and says what makes it recur. Renames are the owner's to approve.
 - **The view's account of a workflow run held for the owner's approval** (P5-N096, planned) [majodali/project-orchestrator-service]
   A workflow run held by an environment's required reviewer is named on the plan page, in the owner's queue and on its commit's node, each with a link to the run's page on GitHub, where the owner approves it.
