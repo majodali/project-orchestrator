@@ -31,19 +31,18 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The acceptance check on a node (P6-N006) [majodali/project-orchestrator-service] [specified]
+- The merge rule on a node (P6-N008) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
-- Verification of The merge rule on a node (P6-N042) [majodali/project-orchestrator-service] [specified] — T895
 - The check run by the deployed service's own version (P2-N229) [executing] — T861
 - Verification of Rerunning a failed run from the view (P2-N241) [majodali/project-orchestrator-service] [specified] — T896
 
 ## In progress, children carry the work
 
 - Adoption by Allegro (P6-N001) [broken-down]
-- The merge rule on a node (P6-N008) [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
@@ -80,6 +79,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of The merge rule on a node (P6-N042) [majodali/project-orchestrator-service] [specified] — T895: Criterion 5 not met: docs/process/merging.md's "What a pass does under owner-approves" still states the deferral unconditionally on main, contradicting the criterion-8 tests; its only fix, PR #219, conflicts with main in that file (commit 60e243fc, D550) and cannot merge. PR #223 is correct. Criteria 1, 2, 3, 4, 6, 7 met.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -190,7 +190,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   - **A verify close that finds its pull requests already merged** (P6-N040, done 2026-12-05) [majodali/project-orchestrator-service]
     A verify close whose pull requests are all merged already does the done move in that commit, as criterion 8 of the merge rule's specification says, so an owner-approves node is not held gated for a merge that has happened.
     Note: Added at the owner's instruction, 2026-12-05 (D524, raised by the implementer of P6-N028 at T807 and answered as its default). This node's plan needs no file (D137, standing): docs/specs/p6-n008-merge-rule-on-a-node.md, criterion 8, is its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204). Why. P6-N027 is done and its task summaries say all fourteen criteria of the specification were met. T807's session read the compiled model: closeOut's verify case and mergesAtClose consult only deferredCauses (the merge rule, parked decisions), never GitHub's merged state, so an owner-approves node always holds gated at that close even when every pull request is merged. Criterion 8 was claimed and not built. Criteria. 1. Criterion 8 of the specification is built as written: at a verify close closed, when every pull request the node's tasks carry is already merged, the done move happens in that commit and no hold is written. 2. The merged state is read from where the service already reads it at close, with no new grant; the pull request says how many GitHub requests the read adds. 3. One pull request unmerged among several keeps today's behaviour. Tests cover all merged, one unmerged, and a node with no pull request. 4. docs/process/merging.md in majodali/project-orchestrator describes the narrower behaviour today; the pull request names the sentence that must change there, and that change is an ask at close, not made from this repository. 5. P6-N027's record is not rewritten: this node's own record says what was claimed and what was built. 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.
-  - check: **Verification of The merge rule on a node** (P6-N042, specified) [majodali/project-orchestrator-service]
+  - check: **Verification of The merge rule on a node** (P6-N042, specified, blocked: T895: Criterion 5 not met: docs/process/merging.md's "What a pass does under owner-approves" still states the deferral unconditionally on main, contradicting the criterion-8 tests; its only fix, PR #219, conflicts with main in that file (commit 60e243fc, D550) and cannot merge. PR #223 is correct. Criteria 1, 2, 3, 4, 6, 7 met.) [majodali/project-orchestrator-service]
     P6-N008 is verified against its outcome.
     [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md)
 - **The review rules** (P6-N009, identified) [majodali/project-orchestrator-service]

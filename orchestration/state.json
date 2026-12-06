@@ -734,7 +734,10 @@
       "parent": "P6-N008",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T895: Criterion 5 not met: docs/process/merging.md's \"What a pass does under owner-approves\" still states the deferral unconditionally on main, contradicting the criterion-8 tests; its only fix, PR #219, conflicts with main in that file (commit 60e243fc, D550) and cannot merge. PR #223 is correct. Criteria 1, 2, 3, 4, 6, 7 met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -29495,7 +29498,7 @@
       "id": "T895",
       "node": "P6-N042",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mu8a7ZgrxgvtvuKSA3",
@@ -29504,13 +29507,43 @@
         "out": null
       },
       "opened": "2026-12-06T00:17:53Z",
-      "closed": null,
+      "closed": "2026-12-06T00:24:54Z",
       "base": "d5b6b99c7cd84cbf8ee07ae3bb3c79aa61420c77",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N008, The merge rule on a node, against its seven criteria, with attention to criterion 5 (the process pages), which the two previous verifications found unmet.",
+      "summary": "Criterion 5 not met: docs/process/merging.md's \"What a pass does under owner-approves\" still states the deferral unconditionally on main, contradicting the criterion-8 tests; its only fix, PR #219, conflicts with main in that file (commit 60e243fc, D550) and cannot merge. PR #223 is correct. Criteria 1, 2, 3, 4, 6, 7 met.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5: merging.md on main, 'What a pass does under owner-approves', states the deferral unconditionally; the criterion-8 tests do the done move at that close when every PR is already merged."
+        },
+        {
+          "kind": "process",
+          "text": "PR #219 (T860) cannot merge: content conflict in docs/process/merging.md with main's 60e243fc, the attached assistant's direct D550 edit made 2026-12-05 21:54, after T860's branch was cut."
+        },
+        {
+          "kind": "process",
+          "text": "D550 routed a one-sentence fix straight to main while T860's rework of the same bullet was open on PR #219. Two paths edited one sentence; D529 may call for a node, as it stopped a task."
+        },
+        {
+          "kind": "test-gap",
+          "text": "test/mergeRule.test.ts:753 asserts the hand-merge journal line's path but not its rule, unlike accept and instruction; MergeRuleFinishedLine's type makes rule mandatory, so the line does name it."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/vocabulary.md:250's merge rule row omits the already-merged-at-close exception. Criterion 3's wording does not require it and criterion 5 does not cover the vocabulary, so neither fails."
+        },
+        {
+          "kind": "process",
+          "text": "P6-N042's repository field still reads majodali/project-orchestrator-service though D564 corrected P6-N008's to majodali/project-orchestrator; this run's fire payload named the service repo."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 7 is met on the record only: the triager's stored prompt is a scheduled trigger outside the repository, unreadable here. D450, which held it, is closed."
+        }
+      ]
     },
     {
       "id": "T896",
