@@ -14,6 +14,7 @@ Open decisions:
 - D566 on The deploy roles' policies in source control (P2-N232) [majodali/project-orchestrator-service]: Post-merge check failed: repository majodali/project-orchestrator-service, commit 32898736d90bb3c427f7324d604d3b51f34344e9, pull request majodali/project-orchestrator-service#169 merged, node P2-N232 completed. Failing: Plan (https://github.com/majodali/project-orchestrator-service/actions/runs/47585969278/job/145880937426). That commit is still the default branch's head. Default: rerun the failed run
 - D577 on Verification of The answer from the held state, and the cutover (P2-N247) [majodali/project-orchestrator-service]: Fire: too many bare attempts: P2-N247 verify has been fired twice since its last close with no task opened by the sessions those fires started. Default: acknowledge
 - D578 on The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service]: Has O11 (docs/runbook.md § "Operations on AWS from source control: owner action O11") been completed in the AWS console and in GitHub — the boundary policy, the two operations roles, the `operations` environment with the owner as required reviewer, and the two repository variables AWS_OPS_ROLE_ARN / AWS_OPS_READ_ROLE_ARN? Run https://github.com/majodali/project-orchestrator-service/actions/runs/47585969278 (triggered by C1a's merge) failed assuming AWS_OPS_READ_ROLE_ARN, which is what an unset variable or missing role looks like. Default: Owner completes O11 in one sitting per docs/runbook.md; P2-N233 then offers execute again and runs the first real apply and the four containment attempts.
+- D579 on The preview reservation shown end to end, recorded (P2-N249) [majodali/project-orchestrator-service]: P2-N249's record needs a reviewer-role verify claim on a second check node while this session's own holds a verify claim on another: Claude Code's auto-mode permission classifier refused that call outright ("Destructive or Unwanted Actions"), before it reached the service, so nothing was attempted against the orchestration service itself. How should this record now be produced? Default: A: run this node again from a session, or in a permission mode, that will not block an implementer's claim on a second node's verify step for this one purpose, then retry the same sequence
 
 Gated nodes:
 
@@ -29,10 +30,11 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
+- The preview reservation shown end to end, recorded (P2-N249) [majodali/project-orchestrator-service] [executing]
 
 ## In flight
 
-- The preview reservation shown end to end, recorded (P2-N249) [majodali/project-orchestrator-service] [executing] — T915
+None.
 
 ## In progress, children carry the work
 
@@ -1101,6 +1103,7 @@ Documents: [plan](plans/orchestration-service.md).
     Note: Slot C5 of P2-N223's breakdown (T857, 2026-12-05). The only child entering identified: its criteria are not written, because the GitHub App permission its comparison needs must be settled first (docs/specs/p2-n223-aws-operations.md, "What this document does not settle"). Its plan step settles that and asks the owner if a new App permission is wanted; the outcome above is the specification's sentence, to be confirmed or reframed there. docs/specs/p2-n223-aws-operations.md carries its scope, not its criteria. Never a secret value, only a secret's name (S-001); the node's first item is the two repository variables AWS_OPS_ROLE_ARN and AWS_OPS_READ_ROLE_ARN, which the owner sets at O11. Waits for C1b (P2-N233): the variables it declares are the ones O11 creates.
 - **The preview reservation shown end to end, recorded** (P2-N249, executing) [majodali/project-orchestrator-service]
   One record, made against a live preview deployment, shows a task reserving the preview, a second verify claim naming it as holder, the first releasing and the second reserving.
+  1 open decision
   Note: Added at the owner's instruction, 2026-12-06 (D575, raised by the reviewer of P2-N121 in T903 and answered A). It carries criterion 8 of docs/specs/p2-n121-preview-reservation.md, which D561 placed at P2-N198's verification and T898 never made. Criteria: 1. End to end against a preview deployment of a pull request in majodali/project-orchestrator-service: one task reserves and the run deploys its commit; a second verify claim names the first as holder and dispatches nothing; the first releases and the second reserves. 2. The record quotes each answer and names the run, and is recorded whichever way it falls (RU-019). 3. If it shows a defect, the defect is named in the close and nothing is fixed here. It changes no behaviour. A plan that fits this note needs no file (D137).
 
 ## Decisions taken

@@ -30413,7 +30413,7 @@
       "id": "T915",
       "node": "P2-N249",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mqyf1cvUTDs1xSMW3M",
@@ -30422,11 +30422,11 @@
         "out": null
       },
       "opened": "2026-12-06T04:11:49Z",
-      "closed": null,
+      "closed": "2026-12-06T04:22:05Z",
       "base": "8f85a89f054e43d73ed90264aa689d5d3efb7816",
       "ref": null,
       "pr": null,
-      "summary": "Run the preview reservation end to end against a live preview deployment: one task reserves, a second verify claim names the first as holder, the first releases and the second reserves. Record the result (RU-019).",
+      "summary": "Only one check node (P2-N247) was actionable in majodali/project-orchestrator-service when a second (P6-N047) also became actionable, I attempted to claim its verify step to exercise the stack's contention; the claim was refused by this session's own permission classifier as a destructive/unwanted action, before reaching the service. No preview_reserve call was made; no part of the record exists.",
       "notes": null,
       "taken": "service"
     }
@@ -39489,6 +39489,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T913 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D579",
+      "node": "P2-N249",
+      "question": "P2-N249's record needs a reviewer-role verify claim on a second check node while this session's own holds a verify claim on another: Claude Code's auto-mode permission classifier refused that call outright (\"Destructive or Unwanted Actions\"), before it reached the service, so nothing was attempted against the orchestration service itself. How should this record now be produced?",
+      "options": [
+        "A: run this node again from a session (or permission mode) that will not block an implementer's claim on a second node's verify step for this one purpose, then retry the same sequence",
+        "B: wait for a reviewer already holding the preview stack for a real verification to record the contention as a byproduct of their own review, the next time a second check node needs the same stack while the first holds it",
+        "C: revisit D575: accept the mechanism as proven by its tests and its live deployment (its own option C), striking criterion 8's live end-to-end record rather than continuing to chase a session that can make it"
+      ],
+      "default": "A: run this node again from a session, or in a permission mode, that will not block an implementer's claim on a second node's verify step for this one purpose, then retry the same sequence",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T915 at close.",
       "standing": false,
       "source": null
     }
