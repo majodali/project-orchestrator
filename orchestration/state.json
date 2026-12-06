@@ -39892,9 +39892,11 @@
         "fire it by hand with Run now"
       ],
       "default": "acknowledge",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "chosen": "fire it by hand with Run now",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The owner pressed Run now on the reviewer's scheduled task in the Claude app. Run now is that app's button, not the view's. P2-N247's verify step is offered and may be fired again.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. Done",
       "standing": false,
       "source": null
     },
