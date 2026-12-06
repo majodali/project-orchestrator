@@ -31,6 +31,20 @@ name: Checks
 # drift is reported but does not fail the job, for either consumer.
 # Not a required check yet (criterion 4): that is the owner's action,
 # asked at this node's close.
+#
+# "State check" (node P2-N229, B1) does not run `npm run check`
+# (the pin) directly: plugin/scripts/ci_state_check.ts reads the
+# deployed service's own commit from `/health` (unauthenticated, no
+# MCP framing — the service repository's companion criterion 15) and
+# runs that commit's own `plan-state check`, installed outside this
+# checked-out tree so package.json and package-lock.json are never
+# touched (criterion 17); it never fails because that commit differs
+# from the pin, and falls back to the pin, naming why, when `/health`
+# cannot be reached or that commit will not install (criterion 5,
+# RU-013). It also reports, without failing, when the pin is not the
+# head of the service repository's own `main` (criterion 6), read
+# from the clone this job already makes below for the cost-hook drift
+# check — moved ahead of "State check" so both uses share it.
 
 "on":
   pull_request:
@@ -84,13 +98,13 @@ jobs:
         run: npm test
       - name: Type check
         run: npm run typecheck
-      - name: State check
-        run: npm run check
-      - name: Lint and format
-        run: npm run lint && npm run format
       - name: Checkout the service repository's main (read-only, anonymous)
         run: |
           git clone --depth 1 https://github.com/majodali/project-orchestrator-service /tmp/project-orchestrator-service
+      - name: State check
+        run: node plugin/scripts/ci_state_check.ts --service-main-clone /tmp/project-orchestrator-service
+      - name: Lint and format
+        run: npm run lint && npm run format
       - name: Cost hook drift (project-orchestrator-service)
         run: node plugin/scripts/vendor_cost_hook.ts --check majodali/project-orchestrator-service /tmp/project-orchestrator-service
       - name: Checkout methodology-tools' main (read-only, anonymous)

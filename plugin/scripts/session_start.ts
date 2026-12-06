@@ -35,6 +35,12 @@ import { execFileSync } from "node:child_process";
 import path from "node:path";
 
 import { installForCloud } from "./lib/cloud-install.ts";
+import { pinDriftLines } from "./lib/pin-drift.ts";
+
+/** Bounded well under the hook's own 300s timeout (.claude/
+ * settings.json): one short request, on the same budget as the
+ * cloud install (node P2-N229, criterion 16). */
+const PIN_DRIFT_TIMEOUT_MS = 3_000;
 
 function git(dir: string, ...args: string[]): string {
   return execFileSync("git", ["-C", dir, ...args], {
@@ -191,6 +197,8 @@ async function main(): Promise<void> {
       `- the installed service package (${install.installed ?? "unreadable"}) is not the pin (${install.pinned ?? "unreadable"}); not a cloud session, so it was not reinstalled. Tell the person.`,
     );
   }
+  const drift = await pinDriftLines(mainCheckout, PIN_DRIFT_TIMEOUT_MS);
+  if (drift) checkout.push(drift.context);
   const trouble = checkout.filter((l) => l.includes("Tell the person"));
 
   // The plan's brief, read from origin/main with the service's own
@@ -242,12 +250,14 @@ async function main(): Promise<void> {
     },
   };
   // The screen message only where the person is arriving, and always
-  // when something could not be brought up to date.
-  if (fresh || trouble.length > 0) {
+  // when something could not be brought up to date or the pin has
+  // drifted from the deployed service (criterion 16).
+  if (fresh || trouble.length > 0 || drift?.screen) {
     output.systemMessage = [
       ...trouble.map((l) =>
         l.replace(/^- /, "").replace(/ Tell the person.*$/, ""),
       ),
+      ...(drift?.screen ? [drift.screen] : []),
       ...(fresh ? [screen] : []),
     ].join("\n");
   }
