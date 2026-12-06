@@ -3088,3 +3088,4 @@
 {"event":"checks-resumed","ts":"2026-12-06T20:28:52Z","sha":"187a846507d4c6a502b4b5f8b73143a00e417d98","parentSha":"0db6bb1f02c76d4bda711a5dc917dd799777c743","checks":["triager"]}
 {"ts":"2026-12-06T20:38:39Z","event":"state-written","task":null,"node":"P5-N087","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"e4144398c792df6c4b026db404786a5aafac91ba","note":"node_add P5-N087 under P5-N001: An operation's answer shown on the page [no task; the owner's instruction: \"6. Go ahead with a node to address it\"]"}
 {"ts":"2026-12-06T20:38:51Z","event":"fired","node":"P5-N087","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","session":"session_015Vm2MsL28qrJ5hhRcUc6c7"}
+{"event":"checks-deferred","ts":"2026-12-06T20:38:57Z","sha":"482b3c26b9d35696f7b8a14cef74c017ebc48cf6","parentSha":"e4144398c792df6c4b026db404786a5aafac91ba","session":"session_015Vm2MuBeQZve9M2xraAqcj","checks":["fire","watch","run-done","triager"]}
