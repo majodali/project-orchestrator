@@ -33717,7 +33717,7 @@
       "id": "T993",
       "node": "P2-N247",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrQz1eQYSZRh8sGx44",
@@ -33726,13 +33726,49 @@
         "out": null
       },
       "opened": "2026-12-07T03:26:26Z",
-      "closed": null,
+      "closed": "2026-12-07T03:32:52Z",
       "base": "fcce17b735dedf94fc1bdbf489b2a1e6922e28bb",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N195 against its criteria: the answer from the held state and the cutover, now that D622 is answered. Check criterion 5's mirror record, criteria 9 and 17, the note's rework points, and pull request 181's checks and branch.",
+      "ref": "c8bdcaad0038d1986c669fa0f386f248c13d1c0f",
+      "pr": "majodali/project-orchestrator-service#181",
+      "summary": "Criteria 9, 17 and note point 3 met; build, 1573 tests, lint and format pass at c8bdcaa, all seven checks green, scope and branch clean. Criterion 5's fixture proof is still unrecorded and #181 is unmerged: D622's course is agreed but uncarried, so no fired session can finish this.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The owner's own steps for criterion 5's fixture proof",
+          "path": "docs/runbook.md"
+        },
+        {
+          "title": "The PREVIEW_HELD_STATE wire the deploy reads",
+          "path": ".github/workflows/preview.yml"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5 (D483, D523): no record of the mirror's commit path on fixture majodali/orchestrator-preview - no commit, no version, on P2-N195, in docs/runbook.md, #171 or #181. #181 is open, unmerged."
+        },
+        {
+          "kind": "documentation",
+          "text": "The spec and P2-N195's note point 1 cite today's 16 round trips; test/viewActionLatency.test.ts records 17 for a node action that fires a task at c8bdcaa. T927, T976 and T989 raised this; unchanged."
+        },
+        {
+          "kind": "process",
+          "text": "#171 is still open beside #181. D589 has the attached assistant close it as superseded; 97984f9 is an ancestor of #181's branch, so the node's merge would carry both. P2-N255 covers it."
+        },
+        {
+          "kind": "process",
+          "text": "R21, fourth occurrence after T856, T974, T989 (D619): task_open answered Internal Server Error yet committed T993; only plan_read showed the claim had landed."
+        },
+        {
+          "kind": "process",
+          "text": "Fourth verification of P2-N195 (T927, T976, T989, T993); three ended on criterion 5, which no fired session can satisfy. Closing D622 re-offered verify before its own steps were carried."
+        },
+        {
+          "kind": "process",
+          "text": "gh api refused majodali/project-orchestrator-service (scope is the coordinating repo). Read the diff from a read-only clone and the checks from the claim's App-read pull-request data (P2-N087)."
+        }
+      ]
     },
     {
       "id": "T994",
@@ -43651,6 +43687,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D627",
+      "node": "P2-N247",
+      "question": "Criterion 5 (P2-N195 note point 5; D483, D523) is still unrecorded: majodali/project-orchestrator-service#181 is open and unmerged, and no mirror commit or version from majodali/orchestrator-preview appears on P2-N195, in docs/runbook.md, or in #171 or #181. D622 agreed the course but it has not been carried. Answer this only once the record exists, or pick an alternative: answering before the record exists re-offers verify with criterion 5 still unmet, which is what this round found after D622 was closed.",
+      "options": [
+        "Carried: #181 merged by hand (D509), PREVIEW_HELD_STATE set to mirror, preview.yml dispatched, and the attached assistant has recorded the mirror's commit and version on P2-N195 - offer verify again",
+        "Accept P2-N195 without criterion 5's fixture proof, recording that the mirror's commit path rests on test evidence alone (majodali/project-orchestrator-service#143), and strike the criterion",
+        "Move criterion 5's fixture proof to its own child of P2-N137 scoped to majodali/orchestrator-preview, and let P2-N195 finish on its other criteria"
+      ],
+      "default": "Carried: #181 merged by hand (D509), PREVIEW_HELD_STATE set to mirror, preview.yml dispatched, and the attached assistant has recorded the mirror's commit and version on P2-N195 - offer verify again. If nobody answers, P2-N195 waits: verify is offered again only once that record is on the node, and no further fired session can advance it.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T993 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
