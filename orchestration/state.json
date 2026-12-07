@@ -5345,7 +5345,7 @@
     {
       "id": "P4-N012",
       "kind": "work",
-      "title": "Task required for session writes",
+      "title": "Every write requiring an open task",
       "outcome": "The service refuses a session's write to a node or a decision unless it names an open task or carries the owner's dictated words, and pull requests cannot change the files the service owns.",
       "stage": "done",
       "parent": "P4-N001",

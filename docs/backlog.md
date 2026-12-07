@@ -136,7 +136,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Document paths changed through the service** (P4-N031) — When: 2026-11-17. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Linked plans and specs archived** (P4-N032) — When: 2026-11-17. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Task cost capture** (P4-N010) — When: 2026-11-11. Status: done. Pointer: [plan](plans/rebuild.md).
-- [x] **Task required for session writes** (P4-N012) — When: 2026-11-12. Status: done. Pointer: [plan](plans/rebuild.md).
+- [x] **Every write requiring an open task** (P4-N012) — When: 2026-11-12. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Session start: current checkout and tasks on offer** (P4-N014) — When: 2026-11-12. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Service package installs on Windows** (P4-N016) — When: 2026-11-12. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Session hooks run on Windows** (P4-N017) — When: 2026-11-12. Status: done. Pointer: [plan](plans/rebuild.md).
