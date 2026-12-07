@@ -3309,3 +3309,4 @@
 {"ts":"2026-12-07T01:00:09Z","event":"fired","node":"P2-N195","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
 {"ts":"2026-12-07T01:00:33Z","event":"state-written","task":null,"node":"P2-N252","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"a60e102d2302bb2e897b883ca3f5c7e1193719e7","note":"decision_close D596: Accept that criterion 4's condition was not met; no spacing/queuing needed [no task; the owner's instruction: \"2. Agreed on all points, let's try it.\"]"}
 {"ts":"2026-12-07T01:00:44Z","event":"fired","node":"P2-N253","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
+{"ts":"2026-12-07T01:00:44Z","event":"fired-session","node":"P2-N253","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","sessionId":"cse_015Vm2MqGsaQmSRZ3ZRGdwyp","sessionUrl":"https://claude.ai/code/cse_015Vm2MqGsaQmSRZ3ZRGdwyp"}
