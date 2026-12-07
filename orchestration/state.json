@@ -34961,6 +34961,27 @@
       "summary": "Specify the tool points: fold in D610, D611 and D612, fix the field's shape and the dispatch and run lookup against the service's source, fix the cut of the children with their field values and criteria, and name the fence and the next step.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1022",
+      "node": "P2-N195",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsA85f98cn8L8DULD1",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T08:55:32Z",
+      "closed": null,
+      "base": "410f3db2ad513d4bcf3350acd600e32d4e019711",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: fix verify-close review-round report file being dropped under HELD_STATE=on (attemptHeldFirst ignores WriteEvent.reportFile).",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
