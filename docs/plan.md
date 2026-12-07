@@ -28,6 +28,8 @@ Open decisions:
 Gated nodes:
 
 - Allegro's plan state in its own repository (P6-N004): start needs the owner's approval
+- The withholding verify claim (P6-N050) [majodali/project-orchestrator-service]: held for: parked decision(s) D626 open on P6-N050
+- Verification of The withholding verify claim (P6-N054) [majodali/project-orchestrator-service]: held for: parked decision(s) D626 open on P6-N050
 - Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]: start needs the owner's approval
 - Article 8 amendment proposal (P3-N012): Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.
 - This project's nodes in the outcome-and-edge form (P3-N008): owner review of the plan
@@ -47,7 +49,6 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The withholding verify claim (P6-N054) [majodali/project-orchestrator-service] [specified] — T995
 - The review round as a file (P6-N052) [majodali/project-orchestrator-service] [executing] — T990
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [planned] — T992
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
@@ -58,7 +59,6 @@ Gated nodes:
 
 - Adoption by Allegro (P6-N001) [broken-down]
 - The review rules (P6-N009) [broken-down]
-- The withholding verify claim (P6-N050) [majodali/project-orchestrator-service] [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
@@ -1242,7 +1242,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     A project setting gives a verify claim the diff, the changed files and the node's documents under their own caps, and marks the pull request's description and the worker's close summaries withheld.
     [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md) · 1 open decision
     Note: Slot A1 of P6-N009 (its specification, The children as field values). Criteria: the eleven of Criteria of child A1, the withholding verify claim, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The setting and the withholding claim, unreopened. No fence: the registry holds none for majodali/project-orchestrator-service and a root fence there is the owner's (D609, open on P5-N096). No acceptance check (D532).
-    - check: **Verification of The withholding verify claim** (P6-N054, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The withholding verify claim** (P6-N054, specified, gated: held for: parked decision(s) D626 open on P6-N050) [majodali/project-orchestrator-service]
       P6-N050 is verified against its outcome.
       [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
   - **The verify refusal and the higher review** (P6-N051, specified) [majodali/project-orchestrator-service]
