@@ -47,7 +47,7 @@ Gated nodes:
 - Adoption by Allegro (P6-N001) [broken-down]
 - The tool points on a node (P6-N007) [broken-down]
 - The review rules (P6-N009) [broken-down]
-- The view and the owner's experience (P5-N001) [broken-down]
+- User experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
@@ -883,7 +883,7 @@ Note: Six milestones ratified as one sequence by the owner on 2026-11-09
 
 The continuing thread on what the project's owner sees and does: the web view's speed, layout and clarity, and assistant sessions and that view working as one surface.
 
-#### The view and the owner's experience (P5-N001)
+#### User experience (P5-N001)
 
 Stage: broken-down, in progress, its children carry the work.
 
