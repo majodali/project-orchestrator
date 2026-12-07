@@ -34713,6 +34713,27 @@
       "summary": "Rework of T1010's verification: correct PR #190's \"What governed the order before\" account to match the actual history (state-file root order until 0a7ff43 at 01:28Z, ascending-number sort only after), and name what was checked for the owner-reported reorder.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1015",
+      "node": "P5-N133",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mt72L3X9ebPQ9qtL4C",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T06:17:06Z",
+      "closed": null,
+      "base": "db949c5b6f62f74c69746a67610b5b723e8b02b9",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N114, the project's measures and their trend in the view, against its criteria and outcome; report the verdict at close.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
