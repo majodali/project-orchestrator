@@ -46675,6 +46675,16 @@
         "node": "P5-N120"
       },
       "text": "The first task_open call for this node answered \"Internal Server Error\" but had actually committed and opened T1039; a same-key retry would have been safer than a fresh one."
+    },
+    {
+      "id": "IE-44",
+      "at": "2026-12-07T21:54:21Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N119"
+      },
+      "text": "Bare fire: P2-N119 execute fired 2026-12-02T01:41:18Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
     }
   ]
 }
