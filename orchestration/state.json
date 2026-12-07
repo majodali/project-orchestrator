@@ -3222,7 +3222,7 @@
       "kind": "work",
       "title": "The deployment wait's row in the vocabulary",
       "outcome": "The ratified term deployment wait has a row in docs/vocabulary.md of this repository, in the form the file's other rows take.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N096",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n005-pages",
@@ -3234,7 +3234,7 @@
         "plan": "docs/plans/p5-n096-deployment-wait.md",
         "spec": "docs/specs/p5-n096-deployment-wait.md"
       },
-      "done": null,
+      "done": "2026-12-07",
       "note": "Child C of P5-N096, entered by the break down step T960, 2026-12-07. Criteria: the two of \"Criteria of child C, the vocabulary row\" in docs/specs/p5-n096-deployment-wait.md. Work in majodali/project-orchestrator, one pull request: one row in docs/vocabulary.md for the term deployment wait, which D591 ratified as written on 2026-12-07. It starts by itself (D204).\n\nIt waits on nothing (RU-018). The specification proposed it after the service child; the row needs nothing that child produces — the term is ratified and defined, and both this node's plan and its specification already use it on main — so a dependency there would be a false one.\n\nFence: p6-n005-pages, the existing derived fence over docs/ and .claude/, which admits docs/vocabulary.md and nothing outside this repository's pages. A fence selecting docs/vocabulary.md alone would be narrower and is a legal derived fence under orchestrator-repo; this task did not add one because fence_add is not in the planner role's tool list (.claude/agents/planner.md)."
     },
     {
@@ -3242,7 +3242,7 @@
       "kind": "check",
       "title": "Verification of The deployment wait's row in the vocabulary",
       "outcome": "P5-N109 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N109",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -3253,7 +3253,7 @@
         "plan": "docs/plans/p5-n096-deployment-wait.md",
         "spec": "docs/specs/p5-n096-deployment-wait.md"
       },
-      "done": null,
+      "done": "2026-12-07",
       "note": null
     },
     {
@@ -32514,7 +32514,7 @@
       "id": "T968",
       "node": "P5-N110",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsPisw7VojKs7t32oW",
@@ -32523,13 +32523,23 @@
         "out": null
       },
       "opened": "2026-12-07T02:00:23Z",
-      "closed": null,
+      "closed": "2026-12-07T02:07:07Z",
       "base": "5752515df8fdc29bffded87741d14f0149c17d57",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N109, the deployment wait's row in the vocabulary, against its criteria and outcome.",
+      "summary": "Both criteria of child C met. docs/vocabulary.md carries the deployment wait row in the file's form, wording verbatim from D591. PR #244 changes that one file only (+10/-0), inside fence p6-n005-pages, no service-owned file, branch t963-p5-n109-vocab-row unique, checks green. npm run check, test, lint and format all pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "PR #244's test plan listed npm run typecheck, not npm run check which criterion 2 names. I ran npm run check at the head: exit 0, 0 violations, 2 pre-existing warnings."
+        },
+        {
+          "kind": "documentation",
+          "text": "Those 2 warnings are pre-existing and outside this node: P2-N252's title form, P3-N008 gated while also waiting on a dependency not done."
+        }
+      ]
     },
     {
       "id": "T969",
