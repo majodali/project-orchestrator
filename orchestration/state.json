@@ -4141,7 +4141,10 @@
       "parent": "P5-N120",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: parked decision(s) D646, D647 open on P5-N120"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -36050,7 +36053,7 @@
       "id": "T1047",
       "node": "P5-N137",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqaErPhcU5Dc972dNB",
@@ -36059,13 +36062,39 @@
         "out": null
       },
       "opened": "2026-12-07T22:05:16Z",
-      "closed": null,
+      "closed": "2026-12-07T22:14:27Z",
       "base": "5ae5063af31e8171865d459bff71cb95f398ccfa",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N120 \"Improvement entries routed between projects\" against its criteria and outcome; report the verdict at close.",
+      "ref": "c559a2fedcbdfdc4213dbebcd02012245cdfa11c",
+      "pr": "majodali/project-orchestrator-service#199",
+      "summary": "Criterion 16 and criterion 18 met at #199's head c559a2f: about and from on an entry, improve.orchestratorProject, and the copy naming the project and the entry it came from; five tests cover the copy, the stay-local default and three no-ops. Build, 1778 tests, lint, format and all seven checks pass in a read-only clone.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "#199's test plan calls the stale tool-count failure \"not touched here\", but commit c559a2f changes test/loopFixes.test.ts; T1039's summary says it was fixed."
+        },
+        {
+          "kind": "process",
+          "text": "test/loopFixes.test.ts expected 28 tools and fails on main at 110584f (expected 29 to be 28); #199 adds no tool. The stale count is an earlier merge's, corrected here under criterion 18."
+        },
+        {
+          "kind": "process",
+          "text": "D609 is answered (2026-12-07) but the registry holds no root fence over the service repository, so P5-N120 ran unfenced and with no acceptance check, against its note."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test covers routeAboutOrchestrator's catch: a failed copy is logged to console only and improvement_add still answers success, so a lost copy leaves no record in either project."
+        },
+        {
+          "kind": "defect",
+          "text": "A resend of improvement_add with the same idempotencyKey answers from the journal before the routing runs, so a copy lost on the first call is never retried."
+        },
+        {
+          "kind": "process",
+          "text": "The view's notice control has no about field, so only a session calling improvement_add can mark an entry about the orchestrator; the owner cannot from the view."
+        }
+      ]
     },
     {
       "id": "T1048",
@@ -46368,6 +46397,39 @@
       "rationale": "Asked by T1043 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D646",
+      "node": "P5-N120",
+      "question": "Commit c559a2f in #199 corrects an existing test the plan does not name (test/loopFixes.test.ts, the tool-list count 28 to 29), which was already failing on main at 110584f and which plan criterion 18 required to pass. The reviewer's page says an existing test changed without the plan naming it fails verification. Should that rule admit a correction a node's own criterion 18 forces?",
+      "options": [
+        "Amend the reviewer's page: a correction to a test already failing at the branch point passes, when the verifier proves the staleness and the close names it",
+        "Keep the rule absolute: a stale test gets its own node first, and a node's pull request waits for that merge",
+        "Leave the rule as written and let each reviewer judge, as this one did"
+      ],
+      "default": "Amend the reviewer's page: a correction to a test already failing at the branch point passes, when the verifier proves the staleness and the close names it",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1047 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D647",
+      "node": "P5-N120",
+      "question": "improve.orchestratorProject has no default, so an entry about the orchestrator is routed nowhere until the setting is written in a hosted project's own orchestration/orchestrator.json. Should it default to majodali/project-orchestrator?",
+      "options": [
+        "Default it to majodali/project-orchestrator, so routing works in a hosted project with no setting written",
+        "Keep it unset per project, as causeParent is, and write it in each hosted project's orchestrator.json when that project's list is created"
+      ],
+      "default": "Keep it unset per project, as causeParent is, and write it in each hosted project's orchestrator.json when that project's list is created",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1047 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
@@ -47014,6 +47076,26 @@
         "node": "P5-N044"
       },
       "text": "Bare fire: P5-N044 execute fired 2026-12-02T21:36:04Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+    },
+    {
+      "id": "IE-53",
+      "at": "2026-12-07T22:14:27Z",
+      "source": "session",
+      "by": "session_015Vm2MqaErPhcU5Dc972dNB",
+      "place": {
+        "node": "P5-N137"
+      },
+      "text": "task_open answered Internal Server Error but had committed T1047; the resend with the same idempotencyKey was refused (\"P5-N137 offers no step\"), not answered from the first call."
+    },
+    {
+      "id": "IE-54",
+      "at": "2026-12-07T22:14:27Z",
+      "source": "session",
+      "by": "session_015Vm2MqaErPhcU5Dc972dNB",
+      "place": {
+        "node": "P5-N137"
+      },
+      "text": "plan_read with no arguments answers about 64,700 characters, over this session's tool-output cap; the fence registry was only readable from the saved result file."
     }
   ]
 }
