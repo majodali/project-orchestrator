@@ -26,7 +26,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
-- The plan line's name and purpose in the service (P5-N104) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing]
@@ -39,6 +38,7 @@ Gated nodes:
 - Verification of A node's criteria shown as a table (P5-N102) [majodali/project-orchestrator-service] [specified] — T945
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [planned] — T944
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [broken-down] — T946
+- The plan line's name and purpose in the service (P5-N104) [majodali/project-orchestrator-service] [executing] — T952
 - Verification of A node's verification and each step's firing shown in the view (P5-N103) [majodali/project-orchestrator-service] [specified] — T950
 - Continual improvement built into the orchestrator (P5-N101) [identified] — T947
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying] — T949
@@ -454,7 +454,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   Each plan line carries a name and a one-sentence purpose in the state file, written by a service tool, and docs/plan.md and the view show them above that line's roots.
   [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md)
   Note: Added at the owner's instruction, 2026-12-06 (D583, raised by the planner of P5-N093 in T924 and answered with the default). The planner's finding: the plan's top level is 105 root nodes in one flat list (9 in P1, 13 in P6, 19 in P5, 4 in P3, 21 in P4, 39 in P2), and a plan line has no title or purpose sentence in the state file, in docs/plan.md or in the view. No node title can fix that. The plan step settles the field in the state file and who writes the six names and purposes; the words themselves are the owner's to approve.
-  - **The plan line's name and purpose in the service** (P5-N104, specified) [majodali/project-orchestrator-service]
+  - **The plan line's name and purpose in the service** (P5-N104, executing) [majodali/project-orchestrator-service]
     The state file may carry a name and a one-sentence purpose for each plan line, written by line_set, warned about by the check, and shown by docs/plan.md's rendering and the view's node tree above that line's roots.
     [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md)
     Note: Child A of P5-N099, entered by the break down step T946, 2026-12-07. Criteria: the thirteen of "Criteria of child A, in the service repository" in docs/specs/p5-n099-plan-line-names.md, with criterion 4 amended by T946 from invariant 16 to invariant 17 — invariant 16 is already taken by the acceptance-check disjointness rule in the deployed service (src/model/check.ts at 7fdb16a) and is documented by P6-N045. No fence: the work is src/ and test/ of the service repository, which no fence in the registry admits, and a fence that did would be a root fence, the owner's (the specification, refinement 5). No acceptance check (D532). Entered specified, not identified as the specification said: its criteria are already written, and the planner's page enters a child specified when they are.

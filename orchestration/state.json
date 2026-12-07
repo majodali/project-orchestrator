@@ -3160,7 +3160,7 @@
       "kind": "work",
       "title": "The plan line's name and purpose in the service",
       "outcome": "The state file may carry a name and a one-sentence purpose for each plan line, written by line_set, warned about by the check, and shown by docs/plan.md's rendering and the view's node tree above that line's roots.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N099",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -31803,6 +31803,27 @@
       "ref": null,
       "pr": null,
       "summary": "Finish the acceptance check in the process pages: resync plugin/agents/ from .claude/agents/ to meet criterion 13, after D580's fence widening, and verify the rest of the fifteen criteria still hold.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T952",
+      "node": "P5-N104",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtGAkKpxwNjsDCuXtW",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T01:05:48Z",
+      "closed": null,
+      "base": "5233694e5160ff8ca391db63e1192369e9b7ff62",
+      "ref": null,
+      "pr": null,
+      "summary": "Add optional lines record to state schema, line_set tool, invariant-16 warnings, docs/plan.md and view rendering of line headers, and tests, per docs/specs/p5-n099-plan-line-names.md child A criteria.",
       "notes": null,
       "taken": "service"
     }
