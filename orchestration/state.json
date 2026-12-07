@@ -3203,7 +3203,7 @@
       "kind": "work",
       "title": "The deployment wait's row in the vocabulary",
       "outcome": "The ratified term deployment wait has a row in docs/vocabulary.md of this repository, in the form the file's other rows take.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N096",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n005-pages",
@@ -32299,6 +32299,27 @@
       "summary": "Add a plan-page section listing workflow runs GitHub holds for the owner's deployment approval, per the P5-N096 spec.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T963",
+      "node": "P5-N109",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2Mu16fNCJfh5wm94dmq",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T01:38:17Z",
+      "closed": null,
+      "base": "dfa3fecb606c0cc2d3a9ec9eef6ff5bdfa634048",
+      "ref": null,
+      "pr": null,
+      "summary": "Add the ratified term \"deployment wait\" as a row in docs/vocabulary.md.",
+      "notes": null,
+      "taken": "delegated"
     }
   ],
   "decisions": [
