@@ -9380,7 +9380,10 @@
       "parent": "P2-N218",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T948: Outcome's three parts met live: run 47726174947 on main ran the deployed 7fdb16a over pin c6c946a, 0 violations, lag reported without failing; the start hook named both commits; httpApp.ts refuses the retired /mcp naming /mcp/<owner>/<repo>. Criterion 11 not met: D585's accepted run 47712495855 is still absent from docs/plans/p2-n218-copies-current.md. A task must add it."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -31726,7 +31729,7 @@
       "id": "T948",
       "node": "P2-N253",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqGsaQmSRZ3ZRGdwyp",
@@ -31735,13 +31738,31 @@
         "out": null
       },
       "opened": "2026-12-07T01:01:32Z",
-      "closed": null,
+      "closed": "2026-12-07T01:06:50Z",
       "base": "5bef33da186d880be24e9db6f3381a26088f487c",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N218 against its outcome and criteria, re-offered after D585 accepted run 47712495855 as criterion 11's record.",
+      "summary": "Outcome's three parts met live: run 47726174947 on main ran the deployed 7fdb16a over pin c6c946a, 0 violations, lag reported without failing; the start hook named both commits; httpApp.ts refuses the retired /mcp naming /mcp/<owner>/<repo>. Criterion 11 not met: D585's accepted run 47712495855 is still absent from docs/plans/p2-n218-copies-current.md. A task must add it.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 11: run 47712495855, accepted by D585, appears only in docs/plan.md's decision text, the journal and state.json; docs/plans/p2-n218-copies-current.md does not name it."
+        },
+        {
+          "kind": "process",
+          "text": "A reviewer may not edit a project file, so criterion 11's record must come from a rework execute task on P2-N218; this blocked close is the step that offers it, with no owner action."
+        },
+        {
+          "kind": "process",
+          "text": "No renderer output change c6c946a..7fdb16a: the pinned renderer over main's tree gives 0 violations, so criterion 11's strict form is still unavailable, as D585 found."
+        },
+        {
+          "kind": "process",
+          "text": "CI step Cost hook drift reports the vendored agent pages and scripts OUT OF SYNC, marked exempt (P2-N182 will refresh the copy); the step passes and it is outside P2-N218."
+        }
+      ]
     },
     {
       "id": "T949",

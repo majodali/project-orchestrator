@@ -27,6 +27,7 @@ Gated nodes:
 
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- The plan always checked by the version that wrote it (P2-N218) [verifying]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing]
 
@@ -41,7 +42,6 @@ Gated nodes:
 - Verification of A node's verification and each step's firing shown in the view (P5-N103) [majodali/project-orchestrator-service] [specified] — T950
 - Continual improvement built into the orchestrator (P5-N101) [identified] — T947
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying] — T949
-- Verification of The plan always checked by the version that wrote it (P2-N253) [specified] — T948
 - A rework that reaches its own pull request from a fired session (P2-N254) [identified] — T953
 
 ## In progress, children carry the work
@@ -62,7 +62,6 @@ Gated nodes:
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
-- The plan always checked by the version that wrote it (P2-N218) [verifying]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 
 ## Waiting on a dependency
@@ -87,6 +86,7 @@ Gated nodes:
 
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The answer from the held state, and the cutover (P2-N247) [majodali/project-orchestrator-service] [specified] — T927: Criterion 5 unmet: nothing records the mirror's commit path proven on the fixture project (D483, D523); the PR declares the mirror out of scope. Criteria 9, 17 and note point 3 met. Also under `on`: no version marker is written for a write, and project_reset writes no held state.
+- Verification of The plan always checked by the version that wrote it (P2-N253) [specified] — T948: Outcome's three parts met live: run 47726174947 on main ran the deployed 7fdb16a over pin c6c946a, 0 violations, lag reported without failing; the start hook named both commits; httpApp.ts refuses the retired /mcp naming /mcp/<owner>/<repo>. Criterion 11 not met: D585's accepted run 47712495855 is still absent from docs/plans/p2-n218-copies-current.md. A task must add it.
 
 ## The plan
 
@@ -1137,7 +1137,7 @@ Documents: [plan](plans/orchestration-service.md).
     docs/process/how-we-work.md says in three sentences what keeps the installed service package, this repository's pin of it and the service address a session holds current.
     after P2-N228, P2-N229, P2-N230 · [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
     Note: Child D of P2-N218, entered by its break down step (T856). Criteria: 12, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work. It waits for P2-N228, P2-N229 and P2-N230 (after), so the page describes the three copies as they were built rather than as they were planned. That is its whole reason for being a child of its own. Criterion 12 wants three sentences, not a section: docs/process/how-we-work.md is the one page on the process and stays readable.
-  - check: **Verification of The plan always checked by the version that wrote it** (P2-N253, specified)
+  - check: **Verification of The plan always checked by the version that wrote it** (P2-N253, specified, blocked: T948: Outcome's three parts met live: run 47726174947 on main ran the deployed 7fdb16a over pin c6c946a, 0 violations, lag reported without failing; the start hook named both commits; httpApp.ts refuses the retired /mcp naming /mcp/<owner>/<repo>. Criterion 11 not met: D585's accepted run 47712495855 is still absent from docs/plans/p2-n218-copies-current.md. A task must add it.)
     P2-N218 is verified against its outcome.
     [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
 - **Operations on AWS from source control, with guardrails** (P2-N223, broken-down) [majodali/project-orchestrator-service]
