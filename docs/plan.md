@@ -47,6 +47,7 @@ Gated nodes:
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - The deployment wait's row in the vocabulary (P5-N109) [executing] — T963
 - The plan line's name and purpose in the service (P5-N104) [majodali/project-orchestrator-service] [verifying] — T964
+- Verification of A node's verification and each step's firing shown in the view (P5-N103) [majodali/project-orchestrator-service] [specified] — T965
 
 ## In progress, children carry the work
 
@@ -488,6 +489,8 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 - **A node's verification and each step's firing shown in the view** (P5-N100, verifying) [majodali/project-orchestrator-service]
   A node's row and panel say in plain words where its verification stands and whether each offered step was fired and taken, and a fire that started no session can be fired again from the view.
   Note: Added at the owner's instruction, 2026-12-06. The owner asked: "Check nodes and interactions with scheduled tasks. How should we make this work in the view?" and confirmed the assistant's three proposed changes. The case behind it: D577 told the owner to "fire it by hand with Run now" for P2-N247, a check node the tree does not list, and Run now is a button in the Claude app, not in the view. Criteria: 1. A verification stays out of the tree. Its parent's row and panel say where it stands in plain words: waiting for a reviewer, being reviewed, failed, passed. 2. A decision on a check node shows on the parent's panel, marked as being on its verification. 3. Each offered step on the panel shows its firing: when the service fired it and the session's link, or that it was fired and no session started. 4. A step fired with no session started carries a Fire again button in the view; the press is journalled as the owner's. 5. A decision the fire check opens names that button and the node whose panel holds it, never a button of another application. 6. A browser check covers criteria 1, 3 and 4. 7. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137). P5-N088 makes a check node findable by its id.
+  - check: **Verification of A node's verification and each step's firing shown in the view** (P5-N103, specified) [majodali/project-orchestrator-service]
+    P5-N100 is verified against its outcome.
 - **Continual improvement built into the orchestrator** (P5-N101, planned)
   Any hosted project gets one loop from the service: friction is noticed where it happens, sorted by cause, measured, reviewed at least weekly, and each improvement is confirmed against a measure or a process's ideal flow.
   [plan](plans/p5-n101-continual-improvement.md) · 4 open decisions
