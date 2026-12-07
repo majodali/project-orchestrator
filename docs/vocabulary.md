@@ -332,3 +332,14 @@ T939 on node P5-N096, and ratified by the owner as **D591**,
 | Term | Meaning | Ratified in |
 |---|---|---|
 | <a id="def-deployment-wait"></a>deployment wait | The period in which GitHub holds a workflow run at a job whose environment requires a reviewer, from the service first reading it to the first read that no longer finds it held. | [the plan of P5-N096](plans/p5-n096-deployment-wait.md#terms-introduced), by D591 |
+
+## Ratified 2026-12-07, the plan line
+
+Introduced by [the plan of P5-N099](plans/p5-n099-plan-line-names.md),
+T935 on node P5-N099: the term is the plan's, not a decision's (the
+specification's Terms introduced), and this row is added by child B's
+criterion 16.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-plan-line"></a>plan line | The `P<n>` namespace a node's identifier begins with, which `node_add`'s `line` argument names and `highWater` counts. | [the plan of P5-N099](plans/p5-n099-plan-line-names.md#the-field) |

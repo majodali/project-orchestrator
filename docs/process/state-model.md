@@ -64,7 +64,10 @@ type's definition for Classification purposes.
       "standing": false,
       "source": null
     }
-  ]
+  ],
+  "lines": {
+    "P5": { "name": "User experience", "purpose": "The continuing thread on what the project's owner sees and does." }
+  }
 }
 ```
 
@@ -237,6 +240,30 @@ refuses — at the write, not as an invariant of the file — a `specify`
 close at status `closed`, and a `node_add` at stage `specified`, that
 leaves the node without a fence.
 
+## Lines
+
+`lines`, a top-level record of the state file, beside `nodes`, `tasks`,
+`decisions`, `fences`, `highWater` and `highlights` (P5-N099). A key is
+a plan line, matching `LINE_ID` (`^P\d+$`) — the `P<n>` namespace a
+node's identifier begins with, which `node_add`'s `line` argument names
+and `highWater` counts. A value carries two fields and no more: `name`,
+the owner's own words, at least two words, at most 80 characters; and
+`purpose`, one sentence, 1 to 240 characters. Shown above that line's
+roots by `docs/plan.md`'s rendering and the view's node tree. The
+section is optional, absent until the first `line_set`, as `highlights`
+is: a state file without it validates. Written only by `line_set`;
+nothing removes a key, so a line that loses its last node to
+`node_remove` leaves a warning, not an error (invariant 17, below).
+
+`line_set(line, name, purpose, reason, session, task |
+ownerInstruction, idempotencyKey)` sets a line's entry, or replaces
+it, one commit a call: unlike a fence's name, a line's words are not
+fixed for the file's life, since the owner may amend one. Two
+refusals: naming the line, when no node's identifier is in it — a key
+is never made for a line that does not exist; and, as every other
+write, without the open task it names, unless it carries
+`ownerInstruction`.
+
 ## The disjointness rule
 
 Where a node carries both a fence and an acceptance check, every
@@ -318,3 +345,7 @@ serves when one exists.
     disjointness rule*, above). The same rule already refuses the
     write before it commits, so this invariant is also enforced at
     write time, not only read back by `check`.
+17. A line with at least one node and no entry in `lines`, and an
+    entry in `lines` whose line has no node, are each a warning, never
+    an error (above, *Lines*): a left-over or a not-yet-named line
+    never wedges the file.
