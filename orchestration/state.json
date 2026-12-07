@@ -46429,9 +46429,11 @@
         "Add a node so task_close's asks can carry a summary"
       ],
       "default": "Accept as a recorded process gap; no change to D594",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1043 at close.",
+      "chosen": "Accept as a recorded process gap; no change to D594",
+      "decided": "2026-12-07",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 86 of 100. Its recommendation is the default, and D529 applies: one occurrence of a process fault is recorded and gets no node. A later decision can add the summary field. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
