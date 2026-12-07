@@ -40761,9 +40761,11 @@
         "It is there deliberately for a reason this document should record instead"
       ],
       "default": "Delete the stray inline policy named \"project-orchestrator-service-deploy\" from the role in the IAM console; P2-N233 then offers execute again to run plan, apply and the four containment attempts",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T936 at close.",
+      "chosen": "The owner fixed it: the role was recreated from scratch, because of a text size limit, with the one inline policy",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session tests the recreated role by rerunning a Deploy run and the Ops apply run, and reports.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. I fixed this, but had to recreate the role from scratch due to a text size limitation. How do we test it?",
       "standing": false,
       "source": null
     },
