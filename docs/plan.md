@@ -626,7 +626,11 @@ Documents: [plan](plans/orchestration-service.md).
   [plan](plans/p2-n254-rework-pull-request.md)
   Note: Added at the owner's instruction, 2026-12-07 (D589; D529, the fault stopped a task). In T933 a fired implementer's push to t899-p2-n195-held-state-on, the branch of majodali/project-orchestrator-service#171, was refused twice by the session's permission check ("Destructive or Unwanted Actions", then "Undermining Oversight"): the session may push only to branches it made. .claude/agents/implementer.md says a rework stays on its pull request. P6-N008's reworks each opened a new pull request (#219, #223, #226) for the same reason, leaving earlier ones open. The plan step settles which way it goes: a way for the fired session to push to the task's branch (the scheduled task's settings are the owner's), or a rule that a rework opens a new pull request carrying the old one's commits, with the service closing the superseded one and the merge and the checks following the new one. It changes the implementer's and reviewer's pages either way.
 
-### Project comprehension and continuous implementation (P3-N001)
+### Improved project model: outcomes, evidence and dependencies (P3)
+
+Work to give every node a stated outcome, the recorded evidence that it holds, and the dependencies between nodes, so a change shows what it puts in question and what can be removed.
+
+#### Project comprehension and continuous implementation (P3-N001)
 
 Stage: broken-down, in progress, its children carry the work.
 

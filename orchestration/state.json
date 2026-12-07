@@ -42626,6 +42626,10 @@
     "P4": {
       "name": "Orchestrator v2: a formal data model",
       "purpose": "The rebuild that replaces hand-written registers with one checked state file per project as the single record of progress, written by the service, shown by the view, with a minimal task loop over it."
+    },
+    "P3": {
+      "name": "Improved project model: outcomes, evidence and dependencies",
+      "purpose": "Work to give every node a stated outcome, the recorded evidence that it holds, and the dependencies between nodes, so a change shows what it puts in question and what can be removed."
     }
   }
 }
