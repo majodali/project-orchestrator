@@ -42730,6 +42730,10 @@
     "P5": {
       "name": "User experience",
       "purpose": "The continuing thread on what the project's owner sees and does: the web view's speed, layout and clarity, and assistant sessions and that view working as one surface."
+    },
+    "P6": {
+      "name": "Requirement for adoption by Allegro",
+      "purpose": "Everything the orchestrator must gain before it can carry a project that is not itself, Allegro being the first, with each missing capability that attempt reveals."
     }
   }
 }

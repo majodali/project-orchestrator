@@ -1109,7 +1109,11 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     after P5-N111 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
     Note: Slot 5 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criteria are plan criteria 8 and 9: the hourly triager groups open entries by cause with a one-line reason, leaving one it cannot place ungrouped rather than guessing; and a cause with two or more entries, or one entry whose place stopped a task, gets exactly one proposed node, added by the service with start: approve, its entries naming it, and named in the batch the triager already notifies. What the specification adds for child 5: a cause that stopped a task also makes a review due at once, the early route the owner asked for in the node's note. D529 is applied to everything here, and stands: one occurrence stays recorded and gets no node. D607, answered 2026-12-07, adds that a mitigation of a known risk is an improvement entry and so can be grouped by cause, while an unmitigated open risk is not an entry at all and stays in docs/open-risks.md. Enters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence).
 
-### Adoption by Allegro (P6-N001)
+### Requirement for adoption by Allegro (P6)
+
+Everything the orchestrator must gain before it can carry a project that is not itself, Allegro being the first, with each missing capability that attempt reveals.
+
+#### Adoption by Allegro (P6-N001)
 
 Stage: broken-down, in progress, its children carry the work.
 
