@@ -3315,7 +3315,7 @@
       "kind": "work",
       "title": "The plan line's name and purpose in the process pages",
       "outcome": "The six plan lines carry their names and purposes in the state file, and the state model, the task loop and the vocabulary describe the section, its writer and its warnings, the pin naming the renderer's commit.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N099",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
@@ -32628,6 +32628,27 @@
       "summary": "Verify P5-N091, a node's criteria shown as a table, against its twenty criteria on the pull request at its head, after the rebase T945 asked for.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T973",
+      "node": "P5-N105",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqM2MgomRvHa8imTKm",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T02:23:05Z",
+      "closed": null,
+      "base": "ccb29e2e7651451b9072391fe1835ff38b7c1388",
+      "ref": null,
+      "pr": null,
+      "summary": "Carry the six plan-line names (D590) and redrafted purposes (D600) into the process pages — state model, task loop and vocabulary — with invariant 17 and the renderer-pin note.",
+      "notes": null,
+      "taken": "delegated"
     }
   ],
   "decisions": [
