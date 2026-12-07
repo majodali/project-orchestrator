@@ -3104,10 +3104,7 @@
       "parent": "P5-N091",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T945: All twenty criteria are met on #178 at f9b407e: build, 1578 tests, lint, format and all 29 browser checks pass, and criterion 15 reads with 0px overflow at 320-414px. The close is refused only because #178 conflicts with main in src/view/nodePanel.ts after #174. Rebase; change nothing else."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -32201,7 +32198,7 @@
       "id": "T958",
       "node": "P5-N091",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MshrJRAa4Cpjg4qrs4",
@@ -32210,11 +32207,11 @@
         "out": null
       },
       "opened": "2026-12-07T01:27:41Z",
-      "closed": null,
+      "closed": "2026-12-07T02:08:37Z",
       "base": "be7f914d29f91922a129f6d7e2f7691c9f176756",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: rebase PR #178 onto main to resolve the conflict in src/view/nodePanel.ts noted by verification; change nothing else.",
+      "ref": "06f9a3ff9ed516d8d93e24b2d0fadf2ca0259d36",
+      "pr": "majodali/project-orchestrator-service#178",
+      "summary": "Rebased #178 onto main, resolving the one conflict in src/view/nodePanel.ts after #174: kept the criteriaPart(node, commit) refactor and carried #174's target=\"_blank\" fix forward into documentLine, the one place the rebase would have dropped it. Nothing else changed. Build, 1582 tests, lint, format and all CI browser checks pass.",
       "notes": null,
       "taken": "service"
     },
