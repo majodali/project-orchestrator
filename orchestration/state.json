@@ -42694,6 +42694,15 @@
         "plugin/agents/"
       ],
       "note": "Derived from orchestrator-repo, narrowed to this repository's documents, the role pages and their generated copies (D580). For P5-N101 itself and for its child \"The improvement loop in the process pages\" (T969, docs/specs/p5-n101-continual-improvement.md)."
+    },
+    "p2-n254-pages": {
+      "derivesFrom": "orchestrator-repo",
+      "select": [
+        "docs/",
+        ".claude/",
+        "plugin/agents/"
+      ],
+      "note": "Derived from orchestrator-repo, narrowed to this repository's documents, the role pages and their generated copies (D580). For P2-N254 and its child \"The rework rule on the pages\" (T977, docs/specs/p2-n254-rework-pull-request.md)."
     }
   },
   "highWater": {
