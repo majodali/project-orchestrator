@@ -69,7 +69,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N023 [done] The selected node's dependencies in the tree
     - P5-N024 [done] The session on the task
     - P5-N030 [done] The UI at the full width of the window
-    - P5-N031 [done] The view's browser checks in the pull-request checks
+    - P5-N031 [done] The UI's browser checks in the pull-request checks
     - P5-N036 [done] A pull request's check state in the node panel
     - P5-N037 [done] The marks for what needs the owner kept current without a reload
     - P5-N039 [done] The browser checks' test derived from the folder

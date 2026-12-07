@@ -1884,7 +1884,7 @@
     {
       "id": "P5-N031",
       "kind": "work",
-      "title": "The view's browser checks in the pull-request checks",
+      "title": "The UI's browser checks in the pull-request checks",
       "outcome": "A pull request that breaks what the view does in a browser fails a check, without anyone running a script by hand.",
       "stage": "done",
       "parent": "P5-N003",
