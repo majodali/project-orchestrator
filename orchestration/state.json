@@ -33259,6 +33259,27 @@
       "summary": "Break down P6-N009, the review rules: enter the four children its specification fixes — three in the service repository, one for the process pages — with their titles, outcomes, dependencies and repositories, against the criteria already written.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T984",
+      "node": "P5-N122",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mr8UKtkUNa59Yfa5kN",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T03:00:19Z",
+      "closed": null,
+      "base": "95bae3f12314e9d3e6d60527c82b6bfc86deb808",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N105, the plan line's name and purpose in the process pages, against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
