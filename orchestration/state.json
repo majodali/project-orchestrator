@@ -45102,9 +45102,11 @@
         "Something else — tell us why"
       ],
       "default": "Do O12, merge PR #194, dispatch the workflow, and report the four attempts' results",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1013 at close.",
+      "chosen": "Do O12, merge PR #194, dispatch the workflow, and report the four attempts' results",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. Run 47894994053 passed and all four attempts were denied; AWS's four answers are on P2-N233's note.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. All done, run complete",
       "standing": false,
       "source": null
     },
