@@ -31595,6 +31595,27 @@
       "summary": "Verify P5-N090 against its criteria, re-checking criterion 4 (phone-width chip lists) that T930 found not met, and every other criterion at the pull request's head.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T944",
+      "node": "P5-N096",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtSwtJrQA1kwTaCnBA",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T00:58:07Z",
+      "closed": null,
+      "base": "85dae7165d83a329f82741d4de2063e60cd14294",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify the view's account of a workflow run held for an environment's required reviewer: settle the criteria at execution depth, name the fence and the next step.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
