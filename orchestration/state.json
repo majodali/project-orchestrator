@@ -909,7 +909,7 @@
       "kind": "work",
       "title": "The withholding verify claim",
       "outcome": "A project setting gives a verify claim the diff, the changed files and the node's documents under their own caps, and marks the pull request's description and the worker's close summaries withheld.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N009",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -922,6 +922,25 @@
       },
       "done": null,
       "note": "Slot A1 of P6-N009 (its specification, The children as field values). Criteria: the eleven of Criteria of child A1, the withholding verify claim, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The setting and the withholding claim, unreopened. No fence: the registry holds none for majodali/project-orchestrator-service and a root fence there is the owner's (D609, open on P5-N096). No acceptance check (D532)."
+    },
+    {
+      "id": "P6-N054",
+      "kind": "check",
+      "title": "Verification of The withholding verify claim",
+      "outcome": "P6-N050 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N050",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n009-review-rules.md",
+        "spec": "docs/specs/p6-n009-review-rules-in-the-service.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N051",
@@ -33528,7 +33547,7 @@
       "id": "T987",
       "node": "P6-N050",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqB55Zr75sVf1achMg",
@@ -33537,13 +33556,23 @@
         "out": null
       },
       "opened": "2026-12-07T03:05:08Z",
-      "closed": null,
+      "closed": "2026-12-07T03:29:51Z",
       "base": "c491cf7002b61f30f93e30d81f0e541b439d267c",
-      "ref": null,
-      "pr": null,
-      "summary": "Implement the withholding verify claim: review.withholdWorkerAccount setting, files/patch/criteria blocks, omissions, never-fatal reads (P6-N050).",
+      "ref": "0ad1fae85e651da1b8d76557899d9f974a314a90",
+      "pr": "majodali/project-orchestrator-service#184",
+      "summary": "Added review.withholdWorkerAccount: on, a verify claim carries files, patch and the node's plan/spec text (each bounded by its own cap) instead of the pull request's description and execute-task summaries, marked withheld not dropped. Off, unchanged from P2-N087. Failed reads never fail the claim. plan_read's reuse withholds identically. Tests cover all eleven criteria; build, tests, lint, format pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "applyWithholding and the extraTasks union (the design choice to review)",
+          "path": "src/stateTools.ts"
+        },
+        {
+          "title": "The eleven criteria, off and on",
+          "path": "test/withholdingVerifyClaim.test.ts"
+        }
+      ]
     },
     {
       "id": "T988",
@@ -43582,6 +43611,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T985 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D626",
+      "node": "P6-N050",
+      "question": "Criteria 6/7 ask a withholding claim to omit the summary of every execute task on the node, kept rather than dropped. But a check node's own tasks (what task_next/task_open claim) are only its past verify rounds — execute tasks live on the verified parent node under a different id, so today's claim never surfaces them at all. To give criterion 6 something concrete, I unioned the verified node's own tasks (plan/specify/break down kept, execute withheld) into the claim's existing tasks field via a new extraTasks parameter on buildEnvelope, gated strictly behind withholdWorkerAccount so the off-path (criterion 2) is untouched. Is that the intended shape, or did you have something else in mind for where the execute summaries being withheld should show up?",
+      "options": [
+        "Ratify the extraTasks union as implemented",
+        "Some other shape for exposing the verified node's task history in a withholding claim"
+      ],
+      "default": "Ratify the extraTasks union as implemented",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T987 at close.",
       "standing": false,
       "source": null,
       "parked": true

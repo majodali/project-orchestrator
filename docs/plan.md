@@ -21,6 +21,7 @@ Open decisions:
 - D619 on Continual improvement built into the orchestrator (P5-N101): R21 (a write that errors may already have committed) now has two recorded occurrences, T856's and T974's. D554 answered no node for it on D529's one-occurrence ground, which still holds; but D529's other clause, that two faults sharing a cause get one node that removes it, is now in play. Does D554 stand? Default: D554 stands: no node, the added mitigation is enough
 - D624 on A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service]: Where does a per-criterion test result come from: the service reading a per-test report from the node's tool run (P6-N007's atVerify point), the session reporting it at its close, or no result at all? Default: A. The service reads a per-test report from the node's tool run at P6-N007's atVerify point, keyed by the test a criterion names
 - D625 on A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service]: Ratify or strike the two terms this plan introduces: criterion verdict (a reviewer's met, not met or not assessed on one criterion) and criterion status (what the table's status column shows for a row). Default: Ratify both
+- D626 on The withholding verify claim (P6-N050) [majodali/project-orchestrator-service]: Criteria 6/7 ask a withholding claim to omit the summary of every execute task on the node, kept rather than dropped. But a check node's own tasks (what task_next/task_open claim) are only its past verify rounds — execute tasks live on the verified parent node under a different id, so today's claim never surfaces them at all. To give criterion 6 something concrete, I unioned the verified node's own tasks (plan/specify/break down kept, execute withheld) into the claim's existing tasks field via a new extraTasks parameter on buildEnvelope, gated strictly behind withholdWorkerAccount so the off-path (criterion 2) is untouched. Is that the intended shape, or did you have something else in mind for where the execute summaries being withheld should show up? Default: Ratify the extraTasks union as implemented
 
 Gated nodes:
 
@@ -45,7 +46,6 @@ Gated nodes:
 
 ## In flight
 
-- The withholding verify claim (P6-N050) [majodali/project-orchestrator-service] [executing] — T987
 - The review round as a file (P6-N052) [majodali/project-orchestrator-service] [executing] — T990
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [planned] — T992
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
@@ -56,6 +56,7 @@ Gated nodes:
 
 - Adoption by Allegro (P6-N001) [broken-down]
 - The review rules (P6-N009) [broken-down]
+- The withholding verify claim (P6-N050) [majodali/project-orchestrator-service] [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
@@ -1238,9 +1239,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   A verify claim can withhold the worker's account, a verify is refused to the session that closed the previous one, a parent is verified against its specification's questions, and every round is kept as a file.
   after P6-N006 · [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules.md) · 3 open decisions
   Note: Slot C5 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of the review rules, 1 to 6 ("4 all agreed"). Four mechanisms: the project setting that gives a verify claim the diff, the criteria, the acceptance check and the check results and omits the pull request's description and the worker's close summary, on for Allegro and off here (P2-N087 gave this project's reviewers the description on purpose, and P2-N051 can compare the two); the refusal of a verify from the session that closed the node's previous verify; the parent's check node verified after its children on its own scheduled task, against the questions its specification fixes; and every review round written as a file in the state repository and linked from the node in the view. Rule 4, that the session handing out the work writes no code, needs no mechanism: the service hands out the work and writes none, and for Allegro each pull request and each conflict becomes a node. Waits for P6-N006, the acceptance check, which a withholding verify claim must carry. Changes docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559.
-  - **The withholding verify claim** (P6-N050, executing) [majodali/project-orchestrator-service]
+  - **The withholding verify claim** (P6-N050, verifying) [majodali/project-orchestrator-service]
     A project setting gives a verify claim the diff, the changed files and the node's documents under their own caps, and marks the pull request's description and the worker's close summaries withheld.
-    [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
+    [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md) · 1 open decision
     Note: Slot A1 of P6-N009 (its specification, The children as field values). Criteria: the eleven of Criteria of child A1, the withholding verify claim, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The setting and the withholding claim, unreopened. No fence: the registry holds none for majodali/project-orchestrator-service and a root fence there is the owner's (D609, open on P5-N096). No acceptance check (D532).
   - **The verify refusal and the higher review** (P6-N051, specified) [majodali/project-orchestrator-service]
     A verify is refused to the session that closed the node's previous one, a node carries the questions its specification fixes, and a parent's check node is fired as a higher review.
