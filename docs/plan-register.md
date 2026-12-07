@@ -226,7 +226,7 @@ Dependencies are in the state file, not in sibling order.
       - P2-N219 [done] The view's own writes recorded in the held state
       - P2-N222 [done] The deploy roles' statements for the held state
       - P2-N226 [done] The journal-only view actions in the held state
-      - P2-N195 [verifying] The answer from the held state, and the cutover — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
+      - P2-N195 [verifying] Cutover: reads answered from the held state — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N138 [specified] The records of where the state lives — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N141 [done] The guard on the service's files widened to the monthly journal
   - P2-N026 [done] Several projects and repositories in one instance — plan: plans/p2-n026-several-projects.md · spec: specs/p2-n026-several-projects.md

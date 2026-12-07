@@ -6898,7 +6898,7 @@
     {
       "id": "P2-N195",
       "kind": "work",
-      "title": "The answer from the held state, and the cutover",
+      "title": "Cutover: reads answered from the held state",
       "outcome": "With the setting on, a write tool validates, versions and answers from the store with no GitHub round trip in the answer path, and turning the setting back restores today's path.",
       "stage": "verifying",
       "parent": "P2-N137",
