@@ -3265,15 +3265,15 @@
       "kind": "work",
       "title": "Continual improvement built into the orchestrator",
       "outcome": "Any hosted project gets one loop from the service: friction is noticed where it happens, sorted by cause, measured, reviewed at least weekly, and each improvement is confirmed against a measure or a process's ideal flow.",
-      "stage": "identified",
+      "stage": "planned",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator",
       "after": [],
       "hold": null,
       "start": "auto",
-      "nextStep": "execute",
+      "nextStep": "break down",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p5-n101-continual-improvement.md",
         "spec": null
       },
       "done": null,
@@ -31783,7 +31783,7 @@
       "id": "T947",
       "node": "P5-N101",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsM78UAeTV3xwWFSj4",
@@ -31792,13 +31792,19 @@
         "out": null
       },
       "opened": "2026-12-07T01:01:15Z",
-      "closed": null,
+      "closed": "2026-12-07T01:24:43Z",
       "base": "e6395c5d351173088ec5fa5752f9d6a795b6cd17",
-      "ref": null,
-      "pr": null,
-      "summary": "Plan the continual-improvement loop the owner accepted: where improvement entries live, how they are sorted, the measures, the weekly review, the ideal flows and confirmation, with the first slice cut thin and the later slices named for a break down.",
+      "ref": "881deda",
+      "pr": "majodali/project-orchestrator#243",
+      "summary": "Plan in docs/plans/p5-n101-continual-improvement.md: the improvements section and improvement_add, the three ways in, the triager's grouping, six value measures with no text-match sources, the weekly review, ideal flows and confirmation, routing. Eighteen criteria, ten children in the owner's build order, child 1 thin. Four parked asks; measured: 81 of 606 fires opened no task.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan for continual improvement",
+          "path": "docs/plans/p5-n101-continual-improvement.md"
+        }
+      ]
     },
     {
       "id": "T948",
@@ -41553,6 +41559,74 @@
       "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D605",
+      "node": "P5-N101",
+      "question": "Are the six value measures the plan drafts right — decision wait, offered-step wait, bare fires, rework and refusals, cost per node done, hand actions — each naming the value it returns, its unit and its direction?",
+      "options": [
+        "the six as drafted",
+        "the six with changes you name",
+        "a different set you give"
+      ],
+      "default": "the six as drafted",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T947 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D606",
+      "node": "P5-N101",
+      "question": "Which processes get an ideal flow defined first? The plan drafts three: the owner answering an open decision in the view, a fired session taking its task, the owner accepting a verified node.",
+      "options": [
+        "the three drafted",
+        "the three plus others you name",
+        "a different set you give"
+      ],
+      "default": "the three drafted",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T947 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D607",
+      "node": "P5-N101",
+      "question": "Does the improvement list replace docs/open-risks.md as where a session's fault at close is recorded (D529), the register keeping standing risks only? D529's rule for when a fault gets a node is unchanged either way.",
+      "options": [
+        "yes: the list records faults, the register keeps risks",
+        "no: record a fault in both",
+        "no: keep docs/open-risks.md as the only place"
+      ],
+      "default": "yes: the list records faults, the register keeps risks",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T947 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D608",
+      "node": "P5-N101",
+      "question": "Ratify or strike the five terms this plan introduces: ideal flow, adherence, departure, value measure, bare fire.",
+      "options": [
+        "ratify all five as written",
+        "ratify some, naming which",
+        "strike all five, keeping your own two terms only"
+      ],
+      "default": "ratify all five as written",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T947 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
