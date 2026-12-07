@@ -40,6 +40,7 @@ Gated nodes:
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing]
+- A rework that reaches its own pull request from a fired session (P2-N254) [identified]
 
 ## In flight
 
@@ -1159,6 +1160,9 @@ Documents: [plan](plans/orchestration-service.md).
   When the service fires a scheduled task and no session takes the step, the cause is known, task_open never answers Internal Server Error for it, and the step is fired again without the owner.
   2 open decisions
   Note: Added at the owner's instruction, 2026-12-06 (D581, answered B; D529: the fault has stopped tasks). The evidence: the journal's fired lines with no fired-session line after them, P2-N247 verify at 2026-12-06T00:45Z and 01:57Z (D577, unverified for 20 hours), P2-N250 verify at 06:10Z and 20:41Z, P2-N233 execute at 20:42Z, P2-N231 at 04:08Z and P5-N087 at 20:38Z (these two did open tasks). In T923 task_open answered HTTP 500 twice when taken was omitted and no fired-session line existed, and committed when taken was named. Several of these fires went to one scheduled task within the same minute as another. Criteria: 1. The cause of a fired line with no fired-session line is found and named in the pull request, with the scheduled-task service's own answer to such a fire quoted. 2. task_open with taken omitted and no fired-session line answers a committed claim or a refusal in words, never HTTP 500; a test covers it. 3. A fire that started no session is not counted as an attempt a session wasted: the step is fired again after a bounded wait, and the journal says so. 4. Fires to one scheduled task are spaced or queued if criterion 1 shows closeness in time is the cause. 5. A recorded run on the live project shows a step that met the fault being taken without the owner (RU-019). 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
+- **A rework that reaches its own pull request from a fired session** (P2-N254, identified)
+  A fired session doing a rework gets its fix onto the pull request under review, or the process says plainly that a rework opens a new pull request and what happens to the old one.
+  Note: Added at the owner's instruction, 2026-12-07 (D589; D529, the fault stopped a task). In T933 a fired implementer's push to t899-p2-n195-held-state-on, the branch of majodali/project-orchestrator-service#171, was refused twice by the session's permission check ("Destructive or Unwanted Actions", then "Undermining Oversight"): the session may push only to branches it made. .claude/agents/implementer.md says a rework stays on its pull request. P6-N008's reworks each opened a new pull request (#219, #223, #226) for the same reason, leaving earlier ones open. The plan step settles which way it goes: a way for the fired session to push to the task's branch (the scheduled task's settings are the owner's), or a rule that a rework opens a new pull request carrying the old one's commits, with the service closing the superseded one and the merge and the checks following the new one. It changes the implementer's and reviewer's pages either way.
 
 ## Decisions taken
 
