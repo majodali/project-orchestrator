@@ -32,7 +32,7 @@ Dependencies are in the state file, not in sibling order.
   - P6-N006 [broken-down] The acceptance check on a node — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-on-a-node.md
     - P6-N043 [done] A node's acceptance check and the disjointness rule — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-in-the-service.md
     - P6-N044 [done] The acceptance check's refusals at the two closes — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-in-the-service.md
-    - P6-N045 [specified] The acceptance check in the process pages — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-on-a-node.md
+    - P6-N045 [executing] The acceptance check in the process pages — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-on-a-node.md
   - P6-N007 [identified] The tool points on a node
   - P6-N008 [done] The merge rule on a node — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
     - P6-N027 [done] The merge rule in the service and the view — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
@@ -93,6 +93,18 @@ Dependencies are in the state file, not in sibling order.
   - P5-N057 [done] A node's work shown as iterations, the latest first
   - P5-N058 [done] The role pages on a decision's summary and a task's showcase
   - P5-N085 [done] A node that needs your approval shown as needing you while it waits
+  - P5-N087 [done] An operation's answer shown on the page
+  - P5-N088 [done] Search in the view that finds decisions and verifications
+  - P5-N089 [done] GitHub in a new tab and each task linked to its session
+  - P5-N090 [verifying] The counts at the top of the view opening a list of their nodes
+  - P5-N091 [verifying] A node's criteria shown as a table — plan: plans/p5-n091-criteria-table.md · spec: specs/p5-n091-criteria-table.md
+  - P5-N092 [identified] A status shown on each criterion
+  - P5-N093 [executing] The review of the entire tree's titles and when it recurs — plan: plans/p5-n093-whole-tree-titles.md · spec: specs/p5-n093-whole-tree-titles.md
+  - P5-N096 [planned] The view's account of a workflow run held for the owner's approval — plan: plans/p5-n096-deployment-wait.md
+  - P5-N099 [broken-down] A name and a purpose for each plan line — plan: plans/p5-n099-plan-line-names.md · spec: specs/p5-n099-plan-line-names.md
+    - P5-N104 [specified] The plan line's name and purpose in the service — plan: plans/p5-n099-plan-line-names.md · spec: specs/p5-n099-plan-line-names.md
+  - P5-N100 [verifying] A node's verification and each step's firing shown in the view
+  - P5-N101 [identified] Continual improvement built into the orchestrator
 - P3-N001 [broken-down] Project comprehension and continuous implementation — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
   - P3-N003 [broken-down] Common risk catalogue — plan: plans/p3-n003-common-risk-catalogue.md · spec: specs/p3-n003-common-risk-catalogue.md
     - P3-N010 [done] First risk class end to end — plan: archive/plans/p3-n010-one-class-end-to-end.md · spec: specs/p3-n003-common-risk-catalogue.md
@@ -268,11 +280,11 @@ Dependencies are in the state file, not in sibling order.
   - P2-N206 [done] A committed write replayed when its answer is lost
   - P2-N207 [done] A preview that takes the smoke test's settings from the ref it deploys
   - P2-N211 [done] An open task gone quiet raised to the triager and the view
-  - P2-N218 [broken-down] The plan always checked by the version that wrote it — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
+  - P2-N218 [verifying] The plan always checked by the version that wrote it — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
     - P2-N228 [done] The installed package checked against the pin — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
     - P2-N229 [done] The check run by the deployed service's own version — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
     - P2-N230 [done] A retired address that says where to go — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
-    - P2-N231 [verifying] The three copies named on the one page — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
+    - P2-N231 [done] The three copies named on the one page — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
   - P2-N223 [broken-down] Operations on AWS from source control, with guardrails — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N232 [done] The deploy roles' policies in source control — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-iam-in-source-control.md
     - P2-N233 [executing] The first applied change and the containment AWS enforces — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-iam-in-source-control.md
@@ -280,4 +292,6 @@ Dependencies are in the state file, not in sibling order.
     - P2-N235 [done] A stack's last failure in plain words — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N236 [specified] The new power's risk and vocabulary entries — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N237 [identified] The rest of the hand-set configuration in source control — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
-  - P2-N249 [executing] The preview reservation shown end to end, recorded
+  - P2-N251 [identified] Preview stacks made on demand, one for each verification
+  - P2-N252 [executing] A fire that starts no session found, shown and answered
+  - P2-N254 [identified] A rework that reaches its own pull request from a fired session

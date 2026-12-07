@@ -70,6 +70,14 @@ comment on that mailbox, carrying only the watch's identifier, which
 the setting session treats as a signal and reads only through
 `watch_list`, never the comment's text.
 
+**One repository.** A session a scheduled task fired never adds a
+second repository to itself. The allow list in `.claude/settings.json`
+is read only by a session with one repository; with two, the
+permission check may refuse `task_close` (T861, 2026-12-05). When a
+criterion needs a change in another repository, close `blocked` and
+ask for a child node there. Read another repository in a read-only
+clone.
+
 **Merge rule.** A node's `mergeRule` is not yours to set for your own
 work: you may raise it, under your open task, to `owner-approves`
 alone; lowering it to `on-green`, or clearing it, is the owner's

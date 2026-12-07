@@ -651,10 +651,10 @@
       "kind": "work",
       "title": "The acceptance check in the process pages",
       "outcome": "This repository's process pages, role pages and vocabulary carry the acceptance check: the field, the disjointness rule, both closes' refusals, and the reviewer's duty to run the command and report its output; the service pin is bumped.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P6-N006",
       "repository": "majodali/project-orchestrator",
-      "fence": "p6-n006-pages",
+      "fence": "p6-n006-pages-and-copies",
       "after": [
         "P6-N044"
       ],
@@ -2885,6 +2885,351 @@
       },
       "done": "2026-12-05",
       "note": null
+    },
+    {
+      "id": "P5-N087",
+      "kind": "work",
+      "title": "An operation's answer shown on the page",
+      "outcome": "Pressing an operation's button in the view, such as Rerun run, shows its answer on the page beside the button, never a bare JSON document, with or without the page's script.",
+      "stage": "done",
+      "parent": "P5-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": "2026-12-06",
+      "note": "Added at the owner's instruction, 2026-12-06. On 2026-12-06 the owner pressed Rerun run 47585969278 on the plan page's section Failed post-merge checks, on a phone, and the page was replaced by the bare answer {\"operation\":{\"started\":true,\"message\":\"Restarting run 47585969278.\"}}. The rerun itself started (journal line operation-started, 06:08:22Z).\n\nCriteria:\n1. The cause is found and named in the pull request: why the page's script did not take the submit of that button in that section.\n2. A press of the button in each place it is rendered (the section Failed post-merge checks, the decision in the node panel, the node page) shows the answer's message beside the button and leaves the page in place.\n3. With the script absent, the same press answers a page a person can read, with a way back, not JSON.\n4. A browser check covers criterion 2 for the section Failed post-merge checks.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137)."
+    },
+    {
+      "id": "P5-N094",
+      "kind": "check",
+      "title": "Verification of An operation's answer shown on the page",
+      "outcome": "P5-N087 is verified against its outcome.",
+      "stage": "done",
+      "parent": "P5-N087",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": "2026-12-06",
+      "note": null
+    },
+    {
+      "id": "P5-N088",
+      "kind": "work",
+      "title": "Search in the view that finds decisions and verifications",
+      "outcome": "The view's search finds a decision by its id or its text and a verification by its id, and each result opens the node that carries it in the node panel.",
+      "stage": "done",
+      "parent": "P5-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": "2026-12-06",
+      "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"The search bar should support searching for decisions by id and text.\"\n\nAlso from the owner, the same day: \"After using the search bar and then reading through every P2 node I can't find P2-N247 in the view.\" P2-N247 is a check node, the verification of P2-N195; the tree lists no check node, so the search could not reach it.\n\nCriteria:\n1. Typing a decision's id, such as D577, finds it, open or closed, and choosing the result opens the node that carries it in the node panel with the decision in sight.\n2. Typing words from a decision's question or summary finds it the same way.\n3. Typing a check node's id finds it and opens its parent in the node panel with the verification in sight; a decision on a check node is reached the same way.\n4. Searching nodes by title and id works as before.\n5. A browser check covers criteria 1 and 3.\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137)."
+    },
+    {
+      "id": "P5-N097",
+      "kind": "check",
+      "title": "Verification of Search in the view that finds decisions and verifications",
+      "outcome": "P5-N088 is verified against its outcome.",
+      "stage": "done",
+      "parent": "P5-N088",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": "2026-12-06",
+      "note": null
+    },
+    {
+      "id": "P5-N089",
+      "kind": "work",
+      "title": "GitHub in a new tab and each task linked to its session",
+      "outcome": "Every GitHub link in a node's details opens in a new tab, and every task shown links to the session that is running it or ran it.",
+      "stage": "done",
+      "parent": "P5-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": "2026-12-06",
+      "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"Github links in node details should open in new tabs\"\n\nAnd: \"Tasks should include links to the scheduled task session that is or was running the task.\"\n\nCriteria:\n1. Every link to github.com in the node panel and the node page opens in a new tab, with rel noopener.\n2. Every task shown, open or closed, carries a link to its session when the state holds one; a session a scheduled task fired is linked the same way as one a person started.\n3. The pull request says which tasks today show no link and why (P5-N024 shipped the session on the task), and how many tasks in the live state hold no session.\n4. A browser check covers criteria 1 and 2.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137)."
+    },
+    {
+      "id": "P5-N095",
+      "kind": "check",
+      "title": "Verification of GitHub in a new tab and each task linked to its session",
+      "outcome": "P5-N089 is verified against its outcome.",
+      "stage": "done",
+      "parent": "P5-N089",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": "2026-12-06",
+      "note": null
+    },
+    {
+      "id": "P5-N090",
+      "kind": "work",
+      "title": "The counts at the top of the view opening a list of their nodes",
+      "outcome": "Each count at the top of the view, needs you, blocked, running and ready, opens a list of its nodes, and choosing one shows that node in the node panel.",
+      "stage": "verifying",
+      "parent": "P5-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"The buttons at the top of the page (\"N needs you\", \"N blocked\", \"N running\", \"N ready\") don't do anything when clicked. They should display a dropdown list that enables navigating directly to the node and the node gets displayed in the detail panel.\"\n\nCriteria:\n1. A press of each of the four counts opens a list under it naming every node it counts, by id and title; the list's length equals the count.\n2. Choosing a node closes the list, shows the node in the node panel and brings its row into sight in the tree, unfolding its ancestors.\n3. A node counted because of its verification or a decision on its check node is listed as the node the panel shows.\n4. The list works by keyboard and on a phone's width, and a press outside closes it.\n5. A browser check covers criteria 1 and 2.\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137)."
+    },
+    {
+      "id": "P5-N098",
+      "kind": "check",
+      "title": "Verification of The counts at the top of the view opening a list of their nodes",
+      "outcome": "P5-N090 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N090",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
+    },
+    {
+      "id": "P5-N091",
+      "kind": "work",
+      "title": "A node's criteria shown as a table",
+      "outcome": "The node panel shows a node's criteria as a table, one row per criterion read from the node's note by one stated rule, and says where the criteria are when the rule answers none.",
+      "stage": "verifying",
+      "parent": "P5-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n091-criteria-table.md",
+        "spec": "docs/specs/p5-n091-criteria-table.md"
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks.\"\n\nThis node is the first chunk: the table alone, with no status. Criteria live today as numbered lists in a node's note or its plan or specification document; the plan step decides how they are read and whether their form must change. The status on each criterion is the next node, which waits on this one and on the owner."
+    },
+    {
+      "id": "P5-N102",
+      "kind": "check",
+      "title": "Verification of A node's criteria shown as a table",
+      "outcome": "P5-N091 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N091",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n091-criteria-table.md",
+        "spec": "docs/specs/p5-n091-criteria-table.md"
+      },
+      "done": null,
+      "note": null
+    },
+    {
+      "id": "P5-N092",
+      "kind": "work",
+      "title": "A status shown on each criterion",
+      "outcome": "Each criterion in a node's table shows a status: for one an automated test implements, the result of its last run; for a node under review, the reviewer's verdict on it.",
+      "stage": "identified",
+      "parent": "P5-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P5-N091"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks.\"\n\nThe second chunk, after the table. It waits for the owner's approval to start, because the owner asked that it be prioritised separately. Its plan step cuts it further: the reviewer's verdict per criterion is likely the smaller part, and a test's result per criterion the larger, since it needs a link from a criterion to a test and a place the result is written."
+    },
+    {
+      "id": "P5-N093",
+      "kind": "work",
+      "title": "The review of the entire tree's titles and when it recurs",
+      "outcome": "The titles, read down the whole tree, give the owner a picture they can navigate by; the renames that achieve it are the owner's to approve, and the process says when the tree is read again.",
+      "stage": "executing",
+      "parent": "P5-N001",
+      "repository": "majodali/project-orchestrator",
+      "fence": "p6-n006-pages-and-copies",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n093-whole-tree-titles.md",
+        "spec": "docs/specs/p5-n093-whole-tree-titles.md"
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"Node names are still not descriptive or distinct enough to make the project comprehensible or allow intuitive navigation. I don't think this can be fixed at an individual node level, we need to occasionally review the entire tree and get a sense that the node titles form a cohesive comprehensible picture.\"\n\nP5-N049, Node titles that read as the plan, set the rule for one title. This node reviews all of them together. Its plan step decides how the review is done (who reads the tree, what they judge it against, how renames are proposed to the owner and applied), does it once, and says what makes it recur. Renames are the owner's to approve."
+    },
+    {
+      "id": "P5-N096",
+      "kind": "work",
+      "title": "The view's account of a workflow run held for the owner's approval",
+      "outcome": "A workflow run held by an environment's required reviewer is named on the plan page, in the owner's queue and on its commit's node, each with a link to the run's page on GitHub, where the owner approves it.",
+      "stage": "planned",
+      "parent": "P5-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n096-deployment-wait.md",
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"We should probably add a state to the view to say an approval is pending, and a link to the PR review.\"\n\nThe case: Ops apply's Apply job is bound to the operations environment (P2-N223, O11). GitHub holds the run as waiting until the owner approves it on the run's page, under Review deployments; it is not a pull request review. Nothing in the view says so today.\n\nThe plan step settles how the service learns a run is waiting (the App's permissions today, or a webhook, P2-N136), and whether the wait counts under needs you. A permission new to the App is an ask of the owner (D204)."
+    },
+    {
+      "id": "P5-N099",
+      "kind": "work",
+      "title": "A name and a purpose for each plan line",
+      "outcome": "Each plan line carries a name and a one-sentence purpose in the state file, written by a service tool, and docs/plan.md and the view show them above that line's roots.",
+      "stage": "broken-down",
+      "parent": "P5-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "break down",
+      "docs": {
+        "plan": "docs/plans/p5-n099-plan-line-names.md",
+        "spec": "docs/specs/p5-n099-plan-line-names.md"
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-06 (D583, raised by the planner of P5-N093 in T924 and answered with the default). The planner's finding: the plan's top level is 105 root nodes in one flat list (9 in P1, 13 in P6, 19 in P5, 4 in P3, 21 in P4, 39 in P2), and a plan line has no title or purpose sentence in the state file, in docs/plan.md or in the view. No node title can fix that. The plan step settles the field in the state file and who writes the six names and purposes; the words themselves are the owner's to approve."
+    },
+    {
+      "id": "P5-N104",
+      "kind": "work",
+      "title": "The plan line's name and purpose in the service",
+      "outcome": "The state file may carry a name and a one-sentence purpose for each plan line, written by line_set, warned about by the check, and shown by docs/plan.md's rendering and the view's node tree above that line's roots.",
+      "stage": "specified",
+      "parent": "P5-N099",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n099-plan-line-names.md",
+        "spec": "docs/specs/p5-n099-plan-line-names.md"
+      },
+      "done": null,
+      "note": "Child A of P5-N099, entered by the break down step T946, 2026-12-07. Criteria: the thirteen of \"Criteria of child A, in the service repository\" in docs/specs/p5-n099-plan-line-names.md, with criterion 4 amended by T946 from invariant 16 to invariant 17 — invariant 16 is already taken by the acceptance-check disjointness rule in the deployed service (src/model/check.ts at 7fdb16a) and is documented by P6-N045. No fence: the work is src/ and test/ of the service repository, which no fence in the registry admits, and a fence that did would be a root fence, the owner's (the specification, refinement 5). No acceptance check (D532). Entered specified, not identified as the specification said: its criteria are already written, and the planner's page enters a child specified when they are."
+    },
+    {
+      "id": "P5-N100",
+      "kind": "work",
+      "title": "A node's verification and each step's firing shown in the view",
+      "outcome": "A node's row and panel say in plain words where its verification stands and whether each offered step was fired and taken, and a fire that started no session can be fired again from the view.",
+      "stage": "verifying",
+      "parent": "P5-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-06. The owner asked: \"Check nodes and interactions with scheduled tasks. How should we make this work in the view?\" and confirmed the assistant's three proposed changes. The case behind it: D577 told the owner to \"fire it by hand with Run now\" for P2-N247, a check node the tree does not list, and Run now is a button in the Claude app, not in the view.\n\nCriteria:\n1. A verification stays out of the tree. Its parent's row and panel say where it stands in plain words: waiting for a reviewer, being reviewed, failed, passed.\n2. A decision on a check node shows on the parent's panel, marked as being on its verification.\n3. Each offered step on the panel shows its firing: when the service fired it and the session's link, or that it was fired and no session started.\n4. A step fired with no session started carries a Fire again button in the view; the press is journalled as the owner's.\n5. A decision the fire check opens names that button and the node whose panel holds it, never a button of another application.\n6. A browser check covers criteria 1, 3 and 4.\n7. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137). P5-N088 makes a check node findable by its id."
+    },
+    {
+      "id": "P5-N103",
+      "kind": "check",
+      "title": "Verification of A node's verification and each step's firing shown in the view",
+      "outcome": "P5-N100 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N100",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": null
+    },
+    {
+      "id": "P5-N101",
+      "kind": "work",
+      "title": "Continual improvement built into the orchestrator",
+      "outcome": "Any hosted project gets one loop from the service: friction is noticed where it happens, sorted by cause, measured, reviewed at least weekly, and each improvement is confirmed against a measure or a process's ideal flow.",
+      "stage": "identified",
+      "parent": "P5-N001",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-06. The owner's request: \"We need a continual improvement process for the orchestrator's functionality and UX. It will be very valuable for any project hosted by the orchestrator, so should be supported directly by features we build in. Please propose a comprehensive approach that we can then build incrementally via dogfooding on this project.\" The owner's answer to the proposal: \"The proposal is good. I would have the weekly reads as a minimum, since triage might indicate something urgent or worth an earlier fix. A key is identifying metrics that measure the value returned - every improvement should be measurable. There should also be scope for individual processes and activities to have an ideal ergonomic flow defined. We can then measure when processes don't match the ideal - e.g. too long or too many steps; searching for relevant information; unnecessary delays or distractions. An improvement needs to improve overall metrics and/or a process's adherence to the ideal, and not harm the other. If a change improves a metric but reduces a process's adherence, then further review is required, possibly resulting in a change to the defined ideal. Both terms ratified.\"\n\nThe proposal the owner accepted, five parts:\n1. Notice. The owner, by a control on every node, decision and page of the view (one tap and a line of text, the place attached). Sessions, by the fault raised at close. The service, by its own symptoms (a fire that started no session, an Internal Server Error, a refused close, a stale task). All land in one list in the state file.\n2. Sort. The triager groups entries by cause, D529 applied to everything: one occurrence stays recorded; a repeat, or one that stopped a task, becomes a proposed node with its entries attached. Triage may raise something urgent for an earlier fix than the next review.\n3. Measure. The service computes a fixed set per project from the journal and the view shows the trend: how long a decision waits for the owner, how long an offered step waits for a session, reworks per node and refused closes, cost per node, how often the owner acts by hand.\n4. Review. A scheduled task, weekly at the least, reads the list, the measures and the whole tree and proposes at most five improvements, each with its evidence; the owner accepts or rejects them in the view. P5-N093's whole-tree review is one part of it.\n5. Confirm. Each improvement names what it should move, and the next review checks that it moved.\n\nThe owner's additions, which bind the plan: every improvement is measurable, by metrics that measure the value returned. A process or activity may have an ideal ergonomic flow defined, and the service measures where the real flow departs from it: too long, too many steps, searching for information, needless delays or distractions. An improvement must improve the overall metrics or a process's adherence to its ideal and not harm the other. One that improves a metric and reduces adherence goes to further review, which may change the defined ideal.\n\nTerms the owner ratified: an improvement entry, one recorded observation of friction, from the owner, a session or the service, held in the state file; an improvement review, the task, weekly at the least, that reads the entries and measures and proposes improvements.\n\nEntries about a project's own product stay in that project; entries about the orchestrator are routed to this project's list. Build order, each slice used here before the next: the list, the control and session faults; the service's symptoms; the measures; the review; the ideal flows and the confirmation; routing between projects. The plan step cuts the first slice thin."
     },
     {
       "id": "P3-N001",
@@ -5630,7 +5975,10 @@
       "parent": "P2-N195",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T927: Criterion 5 unmet: nothing records the mirror's commit path proven on the fixture project (D483, D523); the PR declares the mirror out of scope. Criteria 9, 17 and note point 3 met. Also under `on`: no version marker is written for a write, and project_reset writes no held state."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -8830,7 +9178,7 @@
       "kind": "work",
       "title": "The plan always checked by the version that wrote it",
       "outcome": "No session, check or address works from a copy older than its source: an installed service package behind the pin, a pin behind the deployed service, or a retired service address each correct themselves or stop and name both.",
-      "stage": "broken-down",
+      "stage": "verifying",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -8963,7 +9311,7 @@
       "kind": "work",
       "title": "The three copies named on the one page",
       "outcome": "docs/process/how-we-work.md says in three sentences what keeps the installed service package, this repository's pin of it and the service address a session holds current.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N218",
       "repository": "majodali/project-orchestrator",
       "after": [
@@ -8978,7 +9326,7 @@
         "plan": "docs/plans/p2-n218-copies-current.md",
         "spec": "docs/plans/p2-n218-copies-current-spec.md"
       },
-      "done": null,
+      "done": "2026-12-06",
       "note": "Child D of P2-N218, entered by its break down step (T856). Criteria: 12, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work.\n\nIt waits for P2-N228, P2-N229 and P2-N230 (after), so the page describes the three copies as they were built rather than as they were planned. That is its whole reason for being a child of its own.\n\nCriterion 12 wants three sentences, not a section: docs/process/how-we-work.md is the one page on the process and stays readable."
     },
     {
@@ -8986,8 +9334,27 @@
       "kind": "check",
       "title": "Verification of The three copies named on the one page",
       "outcome": "P2-N231 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N231",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n218-copies-current.md",
+        "spec": "docs/plans/p2-n218-copies-current-spec.md"
+      },
+      "done": "2026-12-06",
+      "note": null
+    },
+    {
+      "id": "P2-N253",
+      "kind": "check",
+      "title": "Verification of The plan always checked by the version that wrote it",
+      "outcome": "P2-N218 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N218",
       "repository": "majodali/project-orchestrator",
       "after": [],
       "hold": null,
@@ -9201,10 +9568,31 @@
       "note": "Slot C5 of P2-N223's breakdown (T857, 2026-12-05). The only child entering identified: its criteria are not written, because the GitHub App permission its comparison needs must be settled first (docs/specs/p2-n223-aws-operations.md, \"What this document does not settle\"). Its plan step settles that and asks the owner if a new App permission is wanted; the outcome above is the specification's sentence, to be confirmed or reframed there.\n\ndocs/specs/p2-n223-aws-operations.md carries its scope, not its criteria.\n\nNever a secret value, only a secret's name (S-001); the node's first item is the two repository variables AWS_OPS_ROLE_ARN and AWS_OPS_READ_ROLE_ARN, which the owner sets at O11.\n\nWaits for C1b (P2-N233): the variables it declares are the ones O11 creates."
     },
     {
-      "id": "P2-N249",
+      "id": "P2-N251",
       "kind": "work",
-      "title": "The preview reservation shown end to end, recorded",
-      "outcome": "One record, made against a live preview deployment, shows a task reserving the preview, a second verify claim naming it as holder, the first releasing and the second reserving.",
+      "title": "Preview stacks made on demand, one for each verification",
+      "outcome": "A verification that needs a preview gets a stack of its own, made when asked for and deleted when the verification is done, several at once, with no reservation to wait for.",
+      "stage": "identified",
+      "parent": "P2-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P2-N233"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"We should consider having preview stacks spun up on demand, including allowing multiple simultaneously. I would have been concerned about spin up time, but if a reservation takes 30m or so, then there's really no question. Preview stacks should be deleted once the preview is done. Preview reservations look like an unnecessary bottleneck.\" The 30 minutes was the assistant's estimate for one hand-made record, not a reservation's length; the owner confirmed the node after that correction.\n\nIt replaces the preview reservation (P2-N121). What its plan step must settle, from docs/plans/p2-n121-preview-reservation.md, Option C: the fixture, since every preview writes to majodali/orchestrator-preview and two at once collide there; the endpoint, since PREVIEW_DEPLOYS names one fixed endpoint and the service holds no AWS credential to read a stack's outputs (D544); the preview deploy role, scoped to one stack name and with no right to delete, which P2-N223 now changes by a pull request the owner approves; names against IAM's 64-character limit; a sweep for stacks a failed run leaves behind; and the measured time to make a new stack. It waits for P2-N233, the first apply of the roles from source control."
+    },
+    {
+      "id": "P2-N252",
+      "kind": "work",
+      "title": "A fire that starts no session found, shown and answered",
+      "outcome": "When the service fires a scheduled task and no session takes the step, the cause is known, task_open never answers Internal Server Error for it, and the step is fired again without the owner.",
       "stage": "executing",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
@@ -9217,7 +9605,26 @@
         "spec": null
       },
       "done": null,
-      "note": "Added at the owner's instruction, 2026-12-06 (D575, raised by the reviewer of P2-N121 in T903 and answered A). It carries criterion 8 of docs/specs/p2-n121-preview-reservation.md, which D561 placed at P2-N198's verification and T898 never made.\n\nCriteria:\n1. End to end against a preview deployment of a pull request in majodali/project-orchestrator-service: one task reserves and the run deploys its commit; a second verify claim names the first as holder and dispatches nothing; the first releases and the second reserves.\n2. The record quotes each answer and names the run, and is recorded whichever way it falls (RU-019).\n3. If it shows a defect, the defect is named in the close and nothing is fixed here.\n\nIt changes no behaviour. A plan that fits this note needs no file (D137)."
+      "note": "Added at the owner's instruction, 2026-12-06 (D581, answered B; D529: the fault has stopped tasks). The evidence: the journal's fired lines with no fired-session line after them, P2-N247 verify at 2026-12-06T00:45Z and 01:57Z (D577, unverified for 20 hours), P2-N250 verify at 06:10Z and 20:41Z, P2-N233 execute at 20:42Z, P2-N231 at 04:08Z and P5-N087 at 20:38Z (these two did open tasks). In T923 task_open answered HTTP 500 twice when taken was omitted and no fired-session line existed, and committed when taken was named. Several of these fires went to one scheduled task within the same minute as another.\n\nCriteria:\n1. The cause of a fired line with no fired-session line is found and named in the pull request, with the scheduled-task service's own answer to such a fire quoted.\n2. task_open with taken omitted and no fired-session line answers a committed claim or a refusal in words, never HTTP 500; a test covers it.\n3. A fire that started no session is not counted as an attempt a session wasted: the step is fired again after a bounded wait, and the journal says so.\n4. Fires to one scheduled task are spaced or queued if criterion 1 shows closeness in time is the cause.\n5. A recorded run on the live project shows a step that met the fault being taken without the owner (RU-019).\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137)."
+    },
+    {
+      "id": "P2-N254",
+      "kind": "work",
+      "title": "A rework that reaches its own pull request from a fired session",
+      "outcome": "A fired session doing a rework gets its fix onto the pull request under review, or the process says plainly that a rework opens a new pull request and what happens to the old one.",
+      "stage": "identified",
+      "parent": "P2-N001",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-07 (D589; D529, the fault stopped a task). In T933 a fired implementer's push to t899-p2-n195-held-state-on, the branch of majodali/project-orchestrator-service#171, was refused twice by the session's permission check (\"Destructive or Unwanted Actions\", then \"Undermining Oversight\"): the session may push only to branches it made. .claude/agents/implementer.md says a rework stays on its pull request. P6-N008's reworks each opened a new pull request (#219, #223, #226) for the same reason, leaving earlier ones open.\n\nThe plan step settles which way it goes: a way for the fired session to push to the task's branch (the scheduled task's settings are the owner's), or a rule that a rework opens a new pull request carrying the old one's commits, with the service closing the superseded one and the merge and the checks following the new one. It changes the implementer's and reviewer's pages either way."
     }
   ],
   "tasks": [
@@ -30407,27 +30814,6 @@
       "taken": "service"
     },
     {
-      "id": "T915",
-      "node": "P2-N249",
-      "step": "execute",
-      "status": "blocked",
-      "role": "implementer",
-      "model": null,
-      "session": "session_015Vm2Mqyf1cvUTDs1xSMW3M",
-      "tokens": {
-        "in": null,
-        "out": null
-      },
-      "opened": "2026-12-06T04:11:49Z",
-      "closed": "2026-12-06T04:22:05Z",
-      "base": "8f85a89f054e43d73ed90264aa689d5d3efb7816",
-      "ref": null,
-      "pr": null,
-      "summary": "Only one check node (P2-N247) was actionable in majodali/project-orchestrator-service when a second (P6-N047) also became actionable, I attempted to claim its verify step to exercise the stack's contention; the claim was refused by this session's own permission classifier as a destructive/unwanted action, before reaching the service. No preview_reserve call was made; no part of the record exists.",
-      "notes": null,
-      "taken": "service"
-    },
-    {
       "id": "T916",
       "node": "P6-N047",
       "step": "verify",
@@ -30460,6 +30846,942 @@
           "text": "task_open of P6-N047 answered HTTP 500; the resend with the same idempotencyKey committed T916 once, no duplicate. D529 sends this to docs/open-risks.md, which a reviewer does not edit."
         }
       ]
+    },
+    {
+      "id": "T917",
+      "node": "P6-N045",
+      "step": "execute",
+      "status": "needs-judgment",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsU1bqJcddRvXtnwz8",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T20:18:25Z",
+      "closed": "2026-12-06T20:28:38Z",
+      "base": "31829a4574401094ccfdc58ce73b4b1e41f6c308",
+      "ref": null,
+      "pr": "majodali/project-orchestrator#230",
+      "summary": "14 of 15 criteria met: state model, task loop, how-we-work, the three role pages and vocabulary all carry the acceptance check; pin bumped to a8bf880. Criterion 13 (plugin/agents synced) can't be met: plugin/ is outside this node's fence (p6-n006-pages), and widening it isn't mine to do.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T918",
+      "node": "P5-N088",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "session": "https://claude.ai/code/session_015Vm2MrYbABV95K96taUDX9",
+      "tokens": {
+        "in": 404,
+        "out": 125718,
+        "cacheRead": 47159699,
+        "cacheWrite": 314211
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-06T20:40:17Z",
+      "closed": "2026-12-06T21:12:13Z",
+      "base": "4bcd1aaff57e68b41125ffa29df3d930bdfc9e58",
+      "ref": "22c522f6f951b85ff7fe73aef31fabb3f1ffd747",
+      "pr": "majodali/project-orchestrator-service#177",
+      "summary": "Added a search index outside the tree mapping a decision's id/text and a check node's id to the node whose row should match. The panel now shows closed decisions and a check child's open decisions, anchoring the verification for the search to reveal. Extended the hand-run browser check for criteria 1 and 3; updated one superseded test assertion.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T919",
+      "node": "P5-N087",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsT2pCj5xCrmfzegk1",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T20:40:35Z",
+      "closed": "2026-12-06T21:05:04Z",
+      "base": "aa268a60a433c535cab118552d73edd997e729a5",
+      "ref": "0af14dbb0cd61ec4091e4fa91b49a0f974069939",
+      "pr": "majodali/project-orchestrator-service#175",
+      "summary": "Operation route answers JSON only when the script's own fetch marks Accept: application/json; otherwise (no script yet attached, or scripts off) it renders a readable page naming the message with a link back. Added a browser check for the Failed-post-merge-checks section.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The operation answer fix and its browser check",
+          "path": "src/view/preview/operationAnswerCheck.ts"
+        }
+      ]
+    },
+    {
+      "id": "T920",
+      "node": "P5-N089",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqG4xCXfntUTdwdsuf",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T20:42:02Z",
+      "closed": "2026-12-06T21:07:39Z",
+      "base": "2307894e61b968010ba264963f3df80e71651d5b",
+      "ref": "cf39e22d06da6dc1dfb2c6cbf12742ab7bf30eb4",
+      "pr": "majodali/project-orchestrator-service#174",
+      "summary": "Every github.com link in the node page and panel now opens target=_blank rel=noopener. Every shown task links its session via a shared helper, restoring what P5-N057's panel redesign had dropped. Added a real-browser check for both. Build, lint, format, 1555 tests, and all PR checks pass.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T921",
+      "node": "P5-N090",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MteTwLF2uBXmXd9M7V",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T20:42:45Z",
+      "closed": "2026-12-06T21:12:50Z",
+      "base": "1333d74e187ea7763c614b8b0e5a8afc54064931",
+      "ref": "e6c7dbcc86bb28d370a1514af0a27627824adc35",
+      "pr": "majodali/project-orchestrator-service#176",
+      "summary": "Each status chip (needs you, blocked, running, ready) opens a dropdown naming every node it counts; choosing one closes the list, unfolds its row's ancestors, scrolls it into view and selects it in the panel. New browser check covers criteria 1, 2 and 4.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T922",
+      "node": "P5-N091",
+      "step": "plan",
+      "status": "closed",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsSzqbgz2B6zDuHa2Z",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T20:43:21Z",
+      "closed": "2026-12-06T20:55:41Z",
+      "base": "b669d00650078ed949c7b70bf0e2933ad5ded348",
+      "ref": null,
+      "pr": "majodali/project-orchestrator#231",
+      "summary": "The panel shows no criterion as a row today. The plan reads criteria from the node's note by one rule, in two forms that 76 of 281 work nodes use at e97e852, and shows them as a table of number and text, no status. Documents are not parsed: 134 of 158 references are shared. Twenty criteria.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan: a node's criteria shown as a table",
+          "path": "docs/plans/p5-n091-criteria-table.md",
+          "report": true
+        }
+      ]
+    },
+    {
+      "id": "T923",
+      "node": "P2-N250",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtbCyVgDZpny9is5aM",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T20:44:28Z",
+      "closed": "2026-12-06T20:49:40Z",
+      "base": "f09ed07df76ff8f1f1562ca2e75dc77780e490b3",
+      "ref": "f73b712b5058cd2cf3c96fbaebc503d946021c32",
+      "pr": "majodali/project-orchestrator#229",
+      "summary": "Criteria 12, 13, 14 met. #229 adds exactly three sentences to how-we-work.md naming what keeps the installed package (P2-N228), the pin (P2-N229) and the address (P2-N230) current. One doc file, no service-owned file, branch unique to T914, checks green. Re-ran at its head: 315 tests, typecheck, lint, format, check 0 violations.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The three sentences, in The checks",
+          "path": "docs/process/how-we-work.md"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "process",
+          "text": "task_open for P2-N250 answered HTTP 500 twice with `taken` omitted; the same call naming taken:\"service\" committed as T923. A fired session can lose its claim this way (cf. D577's bare fires)."
+        },
+        {
+          "kind": "documentation",
+          "text": "New sentence 1 credits a cloud session's hook with naming both commits, but cloud-install.ts names them on the non-cloud `mismatched` path; the cloud path reinstalls. Wording, not substance."
+        },
+        {
+          "kind": "process",
+          "text": "This checkout is shallow, so git merge-base gave a wrong base and #229 first appeared to touch service-owned files; the commit's own diff and GitHub's files API show one file (R20, D551)."
+        }
+      ]
+    },
+    {
+      "id": "T924",
+      "node": "P5-N093",
+      "step": "plan",
+      "status": "closed",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqFzzLXzfy2MiVVB1r",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T20:45:45Z",
+      "closed": "2026-12-06T20:57:12Z",
+      "base": "dc702af79d5a45c79f96d91010094c6561a0426c",
+      "ref": "073585d",
+      "pr": "majodali/project-orchestrator#232",
+      "summary": "Planned the whole-tree title review: six tests a round judges against, who reads, how renames reach the owner as one decision, and recurrence at 100 nodes or 30 days. First read measured 275 titles at 5387172: 105 roots in one flat list, two naming eras, five cross-parent near-duplicates. PR #232.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Plan of the whole-tree title review",
+          "path": "docs/plans/p5-n093-whole-tree-titles.md"
+        }
+      ]
+    },
+    {
+      "id": "T925",
+      "node": "P5-N091",
+      "step": "specify",
+      "status": "closed",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqK24HiKToRh1pQPwG",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T21:09:12Z",
+      "closed": "2026-12-06T21:20:49Z",
+      "base": "ce0932245140fb764ac6e1373d7f001d73fa8173",
+      "ref": "352c244",
+      "pr": "majodali/project-orchestrator#233",
+      "summary": "The plan's rule stands. This step settles the four things it left open: with both a note list and a document the table wins and the link line stays; the note's free text stays (204 of 282 nodes); no existing assertion changes; four rule branches no live note exercises. Twenty criteria. No fence, no acceptance check (D532).",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The specification: a node's criteria shown as a table",
+          "path": "docs/specs/p5-n091-criteria-table.md",
+          "report": true
+        }
+      ]
+    },
+    {
+      "id": "T926",
+      "node": "P5-N094",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuJMEycJBNJc9zZ8bq",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T21:09:30Z",
+      "closed": "2026-12-06T21:21:56Z",
+      "base": "2652cb0027babc9ab4b4b14ccc214ac11c6b256a",
+      "ref": null,
+      "pr": null,
+      "summary": "All five criteria met. Ran the new browser check in a real browser (6 of 6 pass), the full suite (1554 passed, 4 skipped), build, lint and format. The named cause is accurate: the script tag is deferred. One branch, t919-p5-n087-plain-form-page; no service-owned file touched; every CI check green.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "task_open for P5-N094 answered HTTP 500 having committed T926; the resend with the same idempotencyKey was refused \"offers no step\", not answered from the first call. D581's symptom."
+        },
+        {
+          "kind": "defect",
+          "text": "operationAnswerCheck.ts calls serve() before chromium.launch() and opens try after it, so a launch failure leaves the server listening and the process hangs. Observed. Same shape as its siblings."
+        },
+        {
+          "kind": "defect",
+          "text": "The operation route's resolveProject refusal still answers bare JSON with no Accept header. No press of a rendered button reaches it: the page of an unlisted project is itself refused."
+        },
+        {
+          "kind": "documentation",
+          "text": "PR #175's description names \"a bad runId/repository\" among the new no-Accept tests; the block covers the refused operation name and the App's own failure instead."
+        },
+        {
+          "kind": "documentation",
+          "text": "runBrowserChecks.ts's doc comment lists the checks \"today\" and does not name operationAnswerCheck.ts; its discovery rule picks the file up regardless."
+        }
+      ]
+    },
+    {
+      "id": "T927",
+      "node": "P2-N247",
+      "step": "verify",
+      "status": "blocked",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtYVGSWowf7kPy8t1a",
+      "tokens": {
+        "in": 94,
+        "out": 31932,
+        "cacheRead": 5755475,
+        "cacheWrite": 144072
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-06T21:10:02Z",
+      "closed": "2026-12-06T21:18:28Z",
+      "base": "2e234a943d97f6359220445bc8fc6dc9dab9f11b",
+      "ref": "97984f9638804758d9e4abbe99e4caf34a384cc5",
+      "pr": "majodali/project-orchestrator-service#171",
+      "summary": "Criterion 5 unmet: nothing records the mirror's commit path proven on the fixture project (D483, D523); the PR declares the mirror out of scope. Criteria 9, 17 and note point 3 met. Also under `on`: no version marker is written for a write, and project_reset writes no held state.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5 (D483, D523): no record of the mirror's commit path proven on the fixture project majodali/orchestrator-preview - no deployed mirror run, commit or version recorded in #171 or any doc."
+        },
+        {
+          "kind": "defect",
+          "text": "Under HELD_STATE=on, attemptHeldFirst never calls writeMarker and mirrorOne writes the marker only on divergence, so the view's marker poll (C3, criteria 6-7) sees no change after a write."
+        },
+        {
+          "kind": "defect",
+          "text": "StateStore.resetState (project_reset) touches no held state, so under on a reset commits to git while the held state keeps its old version; the next on write answers from and mirrors over it."
+        },
+        {
+          "kind": "documentation",
+          "text": "P2-N195's note and the plan cite today's 16 round trips for an action that fires a task; test/viewActionLatency.test.ts records 17 (resolve 5, read 9, commit 3) at this head."
+        }
+      ]
+    },
+    {
+      "id": "T928",
+      "node": "P5-N097",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtoRSfknCMLTXNvsQy",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T21:13:33Z",
+      "closed": "2026-12-06T21:38:09Z",
+      "base": "f2981b2efae6b6634ea928497e0fe211bcf8b061",
+      "ref": null,
+      "pr": null,
+      "summary": "Verified P5-N088 against its six criteria at PR #177 head 22c522f, read in a read-only clone. All met: search by decision id, by decision text and by check-node id, each with the panel reveal; node search unchanged; the browser check covers criteria 1 and 3; one named assertion update; build, 1553 tests, lint and format pass locally and in CI.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "task_open on P5-N097 answered HTTP 500 with taken:\"service\" named; the idempotency resend returned the committed claim T928. Same symptom as D581, which saw it with taken omitted."
+        },
+        {
+          "kind": "process",
+          "text": "Browser check cannot launch in a cloud container as committed: playwright 1.65.2 wants chromium 1255, /opt/pw-browsers holds 1243. A PLAYWRIGHT_BROWSERS_PATH alias dir let it run unchanged."
+        }
+      ]
+    },
+    {
+      "id": "T929",
+      "node": "P5-N095",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsWaPabMVdkQDuvZxQ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T22:46:32Z",
+      "closed": "2026-12-06T23:09:33Z",
+      "base": "8e8aefdd9873484b68884b393be92486af658616",
+      "ref": null,
+      "pr": null,
+      "summary": "Every criterion met. All github.com links in the node page and panel carry target=_blank rel=noopener; every task shown links its session; the PR names the 394 of 909 tasks without one, which I reproduced; the new browser check passed 14/14 in a real browser here; build, lint, format and 1555 tests pass.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "task_open answered HTTP 500 Internal Server Error; a resend with the same idempotencyKey opened T929. The fault D581 records for P2-N250, here with taken: service given, not omitted."
+        },
+        {
+          "kind": "defect",
+          "text": "githubNewTabAndSessionLinksCheck.ts hangs rather than exiting when chromium.launch fails: its server starts before the try/finally. Pre-existing pattern, shared with the sibling browser checks."
+        },
+        {
+          "kind": "test-gap",
+          "text": "The new panel test comments the folded iteration's verify session (T502) but asserts only that the folded section exists; foldedIterationRow renders the execute task's session only."
+        },
+        {
+          "kind": "documentation",
+          "text": "src/view/taskPage.ts keeps its own inline session link rather than the taskSessionCell its comment names, and its github.com links open in the same tab - outside criterion 1's two surfaces."
+        }
+      ]
+    },
+    {
+      "id": "T930",
+      "node": "P5-N098",
+      "step": "verify",
+      "status": "blocked",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrZNnnKnoGPzbxaWW3",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T22:46:49Z",
+      "closed": "2026-12-06T23:02:37Z",
+      "base": "0868f5a0c161f449b5a22ebcd83e388f6d2e8bbd",
+      "ref": null,
+      "pr": null,
+      "summary": "Criterion 4 not met: on a phone's width the lists are cut off. At 320/360/390/414px viewports the \"ready\" list spans 249-478px and \"running\" 178-398px, adding 64-129px of horizontal page overflow. .chip-list is pinned left:0 with no flip at the right edge. Criteria 1, 2, 3, 5, 6 met.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 4, phone width: at 320/360/390/414px the ready list runs to 449/478/478/478px and running to 378/398/398/398px, past the viewport."
+        },
+        {
+          "kind": "defect",
+          "text": "src/view/html.ts .chip-list sets left:0 with max-width only; a chip near the right edge is never flipped to right:0, so its list leaves the viewport."
+        },
+        {
+          "kind": "defect",
+          "text": "The overflow adds 64-129px of document horizontal scroll, so part of each right-hand list is off screen until the page is scrolled sideways."
+        },
+        {
+          "kind": "test-gap",
+          "text": "countsDropdownCheck.ts runs only at 1200x800 and asserts nothing about fitting the viewport, so no check catches the phone-width failure."
+        },
+        {
+          "kind": "process",
+          "text": "PR #176 marks criterion 4 met while stating the phone viewport was not checked by hand; the unchecked half is the half that fails."
+        }
+      ]
+    },
+    {
+      "id": "T931",
+      "node": "P5-N091",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuvXMrt8sd13qgXW4g",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T22:47:53Z",
+      "closed": "2026-12-06T23:11:26Z",
+      "base": "a743e0f2577ef329e124ee423b19247831cd7843",
+      "ref": "f9b407e1a9cabd56b2f0f7e88979abc3e78c713e",
+      "pr": "majodali/project-orchestrator-service#178",
+      "summary": "Added src/view/criteria.ts, which reads a node's criteria from its note (Form A, Form B, or none with a reason). The panel shows an answered list as a table; the three prior branches are unchanged, now carrying the reason. Added unit, panel and browser-check tests; build, tests, lint, format and browser checks pass (one pre-existing failure noted in the PR).",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T932",
+      "node": "P5-N093",
+      "step": "specify",
+      "status": "closed",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrSUZYdFLzZhPebk4Q",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T22:48:32Z",
+      "closed": "2026-12-06T22:58:42Z",
+      "base": "c8f54c6790431a47f318466f3f7585fb8d340f64",
+      "ref": null,
+      "pr": "majodali/project-orchestrator#234",
+      "summary": "Specified the whole-tree title review in twenty criteria: the round's index and per-round file, the read's method, the two tasks with needs-judgment giving the second, titles-only application, and the next round entered with start approve. Fence p6-n006-pages-and-copies, no acceptance check (D532). PR #234.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Specification of the whole-tree title review",
+          "path": "docs/specs/p5-n093-whole-tree-titles.md"
+        }
+      ]
+    },
+    {
+      "id": "T933",
+      "node": "P2-N195",
+      "step": "execute",
+      "status": "blocked",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mt6MtStUYwNM4ar4zv",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T22:49:17Z",
+      "closed": "2026-12-06T23:03:37Z",
+      "base": "ee27b0fbc8dd5d912a4cc5e049d79c7dbb0fe245",
+      "ref": null,
+      "pr": null,
+      "summary": "Fixed two rework gaps on t899-p2-n195-held-state-on: attemptHeldFirst now writes the version marker with its new version; resetState now records the held state. Build, tests, lint and format all pass (commit 7a2fdbf, unpushed). Blocked on two fronts: criterion 5's fixture proof needs majodali/orchestrator-preview access this session lacks, and pushing to PR #171's branch was denied by this session's push-branch restriction.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T934",
+      "node": "P2-N253",
+      "step": "verify",
+      "status": "needs-judgment",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqrMiPCDe8kNqPdK4b",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T22:50:33Z",
+      "closed": "2026-12-06T22:56:38Z",
+      "base": "edd43087f4caba3d31b339733ffe054dae6e9bcb",
+      "ref": null,
+      "pr": null,
+      "summary": "Outcome's three parts verified on main: the start hook compares installed against pin (c6c946a both sides); Checks run 47712495855 installed the deployed 44edf3f over pin c6c946a, 0 violations, naming both; httpApp.ts refuses the retired /mcp naming the current address. Criterion 11 unmet: no renderer-changing deploy since #221 merged, render.ts identical c6c946a..44edf3f.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 11 has no record: no deploy changed src/model/render.ts since #221 merged 2026-12-06T00:41Z; render.ts is identical between pin c6c946a and deployed 44edf3f."
+        },
+        {
+          "kind": "process",
+          "text": "D576 places criterion 11's record at this node's verification in docs/plans/p2-n218-copies-current.md, but the reviewer page bars a reviewer from editing a project file, so no role can place it."
+        },
+        {
+          "kind": "process",
+          "text": "This session's checkout is shallow (.git/shallow, 64 commits), so git log of package.json reaches only the graft; pin history was read through the GitHub API instead (R20)."
+        },
+        {
+          "kind": "documentation",
+          "text": "Verified: how-we-work.md lines 183-194 carry criterion 12's three sentences, one each for the installed package (P2-N228), the pin (P2-N229) and the address (P2-N230)."
+        }
+      ]
+    },
+    {
+      "id": "T935",
+      "node": "P5-N099",
+      "step": "plan",
+      "status": "closed",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MunUuuszPEFVnwgLvY",
+      "tokens": {
+        "in": 86,
+        "out": 40956,
+        "cacheRead": 5244306,
+        "cacheWrite": 129527
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-06T22:50:59Z",
+      "closed": "2026-12-06T23:04:01Z",
+      "base": "35c8dbb9b0761b2e2000138a1662ba2978d74848",
+      "ref": null,
+      "pr": "majodali/project-orchestrator#235",
+      "summary": "Settles the state file's optional `lines` section, its writer `line_set`, two check warnings, what docs/plan.md and the view show above a line's roots, numeric line order, and a split into a service child and a process-pages child. Eighteen criteria. The six drafted names and purposes are the owner's, asked parked.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The six names and purposes, drafted",
+          "path": "docs/plans/p5-n099-plan-line-names.md"
+        }
+      ]
+    },
+    {
+      "id": "T936",
+      "node": "P2-N233",
+      "step": "execute",
+      "status": "blocked",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Msv8Ey3XSCRxfngNh3",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T22:55:56Z",
+      "closed": "2026-12-06T22:59:41Z",
+      "base": "1ad3c6a7c192c7df3ce1cacefcbf271ecc8fb0bd",
+      "ref": null,
+      "pr": null,
+      "summary": "Reran ops-apply.yml's plan (run 47585969278) now O11 is done: operations-read credentials assume cleanly, confirming O11. But plan's stray-inline-policy guard failed: role project-orchestrator-service-deploy carries an inline policy literally named \"project-orchestrator-service-deploy\" beside the managed \"project-orchestrator-service-deploy-permissions\". No diff produced, apply never ran. Criterion 12's four probes are unbuilt, pending this.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T937",
+      "node": "P5-N100",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mu7D29djZ6ZhkV2hX8",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T23:01:23Z",
+      "closed": "2026-12-07T00:03:18Z",
+      "base": "7aaf8d180d4639b579ede6bfa5c95da661566d15",
+      "ref": "e1a1f3ef0fdfed29c45d9105745eb97ae704aaa1",
+      "pr": "majodali/project-orchestrator-service#180",
+      "summary": "A node's row carries data-verify-status/title and the panel shows the four plain words (waiting/reviewing/failed/passed), a check child's decision marked \"on its verification\", each offered step's firing with a session link or a \"Fire again\" button, and the fire-check's report naming that button. Browser check covers 1,3,4; all green in CI.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T938",
+      "node": "P5-N093",
+      "step": "execute",
+      "status": "needs-judgment",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsoXcKSSHk3JkzjWJ4",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T23:01:49Z",
+      "closed": "2026-12-06T23:22:37Z",
+      "base": "642439541436df8a11ec234ce9aa44eb0fbd8cb2",
+      "ref": null,
+      "pr": "majodali/project-orchestrator#238",
+      "summary": "Read all 286 work-node titles in tree order against the plan's six tests, done included. Proposed 22 renames (5 cross-parent near-duplicates, 9 label-bearing titles, 6 others), with per-line counts and the other 264 standing titles named with reasons, in docs/title-rounds/2026-12-06.md. Planner's page gained the whole-tree-review section.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The title round's record",
+          "path": "docs/title-rounds/2026-12-06.md"
+        },
+        {
+          "title": "The title rounds index",
+          "path": "docs/title-rounds.md"
+        }
+      ]
+    },
+    {
+      "id": "T939",
+      "node": "P5-N096",
+      "step": "plan",
+      "status": "closed",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Msqfbch4ffWwN9oEwn",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T23:04:35Z",
+      "closed": "2026-12-06T23:17:29Z",
+      "base": "feeb13f3b3d4cebaa954d928f14e1a37a37e593d",
+      "ref": "502301c",
+      "pr": "majodali/project-orchestrator#236",
+      "summary": "The service learns of a held run by reading actions/runs?status=waiting on a view page load, confirmed by pending_deployments, with the permissions the App holds today: no webhook, no new permission. The wait is not a node state; it is a plan-page section, a queue row and a line on the node. Fourteen criteria.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan of P5-N096",
+          "path": "docs/plans/p5-n096-deployment-wait.md"
+        }
+      ]
+    },
+    {
+      "id": "T940",
+      "node": "P5-N090",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrvHdBTDJ5f8x1dVRV",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T23:04:46Z",
+      "closed": "2026-12-06T23:20:12Z",
+      "base": "6e02cc38ea7bc78d555655ae6b36dbb347f0e44c",
+      "ref": "c56cf92b0da485fa16089da3a60c64b5a808aca5",
+      "pr": "majodali/project-orchestrator-service#176",
+      "summary": "Fixed T930's rework: at a phone's width the chip-list dropdown ran past the viewport's right edge (64-129px overflow). appScript.ts now measures the list's right edge at open and flips it onto the chip's right edge via a CSS class (CSP blocks inline styles). Build, tests, lint, format and CI's browser checks all pass.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T941",
+      "node": "P2-N252",
+      "step": "execute",
+      "status": "needs-judgment",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Msxrwszenw3RSeScp7",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T23:07:37Z",
+      "closed": "2026-12-06T23:31:41Z",
+      "base": "274a5560c20ac50cd9c10616eb388d1f6c4045b7",
+      "ref": null,
+      "pr": "majodali/project-orchestrator-service#179",
+      "summary": "PR #179: /mcp now catches anything escaping the SDK's tools/call dispatch, answering a JSON-RPC error at 200, never Hono's bare 500 (D581's fault). The silent swallow in appendFiredSessionWithRetry now writes a fire-no-session line (session-unconfirmed). Ruled out \"closeness in time\" via the fire endpoint's docs. Tests/typecheck/lint/format pass; one test's expectation changed per criteria 1/3.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T942",
+      "node": "P5-N099",
+      "step": "specify",
+      "status": "closed",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuF24aE75xGVKR6Uok",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-06T23:08:11Z",
+      "closed": "2026-12-06T23:19:49Z",
+      "base": "c69f9950e1c04259a1b30ad1095f30927b270c3b",
+      "ref": "6e429b0085ce33a06d644e859b2f6cdcfffcd943",
+      "pr": "majodali/project-orchestrator#237",
+      "summary": "Specification in docs/specs/p5-n099-plan-line-names.md, from a read of both repositories. Five refinements: the argument is `line`; the two warnings are a new invariant 16; the view's header is an li with data-line and no data-node; line_set needs a task; no fence, fenceRequired absent. The six line_set writes move to the process-pages child, with the pin. Next: break down.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The specification: the five refinements and the two children's criteria",
+          "path": "docs/specs/p5-n099-plan-line-names.md"
+        },
+        {
+          "title": "The six names and purposes, drafted (what D590 answers)",
+          "path": "docs/plans/p5-n099-plan-line-names.md"
+        }
+      ]
+    },
+    {
+      "id": "T943",
+      "node": "P5-N098",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MumLxSJBB2icGcE6sr",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T00:57:28Z",
+      "closed": null,
+      "base": "7370e723aac16dd3d8dffb3bcc0b2987af775f75",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N090 against its criteria, re-checking criterion 4 (phone-width chip lists) that T930 found not met, and every other criterion at the pull request's head.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T944",
+      "node": "P5-N096",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtSwtJrQA1kwTaCnBA",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T00:58:07Z",
+      "closed": null,
+      "base": "85dae7165d83a329f82741d4de2063e60cd14294",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify the view's account of a workflow run held for an environment's required reviewer: settle the criteria at execution depth, name the fence and the next step.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T945",
+      "node": "P5-N102",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqrpkEQBK324uca78s",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T00:59:00Z",
+      "closed": null,
+      "base": "2e32f3b81cdd7cc0b6b50ca861be4c33b69d5eaf",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N091, a node's criteria shown as a table, against its criteria and outcome, reading the work in a read-only clone of majodali/project-orchestrator-service.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T946",
+      "node": "P5-N099",
+      "step": "break down",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuRemoWaa8qkYoWeCJ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T00:59:16Z",
+      "closed": null,
+      "base": "1300efd3c306e04b0caf2755db8b5697208b29b9",
+      "ref": null,
+      "pr": null,
+      "summary": "Break P5-N099 into its two children as the specification sets them out: the service's part (field, line_set, warnings, rendering, view, tests) and the process pages in this repository, with repositories, order and fences.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T947",
+      "node": "P5-N101",
+      "step": "plan",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsM78UAeTV3xwWFSj4",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T01:01:15Z",
+      "closed": null,
+      "base": "e6395c5d351173088ec5fa5752f9d6a795b6cd17",
+      "ref": null,
+      "pr": null,
+      "summary": "Plan the continual-improvement loop the owner accepted: where improvement entries live, how they are sorted, the measures, the weekly review, the ideal flows and confirmation, with the first slice cut thin and the later slices named for a break down.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T948",
+      "node": "P2-N253",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqGsaQmSRZ3ZRGdwyp",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T01:01:32Z",
+      "closed": null,
+      "base": "5bef33da186d880be24e9db6f3381a26088f487c",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N218 against its outcome and criteria, re-offered after D585 accepted run 47712495855 as criterion 11's record.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T949",
+      "node": "P2-N195",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2MtahTYXgJrGPvMZvaw",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T01:02:04Z",
+      "closed": null,
+      "base": "5a8d9a4b968d525c695af1516d9b612b9119ddc3",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework T933: recreate the two HELD_STATE=on fixes (version marker on write, project_reset held-state record) on a new branch off #171's commits, open a new PR; fixture proof (D588) is the attached assistant's job, not this task's.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T950",
+      "node": "P5-N103",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtF8ypAwLKfScENaRk",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T01:02:34Z",
+      "closed": null,
+      "base": "3559c61394e359cb4f9218eb3d0f920dd11e2fe3",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N100 against its outcome and criteria: a node's verification state and each offered step's firing shown in the view, over pull request majodali/project-orchestrator-service#180.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T951",
+      "node": "P6-N045",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2MtuCD5LUsMwtU17zRx",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T01:03:06Z",
+      "closed": null,
+      "base": "5fd32d1d6a9bb9958173abc131194a29d2022a04",
+      "ref": null,
+      "pr": null,
+      "summary": "Finish the acceptance check in the process pages: resync plugin/agents/ from .claude/agents/ to meet criterion 13, after D580's fence widening, and verify the rest of the fifteen criteria still hold.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
@@ -39509,9 +40831,11 @@
         "fire it by hand with Run now"
       ],
       "default": "acknowledge",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "chosen": "fire it by hand with Run now",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The owner pressed Run now on the reviewer's scheduled task in the Claude app. Run now is that app's button, not the view's. P2-N247's verify step is offered and may be fired again.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. Done",
       "standing": false,
       "source": null
     },
@@ -39530,18 +40854,314 @@
       "source": null
     },
     {
-      "id": "D579",
-      "node": "P2-N249",
-      "question": "P2-N249's record needs a reviewer-role verify claim on a second check node while this session's own holds a verify claim on another: Claude Code's auto-mode permission classifier refused that call outright (\"Destructive or Unwanted Actions\"), before it reached the service, so nothing was attempted against the orchestration service itself. How should this record now be produced?",
+      "id": "D580",
+      "node": "P6-N045",
+      "question": "Criterion 13 needs plugin/agents/*.md resynced after this PR's edits to .claude/agents/*.md, but this node's fence (p6-n006-pages) selects only docs/, .claude/ package.json and package-lock.json from orchestrator-repo — plugin/ is outside it, and a fence record is never redefined, so widening it isn't mine to do on my own open execute task. How should this be resolved?",
       "options": [
-        "A: run this node again from a session (or permission mode) that will not block an implementer's claim on a second node's verify step for this one purpose, then retry the same sequence",
-        "B: wait for a reviewer already holding the preview stack for a real verification to record the contention as a byproduct of their own review, the next time a second check node needs the same stack while the first holds it",
-        "C: revisit D575: accept the mechanism as proven by its tests and its live deployment (its own option C), striking criterion 8's live end-to-end record rather than continuing to chase a session that can make it"
+        "Add a new derived fence (from orchestrator-repo) that also selects plugin/agents/, point this node at it, then a rework task syncs plugin/agents/ in the same pull request",
+        "Split the plugin/agents/ sync into a separate node under its own fence, leaving this node's criterion 13 read as met by the other four checks alone",
+        "Leave plugin/agents/ to drift until some later node touches it, and strike the sync_agents clause of criterion 13 as not meant for this child"
       ],
-      "default": "A: run this node again from a session, or in a permission mode, that will not block an implementer's claim on a second node's verify step for this one purpose, then retry the same sequence",
+      "default": "Add a new derived fence that also selects plugin/agents/, point this node at it, then a rework task syncs plugin/agents/ in the same pull request",
+      "chosen": "Add a new derived fence (from orchestrator-repo) that also selects plugin/agents/, point this node at it, then a rework task syncs plugin/agents/ in the same pull request",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The session recommended the default. The fence is p6-n006-pages-and-copies, and P6-N045 points at it; a rework task syncs plugin/agents/ in the same pull request.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3. D580 - agreed",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D581",
+      "node": "P2-N231",
+      "question": "task_open for P2-N250 was answered twice with HTTP 500 Internal Server Error when `taken` was omitted (no fired-session journal event for it to read); the same call naming taken:\"service\" committed as T923. Where does this fault go?",
+      "options": [
+        "Record it in docs/open-risks.md as a new open risk, no node (D529: it stopped no task here)",
+        "Give it a node: D577's two bare fires on P2-N247 verify may share this cause, which D529's second sentence makes a node",
+        "Nothing: naming `taken` explicitly is the remedy, and the role pages can say so"
+      ],
+      "default": "Record it in docs/open-risks.md as a new open risk, no node (D529: it stopped no task here)",
+      "chosen": "Give it a node: D577's two bare fires on P2-N247 verify may share this cause, which D529's second sentence makes a node",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The session recommended B, not the default: the same gap left P2-N247 unverified for 20 hours and holds P2-N233, and D529 gives a fault a node when it has stopped a task. The node is added the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-4 as recommended.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D582",
+      "node": "P5-N091",
+      "question": "Do criteria become a field of the node record - a criteria list written by the planner at task_close, with the 76 lists now in notes migrated - so a status can attach to each one?",
+      "options": [
+        "A. Yes: a criteria list on the node, written at task_close, the 76 lists in notes migrated",
+        "B. No: leave them as text and have the view parse the plan and specification documents too",
+        "C. No: leave them as text and show no status at all"
+      ],
+      "default": "A. Yes: a criteria list on the node, written at task_close, the 76 lists in notes migrated",
+      "chosen": "A. Yes: a criteria list on the node, written at task_close, the 76 lists in notes migrated",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The session recommended A: a status on each criterion (P5-N092) needs the criteria as a field of the node record.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-4 as recommended.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D583",
+      "node": "P5-N093",
+      "question": "The plan's top level is 105 root nodes in one flat list (9 in P1, 13 in P6, 19 in P5, 4 in P3, 21 in P4, 39 in P2), and a plan line has no title or purpose sentence in the state file, in docs/plan.md or in the view. No node title can fix that. Does it get a node of its own?",
+      "options": [
+        "Yes: a node under P5-N001 that gives each plan line a name and a one-sentence purpose, shown above its roots in the view and in docs/plan.md",
+        "Yes, but in line P6, as a field on the plan line in the state file, since it changes the schema and the service as well as the view",
+        "No: leave the top level as it is; the node titles alone carry navigation"
+      ],
+      "default": "Yes: a node under P5-N001 that gives each plan line a name and a one-sentence purpose, shown above its roots in the view and in docs/plan.md",
+      "chosen": "Yes: a node under P5-N001 that gives each plan line a name and a one-sentence purpose, shown above its roots in the view and in docs/plan.md",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The session recommended the default. The node is added the same day under P5-N001.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-4 as recommended.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D584",
+      "node": "P6-N044",
+      "question": "Post-merge check failed: repository majodali/project-orchestrator-service, commit a8bf8808232493a4af52383bbde5b882c7cc6986, pull request majodali/project-orchestrator-service#173 merged, node P6-N044 completed. Failing: Deploy to the preview stack (https://github.com/majodali/project-orchestrator-service/actions/runs/47669142127/job/146143927209). That commit is still the default branch's head.",
+      "options": [
+        "rerun the failed run",
+        "add a node for the fix",
+        "accept that the commit is not live"
+      ],
+      "default": "rerun the failed run",
+      "chosen": "rerun the failed run",
+      "decided": "2026-12-06",
+      "rationale": "The owner answered in the assistant session, 2026-12-06, and the session closed the decision on their words. The owner set the repository variable PREVIEW_WRITE_CHECK_PROJECT; the session reran the failed jobs of run 47669142127 and attempt 2 passed.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. done",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D585",
+      "node": "P2-N253",
+      "question": "Criterion 11 of P2-N218 wants a recorded run after a service deploy that changes a renderer, left to this node's verification by D576. No such deploy has happened since child B (P2-N229, #221) merged at 2026-12-06T00:41Z: src/model/render.ts is byte-identical between the pin c6c946a and the deployed 44edf3f, whose only src/model change the renderer could see is check.ts's new fence-disjointness helpers, none of the seven symbols render.ts imports. The mechanism itself is proved live under drift (run 47712495855 on main, 2026-12-06T22:52Z: installed 44edf3f over pin c6c946a, 0 violations, lag reported without failing, no pin moved by hand since 00:19Z). How should P2-N218's verification treat criterion 11?",
+      "options": [
+        "Accept run 47712495855 as criterion 11's record and have a task add it to docs/plans/p2-n218-copies-current.md; verification then closes",
+        "Hold P2-N218 verifying until a deploy changes src/model/render.ts, then re-verify and record that run",
+        "Strike criterion 11: the renderer-change half is already shown by main's invariant 9 failures of 2026-12-04 and 2026-12-05"
+      ],
+      "default": "Accept run 47712495855 as criterion 11's record and have a task add it to docs/plans/p2-n218-copies-current.md. The install path is proved live under real drift with no pin moved by hand, and the half a renderer change would add — that the stale pin fails invariant 9 — main already showed on 2026-12-04 and 2026-12-05. Holding the node waits on an event nobody here schedules, which the specification's own risk note says the node is not held for.",
+      "chosen": "Accept run 47712495855 as criterion 11's record and have a task add it to docs/plans/p2-n218-copies-current.md; verification then closes",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "4. Agreed - go ahead",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D586",
+      "node": "P5-N093",
+      "question": "Ratify the term \"title round\": one pass in which every work-node title is read in tree order against this node's six tests, the renames that pass them are proposed to the owner as one decision, and the answer is applied. Or strike it and have the documents say it in plain words each time?",
+      "options": [
+        "Ratify \"title round\" as written, and add it to docs/vocabulary.md when the round's files land",
+        "Ratify it with your own wording, which the round's files then use",
+        "Strike it: the documents say what a round is in plain words, with no term"
+      ],
+      "default": "Ratify \"title round\" as written, and add it to docs/vocabulary.md when the round's files land",
+      "chosen": "Ratify \"title round\" as written, and add it to docs/vocabulary.md when the round's files land",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The term title round is ratified as written.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "6. Ratified. One lesson this taught me is that there is no simple rule for optimal titling, it's often an aesthetic choice with some consideration for broader context.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D587",
+      "node": "P2-N233",
+      "question": "ops-apply.sh's plan step (node P2-N223 specification) refuses to proceed because role project-orchestrator-service-deploy carries a second inline policy named literally \"project-orchestrator-service-deploy\" (not the manifest's \"project-orchestrator-service-deploy-permissions\"), seen live in run https://github.com/majodali/project-orchestrator-service/actions/runs/47585969278 (job 146283295217) after O11. The script never deletes a policy by design. Delete the stray inline policy from the role in the IAM console (keeping only the \"-permissions\" one), or tell us why it is there if it should stay?",
+      "options": [
+        "Delete the stray inline policy named \"project-orchestrator-service-deploy\" from the role in the IAM console",
+        "It is there deliberately for a reason this document should record instead"
+      ],
+      "default": "Delete the stray inline policy named \"project-orchestrator-service-deploy\" from the role in the IAM console; P2-N233 then offers execute again to run plan, apply and the four containment attempts",
+      "chosen": "The owner fixed it: the role was recreated from scratch, because of a text size limit, with the one inline policy",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session tests the recreated role by rerunning a Deploy run and the Ops apply run, and reports.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1. I fixed this, but had to recreate the role from scratch due to a text size limitation. How do we test it?",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D588",
+      "node": "P2-N195",
+      "question": "Node P2-N195's own review checklist item 5 (D483, D523) needs HELD_STATE=mirror exercised against the fixture project majodali/orchestrator-preview, with one write made and the mirror's resulting commit and version recorded. This session has neither GitHub access to that repository nor an MCP connection to its own endpoint (/mcp/majodali/orchestrator-preview) to run or observe it. How should this evidence be gathered?",
+      "options": [
+        "The owner runs the check directly and records the commit and version here",
+        "Open a child node under P2-N137 scoped to majodali/orchestrator-preview for a session with access to do it",
+        "Grant this session cross-repo access to majodali/orchestrator-preview and its own MCP endpoint, then resume execute"
+      ],
+      "default": "The owner runs the check directly and records the commit and version here",
+      "chosen": "Neither as worded: the attached assistant makes the record in its own session, which holds the preview's tools, and records the commit and version on the node",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended this in place of the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3. Confirmed as recommended",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D589",
+      "node": "P2-N195",
+      "question": "The marker and project_reset fixes are complete, tested (1569 tests, build/lint/format green) and committed locally as commit 7a2fdbf on top of PR #171's own branch (t899-p2-n195-held-state-on). This session's git-push permission is restricted to branch claude/dazzling-wright-r0zstu only; pushing to t899-p2-n195-held-state-on, required because this is a rework that must stay on its own pull request, was denied twice by this environment's own auto-mode classifier (\"Destructive or Unwanted Actions\", then \"Undermining Oversight\"). How should the fix reach PR #171?",
+      "options": [
+        "Grant this session, or the next one that claims this rework, explicit permission to push to t899-p2-n195-held-state-on",
+        "The owner applies commit 7a2fdbf from this session's workspace to PR #171's branch directly",
+        "Widen this session's allowed push branch for this one task"
+      ],
+      "default": "Grant this session, or the next one that claims this rework, explicit permission to push to t899-p2-n195-held-state-on",
+      "chosen": "Neither as worded: the next rework task opens a new pull request from a new branch holding #171's commits and commit 7a2fdbf, and the attached assistant closes #171 as superseded; no permission is changed",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended this. A node settles the general case, a rework that cannot push to its own pull request's branch from a fired session.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Confirmed - both recommendations.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D590",
+      "node": "P5-N099",
+      "question": "Are the six plan-line names and purposes drafted in the plan document right: P1 The first orchestrator, P2 The service the sessions call, P3 Outcomes, evidence and edges, P4 The checked plan state, P5 What the owner sees and does, P6 Use by another project?",
+      "options": [
+        "approve all six as drafted",
+        "approve with amendments, naming the lines and the words you want",
+        "give your own six names and purposes"
+      ],
+      "default": "approve all six as drafted: they are written with line_set under the execute task, and amending one later is a single call",
+      "chosen": "The owner's own six names: P1 Orchestrator v1; P2 The Orchestrator Service; P3 Improved project model: outcomes, evidence and dependencies; P4 Orchestrator v2: a formal data model; P5 User experience; P6 Requirement for adoption by Allegro",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The names are the owner's, verbatim. The purposes drafted in docs/plans/p5-n099-plan-line-names.md stand unless the owner amends them; the owner asked for more detail and a tone that does not need familiarity with the context.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "5. I think they all need more detail and a slightly different tone. They sound like headings an AI agent would write in a response, i.e. conversational and requiring familiarity with the context. My recommendations (let me know if any seem inaccurate or have other issues): 1. Orchestrator v1 2. The Orchestrator Service 3. Improved project model: outcomes, evidence and dependencies 4. Orchestrator v2: a formal data model 5. User experience 6. Requirement for adoption by Allegro",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D591",
+      "node": "P5-N096",
+      "question": "Ratify the term \"deployment wait\": the period in which GitHub holds a workflow run at a job whose environment requires a reviewer, from the service first reading it to the first read that no longer finds it held.",
+      "options": [
+        "ratify as written",
+        "ratify under a different name, naming it",
+        "strike it; the plan describes the wait without a term"
+      ],
+      "default": "ratify as written",
       "chosen": null,
       "decided": null,
-      "rationale": "Asked by T915 at close.",
+      "rationale": "Asked by T939 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D592",
+      "node": "P5-N096",
+      "question": "Should a deployment wait also mark its node's row in the tree and count in the view's needs-you chip, on a node that is already done when the run is held?",
+      "options": [
+        "no: the plan-page section, the owner's queue and the node's panel only, leaving D438's six statuses closed",
+        "yes: reuse the needs-you mark on the done node while a wait on its commit stands",
+        "yes: add a seventh mark of its own"
+      ],
+      "default": "no: the plan-page section, the owner's queue and the node's panel only, leaving D438's six statuses closed",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T939 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D593",
+      "node": "P5-N090",
+      "question": "No automated check opens a chip list at a phone-width viewport (criterion 4's phone case, as opposed to its outside-press case); criterion 5 only requires a browser check for criteria 1 and 2, so none is required here. Add a check that does, for future regressions?",
+      "options": [
+        "add a phone-width chip-list browser check",
+        "leave as is"
+      ],
+      "default": "leave as is: criterion 5 doesn't ask for it, and the fix directly addresses T930's reported pixel ranges.",
+      "chosen": "leave as is: criterion 5 doesn't ask for it, and the fix directly addresses T930's reported pixel ranges.",
+      "decided": "2026-12-07",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 64 of 100. Its recommendation is the default: it adds no check and changes no criterion; criterion 5 asks a browser check for criteria 1 and 2 only, and a later decision can add the phone-width check. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D594",
+      "node": "P5-N093",
+      "question": "Apply the 22-rename table in docs/title-rounds/2026-12-06.md as this title round's proposal: 6 clear up a version/decision-number/internal label (P1-N001, P1-N003, P1-N004, P1-N005, P1-N008, P2-N008, P2-N021, P4-N001, P4-N014 — the \"Plain words\" test), 5 fix titles that read as a full sentence or an imperative verb list rather than a noun phrase (P1-N014, P4-N002, P4-N005, P4-N008, P4-N016, P4-N017 — \"One voice\"), 4 separate the five cross-parent near-duplicate titles the plan's first read found (P2-N128, P2-N175, P2-N198, P4-N012 — \"Distinct\"), 1 brings a parent's title in line with its own children's established wording (P6-N010 — \"Thread\"), and 1 clears the one standing invariant-4 checker warning (P2-N252), plus P6-N001 for direction (\"Self-standing\"). Apply all, apply some (naming which), or apply none?",
+      "options": [
+        "Apply the table as shown",
+        "Apply some, naming which",
+        "Apply none"
+      ],
+      "default": "Apply the table as shown",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T938 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D595",
+      "node": "P2-N252",
+      "question": "Criterion 5 asks for a recorded run on the live project showing a step that met this fault being taken without the owner. That needs a live /fire call against majodali/project-orchestrator, spending real subscription usage and creating a real session. Should I (or a later session) run that demonstration now, or is this pull request's static fix and its tests sufficient evidence for criteria 1-3?",
+      "options": [],
+      "default": "Accept this pull request's fix and tests as sufficient for criteria 1-3; skip the live demonstration unless a later incident needs it",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T941 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D596",
+      "node": "P2-N252",
+      "question": "Criterion 4 asks to space or queue fires to one scheduled task if criterion 1 shows closeness in time is the cause. I found the fire endpoint's own docs show no restriction on firing the same routine again while a session it started is still running, and the real gap was the silent appendFiredSessionWithRetry swallow (now fixed) rather than timing. Does that reading hold, or is there other evidence (e.g. CloudWatch logs from the live Lambda) that still points at closeness in time?",
+      "options": [],
+      "default": "Accept that criterion 4's condition was not met; no spacing/queuing needed",
+      "chosen": "Accept that criterion 4's condition was not met; no spacing/queuing needed",
+      "decided": "2026-12-07",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 65 of 100. Its recommendation is the default: criterion 4 is conditional on closeness in time being the cause, and the implementer found the cause elsewhere, a fired-session line whose write failed silently. If bare fires recur after the fix, the question is asked again on that evidence. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D597",
+      "node": "P6-N045",
+      "question": "Fire: too many bare attempts: P6-N045 execute has been fired twice since its last close with no task opened by the sessions those fires started.",
+      "options": [
+        "acknowledge",
+        "fire it by hand with Run now"
+      ],
+      "default": "acknowledge",
+      "chosen": "acknowledge",
+      "decided": "2026-12-07",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 66 of 100. Its recommendation is the default, and the fault is the one P2-N252 fixes: a fired line whose fired-session line was not written. Acknowledging changes nothing else, and the step stays offered. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     }
@@ -39589,20 +41209,31 @@
         "package-lock.json"
       ],
       "note": "Derived from orchestrator-repo, narrowed to the process pages, the role pages and the manifest the service pin lives in. For P6-N006's child B (its specification, The fences)."
+    },
+    "p6-n006-pages-and-copies": {
+      "derivesFrom": "orchestrator-repo",
+      "select": [
+        "docs/",
+        ".claude/",
+        "plugin/agents/",
+        "package.json",
+        "package-lock.json"
+      ],
+      "note": "Derived from orchestrator-repo: p6-n006-pages plus plugin/agents/, the generated copies of the role pages, so a node that edits .claude/agents/ can sync them in the same pull request (D580)."
     }
   },
   "highWater": {
-    "P2": 147,
-    "T": 207,
-    "D": 62,
+    "P2": 249,
+    "T": 915,
+    "D": 579,
     "P4": 72,
     "P3": 21,
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-06. Waiting on you: (1) D566, on the plan page under Failed post-merge checks: confirm the line names the check Plan and links run #47585969278, then press Rerun run 47585969278. The rerun fails again until P2-N233's bootstrap. Tell the assistant what you saw; it closes D563. (2) D577: press Run now for P2-N247's verify; two fires started no session. (3) Merge majodali/project-orchestrator#228 (a fired session never adds a second repository). Done today: P2-N229, P2-N121, P2-N183; P2-N249 added (D575). D423 closures: 62 of 100.",
-    "at": "2026-12-06T04:08:37Z",
+    "text": "2026-12-07. Waiting on you: (1) the preview deploy role carries an inline policy named preview-deploy; Ops apply wants it named project-orchestrator-service-preview-deploy-permissions. The recreated production role is good: a Deploy rerun passed. (2) D594: the 22 renames of the first title round, in majodali/project-orchestrator#238. (3) D592 and D591: how a run waiting for your approval shows (P5-N096). (4) D595: P2-N252's live demonstration. (5) The mirror check for P2-N195 cannot be made yet: no workflow sets HELD_STATE on the preview. D423 closures: 66 of 100.",
+    "at": "2026-12-07T01:01:56Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "a5b746ca1a9d9bbb81d4bea9f1744c7136a31688"
+    "sha": "7a70d6f117f89d0e968c44ef270d7b42fba90138"
   }
 }

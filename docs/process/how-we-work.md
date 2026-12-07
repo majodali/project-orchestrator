@@ -184,6 +184,19 @@ owner's own words as `ownerInstruction`.
   changes a file the service owns (the Node version CLAUDE.md states
   is checked by the tools run by hand, not by either hook).
 
+A cloud session's start hook compares the service package actually
+installed against the pin, from the two lockfiles alone with no network
+call, reinstalls on a mismatch, and otherwise names both commits on
+screen (P2-N228). The Checks workflow checks this repository's plan
+with the commit the deployed service's own `/health` reports, installed
+outside the checked tree, falls back to the pin naming why when it
+cannot, and reports without failing when the pin lags the service's own
+`main`; the session start hook reports that same drift on screen, so it
+is never mistaken for a plan fault (P2-N229). A call to a retired
+service address is refused naming the current one, and the session
+start hook says on screen when its own update of `main` changed the
+address, so a session is never left calling one that moved (P2-N230).
+
 ## The owner's decisions
 
 A question for the owner is an open decision on a node, with options and
