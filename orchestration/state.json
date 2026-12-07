@@ -44571,9 +44571,11 @@
         "nothing in the state: the claim names the specification and the reviewer reads it"
       ],
       "default": "a `questions` field on the node, written at the specify close",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T971 at close.",
+      "chosen": "a `questions` field on the node, 1 to 10 strings of at most 200 characters, written at the specify close",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended the default, as the owner chose a field for criteria in D582.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Let's go with \"blind review claim\". With that change, I can now confirm all eleven decisions as recommended.",
       "standing": false,
       "source": null,
       "parked": true
