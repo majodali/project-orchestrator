@@ -6728,10 +6728,7 @@
       "parent": "P2-N195",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1017: Criterion 6 not met: under HELD_STATE=on a verify close's review-round file is dropped — attemptHeldFirst ignores WriteEvent.reportFile and the pending payload carries no file channel, so neither it nor the mirror commits it. No test covers it. Criteria 9, 17, note point 3 and criterion 5 met; build, 1676 tests, lint, format pass."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -34974,7 +34971,7 @@
       "id": "T1022",
       "node": "P2-N195",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsA85f98cn8L8DULD1",
@@ -34983,11 +34980,11 @@
         "out": null
       },
       "opened": "2026-12-07T08:55:32Z",
-      "closed": null,
+      "closed": "2026-12-07T09:04:48Z",
       "base": "410f3db2ad513d4bcf3350acd600e32d4e019711",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix verify-close review-round report file being dropped under HELD_STATE=on (attemptHeldFirst ignores WriteEvent.reportFile).",
+      "ref": "57b709be7fc3fbad89155534a0fa54d972e941bc",
+      "pr": "majodali/project-orchestrator-service#195",
+      "summary": "Fixed criterion 6: under HELD_STATE=on, attemptHeldFirst now passes WriteEvent.reportFile into the pending payload, and the mirror consumer commits it beside the state file and its renderings. Added tests for both. Build, 1739 tests, lint, format, and all 7 PR #195 CI checks green.",
       "notes": null,
       "taken": "service"
     },
