@@ -250,7 +250,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The rule GitHub names when the service's merge is blocked** (P2-N165) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The two process pages rewrapped inside their bounds** (P2-N166) — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A write that commits never answers an error** (P2-N171) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
-- [x] **The role pages on resending a write and on a task's showcase** (P2-N175) — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The role pages on resending a write with the same idempotency key** (P2-N175) — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A write that waits its turn when the plan is busy** (P2-N176) [majodali/project-orchestrator-service] — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A busy hour that stays inside GitHub's limit** (P2-N179) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The deploy role's permissions for the plan state bucket** (P2-N188) [majodali/project-orchestrator-service] — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.

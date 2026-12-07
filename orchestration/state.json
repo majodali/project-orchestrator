@@ -9749,7 +9749,7 @@
     {
       "id": "P2-N175",
       "kind": "work",
-      "title": "The role pages on resending a write and on a task's showcase",
+      "title": "The role pages on resending a write with the same idempotency key",
       "outcome": "From its role page a session knows it may resend an unanswered write only with the same idempotency key, and names a showcase when its task has something to show.",
       "stage": "done",
       "parent": "P2-N001",
