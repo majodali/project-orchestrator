@@ -21,6 +21,7 @@ Open decisions:
 - D606 on Continual improvement built into the orchestrator (P5-N101): Which processes get an ideal flow defined first? The plan drafts three: the owner answering an open decision in the view, a fired session taking its task, the owner accepting a verified node. Default: the three drafted
 - D607 on Continual improvement built into the orchestrator (P5-N101): Does the improvement list replace docs/open-risks.md as where a session's fault at close is recorded (D529), the register keeping standing risks only? D529's rule for when a fault gets a node is unchanged either way. Default: yes: the list records faults, the register keeps risks
 - D608 on Continual improvement built into the orchestrator (P5-N101): Ratify or strike the five terms this plan introduces: ideal flow, adherence, departure, value measure, bare fire. Default: ratify all five as written
+- D609 on The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service]: Add a root fence over the service repository, so that a node whose work is in majodali/project-orchestrator-service can be fenced at all? Every fence in the registry resolves to this repository's own paths, so every service node is entered unfenced, P5-N107 and P5-N108 among them. Default: yes: patterns src/, test/, package.json, package-lock.json, every role. It keeps a service task out of .github/, ops/ and the service's own docs, and would be set on P5-N108 and later service nodes; P5-N107 already has an open execute task, so its fence cannot be set now
 
 Gated nodes:
 
@@ -42,7 +43,6 @@ Gated nodes:
 ## In flight
 
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [verifying] — T958
-- The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down] — T960
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - The deployment wait's row in the vocabulary (P5-N109) [executing] — T963
 - The plan line's name and purpose in the service (P5-N104) [majodali/project-orchestrator-service] [verifying] — T964
@@ -54,6 +54,7 @@ Gated nodes:
 - The acceptance check on a node (P6-N006) [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
+- The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [broken-down]
 - A node's verification and each step's firing shown in the view (P5-N100) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
@@ -452,7 +453,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node names are still not descriptive or distinct enough to make the project comprehensible or allow intuitive navigation. I don't think this can be fixed at an individual node level, we need to occasionally review the entire tree and get a sense that the node titles form a cohesive comprehensible picture." P5-N049, Node titles that read as the plan, set the rule for one title. This node reviews all of them together. Its plan step decides how the review is done (who reads the tree, what they judge it against, how renames are proposed to the owner and applied), does it once, and says what makes it recur. Renames are the owner's to approve.
 - **The view's account of a workflow run held for the owner's approval** (P5-N096, broken-down) [majodali/project-orchestrator-service]
   A workflow run held by an environment's required reviewer is named on the plan page, in the owner's queue and on its commit's node, each with a link to the run's page on GitHub, where the owner approves it.
-  [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md) · 1 open decision
+  [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md) · 2 open decisions
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "We should probably add a state to the view to say an approval is pending, and a link to the PR review." The case: Ops apply's Apply job is bound to the operations environment (P2-N223, O11). GitHub holds the run as waiting until the owner approves it on the run's page, under Review deployments; it is not a pull request review. Nothing in the view says so today. The plan step settles how the service learns a run is waiting (the App's permissions today, or a webhook, P2-N136), and whether the wait counts under needs you. A permission new to the App is an ask of the owner (D204). Recorded 2026-12-07 at the owner's instruction, after the first deployment wait (Ops apply run 47585969278): "email is not the best way to alert me. In the view or here in the session are far better." The wait counts under needs you (D592), and it should reach the owner promptly in the view or in the attached assistant's session, not depend on GitHub's email.
   - **Deployments waiting for your approval, listed on the plan page** (P5-N107, executing) [majodali/project-orchestrator-service]
     The plan page lists every workflow run GitHub holds for the owner's approval, with its repository, workflow, environment, head commit, waiting time and a link to the run, read on the page's own load and recorded in the journal.

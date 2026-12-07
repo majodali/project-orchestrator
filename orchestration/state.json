@@ -32260,7 +32260,7 @@
       "id": "T960",
       "node": "P5-N096",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuhxJLJcsPihTg11kx",
@@ -32269,13 +32269,19 @@
         "out": null
       },
       "opened": "2026-12-07T01:31:06Z",
-      "closed": null,
+      "closed": "2026-12-07T01:50:00Z",
       "base": "4486e02f4d5bbddb16ab247e293caa0aaa60307d",
-      "ref": null,
-      "pr": null,
-      "summary": "Break P5-N096 into children: the held-run read with its journal lines and the plan page's section, the wait in the owner's queue and on its node, and the vocabulary row. Correct the specification where its criterion 9 contradicts D592.",
+      "ref": "b0320a3",
+      "pr": "majodali/project-orchestrator#245",
+      "summary": "Three children: P5-N107 (the read, the journal lines and the plan page's section), P5-N108 (the queue, the node and D592's needs-you mark, after A), P5-N109 (the vocabulary row, independent, RU-018). T944's one list of twenty is now three per-child lists. Two corrections: criterion 9 contradicted D592, answered while T944 was open; D601 governs child A's trigger.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The specification of P5-N096, with the three children and their criteria",
+          "path": "docs/specs/p5-n096-deployment-wait.md"
+        }
+      ]
     },
     {
       "id": "T961",
@@ -41957,6 +41963,23 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T947 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D609",
+      "node": "P5-N096",
+      "question": "Add a root fence over the service repository, so that a node whose work is in majodali/project-orchestrator-service can be fenced at all? Every fence in the registry resolves to this repository's own paths, so every service node is entered unfenced, P5-N107 and P5-N108 among them.",
+      "options": [
+        "yes: patterns src/, test/, package.json, package-lock.json, every role. It keeps a service task out of .github/, ops/ and the service's own docs, and would be set on P5-N108 and later service nodes; P5-N107 already has an open execute task, so its fence cannot be set now",
+        "yes, with patterns you name instead",
+        "no: service nodes stay unfenced and the fence mechanism covers this repository only"
+      ],
+      "default": "yes: patterns src/, test/, package.json, package-lock.json, every role. It keeps a service task out of .github/, ops/ and the service's own docs, and would be set on P5-N108 and later service nodes; P5-N107 already has an open execute task, so its fence cannot be set now",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T960 at close.",
       "standing": false,
       "source": null,
       "parked": true
