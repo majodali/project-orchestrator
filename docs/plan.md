@@ -25,7 +25,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The acceptance check in the process pages (P6-N045) [executing]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
@@ -34,6 +33,7 @@ Gated nodes:
 
 ## In flight
 
+- The acceptance check in the process pages (P6-N045) [executing] — T951
 - Verification of The counts at the top of the view opening a list of their nodes (P5-N098) [majodali/project-orchestrator-service] [specified] — T943
 - Verification of A node's criteria shown as a table (P5-N102) [majodali/project-orchestrator-service] [specified] — T945
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [planned] — T944
