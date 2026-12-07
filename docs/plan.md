@@ -50,7 +50,6 @@ Gated nodes:
 
 ## In flight
 
-- The review round as a file (P6-N052) [majodali/project-orchestrator-service] [executing] — T990
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - Verification of The plan line's name and purpose in the process pages (P5-N122) [specified] — T996
 - The notice control on every page of the view (P5-N112) [majodali/project-orchestrator-service] [executing] — T991
@@ -59,6 +58,7 @@ Gated nodes:
 
 - Adoption by Allegro (P6-N001) [broken-down]
 - The review rules (P6-N009) [broken-down]
+- The review round as a file (P6-N052) [majodali/project-orchestrator-service] [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
@@ -1249,7 +1249,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     A verify is refused to the session that closed the node's previous one, a node carries the questions its specification fixes, and a parent's check node is fired as a higher review.
     after P6-N050 · [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
     Note: Slot A2 of P6-N009 (its specification, The children as field values). Criteria: the twelve of Criteria of child A2, the verify refusal and the higher review, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The refusal of a second verify by one session and The higher review, unreopened. Waits for P6-N050, whose claim its higher review extends. Criteria 4 to 7 and 9 are written on D614's default, the questions field; another answer revises those five and no other, in the service document, before this node is executed (the specification, What the open asks leave). D613 leaves the fallback to the reviewer target in force, so rule 5's stronger model is not yet in force. No fence (D609, open on P5-N096). No acceptance check (D532).
-  - **The review round as a file** (P6-N052, executing) [majodali/project-orchestrator-service]
+  - **The review round as a file** (P6-N052, verifying) [majodali/project-orchestrator-service]
     Every review round is carried in full at the verify close and written as a file in the state repository, linked from the node's page in the view.
     [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
     Note: Slot A3 of P6-N009 (its specification, The children as field values). Criteria: the ten of Criteria of child A3, the review round as a file, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The review round as a file, unreopened. Waits for nothing: it changes the verify close, not the claim (RU-018). Its writable-allowlist criterion is covered in this repository by child B's pin bump, with no change to .github/ (P2-N141). No fence (D609, open on P5-N096). No acceptance check (D532).
