@@ -56,7 +56,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **An action answered by a fragment** (P5-N021) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The selected node's dependencies in the tree** (P5-N023) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The session on the task** (P5-N024) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
-- [x] **The view at the full width of the window** (P5-N030) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The UI at the full width of the window** (P5-N030) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The view's browser checks in the pull-request checks** (P5-N031) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A pull request's check state in the node panel** (P5-N036) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The marks for what needs the owner kept current without a reload** (P5-N037) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.

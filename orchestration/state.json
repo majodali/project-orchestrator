@@ -1844,7 +1844,7 @@
     {
       "id": "P5-N030",
       "kind": "work",
-      "title": "The view at the full width of the window",
+      "title": "The UI at the full width of the window",
       "outcome": "The view uses the whole width of the window, so the tree and the node's panel each have room and neither is squeezed into a centred band.",
       "stage": "done",
       "parent": "P5-N003",
