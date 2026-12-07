@@ -32600,6 +32600,27 @@
       "summary": "Plan P6-N009, the review rules: four mechanisms (withholding verify claim, a different session for each verify round, the parent check node against its specification's questions, review rounds kept as files), with a title, outcome and criteria, cutting one child per repository.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T972",
+      "node": "P5-N102",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mrbq8Y71X1a9Gpvayt",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T02:13:01Z",
+      "closed": null,
+      "base": "6ecac4c98bebd83f18341e82fd0bf9cd49c3a234",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N091, a node's criteria shown as a table, against its twenty criteria on the pull request at its head, after the rebase T945 asked for.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
