@@ -3947,7 +3947,7 @@
     {
       "id": "P5-N114",
       "kind": "work",
-      "title": "The project's measures and their trend in the view",
+      "title": "The project's measures and their trend in the UI",
       "outcome": "The project's seven value measures are computed from fields and named events alone, over five windows, and the view shows each as a trend.",
       "stage": "verifying",
       "parent": "P5-N101",
