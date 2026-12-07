@@ -3841,10 +3841,7 @@
       "parent": "P5-N115",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1011: Every criterion of P5-N115 is met: criteria 8, 9, the child-5 addition and 18, with build, 1698 tests, lint and format passing. Blocked only because #189 now conflicts with main in src/stateTools.ts, against merged #191 (P5-N113). Rework: rebase onto main, resolve that file, keep the tool count at 28."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -34995,7 +34992,7 @@
       "id": "T1023",
       "node": "P5-N115",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrAMSx2MtyWgWwpxTJ",
@@ -35004,11 +35001,11 @@
         "out": null
       },
       "opened": "2026-12-07T08:57:44Z",
-      "closed": null,
+      "closed": "2026-12-07T09:07:55Z",
       "base": "354f4349cb7111519f7389d41d162629de74afd6",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework P5-N115: rebase PR #189 onto main, resolve the stateTools.ts conflict against merged #191, keep tool count at 28.",
+      "ref": "8814c73b80b940191dcc6d7148f5cae4f58b3628",
+      "pr": "majodali/project-orchestrator-service#189",
+      "summary": "Rebuilt PR #189 as a merge of main, resolving the stateTools.ts conflict against merged #191 by keeping both independent import/function blocks (improve settings alongside review settings). Tool count stays at 28. Build, 1748 tests, lint, format and CI all pass; PR is now clean/mergeable.",
       "notes": null,
       "taken": "service"
     },

@@ -35,7 +35,6 @@ Gated nodes:
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [planned] — T1021
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1012
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
-- Entries grouped by cause and the node a repeat gets (P5-N115) [majodali/project-orchestrator-service] [verifying] — T1023
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing] — T1024
 
 ## In progress, children carry the work
@@ -50,6 +49,7 @@ Gated nodes:
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [verifying]
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [verifying]
+- Entries grouped by cause and the node a repeat gets (P5-N115) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -90,7 +90,6 @@ Gated nodes:
 
 ## Blocked
 
-- Verification of Entries grouped by cause and the node a repeat gets (P5-N131) [majodali/project-orchestrator-service] [specified] — T1011: Every criterion of P5-N115 is met: criteria 8, 9, the child-5 addition and 18, with build, 1698 tests, lint and format passing. Blocked only because #189 now conflicts with main in src/stateTools.ts, against merged #191 (P5-N113). Rework: rebase onto main, resolve that file, keep the tool count at 28.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -1135,9 +1134,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The triager sorts the list by cause, and a repeat or a task-stopping entry becomes one proposed node without the owner asking for it.
     after P5-N111 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
     Note: Slot 5 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criteria are plan criteria 8 and 9: the hourly triager groups open entries by cause with a one-line reason, leaving one it cannot place ungrouped rather than guessing; and a cause with two or more entries, or one entry whose place stopped a task, gets exactly one proposed node, added by the service with start: approve, its entries naming it, and named in the batch the triager already notifies. What the specification adds for child 5: a cause that stopped a task also makes a review due at once, the early route the owner asked for in the node's note. D529 is applied to everything here, and stands: one occurrence stays recorded and gets no node. D607, answered 2026-12-07, adds that a mitigation of a known risk is an improvement entry and so can be grouped by cause, while an unmitigated open risk is not an entry at all and stays in docs/open-risks.md. Enters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence).
-    - check: **Verification of Entries grouped by cause and the node a repeat gets** (P5-N131, specified, blocked: T1011: Every criterion of P5-N115 is met: criteria 8, 9, the child-5 addition and 18, with build, 1698 tests, lint and format passing. Blocked only because #189 now conflicts with main in src/stateTools.ts, against merged #191 (P5-N113). Rework: rebase onto main, resolve that file, keep the tool count at 28.) [majodali/project-orchestrator-service]
-      P5-N115 is verified against its outcome.
-      [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
   - **A process's ideal flow and its departures** (P5-N116, specified) [majodali/project-orchestrator-service]
     A process can have its ideal flow recorded, and the service reports how far the real flow departs from it, saying what it cannot see.
     after P5-N114 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
