@@ -32460,6 +32460,27 @@
       "summary": "Verify P6-N006, The acceptance check on a node, against its criteria and outcome: read its specification's criteria, its pull requests at head and their checks, and close with the verdict.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T967",
+      "node": "P5-N106",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtmjF8XQEffB1hk28J",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T01:59:33Z",
+      "closed": null,
+      "base": "c92e761ad7d008699618e278ee919cf05cabd2df",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N104, the plan line's name and purpose in the service, against its criteria after the rework that followed T959's blocked verdict.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
