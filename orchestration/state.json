@@ -3683,7 +3683,7 @@
       "kind": "work",
       "title": "The notice control on every page of the view",
       "outcome": "The owner records friction wherever they meet it: on a decision, on a task, on every page of the view, not only on a node.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -3696,7 +3696,7 @@
         "plan": "docs/plans/p5-n101-continual-improvement.md",
         "spec": "docs/specs/p5-n101-continual-improvement.md"
       },
-      "done": null,
+      "done": "2026-12-07",
       "note": "Slot 2 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criterion is the rest of plan criterion 3: the control that child 1 put on a node now stands on the decision panel, on a task and on every page of the view, one action with the place attached from the page and never typed, the answer shown on the page (P5-N087). What the specification adds: every control writes through improvement_add with no second code path, and none sets a state-written kind (refinement 4, a notice is not a hand action).\n\nEnters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence)."
     },
     {
@@ -3704,7 +3704,7 @@
       "kind": "check",
       "title": "Verification of The notice control on every page of the view",
       "outcome": "P5-N112 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N112",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3715,7 +3715,7 @@
         "plan": "docs/plans/p5-n101-continual-improvement.md",
         "spec": "docs/specs/p5-n101-continual-improvement.md"
       },
-      "done": null,
+      "done": "2026-12-07",
       "note": null
     },
     {
@@ -34157,7 +34157,7 @@
       "id": "T1000",
       "node": "P5-N125",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrjF7QE5EfdYwGkmPr",
@@ -34166,13 +34166,35 @@
         "out": null
       },
       "opened": "2026-12-07T04:25:49Z",
-      "closed": null,
+      "closed": "2026-12-07T04:34:17Z",
       "base": "d61ae38f9d62c9202efeba4a6841486e6bd71093",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N112, the notice control on every page of the view, against its criteria and outcome; report the verdict at close.",
+      "ref": "97785b25b2e09643c7ece6caf8424f232c57018f",
+      "pr": "majodali/project-orchestrator-service#185",
+      "summary": "Verified P5-N112 at PR #185 head 97785b2: the notice control stands on the decision panel (node page, node panel, tree page), on a task, and on the tree and improvement-list pages, all through one route handler and one form builder, with no state-written kind. Checks green; tests, build, lint, format pass. Every criterion met.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "The deployment index GET /view carries no notice control: it names no project, so an entry there has no list to land in. Read as outside 'every page'; the ask records it."
+        },
+        {
+          "kind": "process",
+          "text": "P5-N112 carries no fence and no acceptance check: its note said it gains both before its execute task, but the registry still holds no service root fence (D609 answered, P5-N096 not done)."
+        },
+        {
+          "kind": "process",
+          "text": "test/viewDeployWiring.test.ts's route-key allowlist was widened: an existing test changed, but only to admit this node's own four route keys."
+        },
+        {
+          "kind": "process",
+          "text": "The improvement list page loads no script, so its notice answers on a separate result page, not in place. Allowed by P5-N087 (a plain page without the script)."
+        },
+        {
+          "kind": "documentation",
+          "text": "template.yaml's new comment says 'three more routes'; the block adds four (decision, task, project page, improvements)."
+        }
+      ]
     },
     {
       "id": "T1001",
@@ -44180,6 +44202,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T994 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D629",
+      "node": "P5-N112",
+      "question": "The deployment index, GET /view, is the one signed-in page of the view that names no project, and it carries no notice control: an entry written there would have no project's improvement list to land in, and its place could not be attached from the page as criterion 3 requires. Is the index outside criterion 3's 'every page'?",
+      "options": [
+        "Yes - the index stays without a control; 'every page' means every page of a project's view",
+        "No - add a node that gives the index a control, naming which project's list it writes to"
+      ],
+      "default": "Yes - the index stays without one, and no node is added.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1000 at close.",
       "standing": false,
       "source": null
     }
