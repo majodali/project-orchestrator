@@ -41968,9 +41968,11 @@
         "Decide per test at review"
       ],
       "default": "Yes, change them under this node, naming each changed test in the pull request",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T953 at close.",
+      "chosen": "Yes, change them under this node, naming each changed test in the pull request",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended yes, each changed test named in the pull request (D383).",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "6. Yes for superseded PRs",
       "standing": false,
       "source": null
     },
