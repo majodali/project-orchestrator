@@ -31892,7 +31892,7 @@
       "id": "T954",
       "node": "P2-N233",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrD9cSkDSCRk21yusM",
@@ -31901,11 +31901,11 @@
         "out": null
       },
       "opened": "2026-12-07T01:09:25Z",
-      "closed": null,
+      "closed": "2026-12-07T01:13:33Z",
       "base": "2f55dc23e5c0611334e79afeaaea923bf35ab932",
       "ref": null,
       "pr": null,
-      "summary": "Continue C1b: check whether O11/D587 fixes unblock the end-to-end apply and the four containment attempts (criteria 11-12).",
+      "summary": "O11/D587's fix confirmed: ops-apply.yml's plan job (run 47585969278) now succeeds. It found one real diff — preview-deploy-role's HeldStateMirrorEventSourceMappingManagement condition, StringLike vs the file's ArnLike — and Apply now waits on the operations environment's approval. Criterion 12's four containment attempts are still unbuilt. Nothing merged; no code changed.",
       "notes": null,
       "taken": "service"
     },
@@ -41336,6 +41336,36 @@
       "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 66 of 100. Its recommendation is the default, and the fault is the one P2-N252 fixes: a fired line whose fired-session line was not written. Acknowledging changes nothing else, and the step stays offered. It is none of D423's excluded kinds.",
       "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
       "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D598",
+      "node": "P2-N233",
+      "question": "The Apply job of run 47585969278 (https://github.com/majodali/project-orchestrator-service/actions/runs/47585969278) is waiting on the operations environment's required-reviewer approval, to apply the one recorded diff (preview-deploy-role's HeldStateMirrorEventSourceMappingManagement condition: StringLike in AWS vs ArnLike in ops/iam/preview-deploy-role.policy.json). Approve it now?",
+      "options": [
+        "Approve it now",
+        "Hold it; tell us why"
+      ],
+      "default": "Approve it now; P2-N233 continues once the next production and preview deploys confirm success after the apply.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T954 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D599",
+      "node": "P2-N233",
+      "question": "Criterion 12's four containment attempts (an action outside the ops role's boundary, iam:PutRolePolicy on a third role, iam:DeleteRolePermissionsBoundary on the production deploy role, and iam:PutRolePolicy by the read role) have no workflow yet, and this session cannot trigger AWS-affecting workflow runs itself (its own permission layer refused both a workflow_dispatch and a direct aws CLI call) nor safely invent the 'third role' target. Add an owner-run, workflow_dispatch-only workflow (like oidc-preflight.yml) for them, and what role should stand in as the 'third role'?",
+      "options": [
+        "Add such a workflow once the apply above is confirmed, using a dedicated throwaway IAM role as the 'third role' target",
+        "Use an existing role instead, and name which one"
+      ],
+      "default": "Add such a workflow once the apply is confirmed, targeting a dedicated throwaway IAM role created for this test alone as the 'third role', so even an unexpected success grants nothing real.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T954 at close.",
       "standing": false,
       "source": null
     }

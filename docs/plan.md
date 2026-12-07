@@ -11,6 +11,8 @@ its stage and its outcome. The state file holds the rest.
 Open decisions:
 
 - D594 on The review of the entire tree's titles and when it recurs (P5-N093): Apply the 22-rename table in docs/title-rounds/2026-12-06.md as this title round's proposal: 6 clear up a version/decision-number/internal label (P1-N001, P1-N003, P1-N004, P1-N005, P1-N008, P2-N008, P2-N021, P4-N001, P4-N014 — the "Plain words" test), 5 fix titles that read as a full sentence or an imperative verb list rather than a noun phrase (P1-N014, P4-N002, P4-N005, P4-N008, P4-N016, P4-N017 — "One voice"), 4 separate the five cross-parent near-duplicate titles the plan's first read found (P2-N128, P2-N175, P2-N198, P4-N012 — "Distinct"), 1 brings a parent's title in line with its own children's established wording (P6-N010 — "Thread"), and 1 clears the one standing invariant-4 checker warning (P2-N252), plus P6-N001 for direction ("Self-standing"). Apply all, apply some (naming which), or apply none? Default: Apply the table as shown
+- D598 on The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service]: The Apply job of run 47585969278 (https://github.com/majodali/project-orchestrator-service/actions/runs/47585969278) is waiting on the operations environment's required-reviewer approval, to apply the one recorded diff (preview-deploy-role's HeldStateMirrorEventSourceMappingManagement condition: StringLike in AWS vs ArnLike in ops/iam/preview-deploy-role.policy.json). Approve it now? Default: Approve it now; P2-N233 continues once the next production and preview deploys confirm success after the apply.
+- D599 on The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service]: Criterion 12's four containment attempts (an action outside the ops role's boundary, iam:PutRolePolicy on a third role, iam:DeleteRolePermissionsBoundary on the production deploy role, and iam:PutRolePolicy by the read role) have no workflow yet, and this session cannot trigger AWS-affecting workflow runs itself (its own permission layer refused both a workflow_dispatch and a direct aws CLI call) nor safely invent the 'third role' target. Add an owner-run, workflow_dispatch-only workflow (like oidc-preflight.yml) for them, and what role should stand in as the 'third role'? Default: Add such a workflow once the apply is confirmed, targeting a dedicated throwaway IAM role created for this test alone as the 'third role', so even an unexpected success grants nothing real.
 
 Gated nodes:
 
@@ -24,6 +26,7 @@ Gated nodes:
 
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing]
 
 ## In flight
@@ -38,7 +41,6 @@ Gated nodes:
 - Continual improvement built into the orchestrator (P5-N101) [identified] — T947
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying] — T949
 - The plan always checked by the version that wrote it (P2-N218) [verifying] — T955
-- The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing] — T954
 - A rework that reaches its own pull request from a fired session (P2-N254) [identified] — T953
 
 ## In progress, children carry the work
@@ -1151,7 +1153,7 @@ Documents: [plan](plans/orchestration-service.md).
     Note: Slot C1a of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 1-10 and 13 of docs/specs/p2-n223-iam-in-source-control.md. Every name it uses is fixed in docs/specs/p2-n223-aws-operations.md, "The names, fixed once"; no child invents one. Nothing reaches AWS here. The four deploy-role documents land byte-equal to the pages' blocks, the five bootstrap documents are the owner's to paste at O11, and the apply workflow is not run: C1b is the first apply. owner-approves, because it adds .github/workflows/ops-apply.yml and the service's App holds no workflows permission (D509, P6-N008). The service repository has no root fence, which is the owner's to approve and the plan declined to ask for, so this node carries none.
   - **The first applied change and the containment AWS enforces** (P2-N233, executing) [majodali/project-orchestrator-service]
     A merged change under ops/iam/ was applied through the operations environment after the owner's bootstrap, and what AWS refuses is recorded.
-    after P2-N232 · [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md)
+    after P2-N232 · [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md) · 2 open decisions
     Note: Slot C1b of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 11, 12 and 13 of docs/specs/p2-n223-iam-in-source-control.md. Waits for the owner's approval to start (D204): it is the only child that changes live IAM, and the owner's bootstrap O11 stands in its middle — the boundary, the two operations roles, the operations environment, the two repository variables and CODEOWNERS cannot create themselves, and O11 is written by C1a. The plan's "C1 starts only on the owner's approval" is replaced by this split: C1a's files land without waiting for the console sitting (docs/specs/p2-n223-aws-operations.md, "The children as field values"). owner-approves (D509, P6-N008): its change under ops/iam/ runs the workflow, and a pull request touching a workflow file is merged by the owner. Criterion 12 is a measurement: AWS's answer to each of the four attempts is recorded whichever way it falls (RU-019).
   - **Rerunning a failed run from the view** (P2-N234, done 2026-12-06) [majodali/project-orchestrator-service]
     The owner reruns a failed run's failed jobs from the view, through one allowlisted operation the service records, and nothing else.
