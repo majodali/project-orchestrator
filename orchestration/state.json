@@ -3585,10 +3585,7 @@
       "parent": "P5-N099",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1016: Criterion 5 not met in its first clause: the view's progress strip lists the six lines in hard-coded ascending order (src/view/progressStrip.ts, via nodesDoneByLine at src/model/check.ts:404) and never reads state.lineOrder, so the first line_order_set puts the strip and the tree in different orders. Criteria 1-4 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -34882,7 +34879,7 @@
       "id": "T1018",
       "node": "P5-N099",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuEouuZnW5kVXqZRbt",
@@ -34891,11 +34888,11 @@
         "out": null
       },
       "opened": "2026-12-07T08:49:25Z",
-      "closed": null,
+      "closed": "2026-12-07T08:58:56Z",
       "base": "8b15dcd79b4a60bde2f60c32e9f883a9f292f4ca",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix progressStrip.ts / nodesDoneByLine to read state.lineOrder instead of hard-coded ascending order, per T1016's failed verification.",
+      "ref": "807dda0661b3278e9898cdc736234f00cfc2fa5e",
+      "pr": "majodali/project-orchestrator-service#190",
+      "summary": "Fixed T1016's finding: nodesDoneByLine (src/model/check.ts) sorted lines by hard-coded ascending order, missing state.lineOrder, so the progress strip could disagree with the tree. Now calls sortLineIds. Added two tests. Build/test/lint/format and all PR checks green.",
       "notes": null,
       "taken": "service"
     },
