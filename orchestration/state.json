@@ -45725,9 +45725,11 @@
         "leave the field and the tool undocumented on the pages"
       ],
       "default": "A new node under P5-N001 for the two pages. If nobody answers, nothing is created and the gap stays recorded in this review alone.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1025 at close.",
+      "chosen": "fold it into an existing documentation node",
+      "decided": "2026-12-07",
+      "rationale": "The owner agreed in the assistant session on 2026-12-07 that no node is added. The assistant had recommended a criterion on P5-N099, but P5-N099 is done, so the criterion is recorded on P5-N119, the open node that edits the same process pages.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-3 agreed as recommended.",
       "standing": false,
       "source": null
     },
