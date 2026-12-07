@@ -3779,7 +3779,7 @@
       "kind": "work",
       "title": "The project's measures and their trend in the view",
       "outcome": "The project's seven value measures are computed from fields and named events alone, over five windows, and the view shows each as a trend.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -3794,6 +3794,25 @@
       },
       "done": null,
       "note": "Slot 4 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criteria are plan criteria 10 and 11, with what that specification's \"What each child adds to its plan criteria\" adds for child 4: the four events the measures need do not exist (refinement 1), so the slice that reads a measure writes its event; the decision record gains opened, optional with no default, written only by decision_open, and decision wait reads it against decided (refinement 2), which leaves two new journal events, step-offered and close-refused; bare fires reuse answeredFires over a window (refinement 3); hand actions count the four WriteEventKind values, a hand merge named in the answer as a gap rather than counted, and a notice sets no kind (refinement 4); run_read and P6-N011's own figures are unchanged.\n\nD605, answered 2026-12-07, adds a seventh measure to the plan's six: lead time, the days from a node being added to it being done. The node record carries no added date — its fields today are after, docs, done, fence, hold, id, kind, mergeRule, nextStep, note, outcome, parent, repository, stage, start and title — and a state-written line names the node but tells a node_add from any other write only by its note text, which plan criterion 11 forbids as a source. So lead time takes an added field on the node record, optional with no default, written only by node_add, read against done, and answering null with its reason for a node added before the field existed (RU-019), the same shape refinement 2 gives the decision's opened.\n\nD605 also asks that lead time be read against a node's complexity and the value it delivered. That is P5-N101's eleventh child, not this one: the owner's words say both depend on the project's target domain model where there is one, so they may wait or be entered as estimates.\n\nEnters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence)."
+    },
+    {
+      "id": "P5-N133",
+      "kind": "check",
+      "title": "Verification of The project's measures and their trend in the view",
+      "outcome": "P5-N114 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N114",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n101-continual-improvement.md",
+        "spec": "docs/specs/p5-n101-continual-improvement.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N115",
@@ -34328,7 +34347,7 @@
       "id": "T1003",
       "node": "P5-N114",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mqcp8bS1wjjo9xXhBS",
@@ -34337,11 +34356,11 @@
         "out": null
       },
       "opened": "2026-12-07T04:31:36Z",
-      "closed": null,
+      "closed": "2026-12-07T06:12:39Z",
       "base": "1da53b85b697b5bc9d714711404ef208e1f6714a",
-      "ref": null,
-      "pr": null,
-      "summary": "Implement the seven value measures over five windows, computed from fields and named events, and show each as a trend in the view, per P5-N101 specification child 4.",
+      "ref": "443672b12aa02f50662066fbf94dd59c595f3d0a",
+      "pr": "majodali/project-orchestrator-service#193",
+      "summary": "Implemented the seven value measures over five windows (decision wait, offered-step wait, bare fires, rework and refusals, cost per node done, hand actions, lead time) via measures_read and a new /measures trend page. Added opened/added fields and step-offered/close-refused journal events per refinements 1-2. All checks green.",
       "notes": null,
       "taken": "service"
     },
