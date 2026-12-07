@@ -25,7 +25,7 @@ Dependencies are in the state file, not in sibling order.
   - P6-N002 [identified] The pilot's real tasks recorded
   - P6-N003 [done] This project promoted to C2 — plan: plans/p6-n003-promotion-to-c2.md · spec: specs/p6-n003-promotion-to-c2.md
   - P6-N004 [identified] Allegro's plan state in its own repository
-  - P6-N005 [done] The fence on a node — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-on-a-node.md
+  - P6-N005 [done] Limits on the files a node's work may change — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-on-a-node.md
     - P6-N019 [done] The fence registry and its narrowing rule — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-in-the-service.md
     - P6-N020 [done] A node's fence and the execute close's refusals — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-in-the-service.md
     - P6-N021 [done] The fence in the process pages — plan: plans/p6-n005-fence-on-a-node.md · spec: specs/p6-n005-fence-on-a-node.md

@@ -392,7 +392,7 @@
     {
       "id": "P6-N005",
       "kind": "work",
-      "title": "The fence on a node",
+      "title": "Limits on the files a node's work may change",
       "outcome": "A node carries a fence, written when it is specified, and an execute close is refused when its pull request touches a file outside the fence or its base is not the default branch.",
       "stage": "done",
       "parent": "P6-N001",

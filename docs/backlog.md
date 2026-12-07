@@ -26,7 +26,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Methodology amendments for delegated multi-agent work** (P1-N015) — When: 2026-09-01. Status: done. Pointer: [plan](archive/plans/p1-n015-methodology-amendments-delegated-work.md), [spec](archive/specs/p1-n015-methodology-amendments-delegated-work.md).
 - [x] **Process specification maintenance** (P1-N016) — When: 2026-11-05. Status: done. Pointer: [plan](archive/plans/p1-n016-process-spec-maintenance.md).
 - [x] **This project promoted to C2** (P6-N003) — When: 2026-12-04. Status: done. Pointer: [plan](plans/p6-n003-promotion-to-c2.md), [spec](specs/p6-n003-promotion-to-c2.md).
-- [x] **The fence on a node** (P6-N005) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-on-a-node.md).
+- [x] **Limits on the files a node's work may change** (P6-N005) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-on-a-node.md).
 - [x] **The fence registry and its narrowing rule** (P6-N019) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-in-the-service.md).
 - [x] **A node's fence and the execute close's refusals** (P6-N020) [majodali/project-orchestrator-service] — When: 2026-12-04. Status: done. Pointer: [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-in-the-service.md).
 - [x] **The fence in the process pages** (P6-N021) — When: 2026-12-04. Status: done. Pointer: [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-on-a-node.md).
