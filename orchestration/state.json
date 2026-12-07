@@ -3264,7 +3264,7 @@
       "kind": "work",
       "title": "Criteria as a field of the node record",
       "outcome": "A node carries its criteria as data, the 77 lists now in notes are in the field, and the panel reads the field instead of parsing a note.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3277,6 +3277,25 @@
       },
       "done": null,
       "note": "Child A of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the eight items under Criteria of child A in that document. The field is its The field, the migration tool its The note migration, and the parsing rule's move to src/model/criteriaFromNote.ts; none is reopened. Uniqueness is invariant 19, not a schema refinement, so a violation names the node. No fence: this project's registry holds no root fence reaching majodali/project-orchestrator-service, and a root fence is the owner's (D429). No acceptance check (D532). The backfill of the live nodes from their documents (D623) is child D, not this one."
+    },
+    {
+      "id": "P5-N130",
+      "kind": "check",
+      "title": "Verification of Criteria as a field of the node record",
+      "outcome": "P5-N126 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N126",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n092-criterion-status.md",
+        "spec": "docs/specs/p5-n092-criterion-status.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N127",
@@ -34210,7 +34229,7 @@
       "id": "T1001",
       "node": "P5-N126",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuK97SsrNqLiJ3onRv",
@@ -34219,11 +34238,11 @@
         "out": null
       },
       "opened": "2026-12-07T04:27:04Z",
-      "closed": null,
+      "closed": "2026-12-07T04:53:02Z",
       "base": "bc2d1a227acdc93a20068eaede7aefb7c9ab6237",
-      "ref": null,
-      "pr": null,
-      "summary": "Add criteria as a field on the node record: schema, scopeOf, planning close, node_add/node_update, invariant 19, the criteria_from_notes migration tool, and the panel reading the field.",
+      "ref": "5d3c1203d40bd333e766951cb19a1ca6cc9fe378",
+      "pr": "majodali/project-orchestrator-service#188",
+      "summary": "Added criteria as a node field: schema, invariant 19, scopeOf, the plan/specify close, node_add/node_update, the criteria_from_notes migration tool, and the panel's field branch. Moved criteria.ts to model/criteriaFromNote.ts unchanged. Measured the live project: 77 of 311 work nodes answer a note list (468 items). All checks green on PR #188.",
       "notes": null,
       "taken": "service"
     },
@@ -44538,6 +44557,26 @@
         "node": "P2-N233"
       },
       "text": "A read-only probe for local AWS credentials (aws sts get-caller-identity) was refused as 'Unauthorized Access', confirming this session cannot reach AWS at all for criterion 12."
+    },
+    {
+      "id": "IE-10",
+      "at": "2026-12-07T04:53:02Z",
+      "source": "session",
+      "by": "session_015Vm2MuK97SsrNqLiJ3onRv",
+      "place": {
+        "node": "P5-N126"
+      },
+      "text": "task_open on P5-N126 answered HTTP 500 but had committed; a retry with the same args (no idempotencyKey match) refused as already open. Worth an idempotency default or a clearer 500 body."
+    },
+    {
+      "id": "IE-11",
+      "at": "2026-12-07T04:53:02Z",
+      "source": "session",
+      "by": "session_015Vm2MuK97SsrNqLiJ3onRv",
+      "place": {
+        "node": "P5-N126"
+      },
+      "text": "This sandbox's pre-installed Chromium (rev 1243) doesn't match the pinned playwright-core's expected rev (1255); npm run view:browser-checks couldn't run locally, only in CI."
     }
   ]
 }

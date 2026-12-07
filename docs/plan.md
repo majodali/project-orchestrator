@@ -48,7 +48,6 @@ Gated nodes:
 
 ## In flight
 
-- Criteria as a field of the node record (P5-N126) [majodali/project-orchestrator-service] [executing] — T1001
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [verifying] — T1007
 - The service's own symptoms as improvement entries (P5-N113) [majodali/project-orchestrator-service] [executing] — T1002
@@ -63,6 +62,7 @@ Gated nodes:
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
+- Criteria as a field of the node record (P5-N126) [majodali/project-orchestrator-service] [verifying]
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
@@ -1074,7 +1074,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   Criteria are a field of the node record, and each row of the criteria table shows a status: the reviewer's verdict on that criterion, and, where an automated test implements it, that test's last result.
   after P5-N091 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md) · 2 open decisions
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks." The second chunk, after the table. It waits for the owner's approval to start, because the owner asked that it be prioritised separately. Its plan step cuts it further: the reviewer's verdict per criterion is likely the smaller part, and a test's result per criterion the larger, since it needs a link from a criterion to a test and a place the result is written.
-  - **Criteria as a field of the node record** (P5-N126, executing) [majodali/project-orchestrator-service]
+  - **Criteria as a field of the node record** (P5-N126, verifying) [majodali/project-orchestrator-service]
     A node carries its criteria as data, the 77 lists now in notes are in the field, and the panel reads the field instead of parsing a note.
     [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
     Note: Child A of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the eight items under Criteria of child A in that document. The field is its The field, the migration tool its The note migration, and the parsing rule's move to src/model/criteriaFromNote.ts; none is reopened. Uniqueness is invariant 19, not a schema refinement, so a violation names the node. No fence: this project's registry holds no root fence reaching majodali/project-orchestrator-service, and a root fence is the owner's (D429). No acceptance check (D532). The backfill of the live nodes from their documents (D623) is child D, not this one.
