@@ -35267,7 +35267,7 @@
       "id": "T1027",
       "node": "P6-N007",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuhbypC8DgSNTTCvNE",
@@ -35276,13 +35276,23 @@
         "out": null
       },
       "opened": "2026-12-07T18:55:24Z",
-      "closed": null,
+      "closed": "2026-12-07T19:13:44Z",
       "base": "cbdc041f40ae4dd7c81bb52b28a92058a2b3f1e1",
-      "ref": null,
-      "pr": null,
-      "summary": "Break down the tool points on a node into children, following the specification's re-cut table: the service children in the service repository and the field, page and vocabulary children here.",
+      "ref": "7e1b34b",
+      "pr": "majodali/project-orchestrator#259",
+      "summary": "Five children entered as the specification cuts them: P6-N056, P6-N057, P6-N058 and P6-N059 in the service repository, P6-N060 here. Three corrections, nothing of the design moved: child B's fence is p6-n006-pages-and-copies for D580's reason and no fence was added, its docs.spec is the pages document, and A2's and A4's outcomes lost a phrase to the 40-word bound.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "What T1027 corrected, with child B's criteria",
+          "path": "docs/specs/p6-n007-tool-points-in-the-pages.md"
+        },
+        {
+          "title": "The children as field values, with the five identifiers",
+          "path": "docs/specs/p6-n007-tool-points-on-a-node.md"
+        }
+      ]
     },
     {
       "id": "T1028",
@@ -45975,6 +45985,46 @@
         "node": "P5-N130"
       },
       "text": "task_close for T1029 on P5-N130 (verify) refused at 2026-12-07T19:12:13Z: majodali/project-orchestrator-service#188 cannot be merged: it conflicts with its base branch. GitHub's own answer: mergeable false, mergeable_state dirty. Nothing wa"
+    },
+    {
+      "id": "IE-32",
+      "at": "2026-12-07T19:13:44Z",
+      "source": "session",
+      "by": "session_015Vm2MuhbypC8DgSNTTCvNE",
+      "place": {
+        "node": "P6-N007"
+      },
+      "text": "node_add answered \"Internal Server Error\" on four of five calls after committing the node; each was verified by reading main. The idempotency key held: no duplicate."
+    },
+    {
+      "id": "IE-33",
+      "at": "2026-12-07T19:13:44Z",
+      "source": "session",
+      "by": "session_015Vm2MuhbypC8DgSNTTCvNE",
+      "place": {
+        "node": "P6-N007"
+      },
+      "text": "task_close merged PR #259 at 19:11:24 and wrote no task record; the same-key resend answered Internal Server Error and committed nothing. Worse than IE-5: the merge landed, the close did not."
+    },
+    {
+      "id": "IE-34",
+      "at": "2026-12-07T19:13:44Z",
+      "source": "session",
+      "by": "session_015Vm2MuhbypC8DgSNTTCvNE",
+      "place": {
+        "node": "P6-N007"
+      },
+      "text": "The specify step wrote A2's and A4's outcomes at 41 words; the state's 40-word bound refused node_add, so the break down step shortened both."
+    },
+    {
+      "id": "IE-35",
+      "at": "2026-12-07T19:13:44Z",
+      "source": "session",
+      "by": "session_015Vm2MuhbypC8DgSNTTCvNE",
+      "place": {
+        "node": "P6-N007"
+      },
+      "text": "The specified fence p6-n007-pages could not admit the plugin/agents/ writes child B's own criteria 12 and 14 oblige: D580's position on P6-N045, reached a second time."
     }
   ]
 }

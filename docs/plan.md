@@ -37,7 +37,6 @@ Gated nodes:
 
 ## In flight
 
-- The tool points on a node (P6-N007) [broken-down] — T1027
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1012
 - Verification of Criteria as a field of the node record (P5-N130) [majodali/project-orchestrator-service] [specified] — T1029
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
@@ -46,6 +45,7 @@ Gated nodes:
 ## In progress, children carry the work
 
 - Adoption by Allegro (P6-N001) [broken-down]
+- The tool points on a node (P6-N007) [broken-down]
 - The review rules (P6-N009) [broken-down]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
