@@ -46566,10 +46566,10 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-07. Waiting on you: (1) D635, the containment check for P2-N233: do owner action O12 (one empty IAM role, ops-containment-check-throwaway, and one repository variable), merge majodali/project-orchestrator-service#194 by hand, run the workflow Ops containment check and approve the operations environment; the steps are in the assistant session. (2) D633 (P5-N126): how the criteria migration's run is discharged. (3) D594, the 22 renames. Done today: the first apply from source control; the mirror check on the fixture; blind review claim named. D423 closures: 80 of 100.",
-    "at": "2026-12-07T08:58:41Z",
+    "text": "2026-12-07. Waiting on you: D646 (P5-N120): whether the reviewer's rule admits a correction to a test already failing on main; the assistant recommends yes. Done today: the first apply from source control and its containment check; the mirror check on the fixture; cause grouping turned on (improve.causeParent, D639); the node title rules written as docs/process/node-titles.md and 43 titles renamed under them, UI now naming the whole interface. The service's main checks fail at 110584f on the tool count (D641) until a pull request carrying the fix merges. D423 closures: 87 of 100.",
+    "at": "2026-12-07T22:21:14Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "9aad5f6fa7fcfa51c2f015cd76a1e70d6e9c741a"
+    "sha": "96c09ca4f8e228045ab9be89df5220237a07b7e3"
   },
   "lines": {
     "P1": {
