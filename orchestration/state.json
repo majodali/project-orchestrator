@@ -45800,9 +45800,11 @@
       "question": "P2-N256's criteria 6-8 need one rework round recorded end to end in docs/plans/p2-n254-rework-record.md, live or staged on a throwaway node. No live rework arose on any node during this task, and this session's attempt to stage one on a scratch node (P2-N259, added then removed) was refused by the auto mode permission check at task_open (\"Destructive or Unwanted Actions\") before any work started. How should the recorded round be produced: wait for a live rework to arise naturally on some other node and write the record then, have an attached interactive session stage the demonstration (where the owner's own approval may clear the permission check that denied it here), or something else?",
       "options": [],
       "default": "Wait for a live rework to arise naturally on an in-flight node and write the record from it then, closing this same pull request's remaining criteria in that later task",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1033 at close.",
+      "chosen": "Wait for a live rework to arise naturally on an in-flight node and write the record from it then, closing this same pull request's remaining criteria in that later task",
+      "decided": "2026-12-07",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 83 of 100. The recommendation is the default: wait for a live rework and write the record from it. Staging one was refused by the permission check, which is not worked around. Nothing is changed now, and a later decision can ask for a staged round. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     }
