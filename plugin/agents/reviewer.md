@@ -74,7 +74,10 @@ identifier.
 - For a node with children, verify the node against its own outcome.
   Done children are not proof.
 - Check that the work stayed inside the node. An existing test
-  changed without the plan naming it fails verification. So does a
+  changed without the plan naming it fails verification. One
+  exception (D646): a correction to a test that was already failing
+  at the branch point passes, when you prove it was failing there and
+  your close names it. A
   pull request that changes one of the files the service owns:
   `orchestration/state.json`, the journal (`orchestration/journal.jsonl`,
   or, once the monthly bound ships, the files under
