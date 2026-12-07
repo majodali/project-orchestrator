@@ -44723,9 +44723,11 @@
         "give it a node as a further child of P5-N101"
       ],
       "default": "D554 stands: no node, the added mitigation is enough",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T974 at close.",
+      "chosen": "give the cause a node, in the P2 line, to remove it in the service",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended a node, not the default: the fault is far past two occurrences, since most of the attached assistant's own writes on 2026-12-06 and 2026-12-07 answered Internal Server Error after committing. The node is added the same day.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Let's go with \"blind review claim\". With that change, I can now confirm all eleven decisions as recommended.",
       "standing": false,
       "source": null,
       "parked": true
