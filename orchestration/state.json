@@ -33733,6 +33733,27 @@
       "summary": "Verify P2-N195 against its criteria: the answer from the held state and the cutover, now that D622 is answered. Check criterion 5's mirror record, criteria 9 and 17, the note's rework points, and pull request 181's checks and branch.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T994",
+      "node": "P5-N105",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtpxTPJusRBtufX3GM",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T03:32:26Z",
+      "closed": null,
+      "base": "5d78fb982656917a01ba7ef4e8399b0d8e417035",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of T973 (T984's verification): record service_identity's answer and correct the mislabeled commit in PR #250, bumping the pin to the actual deployed commit per T543's precedent.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

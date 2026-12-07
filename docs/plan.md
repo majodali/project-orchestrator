@@ -35,7 +35,6 @@ Gated nodes:
 
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [planned]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
-- The plan line's name and purpose in the process pages (P5-N105) [verifying]
 - The service's own symptoms as improvement entries (P5-N113) [majodali/project-orchestrator-service] [specified]
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [specified]
 - Entries grouped by cause and the node a repeat gets (P5-N115) [majodali/project-orchestrator-service] [specified]
@@ -49,6 +48,7 @@ Gated nodes:
 - The review round as a file (P6-N052) [majodali/project-orchestrator-service] [executing] — T990
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [planned] — T992
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
+- The plan line's name and purpose in the process pages (P5-N105) [verifying] — T994
 - The notice control on every page of the view (P5-N112) [majodali/project-orchestrator-service] [executing] — T991
 - Verification of The answer from the held state, and the cutover (P2-N247) [majodali/project-orchestrator-service] [specified] — T993
 
