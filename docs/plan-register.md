@@ -38,7 +38,7 @@ Dependencies are in the state file, not in sibling order.
     - P6-N027 [done] The merge rule in the service and the view — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
     - P6-N028 [done] The merge rule in the process pages — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
     - P6-N040 [done] A verify close that finds its pull requests already merged
-  - P6-N009 [identified] The review rules
+  - P6-N009 [planned] The review rules — plan: plans/p6-n009-review-rules.md
   - P6-N010 [done] Parked decisions, the budget and the run — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
     - P6-N014 [done] The parked decision, the budget and the run in the service — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
     - P6-N015 [done] The parked decision, the budget and the run in the process pages — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md

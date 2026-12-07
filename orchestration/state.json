@@ -888,7 +888,7 @@
       "kind": "work",
       "title": "The review rules",
       "outcome": "A verify claim can withhold the worker's account, a verify is refused to the session that closed the previous one, a parent is verified against its specification's questions, and every round is kept as a file.",
-      "stage": "identified",
+      "stage": "planned",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -896,9 +896,9 @@
       ],
       "hold": null,
       "start": "auto",
-      "nextStep": "execute",
+      "nextStep": "break down",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p6-n009-review-rules.md",
         "spec": null
       },
       "done": null,
@@ -32771,7 +32771,7 @@
       "id": "T971",
       "node": "P6-N009",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqvHbjhXHumi5fzzkP",
@@ -32780,13 +32780,19 @@
         "out": null
       },
       "opened": "2026-12-07T02:12:24Z",
-      "closed": null,
+      "closed": "2026-12-07T02:36:51Z",
       "base": "0ab17bb2e5ead21aa0e0cf470975d8a849342ccc",
-      "ref": null,
-      "pr": null,
-      "summary": "Plan P6-N009, the review rules: four mechanisms (withholding verify claim, a different session for each verify round, the parent check node against its specification's questions, review rounds kept as files), with a title, outcome and criteria, cutting one child per repository.",
+      "ref": "c4cce99",
+      "pr": "majodali/project-orchestrator#248",
+      "summary": "The plan of P6-N009: the mechanism for the four review rules needing one — the withholding claim under a project setting, a verify refused to the previous round's closer, the higher review's questions and fire target, and each round written under orchestration/reviews/ — with four children, one repository each, eighteen criteria and four parked asks.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan of P6-N009, the review rules",
+          "path": "docs/plans/p6-n009-review-rules.md"
+        }
+      ]
     },
     {
       "id": "T972",
@@ -42694,6 +42700,73 @@
       "rationale": "Asked by T970 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D613",
+      "node": "P6-N009",
+      "question": "Rule 5 wants an interior node's check node fired on a stronger model through its own scheduled task. How many such scheduled tasks does the owner make, and what runs the higher review until then?",
+      "options": [
+        "one higher-review scheduled task per repository, its trigger and secret written into orchestration/orchestrator.json",
+        "one shared by every repository of this deployment",
+        "reuse the reviewer's trigger, the check node's own fire counting as its own scheduled task"
+      ],
+      "default": "one per repository, the service falling back to the reviewer's trigger until the owner gives it",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T971 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D614",
+      "node": "P6-N009",
+      "question": "Where do the higher review's questions live: a new `questions` field on the node, written at the specify close, or a named section of its specification that the service reads and quotes?",
+      "options": [
+        "a `questions` field on the node, 1 to 10 strings of at most 200 characters, written at the specify close",
+        "a named section of the node's specification, read through the App and quoted in the claim",
+        "nothing in the state: the claim names the specification and the reviewer reads it"
+      ],
+      "default": "a `questions` field on the node, written at the specify close",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T971 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D615",
+      "node": "P6-N009",
+      "question": "P6-N009's repository is majodali/project-orchestrator-service, but its planning steps and its own verification land in majodali/project-orchestrator, as D567 settled for P6-N006. Change it?",
+      "options": [
+        "set it to majodali/project-orchestrator, the children naming the service repository themselves",
+        "leave it as majodali/project-orchestrator-service"
+      ],
+      "default": "set it to majodali/project-orchestrator",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T971 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D616",
+      "node": "P6-N009",
+      "question": "Ratify or strike the three terms this plan introduces: withholding claim, higher review, review report.",
+      "options": [
+        "ratify all three with the plan's wording, a vocabulary row each",
+        "ratify some and strike the rest, naming which",
+        "strike all three, the pages naming each in plain words"
+      ],
+      "default": "ratify all three with the plan's wording",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T971 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
