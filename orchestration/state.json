@@ -41546,9 +41546,11 @@
         "Not met: rework P5-N100 so a check node carries no tree row in any state, and amend docs/process/task-loop.md, \"The check node\", to match"
       ],
       "default": "Met as it stands: criterion 1's first sentence restates the hidden case, and the parent's row and panel carry the four plain words; keep task-loop.md's rule and close P5-N100",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T950 at close.",
+      "chosen": "Met as it stands: criterion 1's first sentence restates the hidden case, and the parent's row and panel carry the four plain words; keep task-loop.md's rule and close P5-N100",
+      "decided": "2026-12-07",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 67 of 100. Its recommendation is the default. The attached assistant wrote criterion 1 and meant its first sentence as the standing rule restated, not a change to it: a check node in flight or failed keeps its row, as docs/process/task-loop.md records, and the parent's row and panel carry the plain words. No rule changes. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     }
