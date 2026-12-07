@@ -31637,6 +31637,27 @@
       "summary": "Verify P5-N091, a node's criteria shown as a table, against its criteria and outcome, reading the work in a read-only clone of majodali/project-orchestrator-service.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T946",
+      "node": "P5-N099",
+      "step": "break down",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuRemoWaa8qkYoWeCJ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T00:59:16Z",
+      "closed": null,
+      "base": "1300efd3c306e04b0caf2755db8b5697208b29b9",
+      "ref": null,
+      "pr": null,
+      "summary": "Break P5-N099 into its two children as the specification sets them out: the service's part (field, line_set, warnings, rendering, view, tests) and the process pages in this repository, with repositories, order and fences.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
