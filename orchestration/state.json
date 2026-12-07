@@ -47433,6 +47433,16 @@
         "node": "P5-N130"
       },
       "text": "task_close for T1052 on P5-N130 (verify) refused at 2026-12-07T22:51:48Z: task T1052 is closed, not open"
+    },
+    {
+      "id": "IE-65",
+      "at": "2026-12-07T23:53:05Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P6-N058"
+      },
+      "text": "task_close for T1053 on P6-N058 (execute) refused at 2026-12-07T23:53:04Z: task T1053 is closed, not open"
     }
   ]
 }
