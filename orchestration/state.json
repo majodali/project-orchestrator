@@ -34289,6 +34289,27 @@
       "summary": "Group improvement-list entries by cause in the hourly triager; a repeat cause or task-stopping entry gets exactly one proposed node, with a review due at once when it stopped a task.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1005",
+      "node": "P2-N233",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mux86cNYm9uF3Xwvx2",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T04:38:26Z",
+      "closed": null,
+      "base": "306bdd05c6168d12f94be300d97d48b7738f4cdc",
+      "ref": null,
+      "pr": null,
+      "summary": "Add the claims dump to both ops-apply.yml jobs the note calls for; record the already-confirmed apply run and production deploy; assess criteria 11/12's remaining live-AWS steps.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
