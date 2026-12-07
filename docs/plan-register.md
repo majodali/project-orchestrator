@@ -102,7 +102,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N089 [done] GitHub in a new tab and each task linked to its session
   - P5-N090 [done] The counts at the top of the view opening a list of their nodes
   - P5-N091 [done] A node's criteria shown as a table — plan: plans/p5-n091-criteria-table.md · spec: specs/p5-n091-criteria-table.md
-  - P5-N092 [identified] A status shown on each criterion
+  - P5-N092 [planned] A status shown on each criterion — plan: plans/p5-n092-criterion-status.md
   - P5-N093 [executing] The review of the entire tree's titles and when it recurs — plan: plans/p5-n093-whole-tree-titles.md · spec: specs/p5-n093-whole-tree-titles.md
   - P5-N096 [broken-down] The view's account of a workflow run held for the owner's approval — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
     - P5-N107 [executing] Deployments waiting for your approval, listed on the plan page — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
@@ -113,7 +113,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N105 [verifying] The plan line's name and purpose in the process pages — plan: plans/p5-n099-plan-line-names.md · spec: specs/p5-n099-plan-line-names.md
   - P5-N100 [done] A node's verification and each step's firing shown in the view
   - P5-N101 [broken-down] Continual improvement built into the orchestrator — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
-    - P5-N111 [verifying] The improvement list, the owner's notice and a session's fault — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
+    - P5-N111 [done] The improvement list, the owner's notice and a session's fault — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N112 [specified] The notice control on every page of the view — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N113 [specified] The service's own symptoms as improvement entries — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N114 [specified] The project's measures and their trend in the view — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
@@ -313,4 +313,6 @@ Dependencies are in the state file, not in sibling order.
     - P2-N237 [identified] The rest of the hand-set configuration in source control — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
   - P2-N251 [identified] Preview stacks made on demand, one for each verification
   - P2-N252 [executing] A fire that starts no session found, shown and answered
-  - P2-N254 [specified] A rework in its own pull request — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
+  - P2-N254 [broken-down] A rework in its own pull request — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
+    - P2-N255 [specified] The superseded pull request in the service — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
+    - P2-N256 [specified] The rework rule on the pages — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md

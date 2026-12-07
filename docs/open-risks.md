@@ -360,6 +360,21 @@ links a class in the archived
     and a read confirms the write is still absent, resend once with a
     fresh key, and read again before any third attempt.
 
+  **Third occurrence, T988 (P2-N254's break down), 2026-12-07.** All
+  **three** writes of the task — one `task_open` and two `node_add` —
+  answered `Error POSTing to endpoint: {"message":"Internal Server
+  Error"}`, and **all three had committed**, confirmed by a `plan_read`
+  after each. Task T988 and nodes P2-N255 and P2-N256 were each entered
+  exactly once. One fact this entry did not already carry: the
+  prescribed same-key resend was replayed as designed. The `task_open`
+  resend, with the same idempotency key, answered `committed: true`
+  with the first write's own task identifier T988 and opened no second
+  task — the first recorded case of the key doing its job, against
+  child 6 of T974, where two same-key resends were a dead end. The two
+  `node_add` calls were not resent: the read showed each had committed,
+  so the mitigation above stopped the resend. *Why no node*: it stopped
+  no task and failed no `main` (D529); the break down finished.
+
   **D554** (2026-12-05) already asked whether this mitigation gets a
   node and answered no, on D529's ground that the fault stopped no task
   and failed no `main`. That ground holds for T974 too: the break down
@@ -371,7 +386,23 @@ links a class in the archived
   P5-N113, child 3 of P5-N101, makes the service *record* symptoms of
   this kind; it does not remove the cause.
 
-  **Third occurrence, T983 (P6-N009's break down), 2026-12-07.** Of
+  **Fourth occurrence, T985 (P5-N092's plan), 2026-12-07.** `task_open`
+  answered `Error POSTing to endpoint: {"message":"Internal Server
+  Error"}` twice, the second a resend with the same idempotency key. A
+  `plan_read` of P5-N092 then showed **T985 open**: the first call had
+  committed, and one task stood, not two, so the same-key resend either
+  replayed or committed nothing. Two things this entry did not carry:
+  the fault is not confined to `node_add` — this is the first recorded
+  occurrence on `task_open` — and what the error lost was the claim's
+  **envelope** (the node, the decisions on it and above it, the
+  standing decisions), which a session needs to do the step at all. It
+  was read back with `plan_read`, which answers the node and its
+  decisions but not the standing set; those came from `task_next`'s
+  own earlier answer in the same session. *Mitigation, unchanged*:
+  read the plan before resending. *Added*: when a `task_open` error
+  loses the envelope, read it back rather than proceeding without it.
+
+  **Fifth occurrence, T983 (P6-N009's break down), 2026-12-07.** Of
   the five writes that entered one fence and four children, **two
   answered** `Error POSTing to endpoint: {"message":"Internal Server
   Error"}` **and both had committed**: `fence_add` of `p6-n009-pages`
@@ -388,7 +419,7 @@ links a class in the archived
   it is the first occurrence's child C exactly, and the mitigation
   above held. What is new is the count. **D619** asks the owner
   whether R21 gets a node now that D529's two-faults clause is in
-  play; this is a third occurrence under the same cause, and T983's
+  play; this is a fifth occurrence under the same cause, and T983's
   own recommendation is unchanged from T974's — the mitigation in the
   role pages is the cheaper answer, and no node of this line asks for
   one.
