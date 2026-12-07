@@ -40974,9 +40974,11 @@
         "leave as is"
       ],
       "default": "leave as is: criterion 5 doesn't ask for it, and the fix directly addresses T930's reported pixel ranges.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T940 at close.",
+      "chosen": "leave as is: criterion 5 doesn't ask for it, and the fix directly addresses T930's reported pixel ranges.",
+      "decided": "2026-12-07",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 64 of 100. Its recommendation is the default: it adds no check and changes no criterion; criterion 5 asks a browser check for criteria 1 and 2 only, and a later decision can add the phone-width check. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
