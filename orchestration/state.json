@@ -3389,10 +3389,7 @@
       "parent": "P5-N126",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1029: PR #188 cannot be merged: GitHub answers mergeable false, mergeable_state dirty, a content conflict in src/stateTools.ts against main. All eight criteria are met at head 5d3c120 with every check green. The rework merges main into t1001-p5-n126-criteria-field, resolves that one file, and changes nothing else."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -34484,7 +34481,8 @@
       "pr": "majodali/project-orchestrator-service#188",
       "summary": "Added criteria as a node field: schema, invariant 19, scopeOf, the plan/specify close, node_add/node_update, the criteria_from_notes migration tool, and the panel's field branch. Moved criteria.ts to model/criteriaFromNote.ts unchanged. Measured the live project: 77 of 311 work nodes answer a note list (468 items). All checks green on PR #188.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#197"
     },
     {
       "id": "T1002",
@@ -35433,7 +35431,7 @@
       "id": "T1031",
       "node": "P5-N126",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrQeAte4CNCVedqfGH",
@@ -35442,11 +35440,11 @@
         "out": null
       },
       "opened": "2026-12-07T20:35:56Z",
-      "closed": null,
+      "closed": "2026-12-07T20:49:50Z",
       "base": "d04541ec2e9fd0dc7b8dc843ce1bbfe43d8e632e",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: merge main into t1001-p5-n126-criteria-field to resolve a merge conflict in src/stateTools.ts blocking PR #188; no other change.",
+      "ref": "25db44d0c54c441cd6bef45f6b56549b7769c4dc",
+      "pr": "majodali/project-orchestrator-service#197",
+      "summary": "Merged main into PR #188's branch and resolved the single conflict in src/stateTools.ts (combined both branches' imports); changed nothing else. Opened PR #197, superseding #188. Build/lint/format/SAM-validate/browser-checks/ops-iam-drift all pass; one pre-existing test on main (\"lists twenty-eight tools\") fails, independent of this merge.",
       "notes": null,
       "taken": "service"
     },

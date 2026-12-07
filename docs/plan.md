@@ -38,7 +38,6 @@ Gated nodes:
 
 - A node's tools and their resolution (P6-N056) [majodali/project-orchestrator-service] [executing] — T1032
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1012
-- Criteria as a field of the node record (P5-N126) [majodali/project-orchestrator-service] [verifying] — T1031
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing] — T1034
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing] — T1024
@@ -51,6 +50,7 @@ Gated nodes:
 - User experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
+- Criteria as a field of the node record (P5-N126) [majodali/project-orchestrator-service] [verifying]
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [verifying]
@@ -97,7 +97,6 @@ Gated nodes:
 
 ## Blocked
 
-- Verification of Criteria as a field of the node record (P5-N130) [majodali/project-orchestrator-service] [specified] — T1029: PR #188 cannot be merged: GitHub answers mergeable false, mergeable_state dirty, a content conflict in src/stateTools.ts against main. All eight criteria are met at head 5d3c120 with every check green. The rework merges main into t1001-p5-n126-criteria-field, resolves that one file, and changes nothing else.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -1074,9 +1073,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A node carries its criteria as data, the 77 lists now in notes are in the field, and the panel reads the field instead of parsing a note.
     [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
     Note: Child A of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the eight items under Criteria of child A in that document. The field is its The field, the migration tool its The note migration, and the parsing rule's move to src/model/criteriaFromNote.ts; none is reopened. Uniqueness is invariant 19, not a schema refinement, so a violation names the node. No fence: this project's registry holds no root fence reaching majodali/project-orchestrator-service, and a root fence is the owner's (D429). No acceptance check (D532). The backfill of the live nodes from their documents (D623) is child D, not this one.
-    - check: **Verification of Criteria as a field of the node record** (P5-N130, specified, blocked: T1029: PR #188 cannot be merged: GitHub answers mergeable false, mergeable_state dirty, a content conflict in src/stateTools.ts against main. All eight criteria are met at head 5d3c120 with every check green. The rework merges main into t1001-p5-n126-criteria-field, resolves that one file, and changes nothing else.) [majodali/project-orchestrator-service]
-      P5-N126 is verified against its outcome.
-      [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
   - **The reviewer's verdict on each criterion** (P5-N127, specified) [majodali/project-orchestrator-service]
     A verify close records met, not met or not assessed on each criterion, and the table shows the last verification's verdict on each row.
     after P5-N126 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
