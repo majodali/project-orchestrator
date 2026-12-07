@@ -44408,9 +44408,11 @@
         "No - add a node that gives the index a control, naming which project's list it writes to"
       ],
       "default": "Yes - the index stays without one, and no node is added.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1000 at close.",
+      "chosen": "Yes - the index stays without a control; 'every page' means every page of a project's view",
+      "decided": "2026-12-07",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 77 of 100. Its recommendation is the default: the index names no project, so an entry made there has no list to land in; every page is read as every page of a project's view, and no node is added. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
