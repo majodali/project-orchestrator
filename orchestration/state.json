@@ -3498,7 +3498,7 @@
       "kind": "work",
       "title": "The improvement list, the owner's notice and a session's fault",
       "outcome": "Friction reaches one list three ways — the owner's notice on a node, a session's fault at close, the service's own write — and one view page shows what is open.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3509,7 +3509,7 @@
         "plan": "docs/plans/p5-n101-continual-improvement.md",
         "spec": "docs/specs/p5-n101-continual-improvement.md"
       },
-      "done": null,
+      "done": "2026-12-07",
       "note": "Slot 1 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered): the thin slice, which runs end to end. Its criteria are plan criteria 1, 2, 3 (the control on a node only; child 2 carries the rest), 4, 5 and 7's 200-entry warning, with what that specification's \"What each child adds to its plan criteria\" adds for child 1: improvement_add is declared as highlights_set is (no open task, no ownerInstruction, changes nothing else); faults is shaped as findings is, at most five entries of a kind and 200 characters; the notice route sets no state-written kind (refinement 4); the 200-entry warning takes refinement 5's number, the lowest above every number the service raises when the slice lands.\n\nD607, answered 2026-12-07, binds it: the list is where a session's fault at close is recorded, replacing docs/open-risks.md for that; the owner's refinement is that a mitigation of a known risk is an improvement entry, while an unmitigated open risk is not and stays in the register. D529's rule for when a fault gets a node is unchanged.\n\nEnters with no fence: the registry holds no root fence over the service repository, D609 on P5-N096 asks the owner for one, and this node gains a fence and an acceptance check by node_update before its execute task opens (the specification, The fence, and why nothing carries an acceptance check)."
     },
     {
@@ -3517,7 +3517,7 @@
       "kind": "check",
       "title": "Verification of The improvement list, the owner's notice and a session's fault",
       "outcome": "P5-N111 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N111",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3528,7 +3528,7 @@
         "plan": "docs/plans/p5-n101-continual-improvement.md",
         "spec": "docs/specs/p5-n101-continual-improvement.md"
       },
-      "done": null,
+      "done": "2026-12-07",
       "note": null
     },
     {
@@ -33409,7 +33409,7 @@
       "id": "T986",
       "node": "P5-N123",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuYGPToPPRZ8CuZ9Kp",
@@ -33418,13 +33418,43 @@
         "out": null
       },
       "opened": "2026-12-07T03:01:14Z",
-      "closed": null,
+      "closed": "2026-12-07T03:08:30Z",
       "base": "dfe41b13d1d929c34cf1615ccc0d01c1ddc98d14",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N111 (the improvement list, the owner's notice and a session's fault) against its criteria and outcome.",
+      "summary": "Verified at 23be5f2: every criterion met. Schema, improvement_add, task_close faults, the node's notice control and the improvements page all check out; invariant 18 warns at 200 and refuses nothing. Ran the suite, lint, format and build at the head in a read-only clone: all pass. Seven findings, none a criterion.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "defect",
+          "text": "nextImprovementId reads live entries only, with no highWater key, so once a later child drops closed entries (criterion 7) an IE id is minted twice. P5-N117 needs a retired-number record."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test asserts the node page renders the notice control; I confirmed it by rendering /view/<owner>/<repo>/node/P1-N002 in-process."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test asserts a notice's journal line carries no state-written kind (refinement 4); confirmed by reading WriteEvent, whose kind the notice route never sets."
+        },
+        {
+          "kind": "process",
+          "text": "P5-N111's execute task opened with no fence and no acceptance check, which the specification said node_update would add first; D609 on P5-N096 still asks the owner for the root fence."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/process/state-model.md's invariant list stands at 16: invariant 18 has no row, nor does 17 (lines). P5-N119, criterion 17, carries both."
+        },
+        {
+          "kind": "documentation",
+          "text": "src/view/appScript.ts:1735 says an operate form's call writes no state, only the journal; the notice form is class operate and writes the improvements array."
+        },
+        {
+          "kind": "defect",
+          "text": "improvementsPage placeLink renders place.page as an href unchecked. No writer sets it in this slice; child 2 (P5-N112) should keep it to view-internal paths."
+        }
+      ]
     },
     {
       "id": "T987",
