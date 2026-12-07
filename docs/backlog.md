@@ -306,4 +306,4 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The rest of the hand-set configuration in source control** (P2-N237) [majodali/project-orchestrator-service] — When: after P2-N233. Status: identified, waiting on a dependency. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
 - [ ] **Preview stacks made on demand, one for each verification** (P2-N251) [majodali/project-orchestrator-service] — When: after P2-N233. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **A fire that starts no session found, shown and answered** (P2-N252) [majodali/project-orchestrator-service] — When: not dated. Status: executing, ready, starts automatically. Pointer: `orchestration/state.json`.
-- [ ] **A rework in its own pull request** (P2-N254) — When: not dated. Status: planned, ready, starts automatically. Pointer: [plan](plans/p2-n254-rework-pull-request.md).
+- [ ] **A rework in its own pull request** (P2-N254) — When: not dated. Status: planned, in flight. Pointer: [plan](plans/p2-n254-rework-pull-request.md).
