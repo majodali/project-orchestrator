@@ -371,6 +371,22 @@ links a class in the archived
   P5-N113, child 3 of P5-N101, makes the service *record* symptoms of
   this kind; it does not remove the cause.
 
+  **Third occurrence, T985 (P5-N092's plan), 2026-12-07.** `task_open`
+  answered `Error POSTing to endpoint: {"message":"Internal Server
+  Error"}` twice, the second a resend with the same idempotency key. A
+  `plan_read` of P5-N092 then showed **T985 open**: the first call had
+  committed, and one task stood, not two, so the same-key resend either
+  replayed or committed nothing. Two things this entry did not carry:
+  the fault is not confined to `node_add` — this is the first recorded
+  occurrence on `task_open` — and what the error lost was the claim's
+  **envelope** (the node, the decisions on it and above it, the
+  standing decisions), which a session needs to do the step at all. It
+  was read back with `plan_read`, which answers the node and its
+  decisions but not the standing set; those came from `task_next`'s
+  own earlier answer in the same session. *Mitigation, unchanged*:
+  read the plan before resending. *Added*: when a `task_open` error
+  loses the envelope, read it back rather than proceeding without it.
+
   *Numbering*: this entry and "This repository's pin of the service
   lags its main" both carry **R21** and both anchor `id="r21"`, so one
   of the two cannot be linked. The register's own rule is that
