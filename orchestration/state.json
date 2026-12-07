@@ -875,7 +875,7 @@
     {
       "id": "P6-N027",
       "kind": "work",
-      "title": "The merge rule in the service and the view",
+      "title": "The merge rule in the service and the UI",
       "outcome": "The service resolves a node's merge rule from the node and the project, defers the done move under owner approves, and finishes the node at the owner's accept, a noticed hand merge or the owner's instruction, recording which.",
       "stage": "done",
       "parent": "P6-N008",
