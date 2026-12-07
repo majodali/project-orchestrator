@@ -46463,9 +46463,11 @@
         "Keep it unset per project, as causeParent is, and write it in each hosted project's orchestrator.json when that project's list is created"
       ],
       "default": "Keep it unset per project, as causeParent is, and write it in each hosted project's orchestrator.json when that project's list is created",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1047 at close.",
+      "chosen": "Keep it unset per project, as causeParent is, and write it in each hosted project's orchestrator.json when that project's list is created",
+      "decided": "2026-12-07",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 87 of 100. Its recommendation is the default and changes nothing: the setting stays unset per project, as D632 kept causeParent. A later decision can give it a default. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null,
       "parked": true
