@@ -32439,6 +32439,27 @@
           "text": "verificationStatusOf maps a verify task closed needs-judgment to \"waiting for a reviewer\", though the node then waits on the owner; its open decision does still show on the same panel."
         }
       ]
+    },
+    {
+      "id": "T966",
+      "node": "P6-N049",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuGx9mgcDZYfw2dzYL",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T01:58:48Z",
+      "closed": null,
+      "base": "46adc1835eee7727005378e306448affc22124e3",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P6-N006, The acceptance check on a node, against its criteria and outcome: read its specification's criteria, its pull requests at head and their checks, and close with the verdict.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
