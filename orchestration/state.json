@@ -6561,7 +6561,7 @@
     {
       "id": "P2-N137",
       "kind": "work",
-      "title": "The held state and its mirror",
+      "title": "Plan state held in the service's store and mirrored to git",
       "outcome": "The service validates, versions and answers a write from its own store with no GitHub round trip, mirrors each accepted version to the record in order with retries, reports divergence, and cuts over behind one setting.",
       "stage": "broken-down",
       "parent": "P2-N025",
