@@ -200,7 +200,7 @@ Documents: [plan](plans/orchestration-service.md).
     A signed-in owner sees the plan tree at one commit and drills to node and task pages, with the Project model's renderings beside them.
     [spec](archive/specs/p2-n003-owner-questions-and-plan-view.md)
     Note: independent of P2-N005 and P2-N004 (RU-018; owner, 2026-10-29); its task E3 waits on P3-N007 done, its tasks E1 and E2 do not (plan decision 8)
-  - **Web view UX refinement** (P2-N023, done 2026-11-07)
+  - **UI refinement** (P2-N023, done 2026-11-07)
     At V30 the owner decided that the web view does not replace docs/plan.md yet.
     after P2-N021 · [plan](archive/plans/p2-n023-web-view-ux-refinement.md)
     Note: Iterations 1 to 3 accepted 2026-11-03; the owner ended the loop on 2026-11-07, and the rebuild's milestone 2 superseded the view (owner, 2026-11-10)

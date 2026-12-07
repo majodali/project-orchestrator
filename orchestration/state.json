@@ -6176,7 +6176,7 @@
     {
       "id": "P2-N023",
       "kind": "work",
-      "title": "Web view UX refinement",
+      "title": "UI refinement",
       "outcome": "At V30 the owner decided that the web view does not replace docs/plan.md yet.",
       "stage": "done",
       "parent": "P2-N003",

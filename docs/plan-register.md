@@ -205,7 +205,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N016 [done] Deploy, smoke test and promote pipeline
   - P2-N003 [done] Owner questions and the UI — plan: archive/plans/p2-n003-owner-questions-and-plan-view.md · spec: archive/specs/p2-n003-owner-questions-and-plan-view.md
     - P2-N021 [done] UI v1 — spec: archive/specs/p2-n003-owner-questions-and-plan-view.md
-    - P2-N023 [done] Web view UX refinement — plan: archive/plans/p2-n023-web-view-ux-refinement.md
+    - P2-N023 [done] UI refinement — plan: archive/plans/p2-n023-web-view-ux-refinement.md
   - P2-N006 [broken-down] methodology-tools' sessions taking tasks from the service — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
     - P2-N180 [done] Generator that copies both session hooks into an enlisted repository — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
     - P2-N181 [done] Methodology-tools' instructions on the task loop — plan: plans/p2-n006-pilot-adoption.md · spec: specs/p2-n006-pilot-adoption.md
