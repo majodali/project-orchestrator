@@ -32,6 +32,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of The tool run and the point before an execute close (P6-N062) [majodali/project-orchestrator-service] [specified] — T1051
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1012
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - Fires that start no session: cause fixed and shown in the UI (P2-N252) [majodali/project-orchestrator-service] [executing] — T1024
@@ -1253,6 +1254,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     The service starts a custom tool as one dispatch carrying the node's attributes, reads its verdict with no poll, records each start and verdict as a journal line, and refuses an execute close whose before-close tool failed or is unfinished.
     after P6-N056 · [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md)
     Note: Slot A2 of P6-N007's specification (docs/specs/p6-n007-tool-points-on-a-node.md, The children as field values). Its criteria are the fifteen of docs/specs/p6-n007-tool-points-in-the-service.md, Criteria of child A2. Read the design first: that specification's three decisions (D610, D611, D612), its four corrections the deployed service's source forces, and its known limits. The outcome is the specification's, with "has not finished" shortened to "is unfinished" so it meets the 40-word bound. The thin slice that runs end to end: the GitHub seam and the first point. One module starts a tool as one workflow_dispatch with exactly one input, `tool`, whose value is the JSON text of the node's attributes bounded at 8,000 characters; the run is found by one listing keyed on the dispatched ref's recorded head with no poll; the `tool-run` and `tool-run-closed` journal line pair records each start and verdict, derived from the journal alone and never reaching the state file; and a fifth check at the execute close, last after the fence check, is the only one of the five that starts work. D612 is the departure to hold to: the line is written even when the close that started the tool is then refused, so a second attempt on the same subject commit starts nothing twice. The subject commit and the dispatched ref are two things (the specification's correction 2), and the dispatched ref is the node repository's default branch (D637). After P6-N056: there is no field, no project default and no resolution function before it. Its repository is majodali/project-orchestrator-service, which the node names itself, the parent's being majodali/project-orchestrator after D638. No fence, D609 asking for a root fence there; no acceptance check, for D532's reason. Entered specified by T1027, so it offers execute.
+    - check: **Verification of The tool run and the point before an execute close** (P6-N062, specified) [majodali/project-orchestrator-service]
+      P6-N057 is verified against its outcome.
+      [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md)
   - **The tool point at verification** (P6-N058, specified) [majodali/project-orchestrator-service]
     At a verify claim the service starts the node's verification tools and names them in the answer, and at the close it records each verdict and names it, refusing no close for one.
     after P6-N057 · [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md)
