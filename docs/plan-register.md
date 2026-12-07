@@ -113,7 +113,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N128 [identified] A test's result on each criterion — plan: plans/p5-n092-criterion-status.md
     - P5-N129 [specified] The live nodes' criteria read from their documents — plan: plans/p5-n092-criterion-status.md · spec: specs/p5-n092-criterion-status.md
     - P5-N134 [specified] The criteria in notes moved into the field on the live plan
-  - P5-N093 [verifying] Recurring review of all node titles — plan: plans/p5-n093-whole-tree-titles.md · spec: specs/p5-n093-whole-tree-titles.md
+  - P5-N093 [verifying] [gated: T1043: Scope changed during T1043: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Fixed T1036's four unmet criteria: renamed the four check nodes (P2-N199, P2-N204, P2-N244, P4-N013) to follow their parents' D594 renames; named P2-N252's standing invariant-4 warning as left, with reason; ratified "title round" in vocabulary.md per D586; documented [cut]] Recurring review of all node titles — plan: plans/p5-n093-whole-tree-titles.md · spec: specs/p5-n093-whole-tree-titles.md
   - P5-N096 [broken-down] Workflow runs awaiting the owner's approval shown in the UI — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
     - P5-N107 [executing] Deployments waiting for your approval, listed on the plan page — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
     - P5-N108 [specified] A waiting deployment in your queue and marked on its node — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md

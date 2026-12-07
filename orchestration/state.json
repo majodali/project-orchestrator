@@ -3514,7 +3514,10 @@
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "T1043: Scope changed during T1043: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Fixed T1036's four unmet criteria: renamed the four check nodes (P2-N199, P2-N204, P2-N244, P4-N013) to follow their parents' D594 renames; named P2-N252's standing invariant-4 warning as left, with reason; ratified \"title round\" in vocabulary.md per D586; documented [cut]"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -35903,7 +35906,7 @@
       "id": "T1043",
       "node": "P5-N093",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrJpvnQAWcQBCvyCmH",
@@ -35912,13 +35915,19 @@
         "out": null
       },
       "opened": "2026-12-07T21:52:00Z",
-      "closed": null,
+      "closed": "2026-12-07T22:07:51Z",
       "base": "f805a494dd779590b204604ad9c420c90925919d",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T1036: fix check-node titles for P2-N199/P2-N204/P2-N244/P4-N013, name the standing P2-N252 warning, add D594's 200-char summary, and add \"title round\" to docs/vocabulary.md.",
+      "ref": "4980b2809076d391d03b3c933873ed3c87e592ed",
+      "pr": "majodali/project-orchestrator#262",
+      "summary": "Scope changed during T1043: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Fixed T1036's four unmet criteria: renamed the four check nodes (P2-N199, P2-N204, P2-N244, P4-N013) to follow their parents' D594 renames; named P2-N252's standing invariant-4 warning as left, with reason; ratified \"title round\" in vocabulary.md per D586; documented [cut]",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The round's file, with the check-node fix, the left warning and the summary gap recorded",
+          "path": "docs/title-rounds/2026-12-06.md"
+        }
+      ]
     },
     {
       "id": "T1044",
@@ -46231,6 +46240,21 @@
       "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D645",
+      "node": "P5-N093",
+      "question": "D594's recorded ask has no short, readable summary (task_close's asks schema has no summary field); the view shows its question text cut at 200 characters, mid-word. Accept this as a recorded process gap, or have a node add a summary field to task_close's asks so a future ask does not repeat it?",
+      "options": [
+        "Accept as a recorded process gap; no change to D594",
+        "Add a node so task_close's asks can carry a summary"
+      ],
+      "default": "Accept as a recorded process gap; no change to D594",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1043 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -46847,6 +46871,16 @@
         "node": "P5-N093"
       },
       "text": "task_close for T1043 on P5-N093 (execute) refused at 2026-12-07T22:06:50Z: refused: a parked ask needs a closed close, not needs-judgment. Nothing was committed."
+    },
+    {
+      "id": "IE-50",
+      "at": "2026-12-07T22:07:51Z",
+      "source": "session",
+      "by": "session_015Vm2MrJpvnQAWcQBCvyCmH",
+      "place": {
+        "node": "P5-N093"
+      },
+      "text": "task_close's asks items carry no summary field, so a decision it opens (D594) falls back to the question cut at 200 chars mid-word, failing specs that require a short plain summary."
     }
   ]
 }
