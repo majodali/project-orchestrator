@@ -33814,6 +33814,27 @@
       "summary": "Verify P6-N050, The withholding verify claim, against its criteria and outcome: read the pull requests at their heads in a read-only clone of the service repository, check each criterion, and close with the verdict.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T996",
+      "node": "P5-N122",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuTkHEZvK6nccfMHVE",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T03:37:12Z",
+      "closed": null,
+      "base": "b1de5ac86447dc37396c6044d530636a30af8e65",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N105, the plan line's name and purpose in the process pages, against its criteria; re-verification after T984 closed blocked on criterion 2.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
