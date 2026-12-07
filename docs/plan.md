@@ -33,7 +33,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
-- The plan line's name and purpose in the service (P5-N104) [majodali/project-orchestrator-service] [verifying]
 - Continual improvement built into the orchestrator (P5-N101) [planned]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
@@ -47,6 +46,7 @@ Gated nodes:
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down] — T960
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - The deployment wait's row in the vocabulary (P5-N109) [executing] — T963
+- The plan line's name and purpose in the service (P5-N104) [majodali/project-orchestrator-service] [verifying] — T964
 
 ## In progress, children carry the work
 

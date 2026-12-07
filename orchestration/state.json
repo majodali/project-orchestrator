@@ -32320,6 +32320,27 @@
       "summary": "Add the ratified term \"deployment wait\" as a row in docs/vocabulary.md.",
       "notes": null,
       "taken": "delegated"
+    },
+    {
+      "id": "T964",
+      "node": "P5-N104",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqwvL1NHqCKNuu4oR7",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T01:39:45Z",
+      "closed": null,
+      "base": "81aaa23b8cac43af7fcc56ea57c78e0deb6ca23b",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of P5-N104: merge main into PR #182, fix the 60-char name bound, line-section grouping with two roots of one line, and re-run checks.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
