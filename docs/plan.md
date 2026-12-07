@@ -26,13 +26,13 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Criteria as a field of the node record (P5-N126) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 
 ## In flight
 
 - The tool run and the point before an execute close (P6-N057) [majodali/project-orchestrator-service] [executing] — T1046
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1012
+- Criteria as a field of the node record (P5-N126) [majodali/project-orchestrator-service] [verifying] — T1050
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - Verification of The project's measures and their trend in the view (P5-N133) [majodali/project-orchestrator-service] [specified] — T1048
 - Verification of Improvement entries routed between projects (P5-N137) [majodali/project-orchestrator-service] [specified] — T1047

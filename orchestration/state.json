@@ -36108,6 +36108,27 @@
       "summary": "Find why writes answer Internal Server Error after committing, and make a write that committed always answer its commit.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1050",
+      "node": "P5-N126",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrP7Peegy5yy6HGhUf",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T22:13:06Z",
+      "closed": null,
+      "base": "94897b67c6e8b1e0c7a522fe19197c461998ca00",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework PR #201: merge main (now at dc7a975, P6-N056's tools field) and resolve content conflicts, keeping both the criteria field work and the new tools field.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
