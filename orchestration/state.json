@@ -32140,6 +32140,27 @@
       "summary": "Verify P5-N104, The plan line's name and purpose in the service, against its criteria and outcome.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T960",
+      "node": "P5-N096",
+      "step": "break down",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuhxJLJcsPihTg11kx",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T01:31:06Z",
+      "closed": null,
+      "base": "4486e02f4d5bbddb16ab247e293caa0aaa60307d",
+      "ref": null,
+      "pr": null,
+      "summary": "Break P5-N096 into children: the held-run read with its journal lines and the plan page's section, the wait in the owner's queue and on its node, and the vocabulary row. Correct the specification where its criterion 9 contradicts D592.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
