@@ -43320,9 +43320,11 @@
         "leave it as majodali/project-orchestrator-service"
       ],
       "default": "set it to majodali/project-orchestrator",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T971 at close.",
+      "chosen": "set it to majodali/project-orchestrator, the children naming the service repository themselves",
+      "decided": "2026-12-07",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 68 of 100. A repeat of D564 and D567, which settled the same question for P6-N008 and P6-N006: the node carries the repository its own steps land in, and its children name the service repository themselves. The field is corrected the same day. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null,
       "parked": true
