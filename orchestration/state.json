@@ -46138,6 +46138,16 @@
         "node": "P5-N130"
       },
       "text": "task_close answered Internal Server Error twice on the same closed close that later answered the documented unmergeable-PR refusal, so the reason was hidden for two calls."
+    },
+    {
+      "id": "IE-38",
+      "at": "2026-12-07T20:43:41Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N145"
+      },
+      "text": "Bare fire: P2-N145 execute fired 2026-12-02T01:38:28Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
     }
   ]
 }
