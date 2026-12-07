@@ -4110,7 +4110,7 @@
       "kind": "work",
       "title": "Improvement entries routed between projects",
       "outcome": "An entry about the orchestrator reaches this project's list wherever it was written, and one about a project's own product stays where it was.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -4125,6 +4125,25 @@
       },
       "done": null,
       "note": "Slot 10 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criterion is plan criterion 16, and the specification adds nothing to it: an entry about the orchestrator written in a hosted project's own state file is copied into this project's list, naming the project and the entry it came from; one about the project's own product stays there; and an entry with no about field reads as the project's own, so no entry written by an earlier slice is re-routed by this one.\n\nThis slice adds the about field the plan's part 1 reserves for it. It is last in the owner's build order, in P5-N101's note, because routing is worth nothing until there is a list to route between and a cause to group by.\n\nEnters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence)."
+    },
+    {
+      "id": "P5-N137",
+      "kind": "check",
+      "title": "Verification of Improvement entries routed between projects",
+      "outcome": "P5-N120 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N120",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n101-continual-improvement.md",
+        "spec": "docs/specs/p5-n101-continual-improvement.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N121",
@@ -35759,7 +35778,7 @@
       "id": "T1039",
       "node": "P5-N120",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqizTTuANqRYaMj6t8",
@@ -35768,11 +35787,11 @@
         "out": null
       },
       "opened": "2026-12-07T21:22:19Z",
-      "closed": null,
+      "closed": "2026-12-07T21:35:18Z",
       "base": "e8b805a3418103818b944bf55ad83ab35a6039e1",
-      "ref": null,
-      "pr": null,
-      "summary": "Add the improvement entry's about field and route an entry about the orchestrator into improve.orchestratorProject's own list, naming the originating project and entry (plan criterion 16).",
+      "ref": "c559a2fedcbdfdc4213dbebcd02012245cdfa11c",
+      "pr": "majodali/project-orchestrator-service#199",
+      "summary": "Added about (\"orchestrator\") and from (project, entry) to improvement entries; improve.orchestratorProject setting; improvement_add copies an about:\"orchestrator\" entry into that project's own list. New tests; fixed an unrelated stale tool-count test so npm test passes.",
       "notes": null,
       "taken": "service"
     },
@@ -46558,6 +46577,26 @@
         "node": "P2-N147"
       },
       "text": "Bare fire: P2-N147 execute fired 2026-12-02T01:39:39Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+    },
+    {
+      "id": "IE-42",
+      "at": "2026-12-07T21:35:18Z",
+      "source": "session",
+      "by": "session_015Vm2MqizTTuANqRYaMj6t8",
+      "place": {
+        "node": "P5-N120"
+      },
+      "text": "test/loopFixes.test.ts's tools/list count (28) was already stale on main before this task, failing npm test; fixed in this PR as an unrelated one-line correction."
+    },
+    {
+      "id": "IE-43",
+      "at": "2026-12-07T21:35:18Z",
+      "source": "session",
+      "by": "session_015Vm2MqizTTuANqRYaMj6t8",
+      "place": {
+        "node": "P5-N120"
+      },
+      "text": "The first task_open call for this node answered \"Internal Server Error\" but had actually committed and opened T1039; a same-key retry would have been safer than a fresh one."
     }
   ]
 }
