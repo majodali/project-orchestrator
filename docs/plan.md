@@ -22,6 +22,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - A node's tools and their resolution (P6-N056) [majodali/project-orchestrator-service] [verifying]
+- Criteria as a field of the node record (P5-N126) [majodali/project-orchestrator-service] [verifying]
 - Improvement entries routed between projects (P5-N120) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
@@ -30,7 +31,6 @@ Gated nodes:
 ## In flight
 
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1012
-- Verification of Criteria as a field of the node record (P5-N130) [majodali/project-orchestrator-service] [specified] — T1037
 - Verification of The review of the entire tree's titles and when it recurs (P5-N136) [specified] — T1036
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing] — T1024
@@ -44,7 +44,6 @@ Gated nodes:
 - User experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
-- Criteria as a field of the node record (P5-N126) [majodali/project-orchestrator-service] [verifying]
 - The review of the entire tree's titles and when it recurs (P5-N093) [verifying]
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
@@ -93,6 +92,7 @@ Gated nodes:
 ## Blocked
 
 - Verification of A node's tools and their resolution (P6-N061) [majodali/project-orchestrator-service] [specified] — T1035: Criterion 10 not met: the Test check fails at head 02398965. test/loopFixes.test.ts:1468 expects 28 tools, gets 29 — identical on origin/main since 198a648 (P5-N099, #190) added line_order_set without updating that count. Criteria 1-9 met. Rework: set that assertion to 29 in #198, then every check passes.
+- Verification of Criteria as a field of the node record (P5-N130) [majodali/project-orchestrator-service] [specified] — T1037: Criterion 8 not met: PR #197's Test check fails. npm test at head 25db44d gives 1 failed of 1800 — test/loopFixes.test.ts asserts 28 tools, the merged tree answers 30 (main alone answers 29, already red). Criteria 1-7 met. The rework updates that exact count to 30 and changes nothing else.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -1069,7 +1069,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A node carries its criteria as data, the 77 lists now in notes are in the field, and the panel reads the field instead of parsing a note.
     [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
     Note: Child A of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the eight items under Criteria of child A in that document. The field is its The field, the migration tool its The note migration, and the parsing rule's move to src/model/criteriaFromNote.ts; none is reopened. Uniqueness is invariant 19, not a schema refinement, so a violation names the node. No fence: this project's registry holds no root fence reaching majodali/project-orchestrator-service, and a root fence is the owner's (D429). No acceptance check (D532). The backfill of the live nodes from their documents (D623) is child D, not this one.
-    - check: **Verification of Criteria as a field of the node record** (P5-N130, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of Criteria as a field of the node record** (P5-N130, specified, blocked: T1037: Criterion 8 not met: PR #197's Test check fails. npm test at head 25db44d gives 1 failed of 1800 — test/loopFixes.test.ts asserts 28 tools, the merged tree answers 30 (main alone answers 29, already red). Criteria 1-7 met. The rework updates that exact count to 30 and changes nothing else.) [majodali/project-orchestrator-service]
       P5-N126 is verified against its outcome.
       [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
   - **The reviewer's verdict on each criterion** (P5-N127, specified) [majodali/project-orchestrator-service]
