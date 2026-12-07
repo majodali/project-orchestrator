@@ -3425,7 +3425,10 @@
       "parent": "P5-N105",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T984: Criterion 2 not met: service_identity's answer is recorded nowhere. The PR body and commit message call d6f4503 — PR #182's merge — \"the deployed service commit\"; service_identity answers 648f9c95. Record the answer and correct both. Criteria 1, 3-9 met: check 0 violations, 315 tests, lint and format clean. Also: D600's rationale says P6 is \"Requirements\"."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -33389,7 +33392,7 @@
       "id": "T984",
       "node": "P5-N122",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mr8UKtkUNa59Yfa5kN",
@@ -33398,13 +33401,35 @@
         "out": null
       },
       "opened": "2026-12-07T03:00:19Z",
-      "closed": null,
+      "closed": "2026-12-07T03:09:16Z",
       "base": "95bae3f12314e9d3e6d60527c82b6bfc86deb808",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N105, the plan line's name and purpose in the process pages, against its criteria and outcome.",
+      "summary": "Criterion 2 not met: service_identity's answer is recorded nowhere. The PR body and commit message call d6f4503 — PR #182's merge — \"the deployed service commit\"; service_identity answers 648f9c95. Record the answer and correct both. Criteria 1, 3-9 met: check 0 violations, 315 tests, lint and format clean. Also: D600's rationale says P6 is \"Requirements\".",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 2: service_identity's answer is recorded in no document, PR body, commit message or PR comment; only a paraphrase naming the wrong commit."
+        },
+        {
+          "kind": "documentation",
+          "text": "PR #250's body and commit message call d6f4503 \"the deployed service commit\". d6f4503 is PR #182's merge; service_identity answers 648f9c95."
+        },
+        {
+          "kind": "documentation",
+          "text": "PR #250's body reads \"[d6f4503] confirmed an ancestor of PR #182's merge\" — d6f4503 is that merge, so as written the claim is circular."
+        },
+        {
+          "kind": "process",
+          "text": "D600's rationale says the owner corrected P6's name to \"Requirements for adoption by Allegro\"; D590's chosen and state.json carry the singular \"Requirement\"."
+        },
+        {
+          "kind": "process",
+          "text": "The pin d6f4503 is behind the deployed 648f9c95, so pin drift persists. Invariant 9 stays clean because src/model/ is identical between the two."
+        }
+      ]
     },
     {
       "id": "T985",

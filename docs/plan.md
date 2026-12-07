@@ -38,6 +38,7 @@ Gated nodes:
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [planned]
 - The review round as a file (P6-N052) [majodali/project-orchestrator-service] [specified]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
+- The plan line's name and purpose in the process pages (P5-N105) [verifying]
 - The notice control on every page of the view (P5-N112) [majodali/project-orchestrator-service] [specified]
 - The service's own symptoms as improvement entries (P5-N113) [majodali/project-orchestrator-service] [specified]
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [specified]
@@ -53,7 +54,6 @@ Gated nodes:
 - The withholding verify claim (P6-N050) [majodali/project-orchestrator-service] [executing] — T987
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [identified] — T985
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
-- Verification of The plan line's name and purpose in the process pages (P5-N122) [specified] — T984
 - Verification of The answer from the held state, and the cutover (P2-N247) [majodali/project-orchestrator-service] [specified] — T989
 - A rework in its own pull request (P2-N254) [broken-down] — T988
 
@@ -64,7 +64,6 @@ Gated nodes:
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [broken-down]
-- The plan line's name and purpose in the process pages (P5-N105) [verifying]
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -104,6 +103,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of The plan line's name and purpose in the process pages (P5-N122) [specified] — T984: Criterion 2 not met: service_identity's answer is recorded nowhere. The PR body and commit message call d6f4503 — PR #182's merge — "the deployed service commit"; service_identity answers 648f9c95. Record the answer and correct both. Criteria 1, 3-9 met: check 0 violations, 315 tests, lint and format clean. Also: D600's rationale says P6 is "Requirements".
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -1105,7 +1105,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The six plan lines carry their names and purposes in the state file, and the state model, the task loop and the vocabulary describe the section, its writer and its warnings, the pin naming the renderer's commit.
     after P5-N104, P6-N045 · [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md)
     Note: Child B of P5-N099, entered by the break down step T946, 2026-12-07. Criteria: the nine of "Criteria of child B, in this repository" in docs/specs/p5-n099-plan-line-names.md, with criterion 1 now writing the owner's own six names (D590, 2026-12-07) and the purposes the plan redrafts, criterion 3 judging the purposes only, and criterion 4 amended from invariant 16 to invariant 17. Waits on P5-N104 because line_set, the renderer and the view must be deployed first, and on P6-N045 because that node puts invariant 16 on the state model's invariant list, which invariant 17 is numbered after. No acceptance check (D532). Entered specified, not identified as the specification said: its criteria are already written.
-    - check: **Verification of The plan line's name and purpose in the process pages** (P5-N122, specified)
+    - check: **Verification of The plan line's name and purpose in the process pages** (P5-N122, specified, blocked: T984: Criterion 2 not met: service_identity's answer is recorded nowhere. The PR body and commit message call d6f4503 — PR #182's merge — "the deployed service commit"; service_identity answers 648f9c95. Record the answer and correct both. Criteria 1, 3-9 met: check 0 violations, 315 tests, lint and format clean. Also: D600's rationale says P6 is "Requirements".)
       P5-N105 is verified against its outcome.
       [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md)
 - **A node's verification and each step's firing shown in the view** (P5-N100, done 2026-12-07) [majodali/project-orchestrator-service]
