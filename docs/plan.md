@@ -8,6 +8,11 @@ its stage and its outcome. The state file holds the rest.
 
 ## Waiting on the owner
 
+Open decisions:
+
+- D648 on A write that answers an error only when nothing was committed (P2-N258) [majodali/project-orchestrator-service]: Criterion 1 needs the live Lambda's own CloudWatch log lines for at least three Internal-Server-Error-after-commit calls (e.g. T856, T974, or the 2026-12-06/07 attached-assistant occurrences), quoting what ran after the commit and how long it took. This session has no AWS CLI and no AWS credentials, so it cannot fetch them. How should a session get them? Default: the owner pastes the log lines for three occurrences into this node or PR, since that needs no new access grant
+- D649 on A write that answers an error only when nothing was committed (P2-N258) [majodali/project-orchestrator-service]: Criterion 4 asks for a recorded run of twenty consecutive live writes by one session with none answering an error after committing. That measurement is only meaningful once this fix (or whatever fix the owner confirms) is deployed — deployment is an owner action this session cannot take. When should it run? Default: deploy PR #202 once merged, then run and record the twenty-write measurement against the deployed fix
+
 Gated nodes:
 
 - Allegro's plan state in its own repository (P6-N004): start needs the owner's approval
@@ -24,6 +29,7 @@ Gated nodes:
 
 - The project's measures and their trend in the UI (P5-N114) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- A write that answers an error only when nothing was committed (P2-N258) [majodali/project-orchestrator-service] [executing]
 
 ## In flight
 
@@ -32,7 +38,6 @@ Gated nodes:
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - Fires that start no session: cause fixed and shown in the UI (P2-N252) [majodali/project-orchestrator-service] [executing] — T1024
 - The rework rule on the pages (P2-N256) [executing] — T1038
-- A write that answers an error only when nothing was committed (P2-N258) [majodali/project-orchestrator-service] [executing] — T1049
 
 ## In progress, children carry the work
 
@@ -647,6 +652,7 @@ Documents: [plan](plans/orchestration-service.md).
     Note: Child 2 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the ten items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 1, 2, 3, 4, 10 (the sentence), 13, 14, 15, 16 and 17. After P2-N255, so this repository never documents behaviour that is not deployed, and so the recorded round exercises the deployed behaviour. No acceptance check: the evidence is the recorded round, not a command. D617 is parked and open on whether the re-offered execute step takes the same rule; if it is answered "the same rule, under this node" before this child's execute step, that sentence belongs on these same pages in the same pull request, and the criteria below do not presuppose it.
 - **A write that answers an error only when nothing was committed** (P2-N258, executing) [majodali/project-orchestrator-service]
   A write tool answers Internal Server Error only when nothing was committed; a write that committed answers its commit, whatever fails after it.
+  2 open decisions
   Note: Added at the owner's instruction, 2026-12-07 (D619, answered with a node; D529, two faults sharing a cause). The risk is R23 in docs/open-risks.md once D620's renumbering lands (the write-that-errors entry, R21 before it). Recorded occurrences: T856, T974, and the attached assistant's session, where on 2026-12-06 and 2026-12-07 most calls to decision_close, node_add, node_update and highlights_set answered {"message":"Internal Server Error"} and were found committed on the next read. P2-N206 and P2-N252 each fixed one path and the fault remains. The answer has the shape of the HTTP API's own error, not the service's, which suggests the function ran past the API's time limit after committing. Criteria: 1. The cause is found and named in the pull request, with the live function's own log lines for at least three such calls quoted: what ran after the commit, and how long it took. 2. A write that committed answers committed true with its sha. Work that follows the commit and may fail or run long (the fire check, the watch check, the triager check, the marker, the held state) cannot turn that answer into an error; a failure there is reported in the answer or the journal. 3. A test covers a write whose after-commit work throws, and one whose after-commit work exceeds the time limit. 4. A recorded run on the live project: twenty consecutive writes by one session, none answering an error after committing (RU-019). 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
 
 ### Improved project model: outcomes, evidence and dependencies (P3)

@@ -36153,7 +36153,7 @@
       "id": "T1049",
       "node": "P2-N258",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsqNjkchXp76iDCSvG",
@@ -36162,11 +36162,11 @@
         "out": null
       },
       "opened": "2026-12-07T22:09:21Z",
-      "closed": null,
+      "closed": "2026-12-07T22:29:19Z",
       "base": "7680fd4d3fb4e8999edead2bde221963f1c6c1e4",
       "ref": null,
-      "pr": null,
-      "summary": "Find why writes answer Internal Server Error after committing, and make a write that committed always answer its commit.",
+      "pr": "majodali/project-orchestrator-service#202",
+      "summary": "Bounded the marker write, held-state record and held-state status read to the write's own time budget (store.ts), the same guard the post-commit checks already have; added tests; PR #202, all checks green. Criteria 1 (live log lines) and 4 (20-write live run) need owner AWS access or a deploy, neither available to this session.",
       "notes": null,
       "taken": "service"
     },
@@ -46468,6 +46468,36 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D648",
+      "node": "P2-N258",
+      "question": "Criterion 1 needs the live Lambda's own CloudWatch log lines for at least three Internal-Server-Error-after-commit calls (e.g. T856, T974, or the 2026-12-06/07 attached-assistant occurrences), quoting what ran after the commit and how long it took. This session has no AWS CLI and no AWS credentials, so it cannot fetch them. How should a session get them?",
+      "options": [
+        "the owner pastes the log lines for three occurrences into this node or PR (no new access needed)",
+        "the owner grants a session read access to this deployment's CloudWatch logs"
+      ],
+      "default": "the owner pastes the log lines for three occurrences into this node or PR, since that needs no new access grant",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1049 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D649",
+      "node": "P2-N258",
+      "question": "Criterion 4 asks for a recorded run of twenty consecutive live writes by one session with none answering an error after committing. That measurement is only meaningful once this fix (or whatever fix the owner confirms) is deployed — deployment is an owner action this session cannot take. When should it run?",
+      "options": [
+        "deploy PR #202 once merged, then run and record the twenty-write measurement against the deployed fix",
+        "something else"
+      ],
+      "default": "deploy PR #202 once merged, then run and record the twenty-write measurement against the deployed fix",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1049 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -47194,6 +47224,16 @@
         "node": "P5-N068"
       },
       "text": "Bare fire: P5-N068 execute fired 2026-12-04T05:35:27Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+    },
+    {
+      "id": "IE-61",
+      "at": "2026-12-07T22:29:19Z",
+      "source": "session",
+      "by": "session_015Vm2MsqNjkchXp76iDCSvG",
+      "place": {
+        "node": "P2-N258"
+      },
+      "text": "T1049's own task_open answered Internal Server Error though it had committed (confirmed by a re-read): a live instance of this node's own fault."
     }
   ]
 }
