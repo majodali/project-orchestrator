@@ -10383,7 +10383,7 @@
     {
       "id": "P2-N233",
       "kind": "work",
-      "title": "The first applied change and the containment AWS enforces",
+      "title": "First IAM change applied from source control with containment proven",
       "outcome": "A merged change under ops/iam/ was applied through the operations environment after the owner's bootstrap, and what AWS refuses is recorded.",
       "stage": "executing",
       "parent": "P2-N223",
