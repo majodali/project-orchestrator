@@ -6582,7 +6582,7 @@
     {
       "id": "P2-N190",
       "kind": "work",
-      "title": "The held state written and mirrored beside the record",
+      "title": "Held state written on every change and mirrored to git",
       "outcome": "Under the mirror setting the service writes every accepted version to its own store, takes the version by compare-and-set, and a worker commits it to the record in order with retries, beside today's git write.",
       "stage": "done",
       "parent": "P2-N137",

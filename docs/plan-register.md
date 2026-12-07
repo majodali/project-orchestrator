@@ -218,7 +218,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N135 [done] The version marker the browser polls — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N136 [done] The signed webhook route for pushes — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
     - P2-N137 [broken-down] Plan state held in the service's store and mirrored to git — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
-      - P2-N190 [done] The held state written and mirrored beside the record — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
+      - P2-N190 [done] Held state written on every change and mirrored to git — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
       - P2-N191 [done] The store's cost and what a read at a commit means — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
       - P2-N192 [done] The divergence the mirror reports — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
       - P2-N193 [done] The pending version that holds a merge back — plan: plans/p2-n025-service-state-store.md · spec: specs/p2-n025-held-state.md
