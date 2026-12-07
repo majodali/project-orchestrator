@@ -11,10 +11,49 @@ service](p6-n007-tool-points-in-the-service.md) carries children A1 to
 A4's own lists. What is here is the two lists read in this repository:
 child B's, and P6-N007's own at its check node.
 
-Child B is claimed from and worked in majodali/project-orchestrator,
-under the derived fence `p6-n007-pages`. Both lists are written for
-ask 1's default; the specification's *Known limits* names which of
-this node's criteria move under the other answer.
+Child B is P6-N060, claimed from and worked in
+majodali/project-orchestrator, under the fence
+`p6-n006-pages-and-copies`. Both lists are written for ask 1's
+default, answered as D637; the specification's *Known limits* names
+which of this node's criteria move under the other answer.
+
+## What T1027 corrected
+
+The break down step, T1027, 2026-12-07, entered the five children as
+P6-N056 (A1), P6-N057 (A2), P6-N058 (A3), P6-N059 (A4) and P6-N060
+(B), and corrected three things in the specification rather than
+enter a child it knew the service would refuse or a session could not
+finish. Nothing of the design moved.
+
+- **Child B's fence is `p6-n006-pages-and-copies`, not the
+  `p6-n007-pages` the specification named, and T1027 added no fence.**
+  Criterion 12 below edits `.claude/agents/planner.md`,
+  `implementer.md` and `reviewer.md`, and criterion 14 requires `node
+  plugin/scripts/sync_agents.ts --check` to report the plugin's copies
+  current, so the generated copies under `plugin/agents/` must be
+  written in the same pull request. `p6-n007-pages` selects `docs/`,
+  `.claude/`, `package.json` and `package-lock.json`, which admit none
+  of them. That is exactly where P6-N045 stood mid-execute, and
+  **D580** answered it: add a derived fence of `orchestrator-repo` that
+  also selects `plugin/agents/`. That fence exists and is
+  `p6-n006-pages-and-copies` — resolved `include` `docs/`, `.claude/`,
+  `plugin/agents/`, `package.json`, `package-lock.json`, excluding the
+  three renderings the service owns, which is exactly this child's
+  work. A fence may serve several nodes ([the
+  vocabulary](../vocabulary.md), *fence*), so T1027 set that name
+  rather than add a fifth, as P5-N099's and P5-N093's specify steps did
+  for the same reason. Nothing in this widens what a task may touch, so
+  nothing in it is the owner's; a session that finds it too narrow asks
+  rather than widens it.
+- **Child B's `docs.spec` is this document.** The specification's table
+  read "this document" in a table written in the node specification,
+  which is where P6-N006's child B's criteria sat; this child's are
+  here, as that document's own opening says.
+- **A2's and A4's outcomes are one phrase shorter than the
+  specification writes them.** Each ran to 41 words and the state's
+  bound is 40, so `node_add` was refused naming the count: A2's "has
+  not finished" became "is unfinished", and A4's lost "of the four",
+  which its own criterion 1 names anyway.
 
 ## Criteria of child B
 
@@ -146,5 +185,6 @@ loop](../process/task-loop.md), [the state
 model](../process/state-model.md), [how we
 work](../process/how-we-work.md), [the
 vocabulary](../vocabulary.md), [the merge rule](../process/merging.md),
-[the run](../process/runs.md). D152, D204, D218, D429, D532, D609,
-D610, D611, D612, P2-N074, P2-N080, RU-013, RU-016, RU-019.
+[the run](../process/runs.md). D152, D204, D218, D429, D532, D580,
+D609, D610, D611, D612, D637, D638, P2-N074, P2-N080, P5-N093,
+P5-N099, P6-N045, RU-013, RU-016, RU-018, RU-019.

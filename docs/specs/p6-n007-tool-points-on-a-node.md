@@ -152,18 +152,18 @@ fields), and the plan's order is kept.
 
 ## The children as field values
 
-Five. The break down step enters them with `node_add` under its own
+Five, entered by T1027 on 2026-12-07 with `node_add` under its own
 task, in the order below, each `specified`, `nextStep` `execute`,
-`start` `auto`, and `docs.plan`
-`docs/plans/p6-n007-tool-points-on-a-node.md`.
+`start` `auto`, `docs.plan`
+`docs/plans/p6-n007-tool-points-on-a-node.md`, and the `Id` it holds.
 
-| Slot | Title | `after` | `repository` | `fence` | `docs.spec` |
-| --- | --- | --- | --- | --- | --- |
-| A1 | A node's tools and their resolution | — | majodali/project-orchestrator-service | none | `p6-n007-tool-points-in-the-service.md` |
-| A2 | The tool run and the point before an execute close | A1 | majodali/project-orchestrator-service | none | `p6-n007-tool-points-in-the-service.md` |
-| A3 | The tool point at verification | A2 | majodali/project-orchestrator-service | none | `p6-n007-tool-points-in-the-service.md` |
-| A4 | The tool point after the merge | A2 | majodali/project-orchestrator-service | none | `p6-n007-tool-points-in-the-service.md` |
-| B | The tool points in the process pages | A3, A4 | this repository | `p6-n007-pages` | this document |
+| Slot | Id | Title | `after` | `repository` | `fence` | `docs.spec` |
+| --- | --- | --- | --- | --- | --- | --- |
+| A1 | P6-N056 | A node's tools and their resolution | — | majodali/project-orchestrator-service | none | `p6-n007-tool-points-in-the-service.md` |
+| A2 | P6-N057 | The tool run and the point before an execute close | A1 | majodali/project-orchestrator-service | none | `p6-n007-tool-points-in-the-service.md` |
+| A3 | P6-N058 | The tool point at verification | A2 | majodali/project-orchestrator-service | none | `p6-n007-tool-points-in-the-service.md` |
+| A4 | P6-N059 | The tool point after the merge | A2 | majodali/project-orchestrator-service | none | `p6-n007-tool-points-in-the-service.md` |
+| B | P6-N060 | The tool points in the process pages | A3, A4 | majodali/project-orchestrator | `p6-n006-pages-and-copies` | `p6-n007-tool-points-in-the-pages.md` |
 
 Outcomes:
 
@@ -173,12 +173,12 @@ Outcomes:
 - **A2**: The service starts a custom tool as one dispatch carrying
   the node's attributes, reads its verdict with no poll, records each
   start and verdict as a journal line, and refuses an execute close
-  whose before-close tool failed or has not finished.
+  whose before-close tool failed or is unfinished.
 - **A3**: At a verify claim the service starts the node's
   verification tools and names them in the answer, and at the close it
   records each verdict and names it, refusing no close for one.
-- **A4**: At each of the four merges the service makes it starts the
-  merged node's after-merge tools on the default branch, reads each
+- **A4**: At each merge the service makes it starts the merged
+  node's after-merge tools on the default branch, reads each
   verdict beside the merge watch, and opens one decision on the node
   for a failure, the node staying `done`.
 - **B**: This repository's process pages, role pages and vocabulary
@@ -193,13 +193,13 @@ waits for the owner (D204), and each child's repository is passed in
 its own `node_add` call. P6-N012 (C8) and P5-N128 are `after` this
 node.
 
-**The fences.** `p6-n007-pages`, derived from `orchestrator-repo`,
-`select` `docs/`, `.claude/`, `package.json`, `package-lock.json` —
-each character-identical to an entry of the parent's resolved
-`include`, so the admission rule takes it — and `roles` inherited,
-every role. The break down step adds it with `fence_add` under its own
-task, needing no approval, before the `node_add` that names it, as
-T902 added `p6-n006-pages`. A1 to A4 carry none: the registry holds no
+**The fences.** Child B carries `p6-n006-pages-and-copies`, already in
+the registry, and T1027 added none: the `p6-n007-pages` named here
+first — `docs/`, `.claude/`, `package.json`, `package-lock.json` —
+admits none of the `plugin/agents/` copies child B's criteria 12 and 14
+oblige it to write, which is D580's own position on P6-N045. [The tool
+points in the pages](p6-n007-tool-points-in-the-pages.md), *What T1027
+corrected*, gives the reasoning. A1 to A4 carry none: the registry holds no
 fence for majodali/project-orchestrator-service, and a root fence
 there is a widening and so the owner's, which D609 already asks.
 P6-N007 itself carries none, having no execute step of its own, and no
