@@ -202,7 +202,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Reviewer entry for the service repository in the fire settings** (P2-N083) — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Repository field on node_add** (P2-N086) [majodali/project-orchestrator-service] — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Pull request description and checks in the verify claim's answer** (P2-N087) [majodali/project-orchestrator-service] — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
-- [x] **View that updates itself and leads with what matters** (P2-N028) — When: 2026-12-03. Status: done. Pointer: [plan](plans/view-that-leads-and-updates.md).
+- [x] **UI that updates itself and leads with what matters** (P2-N028) — When: 2026-12-03. Status: done. Pointer: [plan](plans/view-that-leads-and-updates.md).
 - [x] **Tree page that updates itself** (P2-N037) [majodali/project-orchestrator-service] — When: 2026-11-22. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Four lists ahead of the tree** (P2-N038) [majodali/project-orchestrator-service] — When: 2026-11-23. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Rework cost measured against the reviews it replaces** (P2-N029) — When: 2026-11-23. Status: done. Pointer: [plan](plans/p2-n029-rework-cost.md).

@@ -7920,7 +7920,7 @@
     {
       "id": "P2-N028",
       "kind": "work",
-      "title": "View that updates itself and leads with what matters",
+      "title": "UI that updates itself and leads with what matters",
       "outcome": "The view shows a plan change within a minute without a reload, the four statuses show on the nodes in place of the four lists, and the task's session shows on the node and task pages.",
       "stage": "done",
       "parent": "P2-N001",
