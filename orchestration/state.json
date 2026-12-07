@@ -3382,7 +3382,7 @@
       "kind": "work",
       "title": "A name and a purpose for each plan line",
       "outcome": "Each plan line carries a name and a one-sentence purpose in the state file, written by a service tool, and docs/plan.md and the view show them above that line's roots.",
-      "stage": "broken-down",
+      "stage": "verifying",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3439,7 +3439,7 @@
       "kind": "work",
       "title": "The plan line's name and purpose in the process pages",
       "outcome": "The six plan lines carry their names and purposes in the state file, and the state model, the task loop and the vocabulary describe the section, its writer and its warnings, the pin naming the renderer's commit.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N099",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
@@ -3454,7 +3454,7 @@
         "plan": "docs/plans/p5-n099-plan-line-names.md",
         "spec": "docs/specs/p5-n099-plan-line-names.md"
       },
-      "done": null,
+      "done": "2026-12-07",
       "note": "Child B of P5-N099, entered by the break down step T946, 2026-12-07. Criteria: the nine of \"Criteria of child B, in this repository\" in docs/specs/p5-n099-plan-line-names.md, with criterion 1 now writing the owner's own six names (D590, 2026-12-07) and the purposes the plan redrafts, criterion 3 judging the purposes only, and criterion 4 amended from invariant 16 to invariant 17. Waits on P5-N104 because line_set, the renderer and the view must be deployed first, and on P6-N045 because that node puts invariant 16 on the state model's invariant list, which invariant 17 is numbered after. No acceptance check (D532). Entered specified, not identified as the specification said: its criteria are already written."
     },
     {
@@ -3462,9 +3462,28 @@
       "kind": "check",
       "title": "Verification of The plan line's name and purpose in the process pages",
       "outcome": "P5-N105 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N105",
       "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n099-plan-line-names.md",
+        "spec": "docs/specs/p5-n099-plan-line-names.md"
+      },
+      "done": "2026-12-07",
+      "note": null
+    },
+    {
+      "id": "P5-N124",
+      "kind": "check",
+      "title": "Verification of A name and a purpose for each plan line",
+      "outcome": "P5-N099 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N099",
+      "repository": "majodali/project-orchestrator-service",
       "after": [],
       "hold": null,
       "start": "auto",
@@ -33873,7 +33892,7 @@
       "id": "T996",
       "node": "P5-N122",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuTkHEZvK6nccfMHVE",
@@ -33882,13 +33901,41 @@
         "out": null
       },
       "opened": "2026-12-07T03:37:12Z",
-      "closed": null,
+      "closed": "2026-12-07T03:53:06Z",
       "base": "b1de5ac86447dc37396c6044d530636a30af8e65",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N105, the plan line's name and purpose in the process pages, against its criteria; re-verification after T984 closed blocked on criterion 2.",
+      "ref": "1631dbce86da329c812693f05e3f4deb78f2944d",
+      "pr": "majodali/project-orchestrator#250",
+      "summary": "All nine criteria met at PR #250 head 1631dbc. Six lines match D590's names and D600's purposes character for character; state-model, task-loop and vocabulary carry Lines, line_set and the plan-line row; pin 648f9c95 carries child A's merge; check 0 violations, 315 tests, lint, format, typecheck clean.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The state model's new Lines section and invariant 17",
+          "path": "docs/process/state-model.md"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "process",
+          "text": "Criterion 2's service_identity call was the verifying task T984's, at 03:09, after T973's six line_set writes (02:28-02:33). The answer is recorded in PR #250; the pre-write ordering is not."
+        },
+        {
+          "kind": "documentation",
+          "text": "state-model.md's Lines section states one of the two warnings in its own words and cites invariant 17 for both; invariant 17, line 348, carries both."
+        },
+        {
+          "kind": "documentation",
+          "text": "D590's chosen text and state.json say \"Requirement for adoption by Allegro\"; D600's rationale and P5-N099's note quote the owner correcting it to \"Requirements\". Open as D628."
+        },
+        {
+          "kind": "process",
+          "text": "D628, raised by T994 at a closed close, is not parked, unlike D590 and D600, so it gates P5-N105 rather than only blocking its move to done."
+        },
+        {
+          "kind": "process",
+          "text": "The pin now reads 648f9c95 while service_identity answers 4550f08e, so the pin lags the deployed service again; P2-N229 reports that without failing."
+        }
+      ]
     },
     {
       "id": "T997",
@@ -43981,6 +44028,26 @@
         "node": "P5-N092"
       },
       "text": "task_open answered \"Internal Server Error\"; the same call resent with the same idempotencyKey answered T992 and committed. The documented resend worked, but the first answer was lost."
+    },
+    {
+      "id": "IE-3",
+      "at": "2026-12-07T03:53:06Z",
+      "source": "session",
+      "by": "session_015Vm2MuTkHEZvK6nccfMHVE",
+      "place": {
+        "node": "P5-N122"
+      },
+      "text": "Criterion 2 asks for a service_identity call before line_set. Once the writes are done, no rework can reach that ordering, so a first-round miss leaves the criterion unsatisfiable."
+    },
+    {
+      "id": "IE-4",
+      "at": "2026-12-07T03:53:06Z",
+      "source": "session",
+      "by": "session_015Vm2MuTkHEZvK6nccfMHVE",
+      "place": {
+        "node": "P5-N122"
+      },
+      "text": "The reviewer role carries no service_identity tool, so checking a recorded deployed-commit answer needs a borrowed tool and a read-only clone of the service repository."
     }
   ]
 }
