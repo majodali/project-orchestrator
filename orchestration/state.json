@@ -6199,7 +6199,10 @@
       "parent": "P2-N195",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T976: Criterion 5 still unmet: nothing records the mirror's commit path proven on fixture majodali/orchestrator-preview. The note's rework item is also missing — .github/workflows/preview.yml passes no PREVIEW_HELD_STATE, so the preview deploys with HELD_STATE off. Criteria 9, 17 and note point 3 met; T927's marker and resetState defects both fixed and tested (1573 pass)."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -32806,7 +32809,7 @@
       "id": "T976",
       "node": "P2-N247",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MthDdCxuqUZEVmD2Pw",
@@ -32815,13 +32818,31 @@
         "out": null
       },
       "opened": "2026-12-07T02:24:31Z",
-      "closed": null,
+      "closed": "2026-12-07T02:30:43Z",
       "base": "e7269e704ad0f7d7782516a603d00173874fdb21",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N195 (the answer from the held state, and the cutover) against its criteria, following the rework recorded in D589.",
+      "ref": "31df2dd2d04fe92674187a82fdc4e28af42727d1",
+      "pr": "majodali/project-orchestrator-service#181",
+      "summary": "Criterion 5 still unmet: nothing records the mirror's commit path proven on fixture majodali/orchestrator-preview. The note's rework item is also missing — .github/workflows/preview.yml passes no PREVIEW_HELD_STATE, so the preview deploys with HELD_STATE off. Criteria 9, 17 and note point 3 met; T927's marker and resetState defects both fixed and tested (1573 pass).",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5 (D483, D523): no record of the mirror's commit path proven on fixture majodali/orchestrator-preview - no commit, no version, in #171, #181, the node's note or the plan and spec."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "The note's 2026-12-07 rework item is absent from #181: no PREVIEW_HELD_STATE anywhere on main or #181, and .github/workflows/preview.yml sets no HELD_STATE, so the preview stack deploys with it off."
+        },
+        {
+          "kind": "documentation",
+          "text": "The plan and the node's note cite today's 16 round trips; test/viewActionLatency.test.ts records 17 (resolve 5, read 9, commit 3) at this head. T927 raised this; unchanged."
+        },
+        {
+          "kind": "process",
+          "text": "#171 is still open beside #181. D589 has the attached assistant close it as superseded; 97984f9 is an ancestor of #181's branch, so a closed close would merge both."
+        }
+      ]
     },
     {
       "id": "T977",
