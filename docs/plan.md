@@ -43,7 +43,6 @@ Gated nodes:
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing]
-- The superseded pull request in the service (P2-N255) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
@@ -53,6 +52,7 @@ Gated nodes:
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [executing] — T1003
 - Entries grouped by cause and the node a repeat gets (P5-N115) [majodali/project-orchestrator-service] [executing] — T1004
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing] — T1005
+- The superseded pull request in the service (P2-N255) [majodali/project-orchestrator-service] [executing] — T1006
 
 ## In progress, children carry the work
 
@@ -647,7 +647,7 @@ Documents: [plan](plans/orchestration-service.md).
   A fired session's rework opens a pull request of its own, branched from the pull request under review and carrying its commits, and the service closes the superseded one and merges only the newest.
   [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md) · 1 open decision
   Note: Added at the owner's instruction, 2026-12-07 (D589; D529, the fault stopped a task). In T933 a fired implementer's push to t899-p2-n195-held-state-on, the branch of majodali/project-orchestrator-service#171, was refused twice by the session's permission check ("Destructive or Unwanted Actions", then "Undermining Oversight"): the session may push only to branches it made. .claude/agents/implementer.md says a rework stays on its pull request. P6-N008's reworks each opened a new pull request (#219, #223, #226) for the same reason, leaving earlier ones open. The plan step settles which way it goes: a way for the fired session to push to the task's branch (the scheduled task's settings are the owner's), or a rule that a rework opens a new pull request carrying the old one's commits, with the service closing the superseded one and the merge and the checks following the new one. It changes the implementer's and reviewer's pages either way.
-  - **The superseded pull request in the service** (P2-N255, specified) [majodali/project-orchestrator-service]
+  - **The superseded pull request in the service** (P2-N255, executing) [majodali/project-orchestrator-service]
     The service records a replaced pull request on its task as superseded, closes it on GitHub, keeps it out of the node's merge set and out of merge_rule_check, and the rework answer carries the head to branch from.
     [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md)
     Note: Child 1 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the nine items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 5, 6, 7, 8, 9, 10 (the behaviour), 11, 12 and 16. No fence: this project's registry holds no root fence for the service repository, and a root fence is the owner's. No acceptance check: the behaviour is a sequence of service writes and GitHub calls that no command run from a checkout can exercise, and the evidence is child 2's recorded round.

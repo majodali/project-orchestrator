@@ -10309,7 +10309,7 @@
       "kind": "work",
       "title": "The superseded pull request in the service",
       "outcome": "The service records a replaced pull request on its task as superseded, closes it on GitHub, keeps it out of the node's merge set and out of merge_rule_check, and the rework answer carries the head to branch from.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N254",
       "repository": "majodali/project-orchestrator-service",
       "fence": null,
@@ -34308,6 +34308,27 @@
       "ref": null,
       "pr": null,
       "summary": "Add the claims dump to both ops-apply.yml jobs the note calls for; record the already-confirmed apply run and production deploy; assess criteria 11/12's remaining live-AWS steps.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1006",
+      "node": "P2-N255",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MujpRvivTGkp8sQ7k6",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T04:40:34Z",
+      "closed": null,
+      "base": "4b8a149ed93b97b0df14543acb329a88484ff47f",
+      "ref": null,
+      "pr": null,
+      "summary": "Record superseded pull requests on the task (supersededBy), close them on GitHub, exclude from merge set and merge_rule_check, and give rework answer the head commit to branch from.",
       "notes": null,
       "taken": "service"
     }
