@@ -10546,7 +10546,7 @@
     {
       "id": "P2-N252",
       "kind": "work",
-      "title": "A fire that starts no session found, shown and answered",
+      "title": "Fires that start no session: cause fixed and shown in the UI",
       "outcome": "When the service fires a scheduled task and no session takes the step, the cause is known, task_open never answers Internal Server Error for it, and the step is fired again without the owner.",
       "stage": "executing",
       "parent": "P2-N001",

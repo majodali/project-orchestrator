@@ -323,7 +323,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N236 [specified] Risk and vocabulary entries for operations on AWS — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N237 [identified] The rest of the hand-set configuration in source control — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
   - P2-N251 [identified] Preview stacks made on demand, one for each verification
-  - P2-N252 [executing] A fire that starts no session found, shown and answered
+  - P2-N252 [executing] Fires that start no session: cause fixed and shown in the UI
   - P2-N254 [broken-down] A rework in its own pull request — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
     - P2-N255 [done] The superseded pull request in the service — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
     - P2-N256 [executing] The rework rule on the pages — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
