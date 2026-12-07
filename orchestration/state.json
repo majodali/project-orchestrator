@@ -45917,6 +45917,16 @@
         "node": "P2-N247"
       },
       "text": "task_close for T1028 on P2-N247 (verify) refused at 2026-12-07T19:06:36Z: task T1028 is closed, not open"
+    },
+    {
+      "id": "IE-28",
+      "at": "2026-12-07T19:06:54Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N130"
+      },
+      "text": "task_close for T1029 on P5-N130 (verify) refused at 2026-12-07T19:06:53Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
     }
   ]
 }
