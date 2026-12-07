@@ -3408,7 +3408,10 @@
       "parent": "P5-N126",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1044: PR #201 cannot be merged: main moved to dc7a975 (P6-N056's tools field) and git merge-tree gives content conflicts in src/model/schema.ts, loop.ts, mutations.ts, src/stateTools.ts, test/loop.test.ts and test/loopFixes.test.ts. All eight criteria are met at head 91090b7, all seven checks green. The rework merges main, keeps both fields, and asserts 30 tools."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -35933,7 +35936,7 @@
       "id": "T1044",
       "node": "P5-N130",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuXAv2nzT4UYAKEB8G",
@@ -35942,13 +35945,58 @@
         "out": null
       },
       "opened": "2026-12-07T21:52:16Z",
-      "closed": null,
+      "closed": "2026-12-07T22:11:10Z",
       "base": "04c5a75e33ba663fe19518c0573cf3868a64c447",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N126, Criteria as a field of the node record, against its eight criteria at the head of its pull requests, this round after T1037 found criterion 8 unmet on a failing Test check.",
+      "summary": "PR #201 cannot be merged: main moved to dc7a975 (P6-N056's tools field) and git merge-tree gives content conflicts in src/model/schema.ts, loop.ts, mutations.ts, src/stateTools.ts, test/loop.test.ts and test/loopFixes.test.ts. All eight criteria are met at head 91090b7, all seven checks green. The rework merges main, keeps both fields, and asserts 30 tools.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Review record of P5-N126, round 4 (T1044)",
+          "path": "report",
+          "report": true
+        }
+      ],
+      "findings": [
+        {
+          "kind": "process",
+          "text": "Blocking: PR #201 does not merge into main at dc7a975. git merge-tree exits 1 with six content conflicts; P6-N056's tools field landed in the same places criteria does."
+        },
+        {
+          "kind": "process",
+          "text": "The resolution is mechanical: main's node gains tools where this branch's gains criteria, in schema.ts, scopeOf, node_update, stateTools.ts and the two tests. Keep both; assert 30 tools."
+        },
+        {
+          "kind": "process",
+          "text": "Third conflict round on this node (T1029 stateTools.ts, T1037 tool count, now six files). Every round main moved again; the branch touches the files most nodes in flight touch."
+        },
+        {
+          "kind": "process",
+          "text": "All eight criteria met at head 91090b7: schema, invariant 19, scopeOf, the planning close, node_add/node_update, the migration, the panel's field branch, the numbers, the checks."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 6 says criteriaFromNote.ts is called only by the migration, but the spec's The status column requires the panel's note fallback, which calls it. Fourth round running."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 7's 0-entry bound is covered by the panel's present-but-empty test in viewNodePanel.test.ts, not by the bounds block of criteriaOnNode.test.ts."
+        },
+        {
+          "kind": "process",
+          "text": "Counts reproduced at main 3840922 with criteriaOf at its new path: 321 work nodes, 79 answering a list, 477 items, 242 none, 0 carrying the field. 0 lists repeat an id."
+        },
+        {
+          "kind": "process",
+          "text": "npm run view:browser-checks did not finish in this session (over 10 minutes, no output); the PR's own Browser checks run is success, and that is what this verdict rests on."
+        },
+        {
+          "kind": "process",
+          "text": "task_open answered Internal Server Error after committing T1044; the claim landed, no answer reached the session, and the resend on the same key was refused instead. Same fault as T1037."
+        }
+      ]
     },
     {
       "id": "T1045",

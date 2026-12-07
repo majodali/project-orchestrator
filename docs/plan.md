@@ -26,13 +26,13 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- Criteria as a field of the node record (P5-N126) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 
 ## In flight
 
 - The tool run and the point before an execute close (P6-N057) [majodali/project-orchestrator-service] [executing] — T1046
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1012
-- Verification of Criteria as a field of the node record (P5-N130) [majodali/project-orchestrator-service] [specified] — T1044
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - Verification of The project's measures and their trend in the view (P5-N133) [majodali/project-orchestrator-service] [specified] — T1048
 - Verification of Improvement entries routed between projects (P5-N137) [majodali/project-orchestrator-service] [specified] — T1047
@@ -48,7 +48,6 @@ Gated nodes:
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
-- Criteria as a field of the node record (P5-N126) [majodali/project-orchestrator-service] [verifying]
 - Workflow runs awaiting the owner's approval shown in the UI (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [verifying]
@@ -96,6 +95,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of Criteria as a field of the node record (P5-N130) [majodali/project-orchestrator-service] [specified] — T1044: PR #201 cannot be merged: main moved to dc7a975 (P6-N056's tools field) and git merge-tree gives content conflicts in src/model/schema.ts, loop.ts, mutations.ts, src/stateTools.ts, test/loop.test.ts and test/loopFixes.test.ts. All eight criteria are met at head 91090b7, all seven checks green. The rework merges main, keeps both fields, and asserts 30 tools.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## Paused by a hold or a park above
@@ -1076,7 +1076,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A node carries its criteria as data, the 77 lists now in notes are in the field, and the panel reads the field instead of parsing a note.
     [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
     Note: Child A of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the eight items under Criteria of child A in that document. The field is its The field, the migration tool its The note migration, and the parsing rule's move to src/model/criteriaFromNote.ts; none is reopened. Uniqueness is invariant 19, not a schema refinement, so a violation names the node. No fence: this project's registry holds no root fence reaching majodali/project-orchestrator-service, and a root fence is the owner's (D429). No acceptance check (D532). The backfill of the live nodes from their documents (D623) is child D, not this one.
-    - check: **Verification of Criteria as a field of the node record** (P5-N130, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of Criteria as a field of the node record** (P5-N130, specified, blocked: T1044: PR #201 cannot be merged: main moved to dc7a975 (P6-N056's tools field) and git merge-tree gives content conflicts in src/model/schema.ts, loop.ts, mutations.ts, src/stateTools.ts, test/loop.test.ts and test/loopFixes.test.ts. All eight criteria are met at head 91090b7, all seven checks green. The rework merges main, keeps both fields, and asserts 30 tools.) [majodali/project-orchestrator-service]
       P5-N126 is verified against its outcome.
       [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
   - **The reviewer's verdict on each criterion** (P5-N127, specified) [majodali/project-orchestrator-service]
