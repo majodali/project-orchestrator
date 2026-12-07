@@ -102,7 +102,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N093 [executing] The review of the entire tree's titles and when it recurs — plan: plans/p5-n093-whole-tree-titles.md · spec: specs/p5-n093-whole-tree-titles.md
   - P5-N096 [planned] The view's account of a workflow run held for the owner's approval — plan: plans/p5-n096-deployment-wait.md
   - P5-N099 [specified] A name and a purpose for each plan line — plan: plans/p5-n099-plan-line-names.md · spec: specs/p5-n099-plan-line-names.md
-  - P5-N100 [executing] A node's verification and each step's firing shown in the view
+  - P5-N100 [verifying] A node's verification and each step's firing shown in the view
   - P5-N101 [identified] Continual improvement built into the orchestrator
 - P3-N001 [broken-down] Project comprehension and continuous implementation — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
   - P3-N003 [broken-down] Common risk catalogue — plan: plans/p3-n003-common-risk-catalogue.md · spec: specs/p3-n003-common-risk-catalogue.md
