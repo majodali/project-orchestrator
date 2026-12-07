@@ -1,16 +1,15 @@
 # The review rules (P6-N009)
 
-Status: specified (T981, 2026-12-07); planned by T971, 2026-12-07.
-Slot C5 of
-[P6-N001](p6-n001-adoption-by-allegro.md). Reader: the session that
-specifies this node, the session that executes any of its four
-children, and the reviewer of their check nodes and of this node's
-own. From the node's note, P6-N001's plan and specification, and this
-repository's process pages at `afedab5`. The owner settled the review
-rules on 2026-12-03, in their own paragraph of the note ("4 all
-agreed"), which is the record; this document reopens none of the six.
-It fixes the mechanism for the four needing one, each answer and
-refusal, and the children, one repository each.
+Status: broken down (T983, 2026-12-07); specified by T981, planned by
+T971, 2026-12-07. Slot C5 of [P6-N001](p6-n001-adoption-by-allegro.md).
+Reader: the session that executes any of its four children, and the
+reviewer of their check nodes and of this node's own. From the node's
+note, P6-N001's plan and specification, and this repository's process
+pages at `afedab5`. The owner settled the review rules on 2026-12-03, in
+their own paragraph of the note ("4 all agreed"), which is the record;
+this document reopens none of the six. It fixes the mechanism for the four
+needing one, each answer and refusal, and the children, one repository
+each.
 
 ## Outcome
 
@@ -137,24 +136,26 @@ with its round number, task, status and date.
 ## The children
 
 Four, three in the service and one for the pages, entered `specified`
-by the break down step with this document as each child's `docs.plan`
-and this node's specification as its `docs.spec`, so none needs a plan
-step of its own. P6-N006's cut — three service children for one field
-— is the measure that these do not fit one pull request; one
-repository per child is P6-N001's.
+by the break down step, T983, none needing a plan step of its own,
+with this document as each child's `docs.plan` and [the review rules
+in the service](../specs/p6-n009-review-rules-in-the-service.md) as
+the three service children's `docs.spec`, which the specification
+substituted for this node's own. P6-N006's cut — three service
+children for one field — is the measure that these do not fit one
+pull request; one repository per child is P6-N001's.
 
-- **A1. The withholding claim.** The `review` section, the blocks
-  under their caps, the omissions, and the reads that never fail a
-  claim. `repository`: the service. `after`: none.
-- **A2. The verify refusal and the higher review.** The claim refusal,
-  the `questions` field, the fire target. `repository`: the service.
-  `after`: A1, whose claim answers the questions.
-- **A3. The review round as a file.** The close's `report`, the file,
-  the view's links. `repository`: the service. `after`: none — it
-  changes the close, not the claim (RU-018).
-- **B. The review rules in the process pages.** `repository`: this
-  repository. `after`: A1, A2 and A3, which it describes. Its fence is
-  derived from `orchestrator-repo` by the break down step with
+- **A1, P6-N050. The withholding claim.** The `review` section, the
+  blocks under their caps, the omissions, and the reads that never
+  fail a claim. `repository`: the service. `after`: none.
+- **A2, P6-N051. The verify refusal and the higher review.** The claim
+  refusal, the `questions` field, the fire target. `repository`: the
+  service. `after`: A1, whose claim answers the questions.
+- **A3, P6-N052. The review round as a file.** The close's `report`,
+  the file, the view's links. `repository`: the service. `after`: none
+  — it changes the close, not the claim (RU-018).
+- **B, P6-N053. The review rules in the process pages.** `repository`:
+  this repository. `after`: A1, A2 and A3, which it describes. Its
+  fence is `p6-n009-pages`, derived from `orchestrator-repo` with
   `fence_add`, needing no approval.
 
 The service children carry no fence: the registry holds none for

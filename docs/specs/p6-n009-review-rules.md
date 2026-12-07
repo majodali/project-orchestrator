@@ -41,15 +41,15 @@ Four, as the plan cut them: three in the service, one for the pages.
 The break down step enters each with `node_add` under its own task,
 in the order below, each `specified`, `nextStep` `execute`, `start`
 `auto`, and `docs.plan` `docs/plans/p6-n009-review-rules.md`. None
-needs a plan step of its own. The `Node` column is filled in by the
-break down step with the identifier each took.
+needs a plan step of its own. The `Node` column was filled in by the
+break down step, T983, with the identifier each took.
 
 | Slot | Node | Title | `after` | `repository` | `fence` | `docs.spec` |
 | --- | --- | --- | --- | --- | --- | --- |
-| A1 | — | The withholding verify claim | — | majodali/project-orchestrator-service | none | `p6-n009-review-rules-in-the-service.md` |
-| A2 | — | The verify refusal and the higher review | A1 | majodali/project-orchestrator-service | none | `p6-n009-review-rules-in-the-service.md` |
-| A3 | — | The review round as a file | — | majodali/project-orchestrator-service | none | `p6-n009-review-rules-in-the-service.md` |
-| B | — | The review rules in the process pages | A1, A2, A3 | majodali/project-orchestrator | `p6-n009-pages` | this document |
+| A1 | P6-N050 | The withholding verify claim | — | majodali/project-orchestrator-service | none | `p6-n009-review-rules-in-the-service.md` |
+| A2 | P6-N051 | The verify refusal and the higher review | A1 | majodali/project-orchestrator-service | none | `p6-n009-review-rules-in-the-service.md` |
+| A3 | P6-N052 | The review round as a file | — | majodali/project-orchestrator-service | none | `p6-n009-review-rules-in-the-service.md` |
+| B | P6-N053 | The review rules in the process pages | A1, A2, A3 | majodali/project-orchestrator | `p6-n009-pages` | this document |
 
 Outcomes, one sentence each:
 
