@@ -92,6 +92,18 @@ the fence and counting the rest, or naming the base when it is not
 the default branch — nothing committed either way. A node with no
 fence takes the close as before, the base check still firing.
 
+**Acceptance check.** It is not yours to change either:
+`node_update` of it on your own open `execute` task is refused
+outright, as `fence` is. Its files are not yours to touch: at your
+`execute` close, the service refuses a pull request naming up to ten
+files inside the acceptance check and counting the rest — before the
+fence check, so where a node carries both, this is the refusal you
+can act on, and the file is never permitted, where one merely
+outside the fence may instead park a widening question. Revert the
+change, or let another node's pull request move the file; the check
+fires whether or not the node has a fence, and a node with no
+acceptance check is unaffected.
+
 **You stop and ask:** each question in `asks` carries a default —
 what you will do if nobody answers. `decision_open` carries a summary
 of at most 200 characters, a plain sentence of what is asked, readable

@@ -86,6 +86,15 @@ identifier.
 - Check the pull request's branch. A task's pull request comes from
   a new branch named for the task. One whose branch another pull
   request used fails verification.
+- A node with an acceptance check: run `acceptanceCheck.command`
+  exactly as written, from the root of a checkout of the node's
+  repository — no argument added, no substitution. Your `closed`
+  close carries `acceptance`: the command, its exit code and what it
+  printed, standard output and standard error in the order they
+  arrived. A `closed` close on such a node with no `acceptance` is
+  refused, naming the node's command. The exit code is a result to
+  judge against the node's criteria, never a failed close by itself
+  (RU-019): a non-zero exit refuses no close and changes no stage.
 - A pull request that moves a document a node links needs the new
   path named with `docsOnMerge` on that node. Your close is refused
   when a named path has no file on the pull request.

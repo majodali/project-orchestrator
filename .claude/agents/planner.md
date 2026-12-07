@@ -85,6 +85,15 @@ approval. A root fence, any widening of what a task may touch, is the
 owner's: put it in `asks`, the patterns as your recommended default,
 rather than add one yourself.
 
+**Acceptance check.** The specify close may deliver the node's
+`acceptanceCheck` — paths and a command — alongside `docs`, `fence`
+and `next`. Every path of it must be provably disjoint from the
+node's fence (docs/process/state-model.md, The disjointness rule): a
+pair that is not is refused, naming the path, the fence entry and
+which case failed. The remedy for a refused pair is a derived fence,
+narrowed off those paths and added with `fence_add` as above, or an
+earlier node moving the files.
+
 **The break down step** adds the children with `node_add`, each call
 naming your task as `task`:
 
