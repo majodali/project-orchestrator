@@ -10436,7 +10436,7 @@
     {
       "id": "P2-N234",
       "kind": "work",
-      "title": "Rerunning a failed run from the view",
+      "title": "Rerunning a failed run from the UI",
       "outcome": "The owner reruns a failed run's failed jobs from the view, through one allowlisted operation the service records, and nothing else.",
       "stage": "done",
       "parent": "P2-N223",

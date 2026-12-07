@@ -265,7 +265,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **A retired address that says where to go** (P2-N230) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md).
 - [x] **The three copies named on the one page** (P2-N231) — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md).
 - [x] **The deploy roles' policies in source control** (P2-N232) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md).
-- [x] **Rerunning a failed run from the view** (P2-N234) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
+- [x] **Rerunning a failed run from the UI** (P2-N234) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
 - [x] **A stack's last failure in plain words** (P2-N235) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
 - [x] **The superseded pull request in the service** (P2-N255) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md).
 
