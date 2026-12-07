@@ -34331,6 +34331,27 @@
       "summary": "Record superseded pull requests on the task (supersededBy), close them on GitHub, exclude from merge set and merge_rule_check, and give rework answer the head commit to branch from.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1007",
+      "node": "P5-N099",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mu6FTteUMwsZ63k6GY",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T04:41:06Z",
+      "closed": null,
+      "base": "7820c203f98c37d23b165905070026496540ac8e",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: add a state-file field holding the six plan lines' order, a write that can change it explicitly, and have docs/plan.md, the register and the view read that order instead of hard-coding numeric order; record in the pull request what changed the order.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

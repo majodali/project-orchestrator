@@ -40,7 +40,6 @@ Gated nodes:
 
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [planned]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
-- A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing]
 
@@ -48,6 +47,7 @@ Gated nodes:
 
 - Criteria as a field of the node record (P5-N126) [majodali/project-orchestrator-service] [executing] — T1001
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
+- A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [verifying] — T1007
 - The service's own symptoms as improvement entries (P5-N113) [majodali/project-orchestrator-service] [executing] — T1002
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [executing] — T1003
 - Entries grouped by cause and the node a repeat gets (P5-N115) [majodali/project-orchestrator-service] [executing] — T1004
