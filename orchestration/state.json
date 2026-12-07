@@ -44629,9 +44629,11 @@
         "strike all three, the pages naming each in plain words"
       ],
       "default": "ratify all three with the plan's wording",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T971 at close.",
+      "chosen": "Ratify higher review and review report with the plan's wording. The third term is renamed by the owner: blind review claim, in place of withholding claim, with the plan's definition unchanged (a verify claim answered while review.withholdWorkerAccount is on, carrying the diff and the node's documents and omitting the pull request's description and the worker's close summaries). The setting's key keeps its name",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The owner chose blind review claim after the session set it beside the owner's own first suggestion, independent review claim. The pages, the vocabulary row and the node titles that say withholding claim follow the new name.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Let's go with \"blind review claim\". With that change, I can now confirm all eleven decisions as recommended.",
       "standing": false,
       "source": null,
       "parked": true
