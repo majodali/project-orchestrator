@@ -1,161 +1,156 @@
 # The view's account of a workflow run held for the owner's approval — specification
 
-Specification of P5-N096, by task T944 (specify step), 2026-12-07.
-Reader: the implementer of the children below, and the reviewer of
-their verification. It assumes
-[the plan of P5-N096](../plans/p5-n096-deployment-wait.md) and does
-not repeat it.
+Specification of P5-N096. Written by task T944 (specify step),
+2026-12-07; the three children and two corrections added by task T960
+(break down step) the same day. Reader: the implementer of one child,
+and the reviewer of its verification. It assumes
+[the plan of P5-N096](../plans/p5-n096-deployment-wait.md).
 
-The plan settled two things and this specification keeps both: the
-service learns of a held run by reading GitHub with the permissions
-the App holds today, no webhook and no new permission; and a
-**deployment wait** is not a node state, so no class, mark or count
-changes. What the plan left at design depth, and one premise it rested
-on that does not hold, are settled here.
+The plan settled two things. The first stands whole: the service learns
+of a held run by reading GitHub with the permissions the App holds
+today, no webhook and no new permission. The second — that a
+**deployment wait** is not a node state — the owner narrowed in D592.
 
 ## The premise that does not hold
 
 The plan's design 2 says the read "rides on the page load
 `runFireCheck` already runs on", citing P2-N048, criterion 1. Read in
-the deployed service at commit `7fdb16a`, that is not so:
+the deployed service at commit `7fdb16a`, that is not so.
+`runFireCheck` and `runMergeWatchCheck` have exactly two call sites in
+the whole of `src/` — `src/stateTools.ts`, after a tool call's write
+commits, and `src/view/routes.ts`'s `checkFire`, awaited at four
+places, every one a `POST`: `decision/:id/close`, `node/:id/action`,
+`node/:id/attention` and `node/:id/reverted`. No `GET` in the view
+calls it. The after-commit checks ride on **writes**, the view's own
+POSTs among them, not on a page load, so there was no page-load check
+to ride on and this node adds the first one.
 
-- `runFireCheck` and `runMergeWatchCheck` have exactly two call sites
-  in the whole of `src/` — `src/stateTools.ts` (after a tool call's
-  write commits) and `src/view/routes.ts`'s `checkFire`.
-- `checkFire` is awaited at four places, every one a `POST`:
-  `decision/:id/close`, `node/:id/action`, `node/:id/attention` and
-  `node/:id/reverted`. No `GET` in the view calls it.
+The plan's conclusion survives: mechanism 2 still needs no owner
+action, no new App permission and no new credential, which is what it
+was chosen for against the `deployment_review` webhook. Only the cost
+sentence changes. T944 raised the finding as **D601**, parked and open
+on this node — keep the page-load read, hang it on the view's four POST
+handlers only, or take the webhook instead, keeping it the default —
+which governs child A's criterion 1 and nothing else here.
 
-So the after-commit checks ride on **writes**, the view's own POSTs
-among them, not on a page load. There was no page-load check to ride
-on, and this node adds the first one.
+## D592's answer, recorded while T944 was open
 
-The plan's conclusion survives the correction: mechanism 2 still needs
-no owner action, no new App permission and no new credential, which is
-what it was chosen for against the `deployment_review` webhook. Only
-the cost sentence changes — the read is a new page-load path, not a
-free ride — and the plan's reason for not asking about the webhook
-(taking it later costs no rework) is untouched. This specification
-therefore opens no ask of its own.
+D592 asked whether a deployment wait should also mark its node's row in
+the tree and count in the view's needs-you chip, on a node already
+`done` when the run is held. T944 wrote its criteria against the
+decision's **default** — no mark, no count — and recorded it in its
+references as "D592 (no node mark or count)". The owner answered
+otherwise, at 01:10:09Z on 2026-12-07, after T944 opened at 00:58:07Z
+and before it closed at 01:15:07Z, so the answer reached neither that
+task's `task_open` envelope nor its criteria:
 
-## Where the read hangs
+> yes: reuse the needs-you mark on the done node while a wait on its
+> commit stands
 
-On the plan page's own `GET` handler in `src/view/routes.ts` — the
-tree-page route that already awaits `failedWatchesOf` for the same
-page — and nowhere else. One consequence is new in kind and is
-accepted deliberately: a `GET` may now append a journal line. Two
-page loads racing write the same line twice, which costs one extra
-commit and shows once, because the derivation deduplicates by key the
-way `openMergeWatches` does.
+So the node a wait's head commit matches carries the needs-you mark on
+its tree row and counts in band 1's chip while the wait stands.
+**Reuse** is the operative word: no seventh mark, D438's six statuses
+closed, `src/model/check.ts` unedited and `orchestration/state.json`
+unwritten — the mark and the count are derived in the view from the
+journal's open waits, beside the node's class, as the matched node's
+panel line is. A wait matching no `merge-watch` line marks no node.
+T944's criterion 9 said "no node's class or mark changes … and band 1's
+'needs you' chip still counts nodes only"; its first half stands as
+child A's criterion 9 and its second is replaced by child B's
+criterion 3.
 
-### The read rule
+The owner's words on the node's note, recorded the same day: "email is
+not the best way to alert me. In the view or here in the session are
+far better." The two are disjunctive, so the view satisfies them and
+these children deliver it; a session-side alert would be a node of its
+own, as the webhook is, and D601 already holds the promptness question.
 
-For each repository `loadProjectList` answers (`src/projects.ts`), and
-at most once per repository every two minutes:
+## What this specification settles past the plan
 
-1. `GET /repos/{owner}/{repo}/actions/runs?status=waiting&per_page=100`,
-   sent with `If-None-Match` when this process holds an ETag for that
-   URL, so a 304 answers the cached body and costs no allowance — the
-   pattern `RegisterFetcher.conditionalGet` already uses (P2-N179,
-   criterion 2).
-2. For each run the list answers that no open `deployment-wait` line
-   already covers, and for at most ten runs per repository per read,
-   newest first:
-   `GET /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments`.
-   The run is a deployment wait only where some entry's `reviewers` is
-   non-empty.
+The plan's §1 to §4 stand but for the two corrections. Four points it
+left at design depth are settled here; the criteria carry the rest.
 
-The two-minute clock is a module-level map of repository to the
-milliseconds of the last attempted read, in the same process, as the
-per-repository clients in `src/planRegister/defaultFetcher.ts` are
-module-level. **Not the journal**, which the plan named: no line is
-written for a read that finds nothing, so a journal-derived clock
-would be blind in exactly the ordinary case. A cold start loses the
-clock and costs at most one extra conditional read per container.
+**Where the read hangs.** On the plan page's own `GET` handler in
+`src/view/routes.ts` — the tree-page route that already awaits
+`failedWatchesOf` for the same page — and nowhere else, unless D601 is
+answered otherwise. One consequence is new in kind and is accepted
+deliberately: a `GET` may now append a journal line. Two page loads
+racing write the same line twice, which costs one extra commit and
+shows once, because the derivation deduplicates by key the way
+`openMergeWatches` does.
 
-The throttle is what keeps the view's poll (P5-N002) from making this
-a per-poll call. Steady state with one standing wait is one list read
-per two minutes per repository, usually a free 304, and no run
-confirmation at all; the confirmation is sent only for a run id the
-journal does not already carry.
+**The clock.** A module-level map of repository to the milliseconds of
+the last attempted read, in the same process, as the per-repository
+clients in `src/planRegister/defaultFetcher.ts` are module-level.
+**Not the journal**, which the plan named: no line is written for a
+read that finds nothing, so a journal-derived clock would be blind in
+exactly the ordinary case. The throttle is what keeps the view's poll
+(P5-N002) from making this a per-poll call.
 
-The read is skipped, with `recordSkippedCheck` and no GitHub call,
-while `isGithubAllowanceLow()` is true — the rule the fire check and
-the merge watch already follow, "the view's background reads are
-skipped first" (P2-N179, criterion 3). The skip reaches the journal on
-a later write through `flushPendingCheckSkips`.
+**What the lines measure.** The time between a wait's two lines is the
+owner's attention on a deployment approval; what a run measures
+(P6-N011) may pick it up.
 
-## The journal lines
-
-Two lines, in the form `src/fire/ledger.ts` gives its others: every
-field guarded, a malformed line skipped rather than thrown on, and
-both added to `ParsedJournal`. Nothing is written to
-`orchestration/state.json`, so this project's pin of the service need
-not move for a schema change.
-
-- `deployment-wait` — `ts`, `repository`, `runId` (a string, as `pr`
-  is), `workflow`, `environment`, `sha`, `url`. One line per
-  repository, run and environment with a required reviewer, written
-  the first time that triple is read as held and not repeated.
-- `deployment-wait-cleared` — `ts`, `repository`, `runId`, `status`,
-  `conclusion`. One line on the first read that no longer finds the
-  run held, closing every open line of that run.
-
-`status` and `conclusion` come from one `GET .../actions/runs/{run_id}`,
-because a run that has left the `status=waiting` list is not in the
-answer that revealed it. When that read fails, both are null and the
-wait still clears: a wait must never stand forever on a failed read.
-
-The time between a wait's two lines is the owner's attention on a
-deployment approval. What a run measures (P6-N011) may pick it up;
-this node only records it.
+**The node a wait belongs to.** Its head commit is matched against
+**every** `merge-watch` line, open or closed — `parseJournal`'s
+`mergeWatchOpens`, not `openMergeWatches` — because a merge watch
+closes at the 60-minute verdict bound at the latest while a deployment
+approval may take days, so a wait routinely outlives the watch that
+would name its node.
 
 ## Where the code goes
 
-| Where | What |
-|---|---|
-| `src/fire/ledger.ts` | The two line types, their writers and their parse branches |
-| `src/fire/deploymentWait.ts` | Pure: given the list read, the confirmations and the open lines, which lines to write — mirroring `src/fire/mergeWatch.ts` |
-| `src/view/deploymentWaits.ts` | Pure: the open waits from the journal alone, and the subset for one node — mirroring `src/view/mergeWatchFailures.ts` |
-| `src/view/parts.ts` | `deploymentWaitsSection`, beside `failedWatchesSection` |
-| `src/view/treePage.ts` | The section in both page bodies, fed a new parameter defaulting to none |
-| `src/view/nodePanel.ts` | A fourth group in `renderOwnerQueue`, which gains the journal text the panel's other branches already receive; the line on a matched node's panel |
-| `src/view/nodePage.ts` | The node's own waits, as it already shows its failed watches |
-| `src/view/routes.ts` | The read on the tree-page `GET`, and the waits passed to the render |
+| Where | What | Child |
+|---|---|---|
+| `src/fire/ledger.ts` | The two line types, their writers and their parse branches | A |
+| `src/fire/deploymentWait.ts` | Pure: given the list read, the confirmations and the open lines, which lines to write — mirroring `src/fire/mergeWatch.ts` | A |
+| `src/view/deploymentWaits.ts` | Pure: the open waits from the journal alone, and the subset for one node — mirroring `src/view/mergeWatchFailures.ts` | A |
+| `src/view/parts.ts`, `src/view/treePage.ts` | `deploymentWaitsSection`, beside `failedWatchesSection`, in both page bodies, fed a new parameter defaulting to none | A |
+| `src/view/routes.ts` | The read on the tree-page `GET`, and the waits passed to the render | A |
+| `src/view/nodePanel.ts`, `src/view/nodePage.ts` | A fourth group in `renderOwnerQueue`, which gains the journal text the panel's other branches already receive; the line on a matched node's panel and page, as the node already shows its failed watches | B |
+| Wherever a tree row's `data-attention` mark and the ancestors' count flags are set (P5-N037) | The needs-you mark and count on a matched node, under D592; the implementer names the file in the pull request | B |
 
-## The node a wait belongs to
+## The children
 
-A wait's head commit is matched against **every** `merge-watch` line,
-open or closed — `parseJournal`'s `mergeWatchOpens`, not
-`openMergeWatches`. A merge watch closes at the 60-minute verdict
-bound at the latest; a deployment approval may take days, so a wait
-routinely outlives the watch that would name its node.
+Three, entered by T960 on 2026-12-07. Child A is the thin slice that
+runs end to end — the read, what it records, and the surface the owner
+looks at first. Child B is the remaining surfaces and D592's mark.
+Child C is one row in this repository: a child writes to one repository
+(the implementer's page, One repository).
 
-Where a line's `sha` equals the wait's, the row names and links that
-node. Where none does — a `workflow_dispatch` run, or a merge the
-owner made by hand — the row names the workflow and no node, and the
-queue entry is a plain row rather than the node link every row in
-`renderOwnerQueue` is today.
+| Node | Title | Repository | `after` |
+|---|---|---|---|
+| P5-N107 | Deployments waiting for your approval, listed on the plan page | majodali/project-orchestrator-service | none |
+| P5-N108 | A waiting deployment in your queue and marked on its node | majodali/project-orchestrator-service | P5-N107 |
+| P5-N109 | The deployment wait's row in the vocabulary | majodali/project-orchestrator | none |
 
-## Verification criteria
+P5-N108 waits on P5-N107 for a real dependency: it renders from the
+journal lines and the pure module P5-N107 adds. P5-N109 waits on
+nothing (RU-018) — the term is ratified and defined, and both this
+node's documents already use it on `main`, so a dependency on the
+service work would be a false one; T944's proposed table put it after
+the service child and T960 dropped that ordering. Neither service child
+depends on P2-N233: the first applied change is what produces a real
+held run and is in flight, and the measurement criterion is met by its
+record either way (RU-019).
 
-The list in force for the execute step. It supersedes the plan's,
-which it keeps except where the two findings above correct it:
-criterion 1 (the trigger and the throttle's source) and criterion 14
-(what the section says about a failed read).
+The three lists below supersede T944's single list of twenty and the
+plan's of fourteen, keeping T944's wording but for the two corrections.
 
-1. The read hangs on the plan page's own `GET` handler and nowhere
-   else, and the pull request records that at the commit it starts
-   from the service's only `runFireCheck` and `runMergeWatchCheck`
-   call sites are `src/stateTools.ts` and the view's four POST
-   handlers, so no page-load check existed to ride on.
+### Criteria of child A, the read and the plan page's section
+
+1. The read hangs where D601 says and nowhere else; while D601 is open
+   its default governs, the plan page's own `GET` handler in
+   `src/view/routes.ts`. The pull request records that at the commit it
+   starts from, the service's only `runFireCheck` and
+   `runMergeWatchCheck` call sites are `src/stateTools.ts` and the
+   view's four POST handlers, so no page-load check existed to ride on.
 2. At most one list read per repository every two minutes, from a
    module-level clock in the same process and not from the journal; no
    timer and no scheduled task is added (P2-N048, criterion 1). The
-   list read carries `If-None-Match` when the process holds an ETag,
-   so a 304 costs no allowance (P2-N179, criterion 2). The pull
-   request states the cold-start cost: at most one extra read per
-   container.
+   list read carries `If-None-Match` when the process holds an ETag, so
+   a 304 costs no allowance (P2-N179, criterion 2). The pull request
+   states the cold-start cost: at most one extra read per container.
 3. The repositories read are exactly those `loadProjectList` answers:
    no repository is named in the new code, and none is added for the
    owner to maintain (D067).
@@ -165,108 +160,132 @@ criterion 1 (the trigger and the throttle's source) and criterion 14
 5. A run counts as a deployment wait only where `pending_deployments`
    answers an entry whose `reviewers` is non-empty; a run held only by
    a wait timer or a branch policy does not, and the pull request
-   records what each case read. The confirmation is sent only for a
-   run no open `deployment-wait` line covers, and for at most ten runs
-   per repository per read, newest first.
+   records what each case read. The confirmation is sent only for a run
+   no open `deployment-wait` line covers, and for at most ten runs per
+   repository per read, newest first.
 6. The pull request records what the App's own installation token
    answered for both endpoints, and what `commits/{sha}/check-runs`
    answered for a held run (the plan's F4), whichever way each falls
    (RU-019). No new App permission is requested.
-7. The journal lines are `deployment-wait` and
-   `deployment-wait-cleared` with the fields named above, parsed in
-   `src/fire/ledger.ts` in the form its other lines take, with every
-   field guarded and a malformed line skipped. `deployment-wait` is
-   written once per repository, run and environment and is not
-   repeated by a later read.
-8. A clearing line's `status` and `conclusion` come from one read of
-   the run; when that read fails both are null and the wait clears
-   anyway.
-9. `orchestration/state.json` is not written at all: `src/model/check.ts`
-   is not edited, the six-status vocabulary (D438) gains no member, no
-   node's class or mark changes, and band 1's "needs you" chip still
-   counts nodes only.
-10. The open waits are derived from the journal alone by a pure
-    module: an open wait is a `deployment-wait` line whose repository
-    and run id no later `deployment-wait-cleared` closes, deduplicated
-    by that pair as `openMergeWatches` deduplicates, so a line written
-    twice by two concurrent page loads shows once.
+7. The journal lines are `deployment-wait` (`ts`, `repository`,
+   `runId` as a string, as `pr` is, `workflow`, `environment`, `sha`,
+   `url`) and `deployment-wait-cleared` (`ts`, `repository`, `runId`,
+   `status`, `conclusion`), parsed in `src/fire/ledger.ts` in the form
+   its other lines take, every field guarded and a malformed line
+   skipped. `deployment-wait` is written once per repository, run and
+   environment and is not repeated by a later read.
+8. A clearing line's `status` and `conclusion` come from one
+   `GET .../actions/runs/{run_id}`, a run that has left the
+   `status=waiting` list not being in the answer that revealed it; when
+   that read fails both are null and the wait clears anyway, so a wait
+   never stands forever on a failed read.
+9. `orchestration/state.json` is not written at all and
+   `src/model/check.ts` is not edited: D438's six statuses gain no
+   member and no node's class changes. The needs-you mark and count are
+   child B's, under D592.
+10. The open waits are derived from the journal alone by a pure module:
+    an open wait is a `deployment-wait` line whose repository and run
+    id no later `deployment-wait-cleared` closes, deduplicated by that
+    pair as `openMergeWatches` deduplicates, so a line written twice by
+    two concurrent page loads shows once.
 11. A failed GitHub read and a failed journal append each write no
     line, clear no wait and fail no page.
 12. The plan page carries a section *Deployments waiting for your
     approval* beside *Failed post-merge checks*, naming per wait the
-    repository, the workflow, the environment, the head commit, how
-    long it has waited, and a link to the run's `html_url` that opens
-    in a new tab with `rel="noopener"` (P5-N089, criterion 1). The
-    section is absent when there is no open wait, as the failed-checks
-    section is.
-13. When this page's own read failed or was skipped, the section
-    renders with a line saying the runs could not be read, above
-    whatever open waits the journal carries, and names the commit the
-    journal was read at — not a time of the last successful read,
-    which journal-only state cannot answer.
-14. The owner's queue carries a fourth group, *Deployments waiting for
-    your approval*, with its own `data-queue-count`, beside the open
-    decisions, the starts waiting on approval and the held nodes,
-    rendering `None.` and 0 when there is none.
-15. Where some `merge-watch` line's `sha` equals the wait's head
-    commit, open or closed, the row and the queue entry name and link
-    that node, and the node's panel and page carry the line while the
-    wait stands. Where none matches, the row names the workflow and no
-    node and the queue entry is a plain row. Both cases are shown in
-    the pull request.
-16. No button, route or operation approves a pending deployment, and
+    repository, the workflow, the environment, the head commit, how long
+    it has waited, and a link to the run's `html_url` that opens in a
+    new tab with `rel="noopener"` (P5-N089, criterion 1). It is absent
+    when there is no open wait, as the failed-checks section is.
+13. When this page's own read failed or was skipped, the section renders
+    a line saying the runs could not be read, above whatever open waits
+    the journal carries, and names the commit the journal was read at —
+    not a time of the last successful read, which journal-only state
+    cannot answer.
+14. Where some `merge-watch` line's `sha` equals a wait's head commit,
+    open or closed, the section's row names and links that node; where
+    none matches, the row names the workflow and no node. Both cases
+    are shown in the pull request.
+15. No button, route or operation approves a pending deployment, and
     the pull request says why (the plan's §4, D509, P2-N223
     criterion 9).
-17. A browser check covers criteria 12, 14 and 15 against a stubbed
+16. A browser check covers criteria 12, 13 and 14 against a stubbed
     GitHub answer, as the check at
     `src/view/preview/operationAnswerCheck.ts` covers the
     failed-checks section.
-18. Recorded against one real wait if one occurs while the task is
-    open: an `ops-apply.yml` run held at `operations`, with the
-    section and the queue row as they rendered, the time between the
-    two journal lines, and the row gone after the approval. If none
-    occurs, the pull request says so and records the stubbed render
-    and the live answers of both endpoints instead (RU-019).
-19. The row for the term **deployment wait** is added to
-    `docs/vocabulary.md` in this repository, in the form its other
-    rows take, once D591 ratifies it.
-20. No assertion in an existing test is removed or weakened; an
+17. Recorded against one real wait if one occurs while the task is open:
+    an `ops-apply.yml` run held at `operations`, the section as it
+    rendered, the time between the two journal lines, and the row gone
+    after the approval. If none occurs, the pull request says so and
+    records the stubbed render and both endpoints' live answers instead
+    (RU-019).
+18. No assertion in an existing test is removed or weakened; an
     expectation a new behaviour forces may be updated, each named in
     the pull request. Tests, typecheck, lint and format pass.
 
-## The children
+### Criteria of child B, the queue, the node and the mark
 
-The node offers `break down`: criteria 1 to 18 and 20 are one pull
-request in majodali/project-orchestrator-service, and criterion 19 is
-one row in this repository, so the work spans two repositories and a
-child writes to one.
+1. The owner's queue — the node panel with nothing selected — carries a
+   fourth group, *Deployments waiting for your approval*, with its own
+   `data-queue-count`, beside the open decisions, the starts waiting on
+   approval and the held nodes, rendering `None.` and 0 when there is
+   none.
+2. Where some `merge-watch` line's `sha` equals a wait's head commit,
+   open or closed, the queue entry names and links that node and the
+   node's own panel and page carry the line while the wait stands, as
+   the node already shows its failed watches; where none matches, the
+   queue entry is a plain row rather than a node link. Both cases are
+   shown in the pull request.
+3. While a wait on its commit stands, the matched node's tree row
+   carries the needs-you mark the view already has and the node counts
+   in band 1's needs-you chip, the ancestors' count flags moving with
+   it (P5-N037). By reuse, not addition: D438's six statuses gain no
+   member, `src/model/check.ts` is not edited and
+   `orchestration/state.json` is not written (D592). A wait matching no
+   `merge-watch` line marks no node.
+4. The pull request names the file where the tree row's
+   `data-attention` mark and the ancestors' count flags are set, and
+   shows the mark present while a wait stands and gone once it clears.
+5. A browser check covers criteria 1, 2 and 3 against a stubbed GitHub
+   answer, as the check at
+   `src/view/preview/operationAnswerCheck.ts` covers the failed-checks
+   section.
+6. No assertion in an existing test is removed or weakened; an
+   expectation a new behaviour forces may be updated, each named in the
+   pull request. Tests, typecheck, lint and format pass.
 
-| Proposed title | Repository | Carries | `after` |
-|---|---|---|---|
-| A held deployment read, recorded and shown in the view | majodali/project-orchestrator-service | 1–18, 20 | none |
-| The deployment wait's row in the vocabulary | majodali/project-orchestrator | 19 | child A |
+### Criteria of child C, the vocabulary row
 
-Neither child depends on P2-N233. The first applied change is what
-produces a real held run and is in flight; criterion 18 is a
-measurement and is met by its record either way (RU-019).
+1. `docs/vocabulary.md` carries a row for **deployment wait**, in the
+   form the file's other rows take, with the meaning D591 ratified as
+   written on 2026-12-07: the period in which GitHub holds a workflow
+   run at a job whose environment requires a reviewer, from the service
+   first reading it to the first read that no longer finds it held.
+2. Nothing else in that file changes and no other file is touched.
+   `npm run check`, `npm test`, `npm run lint` and `npm run format`
+   pass.
 
-## The fence
+## The fences
 
-Neither this node nor its children carries one. Only an `execute`
-close is checked against a fence
-([the state model](../process/state-model.md#fences)), and this node
-offers `break down`, so its own fence would never be read.
-`fenceRequired` is absent from `orchestration/orchestrator.json`, so
-a `specify` close without one is accepted. Every fence in the registry
-resolves to this repository's own paths — `docs/`, `.claude/`,
-`plugin/`, `test/` and the manifests — so fencing child A would need a
-root fence over the service's `src/`, which is a widening and
-therefore the owner's. Child B could take a derived fence under
-`orchestrator-repo` at its own specify step.
+- **P5-N107 and P5-N108**: none. Their work is `src/` and `test/` of
+  the service repository, which no fence in the registry admits, every
+  fence resolving to this repository's own paths; one that did would be
+  a root fence, the owner's (the planner's page, Fences), which T960
+  asks for at its close. `fenceRequired` is absent from
+  `orchestration/orchestrator.json`, so a close without one is
+  accepted. P5-N104 records the same condition.
+- **P5-N109**: `p6-n005-pages`, the existing derived fence over `docs/`
+  and `.claude/`, which admits `docs/vocabulary.md` and nothing outside
+  this repository's pages. A fence selecting `docs/vocabulary.md` alone
+  would be narrower and is legal under `orchestrator-repo`; T960 did
+  not add one because `fence_add` is not in the planner role's tool
+  list (`.claude/agents/planner.md`).
+- **P5-N096 itself**: none. Only an `execute` close is checked against a
+  fence ([the state model](../process/state-model.md#fences)).
 
 ## Terms introduced
 
-No terms beyond the plan's **deployment wait**, which D591 is open on.
+None past the plan's **deployment wait**, which D591 ratified as written
+on 2026-12-07 and which P5-N109 enters in the vocabulary.
 
 ## References
 
@@ -275,10 +294,6 @@ No terms beyond the plan's **deployment wait**, which D591 is open on.
 - [The plan of P2-N080](../plans/p2-n080-deploy-report.md) and
   [its specification](p2-n080-deploy-report.md) — the merge watch,
   mirrored throughout
-- [The state model](../process/state-model.md) — fences, and what a
-  `specify` close delivers
-- D591 (ratify "deployment wait"), D592 (no node mark or count), both
-  parked on this node; D067 (no repository named in code); D204 (which
-  starts wait for the owner); D438 (the six statuses); D509 and
-  P2-N223 criterion 9 (the service never approves its own apply);
-  RU-019 (a measurement is met by its record)
+- Every decision and ruling is cited where it bears: D591, D592 and
+  D601 on this node; D067, D204, D438, D509, P2-N179, P2-N223
+  criterion 9, RU-018 and RU-019.
