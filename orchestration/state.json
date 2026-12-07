@@ -45054,9 +45054,11 @@
         "press P2-N252's Fire again button in the view"
       ],
       "default": "acknowledge",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "chosen": "acknowledge",
+      "decided": "2026-12-07",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 79 of 100. Its recommendation is the default, and it is the fault of D577 and D597: a fire that left no session line, which P2-N252 itself fixes in majodali/project-orchestrator-service#179. Acknowledging changes nothing else, and the step stays offered. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     }
