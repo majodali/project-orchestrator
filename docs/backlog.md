@@ -227,7 +227,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The reason a fire recorded no session** (P2-N154) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A fire report that waits for the latest fire's session** (P2-N161) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
 - [x] **This repository's type check passing after the pin move** (P2-N130) — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
-- [x] **Readable long text on the view's node page** (P2-N077) [majodali/project-orchestrator-service] — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
+- [x] **Readable long text on the UI's node page** (P2-N077) [majodali/project-orchestrator-service] — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Report of a failed deploy after the service's own merge** (P2-N080) — When: 2026-12-02. Status: done. Pointer: [plan](plans/p2-n080-deploy-report.md), [spec](specs/p2-n080-deploy-report.md).
 - [x] **The merge watch and the report** (P2-N118) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The failed merge in the view** (P2-N119) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.

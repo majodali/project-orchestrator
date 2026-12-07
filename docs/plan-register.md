@@ -278,7 +278,7 @@ Dependencies are in the state file, not in sibling order.
       - P2-N154 [done] The reason a fire recorded no session
       - P2-N161 [done] A fire report that waits for the latest fire's session
     - P2-N130 [done] This repository's type check passing after the pin move
-  - P2-N077 [done] Readable long text on the view's node page
+  - P2-N077 [done] Readable long text on the UI's node page
   - P2-N080 [done] Report of a failed deploy after the service's own merge — plan: plans/p2-n080-deploy-report.md · spec: specs/p2-n080-deploy-report.md
     - P2-N118 [done] The merge watch and the report
     - P2-N119 [done] The failed merge in the view

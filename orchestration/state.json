@@ -8910,7 +8910,7 @@
     {
       "id": "P2-N077",
       "kind": "work",
-      "title": "Readable long text on the view's node page",
+      "title": "Readable long text on the UI's node page",
       "outcome": "A node's note, a decision's question and a task's summary show in the view with the line breaks and lists their authors wrote.",
       "stage": "done",
       "parent": "P2-N001",
