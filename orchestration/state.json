@@ -45184,6 +45184,16 @@
         "node": "P5-N099"
       },
       "text": "Auto-mode classifier refused the force-push needed to amend 198a648's own commit message (the review's \"ideally\" part); only the PR description could be corrected."
+    },
+    {
+      "id": "IE-17",
+      "at": "2026-12-07T06:31:29Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N247"
+      },
+      "text": "task_close for T1017 on P2-N247 (verify) refused at 2026-12-07T06:31:19Z: task T1017 is blocked, not open"
     }
   ]
 }
