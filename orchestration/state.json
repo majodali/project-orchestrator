@@ -41172,9 +41172,11 @@
         "strike it; the plan describes the wait without a term"
       ],
       "default": "ratify as written",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T939 at close.",
+      "chosen": "ratify as written",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The term deployment wait is ratified as written.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "4. Ratified",
       "standing": false,
       "source": null,
       "parked": true
