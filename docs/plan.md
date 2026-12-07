@@ -28,6 +28,8 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [identified]
+- The review rules (P6-N009) [majodali/project-orchestrator-service] [identified]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
@@ -36,7 +38,6 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The acceptance check on a node (P6-N049) [specified] — T966
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [verifying] — T958
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - Verification of The deployment wait's row in the vocabulary (P5-N110) [specified] — T968
@@ -46,7 +47,6 @@ Gated nodes:
 ## In progress, children carry the work
 
 - Adoption by Allegro (P6-N001) [broken-down]
-- The acceptance check on a node (P6-N006) [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
@@ -69,8 +69,6 @@ Gated nodes:
 ## Waiting on a dependency
 
 - The pilot's real tasks recorded (P6-N002) [identified] — after Methodology-tools' own sessions on the task loop (P2-N006)
-- The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [identified] — after The acceptance check on a node (P6-N006)
-- The review rules (P6-N009) [majodali/project-orchestrator-service] [identified] — after The acceptance check on a node (P6-N006)
 - Allegro's migration to the orchestrator's model (P6-N013) [majodali/allegro] [identified] — after Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]
 - The view's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [identified] — after A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service]
@@ -175,7 +173,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's process pages and role pages carry the fence: the registry, the field and its syntax, which step writes it, who approves a widening, and the refusals at an execute close.
     after P6-N020 · [plan](plans/p6-n005-fence-on-a-node.md), [spec](specs/p6-n005-fence-on-a-node.md)
     Note: Slot B of P6-N005's specification (docs/specs/p6-n005-fence-on-a-node.md, The children as field values). Its criteria are the thirteen of that document, Criteria of child B. Work is in this repository, so repository is null. Entered specified by the break down step, T599, so it needs no plan or specify step of its own and offers execute. Waits for P6-N020: it describes what P6-N019 and P6-N020 enforce, and its criterion 10 bumps package.json's project-orchestrator-service pin to a commit carrying both. Two decisions taken after the specification closed bind this child. D429 approves this project's first root fence, name orchestrator-repo with the patterns the specification's ask 3 lists, and is the decision criterion 11 cites as approvedBy; so that criterion is met by adding the fence, not by A1's tests. D430 ratifies root fence, derived fence, narrowing and registry with the specification's wording, so criterion 9 adds a vocabulary row for each, none struck.
-- **The acceptance check on a node** (P6-N006, verifying)
+- **The acceptance check on a node** (P6-N006, done 2026-12-07)
   A node names its acceptance check as paths plus a command; the service refuses paths inside the node's own fence, an execute close that touches one, and a verify close that carries no output.
   after P6-N005 · [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-on-a-node.md)
   Note: Slot C3 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of the acceptance check, the orchestrator's word for Allegro's oracle. The owner's note there: an acceptance check may be any command that shows a metric moving the right way, a ratchet included, not only a test suite, and that flexibility is wanted. Waits for P6-N005, the fence: the acceptance check is defined against it. Changes docs/process/state-model.md and docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository (the specification, Notes on the fields). Criteria are written at this node's own plan step. Entered by the break down step, T559.
@@ -191,9 +189,6 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's process pages, role pages and vocabulary carry the acceptance check: the field, the disjointness rule, both closes' refusals, and the reviewer's duty to run the command and report its output; the service pin is bumped.
     after P6-N044 · [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-on-a-node.md)
     Note: Slot B of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the fifteen of that document, Criteria of child B. Its repository is this one. After P6-N044: it describes what A1 and A2 enforce, so neither its pages nor the service pin it bumps (criterion 12) can be written before them. Its fence is p6-n006-pages, derived from orchestrator-repo by the break down step, T902, with fence_add. Under D532 this project's state file gains no acceptance check: criterion 14 records that. Entered specified by T902, so it needs no plan or specify step of its own and offers execute.
-  - check: **Verification of The acceptance check on a node** (P6-N049, specified)
-    P6-N006 is verified against its outcome.
-    [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-on-a-node.md)
 - **The tool points on a node** (P6-N007, identified) [majodali/project-orchestrator-service]
   A node names its custom tools at three points — before an execute close, at verification, and after the merge — with a project default, and the service starts each workflow with the node's attributes and reads its pass or fail.
   after P6-N006
