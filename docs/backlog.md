@@ -271,7 +271,8 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Adoption by Allegro** (P6-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p6-n001-adoption-by-allegro.md), [spec](specs/p6-n001-adoption-by-allegro.md).
 - [ ] **The pilot's real tasks recorded** (P6-N002) — When: after P2-N006. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **Allegro's plan state in its own repository** (P6-N004) — When: after P6-N002. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
-- [ ] **The tool points on a node** (P6-N007) — When: not dated. Status: specified, in flight. Pointer: [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-on-a-node.md).
+- [ ] **The tool points on a node** (P6-N007) — When: not dated. Status: broken-down, in flight. Pointer: [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-on-a-node.md).
+- [ ] **A node's tools and their resolution** (P6-N056) [majodali/project-orchestrator-service] — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md).
 - [ ] **The review rules** (P6-N009) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules.md).
 - [ ] **The verify refusal and the higher review** (P6-N051) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md).
 - [ ] **The review rules in the process pages** (P6-N053) — When: after P6-N051. Status: specified, waiting on a dependency. Pointer: [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules.md).

@@ -711,7 +711,7 @@
       "kind": "work",
       "title": "The tool points on a node",
       "outcome": "A node names its custom tools at three points — before an execute close, at verification, and after the merge — with a project default; the service starts each with the node's attributes and reads pass or fail.",
-      "stage": "specified",
+      "stage": "broken-down",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator",
       "after": [
@@ -726,6 +726,25 @@
       },
       "done": null,
       "note": "Slot C3a, added by the break down step, T559, and not in the specification's table of ten children. The reason: P6-N001's note carries a settlement later than its plan (T553) and its specification (T557), neither of which names it — \"Settled in the assistant session, 2026-12-03, after Allegro's reply to the answer the owner shared ('1 to 3 agreed; record it; both terms ratified')\". That settlement says the core holds three things, the fence, the acceptance check and the tool points, and that custom tools belong \"with the children that build the fence and the acceptance check\". This node is that third thing; P6-N005 is the fence and P6-N006 the acceptance check.\n\nRead P6-N001's note's custom-tools settlement in full before planning this node, with docs/plans/p6-n001-adoption-by-allegro.md and docs/specs/p6-n001-adoption-by-allegro.md. What it settles: a custom tool is a workflow in the project's own repository that the service starts at a named point and whose pass or fail it reads; the service has no checkout and runs no project command itself, and already starts workflows and reads their results (P2-N074). Three tool points: before the execute task's close is accepted, at verification, and after the merge. A node names its tools at each point and a project sets defaults, so most nodes name none. A failure before the close refuses it; a failure after the merge is reported as a failed deploy is today (P2-N080).\n\nWhat it unblocks, which the fence and the acceptance check alone do not: a baseline, measured before the close and lowered by a follow-up tool that measures main again and commits the lower value in a commit of its own; and a project's own tool that reads the diff and knows the test framework, to which the service passes the files the node allows to change, so the owner's word on a changed test condition reaches it (D383). The known limit the owner recorded stands: between a merge and its follow-up commit the baseline is briefly too high, and the follow-up's fresh measure corrects it.\n\nWaits for P6-N006 so the three fields are specified in one order and the service's pages are changed once at a time. Changes docs/process/state-model.md and docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step; P6-N001's own twenty criteria do not cover the tool points, which is ask 1 of T559's close."
+    },
+    {
+      "id": "P6-N056",
+      "kind": "work",
+      "title": "A node's tools and their resolution",
+      "outcome": "A node carries its custom tools as `tools`, three points of workflow file names, written at its specify close, with a project default and one resolution every seam reads, and no GitHub call.",
+      "stage": "specified",
+      "parent": "P6-N007",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n007-tool-points-on-a-node.md",
+        "spec": "docs/specs/p6-n007-tool-points-in-the-service.md"
+      },
+      "done": null,
+      "note": "Slot A1 of P6-N007's specification (docs/specs/p6-n007-tool-points-on-a-node.md, The children as field values). Its criteria are the ten of docs/specs/p6-n007-tool-points-in-the-service.md, Criteria of child A1. Read the design first: that specification's three decisions (D610, D611, D612), its four corrections the deployed service's source forces, and its known limits; then the plan, docs/plans/p6-n007-tool-points-on-a-node.md, for the field, the three points and what this node cannot build.\n\nThe data and nothing else: the `tools` field in the schema, the `tools` section of orchestration/orchestrator.json, the one exported resolution function every later seam calls, the two write refusals and the scope rule. No GitHub call at all, which is why it is cut from A2. Waits for nothing: it is the first of the four and the field everything else reads.\n\nIts repository is majodali/project-orchestrator-service, which the node names itself, the parent's being majodali/project-orchestrator after D638. It carries no fence: the registry holds no fence for the service repository, and a root fence there is a widening and so the owner's, which D609 already asks. No acceptance check, for D532's reason. Entered specified by T1027, so it needs no plan or specify step of its own and offers execute."
     },
     {
       "id": "P6-N008",
