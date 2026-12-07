@@ -91,7 +91,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The role pages on a decision's summary and a task's showcase** (P5-N058) — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A node that needs your approval shown as needing you while it waits** (P5-N085) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
 - [x] **An operation's answer shown on the page** (P5-N087) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: `orchestration/state.json`.
-- [x] **Search in the view that finds decisions and verifications** (P5-N088) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: `orchestration/state.json`.
+- [x] **Search in the UI that finds decisions and verifications** (P5-N088) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: `orchestration/state.json`.
 - [x] **GitHub in a new tab and each task linked to its session** (P5-N089) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The counts at the top of the view opening a list of their nodes** (P5-N090) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A node's criteria shown as a table** (P5-N091) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p5-n091-criteria-table.md), [spec](specs/p5-n091-criteria-table.md).

@@ -103,7 +103,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N058 [done] The role pages on a decision's summary and a task's showcase
   - P5-N085 [done] A node that needs your approval shown as needing you while it waits
   - P5-N087 [done] An operation's answer shown on the page
-  - P5-N088 [done] Search in the view that finds decisions and verifications
+  - P5-N088 [done] Search in the UI that finds decisions and verifications
   - P5-N089 [done] GitHub in a new tab and each task linked to its session
   - P5-N090 [done] The counts at the top of the view opening a list of their nodes
   - P5-N091 [done] A node's criteria shown as a table — plan: plans/p5-n091-criteria-table.md · spec: specs/p5-n091-criteria-table.md

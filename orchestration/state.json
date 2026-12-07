@@ -3210,7 +3210,7 @@
     {
       "id": "P5-N088",
       "kind": "work",
-      "title": "Search in the view that finds decisions and verifications",
+      "title": "Search in the UI that finds decisions and verifications",
       "outcome": "The view's search finds a decision by its id or its text and a verification by its id, and each result opens the node that carries it in the node panel.",
       "stage": "done",
       "parent": "P5-N001",
