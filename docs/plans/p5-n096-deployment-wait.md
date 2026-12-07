@@ -146,7 +146,14 @@ every two minutes, taking the last read's time from the journal:
   least one required reviewer for an environment.
 
 The throttle matters because the view polls (P5-N002): without it the
-read would ride every poll. At most 30 calls an hour per repository
+read would ride every poll. Where the last read's time is taken from
+is corrected by
+[the specification](../specs/p5-n096-deployment-wait.md): the journal
+carries no line for a read that finds nothing, so the clock is held in
+the process, not derived from the journal. The specification also
+records that no page-load check existed to ride on — the after-commit
+checks run after writes only — and why that leaves this design's
+choice of mechanism standing. At most 30 calls an hour per repository
 while a page is open, and none while no page is.
 
 A read that fails changes nothing and fails nothing, P2-N080's rule:
@@ -194,6 +201,13 @@ separation P2-N223's criterion 9 and D509 keep. No button, route or
 operation (P2-N223, criterion 10) approves a pending deployment.
 
 ## Verification criteria
+
+Superseded by the list in
+[the specification](../specs/p5-n096-deployment-wait.md), which keeps
+these except for two corrections it records: criterion 1's source for
+the last read's time, and criterion 9's naming of when the last read
+succeeded, which journal-only state cannot answer. The list below is
+the plan's own record.
 
 1. On a view page load, and nowhere else, the service reads
    `actions/runs?status=waiting` for each repository the deployment
