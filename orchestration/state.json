@@ -810,7 +810,7 @@
       "kind": "work",
       "title": "The tool point at verification",
       "outcome": "At a verify claim the service starts the node's verification tools and names them in the answer, and at the close it records each verdict and names it, refusing no close for one.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N007",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -825,6 +825,25 @@
       },
       "done": null,
       "note": "Slot A3 of P6-N007's specification (docs/specs/p6-n007-tool-points-on-a-node.md, The children as field values). Its criteria are the ten of docs/specs/p6-n007-tool-points-in-the-service.md, Criteria of child A3. Read the design first: that specification's three decisions, its four corrections the deployed service's source forces, and its known limits.\n\nThe second of the three points. The dispatch goes at the `verify` claim, where the preview dispatch already runs (P2-N074), so the run has the claim's length to finish, and the answer names the workflow, the dispatched ref, that it was dispatched and the runs URL, as the `preview` array does. D610 is the rule to hold to: at the close the service records each verdict and names it in the answer and refuses no close for one, whichever way it falls — the reviewer judges it against the node's criteria (RU-019), as the service judges no acceptance check. Criteria 4 and 5 fix it and leave no branch for a striking. It adds no dispatch or lookup code: it calls A2's module.\n\nAfter P6-N057 and nothing else. It needs nothing P6-N059 produces and P6-N059 needs nothing of it, so the two may run alongside each other (RU-018). Its repository is majodali/project-orchestrator-service, which the node names itself, the parent's being majodali/project-orchestrator after D638. No fence, D609 asking for a root fence there; no acceptance check, for D532's reason. Entered specified by T1027, so it offers execute."
+    },
+    {
+      "id": "P6-N063",
+      "kind": "check",
+      "title": "Verification of The tool point at verification",
+      "outcome": "P6-N058 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N058",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n007-tool-points-on-a-node.md",
+        "spec": "docs/specs/p6-n007-tool-points-in-the-service.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N059",
@@ -36320,7 +36339,7 @@
       "id": "T1053",
       "node": "P6-N058",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqSML8TuKQ7yAb4sDX",
@@ -36329,11 +36348,11 @@
         "out": null
       },
       "opened": "2026-12-07T23:25:54Z",
-      "closed": null,
+      "closed": "2026-12-07T23:52:28Z",
       "base": "d55fa7506a4fb6162ad976b972c2d5cc209bf11d",
-      "ref": null,
-      "pr": null,
-      "summary": "Run the verification tool point: dispatch custom tools at the verify claim, name them in the answer, and record each verdict at the close without refusing a close for one.",
+      "ref": "326663e9841761f9d0e710ea5a39e94e62380c49",
+      "pr": "majodali/project-orchestrator-service#205",
+      "summary": "At a verify claim, dispatches each effective atVerify tool through A2's ensureToolRun, naming workflow, dispatched ref, dispatch status and runs URL. At the verify close, reads and records each verdict as toolRuns, naming it in the answer without refusing the close (D610). Verdicts are answered in the task's own record by plan_read, task_open and task_next.",
       "notes": null,
       "taken": "service"
     }
