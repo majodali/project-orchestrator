@@ -31703,7 +31703,7 @@
       "id": "T946",
       "node": "P5-N099",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuRemoWaa8qkYoWeCJ",
@@ -31712,13 +31712,23 @@
         "out": null
       },
       "opened": "2026-12-07T00:59:16Z",
-      "closed": null,
+      "closed": "2026-12-07T01:14:23Z",
       "base": "1300efd3c306e04b0caf2755db8b5697208b29b9",
-      "ref": null,
-      "pr": null,
-      "summary": "Break P5-N099 into its two children as the specification sets them out: the service's part (field, line_set, warnings, rendering, view, tests) and the process pages in this repository, with repositories, order and fences.",
+      "ref": "70c607bed7ae8ef2869afa9948940d953c041d16",
+      "pr": "majodali/project-orchestrator#241",
+      "summary": "P5-N104 (service) and P5-N105 (process pages) entered specified, offering execute; P5-N105 after P5-N104 and P6-N045, fenced p6-n006-pages-and-copies. The two warnings move to invariant 17: the deployed service already raises 16 for the disjointness rule. The owner's six names from D590 are in the plan; the purposes redrafted and asked, parked.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The six names and purposes, and the two children as entered",
+          "path": "docs/plans/p5-n099-plan-line-names.md"
+        },
+        {
+          "title": "The specification, with refinement 2 corrected to invariant 17",
+          "path": "docs/specs/p5-n099-plan-line-names.md"
+        }
+      ]
     },
     {
       "id": "T947",
@@ -41365,6 +41375,23 @@
       "rationale": "Asked by T954 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D600",
+      "node": "P5-N099",
+      "question": "The six plan-line purposes, redrafted in the direction D590 asked for — self-contained, no insider shorthand, one sentence each — are in docs/plans/p5-n099-plan-line-names.md, The six names and purposes. Adopt them? The six names there are already your own words.",
+      "options": [
+        "adopt the six redrafted purposes as written",
+        "adopt with amendments, naming the lines and the words you want",
+        "give your own six purposes"
+      ],
+      "default": "adopt the six redrafted purposes as written: P5-N105 writes them with line_set, and amending one later is a single call",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T946 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
