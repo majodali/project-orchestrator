@@ -40795,9 +40795,11 @@
         "Widen this session's allowed push branch for this one task"
       ],
       "default": "Grant this session, or the next one that claims this rework, explicit permission to push to t899-p2-n195-held-state-on",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T933 at close.",
+      "chosen": "Neither as worded: the next rework task opens a new pull request from a new branch holding #171's commits and commit 7a2fdbf, and the attached assistant closes #171 as superseded; no permission is changed",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended this. A node settles the general case, a rework that cannot push to its own pull request's branch from a fired session.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Confirmed - both recommendations.",
       "standing": false,
       "source": null
     },
