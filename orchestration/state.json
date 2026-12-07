@@ -33280,6 +33280,27 @@
       "summary": "Verify P5-N105, the plan line's name and purpose in the process pages, against its criteria and outcome.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T985",
+      "node": "P5-N092",
+      "step": "plan",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtZcjZcbnRkaQLc6qj",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T03:00:38Z",
+      "closed": null,
+      "base": "9f5ac8b2a4288e62dcafb2b600ae2ae6c184b583",
+      "ref": null,
+      "pr": null,
+      "summary": "Plan P5-N092: a status shown on each criterion. Cut it into chunks, write the criteria list, name the outcome and title.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
