@@ -44,7 +44,7 @@ Gated nodes:
 
 ## In progress, children carry the work
 
-- Adoption by Allegro (P6-N001) [broken-down]
+- Requirements for adoption by Allegro (P6-N001) [broken-down]
 - The tool points on a node (P6-N007) [broken-down]
 - The review rules (P6-N009) [broken-down]
 - User experience (P5-N001) [broken-down]
@@ -1180,7 +1180,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 
 Everything the orchestrator must gain before it can carry a project that is not itself, Allegro being the first, with each missing capability that attempt reveals.
 
-#### Adoption by Allegro (P6-N001)
+#### Requirements for adoption by Allegro (P6-N001)
 
 Stage: broken-down, in progress, its children carry the work.
 

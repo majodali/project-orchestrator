@@ -290,7 +290,7 @@
     {
       "id": "P6-N001",
       "kind": "work",
-      "title": "Adoption by Allegro",
+      "title": "Requirements for adoption by Allegro",
       "outcome": "Allegro's work runs on the orchestrator: the three gates are passed, the service holds every capability the owner's requirements name, and one budgeted run in majodali/allegro has ended with its four-part report.",
       "stage": "broken-down",
       "parent": null,
