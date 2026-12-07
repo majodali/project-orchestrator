@@ -1,6 +1,7 @@
 # The review rules (P6-N009)
 
-Status: planned (T971, 2026-12-07). Slot C5 of
+Status: specified (T981, 2026-12-07); planned by T971, 2026-12-07.
+Slot C5 of
 [P6-N001](p6-n001-adoption-by-allegro.md). Reader: the session that
 specifies this node, the session that executes any of its four
 children, and the reviewer of their check nodes and of this node's
