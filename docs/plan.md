@@ -27,7 +27,6 @@ Gated nodes:
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
-- A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing]
 - A write that answers an error only when nothing was committed (P2-N258) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -39,6 +38,7 @@ Gated nodes:
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [verifying] — T1019
 - Entries grouped by cause and the node a repeat gets (P5-N115) [majodali/project-orchestrator-service] [verifying] — T1023
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying] — T1022
+- A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing] — T1024
 - Verification of The superseded pull request in the service (P2-N257) [majodali/project-orchestrator-service] [specified] — T1020
 
 ## In progress, children carry the work
