@@ -47381,6 +47381,16 @@
         "node": "P5-N130"
       },
       "text": "task_close for T1052 on P5-N130 (verify) refused at 2026-12-07T22:49:01Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
+    },
+    {
+      "id": "IE-64",
+      "at": "2026-12-07T22:51:49Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N130"
+      },
+      "text": "task_close for T1052 on P5-N130 (verify) refused at 2026-12-07T22:51:48Z: task T1052 is closed, not open"
     }
   ]
 }
