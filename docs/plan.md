@@ -50,6 +50,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of The review round as a file (P6-N055) [majodali/project-orchestrator-service] [specified] — T997
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - Verification of The plan line's name and purpose in the process pages (P5-N122) [specified] — T996
 - The notice control on every page of the view (P5-N112) [majodali/project-orchestrator-service] [executing] — T991
@@ -1253,6 +1254,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     Every review round is carried in full at the verify close and written as a file in the state repository, linked from the node's page in the view.
     [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
     Note: Slot A3 of P6-N009 (its specification, The children as field values). Criteria: the ten of Criteria of child A3, the review round as a file, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The review round as a file, unreopened. Waits for nothing: it changes the verify close, not the claim (RU-018). Its writable-allowlist criterion is covered in this repository by child B's pin bump, with no change to .github/ (P2-N141). No fence (D609, open on P5-N096). No acceptance check (D532).
+    - check: **Verification of The review round as a file** (P6-N055, specified) [majodali/project-orchestrator-service]
+      P6-N052 is verified against its outcome.
+      [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
   - **The review rules in the process pages** (P6-N053, specified)
     This repository's process pages, role pages and vocabulary carry the withholding claim, the verify refusal, the higher review and the review report, and the service pin is bumped.
     after P6-N050, P6-N051, P6-N052 · [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules.md)
