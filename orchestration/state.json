@@ -3507,7 +3507,7 @@
     {
       "id": "P5-N093",
       "kind": "work",
-      "title": "The review of the entire tree's titles and when it recurs",
+      "title": "Recurring review of all node titles",
       "outcome": "The titles, read down the whole tree, give the owner a picture they can navigate by; the renames that achieve it are the owner's to approve, and the process says when the tree is read again.",
       "stage": "verifying",
       "parent": "P5-N001",
