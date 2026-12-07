@@ -50,7 +50,7 @@ Gated nodes:
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
 - Criteria as a field of the node record (P5-N126) [majodali/project-orchestrator-service] [verifying]
-- The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
+- Workflow runs awaiting the owner's approval shown in the UI (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [verifying]
 - Improvement entries routed between projects (P5-N120) [majodali/project-orchestrator-service] [verifying]
@@ -1101,7 +1101,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   - check: **Verification of The review of the entire tree's titles and when it recurs** (P5-N136, specified, blocked: T1036: Blocked. Criterion 8: check nodes P2-N199, P2-N204, P2-N244, P4-N013 still carry their parents' old titles (the plan: a check node's title follows its parent's). Criterion 9: the invariant-4 warning on P2-N252 stands and is not named as left. Criterion 12: D594 carries no 200-character summary. D586: docs/vocabulary.md lacks "title round".)
     P5-N093 is verified against its outcome.
     [plan](plans/p5-n093-whole-tree-titles.md), [spec](specs/p5-n093-whole-tree-titles.md)
-- **The view's account of a workflow run held for the owner's approval** (P5-N096, broken-down) [majodali/project-orchestrator-service]
+- **Workflow runs awaiting the owner's approval shown in the UI** (P5-N096, broken-down) [majodali/project-orchestrator-service]
   A workflow run held by an environment's required reviewer is named on the plan page, in the owner's queue and on its commit's node, each with a link to the run's page on GitHub, where the owner approves it.
   [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md)
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "We should probably add a state to the view to say an approval is pending, and a link to the PR review." The case: Ops apply's Apply job is bound to the operations environment (P2-N223, O11). GitHub holds the run as waiting until the owner approves it on the run's page, under Review deployments; it is not a pull request review. Nothing in the view says so today. The plan step settles how the service learns a run is waiting (the App's permissions today, or a webhook, P2-N136), and whether the wait counts under needs you. A permission new to the App is an ask of the owner (D204). Recorded 2026-12-07 at the owner's instruction, after the first deployment wait (Ops apply run 47585969278): "email is not the best way to alert me. In the view or here in the session are far better." The wait counts under needs you (D592), and it should reach the owner promptly in the view or in the attached assistant's session, not depend on GitHub's email.

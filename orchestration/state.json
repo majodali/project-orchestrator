@@ -3549,7 +3549,7 @@
     {
       "id": "P5-N096",
       "kind": "work",
-      "title": "The view's account of a workflow run held for the owner's approval",
+      "title": "Workflow runs awaiting the owner's approval shown in the UI",
       "outcome": "A workflow run held by an environment's required reviewer is named on the plan page, in the owner's queue and on its commit's node, each with a link to the run's page on GitHub, where the owner approves it.",
       "stage": "broken-down",
       "parent": "P5-N001",
