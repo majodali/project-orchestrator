@@ -44385,6 +44385,16 @@
         "node": "P5-N122"
       },
       "text": "The reviewer role carries no service_identity tool, so checking a recorded deployed-commit answer needs a borrowed tool and a read-only clone of the service repository."
+    },
+    {
+      "id": "IE-5",
+      "at": "2026-12-07T04:36:01Z",
+      "source": "session",
+      "by": "session_015Vm2MrjF7QE5EfdYwGkmPr",
+      "place": {
+        "tool": "task_open"
+      },
+      "text": "T1000: task_open and task_close each answered \"Internal Server Error\" after committing. The idempotency resend did not replay either: task_open answered \"offers no step\", task_close \"task is closed, not open\"."
     }
   ]
 }
