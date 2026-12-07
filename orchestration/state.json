@@ -44477,9 +44477,11 @@
         "C: it refuses the verify close only when the node's criteria name the tool"
       ],
       "default": "A: it refuses no close and the reviewer judges it against the node's criteria (RU-019)",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T970 at close.",
+      "chosen": "A: it refuses no close and the reviewer judges it against the node's criteria (RU-019), as the service judges no acceptance check",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended A, the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Let's go with \"blind review claim\". With that change, I can now confirm all eleven decisions as recommended.",
       "standing": false,
       "source": null
     },
