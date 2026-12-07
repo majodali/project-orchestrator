@@ -60,6 +60,8 @@ identifier.
   decision number or internal label — not "G1" or "C3", which once
   collided with the classification tier C2 on P6-N001's children. A
   check node's title is "Verification of \<title\>".
+  docs/process/node-titles.md holds the owner's naming rules; follow
+  them.
 - `outcome`: one sentence of at most 40 words, saying what is true
   when the node is done.
 - A revised plan document, named in `docs.plan`. Revise the plan the

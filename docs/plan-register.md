@@ -35,12 +35,12 @@ Dependencies are in the state file, not in sibling order.
     - P6-N045 [done] The acceptance check in the process pages — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-on-a-node.md
   - P6-N007 [broken-down] Running custom tools at set points in a node's work — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-on-a-node.md
     - P6-N056 [done] A node's tools and their resolution — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-service.md
-    - P6-N057 [specified] The tool run and the point before an execute close — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-service.md
+    - P6-N057 [executing] The tool run and the point before an execute close — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-service.md
     - P6-N058 [specified] The tool point at verification — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-service.md
     - P6-N059 [specified] The tool point after the merge — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-service.md
     - P6-N060 [specified] The tool points in the process pages — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-pages.md
   - P6-N008 [done] The merge rule on a node — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
-    - P6-N027 [done] The merge rule in the service and the view — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
+    - P6-N027 [done] The merge rule in the service and the UI — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
     - P6-N028 [done] The merge rule in the process pages — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
     - P6-N040 [done] A verify close that finds its pull requests already merged
   - P6-N009 [broken-down] Review rules: blind review, refusal and higher review — plan: plans/p6-n009-review-rules.md · spec: specs/p6-n009-review-rules.md
@@ -60,12 +60,12 @@ Dependencies are in the state file, not in sibling order.
   - P6-N025 [done] This repository's pin moved past the parked decision
 - P5-N001 [broken-down] User experience
   - P5-N002 [done] A responsive view: changes shown within seconds and actions acknowledged at once
-  - P5-N003 [broken-down] Analysis of the view's layout, comprehensibility and workflows — plan: plans/p5-n003-view-faults.md · spec: specs/p5-n003-view-target-form.md
+  - P5-N003 [broken-down] Analysis of the UI's layout, comprehensibility and workflows — plan: plans/p5-n003-view-faults.md · spec: specs/p5-n003-view-target-form.md
     - P5-N017 [done] The node panel beside the tree
     - P5-N019 [done] Statuses on the nodes in place of the lists
     - P5-N020 [done] The tree served as data, with folds kept
     - P5-N021 [done] An action answered by a fragment
-    - P5-N022 [specified] The view's reads served without a read of GitHub
+    - P5-N022 [specified] The UI's reads served without a read of GitHub
     - P5-N023 [done] The selected node's dependencies in the tree
     - P5-N024 [done] The session on the task
     - P5-N030 [done] The view at the full width of the window
@@ -123,12 +123,12 @@ Dependencies are in the state file, not in sibling order.
     - P5-N105 [done] The plan line's name and purpose in the process pages — plan: plans/p5-n099-plan-line-names.md · spec: specs/p5-n099-plan-line-names.md
   - P5-N100 [done] A node's verification and each step's firing shown in the view
   - P5-N101 [broken-down] Continual improvement built into the orchestrator — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
-    - P5-N111 [done] The improvement list, the owner's notice and a session's fault — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
+    - P5-N111 [done] One improvement list fed by the owner and by sessions — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N112 [done] The notice control on every page of the view — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N113 [done] The service's own symptoms as improvement entries — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N114 [verifying] The project's measures and their trend in the view — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N115 [done] Entries grouped by cause and the node a repeat gets — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
-    - P5-N116 [specified] A process's ideal flow and its departures — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
+    - P5-N116 [specified] Ideal flow defined for a process, with departures measured — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N117 [specified] The weekly improvement review — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N118 [specified] Each improvement confirmed against its figure — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N119 [specified] The improvement loop in the process pages — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
@@ -317,7 +317,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N231 [done] The three copies named on the one page — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
   - P2-N223 [broken-down] Operations on AWS from source control, with guardrails — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N232 [done] The deploy roles' policies in source control — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-iam-in-source-control.md
-    - P2-N233 [executing] First IAM change applied from source control with containment proven — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-iam-in-source-control.md
+    - P2-N233 [verifying] First IAM change applied from source control with containment proven — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-iam-in-source-control.md
     - P2-N234 [done] Rerunning a failed run from the view — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N235 [done] A stack's last failure in plain words — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N236 [specified] Risk and vocabulary entries for operations on AWS — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
