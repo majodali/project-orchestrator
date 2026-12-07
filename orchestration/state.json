@@ -3498,6 +3498,27 @@
       "note": "Slot 5 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criteria are plan criteria 8 and 9: the hourly triager groups open entries by cause with a one-line reason, leaving one it cannot place ungrouped rather than guessing; and a cause with two or more entries, or one entry whose place stopped a task, gets exactly one proposed node, added by the service with start: approve, its entries naming it, and named in the batch the triager already notifies. What the specification adds for child 5: a cause that stopped a task also makes a review due at once, the early route the owner asked for in the node's note.\n\nD529 is applied to everything here, and stands: one occurrence stays recorded and gets no node. D607, answered 2026-12-07, adds that a mitigation of a known risk is an improvement entry and so can be grouped by cause, while an unmitigated open risk is not an entry at all and stays in docs/open-risks.md.\n\nEnters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence)."
     },
     {
+      "id": "P5-N116",
+      "kind": "work",
+      "title": "A process's ideal flow and its departures",
+      "outcome": "A process can have its ideal flow recorded, and the service reports how far the real flow departs from it, saying what it cannot see.",
+      "stage": "specified",
+      "parent": "P5-N101",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P5-N114"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n101-continual-improvement.md",
+        "spec": "docs/specs/p5-n101-continual-improvement.md"
+      },
+      "done": null,
+      "note": "Slot 7 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criterion is plan criterion 14: flow_set records a flow's name, ordered steps and bounds (maxSteps, maxMinutes, needsAtHand) in a flows section of the state file; the service answers per flow the share of runs inside the bounds and the median steps and minutes against them, counting only the steps it can see — its own calls and the view's actions, that limit named in the answer — and counts the flow's entries against its adherence. What the specification adds for child 7 is that same limit, named in the answer rather than left to the reader.\n\nD606, answered 2026-12-07, settles which flows are defined first: the plan's three — the owner answering an open decision in the view, a fired session taking its task, the owner accepting a verified node — and a fourth the owner names, broader and containing them: a small feature from being added to being deployed, which is adding it, reviewing its plan or design, seeing progress being made, responding when issues arise, reviewing results, and seeing it through to deployment. The owner's words give that flow its bound: for a small feature it takes minutes or an hour, and it is very visible in the view as it happens. So this node's work includes the fourth flow's record with that bound, and the view showing a run of a flow against its bounds while the run is still going, not only after it closes.\n\nThe terms ideal flow and departure, which this title and criterion use, are ratified by D608, answered 2026-12-07.\n\nEnters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence)."
+    },
+    {
       "id": "P3-N001",
       "kind": "work",
       "title": "Project comprehension and continuous implementation",
