@@ -6017,10 +6017,7 @@
       "parent": "P2-N195",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T927: Criterion 5 unmet: nothing records the mirror's commit path proven on the fixture project (D483, D523); the PR declares the mirror out of scope. Criteria 9, 17 and note point 3 met. Also under `on`: no version marker is written for a write, and project_reset writes no held state."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -31787,7 +31784,7 @@
       "id": "T949",
       "node": "P2-N195",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2MtahTYXgJrGPvMZvaw",
@@ -31796,11 +31793,11 @@
         "out": null
       },
       "opened": "2026-12-07T01:02:04Z",
-      "closed": null,
+      "closed": "2026-12-07T01:13:55Z",
       "base": "5a8d9a4b968d525c695af1516d9b612b9119ddc3",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T933: recreate the two HELD_STATE=on fixes (version marker on write, project_reset held-state record) on a new branch off #171's commits, open a new PR; fixture proof (D588) is the attached assistant's job, not this task's.",
+      "ref": "31df2dd2d04fe92674187a82fdc4e28af42727d1",
+      "pr": "majodali/project-orchestrator-service#181",
+      "summary": "Redid T933's two fixes on a fresh branch/PR (#181, superseding #171) per D589: attemptHeldFirst now writes the marker with its pending version; resetState now records the held state. Added tests for both. Build, 1573 tests, lint, format and all CI checks green.",
       "notes": null,
       "taken": "service"
     },
