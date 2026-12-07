@@ -6207,7 +6207,7 @@
     {
       "id": "P2-N006",
       "kind": "work",
-      "title": "Methodology-tools' own sessions on the task loop",
+      "title": "methodology-tools' sessions taking tasks from the service",
       "outcome": "Sessions started in methodology-tools run the task loop with both hooks installed, its own instructions name its state file as the progress truth, and one node of its plan has gone from identified to done through the loop.",
       "stage": "broken-down",
       "parent": "P2-N001",

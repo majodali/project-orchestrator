@@ -58,7 +58,7 @@ Gated nodes:
 - Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [broken-down]
 - Orchestrator v2: a formal data model (P4-N001) [broken-down]
 - The Orchestrator Service (P2-N001) [broken-down]
-- Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
+- methodology-tools' sessions taking tasks from the service (P2-N006) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
@@ -66,7 +66,7 @@ Gated nodes:
 
 ## Waiting on a dependency
 
-- The pilot's real tasks recorded (P6-N002) [identified] — after Methodology-tools' own sessions on the task loop (P2-N006)
+- The pilot's real tasks recorded (P6-N002) [identified] — after methodology-tools' sessions taking tasks from the service (P2-N006)
 - The tool run and the point before an execute close (P6-N057) [majodali/project-orchestrator-service] [specified] — after A node's tools and their resolution (P6-N056) [majodali/project-orchestrator-service]
 - The tool point at verification (P6-N058) [majodali/project-orchestrator-service] [specified] — after The tool run and the point before an execute close (P6-N057) [majodali/project-orchestrator-service]
 - The tool point after the merge (P6-N059) [majodali/project-orchestrator-service] [specified] — after The tool run and the point before an execute close (P6-N057) [majodali/project-orchestrator-service]
@@ -198,7 +198,7 @@ Documents: [plan](plans/orchestration-service.md).
     At V30 the owner decided that the web view does not replace docs/plan.md yet.
     after P2-N021 · [plan](archive/plans/p2-n023-web-view-ux-refinement.md)
     Note: Iterations 1 to 3 accepted 2026-11-03; the owner ended the loop on 2026-11-07, and the rebuild's milestone 2 superseded the view (owner, 2026-11-10)
-- **Methodology-tools' own sessions on the task loop** (P2-N006, broken-down)
+- **methodology-tools' sessions taking tasks from the service** (P2-N006, broken-down)
   Sessions started in methodology-tools run the task loop with both hooks installed, its own instructions name its state file as the progress truth, and one node of its plan has gone from identified to done through the loop.
   after P4-N027 · [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md)
   Note: Re-planned by T131 (P4-N022). The migration onto the service is delivered by the rebuild, and the enlistment and import by P4-N027. What remains is the adoption that P4-N027 leaves to a separate node (RU-017). It writes to majodali/methodology-tools, and D463 extends D065's grant from P4-N027 to this node and its children, leaving start auto: the clause that said it starts on approval is spent. Broken down by T667 into the five children its specification carries (docs/specs/p2-n006-pilot-adoption.md), each entered specified with that document's criteria list: P2-N180 the vendoring generator here, P2-N181 methodology-tools' instructions and pin, P2-N182 both hooks and the role pages there, P2-N183 the service-owned guard there, P2-N184 the run and the adoption record here. The slice that runs end to end is P2-N180 → P2-N181 → P2-N182 → P2-N184, with P2-N183 joining late. The specification's O1 — methodology-tools in the claiming session's repository scope, with git write access — is due before P2-N181 works, and no child's start waits on it.
