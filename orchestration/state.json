@@ -45286,6 +45286,16 @@
         "node": "P2-N247"
       },
       "text": "task_close for T1017 on P2-N247 (verify) refused at 2026-12-07T06:31:19Z: task T1017 is blocked, not open"
+    },
+    {
+      "id": "IE-18",
+      "at": "2026-12-07T08:52:44Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N010"
+      },
+      "text": "Bare fire: P5-N010 execute fired 2026-12-01T23:57:58Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
     }
   ]
 }
