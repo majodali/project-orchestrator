@@ -39,7 +39,6 @@ Gated nodes:
 
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [planned]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
-- The service's own symptoms as improvement entries (P5-N113) [majodali/project-orchestrator-service] [specified]
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [specified]
 - Entries grouped by cause and the node a repeat gets (P5-N115) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
@@ -54,6 +53,7 @@ Gated nodes:
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - Verification of A name and a purpose for each plan line (P5-N124) [majodali/project-orchestrator-service] [specified] — T999
 - Verification of The notice control on every page of the view (P5-N125) [majodali/project-orchestrator-service] [specified] — T1000
+- The service's own symptoms as improvement entries (P5-N113) [majodali/project-orchestrator-service] [executing] — T1002
 
 ## In progress, children carry the work
 
@@ -1142,7 +1142,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     - check: **Verification of The notice control on every page of the view** (P5-N125, specified) [majodali/project-orchestrator-service]
       P5-N112 is verified against its outcome.
       [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
-  - **The service's own symptoms as improvement entries** (P5-N113, specified) [majodali/project-orchestrator-service]
+  - **The service's own symptoms as improvement entries** (P5-N113, executing) [majodali/project-orchestrator-service]
     The service records its own faults where it sees them, without a person noticing first.
     after P5-N111 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
     Note: Slot 3 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criterion is plan criterion 6: the service writes an entry for each of its own symptoms — a fire whose session opened no task, an unhandled error answered to a caller, a refused task_close, a task closed stale — naming the node, the step and the time it saw. What the specification adds: a bare fire is read with answeredFires (refinement 3), not by a hand match, and the entry's text distinguishes it from fire-no-session, which is a fire that started no session at all (P2-N154). T974, the break down task, met three symptoms of this kind in twenty minutes: two Internal Server Errors from node_add and task_open, and one conditional-commit refusal whose message said nothing was committed when the node had in fact been added (P5-N112). The refusal's wrong message is a symptom of its own, and this node's criterion covers the first two kinds; the third is reported in T974's close. Enters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence).

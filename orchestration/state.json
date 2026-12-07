@@ -3720,7 +3720,7 @@
       "kind": "work",
       "title": "The service's own symptoms as improvement entries",
       "outcome": "The service records its own faults where it sees them, without a person noticing first.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -34163,6 +34163,27 @@
       "ref": null,
       "pr": null,
       "summary": "Add criteria as a field on the node record: schema, scopeOf, planning close, node_add/node_update, invariant 19, the criteria_from_notes migration tool, and the panel reading the field.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1002",
+      "node": "P5-N113",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuAQVafreCgVyEXion",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T04:30:03Z",
+      "closed": null,
+      "base": "6ec774af9c3b431e34286e90bcd88591f9cebce6",
+      "ref": null,
+      "pr": null,
+      "summary": "Record the service's own symptoms (bare fires, unhandled errors, refused task_close, stale task closes) as improvement-list entries without a person noticing first.",
       "notes": null,
       "taken": "service"
     }
