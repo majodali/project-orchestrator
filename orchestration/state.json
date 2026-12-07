@@ -42651,6 +42651,10 @@
     "P3": {
       "name": "Improved project model: outcomes, evidence and dependencies",
       "purpose": "Work to give every node a stated outcome, the recorded evidence that it holds, and the dependencies between nodes, so a change shows what it puts in question and what can be removed."
+    },
+    "P5": {
+      "name": "User experience",
+      "purpose": "The continuing thread on what the project's owner sees and does: the web view's speed, layout and clarity, and assistant sessions and that view working as one surface."
     }
   }
 }
