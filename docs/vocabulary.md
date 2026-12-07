@@ -343,3 +343,13 @@ criterion 16.
 | Term | Meaning | Ratified in |
 |---|---|---|
 | <a id="def-plan-line"></a>plan line | The `P<n>` namespace a node's identifier begins with, which `node_add`'s `line` argument names and `highWater` counts. | [the plan of P5-N099](plans/p5-n099-plan-line-names.md#the-field) |
+
+## Ratified 2026-12-07, the title round
+
+Introduced by [the specification of P5-N093](specs/p5-n093-whole-tree-titles.md),
+T932 on node P5-N093, and ratified by the owner as **D586**, 2026-12-07,
+as written.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-title-round"></a>title round | One pass in which every work-node title in the plan is read in tree order against the plan's six tests, the renames that pass them proposed to the owner as one decision, and the answer applied. | [the specification of P5-N093](specs/p5-n093-whole-tree-titles.md#what-a-title-round-is), by D586 |
