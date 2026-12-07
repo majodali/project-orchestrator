@@ -41887,9 +41887,11 @@
         "the deployment_review webhook on P2-N136's route instead: within a second, but the owner must subscribe the App to the event"
       ],
       "default": "keep it: the plan page's GET reads GitHub, throttled to one read every two minutes per repository, and may append a journal line",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T944 at close.",
+      "chosen": "the deployment_review webhook on P2-N136's route instead: within a second, but the owner must subscribe the App to the event",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended the webhook, not the planner's default: the owner asked to be alerted in the view or the session, and the webhook reaches the service within a second. The owner subscribes the App to the deployment_review event on P2-N136's route.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3. Agreed - use a webhook",
       "standing": false,
       "source": null,
       "parked": true
