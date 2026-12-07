@@ -42335,9 +42335,11 @@
         "no: service nodes stay unfenced and the fence mechanism covers this repository only"
       ],
       "default": "yes: patterns src/, test/, package.json, package-lock.json, every role. It keeps a service task out of .github/, ops/ and the service's own docs, and would be set on P5-N108 and later service nodes; P5-N107 already has an open execute task, so its fence cannot be set now",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T960 at close.",
+      "chosen": "Yes, with wider patterns than drafted: src/, test/, docs/, scripts/, template.yaml, README.md, package.json, package-lock.json, every role. .github/ and ops/ stay outside, because a change there is merged by the owner",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended the wider patterns: service nodes routinely change docs/, scripts/ and template.yaml, and the drafted patterns would refuse those closes. This decision approves the root fence; the task that adds it names D609 as approvedBy.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "6. Agreed",
       "standing": false,
       "source": null,
       "parked": true
