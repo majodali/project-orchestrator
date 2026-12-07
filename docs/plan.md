@@ -48,7 +48,6 @@ Gated nodes:
 
 ## In flight
 
-- A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down] — T998
 - Criteria as a field of the node record (P5-N126) [majodali/project-orchestrator-service] [executing] — T1001
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - The service's own symptoms as improvement entries (P5-N113) [majodali/project-orchestrator-service] [executing] — T1002
@@ -61,6 +60,7 @@ Gated nodes:
 - The review rules (P6-N009) [broken-down]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
+- A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
