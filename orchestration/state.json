@@ -3585,7 +3585,10 @@
       "parent": "P5-N099",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1016: Criterion 5 not met in its first clause: the view's progress strip lists the six lines in hard-coded ascending order (src/view/progressStrip.ts, via nodesDoneByLine at src/model/check.ts:404) and never reads state.lineOrder, so the first line_order_set puts the strip and the tree in different orders. Criteria 1-4 met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -34768,7 +34771,7 @@
       "id": "T1016",
       "node": "P5-N124",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Muoh5ovGmWCbnqcz2m",
@@ -34777,13 +34780,35 @@
         "out": null
       },
       "opened": "2026-12-07T06:21:48Z",
-      "closed": null,
+      "closed": "2026-12-07T06:29:56Z",
       "base": "44dc8dfb7e218870c91f4c169e8f2dfa4d1c15ae",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N099, A name and a purpose for each plan line, against its five criteria; third round after T999 and T1010 both failed criterion 5.",
+      "summary": "Criterion 5 not met in its first clause: the view's progress strip lists the six lines in hard-coded ascending order (src/view/progressStrip.ts, via nodesDoneByLine at src/model/check.ts:404) and never reads state.lineOrder, so the first line_order_set puts the strip and the tree in different orders. Criteria 1-4 met.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5: src/view/progressStrip.ts lists the lines via nodesDoneByLine (src/model/check.ts:404), sorted ascending, never reading state.lineOrder; a set order would disagree with the tree."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/plans/p5-n099-plan-line-names.md's purpose table still carries the pre-D600 P1 and P4 wording (past tense, text before the first dash) that D600 amended; the state file has the new words."
+        },
+        {
+          "kind": "documentation",
+          "text": "That same plan document names P6 \"Requirement for adoption by Allegro\"; D628 settled the plural, and the state file carries \"Requirements for adoption by Allegro\"."
+        },
+        {
+          "kind": "documentation",
+          "text": "That plan document, Not this node's work, still says an order the owner sets \"would need a field and a way to set it, and nothing today asks for one\"; lineOrder and line_order_set now exist."
+        },
+        {
+          "kind": "documentation",
+          "text": "The plan document's criterion 8 (\"no field records an order\") is superseded by the owner's further criterion, which lives only in P5-N099's note and in no criteria list."
+        }
+      ]
     },
     {
       "id": "T1017",

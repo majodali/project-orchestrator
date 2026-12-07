@@ -38,6 +38,7 @@ Gated nodes:
 
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [planned]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
+- A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [verifying]
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [verifying]
 - Entries grouped by cause and the node a repeat gets (P5-N115) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
@@ -48,7 +49,6 @@ Gated nodes:
 
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1012
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
-- Verification of A name and a purpose for each plan line (P5-N124) [majodali/project-orchestrator-service] [specified] — T1016
 - Verification of The answer from the held state, and the cutover (P2-N247) [majodali/project-orchestrator-service] [specified] — T1017
 
 ## In progress, children carry the work
@@ -60,7 +60,6 @@ Gated nodes:
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
 - Criteria as a field of the node record (P5-N126) [majodali/project-orchestrator-service] [verifying]
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
-- A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [verifying]
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -104,6 +103,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of A name and a purpose for each plan line (P5-N124) [majodali/project-orchestrator-service] [specified] — T1016: Criterion 5 not met in its first clause: the view's progress strip lists the six lines in hard-coded ascending order (src/view/progressStrip.ts, via nodesDoneByLine at src/model/check.ts:404) and never reads state.lineOrder, so the first line_order_set puts the strip and the tree in different orders. Criteria 1-4 met.
 - Verification of The project's measures and their trend in the view (P5-N133) [majodali/project-orchestrator-service] [specified] — T1015: Criterion 11 not met: cost per node done and rework and refusals each overlap a P6-N011 figure of run_read (usage, rework) and neither cites it; cost per node done also drops the "(P6-N011)" its source cell in the plan carries. Every other criterion met; the service's checks and my own runs pass.
 - Verification of Entries grouped by cause and the node a repeat gets (P5-N131) [majodali/project-orchestrator-service] [specified] — T1011: Every criterion of P5-N115 is met: criteria 8, 9, the child-5 addition and 18, with build, 1698 tests, lint and format passing. Blocked only because #189 now conflicts with main in src/stateTools.ts, against merged #191 (P5-N113). Rework: rebase onto main, resolve that file, keep the tool count at 28.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
@@ -1123,7 +1123,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The six plan lines carry their names and purposes in the state file, and the state model, the task loop and the vocabulary describe the section, its writer and its warnings, the pin naming the renderer's commit.
     after P5-N104, P6-N045 · [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md)
     Note: Child B of P5-N099, entered by the break down step T946, 2026-12-07. Criteria: the nine of "Criteria of child B, in this repository" in docs/specs/p5-n099-plan-line-names.md, with criterion 1 now writing the owner's own six names (D590, 2026-12-07) and the purposes the plan redrafts, criterion 3 judging the purposes only, and criterion 4 amended from invariant 16 to invariant 17. Waits on P5-N104 because line_set, the renderer and the view must be deployed first, and on P6-N045 because that node puts invariant 16 on the state model's invariant list, which invariant 17 is numbered after. No acceptance check (D532). Entered specified, not identified as the specification said: its criteria are already written.
-  - check: **Verification of A name and a purpose for each plan line** (P5-N124, specified) [majodali/project-orchestrator-service]
+  - check: **Verification of A name and a purpose for each plan line** (P5-N124, specified, blocked: T1016: Criterion 5 not met in its first clause: the view's progress strip lists the six lines in hard-coded ascending order (src/view/progressStrip.ts, via nodesDoneByLine at src/model/check.ts:404) and never reads state.lineOrder, so the first line_order_set puts the strip and the tree in different orders. Criteria 1-4 met.) [majodali/project-orchestrator-service]
     P5-N099 is verified against its outcome.
     [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md)
 - **A node's verification and each step's firing shown in the view** (P5-N100, done 2026-12-07) [majodali/project-orchestrator-service]
