@@ -43442,9 +43442,11 @@
         "Move criterion 5's fixture proof to its own child of P2-N137 scoped to majodali/orchestrator-preview, and let P2-N195 finish on its other criteria"
       ],
       "default": "Owner merges majodali/project-orchestrator-service#181 by hand (D509), sets PREVIEW_HELD_STATE to mirror and dispatches preview.yml; the attached assistant then makes one write and records the mirror's commit and version on P2-N195, and verify is offered again",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T989 at close.",
+      "chosen": "Owner merges majodali/project-orchestrator-service#181 by hand (D509), sets PREVIEW_HELD_STATE to mirror and dispatches preview.yml; the attached assistant then makes one write and records the mirror's commit and version on P2-N195, and verify is offered again",
+      "decided": "2026-12-07",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 72 of 100. A repeat: the owner agreed this course on 2026-12-07 (\"6. Agreed\", recorded on P2-N195's note) and assigned the record to the attached assistant in D588. The owner merges majodali/project-orchestrator-service#181 and sets PREVIEW_HELD_STATE; the assistant dispatches the preview, makes the write and records it. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
