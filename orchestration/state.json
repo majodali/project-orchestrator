@@ -35878,6 +35878,27 @@
       "summary": "Rework T1036: fix check-node titles for P2-N199/P2-N204/P2-N244/P4-N013, name the standing P2-N252 warning, add D594's 200-char summary, and add \"title round\" to docs/vocabulary.md.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1044",
+      "node": "P5-N130",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuXAv2nzT4UYAKEB8G",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T21:52:16Z",
+      "closed": null,
+      "base": "04c5a75e33ba663fe19518c0573cf3868a64c447",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N126, Criteria as a field of the node record, against its eight criteria at the head of its pull requests, this round after T1037 found criterion 8 unmet on a failing Test check.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
