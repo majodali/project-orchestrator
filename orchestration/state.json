@@ -3408,10 +3408,7 @@
       "parent": "P5-N126",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1037: Criterion 8 not met: PR #197's Test check fails. npm test at head 25db44d gives 1 failed of 1800 — test/loopFixes.test.ts asserts 28 tools, the merged tree answers 30 (main alone answers 29, already red). Criteria 1-7 met. The rework updates that exact count to 30 and changes nothing else."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -35490,7 +35487,8 @@
       "pr": "majodali/project-orchestrator-service#197",
       "summary": "Merged main into PR #188's branch and resolved the single conflict in src/stateTools.ts (combined both branches' imports); changed nothing else. Opened PR #197, superseding #188. Build/lint/format/SAM-validate/browser-checks/ops-iam-drift all pass; one pre-existing test on main (\"lists twenty-eight tools\") fails, independent of this merge.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#201"
     },
     {
       "id": "T1032",
@@ -35803,7 +35801,7 @@
       "id": "T1041",
       "node": "P5-N126",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MssgPS1ehSDYgmjbx5",
@@ -35812,11 +35810,11 @@
         "out": null
       },
       "opened": "2026-12-07T21:25:30Z",
-      "closed": null,
+      "closed": "2026-12-07T21:31:32Z",
       "base": "ddc69f2b1ea4e66205ca7c70d9506edca7c46d2f",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix loopFixes.test.ts tool-count assertion (28 -> 30) so PR #197's Test check passes; nothing else changes.",
+      "ref": "91090b7857071843787134bcaff46d593f70d165",
+      "pr": "majodali/project-orchestrator-service#201",
+      "summary": "Rework of PR #197 (T1037's Test-check failure): branched from its head and updated test/loopFixes.test.ts's stale tool-count assertion (and test title) from 28 to 30, matching the merged tree's actual tools/list length. Nothing else changed. Opened PR #201, superseding #197.",
       "notes": null,
       "taken": "service"
     }
