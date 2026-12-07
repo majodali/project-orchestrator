@@ -1,6 +1,12 @@
 # The tool points on a node (P6-N007)
 
-Status: planned (T970, 2026-12-07). Slot C3a of
+Status: specified (T1021, 2026-12-07); planned by T970, 2026-12-07.
+The specification is in three documents, which supersede this plan's
+criteria, its asks and its cut of the children: [the node
+document](../specs/p6-n007-tool-points-on-a-node.md), [the tool points
+in the service](../specs/p6-n007-tool-points-in-the-service.md) and
+[the tool points in the
+pages](../specs/p6-n007-tool-points-in-the-pages.md). Slot C3a of
 [P6-N001](p6-n001-adoption-by-allegro.md), added by its break down step,
 T559, and in no table of its specification. Reader: the session that
 specifies this node, the sessions that execute its children, and the
@@ -254,25 +260,16 @@ this node.
     D152's `Actions: Read and write`; the [vocabulary](../vocabulary.md)
     carries a row for each ratified term.
 
-## Asks
+## Asks, answered
 
-1. **What a failure at the verification point does.** The settlement
-   names the consequence at the other two points and not at this one. A,
-   it refuses no close and the reviewer judges it against the criteria
-   (RU-019), as the service judges no acceptance check; B, it refuses a
-   `closed` verify close, as a failure before the execute close refuses
-   that one; C, it refuses the close only when the criteria name the
-   tool. Default: A.
-2. **The term.** Ratify **tool run** with this document's wording and a
-   [vocabulary](../vocabulary.md) row added by child B; ratify with the
-   owner's wording; or strike it, the document then saying "one start of
-   a tool and its verdict". Default: ratify with this wording.
-3. **The journal line on a refused close.** A, write the `tool-run` line
-   even when the close that started the tool is refused, so the next
-   attempt starts nothing twice, nothing reaching the state file; B,
-   write nothing on a refused call and accept that two attempts seconds
-   apart may start a tool twice; C, dispatch only from a call that
-   commits, which means the claim. Default: A.
+All three were answered on 2026-12-07, each taking the ask's default:
+**D610**, a failure at the verification point refuses no close, the
+reviewer judging it against the node's criteria (RU-019); **D611**,
+**tool run** is ratified with this document's wording and a
+[vocabulary](../vocabulary.md) row added by child B; **D612**, the
+`tool-run` line is written even when the close that started the tool
+is then refused. The specification carries all three and opens two
+asks of its own.
 
 ## Terms introduced
 
