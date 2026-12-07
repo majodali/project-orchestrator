@@ -35409,6 +35409,27 @@
       "summary": "Added docs/ops-containment-check-first-run.md, recording criterion 12's four denied attempts from run 47894994053, as docs/ops-apply-first-run.md does for criterion 11. PR #196: Build, Lint, Format, Browser checks, SAM validate, ops/iam drift all green. Test fails — a pre-existing, unrelated stale assertion, already failing on main's own latest push.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1031",
+      "node": "P5-N126",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrQeAte4CNCVedqfGH",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T20:35:56Z",
+      "closed": null,
+      "base": "d04541ec2e9fd0dc7b8dc843ce1bbfe43d8e632e",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: merge main into t1001-p5-n126-criteria-field to resolve a merge conflict in src/stateTools.ts blocking PR #188; no other change.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
