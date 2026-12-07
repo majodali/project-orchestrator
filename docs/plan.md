@@ -22,6 +22,8 @@ Open decisions:
 - D624 on A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service]: Where does a per-criterion test result come from: the service reading a per-test report from the node's tool run (P6-N007's atVerify point), the session reporting it at its close, or no result at all? Default: A. The service reads a per-test report from the node's tool run at P6-N007's atVerify point, keyed by the test a criterion names
 - D625 on A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service]: Ratify or strike the two terms this plan introduces: criterion verdict (a reviewer's met, not met or not assessed on one criterion) and criterion status (what the table's status column shows for a row). Default: Ratify both
 - D632 on Entries grouped by cause and the node a repeat gets (P5-N115) [majodali/project-orchestrator-service]: Criterion 9 needs a parent for the node a repeat cause gets, but neither the plan nor the specification names one (reviewParent, refinement 6, is scoped to child 6's review node alone). I added a new, separate orchestrator.json setting, improve.causeParent, used only by improvement_group, rather than overloading reviewParent or hardcoding P5-N101 (the service is generic across hosted projects, so a fixed node id would be wrong for others). Keep improve.causeParent as its own setting, or fold it into reviewParent once child 6 lands? Default: Keep improve.causeParent as its own setting, separate from child 6's reviewParent.
+- D633 on Verification of Criteria as a field of the node record (P5-N130) [majodali/project-orchestrator-service]: P5-N126's criterion 5 and its outcome require criteria_from_notes to have run over the live state (77 nodes, 468 items), but the tool exists only on PR #188's branch, only the deployed service may write orchestration/state.json, the deploy follows the merge this verification gates, and the specification gives that run to no step (child D is the document backfill, D623). How is it discharged? Default: A. Accept on the recorded and reproduced numbers, merge and deploy, and give the migration's run to a new child of P5-N092 beside D
+- D634 on Verification of Criteria as a field of the node record (P5-N130) [majodali/project-orchestrator-service]: Criterion 8 asks PR #188 to record the numbers "with the script that counted them". The PR records 77 nodes, 468 items and 234 answering none and names the method (criteriaOf at its new path, over the live state file, read-only), but quotes no script and its tree carries none; this session could not read the pull request's comments, the GitHub API being refused for that repository. Is the clause met? Default: A. Met, with this review record standing as the reproduction
 
 Gated nodes:
 
@@ -42,7 +44,6 @@ Gated nodes:
 ## In flight
 
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1012
-- Verification of Criteria as a field of the node record (P5-N130) [majodali/project-orchestrator-service] [specified] — T1008
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - Verification of A name and a purpose for each plan line (P5-N124) [majodali/project-orchestrator-service] [specified] — T1010
 - Verification of The service's own symptoms as improvement entries (P5-N132) [majodali/project-orchestrator-service] [specified] — T1009
@@ -1074,9 +1075,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A node carries its criteria as data, the 77 lists now in notes are in the field, and the panel reads the field instead of parsing a note.
     [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
     Note: Child A of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the eight items under Criteria of child A in that document. The field is its The field, the migration tool its The note migration, and the parsing rule's move to src/model/criteriaFromNote.ts; none is reopened. Uniqueness is invariant 19, not a schema refinement, so a violation names the node. No fence: this project's registry holds no root fence reaching majodali/project-orchestrator-service, and a root fence is the owner's (D429). No acceptance check (D532). The backfill of the live nodes from their documents (D623) is child D, not this one.
-    - check: **Verification of Criteria as a field of the node record** (P5-N130, specified) [majodali/project-orchestrator-service]
-      P5-N126 is verified against its outcome.
-      [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
   - **The reviewer's verdict on each criterion** (P5-N127, specified) [majodali/project-orchestrator-service]
     A verify close records met, not met or not assessed on each criterion, and the table shows the last verification's verdict on each row.
     after P5-N126 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
