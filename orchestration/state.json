@@ -8098,7 +8098,7 @@
     {
       "id": "P2-N069",
       "kind": "work",
-      "title": "The view's four unrouted paths on the production gateway",
+      "title": "The UI's four unrouted paths on the production gateway",
       "outcome": "Every path the view registers answers from the service at the production endpoint, and a test fails when the view registers a path the gateway does not route.",
       "stage": "done",
       "parent": "P2-N001",
