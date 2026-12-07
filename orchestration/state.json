@@ -44516,9 +44516,11 @@
         "strike it, the plan then saying \"one start of a tool and its verdict\""
       ],
       "default": "ratify with the plan's wording and a vocabulary row added by child B",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T970 at close.",
+      "chosen": "ratify with the plan's wording and a vocabulary row added by child B",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The term tool run is ratified with the plan's wording.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Let's go with \"blind review claim\". With that change, I can now confirm all eleven decisions as recommended.",
       "standing": false,
       "source": null
     },
