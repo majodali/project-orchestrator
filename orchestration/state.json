@@ -35127,6 +35127,27 @@
       "summary": "Break down the tool points on a node into children, following the specification's re-cut table: the service children in the service repository and the field, page and vocabulary children here.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1028",
+      "node": "P2-N247",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtQ4zgsay8okx42oSw",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T18:56:48Z",
+      "closed": null,
+      "base": "dc35c32d9323f263c3e50baafc5ac3f1de6c499b",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N195 \"The answer from the held state, and the cutover\" against its outcome and criteria, including criterion 5's mirror record (D627 carried) and criterion 6's review-round file under HELD_STATE=on (T1017's failure).",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
