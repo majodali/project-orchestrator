@@ -31700,6 +31700,27 @@
       "summary": "Verify P2-N218 against its outcome and criteria, re-offered after D585 accepted run 47712495855 as criterion 11's record.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T949",
+      "node": "P2-N195",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2MtahTYXgJrGPvMZvaw",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T01:02:04Z",
+      "closed": null,
+      "base": "5a8d9a4b968d525c695af1516d9b612b9119ddc3",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework T933: recreate the two HELD_STATE=on fixes (version marker on write, project_reset held-state record) on a new branch off #171's commits, open a new PR; fixture proof (D588) is the attached assistant's job, not this task's.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
