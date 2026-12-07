@@ -41149,9 +41149,9 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-06, evening. Waiting on you: (1) D579 (P2-N249) and whether previews are built on demand; (2) D581: a node for fires that start no session, which now hold P2-N233 and P2-N247; (3) D582: criteria as a field of the node; (4) D583: a name and purpose for each plan line; (5) the continual improvement proposal in the assistant session. No approval request from GitHub exists yet: no Ops apply run has started since O11. Added today: P5-N087 to P5-N093 and P5-N096 on the view. D423 closures: 63 of 100, none new.",
-    "at": "2026-12-06T21:13:16Z",
+    "text": "2026-12-07. Waiting on you: (1) the preview deploy role carries an inline policy named preview-deploy; Ops apply wants it named project-orchestrator-service-preview-deploy-permissions. The recreated production role is good: a Deploy rerun passed. (2) D594: the 22 renames of the first title round, in majodali/project-orchestrator#238. (3) D592 and D591: how a run waiting for your approval shows (P5-N096). (4) D595: P2-N252's live demonstration. (5) The mirror check for P2-N195 cannot be made yet: no workflow sets HELD_STATE on the preview. D423 closures: 66 of 100.",
+    "at": "2026-12-07T01:01:56Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "35241395ab8bce2bc0ae2144d890d69fba74c2b8"
+    "sha": "7a70d6f117f89d0e968c44ef270d7b42fba90138"
   }
 }
