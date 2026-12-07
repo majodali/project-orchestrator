@@ -41929,9 +41929,11 @@
         "Strike it and keep the behaviour unnamed"
       ],
       "default": "Ratify it as defined",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T953 at close.",
+      "chosen": "Ratify it as defined",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The term superseded pull request is ratified as defined.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "5. Ratified",
       "standing": false,
       "source": null
     },
