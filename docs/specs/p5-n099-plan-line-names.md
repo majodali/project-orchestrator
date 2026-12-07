@@ -4,7 +4,9 @@ Reader: the session that breaks this node down, the sessions that
 execute its two children, and the reviewer of their check nodes and of
 this node's own. Node P5-N099, child of P5-N001, the view and the
 owner's experience, which carries no plan document of its own.
-Written by the specify step T942, 2026-12-06,
+Written by the specify step T942, 2026-12-06, and amended by the
+break down step T946, 2026-12-07 — refinement 2's invariant number,
+the children as entered, and the criteria D590 touched —
 from [the plan](../plans/p5-n099-plan-line-names.md) (T935), the node's
 note, D583, and a read of the two repositories named under *What was
 read* below.
@@ -43,7 +45,8 @@ through a shallow clone:
 - `src/model/check.ts` findings carry an invariant number — `find(
   "warning", 4, …)` at 777, `find("warning", 5, …)` at 805 — and
   `src/view/treePage.ts:160` prints it as `invariant ${f.invariant}`.
-  [The state model](../process/state-model.md) lists fifteen.
+  [The state model](../process/state-model.md) lists fifteen;
+  the code already raises 16 (refinement 2).
 - `highlights_set` (`src/stateTools.ts:3602`) is declared to need "no
   open task and no ownerInstruction". It is **not** the precedent for
   `line_set`; `fence_add` is.
@@ -64,13 +67,23 @@ In this repository at `b379aef`:
    identifier. The tool is
    `line_set(line, name, purpose, reason, session, task |
    ownerInstruction, idempotencyKey)`. Plan criterion 2 is amended.
-2. **The two warnings are invariant 16.** A finding carries an
+2. **The two warnings are invariant 17, not 16.** A finding carries an
    invariant number, and the fences took their own (12 to 15) rather
-   than joining invariant 1. So: invariant 16, *every key of `lines`
-   names a plan line that holds a node, and every plan line that holds
-   a node has an entry — both warnings, neither a violation*. It is
-   added to [the state model](../process/state-model.md)'s invariant
-   list, which is child B's work. Plan criteria 4 and 14 are amended.
+   than joining invariant 1. But 16 is already taken: in the service's
+   `src/model/check.ts`, read at `7fdb16a`, the deployed commit,
+   `find("violation", 16, …)` reports an acceptance-check path not
+   provably disjoint from its node's fence (P6-N006's plan, The
+   disjointness rule), and P6-N045's criterion 3 puts that row on
+   [the state model](../process/state-model.md)'s invariant list. This
+   document first counted that list, which stands at fifteen because
+   P6-N045 has not landed, and took 16; the code says otherwise, and
+   the code is what the view prints as `invariant ${f.invariant}`.
+   So: invariant 17, *every key of `lines` names a plan line that
+   holds a node, and every plan line that holds a node has an entry —
+   both warnings, neither a violation*. It is added to the state
+   model's invariant list, which is child B's work, and child B waits
+   on P6-N045 so the list it writes 17 into already carries 16. Plan
+   criteria 4 and 14 are amended. Corrected by T946.
 3. **The view's element is an `<li>` carrying `data-line` and no
    `data-node`.** A child of `ul.tree` is an `<li>`, and an element
    with no `data-node` is invisible to every client behaviour listed
@@ -143,21 +156,31 @@ costs).
 
 ## The children
 
-Two children of P5-N099, entered `identified` by the break down step,
-each with its own criteria below as its Backlog entry.
+Two children of P5-N099, entered **`specified`** by the break down
+step T946 and offering `execute`, each with its own criteria below as
+its Backlog entry. This document's earlier reading, `identified`, is
+superseded: the criteria are already written here at the depth a plan
+and a specify step would produce, and the planner's page enters a
+child `specified` when they are.
 
-| | Title | Repository | After | Fence |
-|---|---|---|---|---|
-| A | The plan line's name in the service | `majodali/project-orchestrator-service` | — | none |
-| B | The plan line's name in the process pages | `majodali/project-orchestrator` | A | `p6-n006-pages-and-copies` |
+| | Node | Title | Repository | After | Fence |
+|---|---|---|---|---|---|
+| A | P5-N104 | The plan line's name and purpose in the service | `majodali/project-orchestrator-service` | — | none |
+| B | P5-N105 | The plan line's name and purpose in the process pages | `majodali/project-orchestrator` | P5-N104, P6-N045 | `p6-n006-pages-and-copies` |
 
-Child A is entered with `repository` left to its parent's, which is
-already the service repository. Child B names
-`majodali/project-orchestrator` as `repository` in its own `node_add`
-call, so the service never offers or fires it under its parent's.
+Child A took its parent's repository, which is already the service
+repository. Child B named `majodali/project-orchestrator` in its own
+`node_add` call, so the service never offers or fires it under its
+parent's.
 
 Child B waits on A for a real reason: `line_set`, the renderer and the
-view must be deployed before its own criteria can be met.
+view must be deployed before its own criteria can be met. T946 added
+the second wait, on **P6-N045**, for the invariant number in
+refinement 2.
+
+**Neither child carries an acceptance check.** D532 settled that this
+project's nodes carry none yet, and one for child A would have to name
+service test files that do not exist until its own work writes them.
 
 ## Criteria of child A, in the service repository
 
@@ -172,7 +195,8 @@ The plan's criteria 1 to 11, with 2, 4, 9 and 10 as amended above, and
    carries `ownerInstruction`, and refused, naming the identifier, when
    no node's identifier is in that line.
 4. Plan criterion 4, amended: both warnings are raised under
-   **invariant 16** and neither is a violation.
+   **invariant 17** (refinement 2, corrected by T946) and neither is a
+   violation.
 5. Plan criterion 5 — the `###` line heading with its identifier, the
    purpose under it, the root heading at `####`, everything else in a
    root's block unchanged.
@@ -201,19 +225,20 @@ The plan's criteria 1 to 11, with 2, 4, 9 and 10 as amended above, and
 ## Criteria of child B, in this repository
 
 1. Plan criterion 12 — the six entries, P1 to P6, written with
-   `line_set` under this child's own task: the words the plan drafts,
-   or the owner's answer to the parked decision if it is answered by
-   then.
+   `line_set` under this child's own task: the owner's own six names
+   (D590, 2026-12-07) and the purposes the plan redrafts, or the
+   owner's answer to the purposes decision if it is answered by then.
 2. `service_identity` is called first and its answer recorded, showing
    the deployed commit carries child A's merge as an ancestor.
-3. Plan criterion 13 — no line's name repeats its line's root title
-   word for word, and each purpose is one sentence of at most 40
-   words.
+3. Plan criterion 13, amended: each purpose is one sentence of at
+   most 40 words, self-contained and free of insider shorthand; a name
+   is not judged, the six being the owner's own.
 4. Plan criterion 14, amended: `docs/process/state-model.md` gains a
    `lines` section beside Fences — the key, the two fields and their
    bounds, `line_set`'s two refusals, the two warnings, and that
    nothing removes a key — with the section in its `jsonc` example,
-   **and invariant 16 in The invariants**.
+   **and invariant 17 in The invariants**, written below P6-N045's
+   invariant 16.
 5. Plan criterion 15 — `docs/process/task-loop.md` names `line_set`
    beside `fence_add`, and in the list of writes that need an open
    task.
@@ -236,9 +261,9 @@ The plan's criteria 1 to 11, with 2, 4, 9 and 10 as amended above, and
    purpose, above that line's roots.
 3. The view's node tree shows the same six, each in one element
    carrying its line identifier.
-4. The six names and purposes in the state file are the words the
-   owner approved, or the drafted words where the parked decision
-   adopted its default.
+4. The six names in the state file are the owner's own (D590), and
+   the purposes are the words the owner approved, or the redrafted
+   words where the parked decision adopted its default.
 
 ## What stays the owner's
 
