@@ -677,7 +677,10 @@
       "parent": "P6-N045",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T956: Criterion 14 not met: neither execute close summary nor PR #230's description records that under D532 this project's state file gains no acceptance check, nor that P6-N006's criterion 9 is met by A1's tests. Criteria 1-13 and 15 met; CI green; PR description also stale on criterion 13."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -31971,7 +31974,7 @@
       "id": "T956",
       "node": "P6-N048",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsTbYvn7f1VpBwutG7",
@@ -31980,13 +31983,27 @@
         "out": null
       },
       "opened": "2026-12-07T01:12:57Z",
-      "closed": null,
+      "closed": "2026-12-07T01:19:41Z",
       "base": "fed3199ba220815022d93efb287ca0fa6fbcc210",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N045 \"The acceptance check in the process pages\" against its criteria and outcome: read its pull requests at head, check each criterion, check the work stayed in the node, and close with the verdict.",
+      "summary": "Criterion 14 not met: neither execute close summary nor PR #230's description records that under D532 this project's state file gains no acceptance check, nor that P6-N006's criterion 9 is met by A1's tests. Criteria 1-13 and 15 met; CI green; PR description also stale on criterion 13.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 14: no record, in either execute close summary or PR #230's description, that under D532 this project's state file gains no acceptance check and P6-N006's criterion 9 is met by A1's tests."
+        },
+        {
+          "kind": "documentation",
+          "text": "PR #230's description still says plugin/agents is out of sync and that the task closes needs-judgment; head 80a3923d syncs them and sync_agents --check is green. The rework should correct it."
+        },
+        {
+          "kind": "process",
+          "text": "task_open for T956 answered HTTP 500 after committing the claim; plan_read showed T956 open, so it was not retried. The shape an idempotencyKey covers."
+        }
+      ]
     }
   ],
   "decisions": [
