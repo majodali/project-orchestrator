@@ -3539,7 +3539,7 @@
       "kind": "work",
       "title": "The notice control on every page of the view",
       "outcome": "The owner records friction wherever they meet it: on a decision, on a task, on every page of the view, not only on a node.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -33639,6 +33639,27 @@
       "ref": null,
       "pr": null,
       "summary": "Implement writing the full review round to a file at verify close, linked from the node's view page, per spec slot A3 criteria.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T991",
+      "node": "P5-N112",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqRjsxVXyne4UWybGY",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T03:25:05Z",
+      "closed": null,
+      "base": "261c4ee30809842cf7d130b95fdeca820d129de3",
+      "ref": null,
+      "pr": null,
+      "summary": "Add the notice control to every page of the view, writing through improvement_add on every page, not only on a node.",
       "notes": null,
       "taken": "service"
     }

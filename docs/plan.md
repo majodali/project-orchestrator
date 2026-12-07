@@ -36,7 +36,6 @@ Gated nodes:
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [planned]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - The plan line's name and purpose in the process pages (P5-N105) [verifying]
-- The notice control on every page of the view (P5-N112) [majodali/project-orchestrator-service] [specified]
 - The service's own symptoms as improvement entries (P5-N113) [majodali/project-orchestrator-service] [specified]
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [specified]
 - Entries grouped by cause and the node a repeat gets (P5-N115) [majodali/project-orchestrator-service] [specified]
@@ -50,6 +49,7 @@ Gated nodes:
 - The withholding verify claim (P6-N050) [majodali/project-orchestrator-service] [executing] — T987
 - The review round as a file (P6-N052) [majodali/project-orchestrator-service] [executing] — T990
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
+- The notice control on every page of the view (P5-N112) [majodali/project-orchestrator-service] [executing] — T991
 
 ## In progress, children carry the work
 
@@ -1112,7 +1112,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Friction reaches one list three ways — the owner's notice on a node, a session's fault at close, the service's own write — and one view page shows what is open.
     [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
     Note: Slot 1 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered): the thin slice, which runs end to end. Its criteria are plan criteria 1, 2, 3 (the control on a node only; child 2 carries the rest), 4, 5 and 7's 200-entry warning, with what that specification's "What each child adds to its plan criteria" adds for child 1: improvement_add is declared as highlights_set is (no open task, no ownerInstruction, changes nothing else); faults is shaped as findings is, at most five entries of a kind and 200 characters; the notice route sets no state-written kind (refinement 4); the 200-entry warning takes refinement 5's number, the lowest above every number the service raises when the slice lands. D607, answered 2026-12-07, binds it: the list is where a session's fault at close is recorded, replacing docs/open-risks.md for that; the owner's refinement is that a mitigation of a known risk is an improvement entry, while an unmitigated open risk is not and stays in the register. D529's rule for when a fault gets a node is unchanged. Enters with no fence: the registry holds no root fence over the service repository, D609 on P5-N096 asks the owner for one, and this node gains a fence and an acceptance check by node_update before its execute task opens (the specification, The fence, and why nothing carries an acceptance check).
-  - **The notice control on every page of the view** (P5-N112, specified) [majodali/project-orchestrator-service]
+  - **The notice control on every page of the view** (P5-N112, executing) [majodali/project-orchestrator-service]
     The owner records friction wherever they meet it: on a decision, on a task, on every page of the view, not only on a node.
     after P5-N111 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
     Note: Slot 2 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criterion is the rest of plan criterion 3: the control that child 1 put on a node now stands on the decision panel, on a task and on every page of the view, one action with the place attached from the page and never typed, the answer shown on the page (P5-N087). What the specification adds: every control writes through improvement_add with no second code path, and none sets a state-written kind (refinement 4, a notice is not a hand action). Enters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence).
