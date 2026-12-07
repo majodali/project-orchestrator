@@ -40857,9 +40857,11 @@
         "give your own six names and purposes"
       ],
       "default": "approve all six as drafted: they are written with line_set under the execute task, and amending one later is a single call",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T935 at close.",
+      "chosen": "The owner's own six names: P1 Orchestrator v1; P2 The Orchestrator Service; P3 Improved project model: outcomes, evidence and dependencies; P4 Orchestrator v2: a formal data model; P5 User experience; P6 Requirement for adoption by Allegro",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The names are the owner's, verbatim. The purposes drafted in docs/plans/p5-n099-plan-line-names.md stand unless the owner amends them; the owner asked for more detail and a tone that does not need familiarity with the context.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "5. I think they all need more detail and a slightly different tone. They sound like headings an AI agent would write in a response, i.e. conversational and requiring familiarity with the context. My recommendations (let me know if any seem inaccurate or have other issues): 1. Orchestrator v1 2. The Orchestrator Service 3. Improved project model: outcomes, evidence and dependencies 4. Orchestrator v2: a formal data model 5. User experience 6. Requirement for adoption by Allegro",
       "standing": false,
       "source": null,
       "parked": true
