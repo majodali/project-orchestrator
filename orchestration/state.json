@@ -9965,16 +9965,17 @@
       "kind": "work",
       "title": "A rework in its own pull request",
       "outcome": "A fired session's rework opens a pull request of its own, branched from the pull request under review and carrying its commits, and the service closes the superseded one and merges only the newest.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator",
+      "fence": "p2-n254-pages",
       "after": [],
       "hold": null,
       "start": "auto",
       "nextStep": "break down",
       "docs": {
         "plan": "docs/plans/p2-n254-rework-pull-request.md",
-        "spec": null
+        "spec": "docs/specs/p2-n254-rework-pull-request.md"
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-07 (D589; D529, the fault stopped a task). In T933 a fired implementer's push to t899-p2-n195-held-state-on, the branch of majodali/project-orchestrator-service#171, was refused twice by the session's permission check (\"Destructive or Unwanted Actions\", then \"Undermining Oversight\"): the session may push only to branches it made. .claude/agents/implementer.md says a rework stays on its pull request. P6-N008's reworks each opened a new pull request (#219, #223, #226) for the same reason, leaving earlier ones open.\n\nThe plan step settles which way it goes: a way for the fired session to push to the task's branch (the scheduled task's settings are the owner's), or a rule that a rework opens a new pull request carrying the old one's commits, with the service closing the superseded one and the merge and the checks following the new one. It changes the implementer's and reviewer's pages either way."
@@ -32989,7 +32990,7 @@
       "id": "T977",
       "node": "P2-N254",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuiBwc92qa8aEnxTEc",
@@ -32998,13 +32999,19 @@
         "out": null
       },
       "opened": "2026-12-07T02:27:11Z",
-      "closed": null,
+      "closed": "2026-12-07T02:37:46Z",
       "base": "2918bb9a15eb5ce682913a6fce6a6ea845d9b597",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify P2-N254: settle the criteria for a rework opening its own pull request, branched from the one under review, with the service closing the superseded one and merging only the newest; deliver the fence and the next step.",
+      "ref": "afd576779e915cba59499b2a18767b2d99aa77ee",
+      "pr": "majodali/project-orchestrator#249",
+      "summary": "Specified: a task's new supersededBy records the replaced pull request; the merge set is pullRequestsOf less every superseded one, read by the verification merge, merge_rule_check, the owner's accept and node_update; the rework answer carries the head to branch from. Seventeen criteria, two children — the service first, then the pages.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Specification of a rework in its own pull request",
+          "path": "docs/specs/p2-n254-rework-pull-request.md"
+        }
+      ]
     },
     {
       "id": "T978",
@@ -42786,6 +42793,23 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T971 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D617",
+      "node": "P2-N254",
+      "question": "An execute step offered again after a needs-judgment close meets the same push refusal this node fixes: the page tells the session to continue on the same pull request, and a fired session may push only to a branch it made. The plan's criteria cover the rework alone. Does the same rule - a pull request of its own, branched from the head the answer names - cover the re-offered step too?",
+      "options": [
+        "The same rule, under this node",
+        "The same rule, as a new sibling node",
+        "Leave the re-offered step as it is"
+      ],
+      "default": "The same rule, under this node",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T977 at close.",
       "standing": false,
       "source": null,
       "parked": true

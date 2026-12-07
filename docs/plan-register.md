@@ -307,4 +307,4 @@ Dependencies are in the state file, not in sibling order.
     - P2-N237 [identified] The rest of the hand-set configuration in source control — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
   - P2-N251 [identified] Preview stacks made on demand, one for each verification
   - P2-N252 [executing] A fire that starts no session found, shown and answered
-  - P2-N254 [planned] A rework in its own pull request — plan: plans/p2-n254-rework-pull-request.md
+  - P2-N254 [specified] A rework in its own pull request — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
