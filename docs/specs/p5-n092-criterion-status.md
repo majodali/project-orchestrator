@@ -153,22 +153,23 @@ identifiers do not fit in a close's sixty words.
 
 ## The four children
 
-Entered by this node's break down step. A, B and C take this node's
-repository; D names the coordinating repository (`repository: null`)
-in its own `node_add` call. Child C is entered `identified`: where a
-per-test result comes from is **D624**, open and parked on this node,
-its default the service reading a per-test report from the node's tool
-run at P6-N007's `atVerify` point; nothing here pre-empts it. **The
-checks** every child's pull request passes: `npm test`, the
-typecheck, `npm run lint`, `npm run format`, and
-`npm run view:browser-checks` for A, B and C; `npm run check` for D.
+Entered by this node's break down step, T998, 2026-12-07; the `Node`
+column carries the identifier each took. A, B and C take this node's
+repository; D names the coordinating repository in its own `node_add`
+call. Child C is entered `identified`: where a per-test result comes
+from is **D624**, open and parked on this node, its default the
+service reading a per-test report from the node's tool run at
+P6-N007's `atVerify` point; nothing here pre-empts it. **The checks**
+every child's pull request passes: `npm test`, the typecheck, `npm run
+lint`, `npm run format`, and `npm run view:browser-checks` for A, B
+and C; `npm run check` for D.
 
-| Child | Title | Outcome | Stage | `after` |
-|---|---|---|---|---|
-| A | Criteria as a field of the node record | A node carries its criteria as data, the 77 lists now in notes are in the field, and the panel reads the field instead of parsing a note. | `specified` | — |
-| B | The reviewer's verdict on each criterion | A verify close records met, not met or not assessed on each criterion, and the table shows the last verification's verdict on each row. | `specified` | A |
-| C | A test's result on each criterion | A criterion may name the automated test that implements it, and the table shows that test's last result and when it ran. | `identified` | A, P6-N007 |
-| D | The live nodes' criteria read from their documents | Every live node past `identified` whose criteria sit in a document carries them in the field, or is named as skipped with the reason. | `specified` | A |
+| Child | Node | Title | Outcome | Stage | `after` |
+|---|---|---|---|---|---|
+| A | P5-N126 | Criteria as a field of the node record | A node carries its criteria as data, the 77 lists now in notes are in the field, and the panel reads the field instead of parsing a note. | `specified` | — |
+| B | P5-N127 | The reviewer's verdict on each criterion | A verify close records met, not met or not assessed on each criterion, and the table shows the last verification's verdict on each row. | `specified` | A |
+| C | P5-N128 | A test's result on each criterion | A criterion may name the automated test that implements it, and the table shows that test's last result and when it ran. | `identified` | A, P6-N007 |
+| D | P5-N129 | The live nodes' criteria read from their documents | Every live node past `identified` whose criteria sit in a document carries them in the field, or is named as skipped with the reason. | `specified` | A |
 
 ### Child A's criteria
 
@@ -256,7 +257,7 @@ a subset of its parent's paths, a root fence is the owner's to
 approve, and `fenceRequired` is false here; D532 settles the
 acceptance check. Child D is the exception: its work is one record
 under `docs/` of the coordinating repository, which
-`orchestrator-repo` includes, so the break down step may set
+`orchestrator-repo` includes, so the break down step set
 `fence: "orchestrator-repo"` on it — already in the registry, so not
 the owner's.
 

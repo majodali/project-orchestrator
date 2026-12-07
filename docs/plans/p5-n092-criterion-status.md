@@ -1,9 +1,10 @@
 # A status shown on each criterion (P5-N092)
 
-Status: planned (T985, 2026-12-07). Child of P5-N001, the view and the
-owner's experience; the second chunk after [the criteria
-table](p5-n091-criteria-table.md), which is done. Reader: the session
-that specifies this node, the sessions that execute its children, and
+Status: broken down (T998, 2026-12-07); specified by T992, planned by
+T985, both 2026-12-07. Child of P5-N001, the view and the owner's
+experience; the second chunk after [the criteria
+table](p5-n091-criteria-table.md), which is done. Reader: the sessions
+that execute its four children, the session that plans child C, and
 the reviewers of their check nodes. Sources: the node's note; **D582**,
 answered 2026-12-06; P5-N091's [plan](p5-n091-criteria-table.md) and
 [specification](../specs/p5-n091-criteria-table.md); [the acceptance
@@ -123,42 +124,57 @@ No status lives in the field: a verdict belongs to a verification and a
 test result to a run, each recorded where it was produced, so the field
 stays the planner's and needs no write from anyone else.
 
-## The cut: three children
+## The cut: four children
 
-The owner asked for separate chunks. Three, the first a thin slice that
-runs end to end, the children named here and entered by this node's
-break down step:
+The owner asked for separate chunks. This plan cut three; [the
+specification](../specs/p5-n092-criterion-status.md) cut **four**,
+adding child D for the backfill **D623** answered. The break down
+step, T998, entered all four, each carrying the criteria that
+document's own per-child list gives it.
 
-**Child A — criteria as a field of the node record.** The schema, the
-planning close, `node_add` and `node_update`, `scopeOf`, the migration
-of the 77 note lists, and the view reading the field. The view's own
-parsing ends: `src/view/criteria.ts`'s rule moves into the migration's
-one-off script, `data-criteria-source` gains the value `field`, and a
-node with no field shows what it shows today. No status column yet. The
-whole of D582's answer, and nothing else.
+**Child A — criteria as a field of the node record** (P5-N126,
+`specified`, `after` none). The schema, the planning close, `node_add`
+and `node_update`, `scopeOf`, the migration of the 77 note lists, and
+the view reading the field. The view's own parsing ends:
+`src/view/criteria.ts`'s rule moves out of the view,
+`data-criteria-source` gains the value `field`, and a node with no
+field shows what it shows today. No status column yet. The whole of
+D582's answer, and nothing else.
 
-**Child B — the reviewer's verdict on each criterion.** A verify close
-records, per criterion, met, not met or not assessed, with at most one
-line of text, on the task beside `findings` and `acceptance`. A close
-at `closed` carries met for every criterion, since `closed` already
-means every criterion is met; a close at `blocked` carries at least one
-not met, in place of the prose in the summary the task loop asks for
-today. The table gains a status column showing the last verification's
-verdict on each row, linked to the verify task. The whole-node
-judgement stays as it is. The smaller part, as the node's note said.
+**Child B — the reviewer's verdict on each criterion** (P5-N127,
+`specified`, `after` A). A verify close records, per criterion, met,
+not met or not assessed, with at most one line of text, on the task
+beside `findings` and `acceptance`. A `closed` close carries met for
+every criterion, since `closed` already means every criterion is met;
+a `blocked` close carries at least one not met, in place of the prose
+in the summary the task loop asks for today. The table gains a status
+column showing the last verification's verdict on each row, linked to
+the verify task. The whole-node judgement stays as it is. The smaller
+part, as the node's note said.
 
-**Child C — a test's result on each criterion.** An entry may name the
-automated test that implements it; the table shows that test's last
-result and when it ran. This needs three things the project does not
-have: the name of a test inside a criterion, a machine-readable report
-of per-test results, and a point at which the service reads it. The
-last two are P6-N007's tool points, planned and unbuilt, which read
-pass or fail for the whole node from a workflow run. Child C is
-therefore ordered `after` P6-N007, and its source is this plan's second
-ask. The larger part, as the node's note said.
+**Child C — a test's result on each criterion** (P5-N128,
+`identified`, `after` A and P6-N007). An entry may name the automated
+test that implements it; the table shows that test's last result and
+when it ran. This needs three things the project does not have: a
+test's name inside a criterion, a machine-readable report of per-test
+results, and a point at which the service reads it. The last two are
+P6-N007's tool points, planned and unbuilt. It is entered `identified`
+because its source is **D624**, parked and open on this node: its own
+plan step writes its criteria once that is answered. The larger part,
+as the node's note said.
+
+**Child D — the live nodes' criteria read from their documents**
+(P5-N129, `specified`, `after` A). D623's backfill: every live work
+node past `identified` whose criteria sit in a document gains the
+field, or is named as skipped with the reason, in one record under
+`docs/`. A judgement and not a script, 270 of 328 document references
+being to a document that serves more than one node. Its `repository`
+is this coordinating repository and its fence `orchestrator-repo`,
+which the registry already holds.
 
 Children A and B deliver the owner's second sentence, nodes with a
-review cycle. Child C delivers the first.
+review cycle; child C the first; child D is what makes either show on
+work in flight.
 
 ## What this node does not build
 
@@ -186,67 +202,23 @@ revisit both at its own specify step.
 
 ## Criteria
 
-1. `criteria` is a field of the node record as *The field* states it:
-   absent, or 0 to 20 entries of an `id` unique within the node and a
-   `text`; `.optional()` with no default, so no existing record
-   migrates and a state file without the key validates.
-2. A `plan` or `specify` close delivers `criteria`, and `node_add` and
-   `node_update` write it; a write naming no open task is refused, as
-   every other node write is.
-3. `criteria` is part of `scopeOf`, so a change to it during another
-   session's open task closes that task as a changed scope.
-4. The 77 note lists in the live state — 468 items — are in the field,
-   each entry's id and text as `src/view/criteria.ts`'s rule read them,
-   and no node's note is edited by the migration.
-5. Nothing in the view parses a criterion: the rule lives in the
-   migration's script, and the panel reads the field.
-6. `data-criteria-source` says which of `field`, `document`, `note` and
-   `none` the panel showed; a node with no field shows what it shows
-   today, with the reason it shows today.
-7. A verify close records a verdict per criterion — met, not met or not
-   assessed — with at most one line of text each, on the task, as
-   `findings` and `acceptance` are recorded.
-8. A verify close at `closed` carrying a verdict other than met, or one
-   at `blocked` carrying no not-met verdict, is refused, naming the
-   criteria; a node with no criteria field takes a verify close
-   unchanged.
-9. The criteria table shows a status column: the last verification's
-   verdict on that row, linked to the verify task, and nothing where
-   there is none.
-10. A criteria entry may name the automated test that implements it,
-    and the status column shows that test's last result and the time of
-    the run it came from.
-11. The per-test result comes from the source the owner's answer to
-    this plan's second ask names, and from no other.
-12. `docs/plan.md`, `docs/plan-register.md` and `docs/backlog.md` are
-    unchanged in form, and invariant 9 holds over the pull requests of
-    every child.
-13. `plan-state check` gains a check that each node's criteria ids are
-    unique within the node and that the list is at most 20 entries, and
-    reports a violation naming the node.
-14. No node's criteria are written during another session's open task
-    on that node: a migration or backfill skips such a node and names
-    every node it skipped.
-15. The panel of a node with twenty criteria, a 560-character criterion
-    and a status on each reads at a phone's width with no horizontal
-    scrolling of the page.
-16. Each child's tests cover the field's bounds, the close that writes
-    it, the close that refuses, the migration, and the panel with a
-    field, with a document, with a note and with neither; a browser
-    check under `src/view/preview/` picked up by
-    `npm run view:browser-checks` shows the status column (D131,
-    P5-N031).
-17. Each child's pull request records the numbers its change moved —
-    nodes carrying a field, criteria items, and nodes still answering
-    none — with the script that counted them. Met by the numbers
-    whichever way they fall (RU-019).
-18. No assertion in an existing test is removed or weakened; any
-    expectation a change forces is named in its pull request (D451,
-    RU-014 by analogy).
-19. `npm test`, the typecheck, `npm run lint`, `npm run format` and
-    `npm run view:browser-checks` pass on every child's pull request.
+The nineteen this plan wrote are **superseded** by the six of [the
+specification](../specs/p5-n092-criterion-status.md), *Criteria*,
+which that document records; the detail each child is checked against
+is its own list there — *Child A's criteria*, *Child B's criteria* and
+*Child D's criteria*. Child C's are written at its own plan step, once D624 is
+answered. Nothing was dropped: the six cover the field and the end of
+the view's parsing, the note migration and the backfill, the verdict
+and its refusals, the status column and the per-test result, invariant
+19, and the checks every child's pull request passes.
 
 ## What this plan asks the owner
+
+All three were asked by T985 at its close, and the text below is each
+ask as it was put. **D623**, the first, was answered **A** on
+2026-12-07 and is carried by child D. **D624** and **D625** are parked
+and open on this node: D624's answer gates child C's plan step, and
+D625's fixes the words the children's documents use.
 
 **1. The 58 live nodes whose criteria are in a document.** 1 of 59 live
 work nodes answers a list from its note, so the migration D582 asked
