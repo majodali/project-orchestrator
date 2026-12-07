@@ -3141,7 +3141,7 @@
       "kind": "work",
       "title": "A name and a purpose for each plan line",
       "outcome": "Each plan line carries a name and a one-sentence purpose in the state file, written by a service tool, and docs/plan.md and the view show them above that line's roots.",
-      "stage": "specified",
+      "stage": "broken-down",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3154,6 +3154,25 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-06 (D583, raised by the planner of P5-N093 in T924 and answered with the default). The planner's finding: the plan's top level is 105 root nodes in one flat list (9 in P1, 13 in P6, 19 in P5, 4 in P3, 21 in P4, 39 in P2), and a plan line has no title or purpose sentence in the state file, in docs/plan.md or in the view. No node title can fix that. The plan step settles the field in the state file and who writes the six names and purposes; the words themselves are the owner's to approve."
+    },
+    {
+      "id": "P5-N104",
+      "kind": "work",
+      "title": "The plan line's name and purpose in the service",
+      "outcome": "The state file may carry a name and a one-sentence purpose for each plan line, written by line_set, warned about by the check, and shown by docs/plan.md's rendering and the view's node tree above that line's roots.",
+      "stage": "specified",
+      "parent": "P5-N099",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n099-plan-line-names.md",
+        "spec": "docs/specs/p5-n099-plan-line-names.md"
+      },
+      "done": null,
+      "note": "Child A of P5-N099, entered by the break down step T946, 2026-12-07. Criteria: the thirteen of \"Criteria of child A, in the service repository\" in docs/specs/p5-n099-plan-line-names.md, with criterion 4 amended by T946 from invariant 16 to invariant 17 — invariant 16 is already taken by the acceptance-check disjointness rule in the deployed service (src/model/check.ts at 7fdb16a) and is documented by P6-N045. No fence: the work is src/ and test/ of the service repository, which no fence in the registry admits, and a fence that did would be a root fence, the owner's (the specification, refinement 5). No acceptance check (D532). Entered specified, not identified as the specification said: its criteria are already written, and the planner's page enters a child specified when they are."
     },
     {
       "id": "P5-N100",
