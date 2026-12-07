@@ -3104,7 +3104,10 @@
       "parent": "P5-N091",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T972: All twenty criteria are met on #178 at 06f9a3f: build, 1582 tests, lint, format and the criteria browser check pass, and criterion 15 reads with 0px overflow at 320-414px, measured here. The close cannot be closed: #178 conflicts with main in src/view/nodePanel.ts after #180 merged. Rebase; change nothing else."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -32612,7 +32615,7 @@
       "id": "T972",
       "node": "P5-N102",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mrbq8Y71X1a9Gpvayt",
@@ -32621,13 +32624,35 @@
         "out": null
       },
       "opened": "2026-12-07T02:13:01Z",
-      "closed": null,
+      "closed": "2026-12-07T02:24:23Z",
       "base": "6ecac4c98bebd83f18341e82fd0bf9cd49c3a234",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N091, a node's criteria shown as a table, against its twenty criteria on the pull request at its head, after the rebase T945 asked for.",
+      "summary": "All twenty criteria are met on #178 at 06f9a3f: build, 1582 tests, lint, format and the criteria browser check pass, and criterion 15 reads with 0px overflow at 320-414px, measured here. The close cannot be closed: #178 conflicts with main in src/view/nodePanel.ts after #180 merged. Rebase; change nothing else.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "#178 conflicts again: #180 (P5-N100) changed nodePanel.ts criteriaSection after T958's rebase. Keep main's verifyJudgementOf(node,state,byId,openTasks) and call criteriaPart(node,commit)."
+        },
+        {
+          "kind": "process",
+          "text": "Third round on #178. Sibling view nodes P5-N088/089/090/100/104 and P5-N091 all edit src/view/nodePanel.ts; each merge re-conflicts the rest, costing an execute and a verify task per round."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Criterion 15 has no automated guard: criteriaTableCheck.ts runs at 1200px only. I measured 0px page overflow at 320, 360, 390 and 414px on P2-N218's panel by hand."
+        },
+        {
+          "kind": "documentation",
+          "text": "#178's description labels its measurement section 'criterion 17' and the panel bytes 'criterion 18'; the measurement is criterion 19. The numbers and method are right, the labels are not."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 5 names P6-N030 and P6-N031 as the only points-elsewhere notes; the live state now has 9, seven added since 3596ea1. Plan drift, not a parser fault; both named nodes still read so."
+        }
+      ]
     },
     {
       "id": "T973",
