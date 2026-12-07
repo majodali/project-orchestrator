@@ -3585,7 +3585,10 @@
       "parent": "P5-N099",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1010: Criterion 5 met but for its last part: the pull request's \"What governed the order before\" says the ascending plan-line number was the only thing that ever set the order. That sort landed 2026-12-07 01:28Z, after the owner's 01:11Z note; before it the view followed the state file's nodes order. Criteria 1-4 met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -34498,7 +34501,7 @@
       "id": "T1010",
       "node": "P5-N124",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsBDJfUTgtevbUAv56",
@@ -34507,13 +34510,43 @@
         "out": null
       },
       "opened": "2026-12-07T05:09:08Z",
-      "closed": null,
+      "closed": "2026-12-07T05:17:40Z",
       "base": "2ed9e9fc1cc1b87f0044284624a2aaee5dbcecfa",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N099, A name and a purpose for each plan line, against its criteria and outcome: read the rework pull request at its head, check each criterion including the owner's criterion 5, and close with the verdict.",
+      "summary": "Criterion 5 met but for its last part: the pull request's \"What governed the order before\" says the ascending plan-line number was the only thing that ever set the order. That sort landed 2026-12-07 01:28Z, after the owner's 01:11Z note; before it the view followed the state file's nodes order. Criteria 1-4 met.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5's last part: PR #190 and its commit say the ascending plan-line number was the only thing that ever decided the lines' order. That sort landed 01:28Z, after the owner's 01:11:58Z note."
+        },
+        {
+          "kind": "documentation",
+          "text": "The before-state account is wrong: until 2026-12-07 01:28:14Z (service 0a7ff43) the tree listed roots in the state file's nodes order with no sort at all (treePage.ts at 0a7ff43^, visit loops)."
+        },
+        {
+          "kind": "process",
+          "text": "No cause for the owner's observed reorder is established. state.json's root order is P1 P6 P5 P3 P4 P2 at all 36 commits sampled 2026-12-04 to 2026-12-07, so lineOrder may not prevent a recurrence."
+        },
+        {
+          "kind": "documentation",
+          "text": "lineOrder and line_order_set appear on no process page: docs/process/state-model.md carries lines and invariant 17 but neither the new field nor its writer."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No check rule covers lineOrder: an order naming a line with no node raises nothing, while line_set refuses such a line and invariant 17 warns over lines (check.ts:1116)."
+        },
+        {
+          "kind": "documentation",
+          "text": "Uncorrected since T999: the plan's criterion 8 ('no field records an order') and its 'An order the owner chooses' out-of-scope bullet contradict the owner's criterion 5."
+        },
+        {
+          "kind": "process",
+          "text": "test/loopFixes.test.ts's tool count changed 27 to 28, an existing test the plan never named; forced by the new tool with no assertion weakened, so not a failure."
+        }
+      ]
     },
     {
       "id": "T1011",
