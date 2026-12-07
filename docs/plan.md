@@ -47,6 +47,7 @@ Gated nodes:
 
 - Verification of Criteria as a field of the node record (P5-N130) [majodali/project-orchestrator-service] [specified] — T1008
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
+- Verification of The service's own symptoms as improvement entries (P5-N132) [majodali/project-orchestrator-service] [specified] — T1009
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [executing] — T1003
 - The superseded pull request in the service (P2-N255) [majodali/project-orchestrator-service] [executing] — T1006
 
@@ -1141,6 +1142,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The service records its own faults where it sees them, without a person noticing first.
     after P5-N111 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
     Note: Slot 3 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criterion is plan criterion 6: the service writes an entry for each of its own symptoms — a fire whose session opened no task, an unhandled error answered to a caller, a refused task_close, a task closed stale — naming the node, the step and the time it saw. What the specification adds: a bare fire is read with answeredFires (refinement 3), not by a hand match, and the entry's text distinguishes it from fire-no-session, which is a fire that started no session at all (P2-N154). T974, the break down task, met three symptoms of this kind in twenty minutes: two Internal Server Errors from node_add and task_open, and one conditional-commit refusal whose message said nothing was committed when the node had in fact been added (P5-N112). The refusal's wrong message is a symptom of its own, and this node's criterion covers the first two kinds; the third is reported in T974's close. Enters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence).
+    - check: **Verification of The service's own symptoms as improvement entries** (P5-N132, specified) [majodali/project-orchestrator-service]
+      P5-N113 is verified against its outcome.
+      [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
   - **The project's measures and their trend in the view** (P5-N114, executing) [majodali/project-orchestrator-service]
     The project's seven value measures are computed from fields and named events alone, over five windows, and the view shows each as a trend.
     after P5-N111 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)

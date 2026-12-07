@@ -34427,6 +34427,27 @@
       "summary": "Verify P5-N126 \"Criteria as a field of the node record\" against its criteria and outcome, in a read-only clone of majodali/project-orchestrator-service.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1009",
+      "node": "P5-N132",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MubeYX2NooAWv3dEbm",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T05:08:58Z",
+      "closed": null,
+      "base": "fd6770e2ae72448ae7203030a8dbba024ae06844",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N113, the service's own symptoms as improvement entries, against its criteria in the P5-N101 plan and specification.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
