@@ -256,12 +256,28 @@ majodali/project-orchestrator. `after`: A, B, C. Outcome:
 the pin and the address current. Criteria: this node's 12, 13 and 14.
 Entered `specified`.
 
+## Criterion 11, recorded
+
+`Checks` run `47712495855`, on `main`, installed the deployed commit
+`44edf3f21ce3268bfd54f74b76e2e13e84006ccc` over the pin
+`c6c946a74f315b0eb1362bda3fb345336d56c305`: 0 violations, the pin lag
+reported without failing. Between those two commits `render.ts` is
+identical — no renderer-changing deploy had landed since
+majodali/project-orchestrator-service#221 merged — so the run proves
+the drift case child B built, not the renderer-change case criterion
+11 named. D585 (2026-12-07, on P2-N253) accepts it as criterion 11's
+record anyway: by RU-019, a measurement criterion is met by the
+number, the method and the conclusion being recorded, whichever way
+it falls, and the response to an unfavourable one is a plan change,
+not a failed node. No plan change follows here; the record stands as
+is.
+
 ## Risks
 
-- **The renderer change that shows criterion 11 is not ours to
-  schedule.** It waits for a service deploy that changes a renderer.
-  The node is not held for it: the criterion is met by the recorded run
-  whenever it happens, and child B's own close says so (RU-019).
+- **Criterion 11's run is recorded above, unfavourably.** No
+  renderer-changing deploy had landed by the time this node was
+  verified, so the run proves the drift case, not the renderer-change
+  case; D585 accepts it as the record anyway (RU-019).
 - **B1 makes CI depend on the deployed service being reachable.**
   Criterion 5 is the whole answer: the fallback is the pin, named in
   the log. A check that cannot reach the service is not a check that
