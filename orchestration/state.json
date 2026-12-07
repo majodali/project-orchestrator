@@ -3539,7 +3539,10 @@
       "parent": "P5-N093",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1036: Blocked. Criterion 8: check nodes P2-N199, P2-N204, P2-N244, P4-N013 still carry their parents' old titles (the plan: a check node's title follows its parent's). Criterion 9: the invariant-4 warning on P2-N252 stands and is not named as left. Criterion 12: D594 carries no 200-character summary. D586: docs/vocabulary.md lacks \"title round\"."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -35608,7 +35611,7 @@
       "id": "T1036",
       "node": "P5-N136",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrHnv5yTbL8EQ4uwC3",
@@ -35617,13 +35620,69 @@
         "out": null
       },
       "opened": "2026-12-07T21:05:29Z",
-      "closed": null,
+      "closed": "2026-12-07T21:21:05Z",
       "base": "abb5b227d220939ef832d12d1f456a8dadeb799c",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N093, the review of the entire tree's titles and when it recurs, against its criteria and outcome.",
+      "ref": "3ac5e089c726453f14cc420cf85ea51cce15ad65",
+      "pr": "majodali/project-orchestrator#238",
+      "summary": "Blocked. Criterion 8: check nodes P2-N199, P2-N204, P2-N244, P4-N013 still carry their parents' old titles (the plan: a check node's title follows its parent's). Criterion 9: the invariant-4 warning on P2-N252 stands and is not named as left. Criterion 12: D594 carries no 200-character summary. D586: docs/vocabulary.md lacks \"title round\".",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The title round's record, with what was applied",
+          "path": "docs/title-rounds/2026-12-06.md"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 8: check nodes P2-N199, P2-N204, P2-N244, P4-N013 still read \"Verification of <old parent title>\"; the plan requires a check node's title to follow its parent's."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 9: npm run check at 3ac5e08 still warns invariant 4 on P2-N252; the round's file never names that warning or says it stands after D594 declined the rename."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 12: D594 has no summary; its question is 735 characters. No decision in state.json carries a summary and task_close's asks take none, so the rework cannot fix D594."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "D586 chose to add \"title round\" to docs/vocabulary.md when the round's files land. PR #238 lands them and does not add it; the term is absent on main and at the PR head."
+        },
+        {
+          "kind": "documentation",
+          "text": "The round's file says the docs/plan.md regex cross-check \"also matched 286\". It matches 280 at 6e02cc38e: the six line-root nodes are not rendered in the bold list form."
+        },
+        {
+          "kind": "documentation",
+          "text": "The round's file says \"The other 124 standing titles\". 264 standing minus the 122 bare ones leaves 142."
+        },
+        {
+          "kind": "documentation",
+          "text": "Finding 4's tally says five label-bearing titles are renamed; six are (P1-N003, P1-N004, P1-N005, P1-N008, P2-N008, P2-N021)."
+        },
+        {
+          "kind": "documentation",
+          "text": "\"What was applied\" says nine Plain-words and seven One-voice renames were dropped; the table holds ten and six. D594's rationale miscounts the same way."
+        },
+        {
+          "kind": "documentation",
+          "text": "The parent's-plan and finding-4 sections still describe all 22 renames as made; only four were. P2-N001's paragraph says P2-N252 was renamed when it was not."
+        },
+        {
+          "kind": "process",
+          "text": "T1034 committed node_update on P2-N175 twice, at 20:46:33Z and 20:46:56Z, with the same title; the second write changed nothing."
+        },
+        {
+          "kind": "process",
+          "text": "task_open of T1036 answered {\"message\":\"Internal Server Error\"} after committing; the resend with the same idempotencyKey was refused as \"P5-N136 offers no step: task T1036 is open on it\"."
+        },
+        {
+          "kind": "process",
+          "text": "npm run check at the PR head adds six invariant-17 warnings absent on main; the branch carries its base's older state.json, not a fault of this pull request."
+        }
+      ]
     },
     {
       "id": "T1037",
