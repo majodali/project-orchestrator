@@ -5825,7 +5825,7 @@
     {
       "id": "P2-N001",
       "kind": "work",
-      "title": "Orchestration service",
+      "title": "The Orchestrator Service",
       "outcome": "A service that Claude Code sessions call over MCP for plan state, coordination and owner questions, with a web view of the plan, and git as the only source of truth.",
       "stage": "broken-down",
       "parent": null,

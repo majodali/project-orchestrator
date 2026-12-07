@@ -58,7 +58,7 @@ Gated nodes:
 - Comprehension model (P3-N002) [broken-down]
 - Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [broken-down]
 - Rebuild: the orchestrator runs on a checked data model (P4-N001) [broken-down]
-- Orchestration service (P2-N001) [broken-down]
+- The Orchestrator Service (P2-N001) [broken-down]
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
@@ -154,7 +154,7 @@ Documents: [plan](plans/orchestrator-v1.md).
 
 The deployed service that every agent session calls over MCP: the only writer of a project's plan file, the task loop, the fired sessions, the watches and the checks, with the infrastructure it runs on.
 
-#### Orchestration service (P2-N001)
+#### The Orchestrator Service (P2-N001)
 
 Stage: broken-down, in progress, its children carry the work.
 

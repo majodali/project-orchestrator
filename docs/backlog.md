@@ -316,7 +316,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The order of work read from the edges** (P3-N029) [majodali/project-orchestrator-service] — When: after P3-N027, P3-N008. Status: identified, waiting on a dependency. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [ ] **Rebuild: the orchestrator runs on a checked data model** (P4-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/rebuild.md).
 - [ ] **Pin migrated to the release that retires the Backlog-as-truth deviation** (P4-N042) — When: not dated. Status: identified, blocked. Pointer: `orchestration/state.json`.
-- [ ] **Orchestration service** (P2-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/orchestration-service.md).
+- [ ] **The Orchestrator Service** (P2-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/orchestration-service.md).
 - [ ] **Methodology-tools' own sessions on the task loop** (P2-N006) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md).
 - [ ] **Both hooks and the role pages in methodology-tools** (P2-N182) [majodali/methodology-tools] — When: not dated. Status: executing, ready, starts automatically. Pointer: [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md).
 - [ ] **The pilot's first real tasks and the adoption record** (P2-N184) — When: after P2-N182. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md).
