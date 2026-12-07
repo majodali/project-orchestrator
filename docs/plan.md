@@ -36,6 +36,7 @@ Gated nodes:
 - Verification of Criteria as a field of the node record (P5-N130) [majodali/project-orchestrator-service] [specified] — T1044
 - Recurring review of all node titles (P5-N093) [verifying] — T1043
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
+- Verification of Improvement entries routed between projects (P5-N137) [majodali/project-orchestrator-service] [specified] — T1047
 - Fires that start no session: cause fixed and shown in the UI (P2-N252) [majodali/project-orchestrator-service] [executing] — T1024
 - The rework rule on the pages (P2-N256) [executing] — T1038
 
@@ -1174,6 +1175,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     An entry about the orchestrator reaches this project's list wherever it was written, and one about a project's own product stays where it was.
     after P5-N115 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
     Note: Slot 10 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criterion is plan criterion 16, and the specification adds nothing to it: an entry about the orchestrator written in a hosted project's own state file is copied into this project's list, naming the project and the entry it came from; one about the project's own product stays there; and an entry with no about field reads as the project's own, so no entry written by an earlier slice is re-routed by this one. This slice adds the about field the plan's part 1 reserves for it. It is last in the owner's build order, in P5-N101's note, because routing is worth nothing until there is a list to route between and a cause to group by. Enters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence).
+    - check: **Verification of Improvement entries routed between projects** (P5-N137, specified) [majodali/project-orchestrator-service]
+      P5-N120 is verified against its outcome.
+      [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
   - **Lead time read against a node's complexity and the value it delivered** (P5-N121, identified) [majodali/project-orchestrator-service]
     Lead time is read beside a node's complexity and the value it delivered, both taken from the project's target domain model where it has one and entered as estimates where it has not.
     after P5-N114 · [plan](plans/p5-n101-continual-improvement.md)

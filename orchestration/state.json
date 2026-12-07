@@ -35988,6 +35988,27 @@
       "summary": "Build the tool-run module and GitHub seam: dispatch a custom tool with one JSON `tool` input, read its verdict with no poll, write tool-run/tool-run-closed journal lines, and add the fifth before-close check at execute close.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1047",
+      "node": "P5-N137",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqaErPhcU5Dc972dNB",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T22:05:16Z",
+      "closed": null,
+      "base": "5ae5063af31e8171865d459bff71cb95f398ccfa",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N120 \"Improvement entries routed between projects\" against its criteria and outcome; report the verdict at close.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
