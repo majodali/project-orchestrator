@@ -4112,7 +4112,7 @@
     {
       "id": "P3-N001",
       "kind": "work",
-      "title": "Project comprehension and continuous implementation",
+      "title": "Improved project model: outcomes, evidence and dependencies",
       "outcome": "Every node of a project states an outcome whose evidence is recorded, and the outcomes one node requires from another are recorded as edges, so what a change puts in question and what may be removed are read off.",
       "stage": "broken-down",
       "parent": null,

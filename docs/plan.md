@@ -53,7 +53,7 @@ Gated nodes:
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [verifying]
-- Project comprehension and continuous implementation (P3-N001) [broken-down]
+- Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
 - Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [broken-down]
@@ -657,7 +657,7 @@ Documents: [plan](plans/orchestration-service.md).
 
 Work to give every node a stated outcome, the recorded evidence that it holds, and the dependencies between nodes, so a change shows what it puts in question and what can be removed.
 
-#### Project comprehension and continuous implementation (P3-N001)
+#### Improved project model: outcomes, evidence and dependencies (P3-N001)
 
 Stage: broken-down, in progress, its children carry the work.
 
