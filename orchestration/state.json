@@ -35354,12 +35354,15 @@
       "step": "execute",
       "status": "needs-judgment",
       "role": "implementer",
-      "model": null,
+      "model": "claude-sonnet-5",
       "session": "session_015Vm2Mr1MhrdcSUizWgTkEg",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 140,
+        "out": 33920,
+        "cacheRead": 10396870,
+        "cacheWrite": 159713
       },
+      "costSource": "transcript",
       "opened": "2026-12-07T19:01:03Z",
       "closed": "2026-12-07T19:09:04Z",
       "base": "0aaa2bd87c4261ea8432e610c1a16d6d79ff3541",
