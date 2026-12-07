@@ -713,7 +713,11 @@ Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as
     after P3-N027, P3-N008 · [spec](specs/p3-n025-outcomes-and-dependencies.md)
     Note: Child C5 of the re-plan. Criteria 1 to 5 of the specification, section C5. Waits on P3-N008 (child C4) as well as the schema, because the order is only as good as the labels. "Most-unblocking" is defined at this node's plan step and reaches docs/process/task-loop.md here.
 
-### Rebuild: the orchestrator runs on a checked data model (P4-N001)
+### Orchestrator v2: a formal data model (P4)
+
+The rebuild that replaces hand-written registers with one checked state file per project as the single record of progress, written by the service, shown by the view, with a minimal task loop over it.
+
+#### Rebuild: the orchestrator runs on a checked data model (P4-N001)
 
 Stage: broken-down, in progress, its children carry the work.
 

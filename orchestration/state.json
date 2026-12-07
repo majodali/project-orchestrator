@@ -42580,6 +42580,10 @@
     "P2": {
       "name": "The Orchestrator Service",
       "purpose": "The deployed service that every agent session calls over MCP: the only writer of a project's plan file, the task loop, the fired sessions, the watches and the checks, with the infrastructure it runs on."
+    },
+    "P4": {
+      "name": "Orchestrator v2: a formal data model",
+      "purpose": "The rebuild that replaces hand-written registers with one checked state file per project as the single record of progress, written by the service, shown by the view, with a minimal task loop over it."
     }
   }
 }
