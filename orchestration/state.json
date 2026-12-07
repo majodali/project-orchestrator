@@ -3264,7 +3264,7 @@
       "kind": "work",
       "title": "Criteria as a field of the node record",
       "outcome": "A node carries its criteria as data, the 77 lists now in notes are in the field, and the panel reads the field instead of parsing a note.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -34098,6 +34098,27 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P5-N112, the notice control on every page of the view, against its criteria and outcome; report the verdict at close.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1001",
+      "node": "P5-N126",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuK97SsrNqLiJ3onRv",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T04:27:04Z",
+      "closed": null,
+      "base": "bc2d1a227acdc93a20068eaede7aefb7c9ab6237",
+      "ref": null,
+      "pr": null,
+      "summary": "Add criteria as a field on the node record: schema, scopeOf, planning close, node_add/node_update, invariant 19, the criteria_from_notes migration tool, and the panel reading the field.",
       "notes": null,
       "taken": "service"
     }
