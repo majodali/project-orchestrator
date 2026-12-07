@@ -105,7 +105,7 @@ Gated nodes:
 
 A written process specification and a Claude Code plugin that run role-based agent sessions on one managed project; complete, and kept for its record and the rules it sets.
 
-#### Orchestrator v1: process specification and plugin (P1-N001)
+#### Orchestrator v1 (P1-N001)
 
 Stage: done, done.
 

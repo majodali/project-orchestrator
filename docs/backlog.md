@@ -11,7 +11,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 
 ## Completed
 
-- [x] **Orchestrator v1: process specification and plugin** (P1-N001) — When: 2026-11-13. Status: done. Pointer: [plan](plans/orchestrator-v1.md).
+- [x] **Orchestrator v1** (P1-N001) — When: 2026-11-13. Status: done. Pointer: [plan](plans/orchestrator-v1.md).
 - [x] **Repository bootstrap and founding plan** (P1-N002) — When: not recorded. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Process specification v1** (P1-N003) — When: not recorded. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Role contracts v1** (P1-N004) — When: not recorded. Status: done. Pointer: `orchestration/state.json`.

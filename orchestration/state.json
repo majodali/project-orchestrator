@@ -5,7 +5,7 @@
     {
       "id": "P1-N001",
       "kind": "work",
-      "title": "Orchestrator v1: process specification and plugin",
+      "title": "Orchestrator v1",
       "outcome": "A process specification and a Claude Code plugin run role-based agent sessions through the methodology on managed projects, at the least cost that does the job.",
       "stage": "done",
       "parent": null,
