@@ -3315,7 +3315,7 @@
       "kind": "work",
       "title": "The plan line's name and purpose in the process pages",
       "outcome": "The six plan lines carry their names and purposes in the state file, and the state model, the task loop and the vocabulary describe the section, its writer and its warnings, the pin naming the renderer's commit.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N099",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
@@ -3332,6 +3332,25 @@
       },
       "done": null,
       "note": "Child B of P5-N099, entered by the break down step T946, 2026-12-07. Criteria: the nine of \"Criteria of child B, in this repository\" in docs/specs/p5-n099-plan-line-names.md, with criterion 1 now writing the owner's own six names (D590, 2026-12-07) and the purposes the plan redrafts, criterion 3 judging the purposes only, and criterion 4 amended from invariant 16 to invariant 17. Waits on P5-N104 because line_set, the renderer and the view must be deployed first, and on P6-N045 because that node puts invariant 16 on the state model's invariant list, which invariant 17 is numbered after. No acceptance check (D532). Entered specified, not identified as the specification said: its criteria are already written."
+    },
+    {
+      "id": "P5-N122",
+      "kind": "check",
+      "title": "Verification of The plan line's name and purpose in the process pages",
+      "outcome": "P5-N105 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N105",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n099-plan-line-names.md",
+        "spec": "docs/specs/p5-n099-plan-line-names.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N100",
@@ -32904,7 +32923,7 @@
       "id": "T973",
       "node": "P5-N105",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqM2MgomRvHa8imTKm",
@@ -32913,11 +32932,11 @@
         "out": null
       },
       "opened": "2026-12-07T02:23:05Z",
-      "closed": null,
+      "closed": "2026-12-07T02:40:10Z",
       "base": "ccb29e2e7651451b9072391fe1835ff38b7c1388",
-      "ref": null,
-      "pr": null,
-      "summary": "Carry the six plan-line names (D590) and redrafted purposes (D600) into the process pages — state model, task loop and vocabulary — with invariant 17 and the renderer-pin note.",
+      "ref": "65c610959c97bf93eb26b48ff9035406de85b37f",
+      "pr": "majodali/project-orchestrator#250",
+      "summary": "Carried D590's six names and D600's six adopted purposes into orchestration/state.json with line_set under T973 (all six invariant-17 warnings cleared). docs/process/state-model.md gains a Lines section and invariant 17; docs/process/task-loop.md names line_set beside fence_add; docs/vocabulary.md gains a row for plan line. Pin bumped to the deployed renderer commit, invariant 9 clean.",
       "notes": null,
       "taken": "delegated"
     },

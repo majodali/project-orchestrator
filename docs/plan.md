@@ -43,7 +43,6 @@ Gated nodes:
 ## In flight
 
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
-- The plan line's name and purpose in the process pages (P5-N105) [executing] — T973
 - Continual improvement built into the orchestrator (P5-N101) [broken-down] — T974
 - The improvement list, the owner's notice and a session's fault (P5-N111) [majodali/project-orchestrator-service] [executing] — T978
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying] — T980
@@ -56,6 +55,7 @@ Gated nodes:
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [verifying]
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [broken-down]
+- The plan line's name and purpose in the process pages (P5-N105) [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -1085,7 +1085,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The state file may carry a name and a one-sentence purpose for each plan line, written by line_set, warned about by the check, and shown by docs/plan.md's rendering and the view's node tree above that line's roots.
     [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md)
     Note: Child A of P5-N099, entered by the break down step T946, 2026-12-07. Criteria: the thirteen of "Criteria of child A, in the service repository" in docs/specs/p5-n099-plan-line-names.md, with criterion 4 amended by T946 from invariant 16 to invariant 17 — invariant 16 is already taken by the acceptance-check disjointness rule in the deployed service (src/model/check.ts at 7fdb16a) and is documented by P6-N045. No fence: the work is src/ and test/ of the service repository, which no fence in the registry admits, and a fence that did would be a root fence, the owner's (the specification, refinement 5). No acceptance check (D532). Entered specified, not identified as the specification said: its criteria are already written, and the planner's page enters a child specified when they are.
-  - **The plan line's name and purpose in the process pages** (P5-N105, executing)
+  - **The plan line's name and purpose in the process pages** (P5-N105, verifying)
     The six plan lines carry their names and purposes in the state file, and the state model, the task loop and the vocabulary describe the section, its writer and its warnings, the pin naming the renderer's commit.
     after P5-N104, P6-N045 · [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md)
     Note: Child B of P5-N099, entered by the break down step T946, 2026-12-07. Criteria: the nine of "Criteria of child B, in this repository" in docs/specs/p5-n099-plan-line-names.md, with criterion 1 now writing the owner's own six names (D590, 2026-12-07) and the purposes the plan redrafts, criterion 3 judging the purposes only, and criterion 4 amended from invariant 16 to invariant 17. Waits on P5-N104 because line_set, the renderer and the view must be deployed first, and on P6-N045 because that node puts invariant 16 on the state model's invariant list, which invariant 17 is numbered after. No acceptance check (D532). Entered specified, not identified as the specification said: its criteria are already written.
