@@ -6734,7 +6734,10 @@
       "parent": "P2-N195",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1017: Criterion 6 not met: under HELD_STATE=on a verify close's review-round file is dropped — attemptHeldFirst ignores WriteEvent.reportFile and the pending payload carries no file channel, so neither it nor the mirror commits it. No test covers it. Criteria 9, 17, note point 3 and criterion 5 met; build, 1676 tests, lint, format pass."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -34814,7 +34817,7 @@
       "id": "T1017",
       "node": "P2-N247",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrtRmbvSJGpnrb3S1z",
@@ -34823,13 +34826,35 @@
         "out": null
       },
       "opened": "2026-12-07T06:22:49Z",
-      "closed": null,
+      "closed": "2026-12-07T06:30:18Z",
       "base": "6fc39772cdc427faf2f85d2806460db550c4c9bf",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N195 against its criteria and outcome: the answer from the held state and the cutover, including criterion 5's mirror commit-path proof on the fixture project now that D627 records it as carried.",
+      "summary": "Criterion 6 not met: under HELD_STATE=on a verify close's review-round file is dropped — attemptHeldFirst ignores WriteEvent.reportFile and the pending payload carries no file channel, so neither it nor the mirror commits it. No test covers it. Criteria 9, 17, note point 3 and criterion 5 met; build, 1676 tests, lint, format pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Under HELD_STATE=on a verify close's review-round file is dropped: attemptHeldFirst (store.ts:835-921) never reads WriteEvent.reportFile, and HeldVersionPendingInput carries no file channel."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test covers a verify close under on whose review-round file reaches the record: reportFile occurs nowhere under test/, only loop.ts:1043,1187,1286 and store.ts:104,767,768."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 5's fixture run exercised the mirror worker's verify-and-skip branch only; under mirror the write commits git-first, so D483's commit-path-on-the-fixture half still rests on tests."
+        },
+        {
+          "kind": "documentation",
+          "text": "P2-N195 note point 1 cites today's baseline as 16 round trips; test/viewActionLatency.test.ts:237 now records 19 for an action that fires a task."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/runbook.md:1609's cutover steps do not warn that a verify close's review-round file is not carried under on."
+        }
+      ]
     }
   ],
   "decisions": [
