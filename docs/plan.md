@@ -34,7 +34,6 @@ Gated nodes:
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [planned] — T1021
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1012
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
-- The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [verifying] — T1019
 - Entries grouped by cause and the node a repeat gets (P5-N115) [majodali/project-orchestrator-service] [verifying] — T1023
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying] — T1022
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing] — T1024
@@ -51,6 +50,7 @@ Gated nodes:
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [verifying]
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
+- The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -92,7 +92,6 @@ Gated nodes:
 
 ## Blocked
 
-- Verification of The project's measures and their trend in the view (P5-N133) [majodali/project-orchestrator-service] [specified] — T1015: Criterion 11 not met: cost per node done and rework and refusals each overlap a P6-N011 figure of run_read (usage, rework) and neither cites it; cost per node done also drops the "(P6-N011)" its source cell in the plan carries. Every other criterion met; the service's checks and my own runs pass.
 - Verification of Entries grouped by cause and the node a repeat gets (P5-N131) [majodali/project-orchestrator-service] [specified] — T1011: Every criterion of P5-N115 is met: criteria 8, 9, the child-5 addition and 18, with build, 1698 tests, lint and format passing. Blocked only because #189 now conflicts with main in src/stateTools.ts, against merged #191 (P5-N113). Rework: rebase onto main, resolve that file, keep the tool count at 28.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The answer from the held state, and the cutover (P2-N247) [majodali/project-orchestrator-service] [specified] — T1017: Criterion 6 not met: under HELD_STATE=on a verify close's review-round file is dropped — attemptHeldFirst ignores WriteEvent.reportFile and the pending payload carries no file channel, so neither it nor the mirror commits it. No test covers it. Criteria 9, 17, note point 3 and criterion 5 met; build, 1676 tests, lint, format pass.
@@ -1141,9 +1140,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The project's seven value measures are computed from fields and named events alone, over five windows, and the view shows each as a trend.
     after P5-N111 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
     Note: Slot 4 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criteria are plan criteria 10 and 11, with what that specification's "What each child adds to its plan criteria" adds for child 4: the four events the measures need do not exist (refinement 1), so the slice that reads a measure writes its event; the decision record gains opened, optional with no default, written only by decision_open, and decision wait reads it against decided (refinement 2), which leaves two new journal events, step-offered and close-refused; bare fires reuse answeredFires over a window (refinement 3); hand actions count the four WriteEventKind values, a hand merge named in the answer as a gap rather than counted, and a notice sets no kind (refinement 4); run_read and P6-N011's own figures are unchanged. D605, answered 2026-12-07, adds a seventh measure to the plan's six: lead time, the days from a node being added to it being done. The node record carries no added date — its fields today are after, docs, done, fence, hold, id, kind, mergeRule, nextStep, note, outcome, parent, repository, stage, start and title — and a state-written line names the node but tells a node_add from any other write only by its note text, which plan criterion 11 forbids as a source. So lead time takes an added field on the node record, optional with no default, written only by node_add, read against done, and answering null with its reason for a node added before the field existed (RU-019), the same shape refinement 2 gives the decision's opened. D605 also asks that lead time be read against a node's complexity and the value it delivered. That is P5-N101's eleventh child, not this one: the owner's words say both depend on the project's target domain model where there is one, so they may wait or be entered as estimates. Enters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence).
-    - check: **Verification of The project's measures and their trend in the view** (P5-N133, specified, blocked: T1015: Criterion 11 not met: cost per node done and rework and refusals each overlap a P6-N011 figure of run_read (usage, rework) and neither cites it; cost per node done also drops the "(P6-N011)" its source cell in the plan carries. Every other criterion met; the service's checks and my own runs pass.) [majodali/project-orchestrator-service]
-      P5-N114 is verified against its outcome.
-      [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
   - **Entries grouped by cause and the node a repeat gets** (P5-N115, verifying) [majodali/project-orchestrator-service]
     The triager sorts the list by cause, and a repeat or a task-stopping entry becomes one proposed node without the owner asking for it.
     after P5-N111 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)

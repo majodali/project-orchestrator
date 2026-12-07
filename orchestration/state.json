@@ -3801,10 +3801,7 @@
       "parent": "P5-N114",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1015: Criterion 11 not met: cost per node done and rework and refusals each overlap a P6-N011 figure of run_read (usage, rework) and neither cites it; cost per node done also drops the \"(P6-N011)\" its source cell in the plan carries. Every other criterion met; the service's checks and my own runs pass."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -34900,7 +34897,7 @@
       "id": "T1019",
       "node": "P5-N114",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Msk7yKZKgF9jiXEBFG",
@@ -34909,11 +34906,11 @@
         "out": null
       },
       "opened": "2026-12-07T08:50:56Z",
-      "closed": null,
+      "closed": "2026-12-07T08:59:28Z",
       "base": "885424e9df6544cbb51638aebac65ed73ab2ec0b",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix criterion 11 — cite P6-N011's run_read figures for cost-per-node-done, rework and refusals in the measures doc/code on PR #193.",
+      "ref": "224d0669f0e0a304d65c3522f61b66c5a0347f5a",
+      "pr": "majodali/project-orchestrator-service#193",
+      "summary": "Rework: fixed criterion 11's last clause. costPerNodeDone's source now names run_read's usageAndModels and keeps the plan's \"(P6-N011)\" citation; reworkAndRefusals' source now names run_read's reviewRoundsAndRework. No other code changed.",
       "notes": null,
       "taken": "service"
     },
