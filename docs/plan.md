@@ -38,7 +38,6 @@ Gated nodes:
 
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [planned]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
-- A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [verifying]
 - Entries grouped by cause and the node a repeat gets (P5-N115) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
@@ -48,6 +47,7 @@ Gated nodes:
 
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1012
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
+- A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [verifying] — T1014
 
 ## In progress, children carry the work
 

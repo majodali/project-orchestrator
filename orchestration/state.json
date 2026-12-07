@@ -34692,6 +34692,27 @@
           "path": "docs/ops-apply-first-run.md"
         }
       ]
+    },
+    {
+      "id": "T1014",
+      "node": "P5-N099",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MryCW39xLqHySiptT7",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T06:15:47Z",
+      "closed": null,
+      "base": "def52bb7d3f172b2babcb24c7e5dfc91baec735f",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of T1010's verification: correct PR #190's \"What governed the order before\" account to match the actual history (state-file root order until 0a7ff43 at 01:28Z, ascending-number sort only after), and name what was checked for the owner-reported reorder.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
