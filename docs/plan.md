@@ -45,6 +45,7 @@ Gated nodes:
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [verifying] — T1018
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [verifying] — T1019
+- Verification of The superseded pull request in the service (P2-N257) [majodali/project-orchestrator-service] [specified] — T1020
 
 ## In progress, children carry the work
 
@@ -650,6 +651,9 @@ Documents: [plan](plans/orchestration-service.md).
     The service records a replaced pull request on its task as superseded, closes it on GitHub, keeps it out of the node's merge set and out of merge_rule_check, and the rework answer carries the head to branch from.
     [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md)
     Note: Child 1 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the nine items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 5, 6, 7, 8, 9, 10 (the behaviour), 11, 12 and 16. No fence: this project's registry holds no root fence for the service repository, and a root fence is the owner's. No acceptance check: the behaviour is a sequence of service writes and GitHub calls that no command run from a checkout can exercise, and the evidence is child 2's recorded round.
+    - check: **Verification of The superseded pull request in the service** (P2-N257, specified) [majodali/project-orchestrator-service]
+      P2-N255 is verified against its outcome.
+      [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md)
   - **The rework rule on the pages** (P2-N256, specified)
     The task loop, the merging page and the implementer's and reviewer's pages state the rework rule and the superseded pull request, and a recorded round shows one rework taken end to end with no permission refusal.
     after P2-N255 · [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md)
