@@ -339,6 +339,33 @@ links a class in the archived
   raised between a write's two commits. *Status*: open, raised by T856
   at P2-N218's break down, 2026-12-05.
 
+  **Second occurrence, T974 (P5-N101's break down), 2026-12-07.** Of
+  **19** calls made to enter one task and eleven children, **15**
+  answered an error or a refusal and **8 of those 15 had committed**;
+  four answered normally. Every node was entered exactly once, because
+  the mitigation above was followed after every error. Two facts this
+  entry did not already carry:
+
+  - **A refusal said nothing was committed when something had.** Child
+    2's write answered `refused: main moved ... 2 attempts over
+    19441ms. Nothing was committed; try again.` twice, and P5-N112 was
+    in `main` all the same. So a refusal's own words are not evidence of
+    absence either: only reading the plan is.
+  - **The prescribed same-key resend can be a dead end.** Child 6
+    answered `Internal Server Error` to two resends with the same
+    idempotency key, each confirmed by a read to have committed
+    nothing; the same write with a **fresh** key committed at once
+    (P5-N117). Whether the key was bound to the stored error was not
+    tested. *Added mitigation*: after a resend with the same key errors
+    and a read confirms the write is still absent, resend once with a
+    fresh key, and read again before any third attempt.
+
+  By D529 this cause now has two recorded faults, and the rule says one
+  node removes it. T974 asks the owner where that node belongs, since
+  it is outside P5-N101's scope. Note that P5-N113, child 3 of P5-N101,
+  makes the service *record* symptoms of this kind; it does not remove
+  the cause.
+
 - <a id="r22"></a>**R22 — The daily refresh overwrites a reservation.**
   `preview.yml`'s scheduled run (06:17 UTC) redeploys `main` to the one
   preview stack and knows nothing of a preview reservation (D475): a
