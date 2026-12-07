@@ -360,11 +360,25 @@ links a class in the archived
     and a read confirms the write is still absent, resend once with a
     fresh key, and read again before any third attempt.
 
-  By D529 this cause now has two recorded faults, and the rule says one
-  node removes it. T974 asks the owner where that node belongs, since
-  it is outside P5-N101's scope. Note that P5-N113, child 3 of P5-N101,
-  makes the service *record* symptoms of this kind; it does not remove
-  the cause.
+  **D554** (2026-12-05) already asked whether this mitigation gets a
+  node and answered no, on D529's ground that the fault stopped no task
+  and failed no `main`. That ground holds for T974 too: the break down
+  finished and every node was entered once. But D529's *other* clause —
+  two recorded faults sharing a cause get one node that removes it —
+  was not in play when D554 was answered and is now. T974 asks the
+  owner whether D554 still stands; its own recommendation is that it
+  does, the added mitigation above being the cheaper answer. Note that
+  P5-N113, child 3 of P5-N101, makes the service *record* symptoms of
+  this kind; it does not remove the cause.
+
+  *Numbering*: this entry and "This repository's pin of the service
+  lags its main" both carry **R21** and both anchor `id="r21"`, so one
+  of the two cannot be linked. The register's own rule is that
+  numbering is never reused, and P2-N223's breakdown recorded the
+  principle that an entry takes the next free number when it is
+  written. The citations elsewhere in `docs/` that say R21 mean the pin
+  fault. T974 reports this and asks; it does not renumber, because the
+  change belongs with those citations and is outside P5-N101.
 
 - <a id="r22"></a>**R22 — The daily refresh overwrites a reservation.**
   `preview.yml`'s scheduled run (06:17 UTC) redeploys `main` to the one
