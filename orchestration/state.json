@@ -3823,7 +3823,7 @@
     {
       "id": "P5-N111",
       "kind": "work",
-      "title": "The improvement list, the owner's notice and a session's fault",
+      "title": "One improvement list fed by the owner and by sessions",
       "outcome": "Friction reaches one list three ways — the owner's notice on a node, a session's fault at close, the service's own write — and one view page shows what is open.",
       "stage": "done",
       "parent": "P5-N101",
