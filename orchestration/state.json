@@ -3175,6 +3175,29 @@
       "note": "Child A of P5-N099, entered by the break down step T946, 2026-12-07. Criteria: the thirteen of \"Criteria of child A, in the service repository\" in docs/specs/p5-n099-plan-line-names.md, with criterion 4 amended by T946 from invariant 16 to invariant 17 — invariant 16 is already taken by the acceptance-check disjointness rule in the deployed service (src/model/check.ts at 7fdb16a) and is documented by P6-N045. No fence: the work is src/ and test/ of the service repository, which no fence in the registry admits, and a fence that did would be a root fence, the owner's (the specification, refinement 5). No acceptance check (D532). Entered specified, not identified as the specification said: its criteria are already written, and the planner's page enters a child specified when they are."
     },
     {
+      "id": "P5-N105",
+      "kind": "work",
+      "title": "The plan line's name and purpose in the process pages",
+      "outcome": "The six plan lines carry their names and purposes in the state file, and the state model, the task loop and the vocabulary describe the section, its writer and its warnings, the pin naming the renderer's commit.",
+      "stage": "specified",
+      "parent": "P5-N099",
+      "repository": "majodali/project-orchestrator",
+      "fence": "p6-n006-pages-and-copies",
+      "after": [
+        "P5-N104",
+        "P6-N045"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n099-plan-line-names.md",
+        "spec": "docs/specs/p5-n099-plan-line-names.md"
+      },
+      "done": null,
+      "note": "Child B of P5-N099, entered by the break down step T946, 2026-12-07. Criteria: the nine of \"Criteria of child B, in this repository\" in docs/specs/p5-n099-plan-line-names.md, with criterion 1 now writing the owner's own six names (D590, 2026-12-07) and the purposes the plan redrafts, criterion 3 judging the purposes only, and criterion 4 amended from invariant 16 to invariant 17. Waits on P5-N104 because line_set, the renderer and the view must be deployed first, and on P6-N045 because that node puts invariant 16 on the state model's invariant list, which invariant 17 is numbered after. No acceptance check (D532). Entered specified, not identified as the specification said: its criteria are already written."
+    },
+    {
       "id": "P5-N100",
       "kind": "work",
       "title": "A node's verification and each step's firing shown in the view",
