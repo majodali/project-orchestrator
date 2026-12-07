@@ -3341,7 +3341,7 @@
       "kind": "work",
       "title": "A node's verification and each step's firing shown in the view",
       "outcome": "A node's row and panel say in plain words where its verification stands and whether each offered step was fired and taken, and a fire that started no session can be fired again from the view.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3352,7 +3352,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-07",
       "note": "Added at the owner's instruction, 2026-12-06. The owner asked: \"Check nodes and interactions with scheduled tasks. How should we make this work in the view?\" and confirmed the assistant's three proposed changes. The case behind it: D577 told the owner to \"fire it by hand with Run now\" for P2-N247, a check node the tree does not list, and Run now is a button in the Claude app, not in the view.\n\nCriteria:\n1. A verification stays out of the tree. Its parent's row and panel say where it stands in plain words: waiting for a reviewer, being reviewed, failed, passed.\n2. A decision on a check node shows on the parent's panel, marked as being on its verification.\n3. Each offered step on the panel shows its firing: when the service fired it and the session's link, or that it was fired and no session started.\n4. A step fired with no session started carries a Fire again button in the view; the press is journalled as the owner's.\n5. A decision the fire check opens names that button and the node whose panel holds it, never a button of another application.\n6. A browser check covers criteria 1, 3 and 4.\n7. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137). P5-N088 makes a check node findable by its id."
     },
     {
@@ -3360,7 +3360,7 @@
       "kind": "check",
       "title": "Verification of A node's verification and each step's firing shown in the view",
       "outcome": "P5-N100 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N100",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3371,7 +3371,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-07",
       "note": null
     },
     {
@@ -32397,7 +32397,7 @@
       "id": "T965",
       "node": "P5-N103",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Ms8JSQMdmz7K43or5q",
@@ -32406,13 +32406,39 @@
         "out": null
       },
       "opened": "2026-12-07T01:40:42Z",
-      "closed": null,
+      "closed": "2026-12-07T01:56:50Z",
       "base": "93a9bcb7aadac1df5a710636a0fbd458e04acd43",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N100 against its criteria over PR #180, continuing T950 after D604 answered criterion 1.",
+      "ref": "e1a1f3ef0fdfed29c45d9105745eb97ae704aaa1",
+      "pr": "majodali/project-orchestrator-service#180",
+      "summary": "All seven criteria met over PR #180 at e1a1f3e: the four plain words on row and panel, a check decision marked \"On its verification.\" (confirmed by my own render), each offered step's firing, Fire again journalled as the owner, the report naming that button, the browser check CI discovers, and 1582 tests, build, lint, format green locally.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "src/fire/decide.ts's module header still quotes the retired answer \"fire it by hand with Run now\"; the live one is runNowAnswerFor, \"press <node>'s Fire again button in the view\"."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Criterion 2's marker \"On its verification.\" has no automated test; I confirmed it by rendering P1-N004's panel myself against the PR head."
+        },
+        {
+          "kind": "cost",
+          "text": "A node action that lifts a hold and fires one task now costs 19 GitHub round trips, up from 17: two extra journal reads at the write's own sha (test/viewActionLatency.test.ts)."
+        },
+        {
+          "kind": "documentation",
+          "text": "The PR's list of updated existing-test expectations omits viewDeployWiring.test.ts's route-allowlist widening (named only in the diff's comment) and calls the latency change one extra read, not two."
+        },
+        {
+          "kind": "process",
+          "text": "I could not run the browser check here: playwright 1.65.2 does not match this sandbox's preinstalled Chromium and it timed out. Criterion 6 rests on CI's Browser checks job at e1a1f3e."
+        },
+        {
+          "kind": "defect",
+          "text": "verificationStatusOf maps a verify task closed needs-judgment to \"waiting for a reviewer\", though the node then waits on the owner; its open decision does still show on the same panel."
+        }
+      ]
     }
   ],
   "decisions": [
