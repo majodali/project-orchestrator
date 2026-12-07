@@ -6851,7 +6851,10 @@
       "parent": "P2-N195",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: the merge rule owner-approves on P2-N195"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -35267,7 +35270,7 @@
       "id": "T1028",
       "node": "P2-N247",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtQ4zgsay8okx42oSw",
@@ -35276,13 +35279,35 @@
         "out": null
       },
       "opened": "2026-12-07T18:56:48Z",
-      "closed": null,
+      "closed": "2026-12-07T19:05:20Z",
       "base": "dc35c32d9323f263c3e50baafc5ac3f1de6c499b",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N195 \"The answer from the held state, and the cutover\" against its outcome and criteria, including criterion 5's mirror record (D627 carried) and criterion 6's review-round file under HELD_STATE=on (T1017's failure).",
+      "ref": "57b709be7fc3fbad89155534a0fa54d972e941bc",
+      "pr": "majodali/project-orchestrator-service#195",
+      "summary": "All six criteria met at majodali/project-orchestrator-service#195 (57b709be): criterion 6's review-round file now reaches the record under HELD_STATE=on, proven by two tests that fail without the fix. Criterion 5's fixture commit c3fb1b4 confirmed in majodali/orchestrator-preview. Build, 1737 tests, lint, format and all seven checks pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "P2-N195's note measures criterion 9 against \"today's 16 for an action that fires a task\"; test/viewActionLatency.test.ts now records 19 (and 9 for the write alone). Stale baseline."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Criterion 6 is covered by two tests joined at the stored payload (write->payload, payload->commit), not one end-to-end write->mirror-commit test. The join is a real JSON round trip on a shared type."
+        },
+        {
+          "kind": "process",
+          "text": "#171 is closed unmerged (D589, superseded), but its head 97984f96 is an ancestor of main: its commits landed via #181's merge db422c9. The node still lists #171 among its pull requests."
+        },
+        {
+          "kind": "process",
+          "text": "GitHub API calls to majodali/project-orchestrator-service are refused in this session; verified from the claim's own PR data (P2-N087) plus an anonymous read-only clone."
+        },
+        {
+          "kind": "documentation",
+          "text": "T1022's close summary says 1739 tests; the suite at 57b709be reports 1737 passed and 4 skipped across 141 files."
+        }
+      ]
     },
     {
       "id": "T1029",
