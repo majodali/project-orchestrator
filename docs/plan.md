@@ -29,7 +29,6 @@ Gated nodes:
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing]
-- A rework that reaches its own pull request from a fired session (P2-N254) [identified]
 
 ## In flight
 
@@ -43,6 +42,7 @@ Gated nodes:
 - Continual improvement built into the orchestrator (P5-N101) [identified] — T947
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying] — T949
 - Verification of The plan always checked by the version that wrote it (P2-N253) [specified] — T948
+- A rework that reaches its own pull request from a fired session (P2-N254) [identified] — T953
 
 ## In progress, children carry the work
 
