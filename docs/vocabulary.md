@@ -311,3 +311,13 @@ with the six: `criterion-unmet`, `defect`, `test-gap`, `process`,
 | Term | Meaning | Ratified in |
 |---|---|---|
 | <a id="def-finding-kind"></a>finding kind | The name a verify close gives one of its findings, drawn from the set the project's settings fix: `criterion-unmet`, `defect`, `test-gap`, `process`, `documentation`, `cost`. | [the specification of P6-N011](specs/p6-n011-what-a-run-measures.md), Terms introduced; D452 |
+
+## Ratified 2026-12-07, the deployment wait
+
+Introduced by [the plan of P5-N096](plans/p5-n096-deployment-wait.md),
+T939 on node P5-N096, and ratified by the owner as **D591**,
+2026-12-07, as written.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-deployment-wait"></a>deployment wait | The period in which GitHub holds a workflow run at a job whose environment requires a reviewer, from the service first reading it to the first read that no longer finds it held. | [the plan of P5-N096](plans/p5-n096-deployment-wait.md#terms-introduced), by D591 |
