@@ -43481,9 +43481,11 @@
         "C. Backfill only the nodes at identified, planned and specified, leaving the nodes under review without a field"
       ],
       "default": "A. Yes, backfill the 58 live nodes from their own documents, skipping any node with an open task and naming those skipped",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T985 at close.",
+      "chosen": "A. Yes, backfill the 58 live nodes from their own documents, skipping any node with an open task and naming those skipped",
+      "decided": "2026-12-07",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 73 of 100. A repeat of D582, which the owner answered A on 2026-12-06: criteria become a field of the node record with the lists now in notes and documents migrated. Nodes with an open task are skipped and named. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
