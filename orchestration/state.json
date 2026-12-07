@@ -1031,7 +1031,7 @@
     {
       "id": "P6-N050",
       "kind": "work",
-      "title": "The withholding verify claim",
+      "title": "Blind review claim",
       "outcome": "A project setting gives a verify claim the diff, the changed files and the node's documents under their own caps, and marks the pull request's description and the worker's close summaries withheld.",
       "stage": "done",
       "parent": "P6-N009",
