@@ -1568,7 +1568,7 @@
     {
       "id": "P5-N003",
       "kind": "work",
-      "title": "Analysis of the view's layout, comprehensibility and workflows",
+      "title": "Analysis of the UI's layout, comprehensibility and workflows",
       "outcome": "A plan names the view's main faults for the owner, in order of cost to them, gives the view's target form as one page organised around the node tree, and a path there in changes judged one at a time.",
       "stage": "broken-down",
       "parent": "P5-N001",
