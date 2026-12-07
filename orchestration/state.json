@@ -41189,9 +41189,11 @@
         "yes: add a seventh mark of its own"
       ],
       "default": "no: the plan-page section, the owner's queue and the node's panel only, leaving D438's six statuses closed",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T939 at close.",
+      "chosen": "yes: reuse the needs-you mark on the done node while a wait on its commit stands",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended yes, reusing the needs-you mark, not the planner's default: the owner asked for a pending state in the view, and a run held for the owner is what that count is for.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3. Yes",
       "standing": false,
       "source": null,
       "parked": true
