@@ -42188,9 +42188,11 @@
         "no: keep docs/open-risks.md as the only place"
       ],
       "default": "yes: the list records faults, the register keeps risks",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T947 at close.",
+      "chosen": "yes: the list records faults, the register keeps risks",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended yes. The owner's refinement, which binds the plan: improvement entries include simple faults; a mitigation for a known risk is an improvement entry; an unmitigated open risk is not, and stays in docs/open-risks.md.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "4. I agree: improvements include simple faults, open risks do not. Mitigations for known risks should be included as improvements, but unmitigated open risks should not.",
       "standing": false,
       "source": null,
       "parked": true
