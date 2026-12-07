@@ -35800,6 +35800,27 @@
       "summary": "Rework of P6-N056: fix test/loopFixes.test.ts expected tool count from 28 to 29 (stale since line_order_set was added in #190) so the check node's criterion 10 passes.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1041",
+      "node": "P5-N126",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MssgPS1ehSDYgmjbx5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T21:25:30Z",
+      "closed": null,
+      "base": "ddc69f2b1ea4e66205ca7c70d9506edca7c46d2f",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: fix loopFixes.test.ts tool-count assertion (28 -> 30) so PR #197's Test check passes; nothing else changes.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
