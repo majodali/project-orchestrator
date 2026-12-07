@@ -44669,9 +44669,11 @@
         "Leave the re-offered step as it is"
       ],
       "default": "The same rule, under this node",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T977 at close.",
+      "chosen": "The same rule, under this node",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Let's go with \"blind review claim\". With that change, I can now confirm all eleven decisions as recommended.",
       "standing": false,
       "source": null,
       "parked": true
