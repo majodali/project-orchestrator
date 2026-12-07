@@ -31658,6 +31658,27 @@
       "summary": "Break P5-N099 into its two children as the specification sets them out: the service's part (field, line_set, warnings, rendering, view, tests) and the process pages in this repository, with repositories, order and fences.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T947",
+      "node": "P5-N101",
+      "step": "plan",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsM78UAeTV3xwWFSj4",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T01:01:15Z",
+      "closed": null,
+      "base": "e6395c5d351173088ec5fa5752f9d6a795b6cd17",
+      "ref": null,
+      "pr": null,
+      "summary": "Plan the continual-improvement loop the owner accepted: where improvement entries live, how they are sorted, the measures, the weekly review, the ideal flows and confirmation, with the first slice cut thin and the later slices named for a break down.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
