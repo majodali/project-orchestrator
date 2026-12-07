@@ -120,7 +120,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **State file and checker** (P4-N003) — When: 2026-11-09. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **UI on the state file** (P4-N004) — When: 2026-11-10. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Service writes the state file** (P4-N005) — When: 2026-11-10. Status: done. Pointer: [plan](plans/rebuild.md).
-- [x] **Decisions answered in the view** (P4-N006) — When: 2026-11-11. Status: done. Pointer: [plan](plans/rebuild.md).
+- [x] **Decisions answered in the UI** (P4-N006) — When: 2026-11-11. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Minimal task loop** (P4-N007) — When: 2026-11-11. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Re-plan, prune and hand back** (P4-N008) — When: 2026-12-04. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Re-plan of the remaining nodes** (P4-N022) — When: 2026-11-13. Status: done. Pointer: [plan](plans/rebuild.md).

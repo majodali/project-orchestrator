@@ -775,7 +775,7 @@ Note: Six milestones ratified as one sequence by the owner on 2026-11-09
   One conditional commit through the GitHub App replaces the lease, update and confirm protocol; the lease table is removed.
   after P4-N004 · [plan](plans/rebuild.md)
   Note: Accepted 2026-11-10: the owner moved this node to executing with one node_update call from an enlisted session
-- **Decisions answered in the view** (P4-N006, done 2026-11-11)
+- **Decisions answered in the UI** (P4-N006, done 2026-11-11)
   The owner answers open decisions and acts on a node's lifecycle in the view, and the service commits each answer.
   after P4-N005 · [plan](plans/rebuild.md)
   Note: Accepted 2026-11-11: the owner closed D061 in the view

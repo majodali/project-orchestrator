@@ -4778,7 +4778,7 @@
     {
       "id": "P4-N006",
       "kind": "work",
-      "title": "Decisions answered in the view",
+      "title": "Decisions answered in the UI",
       "outcome": "The owner answers open decisions and acts on a node's lifecycle in the view, and the service commits each answer.",
       "stage": "done",
       "parent": "P4-N001",
