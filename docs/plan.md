@@ -26,7 +26,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
-- Entries grouped by cause and the node a repeat gets (P5-N115) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing]
@@ -39,6 +38,7 @@ Gated nodes:
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [verifying] — T1018
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [verifying] — T1019
+- Entries grouped by cause and the node a repeat gets (P5-N115) [majodali/project-orchestrator-service] [verifying] — T1023
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying] — T1022
 - Verification of The superseded pull request in the service (P2-N257) [majodali/project-orchestrator-service] [specified] — T1020
 
