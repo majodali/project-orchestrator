@@ -47177,6 +47177,16 @@
         "node": "P5-N133"
       },
       "text": "plan_read answered ECONNRESET once on the check node; the repeat of the same call succeeded."
+    },
+    {
+      "id": "IE-59",
+      "at": "2026-12-07T22:20:54Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N055"
+      },
+      "text": "Bare fire: P5-N055 verify fired 2026-12-03T21:52:24Z (task trig_01NAdmvA9ib1UZAeLBe8p7mj) started a session that opened no task."
     }
   ]
 }
