@@ -43176,6 +43176,16 @@
         "plugin/agents/"
       ],
       "note": "Derived from orchestrator-repo, narrowed to this repository's documents, the role pages and their generated copies (D580). For P2-N254 and its child \"The rework rule on the pages\" (T977, docs/specs/p2-n254-rework-pull-request.md)."
+    },
+    "p6-n009-pages": {
+      "derivesFrom": "orchestrator-repo",
+      "select": [
+        "docs/",
+        ".claude/",
+        "package.json",
+        "package-lock.json"
+      ],
+      "note": "Derived from orchestrator-repo, narrowed to the process pages, the role pages and the manifest the service pin lives in. For P6-N009's child B (its specification, Notes on the fields, The fences)."
     }
   },
   "highWater": {
