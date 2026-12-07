@@ -46973,6 +46973,16 @@
         "node": "P5-N093"
       },
       "text": "task_close's asks items carry no summary field, so a decision it opens (D594) falls back to the question cut at 200 chars mid-word, failing specs that require a short plain summary."
+    },
+    {
+      "id": "IE-51",
+      "at": "2026-12-07T22:12:25Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N130"
+      },
+      "text": "task_close for T1044 on P5-N130 (verify) refused at 2026-12-07T22:12:18Z: refused: the idempotency key \"p5n130-t1044-close-20261207\" was already used for task_close with different arguments. Nothing was committed."
     }
   ]
 }
