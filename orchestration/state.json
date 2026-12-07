@@ -6154,7 +6154,7 @@
     {
       "id": "P2-N021",
       "kind": "work",
-      "title": "Web view v1",
+      "title": "UI v1",
       "outcome": "A signed-in owner sees the plan tree at one commit and drills to node and task pages, with the Project model's renderings beside them.",
       "stage": "done",
       "parent": "P2-N003",
