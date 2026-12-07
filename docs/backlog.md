@@ -175,7 +175,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The divergence the mirror reports** (P2-N192) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
 - [x] **The pending version that holds a merge back** (P2-N193) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
 - [x] **The divergence exercise in the risk register** (P2-N197) — When: 2026-12-05. Status: done. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
-- [x] **The view's own writes recorded in the held state** (P2-N219) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The UI's own writes recorded in the held state** (P2-N219) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The deploy roles' statements for the held state** (P2-N222) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The journal-only view actions in the held state** (P2-N226) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The guard on the service's files widened to the monthly journal** (P2-N141) — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.

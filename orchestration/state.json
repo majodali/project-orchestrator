@@ -6789,7 +6789,7 @@
     {
       "id": "P2-N219",
       "kind": "work",
-      "title": "The view's own writes recorded in the held state",
+      "title": "The UI's own writes recorded in the held state",
       "outcome": "Under the mirror setting a write made through the view's own routes takes a held-state version like any other write, so the version sequence omits nothing before the cutover.",
       "stage": "done",
       "parent": "P2-N137",
