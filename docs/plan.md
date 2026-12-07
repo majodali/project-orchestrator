@@ -21,6 +21,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- A node's tools and their resolution (P6-N056) [majodali/project-orchestrator-service] [verifying]
 - Improvement entries routed between projects (P5-N120) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
@@ -28,7 +29,6 @@ Gated nodes:
 
 ## In flight
 
-- Verification of A node's tools and their resolution (P6-N061) [majodali/project-orchestrator-service] [specified] — T1035
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1012
 - Verification of Criteria as a field of the node record (P5-N130) [majodali/project-orchestrator-service] [specified] — T1037
 - Verification of The review of the entire tree's titles and when it recurs (P5-N136) [specified] — T1036
@@ -40,7 +40,6 @@ Gated nodes:
 
 - Requirements for adoption by Allegro (P6-N001) [broken-down]
 - The tool points on a node (P6-N007) [broken-down]
-- A node's tools and their resolution (P6-N056) [majodali/project-orchestrator-service] [verifying]
 - The review rules (P6-N009) [broken-down]
 - User experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
@@ -93,6 +92,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of A node's tools and their resolution (P6-N061) [majodali/project-orchestrator-service] [specified] — T1035: Criterion 10 not met: the Test check fails at head 02398965. test/loopFixes.test.ts:1468 expects 28 tools, gets 29 — identical on origin/main since 198a648 (P5-N099, #190) added line_order_set without updating that count. Criteria 1-9 met. Rework: set that assertion to 29 in #198, then every check passes.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -1244,7 +1244,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     A node carries its custom tools as `tools`, three points of workflow file names, written at its specify close, with a project default and one resolution every seam reads, and no GitHub call.
     [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md)
     Note: Slot A1 of P6-N007's specification (docs/specs/p6-n007-tool-points-on-a-node.md, The children as field values). Its criteria are the ten of docs/specs/p6-n007-tool-points-in-the-service.md, Criteria of child A1. Read the design first: that specification's three decisions (D610, D611, D612), its four corrections the deployed service's source forces, and its known limits; then the plan, docs/plans/p6-n007-tool-points-on-a-node.md, for the field, the three points and what this node cannot build. The data and nothing else: the `tools` field in the schema, the `tools` section of orchestration/orchestrator.json, the one exported resolution function every later seam calls, the two write refusals and the scope rule. No GitHub call at all, which is why it is cut from A2. Waits for nothing: it is the first of the four and the field everything else reads. Its repository is majodali/project-orchestrator-service, which the node names itself, the parent's being majodali/project-orchestrator after D638. It carries no fence: the registry holds no fence for the service repository, and a root fence there is a widening and so the owner's, which D609 already asks. No acceptance check, for D532's reason. Entered specified by T1027, so it needs no plan or specify step of its own and offers execute.
-    - check: **Verification of A node's tools and their resolution** (P6-N061, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of A node's tools and their resolution** (P6-N061, specified, blocked: T1035: Criterion 10 not met: the Test check fails at head 02398965. test/loopFixes.test.ts:1468 expects 28 tools, gets 29 — identical on origin/main since 198a648 (P5-N099, #190) added line_order_set without updating that count. Criteria 1-9 met. Rework: set that assertion to 29 in #198, then every check passes.) [majodali/project-orchestrator-service]
       P6-N056 is verified against its outcome.
       [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md)
   - **The tool run and the point before an execute close** (P6-N057, specified) [majodali/project-orchestrator-service]
