@@ -31,7 +31,6 @@ Gated nodes:
 - Improvement entries routed between projects (P5-N120) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
-- The rework rule on the pages (P2-N256) [specified]
 - A write that answers an error only when nothing was committed (P2-N258) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -41,6 +40,7 @@ Gated nodes:
 - Criteria as a field of the node record (P5-N126) [majodali/project-orchestrator-service] [verifying] — T1031
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing] — T1024
+- The rework rule on the pages (P2-N256) [executing] — T1033
 
 ## In progress, children carry the work
 
@@ -645,7 +645,7 @@ Documents: [plan](plans/orchestration-service.md).
     The service records a replaced pull request on its task as superseded, closes it on GitHub, keeps it out of the node's merge set and out of merge_rule_check, and the rework answer carries the head to branch from.
     [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md)
     Note: Child 1 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the nine items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 5, 6, 7, 8, 9, 10 (the behaviour), 11, 12 and 16. No fence: this project's registry holds no root fence for the service repository, and a root fence is the owner's. No acceptance check: the behaviour is a sequence of service writes and GitHub calls that no command run from a checkout can exercise, and the evidence is child 2's recorded round.
-  - **The rework rule on the pages** (P2-N256, specified)
+  - **The rework rule on the pages** (P2-N256, executing)
     The task loop, the merging page and the implementer's and reviewer's pages state the rework rule and the superseded pull request, and a recorded round shows one rework taken end to end with no permission refusal.
     after P2-N255 · [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md)
     Note: Child 2 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the ten items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 1, 2, 3, 4, 10 (the sentence), 13, 14, 15, 16 and 17. After P2-N255, so this repository never documents behaviour that is not deployed, and so the recorded round exercises the deployed behaviour. No acceptance check: the evidence is the recorded round, not a command. D617 is parked and open on whether the re-offered execute step takes the same rule; if it is answered "the same rule, under this node" before this child's execute step, that sentence belongs on these same pages in the same pull request, and the criteria below do not presuppose it.
