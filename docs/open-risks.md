@@ -339,6 +339,140 @@ links a class in the archived
   raised between a write's two commits. *Status*: open, raised by T856
   at P2-N218's break down, 2026-12-05.
 
+  **Second occurrence, T974 (P5-N101's break down), 2026-12-07.** Of
+  **19** calls made to enter one task and eleven children, **15**
+  answered an error or a refusal and **8 of those 15 had committed**;
+  four answered normally. Every node was entered exactly once, because
+  the mitigation above was followed after every error. Two facts this
+  entry did not already carry:
+
+  - **A refusal said nothing was committed when something had.** Child
+    2's write answered `refused: main moved ... 2 attempts over
+    19441ms. Nothing was committed; try again.` twice, and P5-N112 was
+    in `main` all the same. So a refusal's own words are not evidence of
+    absence either: only reading the plan is.
+  - **The prescribed same-key resend can be a dead end.** Child 6
+    answered `Internal Server Error` to two resends with the same
+    idempotency key, each confirmed by a read to have committed
+    nothing; the same write with a **fresh** key committed at once
+    (P5-N117). Whether the key was bound to the stored error was not
+    tested. *Added mitigation*: after a resend with the same key errors
+    and a read confirms the write is still absent, resend once with a
+    fresh key, and read again before any third attempt.
+
+  **Third occurrence, T988 (P2-N254's break down), 2026-12-07.** All
+  **three** writes of the task — one `task_open` and two `node_add` —
+  answered `Error POSTing to endpoint: {"message":"Internal Server
+  Error"}`, and **all three had committed**, confirmed by a `plan_read`
+  after each. Task T988 and nodes P2-N255 and P2-N256 were each entered
+  exactly once. One fact this entry did not already carry: the
+  prescribed same-key resend was replayed as designed. The `task_open`
+  resend, with the same idempotency key, answered `committed: true`
+  with the first write's own task identifier T988 and opened no second
+  task — the first recorded case of the key doing its job, against
+  child 6 of T974, where two same-key resends were a dead end. The two
+  `node_add` calls were not resent: the read showed each had committed,
+  so the mitigation above stopped the resend. *Why no node*: it stopped
+  no task and failed no `main` (D529); the break down finished.
+
+  **D554** (2026-12-05) already asked whether this mitigation gets a
+  node and answered no, on D529's ground that the fault stopped no task
+  and failed no `main`. That ground holds for T974 too: the break down
+  finished and every node was entered once. But D529's *other* clause —
+  two recorded faults sharing a cause get one node that removes it —
+  was not in play when D554 was answered and is now. T974 asks the
+  owner whether D554 still stands; its own recommendation is that it
+  does, the added mitigation above being the cheaper answer. Note that
+  P5-N113, child 3 of P5-N101, makes the service *record* symptoms of
+  this kind; it does not remove the cause.
+
+  **Fourth occurrence, T985 (P5-N092's plan), 2026-12-07.** `task_open`
+  answered `Error POSTing to endpoint: {"message":"Internal Server
+  Error"}` twice, the second a resend with the same idempotency key. A
+  `plan_read` of P5-N092 then showed **T985 open**: the first call had
+  committed, and one task stood, not two, so the same-key resend either
+  replayed or committed nothing. Two things this entry did not carry:
+  the fault is not confined to `node_add` — this is the first recorded
+  occurrence on `task_open` — and what the error lost was the claim's
+  **envelope** (the node, the decisions on it and above it, the
+  standing decisions), which a session needs to do the step at all. It
+  was read back with `plan_read`, which answers the node and its
+  decisions but not the standing set; those came from `task_next`'s
+  own earlier answer in the same session. *Mitigation, unchanged*:
+  read the plan before resending. *Added*: when a `task_open` error
+  loses the envelope, read it back rather than proceeding without it.
+
+  **Fifth occurrence, T983 (P6-N009's break down), 2026-12-07.** Of
+  the five writes that entered one fence and four children, **two
+  answered** `Error POSTing to endpoint: {"message":"Internal Server
+  Error"}` **and both had committed**: `fence_add` of `p6-n009-pages`
+  and the `node_add` of child A1 (P6-N050), each written exactly once
+  and correct in every field. The resend of the `fence_add` with the
+  same key was **not** replayed; it answered `refused: a fence named
+  p6-n009-pages already exists; a fence is never redefined. Nothing
+  was committed.` — the first-occurrence child C case again, a key
+  unrecorded between a write's two commits, and the refusal is the
+  harmless one only because a fence is never redefined. Taught by
+  that, the task read the plan instead of resending the `node_add`,
+  found P6-N050 already entered, and continued; the remaining three
+  `node_add` calls answered normally. Nothing new about the fault:
+  it is the first occurrence's child C exactly, and the mitigation
+  above held. What is new is the count. **D619** asks the owner
+  whether R21 gets a node now that D529's two-faults clause is in
+  play; this is a fifth occurrence under the same cause, and T983's
+  own recommendation is unchanged from T974's — the mitigation in the
+  role pages is the cheaper answer, and no node of this line asks for
+  one.
+
+  **Sixth occurrence, T998 (P5-N092's break down), 2026-12-07.** Of
+  the five writes that entered one task and four children, **three**
+  answered an error or a refusal; every node was entered exactly once,
+  confirmed by reading `orchestration/state.json` at `origin/main`
+  after the last write. Child B and child D each answered `Error
+  POSTing to endpoint: {"message":"Internal Server Error"}` and the
+  same-key resend of each answered `committed: true` with a node
+  identifier (P5-N127, P5-N129). Child C was first refused `refused:
+  main moved ... 2 attempts over 18575ms, the branch kept moving.
+  Nothing was committed; try again.`, then answered `Internal Server
+  Error` to the same-key retry, then committed on a second same-key
+  resend (P5-N128). Three facts:
+
+  - **Three more cases of the key doing its job**, after T988's first.
+    Whether each resend replayed a first write that had committed, or
+    was itself the first write to commit, this task cannot say: a read
+    shows the result, not which call produced it. What it can say is
+    that no duplicate was entered.
+  - **This task resent child B before reading the plan.** The role
+    pages say "after a lost answer or an error, send the same write
+    again with the same key, once"; this entry's mitigation says to
+    read the plan first and resend only if the write is absent. The
+    two conflict, and the role page is what a session reads at the
+    start of a task. Nothing was duplicated here, but the first
+    occurrence's child C is what that order risks. The remedy is one
+    edit to the role pages' bullet, and it belongs to whatever node
+    answers **D619**, not to P5-N092.
+  - **The "nothing was committed" refusal was true this time**, where
+    T974's child 2 had the same words and the node was in `main` all
+    the same. So the refusal's words are still no evidence either way;
+    the read is what settles it.
+
+  *Why no node*: it stopped no task and failed no `main` (D529); the
+  break down finished and every node was entered once. **D619** asks
+  whether R21 gets a node now that D529's two-faults clause is in play;
+  this is a sixth occurrence under the same cause, and T998's
+  recommendation is T974's and T983's — the mitigation in the role
+  pages is the cheaper answer — with the conflict above named as the
+  one edit that mitigation now needs.
+
+  *Numbering*: this entry and "This repository's pin of the service
+  lags its main" both carry **R21** and both anchor `id="r21"`, so one
+  of the two cannot be linked. The register's own rule is that
+  numbering is never reused, and P2-N223's breakdown recorded the
+  principle that an entry takes the next free number when it is
+  written. The citations elsewhere in `docs/` that say R21 mean the pin
+  fault. T974 reports this and asks; it does not renumber, because the
+  change belongs with those citations and is outside P5-N101.
+
 - <a id="r22"></a>**R22 — The daily refresh overwrites a reservation.**
   `preview.yml`'s scheduled run (06:17 UTC) redeploys `main` to the one
   preview stack and knows nothing of a preview reservation (D475): a
