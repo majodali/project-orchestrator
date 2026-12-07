@@ -41852,9 +41852,11 @@
         "Use an existing role instead, and name which one"
       ],
       "default": "Add such a workflow once the apply is confirmed, targeting a dedicated throwaway IAM role created for this test alone as the 'third role', so even an unexpected success grants nothing real.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T954 at close.",
+      "chosen": "Add such a workflow once the apply above is confirmed, using a dedicated throwaway IAM role as the 'third role' target",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended the default. The attached assistant gives the owner the steps and their timing once the apply has passed and the workflow's pull request exists.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Ok - please provide details on what I need to do and when",
       "standing": false,
       "source": null
     },
