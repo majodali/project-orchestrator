@@ -44511,9 +44511,11 @@
         "C: dispatch only from a call that commits, which means the claim, measuring the branch before the work is done"
       ],
       "default": "A: write the tool-run line even on a refused close",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T970 at close.",
+      "chosen": "A: write the tool-run line even on a refused close",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended A, the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Let's go with \"blind review claim\". With that change, I can now confirm all eleven decisions as recommended.",
       "standing": false,
       "source": null
     },
