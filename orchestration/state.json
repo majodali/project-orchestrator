@@ -44835,9 +44835,11 @@
         "C. A criterion names its test and the table links to it, showing no result"
       ],
       "default": "A. The service reads a per-test report from the node's tool run at P6-N007's atVerify point, keyed by the test a criterion names",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T985 at close.",
+      "chosen": "A. The service reads a per-test report from the node's tool run at P6-N007's atVerify point, keyed by the test a criterion names",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended A, the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Let's go with \"blind review claim\". With that change, I can now confirm all eleven decisions as recommended.",
       "standing": false,
       "source": null,
       "parked": true
