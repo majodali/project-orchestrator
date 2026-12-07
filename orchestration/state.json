@@ -34858,6 +34858,27 @@
           "text": "docs/runbook.md:1609's cutover steps do not warn that a verify close's review-round file is not carried under on."
         }
       ]
+    },
+    {
+      "id": "T1018",
+      "node": "P5-N099",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuEouuZnW5kVXqZRbt",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T08:49:25Z",
+      "closed": null,
+      "base": "8b15dcd79b4a60bde2f60c32e9f883a9f292f4ca",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: fix progressStrip.ts / nodesDoneByLine to read state.lineOrder instead of hard-coded ascending order, per T1016's failed verification.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
