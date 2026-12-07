@@ -3286,7 +3286,7 @@
     {
       "id": "P5-N090",
       "kind": "work",
-      "title": "The counts at the top of the view opening a list of their nodes",
+      "title": "The counts at the top of the UI opening a list of their nodes",
       "outcome": "Each count at the top of the view, needs you, blocked, running and ready, opens a list of its nodes, and choosing one shows that node in the node panel.",
       "stage": "done",
       "parent": "P5-N001",
