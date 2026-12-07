@@ -44810,9 +44810,11 @@
         "Apply none"
       ],
       "default": "Apply the table as shown",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T938 at close.",
+      "chosen": "Apply some: the four renames under the test Distinct, P2-N128, P2-N175, P2-N198 and P4-N012. None of the other eighteen",
+      "decided": "2026-12-07",
+      "rationale": "The owner reviewed every title and gave guidance in the assistant session on 2026-12-07, then let the session run with it; the session read the table against that guidance. The nine renames under Plain words are dropped: the owner said such changes rarely improve comprehension and that v1 is acceptable. The seven under One voice are dropped: they recast a title that names what happens as an article-led noun phrase, the heading form the owner named as not naming outcomes. P1-N001, P4-N001 and P6-N001 are dropped because each root now carries its line's name, by the owner's rule. P6-N010's change of number alters nothing a reader uses. The four kept each add the project term that tells two near-identical titles apart. The owner may reverse any of this.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "I hit enter by mistake - but I'll let you run with what I sent.",
       "standing": false,
       "source": null
     },
