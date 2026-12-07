@@ -182,7 +182,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Several projects and repositories in one instance** (P2-N026) — When: 2026-12-04. Status: done. Pointer: [plan](plans/p2-n026-several-projects.md), [spec](specs/p2-n026-several-projects.md).
 - [x] **The project on the endpoint path** (P2-N054) — When: 2026-11-23. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The repository on a node** (P2-N055) — When: 2026-11-24. Status: done. Pointer: `orchestration/state.json`.
-- [x] **The view over several projects** (P2-N057) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The UI over several projects** (P2-N057) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The pilot on this deployment** (P2-N058) — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The bare endpoint path retired** (P2-N059) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The repository field on node_update, and the README's settings table** (P2-N065) — When: 2026-11-24. Status: done. Pointer: `orchestration/state.json`.

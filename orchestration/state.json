@@ -7111,7 +7111,7 @@
     {
       "id": "P2-N057",
       "kind": "work",
-      "title": "The view over several projects",
+      "title": "The UI over several projects",
       "outcome": "The view's first page indexes the deployment's projects with their counts, each project's tree, node, task and form pages serve it under its own path, and the old paths redirect.",
       "stage": "done",
       "parent": "P2-N026",
