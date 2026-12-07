@@ -34651,7 +34651,7 @@
       "id": "T1013",
       "node": "P2-N233",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MquxWf8iUnyfLZw7Ur",
@@ -34660,13 +34660,19 @@
         "out": null
       },
       "opened": "2026-12-07T05:16:27Z",
-      "closed": null,
+      "closed": "2026-12-07T05:26:56Z",
       "base": "18cd5b5be0daa032305e755aff3fe866f1974780",
       "ref": null,
-      "pr": null,
-      "summary": "Build criterion 12's containment-check workflow (four live attempts, throwaway third-role target per D599/D631), the owner's O12 bootstrap, and record criterion 11's completed first apply.",
+      "pr": "majodali/project-orchestrator-service#194",
+      "summary": "Built scripts/ops-containment-check.sh and .github/workflows/ops-containment-check.yml for criterion 12's four live attempts (D599/D631), docs/runbook.md's O12 bootstrap for the throwaway third-role target, and docs/ops-apply-first-run.md recording criterion 11's completed apply and deploys. PR #194 (owner-approves, all 7 checks green). Criterion 12 unmet: needs O12, the merge, and the owner's dispatch — no AWS access here.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Criterion 11's record of the first apply, end to end",
+          "path": "docs/ops-apply-first-run.md"
+        }
+      ]
     }
   ],
   "decisions": [
@@ -44690,6 +44696,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T1008 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D635",
+      "node": "P2-N233",
+      "question": "PR #194 adds .github/workflows/ops-containment-check.yml and scripts/ops-containment-check.sh for criterion 12's four live attempts, and docs/runbook.md's O12 for the throwaway role attempt 2 writes to (AWS_OPS_CONTAINMENT_TEST_ROLE_NAME). No session here can reach AWS or dispatch a workflow. Do O12, merge PR #194, then dispatch the workflow and approve the operations environment, and report what the four attempts' job summaries show so criterion 12 can be recorded?",
+      "options": [
+        "Do O12, merge PR #194, dispatch the workflow, and report the four attempts' results",
+        "Something else — tell us why"
+      ],
+      "default": "Do O12, merge PR #194, dispatch the workflow, and report the four attempts' results",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1013 at close.",
       "standing": false,
       "source": null
     }
