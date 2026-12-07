@@ -3399,7 +3399,7 @@
       "kind": "work",
       "title": "The improvement list, the owner's notice and a session's fault",
       "outcome": "Friction reaches one list three ways — the owner's notice on a node, a session's fault at close, the service's own write — and one view page shows what is open.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -32796,6 +32796,27 @@
       "ref": null,
       "pr": null,
       "summary": "Specify P2-N254: settle the criteria for a rework opening its own pull request, branched from the one under review, with the service closing the superseded one and merging only the newest; deliver the fence and the next step.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T978",
+      "node": "P5-N111",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrQaCn7R41CSqkAmZc",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T02:27:51Z",
+      "closed": null,
+      "base": "6bb5b73e1342bad9c040a2feaecb69ff7a4fd802",
+      "ref": null,
+      "pr": null,
+      "summary": "Build the thin slice of continual improvement: improvement_add, faults at task_close, the notice route, and the view's open-friction page.",
       "notes": null,
       "taken": "service"
     }
