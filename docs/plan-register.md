@@ -315,3 +315,4 @@ Dependencies are in the state file, not in sibling order.
   - P2-N252 [executing] A fire that starts no session found, shown and answered
   - P2-N254 [broken-down] A rework in its own pull request — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
     - P2-N255 [specified] The superseded pull request in the service — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
+    - P2-N256 [specified] The rework rule on the pages — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md

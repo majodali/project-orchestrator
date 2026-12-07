@@ -10157,6 +10157,28 @@
       },
       "done": null,
       "note": "Child 1 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the nine items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 5, 6, 7, 8, 9, 10 (the behaviour), 11, 12 and 16. No fence: this project's registry holds no root fence for the service repository, and a root fence is the owner's. No acceptance check: the behaviour is a sequence of service writes and GitHub calls that no command run from a checkout can exercise, and the evidence is child 2's recorded round."
+    },
+    {
+      "id": "P2-N256",
+      "kind": "work",
+      "title": "The rework rule on the pages",
+      "outcome": "The task loop, the merging page and the implementer's and reviewer's pages state the rework rule and the superseded pull request, and a recorded round shows one rework taken end to end with no permission refusal.",
+      "stage": "specified",
+      "parent": "P2-N254",
+      "repository": "majodali/project-orchestrator",
+      "fence": "p2-n254-pages",
+      "after": [
+        "P2-N255"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n254-rework-pull-request.md",
+        "spec": "docs/specs/p2-n254-rework-pull-request.md"
+      },
+      "done": null,
+      "note": "Child 2 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the ten items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 1, 2, 3, 4, 10 (the sentence), 13, 14, 15, 16 and 17. After P2-N255, so this repository never documents behaviour that is not deployed, and so the recorded round exercises the deployed behaviour. No acceptance check: the evidence is the recorded round, not a command. D617 is parked and open on whether the re-offered execute step takes the same rule; if it is answered \"the same rule, under this node\" before this child's execute step, that sentence belongs on these same pages in the same pull request, and the criteria below do not presuppose it."
     }
   ],
   "tasks": [
