@@ -33549,7 +33549,7 @@
       "id": "T989",
       "node": "P2-N247",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrnM9X5n9R22TrJXoz",
@@ -33558,13 +33558,41 @@
         "out": null
       },
       "opened": "2026-12-07T03:06:54Z",
-      "closed": null,
+      "closed": "2026-12-07T03:13:28Z",
       "base": "2c5cfc67efa9871d83b57e75f46b0b443d18b0bf",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N195 against its criteria and outcome, third round after T927 and T976 closed blocked on criterion 5.",
+      "ref": "c8bdcaad0038d1986c669fa0f386f248c13d1c0f",
+      "pr": "majodali/project-orchestrator-service#181",
+      "summary": "Criteria 9, 17 and note point 3 met; T976's PREVIEW_HELD_STATE wire delivered (preview.yml passes it to deploy.sh, unset keeping off). Build, 1573 tests, lint, format all pass. Criterion 5's fixture proof is still unrecorded and no fired session can make it: it needs the owner's hand merge and variable, then the assistant's record.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The owner's own steps for criterion 5's fixture proof",
+          "path": "docs/runbook.md"
+        },
+        {
+          "title": "The PREVIEW_HELD_STATE wire this round delivered",
+          "path": ".github/workflows/preview.yml"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5 (D483, D523): no record of the mirror's commit path on fixture majodali/orchestrator-preview - no commit, no version, in #171, #181, P2-N195's note, the plan, the spec or the runbook."
+        },
+        {
+          "kind": "documentation",
+          "text": "The plan and P2-N195's note cite today's 16 round trips; test/viewActionLatency.test.ts records 17 for a node action that fires a task at this head. T927 and T976 both raised this; unchanged."
+        },
+        {
+          "kind": "process",
+          "text": "#171 is still open beside #181. D589 has the attached assistant close it as superseded; 97984f9 is an ancestor of #181's branch, so the node's merge would carry both."
+        },
+        {
+          "kind": "process",
+          "text": "R21, third occurrence after T856 and T974 (D619): task_open answered Internal Server Error three times yet committed T989 on the second; only plan_read showed the claim had landed."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -43366,6 +43394,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D622",
+      "node": "P2-N247",
+      "question": "Criterion 5 (note point 5; D483, D523) needs HELD_STATE=mirror exercised against majodali/orchestrator-preview, with one write made and the mirror's commit and version recorded on P2-N195. Nothing records it, and no fired session can make it: D588 assigns the record to the attached assistant, and the deploy needs #181 on main (a dispatch runs only the default branch's preview.yml) and the repository variable PREVIEW_HELD_STATE set to mirror. Both are the owner's. How should P2-N195 proceed?",
+      "options": [
+        "Owner merges majodali/project-orchestrator-service#181 by hand (D509), sets PREVIEW_HELD_STATE to mirror and dispatches preview.yml; the attached assistant then makes one write and records the mirror's commit and version on P2-N195, and verify is offered again",
+        "Accept P2-N195 without criterion 5's fixture proof, recording that the mirror's commit path rests on test evidence alone (majodali/project-orchestrator-service#143), and strike the criterion",
+        "Move criterion 5's fixture proof to its own child of P2-N137 scoped to majodali/orchestrator-preview, and let P2-N195 finish on its other criteria"
+      ],
+      "default": "Owner merges majodali/project-orchestrator-service#181 by hand (D509), sets PREVIEW_HELD_STATE to mirror and dispatches preview.yml; the attached assistant then makes one write and records the mirror's commit and version on P2-N195, and verify is offered again",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T989 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
