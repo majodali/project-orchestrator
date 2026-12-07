@@ -9005,7 +9005,7 @@
     {
       "id": "P2-N119",
       "kind": "work",
-      "title": "The failed merge in the view",
+      "title": "The failed merge in the UI",
       "outcome": "The view's landing page and the node's own page name each failed merge watch still open, with the commit, the failing checks and the node.",
       "stage": "done",
       "parent": "P2-N080",

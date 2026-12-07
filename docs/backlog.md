@@ -230,7 +230,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Readable long text on the UI's node page** (P2-N077) [majodali/project-orchestrator-service] — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Report of a failed deploy after the service's own merge** (P2-N080) — When: 2026-12-02. Status: done. Pointer: [plan](plans/p2-n080-deploy-report.md), [spec](specs/p2-n080-deploy-report.md).
 - [x] **The merge watch and the report** (P2-N118) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
-- [x] **The failed merge in the view** (P2-N119) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The failed merge in the UI** (P2-N119) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The rule for a failed check after a merge** (P2-N120) — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Bounded size of the service's answers** (P2-N081) — When: 2026-12-01. Status: done. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [x] **The node index and the answer budgets** (P2-N103) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
