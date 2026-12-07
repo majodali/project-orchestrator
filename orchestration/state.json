@@ -1010,7 +1010,7 @@
     {
       "id": "P6-N009",
       "kind": "work",
-      "title": "The review rules",
+      "title": "Review rules: blind review, refusal and higher review",
       "outcome": "A verify claim can withhold the worker's account, a verify is refused to the session that closed the previous one, a parent is verified against its specification's questions, and every round is kept as a file.",
       "stage": "broken-down",
       "parent": "P6-N001",
