@@ -34448,6 +34448,27 @@
       "summary": "Verify P5-N113, the service's own symptoms as improvement entries, against its criteria in the P5-N101 plan and specification.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1010",
+      "node": "P5-N124",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsBDJfUTgtevbUAv56",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T05:09:08Z",
+      "closed": null,
+      "base": "2ed9e9fc1cc1b87f0044284624a2aaee5dbcecfa",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N099, A name and a purpose for each plan line, against its criteria and outcome: read the rework pull request at its head, check each criterion including the owner's criterion 5, and close with the verdict.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
