@@ -3608,7 +3608,7 @@
       "kind": "work",
       "title": "A name and a purpose for each plan line",
       "outcome": "Each plan line carries a name and a one-sentence purpose in the state file, written by a service tool, and docs/plan.md and the view show them above that line's roots.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3619,7 +3619,7 @@
         "plan": "docs/plans/p5-n099-plan-line-names.md",
         "spec": "docs/specs/p5-n099-plan-line-names.md"
       },
-      "done": null,
+      "done": "2026-12-07",
       "note": "Added at the owner's instruction, 2026-12-06 (D583, raised by the planner of P5-N093 in T924 and answered with the default). The planner's finding: the plan's top level is 105 root nodes in one flat list (9 in P1, 13 in P6, 19 in P5, 4 in P3, 21 in P4, 39 in P2), and a plan line has no title or purpose sentence in the state file, in docs/plan.md or in the view. No node title can fix that. The plan step settles the field in the state file and who writes the six names and purposes; the words themselves are the owner's to approve.\n\nRecorded 2026-12-07 at the owner's instruction. The six names are the owner's (D590), with one correction the owner made the same day: P6 is \"Requirements for adoption by Allegro\" (\"Good catch - I did mean \\\"Requirements\\\"\"). So: P1 Orchestrator v1; P2 The Orchestrator Service; P3 Improved project model: outcomes, evidence and dependencies; P4 Orchestrator v2: a formal data model; P5 User experience; P6 Requirements for adoption by Allegro. The owner asked that names carry more detail and not need familiarity with the context; the purposes are written to that.\n\nA further criterion, from the owner: \"Another UX note - the six plan-lines sometimes change order in the hierarchical view. We should be able to change order if needed, but it shouldn't happen by surprise.\" The lines keep one order in the tree, in docs/plan.md and wherever else they are listed; the order is held in the state file and changes only by a write that names the new order, never by a node being added, finished or re-read. A test covers it, and the pull request says what made the order change before."
     },
     {
@@ -3707,7 +3707,7 @@
       "kind": "check",
       "title": "Verification of A name and a purpose for each plan line",
       "outcome": "P5-N099 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N099",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3718,7 +3718,7 @@
         "plan": "docs/plans/p5-n099-plan-line-names.md",
         "spec": "docs/specs/p5-n099-plan-line-names.md"
       },
-      "done": null,
+      "done": "2026-12-07",
       "note": null
     },
     {
@@ -35177,7 +35177,7 @@
       "id": "T1025",
       "node": "P5-N124",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuYBwB84KE59HvtzoC",
@@ -35186,13 +35186,31 @@
         "out": null
       },
       "opened": "2026-12-07T18:52:38Z",
-      "closed": null,
+      "closed": "2026-12-07T19:05:34Z",
       "base": "07b73f80998d65d2215ff42eae5db19fcb38073e",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N099, A name and a purpose for each plan line, against its criteria and outcome; fourth round after three blocked verifications on criterion 5.",
+      "summary": "All five criteria met. Both children done; docs/plan.md and the rendered tree show the six named lines with purposes; the twelve strings match D590, D628 and D600 exactly; and all three listings now order through sortLineIds against lineOrder, written only by line_order_set, with tests and the prior-order account verified at 0a7ff43^.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "docs/plans/p5-n099-plan-line-names.md still says no field records the lines' order and an owner-set order is not this node's work; lineOrder and the owner's further criterion supersede both."
+        },
+        {
+          "kind": "documentation",
+          "text": "lineOrder and line_order_set appear nowhere under docs/: state-model.md's Lines section and task-loop.md's list of writes needing a task name only lines and line_set."
+        },
+        {
+          "kind": "defect",
+          "text": "src/model/check.ts:1118 raises invariant 17's warnings in state.nodes order, not through sortLineIds, so a non-ascending lineOrder would order Problems differently. Cosmetic; none stands today."
+        },
+        {
+          "kind": "process",
+          "text": "gh api on majodali/project-orchestrator-service was refused, GitHub access not enabled for this session; PR #190 read from a read-only clone and the claim's answer. Not retried."
+        }
+      ]
     },
     {
       "id": "T1026",
@@ -45485,6 +45503,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T1026 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D640",
+      "node": "P5-N099",
+      "question": "lineOrder and line_order_set, added by P5-N099's rework, are documented nowhere under docs/: docs/process/state-model.md's Lines section and docs/process/task-loop.md's list of writes that need an open task name only lines and line_set, so the pages omit one field of the state file and one write. Should a node carry that documentation?",
+      "options": [
+        "a new node under P5-N001 for the two pages",
+        "fold it into an existing documentation node",
+        "leave the field and the tool undocumented on the pages"
+      ],
+      "default": "A new node under P5-N001 for the two pages. If nobody answers, nothing is created and the gap stays recorded in this review alone.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1025 at close.",
       "standing": false,
       "source": null
     }
