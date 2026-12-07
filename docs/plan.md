@@ -27,7 +27,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- First IAM change applied from source control with containment proven (P2-N233) [majodali/project-orchestrator-service] [executing]
 - A write that answers an error only when nothing was committed (P2-N258) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -37,6 +36,7 @@ Gated nodes:
 - Verification of Criteria as a field of the node record (P5-N130) [majodali/project-orchestrator-service] [specified] — T1044
 - The review of the entire tree's titles and when it recurs (P5-N093) [verifying] — T1043
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
+- First IAM change applied from source control with containment proven (P2-N233) [majodali/project-orchestrator-service] [executing] — T1045
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing] — T1024
 - The rework rule on the pages (P2-N256) [executing] — T1038
 
