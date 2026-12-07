@@ -10385,7 +10385,7 @@
       "kind": "work",
       "title": "The superseded pull request in the service",
       "outcome": "The service records a replaced pull request on its task as superseded, closes it on GitHub, keeps it out of the node's merge set and out of merge_rule_check, and the rework answer carries the head to branch from.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N254",
       "repository": "majodali/project-orchestrator-service",
       "fence": null,
@@ -10397,7 +10397,7 @@
         "plan": "docs/plans/p2-n254-rework-pull-request.md",
         "spec": "docs/specs/p2-n254-rework-pull-request.md"
       },
-      "done": null,
+      "done": "2026-12-07",
       "note": "Child 1 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the nine items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 5, 6, 7, 8, 9, 10 (the behaviour), 11, 12 and 16. No fence: this project's registry holds no root fence for the service repository, and a root fence is the owner's. No acceptance check: the behaviour is a sequence of service writes and GitHub calls that no command run from a checkout can exercise, and the evidence is child 2's recorded round."
     },
     {
@@ -10405,7 +10405,7 @@
       "kind": "check",
       "title": "Verification of The superseded pull request in the service",
       "outcome": "P2-N255 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N255",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -10416,7 +10416,7 @@
         "plan": "docs/plans/p2-n254-rework-pull-request.md",
         "spec": "docs/specs/p2-n254-rework-pull-request.md"
       },
-      "done": null,
+      "done": "2026-12-07",
       "note": null
     },
     {
@@ -34918,7 +34918,7 @@
       "id": "T1020",
       "node": "P2-N257",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqzPAQxzy9uuZPeuk8",
@@ -34927,13 +34927,27 @@
         "out": null
       },
       "opened": "2026-12-07T08:51:48Z",
-      "closed": null,
+      "closed": "2026-12-07T09:02:43Z",
       "base": "81232d4de6d12a4df5341e555e1253a5bfa7e958",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N255, the superseded pull request in the service, against its criteria and outcome.",
+      "summary": "All nine criteria met on #192 at a7a802d. supersededBy is recorded at the rework's own execute close, the old pull request commented and closed, and mergeSetOf read by the verify merge, merge_rule_check, the owner's accept and node_update. I ran test, lint, format and plan-state check with the field; all pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "defect",
+          "text": "The claim's pullRequests answer and preview_read still read pullRequestsOf, so a superseded pull request is shown and preview_read refuses until one is named."
+        },
+        {
+          "kind": "test-gap",
+          "text": "\"The comment is posted first\" is asserted by no test; FakePullRequests records comments and closes in separate arrays, so the order could reverse unnoticed."
+        },
+        {
+          "kind": "process",
+          "text": "Specification criterion 16 names npm run check for a repository with no such script; second review to judge it vacuous there (P5-N115/1-T1011)."
+        }
+      ]
     },
     {
       "id": "T1021",
@@ -45435,6 +45449,26 @@
         "node": "P2-N144"
       },
       "text": "Bare fire: P2-N144 verify fired 2026-12-02T01:35:14Z (task trig_01NAdmvA9ib1UZAeLBe8p7mj) started a session that opened no task."
+    },
+    {
+      "id": "IE-22",
+      "at": "2026-12-07T09:02:43Z",
+      "source": "session",
+      "by": "session_015Vm2MqzPAQxzy9uuZPeuk8",
+      "place": {
+        "node": "P2-N257"
+      },
+      "text": "task_open answered Internal Server Error but had committed T1020; the same idempotencyKey did not replay it, answering \"offers no step: task T1020 is open on it\"."
+    },
+    {
+      "id": "IE-23",
+      "at": "2026-12-07T09:02:43Z",
+      "source": "session",
+      "by": "session_015Vm2MqzPAQxzy9uuZPeuk8",
+      "place": {
+        "node": "P2-N257"
+      },
+      "text": "gh api and curl to the service repository are refused in a reviewer session fired for a node in it; add_repo grants anonymous git reads only, no API."
     }
   ]
 }
