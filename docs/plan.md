@@ -25,6 +25,9 @@ Open decisions:
 - D620 on Continual improvement built into the orchestrator (P5-N101): Two entries in docs/open-risks.md both carry R21 and the anchor id="r21" — the service-pin fault and the write-that-errors fault — so one cannot be linked, against the register's own rule that numbering is never reused. The citations in docs/specs/ that say R21 mean the pin fault. How is it fixed? Default: the pin entry keeps R21, the write-that-errors entry becomes R23, in its own task with the citations checked
 - D621 on Continual improvement built into the orchestrator (P5-N101): docs/plans/p5-n101-continual-improvement.md now runs about thirty lines past the planner's 300-line guide for a hand-written document. The overrun is the owner's four answers and the eleven-child table; compression recovered only a few lines, and the alternative was cutting the plan and specify steps' reasoning. Leave it, or trim it? Default: leave the document as it is
 - D622 on Verification of The answer from the held state, and the cutover (P2-N247) [majodali/project-orchestrator-service]: Criterion 5 (note point 5; D483, D523) needs HELD_STATE=mirror exercised against majodali/orchestrator-preview, with one write made and the mirror's commit and version recorded on P2-N195. Nothing records it, and no fired session can make it: D588 assigns the record to the attached assistant, and the deploy needs #181 on main (a dispatch runs only the default branch's preview.yml) and the repository variable PREVIEW_HELD_STATE set to mirror. Both are the owner's. How should P2-N195 proceed? Default: Owner merges majodali/project-orchestrator-service#181 by hand (D509), sets PREVIEW_HELD_STATE to mirror and dispatches preview.yml; the attached assistant then makes one write and records the mirror's commit and version on P2-N195, and verify is offered again
+- D623 on A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service]: Do the 58 live work nodes whose criteria sit in a plan or specification document get a backfill of the new criteria field, or does a node gain criteria only at its next planning close? Default: A. Yes, backfill the 58 live nodes from their own documents, skipping any node with an open task and naming those skipped
+- D624 on A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service]: Where does a per-criterion test result come from: the service reading a per-test report from the node's tool run (P6-N007's atVerify point), the session reporting it at its close, or no result at all? Default: A. The service reads a per-test report from the node's tool run at P6-N007's atVerify point, keyed by the test a criterion names
+- D625 on A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service]: Ratify or strike the two terms this plan introduces: criterion verdict (a reviewer's met, not met or not assessed on one criterion) and criterion status (what the table's status column shows for a row). Default: Ratify both
 
 Gated nodes:
 
@@ -38,6 +41,7 @@ Gated nodes:
 
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [planned]
 - The review round as a file (P6-N052) [majodali/project-orchestrator-service] [specified]
+- A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [planned]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - The plan line's name and purpose in the process pages (P5-N105) [verifying]
 - The notice control on every page of the view (P5-N112) [majodali/project-orchestrator-service] [specified]
@@ -53,7 +57,6 @@ Gated nodes:
 
 - The review rules (P6-N009) [majodali/project-orchestrator-service] [broken-down] — T983
 - The withholding verify claim (P6-N050) [majodali/project-orchestrator-service] [executing] — T987
-- A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [identified] — T985
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - A rework in its own pull request (P2-N254) [broken-down] — T988
 
@@ -1066,9 +1069,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   The node panel shows a node's criteria as a table, one row per criterion read from the node's note by one stated rule, and says where the criteria are when the rule answers none.
   [plan](plans/p5-n091-criteria-table.md), [spec](specs/p5-n091-criteria-table.md) · 1 open decision
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks." This node is the first chunk: the table alone, with no status. Criteria live today as numbered lists in a node's note or its plan or specification document; the plan step decides how they are read and whether their form must change. The status on each criterion is the next node, which waits on this one and on the owner.
-- **A status shown on each criterion** (P5-N092, identified) [majodali/project-orchestrator-service]
-  Each criterion in a node's table shows a status: for one an automated test implements, the result of its last run; for a node under review, the reviewer's verdict on it.
-  after P5-N091
+- **A status shown on each criterion** (P5-N092, planned) [majodali/project-orchestrator-service]
+  Criteria are a field of the node record, and each row of the criteria table shows a status: the reviewer's verdict on that criterion, and, where an automated test implements it, that test's last result.
+  after P5-N091 · [plan](plans/p5-n092-criterion-status.md) · 3 open decisions
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks." The second chunk, after the table. It waits for the owner's approval to start, because the owner asked that it be prioritised separately. Its plan step cuts it further: the reviewer's verdict per criterion is likely the smaller part, and a test's result per criterion the larger, since it needs a link from a criterion to a test and a place the result is written.
 - **The review of the entire tree's titles and when it recurs** (P5-N093, executing)
   The titles, read down the whole tree, give the owner a picture they can navigate by; the renames that achieve it are the owner's to approve, and the process says when the tree is read again.

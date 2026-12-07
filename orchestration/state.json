@@ -3201,8 +3201,8 @@
       "id": "P5-N092",
       "kind": "work",
       "title": "A status shown on each criterion",
-      "outcome": "Each criterion in a node's table shows a status: for one an automated test implements, the result of its last run; for a node under review, the reviewer's verdict on it.",
-      "stage": "identified",
+      "outcome": "Criteria are a field of the node record, and each row of the criteria table shows a status: the reviewer's verdict on that criterion, and, where an automated test implements it, that test's last result.",
+      "stage": "planned",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -3210,9 +3210,9 @@
       ],
       "hold": null,
       "start": "auto",
-      "nextStep": "execute",
+      "nextStep": "break down",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p5-n092-criterion-status.md",
         "spec": null
       },
       "done": null,
@@ -33435,7 +33435,7 @@
       "id": "T985",
       "node": "P5-N092",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtZcjZcbnRkaQLc6qj",
@@ -33444,13 +33444,20 @@
         "out": null
       },
       "opened": "2026-12-07T03:00:38Z",
-      "closed": null,
+      "closed": "2026-12-07T03:13:39Z",
       "base": "9f5ac8b2a4288e62dcafb2b600ae2ae6c184b583",
-      "ref": null,
-      "pr": null,
-      "summary": "Plan P5-N092: a status shown on each criterion. Cut it into chunks, write the criteria list, name the outcome and title.",
+      "ref": "1c788a2",
+      "pr": "majodali/project-orchestrator#254",
+      "summary": "D582 answered: criteria become a field of the node record. The plan fixes the field, and cuts the node into three children — the field and the migration of 77 note lists; the reviewer's verdict per criterion; a test's result, after P6-N007. Measured at f4071db: only 1 of 59 live work nodes answers a list from its note.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan: a status shown on each criterion",
+          "path": "docs/plans/p5-n092-criterion-status.md",
+          "report": true
+        }
+      ]
     },
     {
       "id": "T986",
@@ -43410,6 +43417,56 @@
       "rationale": "Asked by T989 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D623",
+      "node": "P5-N092",
+      "question": "Do the 58 live work nodes whose criteria sit in a plan or specification document get a backfill of the new criteria field, or does a node gain criteria only at its next planning close?",
+      "options": [
+        "A. Yes, backfill the 58 live nodes from their own documents, skipping any node with an open task and naming those skipped",
+        "B. No backfill; a node gains criteria at its next planning close, and nodes past planning never do",
+        "C. Backfill only the nodes at identified, planned and specified, leaving the nodes under review without a field"
+      ],
+      "default": "A. Yes, backfill the 58 live nodes from their own documents, skipping any node with an open task and naming those skipped",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T985 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D624",
+      "node": "P5-N092",
+      "question": "Where does a per-criterion test result come from: the service reading a per-test report from the node's tool run (P6-N007's atVerify point), the session reporting it at its close, or no result at all?",
+      "options": [
+        "A. The service reads a per-test report from the node's tool run at P6-N007's atVerify point, keyed by the test a criterion names",
+        "B. The execute or verify close reports it, per criterion, with the test's name and its last result",
+        "C. A criterion names its test and the table links to it, showing no result"
+      ],
+      "default": "A. The service reads a per-test report from the node's tool run at P6-N007's atVerify point, keyed by the test a criterion names",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T985 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D625",
+      "node": "P5-N092",
+      "question": "Ratify or strike the two terms this plan introduces: criterion verdict (a reviewer's met, not met or not assessed on one criterion) and criterion status (what the table's status column shows for a row).",
+      "options": [
+        "Ratify both",
+        "Strike both, and the children's documents use other words",
+        "Ratify one and strike the other, saying which"
+      ],
+      "default": "Ratify both",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T985 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
