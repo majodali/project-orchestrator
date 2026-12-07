@@ -30,6 +30,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- The project's measures and their trend in the UI (P5-N114) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 
 ## In flight
@@ -38,7 +39,6 @@ Gated nodes:
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1012
 - Criteria as a field of the node record (P5-N126) [majodali/project-orchestrator-service] [verifying] — T1050
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
-- Verification of The project's measures and their trend in the view (P5-N133) [majodali/project-orchestrator-service] [specified] — T1048
 - Fires that start no session: cause fixed and shown in the UI (P2-N252) [majodali/project-orchestrator-service] [executing] — T1024
 - The rework rule on the pages (P2-N256) [executing] — T1038
 - A write that answers an error only when nothing was committed (P2-N258) [majodali/project-orchestrator-service] [executing] — T1049
@@ -53,7 +53,6 @@ Gated nodes:
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
 - Workflow runs awaiting the owner's approval shown in the UI (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
-- The project's measures and their trend in the UI (P5-N114) [majodali/project-orchestrator-service] [verifying]
 - Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -98,6 +97,7 @@ Gated nodes:
 ## Blocked
 
 - Verification of Criteria as a field of the node record (P5-N130) [majodali/project-orchestrator-service] [specified] — T1044: PR #201 cannot be merged: main moved to dc7a975 (P6-N056's tools field) and git merge-tree gives content conflicts in src/model/schema.ts, loop.ts, mutations.ts, src/stateTools.ts, test/loop.test.ts and test/loopFixes.test.ts. All eight criteria are met at head 91090b7, all seven checks green. The rework merges main, keeps both fields, and asserts 30 tools.
+- Verification of The project's measures and their trend in the view (P5-N133) [majodali/project-orchestrator-service] [specified] — T1048: Criteria 10, 11 and 18 all met at #193's head, the rework's citations included; my build, lint, format and test runs pass. Verification fails because #193 cannot be merged: it conflicts with origin/main in test/loopFixes.test.ts, the tool-count assertion. The rework merges main and takes 30.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## Paused by a hold or a park above
@@ -1155,7 +1155,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The project's seven value measures are computed from fields and named events alone, over five windows, and the view shows each as a trend.
     after P5-N111 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
     Note: Slot 4 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criteria are plan criteria 10 and 11, with what that specification's "What each child adds to its plan criteria" adds for child 4: the four events the measures need do not exist (refinement 1), so the slice that reads a measure writes its event; the decision record gains opened, optional with no default, written only by decision_open, and decision wait reads it against decided (refinement 2), which leaves two new journal events, step-offered and close-refused; bare fires reuse answeredFires over a window (refinement 3); hand actions count the four WriteEventKind values, a hand merge named in the answer as a gap rather than counted, and a notice sets no kind (refinement 4); run_read and P6-N011's own figures are unchanged. D605, answered 2026-12-07, adds a seventh measure to the plan's six: lead time, the days from a node being added to it being done. The node record carries no added date — its fields today are after, docs, done, fence, hold, id, kind, mergeRule, nextStep, note, outcome, parent, repository, stage, start and title — and a state-written line names the node but tells a node_add from any other write only by its note text, which plan criterion 11 forbids as a source. So lead time takes an added field on the node record, optional with no default, written only by node_add, read against done, and answering null with its reason for a node added before the field existed (RU-019), the same shape refinement 2 gives the decision's opened. D605 also asks that lead time be read against a node's complexity and the value it delivered. That is P5-N101's eleventh child, not this one: the owner's words say both depend on the project's target domain model where there is one, so they may wait or be entered as estimates. Enters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence).
-    - check: **Verification of The project's measures and their trend in the view** (P5-N133, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The project's measures and their trend in the view** (P5-N133, specified, blocked: T1048: Criteria 10, 11 and 18 all met at #193's head, the rework's citations included; my build, lint, format and test runs pass. Verification fails because #193 cannot be merged: it conflicts with origin/main in test/loopFixes.test.ts, the tool-count assertion. The rework merges main and takes 30.) [majodali/project-orchestrator-service]
       P5-N114 is verified against its outcome.
       [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
   - **Entries grouped by cause and the node a repeat gets** (P5-N115, done 2026-12-07) [majodali/project-orchestrator-service]
