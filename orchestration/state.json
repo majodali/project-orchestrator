@@ -3408,10 +3408,7 @@
       "parent": "P5-N126",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1044: PR #201 cannot be merged: main moved to dc7a975 (P6-N056's tools field) and git merge-tree gives content conflicts in src/model/schema.ts, loop.ts, mutations.ts, src/stateTools.ts, test/loop.test.ts and test/loopFixes.test.ts. All eight criteria are met at head 91090b7, all seven checks green. The rework merges main, keeps both fields, and asserts 30 tools."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -35863,7 +35860,8 @@
       "pr": "majodali/project-orchestrator-service#201",
       "summary": "Rework of PR #197 (T1037's Test-check failure): branched from its head and updated test/loopFixes.test.ts's stale tool-count assertion (and test title) from 28 to 30, matching the merged tree's actual tools/list length. Nothing else changed. Opened PR #201, superseding #197.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#203"
     },
     {
       "id": "T1042",
@@ -36176,7 +36174,7 @@
       "id": "T1050",
       "node": "P5-N126",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrP7Peegy5yy6HGhUf",
@@ -36185,11 +36183,11 @@
         "out": null
       },
       "opened": "2026-12-07T22:13:06Z",
-      "closed": null,
+      "closed": "2026-12-07T22:26:37Z",
       "base": "94897b67c6e8b1e0c7a522fe19197c461998ca00",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework PR #201: merge main (now at dc7a975, P6-N056's tools field) and resolve content conflicts, keeping both the criteria field work and the new tools field.",
+      "ref": "366d96a2c20f0a71e7ac52446947cb75f72f73ea",
+      "pr": "majodali/project-orchestrator-service#203",
+      "summary": "Rework of PR #201: branched from its head, merged main (P6-N056's tools field, dc7a975), resolved content conflicts in schema.ts, loop.ts, mutations.ts, stateTools.ts and both test files by keeping both fields. Tool-count assertion stays at 30. Opened PR #203, superseding #201. Build/test(1823 passed)/lint/format/ops-iam-drift green; browser-checks and sam validate not confirmed here.",
       "notes": null,
       "taken": "service"
     }
