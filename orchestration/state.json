@@ -45200,10 +45200,10 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-07. Waiting on you: (1) the preview deploy role carries an inline policy named preview-deploy; Ops apply wants it named project-orchestrator-service-preview-deploy-permissions. The recreated production role is good: a Deploy rerun passed. (2) D594: the 22 renames of the first title round, in majodali/project-orchestrator#238. (3) D592 and D591: how a run waiting for your approval shows (P5-N096). (4) D595: P2-N252's live demonstration. (5) The mirror check for P2-N195 cannot be made yet: no workflow sets HELD_STATE on the preview. D423 closures: 66 of 100.",
-    "at": "2026-12-07T01:01:56Z",
+    "text": "2026-12-07. Waiting on you: (1) D635, the containment check for P2-N233: do owner action O12 (one empty IAM role, ops-containment-check-throwaway, and one repository variable), merge majodali/project-orchestrator-service#194 by hand, run the workflow Ops containment check and approve the operations environment; the steps are in the assistant session. (2) D633 (P5-N126): how the criteria migration's run is discharged. (3) D594, the 22 renames. Done today: the first apply from source control; the mirror check on the fixture; blind review claim named. D423 closures: 80 of 100.",
+    "at": "2026-12-07T08:58:41Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "7a70d6f117f89d0e968c44ef270d7b42fba90138"
+    "sha": "9aad5f6fa7fcfa51c2f015cd76a1e70d6e9c741a"
   },
   "lines": {
     "P1": {
