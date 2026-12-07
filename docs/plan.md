@@ -8,6 +8,10 @@ its stage and its outcome. The state file holds the rest.
 
 ## Waiting on the owner
 
+Open decisions:
+
+- D643 on Verification of The project's measures and their trend in the view (P5-N133) [majodali/project-orchestrator-service]: Fire: too many bare attempts: P5-N133 verify has been fired twice since its last close with no task opened by the sessions those fires started. Default: acknowledge
+
 Gated nodes:
 
 - Allegro's plan state in its own repository (P6-N004): start needs the owner's approval

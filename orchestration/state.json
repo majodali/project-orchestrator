@@ -46011,6 +46011,21 @@
       "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D643",
+      "node": "P5-N133",
+      "question": "Fire: too many bare attempts: P5-N133 verify has been fired twice since its last close with no task opened by the sessions those fires started.",
+      "options": [
+        "acknowledge",
+        "press P5-N114's Fire again button in the view"
+      ],
+      "default": "acknowledge",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
