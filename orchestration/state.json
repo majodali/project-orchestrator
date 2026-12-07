@@ -3300,6 +3300,28 @@
       "note": "Child B of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the eight items under Criteria of child B in that document. The verdicts field is its The verdict and the column its The status column; neither is reopened. Waits for P5-N126, whose criteria field the verdicts are keyed to. The whole-node judgement, verifyJudgementOf, is unchanged. D625, parked and open on P5-N092, ratifies or strikes the terms criterion verdict and criterion status; its default is to ratify both, and this child's words follow whatever it says. No fence and no acceptance check, for child A's reasons (D429, D532)."
     },
     {
+      "id": "P5-N128",
+      "kind": "work",
+      "title": "A test's result on each criterion",
+      "outcome": "A criterion may name the automated test that implements it, and the table shows that test's last result and when it ran.",
+      "stage": "identified",
+      "parent": "P5-N092",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P5-N126",
+        "P6-N007"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n092-criterion-status.md",
+        "spec": null
+      },
+      "done": null,
+      "note": "Child C of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Entered identified, not specified: where a per-test result comes from is D624, parked and open on P5-N092, its default the service reading a per-test report from the node's tool run at P6-N007's atVerify point. Nothing here pre-empts it, and this node's own plan step writes its criteria once it is answered. Waits for P5-N126, whose criteria field an entry's test name would sit in, and for P6-N007, the tool points, which is planned and unbuilt. The service runs no project command and holds no checkout (P6-N006, P6-N007): this child reads a report, it does not produce one. No fence and no acceptance check, for child A's reasons (D429, D532)."
+    },
+    {
       "id": "P5-N093",
       "kind": "work",
       "title": "The review of the entire tree's titles and when it recurs",
