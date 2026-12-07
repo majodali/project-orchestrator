@@ -35352,7 +35352,7 @@
       "id": "T1030",
       "node": "P2-N233",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mr1MhrdcSUizWgTkEg",
@@ -35361,11 +35361,11 @@
         "out": null
       },
       "opened": "2026-12-07T19:01:03Z",
-      "closed": null,
+      "closed": "2026-12-07T19:09:04Z",
       "base": "0aaa2bd87c4261ea8432e610c1a16d6d79ff3541",
       "ref": null,
-      "pr": null,
-      "summary": "Record criterion 12's four containment attempts (run 47894994053) in a document, as C1b (P2-N233) does per docs/runbook.md O12.",
+      "pr": "majodali/project-orchestrator-service#196",
+      "summary": "Added docs/ops-containment-check-first-run.md, recording criterion 12's four denied attempts from run 47894994053, as docs/ops-apply-first-run.md does for criterion 11. PR #196: Build, Lint, Format, Browser checks, SAM validate, ops/iam drift all green. Test fails — a pre-existing, unrelated stale assertion, already failing on main's own latest push.",
       "notes": null,
       "taken": "service"
     }
@@ -45521,6 +45521,21 @@
       "rationale": "Asked by T1025 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D641",
+      "node": "P2-N233",
+      "question": "test/loopFixes.test.ts:1468 asserts tools/list has length 28 (\"lists twenty-eight tools\"). PR #190 (P5-N099) added the line_set tool, so the server now lists 29; main's own latest push (commit 110584f) already fails its Test check the same way, for a reason unrelated to this pull request. Update the count to 29?",
+      "options": [
+        "Update test/loopFixes.test.ts to expect 29 tools (and retitle the test accordingly)",
+        "Something else — tell us why"
+      ],
+      "default": "Update test/loopFixes.test.ts to expect 29 tools and retitle the test \"lists twenty-nine tools\"; Test then passes again on main and on this pull request",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1030 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -45927,6 +45942,26 @@
         "node": "P5-N130"
       },
       "text": "task_close for T1029 on P5-N130 (verify) refused at 2026-12-07T19:06:53Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
+    },
+    {
+      "id": "IE-29",
+      "at": "2026-12-07T19:09:04Z",
+      "source": "session",
+      "by": "session_015Vm2Mr1MhrdcSUizWgTkEg",
+      "place": {
+        "node": "P2-N233"
+      },
+      "text": "test/loopFixes.test.ts:1468 hardcodes tools/list length 28; PR #190 (P5-N099, line_set) made the real count 29, failing Test on main itself since that merge (commit 110584f)."
+    },
+    {
+      "id": "IE-30",
+      "at": "2026-12-07T19:09:04Z",
+      "source": "session",
+      "by": "session_015Vm2Mr1MhrdcSUizWgTkEg",
+      "place": {
+        "node": "P2-N233"
+      },
+      "text": "task_open(P2-N233, execute, idempotencyKey p2n233-execute-claim-1) first answered Internal Server Error; the resend with the same key showed it had committed (T1030). Matches P2-N258."
     }
   ]
 }
