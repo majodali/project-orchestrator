@@ -3280,7 +3280,7 @@
       "kind": "work",
       "title": "The plan line's name and purpose in the service",
       "outcome": "The state file may carry a name and a one-sentence purpose for each plan line, written by line_set, warned about by the check, and shown by docs/plan.md's rendering and the view's node tree above that line's roots.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N099",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3291,7 +3291,7 @@
         "plan": "docs/plans/p5-n099-plan-line-names.md",
         "spec": "docs/specs/p5-n099-plan-line-names.md"
       },
-      "done": null,
+      "done": "2026-12-07",
       "note": "Child A of P5-N099, entered by the break down step T946, 2026-12-07. Criteria: the thirteen of \"Criteria of child A, in the service repository\" in docs/specs/p5-n099-plan-line-names.md, with criterion 4 amended by T946 from invariant 16 to invariant 17 — invariant 16 is already taken by the acceptance-check disjointness rule in the deployed service (src/model/check.ts at 7fdb16a) and is documented by P6-N045. No fence: the work is src/ and test/ of the service repository, which no fence in the registry admits, and a fence that did would be a root fence, the owner's (the specification, refinement 5). No acceptance check (D532). Entered specified, not identified as the specification said: its criteria are already written, and the planner's page enters a child specified when they are."
     },
     {
@@ -3299,7 +3299,7 @@
       "kind": "check",
       "title": "Verification of The plan line's name and purpose in the service",
       "outcome": "P5-N104 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N104",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3310,7 +3310,7 @@
         "plan": "docs/plans/p5-n099-plan-line-names.md",
         "spec": "docs/specs/p5-n099-plan-line-names.md"
       },
-      "done": null,
+      "done": "2026-12-07",
       "note": null
     },
     {
@@ -32475,7 +32475,7 @@
       "id": "T967",
       "node": "P5-N106",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtmjF8XQEffB1hk28J",
@@ -32484,13 +32484,31 @@
         "out": null
       },
       "opened": "2026-12-07T01:59:33Z",
-      "closed": null,
+      "closed": "2026-12-07T02:06:50Z",
       "base": "c92e761ad7d008699618e278ee919cf05cabd2df",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N104, the plan line's name and purpose in the service, against its criteria after the rework that followed T959's blocked verdict.",
+      "ref": "8a3a9c621df1b59399b909e4bcc53e6daab8874f",
+      "pr": "majodali/project-orchestrator-service#182",
+      "summary": "Closed. All thirteen criteria met at head 8a3a9c6. T959's three failures are fixed: name bound 80, no grouping when `lines` is absent, main merged. Old and new renderers byte-identical over the real state file (964,081 bytes). Build, lint, format, 1586 tests pass in a clone; merged into main, 1608 pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "PR #182's body still says name is \"at most 60 characters\"; schema.ts, the tool description and criterion 1 all say 80 (T964 raised it). The body is not the deliverable."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No assertion exercises applySearchToLineHeaders (criterion 10's search rule): it rests on code read and the Browser checks, not a test. Criterion 11 does not require one."
+        },
+        {
+          "kind": "process",
+          "text": "T964 adjusted ten pre-existing test files for invariant 17's new warning; modelOrder.test.ts's title-idiom assertion narrowed to invariant 4. A specified consequence of criterion 4."
+        },
+        {
+          "kind": "process",
+          "text": "Once this deploys, invariant 17 raises six new warnings on this project's state file (P1-P6 unnamed) until P5-N105 writes the entries. Warnings, never violations."
+        }
+      ]
     },
     {
       "id": "T968",

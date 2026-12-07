@@ -31,6 +31,7 @@ Gated nodes:
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [identified]
 - The review rules (P6-N009) [majodali/project-orchestrator-service] [identified]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
+- The plan line's name and purpose in the process pages (P5-N105) [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing]
@@ -41,7 +42,6 @@ Gated nodes:
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [verifying] — T958
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - Verification of The deployment wait's row in the vocabulary (P5-N110) [specified] — T968
-- Verification of The plan line's name and purpose in the service (P5-N106) [majodali/project-orchestrator-service] [specified] — T967
 - Continual improvement built into the orchestrator (P5-N101) [planned] — T969
 
 ## In progress, children carry the work
@@ -52,7 +52,6 @@ Gated nodes:
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - The deployment wait's row in the vocabulary (P5-N109) [verifying]
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [broken-down]
-- The plan line's name and purpose in the service (P5-N104) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -73,7 +72,6 @@ Gated nodes:
 - The view's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [identified] — after A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service]
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [specified] — after Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service]
-- The plan line's name and purpose in the process pages (P5-N105) [specified] — after The plan line's name and purpose in the service (P5-N104) [majodali/project-orchestrator-service]
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
 - The order of work read from the edges (P3-N029) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service], This project's nodes in the outcome-and-edge form (P3-N008)
@@ -467,16 +465,13 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   Each plan line carries a name and a one-sentence purpose in the state file, written by a service tool, and docs/plan.md and the view show them above that line's roots.
   [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md)
   Note: Added at the owner's instruction, 2026-12-06 (D583, raised by the planner of P5-N093 in T924 and answered with the default). The planner's finding: the plan's top level is 105 root nodes in one flat list (9 in P1, 13 in P6, 19 in P5, 4 in P3, 21 in P4, 39 in P2), and a plan line has no title or purpose sentence in the state file, in docs/plan.md or in the view. No node title can fix that. The plan step settles the field in the state file and who writes the six names and purposes; the words themselves are the owner's to approve. Recorded 2026-12-07 at the owner's instruction. The six names are the owner's (D590), with one correction the owner made the same day: P6 is "Requirements for adoption by Allegro" ("Good catch - I did mean \"Requirements\""). So: P1 Orchestrator v1; P2 The Orchestrator Service; P3 Improved project model: outcomes, evidence and dependencies; P4 Orchestrator v2: a formal data model; P5 User experience; P6 Requirements for adoption by Allegro. The owner asked that names carry more detail and not need familiarity with the context; the purposes are written to that. A further criterion, from the owner: "Another UX note - the six plan-lines sometimes change order in the hierarchical view. We should be able to change order if needed, but it shouldn't happen by surprise." The lines keep one order in the tree, in docs/plan.md and wherever else they are listed; the order is held in the state file and changes only by a write that names the new order, never by a node being added, finished or re-read. A test covers it, and the pull request says what made the order change before.
-  - **The plan line's name and purpose in the service** (P5-N104, verifying) [majodali/project-orchestrator-service]
+  - **The plan line's name and purpose in the service** (P5-N104, done 2026-12-07) [majodali/project-orchestrator-service]
     The state file may carry a name and a one-sentence purpose for each plan line, written by line_set, warned about by the check, and shown by docs/plan.md's rendering and the view's node tree above that line's roots.
     [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md)
     Note: Child A of P5-N099, entered by the break down step T946, 2026-12-07. Criteria: the thirteen of "Criteria of child A, in the service repository" in docs/specs/p5-n099-plan-line-names.md, with criterion 4 amended by T946 from invariant 16 to invariant 17 — invariant 16 is already taken by the acceptance-check disjointness rule in the deployed service (src/model/check.ts at 7fdb16a) and is documented by P6-N045. No fence: the work is src/ and test/ of the service repository, which no fence in the registry admits, and a fence that did would be a root fence, the owner's (the specification, refinement 5). No acceptance check (D532). Entered specified, not identified as the specification said: its criteria are already written, and the planner's page enters a child specified when they are.
-    - check: **Verification of The plan line's name and purpose in the service** (P5-N106, specified) [majodali/project-orchestrator-service]
-      P5-N104 is verified against its outcome.
-      [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md)
   - **The plan line's name and purpose in the process pages** (P5-N105, specified)
     The six plan lines carry their names and purposes in the state file, and the state model, the task loop and the vocabulary describe the section, its writer and its warnings, the pin naming the renderer's commit.
-    after P5-N104 · [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md)
+    after P5-N104, P6-N045 · [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md)
     Note: Child B of P5-N099, entered by the break down step T946, 2026-12-07. Criteria: the nine of "Criteria of child B, in this repository" in docs/specs/p5-n099-plan-line-names.md, with criterion 1 now writing the owner's own six names (D590, 2026-12-07) and the purposes the plan redrafts, criterion 3 judging the purposes only, and criterion 4 amended from invariant 16 to invariant 17. Waits on P5-N104 because line_set, the renderer and the view must be deployed first, and on P6-N045 because that node puts invariant 16 on the state model's invariant list, which invariant 17 is numbered after. No acceptance check (D532). Entered specified, not identified as the specification said: its criteria are already written.
 - **A node's verification and each step's firing shown in the view** (P5-N100, done 2026-12-07) [majodali/project-orchestrator-service]
   A node's row and panel say in plain words where its verification stands and whether each offered step was fired and taken, and a fire that started no session can be fired again from the view.
