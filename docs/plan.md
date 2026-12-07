@@ -40,6 +40,7 @@ Gated nodes:
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [planned] — T944
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [specified] — T946
 - Continual improvement built into the orchestrator (P5-N101) [identified] — T947
+- Verification of The plan always checked by the version that wrote it (P2-N253) [specified] — T948
 
 ## In progress, children carry the work
 
@@ -1123,6 +1124,9 @@ Documents: [plan](plans/orchestration-service.md).
     docs/process/how-we-work.md says in three sentences what keeps the installed service package, this repository's pin of it and the service address a session holds current.
     after P2-N228, P2-N229, P2-N230 · [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
     Note: Child D of P2-N218, entered by its break down step (T856). Criteria: 12, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work. It waits for P2-N228, P2-N229 and P2-N230 (after), so the page describes the three copies as they were built rather than as they were planned. That is its whole reason for being a child of its own. Criterion 12 wants three sentences, not a section: docs/process/how-we-work.md is the one page on the process and stays readable.
+  - check: **Verification of The plan always checked by the version that wrote it** (P2-N253, specified)
+    P2-N218 is verified against its outcome.
+    [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
 - **Operations on AWS from source control, with guardrails** (P2-N223, broken-down) [majodali/project-orchestrator-service]
   The owner changes the service's AWS configuration, the deploy roles included, by merging a pull request and approving one GitHub environment, from a phone, with every change in source control and bounded by guardrails AWS enforces.
   [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)
