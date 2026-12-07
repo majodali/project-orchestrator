@@ -258,7 +258,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The checks on every push to main** (P2-N205) [majodali/project-orchestrator-service] — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A committed write replayed when its answer is lost** (P2-N206) [majodali/project-orchestrator-service] — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A preview that takes the smoke test's settings from the ref it deploys** (P2-N207) [majodali/project-orchestrator-service] — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
-- [x] **An open task gone quiet raised to the triager and the view** (P2-N211) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
+- [x] **An open task gone quiet raised to the triager and the UI** (P2-N211) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The plan always checked by the version that wrote it** (P2-N218) — When: 2026-12-07. Status: done. Pointer: [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md).
 - [x] **The installed package checked against the pin** (P2-N228) — When: 2026-12-05. Status: done. Pointer: [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md).
 - [x] **The check run by the deployed service's own version** (P2-N229) — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md).

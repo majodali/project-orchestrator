@@ -309,7 +309,7 @@ Dependencies are in the state file, not in sibling order.
   - P2-N205 [done] The checks on every push to main
   - P2-N206 [done] A committed write replayed when its answer is lost
   - P2-N207 [done] A preview that takes the smoke test's settings from the ref it deploys
-  - P2-N211 [done] An open task gone quiet raised to the triager and the view
+  - P2-N211 [done] An open task gone quiet raised to the triager and the UI
   - P2-N218 [done] The plan always checked by the version that wrote it — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
     - P2-N228 [done] The installed package checked against the pin — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
     - P2-N229 [done] The check run by the deployed service's own version — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md

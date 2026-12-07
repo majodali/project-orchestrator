@@ -10102,7 +10102,7 @@
     {
       "id": "P2-N211",
       "kind": "work",
-      "title": "An open task gone quiet raised to the triager and the view",
+      "title": "An open task gone quiet raised to the triager and the UI",
       "outcome": "An open task with no write for a set time raises one event to the triager and shows in the view, so a session that stopped or waits on a permission is seen within the hour.",
       "stage": "done",
       "parent": "P2-N001",
