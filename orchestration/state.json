@@ -45965,6 +45965,16 @@
         "node": "P2-N233"
       },
       "text": "task_open(P2-N233, execute, idempotencyKey p2n233-execute-claim-1) first answered Internal Server Error; the resend with the same key showed it had committed (T1030). Matches P2-N258."
+    },
+    {
+      "id": "IE-31",
+      "at": "2026-12-07T19:12:16Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N130"
+      },
+      "text": "task_close for T1029 on P5-N130 (verify) refused at 2026-12-07T19:12:13Z: majodali/project-orchestrator-service#188 cannot be merged: it conflicts with its base branch. GitHub's own answer: mergeable false, mergeable_state dirty. Nothing wa"
     }
   ]
 }
