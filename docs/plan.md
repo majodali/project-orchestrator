@@ -19,6 +19,7 @@ Gated nodes:
 
 - Allegro's plan state in its own repository (P6-N004): start needs the owner's approval
 - Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]: start needs the owner's approval
+- Title round due (P5-N135): start needs the owner's approval
 - Article 8 amendment proposal (P3-N012): Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.
 - This project's nodes in the outcome-and-edge form (P3-N008): owner review of the plan
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service]: held for: the merge rule owner-approves on P2-N195
@@ -1175,6 +1176,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Lead time is read beside a node's complexity and the value it delivered, both taken from the project's target domain model where it has one and entered as estimates where it has not.
     after P5-N114 · [plan](plans/p5-n101-continual-improvement.md)
     Note: Added by the break down task T974, 2026-12-07, and not one of the ten children of P5-N101's specification. It carries the second half of D605, answered after that specification was written, which the ten do not cover. The owner's words: "I agree with adding lead time, but we also need a way to correlate lead time with complexity and delivered value. Both of these depend on the target domain model, if there is one, so these may need to wait, or be entered as estimates." Lead time itself is the seventh value measure and belongs to the measures child, P5-N114. This node is the correlation: where a node's complexity and the value it delivered come from, how each is recorded when the project has no target domain model to take it from, and how the view shows lead time against them. Entered identified, not specified, for two reasons. Nothing in the plan or the specification settles how complexity or delivered value is estimated, so a planner decides it rather than an implementer guessing. And the owner's answer says the two may need to wait: waiting here holds nothing else, because no other child depends on this one. It waits for P5-N114, which gives it lead time to read. Enters with no fence, as its siblings in the service repository do, and gains one with an acceptance check before its execute task opens (the specification, The fence, and why nothing carries an acceptance check).
+- **Title round due** (P5-N135, identified)
+  A new title round reads the whole tree again, due by node count or time since the last round.
+  Note: Due when either holds: 100 nodes added since the 2026-12-06 round, or 30 days since that date (2026-12-06, so by 2027-01-05). The 2026-12-06 round's highest node identifier in each plan line: P1-N017, P2-N253, P3-N032, P4-N079, P5-N101, P6-N047. Entered at the applying task's close (T1034), per docs/specs/p5-n093-whole-tree-titles.md, *The next round*.
 
 ### Requirements for adoption by Allegro (P6)
 

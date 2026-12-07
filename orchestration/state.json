@@ -4110,6 +4110,25 @@
       "note": "Added by the break down task T974, 2026-12-07, and not one of the ten children of P5-N101's specification. It carries the second half of D605, answered after that specification was written, which the ten do not cover. The owner's words: \"I agree with adding lead time, but we also need a way to correlate lead time with complexity and delivered value. Both of these depend on the target domain model, if there is one, so these may need to wait, or be entered as estimates.\"\n\nLead time itself is the seventh value measure and belongs to the measures child, P5-N114. This node is the correlation: where a node's complexity and the value it delivered come from, how each is recorded when the project has no target domain model to take it from, and how the view shows lead time against them.\n\nEntered identified, not specified, for two reasons. Nothing in the plan or the specification settles how complexity or delivered value is estimated, so a planner decides it rather than an implementer guessing. And the owner's answer says the two may need to wait: waiting here holds nothing else, because no other child depends on this one. It waits for P5-N114, which gives it lead time to read.\n\nEnters with no fence, as its siblings in the service repository do, and gains one with an acceptance check before its execute task opens (the specification, The fence, and why nothing carries an acceptance check)."
     },
     {
+      "id": "P5-N135",
+      "kind": "work",
+      "title": "Title round due",
+      "outcome": "A new title round reads the whole tree again, due by node count or time since the last round.",
+      "stage": "identified",
+      "parent": "P5-N001",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Due when either holds: 100 nodes added since the 2026-12-06 round, or 30 days since that date (2026-12-06, so by 2027-01-05). The 2026-12-06 round's highest node identifier in each plan line: P1-N017, P2-N253, P3-N032, P4-N079, P5-N101, P6-N047. Entered at the applying task's close (T1034), per docs/specs/p5-n093-whole-tree-titles.md, *The next round*."
+    },
+    {
       "id": "P3-N001",
       "kind": "work",
       "title": "Improved project model: outcomes, evidence and dependencies",
