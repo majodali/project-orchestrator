@@ -34,7 +34,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [planned]
-- The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [specified]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
@@ -42,6 +41,7 @@ Gated nodes:
 
 ## In flight
 
+- The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1012
 - Verification of Criteria as a field of the node record (P5-N130) [majodali/project-orchestrator-service] [specified] — T1008
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - Verification of A name and a purpose for each plan line (P5-N124) [majodali/project-orchestrator-service] [specified] — T1010
@@ -1267,7 +1267,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     A project setting gives a verify claim the diff, the changed files and the node's documents under their own caps, and marks the pull request's description and the worker's close summaries withheld.
     [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
     Note: Slot A1 of P6-N009 (its specification, The children as field values). Criteria: the eleven of Criteria of child A1, the withholding verify claim, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The setting and the withholding claim, unreopened. No fence: the registry holds none for majodali/project-orchestrator-service and a root fence there is the owner's (D609, open on P5-N096). No acceptance check (D532).
-  - **The verify refusal and the higher review** (P6-N051, specified) [majodali/project-orchestrator-service]
+  - **The verify refusal and the higher review** (P6-N051, executing) [majodali/project-orchestrator-service]
     A verify is refused to the session that closed the node's previous one, a node carries the questions its specification fixes, and a parent's check node is fired as a higher review.
     after P6-N050 · [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
     Note: Slot A2 of P6-N009 (its specification, The children as field values). Criteria: the twelve of Criteria of child A2, the verify refusal and the higher review, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The refusal of a second verify by one session and The higher review, unreopened. Waits for P6-N050, whose claim its higher review extends. Criteria 4 to 7 and 9 are written on D614's default, the questions field; another answer revises those five and no other, in the service document, before this node is executed (the specification, What the open asks leave). D613 leaves the fallback to the reviewer target in force, so rule 5's stronger model is not yet in force. No fence (D609, open on P5-N096). No acceptance check (D532).

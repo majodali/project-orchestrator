@@ -947,7 +947,7 @@
       "kind": "work",
       "title": "The verify refusal and the higher review",
       "outcome": "A verify is refused to the session that closed the node's previous one, a node carries the questions its specification fixes, and a parent's check node is fired as a higher review.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P6-N009",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -34504,6 +34504,27 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P5-N115, Entries grouped by cause and the node a repeat gets, against its criteria in the P5-N101 plan and specification.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1012",
+      "node": "P6-N051",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqpFDGnCzCQz33fL3v",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T05:12:20Z",
+      "closed": null,
+      "base": "1a4e063ac2fbefa903d6c00116f1690bf998d106",
+      "ref": null,
+      "pr": null,
+      "summary": "Implement the verify refusal (second verify by the same session) and the parent's higher-review check-node fire, per P6-N009's spec, child A2.",
       "notes": null,
       "taken": "service"
     }
