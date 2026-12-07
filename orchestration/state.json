@@ -42150,9 +42150,11 @@
         "a different set you give"
       ],
       "default": "the six as drafted",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T947 at close.",
+      "chosen": "The six as drafted, plus a seventh: lead time, the days from a node being added to it being done. Lead time is to be read against the node's complexity and the value it delivered; both depend on the project's target domain model where there is one, so they may wait, or be entered as estimates",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended adding lead time, because the six drafted measure waste and none measures value delivered. The correlation with complexity and delivered value is the owner's addition, verbatim in the instruction.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. I agree with adding lead time, but we also need a way to correlate lead time with complexity and delivered value. Both of these depend on the target domain model, if there is one, so these may need to wait, or be entered as estimates.",
       "standing": false,
       "source": null,
       "parked": true
