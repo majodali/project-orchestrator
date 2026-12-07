@@ -3279,6 +3279,27 @@
       "note": "Child A of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the eight items under Criteria of child A in that document. The field is its The field, the migration tool its The note migration, and the parsing rule's move to src/model/criteriaFromNote.ts; none is reopened. Uniqueness is invariant 19, not a schema refinement, so a violation names the node. No fence: this project's registry holds no root fence reaching majodali/project-orchestrator-service, and a root fence is the owner's (D429). No acceptance check (D532). The backfill of the live nodes from their documents (D623) is child D, not this one."
     },
     {
+      "id": "P5-N127",
+      "kind": "work",
+      "title": "The reviewer's verdict on each criterion",
+      "outcome": "A verify close records met, not met or not assessed on each criterion, and the table shows the last verification's verdict on each row.",
+      "stage": "specified",
+      "parent": "P5-N092",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [
+        "P5-N126"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n092-criterion-status.md",
+        "spec": "docs/specs/p5-n092-criterion-status.md"
+      },
+      "done": null,
+      "note": "Child B of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the eight items under Criteria of child B in that document. The verdicts field is its The verdict and the column its The status column; neither is reopened. Waits for P5-N126, whose criteria field the verdicts are keyed to. The whole-node judgement, verifyJudgementOf, is unchanged. D625, parked and open on P5-N092, ratifies or strikes the terms criterion verdict and criterion status; its default is to ratify both, and this child's words follow whatever it says. No fence and no acceptance check, for child A's reasons (D429, D532)."
+    },
+    {
       "id": "P5-N093",
       "kind": "work",
       "title": "The review of the entire tree's titles and when it recurs",

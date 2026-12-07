@@ -104,6 +104,7 @@ Dependencies are in the state file, not in sibling order.
   - P5-N091 [done] A node's criteria shown as a table — plan: plans/p5-n091-criteria-table.md · spec: specs/p5-n091-criteria-table.md
   - P5-N092 [broken-down] A status shown on each criterion — plan: plans/p5-n092-criterion-status.md · spec: specs/p5-n092-criterion-status.md
     - P5-N126 [specified] Criteria as a field of the node record — plan: plans/p5-n092-criterion-status.md · spec: specs/p5-n092-criterion-status.md
+    - P5-N127 [specified] The reviewer's verdict on each criterion — plan: plans/p5-n092-criterion-status.md · spec: specs/p5-n092-criterion-status.md
   - P5-N093 [executing] The review of the entire tree's titles and when it recurs — plan: plans/p5-n093-whole-tree-titles.md · spec: specs/p5-n093-whole-tree-titles.md
   - P5-N096 [broken-down] The view's account of a workflow run held for the owner's approval — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
     - P5-N107 [executing] Deployments waiting for your approval, listed on the plan page — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
