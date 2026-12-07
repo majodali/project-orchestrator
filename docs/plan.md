@@ -41,6 +41,7 @@ Gated nodes:
 ## In flight
 
 - Verification of The counts at the top of the view opening a list of their nodes (P5-N098) [majodali/project-orchestrator-service] [specified] — T943
+- Verification of A node's criteria shown as a table (P5-N102) [majodali/project-orchestrator-service] [specified] — T945
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [planned] — T944
 
 ## In progress, children carry the work
@@ -434,6 +435,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   The node panel shows a node's criteria as a table, one row per criterion read from the node's note by one stated rule, and says where the criteria are when the rule answers none.
   [plan](plans/p5-n091-criteria-table.md), [spec](specs/p5-n091-criteria-table.md)
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks." This node is the first chunk: the table alone, with no status. Criteria live today as numbered lists in a node's note or its plan or specification document; the plan step decides how they are read and whether their form must change. The status on each criterion is the next node, which waits on this one and on the owner.
+  - check: **Verification of A node's criteria shown as a table** (P5-N102, specified) [majodali/project-orchestrator-service]
+    P5-N091 is verified against its outcome.
+    [plan](plans/p5-n091-criteria-table.md), [spec](specs/p5-n091-criteria-table.md)
 - **A status shown on each criterion** (P5-N092, identified) [majodali/project-orchestrator-service]
   Each criterion in a node's table shows a status: for one an automated test implements, the result of its last run; for a node under review, the reviewer's verdict on it.
   after P5-N091

@@ -31616,6 +31616,27 @@
       "summary": "Specify the view's account of a workflow run held for an environment's required reviewer: settle the criteria at execution depth, name the fence and the next step.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T945",
+      "node": "P5-N102",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqrpkEQBK324uca78s",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T00:59:00Z",
+      "closed": null,
+      "base": "2e32f3b81cdd7cc0b6b50ca861be4c33b69d5eaf",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N091, a node's criteria shown as a table, against its criteria and outcome, reading the work in a read-only clone of majodali/project-orchestrator-service.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
