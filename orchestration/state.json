@@ -6946,7 +6946,7 @@
     {
       "id": "P2-N138",
       "kind": "work",
-      "title": "The records of where the state lives",
+      "title": "Documentation of where the plan state lives",
       "outcome": "Every record that says git is the only source of truth is corrected in the change that makes the store authoritative, each one named in that pull request.",
       "stage": "specified",
       "parent": "P2-N025",
