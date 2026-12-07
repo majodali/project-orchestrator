@@ -28,7 +28,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [identified]
 - The review rules (P6-N009) [majodali/project-orchestrator-service] [identified]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - The plan line's name and purpose in the process pages (P5-N105) [specified]
@@ -39,6 +38,7 @@ Gated nodes:
 
 ## In flight
 
+- The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [identified] — T970
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - Continual improvement built into the orchestrator (P5-N101) [planned] — T969
 
