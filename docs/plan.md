@@ -23,7 +23,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [verifying]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
@@ -33,6 +32,7 @@ Gated nodes:
 
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [identified] — T970
 - The review rules (P6-N009) [majodali/project-orchestrator-service] [identified] — T971
+- A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [verifying] — T979
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - The plan line's name and purpose in the process pages (P5-N105) [executing] — T973
 - Continual improvement built into the orchestrator (P5-N101) [broken-down] — T974

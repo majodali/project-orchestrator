@@ -32819,6 +32819,27 @@
       "summary": "Build the thin slice of continual improvement: improvement_add, faults at task_close, the notice route, and the view's open-friction page.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T979",
+      "node": "P5-N091",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsDQXhAkKKA891M4pw",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T02:28:23Z",
+      "closed": null,
+      "base": "b5a6dfed4c6cd615df943fc2db9be65ea77de91e",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: rebase PR #178 onto main to resolve the src/view/nodePanel.ts conflict after #180 merged; change nothing else.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
