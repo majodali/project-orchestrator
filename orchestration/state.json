@@ -44998,6 +44998,16 @@
         "node": "P5-N132"
       },
       "text": "A reviewer cannot read the verified pull request with gh: the service repository is outside this session's GitHub scope, so every service-side review needs add_repo and an anonymous clone."
+    },
+    {
+      "id": "IE-15",
+      "at": "2026-12-07T06:13:27Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N114"
+      },
+      "text": "task_close for T1003 on P5-N114 (execute) refused at 2026-12-07T06:13:26Z: task T1003 is closed, not open"
     }
   ]
 }
