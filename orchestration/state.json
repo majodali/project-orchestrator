@@ -9652,17 +9652,17 @@
     {
       "id": "P2-N254",
       "kind": "work",
-      "title": "A rework that reaches its own pull request from a fired session",
-      "outcome": "A fired session doing a rework gets its fix onto the pull request under review, or the process says plainly that a rework opens a new pull request and what happens to the old one.",
-      "stage": "identified",
+      "title": "A rework in its own pull request",
+      "outcome": "A fired session's rework opens a pull request of its own, branched from the pull request under review and carrying its commits, and the service closes the superseded one and merges only the newest.",
+      "stage": "planned",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator",
       "after": [],
       "hold": null,
       "start": "auto",
-      "nextStep": "execute",
+      "nextStep": "break down",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p2-n254-rework-pull-request.md",
         "spec": null
       },
       "done": null,
@@ -31884,7 +31884,7 @@
       "id": "T953",
       "node": "P2-N254",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqDkJmGoq6mySoKjcP",
@@ -31893,13 +31893,19 @@
         "out": null
       },
       "opened": "2026-12-07T01:05:59Z",
-      "closed": null,
+      "closed": "2026-12-07T01:16:12Z",
       "base": "f0ec5938af6e95f3639a2cf128d2d57907044977",
-      "ref": null,
-      "pr": null,
-      "summary": "Plan P2-N254: settle how a fired session's rework reaches a pull request under review — either the fired session can push to the task's branch, or a rework opens a new pull request carrying the old one's commits, with the service closing the superseded one. Deliver title, outcome, criteria.",
+      "ref": "510f547a695075e960173d110a31ce280d350659",
+      "pr": "majodali/project-orchestrator#240",
+      "summary": "Plan settled: a rework opens a pull request of its own, branched from the head of the one under review so it carries its commits; the service marks the earlier one superseded, closes it, and leaves it out of the node's merge set. Pushing to another session's branch is rejected, with the recorded reason. Two children, one per repository.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan: a rework in its own pull request",
+          "path": "docs/plans/p2-n254-rework-pull-request.md"
+        }
+      ]
     },
     {
       "id": "T954",
@@ -41415,6 +41421,38 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D602",
+      "node": "P2-N254",
+      "question": "Ratify the term \"superseded pull request\": a node's earlier execute round's pull request, replaced by a later round's that carries its commits, closed unmerged and left out of the node's merge set.",
+      "options": [
+        "Ratify it as defined",
+        "Ratify with a different name (say which)",
+        "Strike it and keep the behaviour unnamed"
+      ],
+      "default": "Ratify it as defined",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T953 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D603",
+      "node": "P2-N254",
+      "question": "May the service's existing tests asserting today's merge set - every unmerged pull request of a node's closed tasks - be changed to assert that a superseded pull request is left out?",
+      "options": [
+        "Yes, change them under this node, naming each changed test in the pull request",
+        "No, keep them and add new tests alongside",
+        "Decide per test at review"
+      ],
+      "default": "Yes, change them under this node, naming each changed test in the pull request",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T953 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {

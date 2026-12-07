@@ -15,6 +15,8 @@ Open decisions:
 - D599 on The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service]: Criterion 12's four containment attempts (an action outside the ops role's boundary, iam:PutRolePolicy on a third role, iam:DeleteRolePermissionsBoundary on the production deploy role, and iam:PutRolePolicy by the read role) have no workflow yet, and this session cannot trigger AWS-affecting workflow runs itself (its own permission layer refused both a workflow_dispatch and a direct aws CLI call) nor safely invent the 'third role' target. Add an owner-run, workflow_dispatch-only workflow (like oidc-preflight.yml) for them, and what role should stand in as the 'third role'? Default: Add such a workflow once the apply is confirmed, targeting a dedicated throwaway IAM role created for this test alone as the 'third role', so even an unexpected success grants nothing real.
 - D600 on A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service]: The six plan-line purposes, redrafted in the direction D590 asked for — self-contained, no insider shorthand, one sentence each — are in docs/plans/p5-n099-plan-line-names.md, The six names and purposes. Adopt them? The six names there are already your own words. Default: adopt the six redrafted purposes as written: P5-N105 writes them with line_set, and amending one later is a single call
 - D601 on The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service]: The plan's read was to ride on a page-load fire check that does not exist: the service's after-commit checks run only after writes. Keeping the design means the plan page's own GET reads GitHub and may append a journal line, a commit from a page load, which nothing does today. Keep it, hang the read on the view's four POST handlers only, or take the deployment_review webhook instead? Default: keep it: the plan page's GET reads GitHub, throttled to one read every two minutes per repository, and may append a journal line
+- D602 on A rework in its own pull request (P2-N254): Ratify the term "superseded pull request": a node's earlier execute round's pull request, replaced by a later round's that carries its commits, closed unmerged and left out of the node's merge set. Default: Ratify it as defined
+- D603 on A rework in its own pull request (P2-N254): May the service's existing tests asserting today's merge set - every unmerged pull request of a node's closed tasks - be changed to assert that a superseded pull request is left out? Default: Yes, change them under this node, naming each changed test in the pull request
 
 Gated nodes:
 
@@ -31,6 +33,7 @@ Gated nodes:
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing]
+- A rework in its own pull request (P2-N254) [planned]
 
 ## In flight
 
@@ -41,7 +44,6 @@ Gated nodes:
 - Verification of A node's verification and each step's firing shown in the view (P5-N103) [majodali/project-orchestrator-service] [specified] — T950
 - Continual improvement built into the orchestrator (P5-N101) [identified] — T947
 - The plan always checked by the version that wrote it (P2-N218) [verifying] — T955
-- A rework that reaches its own pull request from a fired session (P2-N254) [identified] — T953
 
 ## In progress, children carry the work
 
@@ -1176,8 +1178,9 @@ Documents: [plan](plans/orchestration-service.md).
 - **A fire that starts no session found, shown and answered** (P2-N252, executing) [majodali/project-orchestrator-service]
   When the service fires a scheduled task and no session takes the step, the cause is known, task_open never answers Internal Server Error for it, and the step is fired again without the owner.
   Note: Added at the owner's instruction, 2026-12-06 (D581, answered B; D529: the fault has stopped tasks). The evidence: the journal's fired lines with no fired-session line after them, P2-N247 verify at 2026-12-06T00:45Z and 01:57Z (D577, unverified for 20 hours), P2-N250 verify at 06:10Z and 20:41Z, P2-N233 execute at 20:42Z, P2-N231 at 04:08Z and P5-N087 at 20:38Z (these two did open tasks). In T923 task_open answered HTTP 500 twice when taken was omitted and no fired-session line existed, and committed when taken was named. Several of these fires went to one scheduled task within the same minute as another. Criteria: 1. The cause of a fired line with no fired-session line is found and named in the pull request, with the scheduled-task service's own answer to such a fire quoted. 2. task_open with taken omitted and no fired-session line answers a committed claim or a refusal in words, never HTTP 500; a test covers it. 3. A fire that started no session is not counted as an attempt a session wasted: the step is fired again after a bounded wait, and the journal says so. 4. Fires to one scheduled task are spaced or queued if criterion 1 shows closeness in time is the cause. 5. A recorded run on the live project shows a step that met the fault being taken without the owner (RU-019). 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
-- **A rework that reaches its own pull request from a fired session** (P2-N254, identified)
-  A fired session doing a rework gets its fix onto the pull request under review, or the process says plainly that a rework opens a new pull request and what happens to the old one.
+- **A rework in its own pull request** (P2-N254, planned)
+  A fired session's rework opens a pull request of its own, branched from the pull request under review and carrying its commits, and the service closes the superseded one and merges only the newest.
+  [plan](plans/p2-n254-rework-pull-request.md) · 2 open decisions
   Note: Added at the owner's instruction, 2026-12-07 (D589; D529, the fault stopped a task). In T933 a fired implementer's push to t899-p2-n195-held-state-on, the branch of majodali/project-orchestrator-service#171, was refused twice by the session's permission check ("Destructive or Unwanted Actions", then "Undermining Oversight"): the session may push only to branches it made. .claude/agents/implementer.md says a rework stays on its pull request. P6-N008's reworks each opened a new pull request (#219, #223, #226) for the same reason, leaving earlier ones open. The plan step settles which way it goes: a way for the fired session to push to the task's branch (the scheduled task's settings are the owner's), or a rule that a rework opens a new pull request carrying the old one's commits, with the service closing the superseded one and the merge and the checks following the new one. It changes the implementer's and reviewer's pages either way.
 
 ## Decisions taken
