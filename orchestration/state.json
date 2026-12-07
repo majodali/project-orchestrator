@@ -3801,7 +3801,10 @@
       "parent": "P5-N114",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1015: Criterion 11 not met: cost per node done and rework and refusals each overlap a P6-N011 figure of run_read (usage, rework) and neither cites it; cost per node done also drops the \"(P6-N011)\" its source cell in the plan carries. Every other criterion met; the service's checks and my own runs pass."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -34715,7 +34718,7 @@
       "id": "T1015",
       "node": "P5-N133",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mt72L3X9ebPQ9qtL4C",
@@ -34724,13 +34727,39 @@
         "out": null
       },
       "opened": "2026-12-07T06:17:06Z",
-      "closed": null,
+      "closed": "2026-12-07T06:25:56Z",
       "base": "db949c5b6f62f74c69746a67610b5b723e8b02b9",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N114, the project's measures and their trend in the view, against its criteria and outcome; report the verdict at close.",
+      "summary": "Criterion 11 not met: cost per node done and rework and refusals each overlap a P6-N011 figure of run_read (usage, rework) and neither cites it; cost per node done also drops the \"(P6-N011)\" its source cell in the plan carries. Every other criterion met; the service's checks and my own runs pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "costPerNodeDone and reworkAndRefusals source strings cite no P6-N011 figure, though each overlaps run_read's usage and rework; bareFires and handActions do cite."
+        },
+        {
+          "kind": "defect",
+          "text": "offeredStepWait declares taskOpens and never uses it: the figure reads the tasks' own opened field. Dead parameter at projectMeasures.ts."
+        },
+        {
+          "kind": "documentation",
+          "text": "decisionWait reads opened against the start of the decided day, so a same-day decision reads 0 hours. Said in the code comment, not in the answer's source."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test asserts any measure's source text, so criterion 11's citation clause is unguarded by the suite."
+        },
+        {
+          "kind": "process",
+          "text": "P5-N114 still carries no fence and no acceptance check, which its note said it gains by node_update before its execute task opens; D609 is unanswered in the registry."
+        },
+        {
+          "kind": "documentation",
+          "text": "bareFires still reaches task opens through parseTaskOpens' note.startsWith(\"task_open \") match, which refinement 3 blesses as the implementation."
+        }
+      ]
     },
     {
       "id": "T1016",
