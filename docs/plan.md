@@ -42,7 +42,6 @@ Gated nodes:
 
 ## In flight
 
-- The acceptance check in the process pages (P6-N045) [verifying] — T957
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [verifying] — T958
 - Verification of The plan line's name and purpose in the service (P5-N106) [majodali/project-orchestrator-service] [specified] — T959
 
@@ -50,6 +49,7 @@ Gated nodes:
 
 - Adoption by Allegro (P6-N001) [broken-down]
 - The acceptance check on a node (P6-N006) [broken-down]
+- The acceptance check in the process pages (P6-N045) [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [broken-down]
@@ -88,7 +88,6 @@ Gated nodes:
 
 ## Blocked
 
-- Verification of The acceptance check in the process pages (P6-N048) [specified] — T956: Criterion 14 not met: neither execute close summary nor PR #230's description records that under D532 this project's state file gains no acceptance check, nor that P6-N006's criterion 9 is met by A1's tests. Criteria 1-13 and 15 met; CI green; PR description also stale on criterion 13.
 - Verification of A node's criteria shown as a table (P5-N102) [majodali/project-orchestrator-service] [specified] — T945: All twenty criteria are met on #178 at f9b407e: build, 1578 tests, lint, format and all 29 browser checks pass, and criterion 15 reads with 0px overflow at 320-414px. The close is refused only because #178 conflicts with main in src/view/nodePanel.ts after #174. Rebase; change nothing else.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
@@ -193,9 +192,6 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's process pages, role pages and vocabulary carry the acceptance check: the field, the disjointness rule, both closes' refusals, and the reviewer's duty to run the command and report its output; the service pin is bumped.
     after P6-N044 · [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-on-a-node.md)
     Note: Slot B of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the fifteen of that document, Criteria of child B. Its repository is this one. After P6-N044: it describes what A1 and A2 enforce, so neither its pages nor the service pin it bumps (criterion 12) can be written before them. Its fence is p6-n006-pages, derived from orchestrator-repo by the break down step, T902, with fence_add. Under D532 this project's state file gains no acceptance check: criterion 14 records that. Entered specified by T902, so it needs no plan or specify step of its own and offers execute.
-    - check: **Verification of The acceptance check in the process pages** (P6-N048, specified, blocked: T956: Criterion 14 not met: neither execute close summary nor PR #230's description records that under D532 this project's state file gains no acceptance check, nor that P6-N006's criterion 9 is met by A1's tests. Criteria 1-13 and 15 met; CI green; PR description also stale on criterion 13.)
-      P6-N045 is verified against its outcome.
-      [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-on-a-node.md)
 - **The tool points on a node** (P6-N007, identified) [majodali/project-orchestrator-service]
   A node names its custom tools at three points — before an execute close, at verification, and after the merge — with a project default, and the service starts each workflow with the node's attributes and reads its pass or fail.
   after P6-N006

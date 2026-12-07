@@ -677,10 +677,7 @@
       "parent": "P6-N045",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T956: Criterion 14 not met: neither execute close summary nor PR #230's description records that under D532 this project's state file gains no acceptance check, nor that P6-N006's criterion 9 is met by A1's tests. Criteria 1-13 and 15 met; CI green; PR description also stale on criterion 13."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -32085,7 +32082,7 @@
       "id": "T957",
       "node": "P6-N045",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Ms2NFa3us7sAD9JQGK",
@@ -32094,11 +32091,11 @@
         "out": null
       },
       "opened": "2026-12-07T01:26:12Z",
-      "closed": null,
+      "closed": "2026-12-07T01:30:31Z",
       "base": "4e3c6970b9b9b0b07a69973adeeb0019113dda55",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: add the two missing records to PR #230 (D532 state-file exemption; P6-N006 criterion 9 met by A1's tests) and fix the stale criterion-13 note in the PR description.",
+      "ref": "80a3923de11d89d056d35ab78bf7a4cdb36bf5de",
+      "pr": "majodali/project-orchestrator#230",
+      "summary": "Fixed PR #230's description: it now records that under D532 this project's state file gains no acceptance check, and that P6-N006's criterion 9 is met by A1's tests (criterion 14); also corrected the stale criterion-13 note (T951 already resynced plugin/agents). All fifteen criteria met. npm run check/test/lint/format and sync_agents --check all pass; CI green.",
       "notes": null,
       "taken": "service"
     },
