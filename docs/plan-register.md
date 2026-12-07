@@ -33,7 +33,7 @@ Dependencies are in the state file, not in sibling order.
     - P6-N043 [done] A node's acceptance check and the disjointness rule — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-in-the-service.md
     - P6-N044 [done] The acceptance check's refusals at the two closes — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-in-the-service.md
     - P6-N045 [done] The acceptance check in the process pages — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-on-a-node.md
-  - P6-N007 [broken-down] The tool points on a node — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-on-a-node.md
+  - P6-N007 [broken-down] Running custom tools at set points in a node's work — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-on-a-node.md
     - P6-N056 [verifying] A node's tools and their resolution — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-service.md
     - P6-N057 [specified] The tool run and the point before an execute close — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-service.md
     - P6-N058 [specified] The tool point at verification — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-service.md

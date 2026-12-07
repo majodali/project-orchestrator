@@ -709,7 +709,7 @@
     {
       "id": "P6-N007",
       "kind": "work",
-      "title": "The tool points on a node",
+      "title": "Running custom tools at set points in a node's work",
       "outcome": "A node names its custom tools at three points — before an execute close, at verification, and after the merge — with a project default; the service starts each with the node's attributes and reads pass or fail.",
       "stage": "broken-down",
       "parent": "P6-N001",
