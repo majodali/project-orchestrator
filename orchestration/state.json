@@ -3081,7 +3081,7 @@
       "kind": "work",
       "title": "A node's criteria shown as a table",
       "outcome": "The node panel shows a node's criteria as a table, one row per criterion read from the node's note by one stated rule, and says where the criteria are when the rule answers none.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3092,7 +3092,7 @@
         "plan": "docs/plans/p5-n091-criteria-table.md",
         "spec": "docs/specs/p5-n091-criteria-table.md"
       },
-      "done": null,
+      "done": "2026-12-07",
       "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks.\"\n\nThis node is the first chunk: the table alone, with no status. Criteria live today as numbered lists in a node's note or its plan or specification document; the plan step decides how they are read and whether their form must change. The status on each criterion is the next node, which waits on this one and on the owner."
     },
     {
@@ -3100,7 +3100,7 @@
       "kind": "check",
       "title": "Verification of A node's criteria shown as a table",
       "outcome": "P5-N091 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N091",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -3111,7 +3111,7 @@
         "plan": "docs/plans/p5-n091-criteria-table.md",
         "spec": "docs/specs/p5-n091-criteria-table.md"
       },
-      "done": null,
+      "done": "2026-12-07",
       "note": null
     },
     {
@@ -33177,7 +33177,7 @@
       "id": "T982",
       "node": "P5-N102",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqLmEX7UXD1Z2EJ6LS",
@@ -33186,13 +33186,39 @@
         "out": null
       },
       "opened": "2026-12-07T02:41:26Z",
-      "closed": null,
+      "closed": "2026-12-07T02:50:40Z",
       "base": "d17d67ffa839457cb1d5d2e45ac8cab149216c4a",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N091, a node's criteria shown as a table, against its twenty criteria on pull request #178 at its head, including whether the rebase the last rework asked for landed.",
+      "ref": "6bc8deebb774ae47ac222882012fdeb626cc16f4",
+      "pr": "majodali/project-orchestrator-service#178",
+      "summary": "All twenty criteria met on #178 at 6bc8dee, now clean: main (d6f4503) is its merge base. I ran build, 1630 tests, lint, format and all 32 browser checks; measured 0px page overflow at 320-414px on P2-N218's panel; reproduced the counts (77 lists, 67 form A, 10 form B). Merge form is D618's, open.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "#178 now merges: 6bc8dee is a merge commit of main (d6f4503), not a rebase, and d6f4503 is its merge base. D618 asks the owner whether that is acceptable; this close merges #178 and moots it."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Criterion 15 has no automated guard: criteriaTableCheck.ts runs at 1200px only. I measured 0px page overflow at 320, 360, 390 and 414px on P2-N218's panel by hand, as T945 and T972 did."
+        },
+        {
+          "kind": "documentation",
+          "text": "#178's description labels its measurement section 'criterion 17' and the panel bytes 'criterion 18'; the measurement is criterion 19. The numbers and the method are right, the labels are not."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 19's counting script is not in the diff, only the method (criteriaOf). Reproduced: 303 work nodes, 77 lists (67 A, 10 B), 226 none (217 no-criteria-line, 9 points-elsewhere)."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 5 names P6-N030 and P6-N031 as the only points-elsewhere notes; the live state now has 9. Plan drift since 3596ea1, not a parser fault; both named nodes still read so."
+        },
+        {
+          "kind": "defect",
+          "text": "A heading bolded **Criteria.** (stop inside the asterisks) answers points-elsewhere, not a list: FORM_A_HEADING wants the stop outside. Outside the rule as written; no live note uses it."
+        }
+      ]
     }
   ],
   "decisions": [

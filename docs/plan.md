@@ -37,6 +37,7 @@ Gated nodes:
 
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [planned]
 - The review rules (P6-N009) [majodali/project-orchestrator-service] [specified]
+- A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [identified]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
@@ -45,7 +46,6 @@ Gated nodes:
 
 ## In flight
 
-- Verification of A node's criteria shown as a table (P5-N102) [majodali/project-orchestrator-service] [specified] — T982
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - The improvement list, the owner's notice and a session's fault (P5-N111) [majodali/project-orchestrator-service] [executing] — T978
 
@@ -54,7 +54,6 @@ Gated nodes:
 - Adoption by Allegro (P6-N001) [broken-down]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
-- A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [verifying]
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [broken-down]
 - The plan line's name and purpose in the process pages (P5-N105) [verifying]
@@ -76,7 +75,6 @@ Gated nodes:
 - The pilot's real tasks recorded (P6-N002) [identified] — after Methodology-tools' own sessions on the task loop (P2-N006)
 - Allegro's migration to the orchestrator's model (P6-N013) [majodali/allegro] [identified] — after Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]
 - The view's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
-- A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [identified] — after A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service]
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [specified] — after Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service]
 - The notice control on every page of the view (P5-N112) [majodali/project-orchestrator-service] [specified] — after The improvement list, the owner's notice and a session's fault (P5-N111) [majodali/project-orchestrator-service]
 - The service's own symptoms as improvement entries (P5-N113) [majodali/project-orchestrator-service] [specified] — after The improvement list, the owner's notice and a session's fault (P5-N111) [majodali/project-orchestrator-service]
@@ -1049,13 +1047,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
 - **The counts at the top of the view opening a list of their nodes** (P5-N090, done 2026-12-07) [majodali/project-orchestrator-service]
   Each count at the top of the view, needs you, blocked, running and ready, opens a list of its nodes, and choosing one shows that node in the node panel.
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "The buttons at the top of the page ("N needs you", "N blocked", "N running", "N ready") don't do anything when clicked. They should display a dropdown list that enables navigating directly to the node and the node gets displayed in the detail panel." Criteria: 1. A press of each of the four counts opens a list under it naming every node it counts, by id and title; the list's length equals the count. 2. Choosing a node closes the list, shows the node in the node panel and brings its row into sight in the tree, unfolding its ancestors. 3. A node counted because of its verification or a decision on its check node is listed as the node the panel shows. 4. The list works by keyboard and on a phone's width, and a press outside closes it. 5. A browser check covers criteria 1 and 2. 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
-- **A node's criteria shown as a table** (P5-N091, verifying) [majodali/project-orchestrator-service]
+- **A node's criteria shown as a table** (P5-N091, done 2026-12-07) [majodali/project-orchestrator-service]
   The node panel shows a node's criteria as a table, one row per criterion read from the node's note by one stated rule, and says where the criteria are when the rule answers none.
   [plan](plans/p5-n091-criteria-table.md), [spec](specs/p5-n091-criteria-table.md) · 1 open decision
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks." This node is the first chunk: the table alone, with no status. Criteria live today as numbered lists in a node's note or its plan or specification document; the plan step decides how they are read and whether their form must change. The status on each criterion is the next node, which waits on this one and on the owner.
-  - check: **Verification of A node's criteria shown as a table** (P5-N102, specified) [majodali/project-orchestrator-service]
-    P5-N091 is verified against its outcome.
-    [plan](plans/p5-n091-criteria-table.md), [spec](specs/p5-n091-criteria-table.md)
 - **A status shown on each criterion** (P5-N092, identified) [majodali/project-orchestrator-service]
   Each criterion in a node's table shows a status: for one an automated test implements, the result of its last run; for a node under review, the reviewer's verdict on it.
   after P5-N091
