@@ -6228,7 +6228,7 @@
     {
       "id": "P2-N180",
       "kind": "work",
-      "title": "The vendoring generator widened to both hooks",
+      "title": "Generator that copies both session hooks into an enlisted repository",
       "outcome": "One generator writes both hooks' files and the role pages outward to each consumer repository, and this repository's checks fail when a copy drifts without a node named to refresh it.",
       "stage": "done",
       "parent": "P2-N006",

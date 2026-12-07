@@ -162,7 +162,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Owner questions and the plan view** (P2-N003) — When: 2026-11-11. Status: done. Pointer: [plan](archive/plans/p2-n003-owner-questions-and-plan-view.md), [spec](archive/specs/p2-n003-owner-questions-and-plan-view.md).
 - [x] **Web view v1** (P2-N021) — When: 2026-11-02. Status: done. Pointer: [spec](archive/specs/p2-n003-owner-questions-and-plan-view.md).
 - [x] **Web view UX refinement** (P2-N023) — When: 2026-11-07. Status: done. Pointer: [plan](archive/plans/p2-n023-web-view-ux-refinement.md).
-- [x] **The vendoring generator widened to both hooks** (P2-N180) — When: 2026-12-03. Status: done. Pointer: [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md).
+- [x] **Generator that copies both session hooks into an enlisted repository** (P2-N180) — When: 2026-12-03. Status: done. Pointer: [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md).
 - [x] **Methodology-tools' instructions on the task loop** (P2-N181) [majodali/methodology-tools] — When: 2026-12-03. Status: done. Pointer: [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md).
 - [x] **A check that guards methodology-tools' service-owned files** (P2-N183) [majodali/methodology-tools] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md).
 - [x] **The journal bounded by calendar month** (P2-N133) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
