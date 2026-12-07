@@ -28,6 +28,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [verifying]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
@@ -39,7 +40,6 @@ Gated nodes:
 
 - Verification of The acceptance check in the process pages (P6-N048) [specified] — T956
 - Verification of The counts at the top of the view opening a list of their nodes (P5-N098) [majodali/project-orchestrator-service] [specified] — T943
-- Verification of A node's criteria shown as a table (P5-N102) [majodali/project-orchestrator-service] [specified] — T945
 - The plan line's name and purpose in the service (P5-N104) [majodali/project-orchestrator-service] [executing] — T952
 - Verification of A node's verification and each step's firing shown in the view (P5-N103) [majodali/project-orchestrator-service] [specified] — T950
 - Continual improvement built into the orchestrator (P5-N101) [identified] — T947
@@ -53,7 +53,6 @@ Gated nodes:
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The counts at the top of the view opening a list of their nodes (P5-N090) [majodali/project-orchestrator-service] [verifying]
-- A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [verifying]
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [broken-down]
 - A node's verification and each step's firing shown in the view (P5-N100) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
@@ -88,6 +87,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of A node's criteria shown as a table (P5-N102) [majodali/project-orchestrator-service] [specified] — T945: All twenty criteria are met on #178 at f9b407e: build, 1578 tests, lint, format and all 29 browser checks pass, and criterion 15 reads with 0px overflow at 320-414px. The close is refused only because #178 conflicts with main in src/view/nodePanel.ts after #174. Rebase; change nothing else.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The plan always checked by the version that wrote it (P2-N253) [specified] — T948: Outcome's three parts met live: run 47726174947 on main ran the deployed 7fdb16a over pin c6c946a, 0 violations, lag reported without failing; the start hook named both commits; httpApp.ts refuses the retired /mcp naming /mcp/<owner>/<repo>. Criterion 11 not met: D585's accepted run 47712495855 is still absent from docs/plans/p2-n218-copies-current.md. A task must add it.
 
@@ -441,7 +441,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   The node panel shows a node's criteria as a table, one row per criterion read from the node's note by one stated rule, and says where the criteria are when the rule answers none.
   [plan](plans/p5-n091-criteria-table.md), [spec](specs/p5-n091-criteria-table.md)
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks." This node is the first chunk: the table alone, with no status. Criteria live today as numbered lists in a node's note or its plan or specification document; the plan step decides how they are read and whether their form must change. The status on each criterion is the next node, which waits on this one and on the owner.
-  - check: **Verification of A node's criteria shown as a table** (P5-N102, specified) [majodali/project-orchestrator-service]
+  - check: **Verification of A node's criteria shown as a table** (P5-N102, specified, blocked: T945: All twenty criteria are met on #178 at f9b407e: build, 1578 tests, lint, format and all 29 browser checks pass, and criterion 15 reads with 0px overflow at 320-414px. The close is refused only because #178 conflicts with main in src/view/nodePanel.ts after #174. Rebase; change nothing else.) [majodali/project-orchestrator-service]
     P5-N091 is verified against its outcome.
     [plan](plans/p5-n091-criteria-table.md), [spec](specs/p5-n091-criteria-table.md)
 - **A status shown on each criterion** (P5-N092, identified) [majodali/project-orchestrator-service]
