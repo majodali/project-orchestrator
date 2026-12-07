@@ -32082,6 +32082,27 @@
       "summary": "Rework: add the two missing records to PR #230 (D532 state-file exemption; P6-N006 criterion 9 met by A1's tests) and fix the stale criterion-13 note in the PR description.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T958",
+      "node": "P5-N091",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MshrJRAa4Cpjg4qrs4",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T01:27:41Z",
+      "closed": null,
+      "base": "be7f914d29f91922a129f6d7e2f7691c9f176756",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: rebase PR #178 onto main to resolve the conflict in src/view/nodePanel.ts noted by verification; change nothing else.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
