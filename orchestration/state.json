@@ -33301,6 +33301,27 @@
       "summary": "Plan P5-N092: a status shown on each criterion. Cut it into chunks, write the criteria list, name the outcome and title.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T986",
+      "node": "P5-N123",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuYGPToPPRZ8CuZ9Kp",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T03:01:14Z",
+      "closed": null,
+      "base": "dfe41b13d1d929c34cf1615ccc0d01c1ddc98d14",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N111 (the improvement list, the owner's notice and a session's fault) against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
