@@ -40808,9 +40808,11 @@
         "Strike it: the documents say what a round is in plain words, with no term"
       ],
       "default": "Ratify \"title round\" as written, and add it to docs/vocabulary.md when the round's files land",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T932 at close.",
+      "chosen": "Ratify \"title round\" as written, and add it to docs/vocabulary.md when the round's files land",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The term title round is ratified as written.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "6. Ratified. One lesson this taught me is that there is no simple rule for optimal titling, it's often an aesthetic choice with some consideration for broader context.",
       "standing": false,
       "source": null,
       "parked": true
