@@ -334,4 +334,4 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Fires that start no session: cause fixed and shown in the UI** (P2-N252) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
 - [ ] **A rework in its own pull request** (P2-N254) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md).
 - [ ] **The rework rule on the pages** (P2-N256) — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md).
-- [ ] **A write that answers an error only when nothing was committed** (P2-N258) [majodali/project-orchestrator-service] — When: not dated. Status: specified, ready, starts automatically. Pointer: `orchestration/state.json`.
+- [ ] **A write that answers an error only when nothing was committed** (P2-N258) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.

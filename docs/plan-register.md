@@ -327,4 +327,4 @@ Dependencies are in the state file, not in sibling order.
   - P2-N254 [broken-down] A rework in its own pull request — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
     - P2-N255 [done] The superseded pull request in the service — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
     - P2-N256 [executing] The rework rule on the pages — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
-  - P2-N258 [specified] A write that answers an error only when nothing was committed
+  - P2-N258 [executing] A write that answers an error only when nothing was committed
