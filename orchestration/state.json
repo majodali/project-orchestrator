@@ -713,7 +713,7 @@
       "outcome": "A node names its custom tools at three points — before an execute close, at verification, and after the merge — with a project default; the service starts each with the node's attributes and reads pass or fail.",
       "stage": "specified",
       "parent": "P6-N001",
-      "repository": "majodali/project-orchestrator-service",
+      "repository": "majodali/project-orchestrator",
       "after": [
         "P6-N006"
       ],
