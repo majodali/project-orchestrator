@@ -45045,9 +45045,11 @@
         "B. Not met: the rework adds the counting script to PR #188 before the merge"
       ],
       "default": "A. Met, with this review record standing as the reproduction",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1008 at close.",
+      "chosen": "A. Met, with this review record standing as the reproduction",
+      "decided": "2026-12-07",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 80 of 100. Its recommendation is the default: the pull request records the numbers and names the method, and the reviewer reproduced them independently, so the review record stands as the reproduction. No criterion changes. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
