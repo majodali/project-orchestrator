@@ -2587,7 +2587,7 @@
     {
       "id": "P5-N050",
       "kind": "work",
-      "title": "The view redesigned for comprehension, attention, progress and reach",
+      "title": "The UI redesigned for comprehension, attention, progress and reach",
       "outcome": "The view's landing page fills one screen: one-line node rows with status in colour, each parent showing its children's progress, the project's progress and velocity, the owner's queue, and any node reached in two actions.",
       "stage": "done",
       "parent": "P5-N001",

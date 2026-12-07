@@ -87,7 +87,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N082 [done] The watch tools allowed in a role's session
   - P5-N048 [done] A project select at the top of the UI
   - P5-N049 [done] Node titles that read as the plan
-  - P5-N050 [done] The view redesigned for comprehension, attention, progress and reach — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
+  - P5-N050 [done] The UI redesigned for comprehension, attention, progress and reach — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N063 [done] The landing page that fits one screen — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N064 [done] Six statuses, each a colour and a glyph — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
     - P5-N065 [done] A parent row that shows its children's progress — plan: plans/p5-n050-view-redesign.md · spec: specs/p5-n050-view-redesign.md
