@@ -42531,6 +42531,10 @@
     "P1": {
       "name": "Orchestrator v1",
       "purpose": "A written process specification and a Claude Code plugin that run role-based agent sessions on one managed project; complete, and kept for its record and the rules it sets."
+    },
+    "P2": {
+      "name": "The Orchestrator Service",
+      "purpose": "The deployed service that every agent session calls over MCP: the only writer of a project's plan file, the task loop, the fired sessions, the watches and the checks, with the infrastructure it runs on."
     }
   }
 }

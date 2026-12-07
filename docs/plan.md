@@ -134,7 +134,11 @@ Documents: [plan](plans/orchestrator-v1.md).
   [plan](archive/plans/p1-n016-process-spec-maintenance.md)
   Note: plan gate crossed 2026-11-03, the plan's criteria are its specification (decision 2); does not wait on P3-N009 (decision 3); E1 (T103) accepted 2026-11-03, E2 (T104) accepted 2026-11-05 under the owner's rulings A26 to A28; verifying gate crossed 2026-11-08
 
-### Orchestration service (P2-N001)
+### The Orchestrator Service (P2)
+
+The deployed service that every agent session calls over MCP: the only writer of a project's plan file, the task loop, the fired sessions, the watches and the checks, with the infrastructure it runs on.
+
+#### Orchestration service (P2-N001)
 
 Stage: broken-down, in progress, its children carry the work.
 
