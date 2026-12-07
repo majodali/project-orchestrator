@@ -42228,9 +42228,11 @@
         "strike all five, keeping your own two terms only"
       ],
       "default": "ratify all five as written",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T947 at close.",
+      "chosen": "ratify all five as written",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The five terms are ratified as written: ideal flow, adherence, departure, value measure, bare fire.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "5. Ratified",
       "standing": false,
       "source": null,
       "parked": true
