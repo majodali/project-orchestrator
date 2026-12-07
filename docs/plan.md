@@ -190,7 +190,7 @@ Documents: [plan](plans/orchestration-service.md).
     The lease table is selected by the invoked alias, and an unknown alias fails closed.
   - **Deploy, smoke test and promote pipeline** (P2-N016, done 2026-09-07)
     A merge to main deploys a version to the preprod alias, smoke-tests it, and promotes live only on a pass.
-- **Owner questions and the plan view** (P2-N003, done 2026-11-11)
+- **Owner questions and the UI** (P2-N003, done 2026-11-11)
   The owner sees this project's plan in a browser on any device, and later answers gate decisions there.
   [plan](archive/plans/p2-n003-owner-questions-and-plan-view.md), [spec](archive/specs/p2-n003-owner-questions-and-plan-view.md)
   Note: Chunk 2 of the parent plan; split into the web view's first version and the owner question queue (owner, 2026-10-29)

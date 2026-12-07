@@ -6135,7 +6135,7 @@
     {
       "id": "P2-N003",
       "kind": "work",
-      "title": "Owner questions and the plan view",
+      "title": "Owner questions and the UI",
       "outcome": "The owner sees this project's plan in a browser on any device, and later answers gate decisions there.",
       "stage": "done",
       "parent": "P2-N001",
