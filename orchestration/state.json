@@ -45719,9 +45719,11 @@
         "Something else — tell us why"
       ],
       "default": "Update test/loopFixes.test.ts to expect 29 tools and retitle the test \"lists twenty-nine tools\"; Test then passes again on main and on this pull request",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1030 at close.",
+      "chosen": "Update test/loopFixes.test.ts to expect 29 tools (and retitle the test accordingly)",
+      "decided": "2026-12-07",
+      "rationale": "The owner agreed in the assistant session on 2026-12-07. line_set made the list 29; the expectation is one a new behaviour forces (D383), named in the pull request that changes it. Main's checks fail at 110584f until it lands.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-3 agreed as recommended.",
       "standing": false,
       "source": null
     },
