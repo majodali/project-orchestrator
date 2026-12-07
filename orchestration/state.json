@@ -3768,7 +3768,7 @@
     {
       "id": "P5-N100",
       "kind": "work",
-      "title": "A node's verification and each step's firing shown in the view",
+      "title": "A node's verification and each step's firing shown in the UI",
       "outcome": "A node's row and panel say in plain words where its verification stands and whether each offered step was fired and taken, and a fire that started no session can be fired again from the view.",
       "stage": "done",
       "parent": "P5-N001",
