@@ -26,7 +26,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - Improvement entries routed between projects (P5-N120) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
@@ -37,6 +36,7 @@ Gated nodes:
 - A node's tools and their resolution (P6-N056) [majodali/project-orchestrator-service] [executing] — T1032
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1012
 - Criteria as a field of the node record (P5-N126) [majodali/project-orchestrator-service] [verifying] — T1031
+- The review of the entire tree's titles and when it recurs (P5-N093) [executing] — T1034
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing] — T1024
 - The rework rule on the pages (P2-N256) [executing] — T1033

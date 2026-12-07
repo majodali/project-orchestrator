@@ -35472,6 +35472,27 @@
       "summary": "Document the rework rule (a rework's own pull request, superseded pull request) on task-loop.md, merging.md, implementer.md and reviewer.md; record one rework round; close R-T933 in open-risks.md.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1034",
+      "node": "P5-N093",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtDQ4ShJf9zyPiAQtC",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T20:44:08Z",
+      "closed": null,
+      "base": "1327e43586424c383127ca216b4a271a6f223816",
+      "ref": null,
+      "pr": null,
+      "summary": "Apply D594's answer: rename P2-N128, P2-N175, P2-N198 and P4-N012 per the Distinct test; record the applying task and enter the next round's node.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
