@@ -37,6 +37,7 @@ Gated nodes:
 
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [planned]
 - The withholding verify claim (P6-N050) [majodali/project-orchestrator-service] [specified]
+- The review round as a file (P6-N052) [majodali/project-orchestrator-service] [specified]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
@@ -1238,6 +1239,10 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     A verify is refused to the session that closed the node's previous one, a node carries the questions its specification fixes, and a parent's check node is fired as a higher review.
     after P6-N050 · [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
     Note: Slot A2 of P6-N009 (its specification, The children as field values). Criteria: the twelve of Criteria of child A2, the verify refusal and the higher review, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The refusal of a second verify by one session and The higher review, unreopened. Waits for P6-N050, whose claim its higher review extends. Criteria 4 to 7 and 9 are written on D614's default, the questions field; another answer revises those five and no other, in the service document, before this node is executed (the specification, What the open asks leave). D613 leaves the fallback to the reviewer target in force, so rule 5's stronger model is not yet in force. No fence (D609, open on P5-N096). No acceptance check (D532).
+  - **The review round as a file** (P6-N052, specified) [majodali/project-orchestrator-service]
+    Every review round is carried in full at the verify close and written as a file in the state repository, linked from the node's page in the view.
+    [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
+    Note: Slot A3 of P6-N009 (its specification, The children as field values). Criteria: the ten of Criteria of child A3, the review round as a file, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The review round as a file, unreopened. Waits for nothing: it changes the verify close, not the claim (RU-018). Its writable-allowlist criterion is covered in this repository by child B's pin bump, with no change to .github/ (P2-N141). No fence (D609, open on P5-N096). No acceptance check (D532).
 - **Parked decisions, the budget and the run** (P6-N010, done 2026-12-03) [majodali/project-orchestrator-service]
   A parked decision stops no step and blocks only its node's merge, a budget on a parent stops further fires and opens one decision, and a run's end wakes the attached assistant.
   [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md)
