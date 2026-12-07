@@ -424,6 +424,46 @@ links a class in the archived
   role pages is the cheaper answer, and no node of this line asks for
   one.
 
+  **Sixth occurrence, T998 (P5-N092's break down), 2026-12-07.** Of
+  the five writes that entered one task and four children, **three**
+  answered an error or a refusal; every node was entered exactly once,
+  confirmed by reading `orchestration/state.json` at `origin/main`
+  after the last write. Child B and child D each answered `Error
+  POSTing to endpoint: {"message":"Internal Server Error"}` and the
+  same-key resend of each answered `committed: true` with a node
+  identifier (P5-N127, P5-N129). Child C was first refused `refused:
+  main moved ... 2 attempts over 18575ms, the branch kept moving.
+  Nothing was committed; try again.`, then answered `Internal Server
+  Error` to the same-key retry, then committed on a second same-key
+  resend (P5-N128). Three facts:
+
+  - **Three more cases of the key doing its job**, after T988's first.
+    Whether each resend replayed a first write that had committed, or
+    was itself the first write to commit, this task cannot say: a read
+    shows the result, not which call produced it. What it can say is
+    that no duplicate was entered.
+  - **This task resent child B before reading the plan.** The role
+    pages say "after a lost answer or an error, send the same write
+    again with the same key, once"; this entry's mitigation says to
+    read the plan first and resend only if the write is absent. The
+    two conflict, and the role page is what a session reads at the
+    start of a task. Nothing was duplicated here, but the first
+    occurrence's child C is what that order risks. The remedy is one
+    edit to the role pages' bullet, and it belongs to whatever node
+    answers **D619**, not to P5-N092.
+  - **The "nothing was committed" refusal was true this time**, where
+    T974's child 2 had the same words and the node was in `main` all
+    the same. So the refusal's words are still no evidence either way;
+    the read is what settles it.
+
+  *Why no node*: it stopped no task and failed no `main` (D529); the
+  break down finished and every node was entered once. **D619** asks
+  whether R21 gets a node now that D529's two-faults clause is in play;
+  this is a sixth occurrence under the same cause, and T998's
+  recommendation is T974's and T983's — the mitigation in the role
+  pages is the cheaper answer — with the conflict above named as the
+  one edit that mitigation now needs.
+
   *Numbering*: this entry and "This repository's pin of the service
   lags its main" both carry **R21** and both anchor `id="r21"`, so one
   of the two cannot be linked. The register's own rule is that
