@@ -24,7 +24,6 @@ Gated nodes:
 - Improvement entries routed between projects (P5-N120) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
-- The rework rule on the pages (P2-N256) [executing]
 - A write that answers an error only when nothing was committed (P2-N258) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -35,6 +34,7 @@ Gated nodes:
 - Verification of The review of the entire tree's titles and when it recurs (P5-N136) [specified] — T1036
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing] — T1024
+- The rework rule on the pages (P2-N256) [executing] — T1038
 
 ## In progress, children carry the work
 
