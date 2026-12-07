@@ -29,7 +29,6 @@ Gated nodes:
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [planned]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing]
 
@@ -41,6 +40,7 @@ Gated nodes:
 - The plan line's name and purpose in the process pages (P5-N105) [executing] — T973
 - Continual improvement built into the orchestrator (P5-N101) [broken-down] — T974
 - The improvement list, the owner's notice and a session's fault (P5-N111) [majodali/project-orchestrator-service] [executing] — T978
+- The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying] — T980
 - A rework in its own pull request (P2-N254) [planned] — T977
 
 ## In progress, children carry the work
