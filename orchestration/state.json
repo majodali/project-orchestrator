@@ -5440,7 +5440,7 @@
     {
       "id": "P4-N013",
       "kind": "check",
-      "title": "Verification of Task required for session writes",
+      "title": "Verification of Every write requiring an open task",
       "outcome": "P4-N012 is verified against its outcome.",
       "stage": "done",
       "parent": "P4-N012",
