@@ -35,6 +35,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of A node's tools and their resolution (P6-N061) [majodali/project-orchestrator-service] [specified] — T1035
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1012
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing] — T1024
@@ -1241,6 +1242,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     A node carries its custom tools as `tools`, three points of workflow file names, written at its specify close, with a project default and one resolution every seam reads, and no GitHub call.
     [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md)
     Note: Slot A1 of P6-N007's specification (docs/specs/p6-n007-tool-points-on-a-node.md, The children as field values). Its criteria are the ten of docs/specs/p6-n007-tool-points-in-the-service.md, Criteria of child A1. Read the design first: that specification's three decisions (D610, D611, D612), its four corrections the deployed service's source forces, and its known limits; then the plan, docs/plans/p6-n007-tool-points-on-a-node.md, for the field, the three points and what this node cannot build. The data and nothing else: the `tools` field in the schema, the `tools` section of orchestration/orchestrator.json, the one exported resolution function every later seam calls, the two write refusals and the scope rule. No GitHub call at all, which is why it is cut from A2. Waits for nothing: it is the first of the four and the field everything else reads. Its repository is majodali/project-orchestrator-service, which the node names itself, the parent's being majodali/project-orchestrator after D638. It carries no fence: the registry holds no fence for the service repository, and a root fence there is a widening and so the owner's, which D609 already asks. No acceptance check, for D532's reason. Entered specified by T1027, so it needs no plan or specify step of its own and offers execute.
+    - check: **Verification of A node's tools and their resolution** (P6-N061, specified) [majodali/project-orchestrator-service]
+      P6-N056 is verified against its outcome.
+      [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md)
   - **The tool run and the point before an execute close** (P6-N057, specified) [majodali/project-orchestrator-service]
     The service starts a custom tool as one dispatch carrying the node's attributes, reads its verdict with no poll, records each start and verdict as a journal line, and refuses an execute close whose before-close tool failed or is unfinished.
     after P6-N056 · [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md)
