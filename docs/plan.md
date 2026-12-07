@@ -57,7 +57,7 @@ Gated nodes:
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
 - Re-plan of the comprehension line around outcomes and dependencies (P3-N025) [broken-down]
-- Rebuild: the orchestrator runs on a checked data model (P4-N001) [broken-down]
+- Orchestrator v2: a formal data model (P4-N001) [broken-down]
 - The Orchestrator Service (P2-N001) [broken-down]
 - Methodology-tools' own sessions on the task loop (P2-N006) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
@@ -749,7 +749,7 @@ Note: The owner's items for this line, 2026-11-30, verbatim on P5-N001's note as
 
 The rebuild that replaces hand-written registers with one checked state file per project as the single record of progress, written by the service, shown by the view, with a minimal task loop over it.
 
-#### Rebuild: the orchestrator runs on a checked data model (P4-N001)
+#### Orchestrator v2: a formal data model (P4-N001)
 
 Stage: broken-down, in progress, its children carry the work.
 

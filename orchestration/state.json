@@ -4595,7 +4595,7 @@
     {
       "id": "P4-N001",
       "kind": "work",
-      "title": "Rebuild: the orchestrator runs on a checked data model",
+      "title": "Orchestrator v2: a formal data model",
       "outcome": "One checked state file per managed project is the progress truth, the service reads and writes it, the view shows it, and a minimal task loop runs on it.",
       "stage": "broken-down",
       "parent": null,

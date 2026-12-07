@@ -314,7 +314,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The edge and the evidence kind in the schema** (P3-N027) [majodali/project-orchestrator-service] — When: after P2-N051. Status: identified, waiting on a dependency. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [ ] **Removal and re-verification answered by the service** (P3-N028) [majodali/project-orchestrator-service] — When: after P3-N027. Status: identified, waiting on a dependency. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [ ] **The order of work read from the edges** (P3-N029) [majodali/project-orchestrator-service] — When: after P3-N027, P3-N008. Status: identified, waiting on a dependency. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
-- [ ] **Rebuild: the orchestrator runs on a checked data model** (P4-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/rebuild.md).
+- [ ] **Orchestrator v2: a formal data model** (P4-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/rebuild.md).
 - [ ] **Pin migrated to the release that retires the Backlog-as-truth deviation** (P4-N042) — When: not dated. Status: identified, blocked. Pointer: `orchestration/state.json`.
 - [ ] **The Orchestrator Service** (P2-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/orchestration-service.md).
 - [ ] **Methodology-tools' own sessions on the task loop** (P2-N006) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md).
