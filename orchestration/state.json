@@ -6620,7 +6620,7 @@
     {
       "id": "P2-N191",
       "kind": "work",
-      "title": "The store's cost and what a read at a commit means",
+      "title": "Cost and read semantics of the held-state store",
       "outcome": "The resources created, their monthly cost at the plan's present size and the figure the owner approved are on record in the service's documents, which also say that a read at a commit reads the record.",
       "stage": "done",
       "parent": "P2-N137",
