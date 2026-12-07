@@ -3893,3 +3893,4 @@
 {"ts":"2026-12-07T18:50:52Z","event":"fired","node":"P5-N124","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MrvZk6dF4Jx7LXS9AR"}
 {"ts":"2026-12-07T18:51:13Z","event":"state-written","task":null,"node":"P2-N233","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"54a1e60cfb24c7a12702e60627fd3b6a906a8d64","note":"decision_close D635: Do O12, merge PR #194, dispatch the workflow, and report the four attempts' results [no task; the owner's instruction: \"1. All done, run complete\"]"}
 {"ts":"2026-12-07T18:51:25Z","event":"fired","node":"P5-N133","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MrvZk6dF4Jx7LXS9AR"}
+{"event":"checks-deferred","ts":"2026-12-07T18:51:32Z","sha":"d5e4e31e05b5b0a4f567bb6861f9bc711711f4d7","parentSha":"54a1e60cfb24c7a12702e60627fd3b6a906a8d64","session":"session_015Vm2MuBeQZve9M2xraAqcj","checks":["fire","watch","run-done","triager"]}
