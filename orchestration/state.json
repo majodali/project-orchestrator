@@ -34406,6 +34406,27 @@
       "summary": "Added optional lineOrder to the state file and line_order_set, which replaces the whole order under a task or ownerInstruction. docs/plan.md's renderer and the view's node tree sort lines by sortLineIds (lineOrder's order, else ascending), consulting only the field, never state.nodes. Tests added. Build, lint, format, tests pass.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1008",
+      "node": "P5-N130",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrEzyzJKWbGv1tvJwF",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T05:07:51Z",
+      "closed": null,
+      "base": "3018bca6ca78334a4ff3c7a550cbfcf065662a35",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N126 \"Criteria as a field of the node record\" against its criteria and outcome, in a read-only clone of majodali/project-orchestrator-service.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
