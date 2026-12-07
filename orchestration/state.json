@@ -1745,7 +1745,7 @@
     {
       "id": "P5-N022",
       "kind": "work",
-      "title": "The view's reads served without a read of GitHub",
+      "title": "The UI's reads served without a read of GitHub",
       "outcome": "No read the browser causes reaches GitHub: the view's answers come from state the service holds and refreshes when the plan changes.",
       "stage": "specified",
       "parent": "P5-N003",
