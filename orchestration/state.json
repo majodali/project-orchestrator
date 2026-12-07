@@ -8479,7 +8479,7 @@
     {
       "id": "P2-N244",
       "kind": "check",
-      "title": "Verification of The reviewer's page and the process pages on the reservation",
+      "title": "Verification of The reviewer's page and the process pages on the preview reservation",
       "outcome": "P2-N198 is verified against its outcome.",
       "stage": "done",
       "parent": "P2-N198",
