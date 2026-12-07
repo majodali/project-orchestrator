@@ -360,6 +360,21 @@ links a class in the archived
     and a read confirms the write is still absent, resend once with a
     fresh key, and read again before any third attempt.
 
+  **Third occurrence, T988 (P2-N254's break down), 2026-12-07.** All
+  **three** writes of the task — one `task_open` and two `node_add` —
+  answered `Error POSTing to endpoint: {"message":"Internal Server
+  Error"}`, and **all three had committed**, confirmed by a `plan_read`
+  after each. Task T988 and nodes P2-N255 and P2-N256 were each entered
+  exactly once. One fact this entry did not already carry: the
+  prescribed same-key resend was replayed as designed. The `task_open`
+  resend, with the same idempotency key, answered `committed: true`
+  with the first write's own task identifier T988 and opened no second
+  task — the first recorded case of the key doing its job, against
+  child 6 of T974, where two same-key resends were a dead end. The two
+  `node_add` calls were not resent: the read showed each had committed,
+  so the mitigation above stopped the resend. *Why no node*: it stopped
+  no task and failed no `main` (D529); the break down finished.
+
   **D554** (2026-12-05) already asked whether this mitigation gets a
   node and answered no, on D529's ground that the fault stopped no task
   and failed no `main`. That ground holds for T974 too: the break down
