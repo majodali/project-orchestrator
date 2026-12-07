@@ -42,6 +42,7 @@ Dependencies are in the state file, not in sibling order.
     - P6-N050 [specified] The withholding verify claim — plan: plans/p6-n009-review-rules.md · spec: specs/p6-n009-review-rules-in-the-service.md
     - P6-N051 [specified] The verify refusal and the higher review — plan: plans/p6-n009-review-rules.md · spec: specs/p6-n009-review-rules-in-the-service.md
     - P6-N052 [specified] The review round as a file — plan: plans/p6-n009-review-rules.md · spec: specs/p6-n009-review-rules-in-the-service.md
+    - P6-N053 [specified] The review rules in the process pages — plan: plans/p6-n009-review-rules.md · spec: specs/p6-n009-review-rules.md
   - P6-N010 [done] Parked decisions, the budget and the run — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
     - P6-N014 [done] The parked decision, the budget and the run in the service — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md
     - P6-N015 [done] The parked decision, the budget and the run in the process pages — plan: plans/p6-n010-parked-decisions-and-runs.md · spec: specs/p6-n010-parked-decisions-and-runs.md

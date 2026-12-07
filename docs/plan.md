@@ -78,6 +78,7 @@ Gated nodes:
 
 - The pilot's real tasks recorded (P6-N002) [identified] — after Methodology-tools' own sessions on the task loop (P2-N006)
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [specified] — after The withholding verify claim (P6-N050) [majodali/project-orchestrator-service]
+- The review rules in the process pages (P6-N053) [specified] — after The withholding verify claim (P6-N050) [majodali/project-orchestrator-service], The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service], The review round as a file (P6-N052) [majodali/project-orchestrator-service]
 - Allegro's migration to the orchestrator's model (P6-N013) [majodali/allegro] [identified] — after Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]
 - The view's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [specified] — after Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service]
@@ -1243,6 +1244,10 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     Every review round is carried in full at the verify close and written as a file in the state repository, linked from the node's page in the view.
     [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
     Note: Slot A3 of P6-N009 (its specification, The children as field values). Criteria: the ten of Criteria of child A3, the review round as a file, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The review round as a file, unreopened. Waits for nothing: it changes the verify close, not the claim (RU-018). Its writable-allowlist criterion is covered in this repository by child B's pin bump, with no change to .github/ (P2-N141). No fence (D609, open on P5-N096). No acceptance check (D532).
+  - **The review rules in the process pages** (P6-N053, specified)
+    This repository's process pages, role pages and vocabulary carry the withholding claim, the verify refusal, the higher review and the review report, and the service pin is bumped.
+    after P6-N050, P6-N051, P6-N052 · [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules.md)
+    Note: Slot B of P6-N009 (its specification, The children as field values). Criteria: the fourteen of Criteria of child B in docs/specs/p6-n009-review-rules.md. Waits for P6-N050, P6-N051 and P6-N052, which it describes and whose commit its pin must carry. Fence p6-n009-pages, derived from orchestrator-repo by T983. Criterion 10 follows D616, a vocabulary row for each term it ratifies and none for one it strikes; criterion 14 keeps this project's own withholdWorkerAccount off on purpose (P2-N087, P2-N051). No acceptance check (D532).
 - **Parked decisions, the budget and the run** (P6-N010, done 2026-12-03) [majodali/project-orchestrator-service]
   A parked decision stops no step and blocks only its node's merge, a budget on a parent stops further fires and opens one decision, and a run's end wakes the attached assistant.
   [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md)
