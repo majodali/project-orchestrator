@@ -9483,7 +9483,7 @@
     {
       "id": "P2-N199",
       "kind": "check",
-      "title": "Verification of The reviewer's page and the process pages on a reading",
+      "title": "Verification of The reviewer's page and the process pages on reading a preview",
       "outcome": "P2-N128 is verified against its outcome.",
       "stage": "done",
       "parent": "P2-N128",
