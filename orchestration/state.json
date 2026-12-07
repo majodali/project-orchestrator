@@ -3141,16 +3141,16 @@
       "kind": "work",
       "title": "The view's account of a workflow run held for the owner's approval",
       "outcome": "A workflow run held by an environment's required reviewer is named on the plan page, in the owner's queue and on its commit's node, each with a link to the run's page on GitHub, where the owner approves it.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
       "hold": null,
       "start": "auto",
-      "nextStep": "execute",
+      "nextStep": "break down",
       "docs": {
         "plan": "docs/plans/p5-n096-deployment-wait.md",
-        "spec": null
+        "spec": "docs/specs/p5-n096-deployment-wait.md"
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"We should probably add a state to the view to say an approval is pending, and a link to the PR review.\"\n\nThe case: Ops apply's Apply job is bound to the operations environment (P2-N223, O11). GitHub holds the run as waiting until the owner approves it on the run's page, under Review deployments; it is not a pull request review. Nothing in the view says so today.\n\nThe plan step settles how the service learns a run is waiting (the App's permissions today, or a webhook, P2-N136), and whether the wait counts under needs you. A permission new to the App is an ask of the owner (D204)."
@@ -31661,7 +31661,7 @@
       "id": "T944",
       "node": "P5-N096",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtSwtJrQA1kwTaCnBA",
@@ -31670,13 +31670,19 @@
         "out": null
       },
       "opened": "2026-12-07T00:58:07Z",
-      "closed": null,
+      "closed": "2026-12-07T01:15:07Z",
       "base": "85dae7165d83a329f82741d4de2063e60cd14294",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify the view's account of a workflow run held for an environment's required reviewer: settle the criteria at execution depth, name the fence and the next step.",
+      "ref": "c2999b4",
+      "pr": "majodali/project-orchestrator#239",
+      "summary": "Twenty criteria in a new specification, the node offering break down into a service child and a vocabulary child. Two corrections: the plan's design rides on a page-load fire check that does not exist, the service's two call sites being both after a write, and the throttle's clock cannot come from the journal. No fence.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The specification of P5-N096",
+          "path": "docs/specs/p5-n096-deployment-wait.md"
+        }
+      ]
     },
     {
       "id": "T945",
@@ -41389,6 +41395,23 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T946 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D601",
+      "node": "P5-N096",
+      "question": "The plan's read was to ride on a page-load fire check that does not exist: the service's after-commit checks run only after writes. Keeping the design means the plan page's own GET reads GitHub and may append a journal line, a commit from a page load, which nothing does today. Keep it, hang the read on the view's four POST handlers only, or take the deployment_review webhook instead?",
+      "options": [
+        "keep it: the plan page's GET reads GitHub, throttled to one read every two minutes per repository, and may append a journal line",
+        "the view's POST handlers only: no new page-load path, but the owner sees a wait only after acting on something else",
+        "the deployment_review webhook on P2-N136's route instead: within a second, but the owner must subscribe the App to the event"
+      ],
+      "default": "keep it: the plan page's GET reads GitHub, throttled to one read every two minutes per repository, and may append a journal line",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T944 at close.",
       "standing": false,
       "source": null,
       "parked": true

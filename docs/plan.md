@@ -14,6 +14,7 @@ Open decisions:
 - D598 on The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service]: The Apply job of run 47585969278 (https://github.com/majodali/project-orchestrator-service/actions/runs/47585969278) is waiting on the operations environment's required-reviewer approval, to apply the one recorded diff (preview-deploy-role's HeldStateMirrorEventSourceMappingManagement condition: StringLike in AWS vs ArnLike in ops/iam/preview-deploy-role.policy.json). Approve it now? Default: Approve it now; P2-N233 continues once the next production and preview deploys confirm success after the apply.
 - D599 on The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service]: Criterion 12's four containment attempts (an action outside the ops role's boundary, iam:PutRolePolicy on a third role, iam:DeleteRolePermissionsBoundary on the production deploy role, and iam:PutRolePolicy by the read role) have no workflow yet, and this session cannot trigger AWS-affecting workflow runs itself (its own permission layer refused both a workflow_dispatch and a direct aws CLI call) nor safely invent the 'third role' target. Add an owner-run, workflow_dispatch-only workflow (like oidc-preflight.yml) for them, and what role should stand in as the 'third role'? Default: Add such a workflow once the apply is confirmed, targeting a dedicated throwaway IAM role created for this test alone as the 'third role', so even an unexpected success grants nothing real.
 - D600 on A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service]: The six plan-line purposes, redrafted in the direction D590 asked for — self-contained, no insider shorthand, one sentence each — are in docs/plans/p5-n099-plan-line-names.md, The six names and purposes. Adopt them? The six names there are already your own words. Default: adopt the six redrafted purposes as written: P5-N105 writes them with line_set, and amending one later is a single call
+- D601 on The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service]: The plan's read was to ride on a page-load fire check that does not exist: the service's after-commit checks run only after writes. Keeping the design means the plan page's own GET reads GitHub and may append a journal line, a commit from a page load, which nothing does today. Keep it, hang the read on the view's four POST handlers only, or take the deployment_review webhook instead? Default: keep it: the plan page's GET reads GitHub, throttled to one read every two minutes per repository, and may append a journal line
 
 Gated nodes:
 
@@ -26,6 +27,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
+- The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing]
@@ -35,7 +37,6 @@ Gated nodes:
 - Verification of The acceptance check in the process pages (P6-N048) [specified] — T956
 - Verification of The counts at the top of the view opening a list of their nodes (P5-N098) [majodali/project-orchestrator-service] [specified] — T943
 - Verification of A node's criteria shown as a table (P5-N102) [majodali/project-orchestrator-service] [specified] — T945
-- The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [planned] — T944
 - The plan line's name and purpose in the service (P5-N104) [majodali/project-orchestrator-service] [executing] — T952
 - Verification of A node's verification and each step's firing shown in the view (P5-N103) [majodali/project-orchestrator-service] [specified] — T950
 - Continual improvement built into the orchestrator (P5-N101) [identified] — T947
@@ -449,9 +450,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   The titles, read down the whole tree, give the owner a picture they can navigate by; the renames that achieve it are the owner's to approve, and the process says when the tree is read again.
   [plan](plans/p5-n093-whole-tree-titles.md), [spec](specs/p5-n093-whole-tree-titles.md) · 1 open decision
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node names are still not descriptive or distinct enough to make the project comprehensible or allow intuitive navigation. I don't think this can be fixed at an individual node level, we need to occasionally review the entire tree and get a sense that the node titles form a cohesive comprehensible picture." P5-N049, Node titles that read as the plan, set the rule for one title. This node reviews all of them together. Its plan step decides how the review is done (who reads the tree, what they judge it against, how renames are proposed to the owner and applied), does it once, and says what makes it recur. Renames are the owner's to approve.
-- **The view's account of a workflow run held for the owner's approval** (P5-N096, planned) [majodali/project-orchestrator-service]
+- **The view's account of a workflow run held for the owner's approval** (P5-N096, specified) [majodali/project-orchestrator-service]
   A workflow run held by an environment's required reviewer is named on the plan page, in the owner's queue and on its commit's node, each with a link to the run's page on GitHub, where the owner approves it.
-  [plan](plans/p5-n096-deployment-wait.md)
+  [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md) · 1 open decision
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "We should probably add a state to the view to say an approval is pending, and a link to the PR review." The case: Ops apply's Apply job is bound to the operations environment (P2-N223, O11). GitHub holds the run as waiting until the owner approves it on the run's page, under Review deployments; it is not a pull request review. Nothing in the view says so today. The plan step settles how the service learns a run is waiting (the App's permissions today, or a webhook, P2-N136), and whether the wait counts under needs you. A permission new to the App is an ask of the owner (D204).
 - **A name and a purpose for each plan line** (P5-N099, broken-down) [majodali/project-orchestrator-service]
   Each plan line carries a name and a one-sentence purpose in the state file, written by a service tool, and docs/plan.md and the view show them above that line's roots.
