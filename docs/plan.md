@@ -13,6 +13,7 @@ Open decisions:
 - D639 on Entries grouped by cause and the node a repeat gets (P5-N115) [majodali/project-orchestrator-service]: Nothing calls improvement_group, and this project sets no improve.causeParent in orchestration/orchestrator.json, so P5-N115's outcome — the triager sorting the list by cause — stays dark after #189 merges: the hourly triager's stored prompt is yours, outside every repository. Set causeParent and add the grouping call to that prompt now, as the plan's dogfooding order asks, or leave both until child 6 (P5-N117) needs them? Default: Leave both until P5-N117 lands: with no answer nothing changes, the tool stays uncalled and the slice unused, which departs from the plan's rule that each slice is used on this project before the next is built.
 - D640 on A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service]: lineOrder and line_order_set, added by P5-N099's rework, are documented nowhere under docs/: docs/process/state-model.md's Lines section and docs/process/task-loop.md's list of writes that need an open task name only lines and line_set, so the pages omit one field of the state file and one write. Should a node carry that documentation? Default: A new node under P5-N001 for the two pages. If nobody answers, nothing is created and the gap stays recorded in this review alone.
 - D641 on The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service]: test/loopFixes.test.ts:1468 asserts tools/list has length 28 ("lists twenty-eight tools"). PR #190 (P5-N099) added the line_set tool, so the server now lists 29; main's own latest push (commit 110584f) already fails its Test check the same way, for a reason unrelated to this pull request. Update the count to 29? Default: Update test/loopFixes.test.ts to expect 29 tools and retitle the test "lists twenty-nine tools"; Test then passes again on main and on this pull request
+- D642 on The rework rule on the pages (P2-N256): P2-N256's criteria 6-8 need one rework round recorded end to end in docs/plans/p2-n254-rework-record.md, live or staged on a throwaway node. No live rework arose on any node during this task, and this session's attempt to stage one on a scratch node (P2-N259, added then removed) was refused by the auto mode permission check at task_open ("Destructive or Unwanted Actions") before any work started. How should the recorded round be produced: wait for a live rework to arise naturally on some other node and write the record then, have an attached interactive session stage the demonstration (where the owner's own approval may clear the permission check that denied it here), or something else? Default: Wait for a live rework to arise naturally on an in-flight node and write the record from it then, closing this same pull request's remaining criteria in that later task
 
 Gated nodes:
 
@@ -29,6 +30,7 @@ Gated nodes:
 - Improvement entries routed between projects (P5-N120) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
+- The rework rule on the pages (P2-N256) [executing]
 - A write that answers an error only when nothing was committed (P2-N258) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
@@ -39,7 +41,6 @@ Gated nodes:
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing] — T1034
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing] — T1024
-- The rework rule on the pages (P2-N256) [executing] — T1033
 
 ## In progress, children carry the work
 
@@ -646,7 +647,7 @@ Documents: [plan](plans/orchestration-service.md).
     Note: Child 1 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the nine items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 5, 6, 7, 8, 9, 10 (the behaviour), 11, 12 and 16. No fence: this project's registry holds no root fence for the service repository, and a root fence is the owner's. No acceptance check: the behaviour is a sequence of service writes and GitHub calls that no command run from a checkout can exercise, and the evidence is child 2's recorded round.
   - **The rework rule on the pages** (P2-N256, executing)
     The task loop, the merging page and the implementer's and reviewer's pages state the rework rule and the superseded pull request, and a recorded round shows one rework taken end to end with no permission refusal.
-    after P2-N255 · [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md)
+    after P2-N255 · [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md) · 1 open decision
     Note: Child 2 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the ten items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 1, 2, 3, 4, 10 (the sentence), 13, 14, 15, 16 and 17. After P2-N255, so this repository never documents behaviour that is not deployed, and so the recorded round exercises the deployed behaviour. No acceptance check: the evidence is the recorded round, not a command. D617 is parked and open on whether the re-offered execute step takes the same rule; if it is answered "the same rule, under this node" before this child's execute step, that sentence belongs on these same pages in the same pull request, and the criteria below do not presuppose it.
 - **A write that answers an error only when nothing was committed** (P2-N258, specified) [majodali/project-orchestrator-service]
   A write tool answers Internal Server Error only when nothing was committed; a write that committed answers its commit, whatever fails after it.

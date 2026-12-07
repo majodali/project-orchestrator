@@ -35456,7 +35456,7 @@
       "id": "T1033",
       "node": "P2-N256",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mqf7npuQ2AXrFWca6X",
@@ -35465,11 +35465,11 @@
         "out": null
       },
       "opened": "2026-12-07T20:39:03Z",
-      "closed": null,
+      "closed": "2026-12-07T20:48:31Z",
       "base": "99d049da065f59d949b0adc319c50ab651519567",
       "ref": null,
-      "pr": null,
-      "summary": "Document the rework rule (a rework's own pull request, superseded pull request) on task-loop.md, merging.md, implementer.md and reviewer.md; record one rework round; close R-T933 in open-risks.md.",
+      "pr": "majodali/project-orchestrator#260",
+      "summary": "Stated the rework rule and superseded pull request on task-loop.md, merging.md, implementer.md and reviewer.md (D617's answer included); plugin/agents synced; R24 recorded in open-risks.md for T933. Checks pass. Could not produce the recorded rework round (criteria 6-8): no live rework arose, and staging one on a scratch node was refused by the permission check before task_open.",
       "notes": null,
       "taken": "service"
     },
@@ -45661,6 +45661,18 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T1030 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D642",
+      "node": "P2-N256",
+      "question": "P2-N256's criteria 6-8 need one rework round recorded end to end in docs/plans/p2-n254-rework-record.md, live or staged on a throwaway node. No live rework arose on any node during this task, and this session's attempt to stage one on a scratch node (P2-N259, added then removed) was refused by the auto mode permission check at task_open (\"Destructive or Unwanted Actions\") before any work started. How should the recorded round be produced: wait for a live rework to arise naturally on some other node and write the record then, have an attached interactive session stage the demonstration (where the owner's own approval may clear the permission check that denied it here), or something else?",
+      "options": [],
+      "default": "Wait for a live rework to arise naturally on an in-flight node and write the record from it then, closing this same pull request's remaining criteria in that later task",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1033 at close.",
       "standing": false,
       "source": null
     }
