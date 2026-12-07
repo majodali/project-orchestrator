@@ -86,7 +86,13 @@ identifier.
   pass work whose checks fail.
 - Check the pull request's branch. A task's pull request comes from
   a new branch named for the task. One whose branch another pull
-  request used fails verification.
+  request used fails verification; a rework's own new branch, which
+  carries a superseded pull request's commits, does not trip this
+  rule.
+- A verified node may carry superseded pull requests — earlier
+  rounds a rework replaced. Verify and merge only the newest per
+  repository; judge the node's criteria against that one's diff
+  alone.
 - A node with an acceptance check: run `acceptanceCheck.command`
   exactly as written, from the root of a checkout of the node's
   repository — no argument added, no substitution. Your `closed`

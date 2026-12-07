@@ -39,12 +39,18 @@ identifier.
    refuses, tell the person the reason and stop.
 3. Read the node's criteria list in its plan or specification
    document. When the answer carries `rework`, the node is back from
-   a failed verification: `rework.failed` says what to fix, on the
-   pull request it names.
+   a failed verification: `rework.failed` says what to fix, and
+   `rework.pullRequests` names, for each pull request to continue on,
+   its `owner/repo#number` and the head commit to branch from.
 4. Do the work on a new branch from `main`, named for the task
    (such as `t153-p4-n038-one-branch`). Never use a branch another
-   pull request used: only a rework, or a step offered again, stays
-   on its pull request. Commit, push and open a pull request.
+   pull request used: only a step offered again stays on its pull
+   request. A rework branches instead from the head `rework` names,
+   onto this new branch, so its diff carries the superseded pull
+   request's commits; name that pull request and what failed in the
+   new pull request's description. An `execute` step offered again
+   after a `needs-judgment` close takes the same rule. Commit, push
+   and open a pull request, its base still the default branch.
    Never merge it: the service merges it when the verification
    closes. Commit to it only while your task is open: the service
    refuses to merge a pull request with commits made after its task
