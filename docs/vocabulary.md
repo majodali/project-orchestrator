@@ -322,3 +322,13 @@ both, with the plan's wording.
 |---|---|---|
 | <a id="def-disjointness-rule"></a>disjointness rule | The structural rule that admits a node's acceptance check only when every path of it is provably disjoint from the node's fence. | [the plan of P6-N006](plans/p6-n006-acceptance-check-on-a-node.md), Terms introduced; D531 |
 | <a id="def-acceptance-record"></a>acceptance record | What a verify close carries on a node with an acceptance check — the command run, its exit code and its bounded output. | [the plan of P6-N006](plans/p6-n006-acceptance-check-on-a-node.md), Terms introduced; D531 |
+
+## Ratified 2026-12-07, the deployment wait
+
+Introduced by [the plan of P5-N096](plans/p5-n096-deployment-wait.md),
+T939 on node P5-N096, and ratified by the owner as **D591**,
+2026-12-07, as written.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-deployment-wait"></a>deployment wait | The period in which GitHub holds a workflow run at a job whose environment requires a reviewer, from the service first reading it to the first read that no longer finds it held. | [the plan of P5-N096](plans/p5-n096-deployment-wait.md#terms-introduced), by D591 |
