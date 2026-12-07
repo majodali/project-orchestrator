@@ -2511,7 +2511,7 @@
     {
       "id": "P5-N048",
       "kind": "work",
-      "title": "A project select at the top of the view",
+      "title": "A project select at the top of the UI",
       "outcome": "From any page of the view the owner moves to another project of the deployment in one action.",
       "stage": "done",
       "parent": "P5-N001",

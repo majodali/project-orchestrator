@@ -73,7 +73,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The triager that sorts the general events** (P5-N044) — When: 2026-12-03. Status: done. Pointer: [plan](plans/p5-n033-watches-and-triager.md), [spec](specs/p5-n033-watches-and-triager.md).
 - [x] **The triager's first 24 hours measured** (P5-N047) — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The watch tools allowed in a role's session** (P5-N082) — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
-- [x] **A project select at the top of the view** (P5-N048) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
+- [x] **A project select at the top of the UI** (P5-N048) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Node titles that read as the plan** (P5-N049) — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The view redesigned for comprehension, attention, progress and reach** (P5-N050) — When: 2026-12-04. Status: done. Pointer: [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md).
 - [x] **The landing page that fits one screen** (P5-N063) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md).
