@@ -43,7 +43,6 @@ Gated nodes:
 - The plan line's name and purpose in the service (P5-N104) [majodali/project-orchestrator-service] [executing] — T952
 - Verification of A node's verification and each step's firing shown in the view (P5-N103) [majodali/project-orchestrator-service] [specified] — T950
 - Continual improvement built into the orchestrator (P5-N101) [identified] — T947
-- The plan always checked by the version that wrote it (P2-N218) [verifying] — T955
 
 ## In progress, children carry the work
 
@@ -65,6 +64,7 @@ Gated nodes:
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying]
+- The plan always checked by the version that wrote it (P2-N218) [verifying]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 
 ## Waiting on a dependency
@@ -89,7 +89,6 @@ Gated nodes:
 
 - Verification of A node's criteria shown as a table (P5-N102) [majodali/project-orchestrator-service] [specified] — T945: All twenty criteria are met on #178 at f9b407e: build, 1578 tests, lint, format and all 29 browser checks pass, and criterion 15 reads with 0px overflow at 320-414px. The close is refused only because #178 conflicts with main in src/view/nodePanel.ts after #174. Rebase; change nothing else.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
-- Verification of The plan always checked by the version that wrote it (P2-N253) [specified] — T948: Outcome's three parts met live: run 47726174947 on main ran the deployed 7fdb16a over pin c6c946a, 0 violations, lag reported without failing; the start hook named both commits; httpApp.ts refuses the retired /mcp naming /mcp/<owner>/<repo>. Criterion 11 not met: D585's accepted run 47712495855 is still absent from docs/plans/p2-n218-copies-current.md. A task must add it.
 
 ## The plan
 
@@ -1140,9 +1139,6 @@ Documents: [plan](plans/orchestration-service.md).
     docs/process/how-we-work.md says in three sentences what keeps the installed service package, this repository's pin of it and the service address a session holds current.
     after P2-N228, P2-N229, P2-N230 · [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
     Note: Child D of P2-N218, entered by its break down step (T856). Criteria: 12, 13 and 14 of docs/plans/p2-n218-copies-current-spec.md, which is the list that binds this work. It waits for P2-N228, P2-N229 and P2-N230 (after), so the page describes the three copies as they were built rather than as they were planned. That is its whole reason for being a child of its own. Criterion 12 wants three sentences, not a section: docs/process/how-we-work.md is the one page on the process and stays readable.
-  - check: **Verification of The plan always checked by the version that wrote it** (P2-N253, specified, blocked: T948: Outcome's three parts met live: run 47726174947 on main ran the deployed 7fdb16a over pin c6c946a, 0 violations, lag reported without failing; the start hook named both commits; httpApp.ts refuses the retired /mcp naming /mcp/<owner>/<repo>. Criterion 11 not met: D585's accepted run 47712495855 is still absent from docs/plans/p2-n218-copies-current.md. A task must add it.)
-    P2-N218 is verified against its outcome.
-    [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md)
 - **Operations on AWS from source control, with guardrails** (P2-N223, broken-down) [majodali/project-orchestrator-service]
   The owner changes the service's AWS configuration, the deploy roles included, by merging a pull request and approving one GitHub environment, from a phone, with every change in source control and bounded by guardrails AWS enforces.
   [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)

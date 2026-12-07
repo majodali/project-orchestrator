@@ -9399,10 +9399,7 @@
       "parent": "P2-N218",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T948: Outcome's three parts met live: run 47726174947 on main ran the deployed 7fdb16a over pin c6c946a, 0 violations, lag reported without failing; the start hook named both commits; httpApp.ts refuses the retired /mcp naming /mcp/<owner>/<repo>. Criterion 11 not met: D585's accepted run 47712495855 is still absent from docs/plans/p2-n218-copies-current.md. A task must add it."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -31953,7 +31950,7 @@
       "id": "T955",
       "node": "P2-N218",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtLLmVjiy5mybzmRbz",
@@ -31962,11 +31959,11 @@
         "out": null
       },
       "opened": "2026-12-07T01:12:35Z",
-      "closed": null,
+      "closed": "2026-12-07T01:19:24Z",
       "base": "e6ab25bb22253b498949980713f65bf5cada7f3c",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: add D585's accepted run (47712495855) to docs/plans/p2-n218-copies-current.md to satisfy criterion 11.",
+      "ref": "8e4dea8ba73fa821b7718392f9d136178fb59088",
+      "pr": "majodali/project-orchestrator#242",
+      "summary": "Rework: added \"Criterion 11, recorded\" to docs/plans/p2-n218-copies-current.md — D585's accepted run 47712495855 (44edf3f over pin c6c946a, 0 violations), noted as the drift case not the renderer-change case (RU-019). #242, checks green.",
       "notes": null,
       "taken": "service"
     },
