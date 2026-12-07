@@ -3585,10 +3585,7 @@
       "parent": "P5-N099",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1010: Criterion 5 met but for its last part: the pull request's \"What governed the order before\" says the ascending plan-line number was the only thing that ever set the order. That sort landed 2026-12-07 01:28Z, after the owner's 01:11Z note; before it the view followed the state file's nodes order. Criteria 1-4 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -34697,7 +34694,7 @@
       "id": "T1014",
       "node": "P5-N099",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MryCW39xLqHySiptT7",
@@ -34706,11 +34703,11 @@
         "out": null
       },
       "opened": "2026-12-07T06:15:47Z",
-      "closed": null,
+      "closed": "2026-12-07T06:20:29Z",
       "base": "def52bb7d3f172b2babcb24c7e5dfc91baec735f",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of T1010's verification: correct PR #190's \"What governed the order before\" account to match the actual history (state-file root order until 0a7ff43 at 01:28Z, ascending-number sort only after), and name what was checked for the owner-reported reorder.",
+      "ref": "198a648137dba56b344315c88c5a1842ee702b4d",
+      "pr": "majodali/project-orchestrator-service#190",
+      "summary": "Corrected PR #190's \"What governed the order before\": until commit 0a7ff43 (01:27:58Z) both renderers used the state file's own unsorted root order, not ascending line number; ascending order began only there, 16 min after the owner's note. Named what was checked for the reorder; no cause claimed. No new commit; checks still green.",
       "notes": null,
       "taken": "service"
     },
@@ -45050,6 +45047,16 @@
         "node": "P5-N114"
       },
       "text": "task_close for T1003 on P5-N114 (execute) refused at 2026-12-07T06:13:26Z: task T1003 is closed, not open"
+    },
+    {
+      "id": "IE-16",
+      "at": "2026-12-07T06:20:29Z",
+      "source": "session",
+      "by": "session_015Vm2MryCW39xLqHySiptT7",
+      "place": {
+        "node": "P5-N099"
+      },
+      "text": "Auto-mode classifier refused the force-push needed to amend 198a648's own commit message (the review's \"ideally\" part); only the PR description could be corrected."
     }
   ]
 }
