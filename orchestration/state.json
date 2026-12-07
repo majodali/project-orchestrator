@@ -3596,7 +3596,7 @@
       "kind": "work",
       "title": "The notice control on every page of the view",
       "outcome": "The owner records friction wherever they meet it: on a decision, on a task, on every page of the view, not only on a node.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -3611,6 +3611,25 @@
       },
       "done": null,
       "note": "Slot 2 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criterion is the rest of plan criterion 3: the control that child 1 put on a node now stands on the decision panel, on a task and on every page of the view, one action with the place attached from the page and never typed, the answer shown on the page (P5-N087). What the specification adds: every control writes through improvement_add with no second code path, and none sets a state-written kind (refinement 4, a notice is not a hand action).\n\nEnters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence)."
+    },
+    {
+      "id": "P5-N125",
+      "kind": "check",
+      "title": "Verification of The notice control on every page of the view",
+      "outcome": "P5-N112 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N112",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n101-continual-improvement.md",
+        "spec": "docs/specs/p5-n101-continual-improvement.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N113",
@@ -33713,7 +33732,7 @@
       "id": "T991",
       "node": "P5-N112",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqRjsxVXyne4UWybGY",
@@ -33722,11 +33741,11 @@
         "out": null
       },
       "opened": "2026-12-07T03:25:05Z",
-      "closed": null,
+      "closed": "2026-12-07T04:21:46Z",
       "base": "261c4ee30809842cf7d130b95fdeca820d129de3",
-      "ref": null,
-      "pr": null,
-      "summary": "Add the notice control to every page of the view, writing through improvement_add on every page, not only on a node.",
+      "ref": "97785b25b2e09643c7ece6caf8424f232c57018f",
+      "pr": "majodali/project-orchestrator-service#185",
+      "summary": "Carried the owner's \"Note friction\" control to the decision panel (node page, node panel, project decisions), a task's own page, and every other page (the tree, inside its provenance disclosure; the improvement list), all through one shared route and form, writing improvement_add with no second code path.",
       "notes": null,
       "taken": "service"
     },
