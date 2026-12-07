@@ -159,7 +159,7 @@ Dependencies are in the state file, not in sibling order.
 - P4-N001 [broken-down] Orchestrator v2: a formal data model — plan: plans/rebuild.md
   - P4-N002 [done] Freeze and declare — plan: plans/rebuild.md
   - P4-N003 [done] State file and checker — plan: plans/rebuild.md
-  - P4-N004 [done] View on the state file — plan: plans/rebuild.md
+  - P4-N004 [done] UI on the state file — plan: plans/rebuild.md
   - P4-N005 [done] Service writes the state file — plan: plans/rebuild.md
   - P4-N006 [done] Decisions answered in the view — plan: plans/rebuild.md
   - P4-N007 [done] Minimal task loop — plan: plans/rebuild.md

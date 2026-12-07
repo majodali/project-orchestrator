@@ -4736,7 +4736,7 @@
     {
       "id": "P4-N004",
       "kind": "work",
-      "title": "View on the state file",
+      "title": "UI on the state file",
       "outcome": "The web view renders the state file for a desktop browser: the hierarchy as the primary view, with what waits on the owner shown in context.",
       "stage": "done",
       "parent": "P4-N001",

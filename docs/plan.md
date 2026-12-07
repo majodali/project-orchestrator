@@ -768,7 +768,7 @@ Note: Six milestones ratified as one sequence by the owner on 2026-11-09
 - **State file and checker** (P4-N003, done 2026-11-09)
   The plan lives in orchestration/state.json, imported from the frozen registers, checked by plan-state in CI, and rendered to the Markdown register and plan.
   after P4-N002 · [plan](plans/rebuild.md)
-- **View on the state file** (P4-N004, done 2026-11-10)
+- **UI on the state file** (P4-N004, done 2026-11-10)
   The web view renders the state file for a desktop browser: the hierarchy as the primary view, with what waits on the owner shown in context.
   after P4-N003 · [plan](plans/rebuild.md)
 - **Service writes the state file** (P4-N005, done 2026-11-10)

@@ -118,7 +118,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The outcome-and-edge form on one subtree** (P3-N026) — When: 2026-11-30. Status: done. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [x] **Freeze and declare** (P4-N002) — When: 2026-11-09. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **State file and checker** (P4-N003) — When: 2026-11-09. Status: done. Pointer: [plan](plans/rebuild.md).
-- [x] **View on the state file** (P4-N004) — When: 2026-11-10. Status: done. Pointer: [plan](plans/rebuild.md).
+- [x] **UI on the state file** (P4-N004) — When: 2026-11-10. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Service writes the state file** (P4-N005) — When: 2026-11-10. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Decisions answered in the view** (P4-N006) — When: 2026-11-11. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Minimal task loop** (P4-N007) — When: 2026-11-11. Status: done. Pointer: [plan](plans/rebuild.md).
