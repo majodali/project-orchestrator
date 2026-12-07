@@ -49,6 +49,7 @@ Gated nodes:
 - Verification of A name and a purpose for each plan line (P5-N124) [majodali/project-orchestrator-service] [specified] — T1010
 - Verification of The service's own symptoms as improvement entries (P5-N132) [majodali/project-orchestrator-service] [specified] — T1009
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [executing] — T1003
+- Verification of Entries grouped by cause and the node a repeat gets (P5-N131) [majodali/project-orchestrator-service] [specified] — T1011
 - The superseded pull request in the service (P2-N255) [majodali/project-orchestrator-service] [executing] — T1006
 
 ## In progress, children carry the work
@@ -1156,6 +1157,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The triager sorts the list by cause, and a repeat or a task-stopping entry becomes one proposed node without the owner asking for it.
     after P5-N111 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md) · 1 open decision
     Note: Slot 5 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criteria are plan criteria 8 and 9: the hourly triager groups open entries by cause with a one-line reason, leaving one it cannot place ungrouped rather than guessing; and a cause with two or more entries, or one entry whose place stopped a task, gets exactly one proposed node, added by the service with start: approve, its entries naming it, and named in the batch the triager already notifies. What the specification adds for child 5: a cause that stopped a task also makes a review due at once, the early route the owner asked for in the node's note. D529 is applied to everything here, and stands: one occurrence stays recorded and gets no node. D607, answered 2026-12-07, adds that a mitigation of a known risk is an improvement entry and so can be grouped by cause, while an unmitigated open risk is not an entry at all and stays in docs/open-risks.md. Enters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence).
+    - check: **Verification of Entries grouped by cause and the node a repeat gets** (P5-N131, specified) [majodali/project-orchestrator-service]
+      P5-N115 is verified against its outcome.
+      [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
   - **A process's ideal flow and its departures** (P5-N116, specified) [majodali/project-orchestrator-service]
     A process can have its ideal flow recorded, and the service reports how far the real flow departs from it, saying what it cannot see.
     after P5-N114 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
