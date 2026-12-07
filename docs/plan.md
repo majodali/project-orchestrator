@@ -46,6 +46,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of The withholding verify claim (P6-N054) [majodali/project-orchestrator-service] [specified] — T995
 - The review round as a file (P6-N052) [majodali/project-orchestrator-service] [executing] — T990
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [planned] — T992
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
@@ -1240,6 +1241,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     A project setting gives a verify claim the diff, the changed files and the node's documents under their own caps, and marks the pull request's description and the worker's close summaries withheld.
     [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md) · 1 open decision
     Note: Slot A1 of P6-N009 (its specification, The children as field values). Criteria: the eleven of Criteria of child A1, the withholding verify claim, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The setting and the withholding claim, unreopened. No fence: the registry holds none for majodali/project-orchestrator-service and a root fence there is the owner's (D609, open on P5-N096). No acceptance check (D532).
+    - check: **Verification of The withholding verify claim** (P6-N054, specified) [majodali/project-orchestrator-service]
+      P6-N050 is verified against its outcome.
+      [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
   - **The verify refusal and the higher review** (P6-N051, specified) [majodali/project-orchestrator-service]
     A verify is refused to the session that closed the node's previous one, a node carries the questions its specification fixes, and a parent's check node is fired as a higher review.
     after P6-N050 · [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
