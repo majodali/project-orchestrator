@@ -42213,6 +42213,15 @@
         "package-lock.json"
       ],
       "note": "Derived from orchestrator-repo: p6-n006-pages plus plugin/agents/, the generated copies of the role pages, so a node that edits .claude/agents/ can sync them in the same pull request (D580)."
+    },
+    "p5-n101-pages": {
+      "derivesFrom": "orchestrator-repo",
+      "select": [
+        "docs/",
+        ".claude/",
+        "plugin/agents/"
+      ],
+      "note": "Derived from orchestrator-repo, narrowed to this repository's documents, the role pages and their generated copies (D580). For P5-N101 itself and for its child \"The improvement loop in the process pages\" (T969, docs/specs/p5-n101-continual-improvement.md)."
     }
   },
   "highWater": {
