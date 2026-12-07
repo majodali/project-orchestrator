@@ -551,7 +551,7 @@
       "kind": "work",
       "title": "The acceptance check on a node",
       "outcome": "A node names its acceptance check as paths plus a command; the service refuses paths inside the node's own fence, an execute close that touches one, and a verify close that carries no output.",
-      "stage": "broken-down",
+      "stage": "verifying",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator",
       "after": [
@@ -651,7 +651,7 @@
       "kind": "work",
       "title": "The acceptance check in the process pages",
       "outcome": "This repository's process pages, role pages and vocabulary carry the acceptance check: the field, the disjointness rule, both closes' refusals, and the reviewer's duty to run the command and report its output; the service pin is bumped.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N006",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
@@ -665,7 +665,7 @@
         "plan": "docs/plans/p6-n006-acceptance-check-on-a-node.md",
         "spec": "docs/specs/p6-n006-acceptance-check-on-a-node.md"
       },
-      "done": null,
+      "done": "2026-12-07",
       "note": "Slot B of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the fifteen of that document, Criteria of child B. Its repository is this one. After P6-N044: it describes what A1 and A2 enforce, so neither its pages nor the service pin it bumps (criterion 12) can be written before them. Its fence is p6-n006-pages, derived from orchestrator-repo by the break down step, T902, with fence_add. Under D532 this project's state file gains no acceptance check: criterion 14 records that. Entered specified by T902, so it needs no plan or specify step of its own and offers execute."
     },
     {
@@ -673,8 +673,27 @@
       "kind": "check",
       "title": "Verification of The acceptance check in the process pages",
       "outcome": "P6-N045 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N045",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n006-acceptance-check-on-a-node.md",
+        "spec": "docs/specs/p6-n006-acceptance-check-on-a-node.md"
+      },
+      "done": "2026-12-07",
+      "note": null
+    },
+    {
+      "id": "P6-N049",
+      "kind": "check",
+      "title": "Verification of The acceptance check on a node",
+      "outcome": "P6-N006 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N006",
       "repository": "majodali/project-orchestrator",
       "after": [],
       "hold": null,
@@ -32262,7 +32281,7 @@
       "id": "T961",
       "node": "P6-N048",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuQcGXpdVGF97X7k9Y",
@@ -32271,13 +32290,23 @@
         "out": null
       },
       "opened": "2026-12-07T01:34:50Z",
-      "closed": null,
+      "closed": "2026-12-07T01:41:45Z",
       "base": "5fd6a060ab1daedbad2986d24687c3765c02e8d9",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P6-N045 \"The acceptance check in the process pages\" against its criteria and outcome, after the rework that followed T956's blocked verification on criterion 14.",
+      "ref": "80a3923de11d89d056d35ab78bf7a4cdb36bf5de",
+      "pr": "majodali/project-orchestrator#230",
+      "summary": "All fifteen criteria of P6-N045 met at PR #230 head 80a3923d. State model, task loop, how-we-work, the three role pages and the vocabulary carry the field, the disjointness rule, invariant 16, both closes' refusals and the reviewer's duty; pin a8bf8808 carries A1 and A2; check, test, lint, format and sync_agents all pass; CI green.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "task_open for T961 answered HTTP 500 after committing the claim; the idempotency-key resend answered \"offers no step: T961 is open\". Second occurrence on this node; T956 recorded the first."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 14's record is PR #230's description plus T957's close summary. The in-tree record of D532 is the specification's \"The two decisions this document carries\" and P6-N006's note."
+        }
+      ]
     },
     {
       "id": "T962",
