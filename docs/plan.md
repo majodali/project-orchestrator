@@ -34,6 +34,7 @@ Gated nodes:
 
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - The deployment wait's row in the vocabulary (P5-N109) [specified]
+- The plan line's name and purpose in the service (P5-N104) [majodali/project-orchestrator-service] [verifying]
 - Continual improvement built into the orchestrator (P5-N101) [planned]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
@@ -46,7 +47,6 @@ Gated nodes:
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [verifying] — T958
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down] — T960
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
-- Verification of The plan line's name and purpose in the service (P5-N106) [majodali/project-orchestrator-service] [specified] — T959
 
 ## In progress, children carry the work
 
@@ -56,7 +56,6 @@ Gated nodes:
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [broken-down]
-- The plan line's name and purpose in the service (P5-N104) [majodali/project-orchestrator-service] [verifying]
 - A node's verification and each step's firing shown in the view (P5-N100) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -93,6 +92,7 @@ Gated nodes:
 ## Blocked
 
 - Verification of A node's criteria shown as a table (P5-N102) [majodali/project-orchestrator-service] [specified] — T945: All twenty criteria are met on #178 at f9b407e: build, 1578 tests, lint, format and all 29 browser checks pass, and criterion 15 reads with 0px overflow at 320-414px. The close is refused only because #178 conflicts with main in src/view/nodePanel.ts after #174. Rebase; change nothing else.
+- Verification of The plan line's name and purpose in the service (P5-N106) [majodali/project-orchestrator-service] [specified] — T959: Blocked. PR #182 conflicts with main in src/view/treePage.ts (#176 landed after it forked): merge main in. Criterion 1: the name bound is 60, not T946's 80. Criterion 6: with no lines section, grouping still reorders two roots of one line. Criterion 13: no check runs at head 0a7ff43.</summary> </invoke>
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -478,7 +478,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The state file may carry a name and a one-sentence purpose for each plan line, written by line_set, warned about by the check, and shown by docs/plan.md's rendering and the view's node tree above that line's roots.
     [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md)
     Note: Child A of P5-N099, entered by the break down step T946, 2026-12-07. Criteria: the thirteen of "Criteria of child A, in the service repository" in docs/specs/p5-n099-plan-line-names.md, with criterion 4 amended by T946 from invariant 16 to invariant 17 — invariant 16 is already taken by the acceptance-check disjointness rule in the deployed service (src/model/check.ts at 7fdb16a) and is documented by P6-N045. No fence: the work is src/ and test/ of the service repository, which no fence in the registry admits, and a fence that did would be a root fence, the owner's (the specification, refinement 5). No acceptance check (D532). Entered specified, not identified as the specification said: its criteria are already written, and the planner's page enters a child specified when they are.
-    - check: **Verification of The plan line's name and purpose in the service** (P5-N106, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The plan line's name and purpose in the service** (P5-N106, specified, blocked: T959: Blocked. PR #182 conflicts with main in src/view/treePage.ts (#176 landed after it forked): merge main in. Criterion 1: the name bound is 60, not T946's 80. Criterion 6: with no lines section, grouping still reorders two roots of one line. Criterion 13: no check runs at head 0a7ff43.</summary> </invoke>) [majodali/project-orchestrator-service]
       P5-N104 is verified against its outcome.
       [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md)
   - **The plan line's name and purpose in the process pages** (P5-N105, specified)

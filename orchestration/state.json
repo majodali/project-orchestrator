@@ -3265,7 +3265,10 @@
       "parent": "P5-N104",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T959: Blocked. PR #182 conflicts with main in src/view/treePage.ts (#176 landed after it forked): merge main in. Criterion 1: the name bound is 60, not T946's 80. Criterion 6: with no lines section, grouping still reorders two roots of one line. Criterion 13: no check runs at head 0a7ff43.</summary>\n</invoke>\n"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -32184,7 +32187,7 @@
       "id": "T959",
       "node": "P5-N106",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuuZZaDmbvJA6evmdD",
@@ -32193,13 +32196,43 @@
         "out": null
       },
       "opened": "2026-12-07T01:29:58Z",
-      "closed": null,
+      "closed": "2026-12-07T01:37:12Z",
       "base": "58d426c18d648bb55009782fb1a5b9f59fd7f927",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N104, The plan line's name and purpose in the service, against its criteria and outcome.",
+      "summary": "Blocked. PR #182 conflicts with main in src/view/treePage.ts (#176 landed after it forked): merge main in. Criterion 1: the name bound is 60, not T946's 80. Criterion 6: with no lines section, grouping still reorders two roots of one line. Criterion 13: no check runs at head 0a7ff43.</summary>\n</invoke>\n",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 1: schema.ts lineNameField is max(60); plan criterion 1 as amended by T946 (2026-12-07 01:11Z) says at most 80 characters. T952 opened 01:05Z, before the amendment landed."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 6: with no lines section, renderPlan and lineGroupedRows still group roots by line, so roots P1-N001, P2-N001, P1-N002 render reordered. Not byte for byte as today."
+        },
+        {
+          "kind": "process",
+          "text": "PR majodali/project-orchestrator-service#182 is mergeable:false, mergeableState:dirty. git merge-tree confirms a content conflict in src/view/treePage.ts against origin/main (2d54930)."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 13 unverifiable from here: two plan_read calls answered checks:[] at head 0a7ff43, and gh api to the service repo was refused, that repository being outside this session's GitHub scope."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test covers criterion 6's byte-for-byte case with two roots in one plan line; test/lineSet.test.ts's fixture has one root per line, where grouping is a no-op."
+        },
+        {
+          "kind": "test-gap",
+          "text": "modelOrder.test.ts and modelImportBacklog.test.ts were relaxed from exact findings to violations-only rather than naming lines in the fixture, losing their cover against stray warnings."
+        },
+        {
+          "kind": "documentation",
+          "text": "Comments in render.ts and treePage.ts both claim a state file with no lines section renders byte for byte as today. Group order is preserved; root order is not."
+        }
+      ]
     },
     {
       "id": "T960",
