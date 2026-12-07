@@ -39,7 +39,7 @@ Dependencies are in the state file, not in sibling order.
     - P6-N028 [done] The merge rule in the process pages — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
     - P6-N040 [done] A verify close that finds its pull requests already merged
   - P6-N009 [broken-down] The review rules — plan: plans/p6-n009-review-rules.md · spec: specs/p6-n009-review-rules.md
-    - P6-N050 [verifying] The withholding verify claim — plan: plans/p6-n009-review-rules.md · spec: specs/p6-n009-review-rules-in-the-service.md
+    - P6-N050 [done] The withholding verify claim — plan: plans/p6-n009-review-rules.md · spec: specs/p6-n009-review-rules-in-the-service.md
     - P6-N051 [specified] The verify refusal and the higher review — plan: plans/p6-n009-review-rules.md · spec: specs/p6-n009-review-rules-in-the-service.md
     - P6-N052 [done] The review round as a file — plan: plans/p6-n009-review-rules.md · spec: specs/p6-n009-review-rules-in-the-service.md
     - P6-N053 [specified] The review rules in the process pages — plan: plans/p6-n009-review-rules.md · spec: specs/p6-n009-review-rules.md
