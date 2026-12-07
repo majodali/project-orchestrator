@@ -58,7 +58,6 @@ Gated nodes:
 - The review rules (P6-N009) [majodali/project-orchestrator-service] [broken-down] — T983
 - The withholding verify claim (P6-N050) [majodali/project-orchestrator-service] [executing] — T987
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
-- A rework in its own pull request (P2-N254) [broken-down] — T988
 
 ## In progress, children carry the work
 
@@ -79,6 +78,7 @@ Gated nodes:
 - The held state and its mirror (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - The answer from the held state, and the cutover (P2-N195) [majodali/project-orchestrator-service] [verifying]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
+- A rework in its own pull request (P2-N254) [broken-down]
 
 ## Waiting on a dependency
 
