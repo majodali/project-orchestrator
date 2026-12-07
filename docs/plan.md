@@ -38,7 +38,6 @@ Gated nodes:
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [planned]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing]
 
 ## In flight
@@ -49,6 +48,7 @@ Gated nodes:
 - Verification of The service's own symptoms as improvement entries (P5-N132) [majodali/project-orchestrator-service] [specified] — T1009
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [executing] — T1003
 - Verification of Entries grouped by cause and the node a repeat gets (P5-N131) [majodali/project-orchestrator-service] [specified] — T1011
+- The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing] — T1013
 
 ## In progress, children carry the work
 
