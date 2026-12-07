@@ -755,10 +755,7 @@
       "parent": "P6-N056",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1035: Criterion 10 not met: the Test check fails at head 02398965. test/loopFixes.test.ts:1468 expects 28 tools, gets 29 — identical on origin/main since 198a648 (P5-N099, #190) added line_order_set without updating that count. Criteria 1-9 met. Rework: set that assertion to 29 in #198, then every check passes."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -35514,7 +35511,8 @@
       "pr": "majodali/project-orchestrator-service#198",
       "summary": "Added the `tools` field (three points, 0-5 workflow names each), applied at specify close/node_add/node_update, counted in scope, refused outright under an open execute or verify task. orchestration/orchestrator.json's `tools` section and effectiveTools resolve it; no GitHub call.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#200"
     },
     {
       "id": "T1033",
@@ -35784,7 +35782,7 @@
       "id": "T1040",
       "node": "P6-N056",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtKFmoQ9faDjTAA31p",
@@ -35793,11 +35791,11 @@
         "out": null
       },
       "opened": "2026-12-07T21:23:37Z",
-      "closed": null,
+      "closed": "2026-12-07T21:30:44Z",
       "base": "744382b6990aa3a20397f66a14867a1281a33fda",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of P6-N056: fix test/loopFixes.test.ts expected tool count from 28 to 29 (stale since line_order_set was added in #190) so the check node's criterion 10 passes.",
+      "ref": "62153cb68407e1bb655ec75cf4f0284beca9cd36",
+      "pr": "majodali/project-orchestrator-service#200",
+      "summary": "Reworked #198: fixed test/loopFixes.test.ts's stale tools/list count assertion (28→29), stale since line_order_set (#190) added a 29th tool. All 10 criteria of P6-N056 now met; opened #200 superseding #198, all 7 checks green.",
       "notes": null,
       "taken": "service"
     },
