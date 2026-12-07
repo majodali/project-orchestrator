@@ -344,10 +344,10 @@ shell hook, `plugin/scripts/billing_check.sh`.
 
 ### A session's write needs a task
 
-The service refuses a session's write to a node, a decision or a
-fence (`node_update`, `node_add`, `node_remove`, `decision_open`,
-`decision_close`, `fence_add`) unless the call names its open task
-(owner, 2026-11-12). The one exception: a change the owner dictated, carried as
+The service refuses a session's write to a node, a decision, a fence
+or a plan line (`node_update`, `node_add`, `node_remove`,
+`decision_open`, `decision_close`, `fence_add`, `line_set`) unless the
+call names its open task (owner, 2026-11-12). The one exception: a change the owner dictated, carried as
 `ownerInstruction`; being asked to work on a node is not that. The
 loop's tools, and the view's actions (the owner's), are unchanged.
 
@@ -401,4 +401,16 @@ one unless it carries `ownerInstruction`; a name already in the
 registry is refused, naming it, and nothing removes a key. [The state
 model](state-model.md#fences) has the registry's two kinds, the
 resolution and the admission rule.
+
+### `line_set`
+
+`line_set(line, name, purpose, reason, …)` sets one plan line's name
+and purpose, or replaces them, and commits, like `fence_add`: unlike a
+fence's name, a line's words are not fixed for the file's life, since
+the owner may amend one. It names its open task as `task`, refused
+without one unless it carries `ownerInstruction`; refused, naming the
+line, when no node's identifier is in it — a key is never made for a
+line that does not exist. [The state model](state-model.md#lines) has
+the field, its bounds, and the two warnings the check raises when a
+line and its entry fall out of step.
 
