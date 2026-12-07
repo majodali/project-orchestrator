@@ -42505,5 +42505,11 @@
     "at": "2026-12-07T01:01:56Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
     "sha": "7a70d6f117f89d0e968c44ef270d7b42fba90138"
+  },
+  "lines": {
+    "P1": {
+      "name": "Orchestrator v1",
+      "purpose": "A written process specification and a Claude Code plugin that run role-based agent sessions on one managed project; complete, and kept for its record and the rules it sets."
+    }
   }
 }
