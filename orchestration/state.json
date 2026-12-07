@@ -47004,6 +47004,16 @@
         "node": "P5-N130"
       },
       "text": "task_close for T1044 on P5-N130 (verify) refused at 2026-12-07T22:12:18Z: refused: the idempotency key \"p5n130-t1044-close-20261207\" was already used for task_close with different arguments. Nothing was committed."
+    },
+    {
+      "id": "IE-52",
+      "at": "2026-12-07T22:14:11Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N044"
+      },
+      "text": "Bare fire: P5-N044 execute fired 2026-12-02T21:36:04Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
     }
   ]
 }
