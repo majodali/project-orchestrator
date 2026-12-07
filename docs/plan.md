@@ -55,13 +55,13 @@ Gated nodes:
 
 ## In flight
 
-- The review rules (P6-N009) [majodali/project-orchestrator-service] [broken-down] — T983
 - The withholding verify claim (P6-N050) [majodali/project-orchestrator-service] [executing] — T987
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 
 ## In progress, children carry the work
 
 - Adoption by Allegro (P6-N001) [broken-down]
+- The review rules (P6-N009) [majodali/project-orchestrator-service] [broken-down]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [broken-down]
