@@ -3303,10 +3303,7 @@
       "parent": "P5-N104",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T959: Blocked. PR #182 conflicts with main in src/view/treePage.ts (#176 landed after it forked): merge main in. Criterion 1: the name bound is 60, not T946's 80. Criterion 6: with no lines section, grouping still reorders two roots of one line. Criterion 13: no check runs at head 0a7ff43.</summary>\n</invoke>\n"
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -32379,7 +32376,7 @@
       "id": "T964",
       "node": "P5-N104",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqwvL1NHqCKNuu4oR7",
@@ -32388,11 +32385,11 @@
         "out": null
       },
       "opened": "2026-12-07T01:39:45Z",
-      "closed": null,
+      "closed": "2026-12-07T01:50:56Z",
       "base": "81aaa23b8cac43af7fcc56ea57c78e0deb6ca23b",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of P5-N104: merge main into PR #182, fix the 60-char name bound, line-section grouping with two roots of one line, and re-run checks.",
+      "ref": "8a3a9c621df1b59399b909e4bcc53e6daab8874f",
+      "pr": "majodali/project-orchestrator-service#182",
+      "summary": "Rework: merged main into #182 (kept both sides' new functions in treePage.ts), raised the name bound from 60 to 80 chars in schema.ts, stateTools.ts description, and the test, and stopped render.ts/treePage.ts grouping roots by line at all when `lines` is absent so non-adjacent same-line roots stay in file order. Added regression tests. Build, lint, format, tests all pass.",
       "notes": null,
       "taken": "service"
     },
