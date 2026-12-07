@@ -46512,9 +46512,11 @@
         "something else"
       ],
       "default": "deploy PR #202 once merged, then run and record the twenty-write measurement against the deployed fix",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1049 at close.",
+      "chosen": "deploy PR #202 once merged, then run and record the twenty-write measurement against the deployed fix",
+      "decided": "2026-12-07",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 88 of 100. Its recommendation is the default: the measurement runs after the fix is merged and deployed, which a merge to the service's main does. The attached assistant can make and record the twenty writes then. A later decision can change when it runs. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     }
