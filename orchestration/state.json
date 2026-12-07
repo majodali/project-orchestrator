@@ -3741,7 +3741,7 @@
       "kind": "work",
       "title": "The project's measures and their trend in the view",
       "outcome": "The project's seven value measures are computed from fields and named events alone, over five windows, and the view shows each as a trend.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -34184,6 +34184,27 @@
       "ref": null,
       "pr": null,
       "summary": "Record the service's own symptoms (bare fires, unhandled errors, refused task_close, stale task closes) as improvement-list entries without a person noticing first.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1003",
+      "node": "P5-N114",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mqcp8bS1wjjo9xXhBS",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T04:31:36Z",
+      "closed": null,
+      "base": "1da53b85b697b5bc9d714711404ef208e1f6714a",
+      "ref": null,
+      "pr": null,
+      "summary": "Implement the seven value measures over five windows, computed from fields and named events, and show each as a trend in the view, per P5-N101 specification child 4.",
       "notes": null,
       "taken": "service"
     }
