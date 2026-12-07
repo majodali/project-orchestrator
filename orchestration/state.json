@@ -44398,9 +44398,11 @@
         "Something else — the owner specifies"
       ],
       "default": "A new owner bootstrap step (like O11) creates a minimal throwaway role by hand; the owner also runs/approves the containment workflow once merged, since no session here can reach AWS or dispatch it",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1005 at close.",
+      "chosen": "A new owner bootstrap step (like O11) creates a minimal throwaway role by hand; the owner also runs/approves the containment workflow once merged, since no session here can reach AWS or dispatch it",
+      "decided": "2026-12-07",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 76 of 100. A repeat of D599, which the owner answered on 2026-12-07 (\"Ok - please provide details on what I need to do and when\"): the owner creates the throwaway role and runs the workflow, and the assistant gives the steps when the workflow's pull request exists. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
