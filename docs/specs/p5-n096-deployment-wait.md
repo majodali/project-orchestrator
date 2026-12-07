@@ -61,9 +61,9 @@ criterion 3.
 
 The owner's words on the node's note, recorded the same day: "email is
 not the best way to alert me. In the view or here in the session are
-far better." The view is these children's business; reaching the owner
-in the attached assistant's session is outside this node's outcome and
-is the ask T960 leaves at its close.
+far better." The two are disjunctive, so the view satisfies them and
+these children deliver it; a session-side alert would be a node of its
+own, as the webhook is, and D601 already holds the promptness question.
 
 ## What this specification settles past the plan
 
@@ -268,11 +268,11 @@ plan's of fourteen, keeping T944's wording but for the two corrections.
 
 - **P5-N107 and P5-N108**: none. Their work is `src/` and `test/` of
   the service repository, which no fence in the registry admits, every
-  fence resolving to this repository's own paths; fencing them would
-  need a root fence over the service's `src/`, a widening and so the
-  owner's (the planner's page, Fences). `fenceRequired` is absent from
+  fence resolving to this repository's own paths; one that did would be
+  a root fence, the owner's (the planner's page, Fences), which T960
+  asks for at its close. `fenceRequired` is absent from
   `orchestration/orchestrator.json`, so a close without one is
-  accepted. P5-N104, entered the same day, records the same condition.
+  accepted. P5-N104 records the same condition.
 - **P5-N109**: `p6-n005-pages`, the existing derived fence over `docs/`
   and `.claude/`, which admits `docs/vocabulary.md` and nothing outside
   this repository's pages. A fence selecting `docs/vocabulary.md` alone
