@@ -46835,6 +46835,16 @@
         "node": "P5-N036"
       },
       "text": "Bare fire: P5-N036 execute fired 2026-12-02T03:06:32Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+    },
+    {
+      "id": "IE-49",
+      "at": "2026-12-07T22:06:51Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N093"
+      },
+      "text": "task_close for T1043 on P5-N093 (execute) refused at 2026-12-07T22:06:50Z: refused: a parked ask needs a closed close, not needs-judgment. Nothing was committed."
     }
   ]
 }
