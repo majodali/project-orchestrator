@@ -36,7 +36,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [planned]
-- The withholding verify claim (P6-N050) [majodali/project-orchestrator-service] [specified]
 - The review round as a file (P6-N052) [majodali/project-orchestrator-service] [specified]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
@@ -47,6 +46,7 @@ Gated nodes:
 ## In flight
 
 - The review rules (P6-N009) [majodali/project-orchestrator-service] [broken-down] — T983
+- The withholding verify claim (P6-N050) [majodali/project-orchestrator-service] [executing] — T987
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [identified] — T985
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - Verification of The plan line's name and purpose in the process pages (P5-N122) [specified] — T984
@@ -1232,7 +1232,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   A verify claim can withhold the worker's account, a verify is refused to the session that closed the previous one, a parent is verified against its specification's questions, and every round is kept as a file.
   after P6-N006 · [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules.md) · 4 open decisions
   Note: Slot C5 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of the review rules, 1 to 6 ("4 all agreed"). Four mechanisms: the project setting that gives a verify claim the diff, the criteria, the acceptance check and the check results and omits the pull request's description and the worker's close summary, on for Allegro and off here (P2-N087 gave this project's reviewers the description on purpose, and P2-N051 can compare the two); the refusal of a verify from the session that closed the node's previous verify; the parent's check node verified after its children on its own scheduled task, against the questions its specification fixes; and every review round written as a file in the state repository and linked from the node in the view. Rule 4, that the session handing out the work writes no code, needs no mechanism: the service hands out the work and writes none, and for Allegro each pull request and each conflict becomes a node. Waits for P6-N006, the acceptance check, which a withholding verify claim must carry. Changes docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559.
-  - **The withholding verify claim** (P6-N050, specified) [majodali/project-orchestrator-service]
+  - **The withholding verify claim** (P6-N050, executing) [majodali/project-orchestrator-service]
     A project setting gives a verify claim the diff, the changed files and the node's documents under their own caps, and marks the pull request's description and the worker's close summaries withheld.
     [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
     Note: Slot A1 of P6-N009 (its specification, The children as field values). Criteria: the eleven of Criteria of child A1, the withholding verify claim, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The setting and the withholding claim, unreopened. No fence: the registry holds none for majodali/project-orchestrator-service and a root fence there is the owner's (D609, open on P5-N096). No acceptance check (D532).
