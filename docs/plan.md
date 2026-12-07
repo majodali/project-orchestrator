@@ -44,7 +44,6 @@ Gated nodes:
 
 - The acceptance check in the process pages (P6-N045) [verifying] — T957
 - A node's criteria shown as a table (P5-N091) [majodali/project-orchestrator-service] [verifying] — T958
-- The plan line's name and purpose in the service (P5-N104) [majodali/project-orchestrator-service] [executing] — T952
 
 ## In progress, children carry the work
 
@@ -53,6 +52,7 @@ Gated nodes:
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A name and a purpose for each plan line (P5-N099) [majodali/project-orchestrator-service] [broken-down]
+- The plan line's name and purpose in the service (P5-N104) [majodali/project-orchestrator-service] [verifying]
 - A node's verification and each step's firing shown in the view (P5-N100) [majodali/project-orchestrator-service] [verifying]
 - Project comprehension and continuous implementation (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -458,7 +458,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   Each plan line carries a name and a one-sentence purpose in the state file, written by a service tool, and docs/plan.md and the view show them above that line's roots.
   [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md) · 1 open decision
   Note: Added at the owner's instruction, 2026-12-06 (D583, raised by the planner of P5-N093 in T924 and answered with the default). The planner's finding: the plan's top level is 105 root nodes in one flat list (9 in P1, 13 in P6, 19 in P5, 4 in P3, 21 in P4, 39 in P2), and a plan line has no title or purpose sentence in the state file, in docs/plan.md or in the view. No node title can fix that. The plan step settles the field in the state file and who writes the six names and purposes; the words themselves are the owner's to approve. Recorded 2026-12-07 at the owner's instruction. The six names are the owner's (D590), with one correction the owner made the same day: P6 is "Requirements for adoption by Allegro" ("Good catch - I did mean \"Requirements\""). So: P1 Orchestrator v1; P2 The Orchestrator Service; P3 Improved project model: outcomes, evidence and dependencies; P4 Orchestrator v2: a formal data model; P5 User experience; P6 Requirements for adoption by Allegro. The owner asked that names carry more detail and not need familiarity with the context; the purposes are written to that. A further criterion, from the owner: "Another UX note - the six plan-lines sometimes change order in the hierarchical view. We should be able to change order if needed, but it shouldn't happen by surprise." The lines keep one order in the tree, in docs/plan.md and wherever else they are listed; the order is held in the state file and changes only by a write that names the new order, never by a node being added, finished or re-read. A test covers it, and the pull request says what made the order change before.
-  - **The plan line's name and purpose in the service** (P5-N104, executing) [majodali/project-orchestrator-service]
+  - **The plan line's name and purpose in the service** (P5-N104, verifying) [majodali/project-orchestrator-service]
     The state file may carry a name and a one-sentence purpose for each plan line, written by line_set, warned about by the check, and shown by docs/plan.md's rendering and the view's node tree above that line's roots.
     [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md)
     Note: Child A of P5-N099, entered by the break down step T946, 2026-12-07. Criteria: the thirteen of "Criteria of child A, in the service repository" in docs/specs/p5-n099-plan-line-names.md, with criterion 4 amended by T946 from invariant 16 to invariant 17 — invariant 16 is already taken by the acceptance-check disjointness rule in the deployed service (src/model/check.ts at 7fdb16a) and is documented by P6-N045. No fence: the work is src/ and test/ of the service repository, which no fence in the registry admits, and a fence that did would be a root fence, the owner's (the specification, refinement 5). No acceptance check (D532). Entered specified, not identified as the specification said: its criteria are already written, and the planner's page enters a child specified when they are.
