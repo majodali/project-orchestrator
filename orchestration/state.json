@@ -33134,6 +33134,27 @@
       "summary": "Rework: add PREVIEW_HELD_STATE repo variable plumbed through preview.yml to deploy.sh's HELD_STATE, so the mirror's commit path can be proven on the fixture preview (criterion 5).",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T981",
+      "node": "P6-N009",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrFDeALGGyLFFcnbwz",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T02:40:31Z",
+      "closed": null,
+      "base": "d25fb7fd56992ef4512d7e2868882a1322c6dec0",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P6-N009, the review rules: take the plan's four children to the depth the work needs, name the fence, the acceptance check and the next step.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
