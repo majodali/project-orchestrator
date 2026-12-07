@@ -45112,9 +45112,11 @@
         "C. Amend criterion 5 and the node's outcome to drop the post-run state and name the run elsewhere, then verify again"
       ],
       "default": "A. Accept on the recorded and reproduced numbers, merge and deploy, and give the migration's run to a new child of P5-N092 beside D",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1008 at close.",
+      "chosen": "A. Read criterion 5 as the measurement it labels itself (RU-019), accept this verification on the recorded and independently reproduced numbers, merge and deploy, and give the migration's run to a new child of P5-N092 beside D, whose criterion is the post-run count",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended A, the default. The new child of P5-N092 is P5-N134.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed, go ahead",
       "standing": false,
       "source": null
     },
