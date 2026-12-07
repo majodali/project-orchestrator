@@ -371,6 +371,28 @@ links a class in the archived
   P5-N113, child 3 of P5-N101, makes the service *record* symptoms of
   this kind; it does not remove the cause.
 
+  **Third occurrence, T983 (P6-N009's break down), 2026-12-07.** Of
+  the five writes that entered one fence and four children, **two
+  answered** `Error POSTing to endpoint: {"message":"Internal Server
+  Error"}` **and both had committed**: `fence_add` of `p6-n009-pages`
+  and the `node_add` of child A1 (P6-N050), each written exactly once
+  and correct in every field. The resend of the `fence_add` with the
+  same key was **not** replayed; it answered `refused: a fence named
+  p6-n009-pages already exists; a fence is never redefined. Nothing
+  was committed.` — the first-occurrence child C case again, a key
+  unrecorded between a write's two commits, and the refusal is the
+  harmless one only because a fence is never redefined. Taught by
+  that, the task read the plan instead of resending the `node_add`,
+  found P6-N050 already entered, and continued; the remaining three
+  `node_add` calls answered normally. Nothing new about the fault:
+  it is the first occurrence's child C exactly, and the mitigation
+  above held. What is new is the count. **D619** asks the owner
+  whether R21 gets a node now that D529's two-faults clause is in
+  play; this is a third occurrence under the same cause, and T983's
+  own recommendation is unchanged from T974's — the mitigation in the
+  role pages is the cheaper answer, and no node of this line asks for
+  one.
+
   *Numbering*: this entry and "This repository's pin of the service
   lags its main" both carry **R21** and both anchor `id="r21"`, so one
   of the two cannot be linked. The register's own rule is that
