@@ -42169,9 +42169,11 @@
         "a different set you give"
       ],
       "default": "the three drafted",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T947 at close.",
+      "chosen": "The three drafted, plus a broader one the owner names: a small feature from being added to being deployed (adding it, reviewing its plan or design, seeing progress being made, responding when issues arise, reviewing results, seeing it through to deployment). For a small feature it takes minutes or an hour and is very visible in the view as it happens",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The three drafted stand. The session had proposed a fourth, the owner finding a node or decision in the view; the owner's broader flow takes its place and contains it.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3. Those three activities work, but I was thinking of broader activities such as adding a new feature, reviewing it's plan and/or design, seeing progress being made, responding when issues arise, reviewing results, seeing it all the way to deployment. For a small feature, this should be a process that takes minutes or an hour and should be very visible as it happens in the view.",
       "standing": false,
       "source": null,
       "parked": true
