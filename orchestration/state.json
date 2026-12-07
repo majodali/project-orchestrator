@@ -9846,7 +9846,7 @@
     {
       "id": "P2-N204",
       "kind": "check",
-      "title": "Verification of The role pages on resending a write and on a task's showcase",
+      "title": "Verification of The role pages on resending a write with the same idempotency key",
       "outcome": "P2-N175 is verified against its outcome.",
       "stage": "done",
       "parent": "P2-N175",
