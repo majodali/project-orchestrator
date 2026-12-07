@@ -40748,9 +40748,11 @@
         "Strike criterion 11: the renderer-change half is already shown by main's invariant 9 failures of 2026-12-04 and 2026-12-05"
       ],
       "default": "Accept run 47712495855 as criterion 11's record and have a task add it to docs/plans/p2-n218-copies-current.md. The install path is proved live under real drift with no pin moved by hand, and the half a renderer change would add — that the stale pin fails invariant 9 — main already showed on 2026-12-04 and 2026-12-05. Holding the node waits on an event nobody here schedules, which the specification's own risk note says the node is not held for.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T934 at close.",
+      "chosen": "Accept run 47712495855 as criterion 11's record and have a task add it to docs/plans/p2-n218-copies-current.md; verification then closes",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "4. Agreed - go ahead",
       "standing": false,
       "source": null
     },
