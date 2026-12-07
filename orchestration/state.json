@@ -44854,9 +44854,11 @@
         "Ratify one and strike the other, saying which"
       ],
       "default": "Ratify both",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T985 at close.",
+      "chosen": "Ratify both",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The terms criterion verdict and criterion status are ratified.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Let's go with \"blind review claim\". With that change, I can now confirm all eleven decisions as recommended.",
       "standing": false,
       "source": null,
       "parked": true
