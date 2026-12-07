@@ -3563,6 +3563,28 @@
       "note": "Slot 8 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criterion is plan criterion 15, and the specification adds nothing to it: the next review records, for each improvement accepted and done since the review before, the figure it named then and now and whether it moved, whichever way it falls (RU-019), so one that did not move is a plan change and not a failed node; and one that moved a measure the right way while reducing a flow's adherence, or the reverse, opens one decision naming both figures, with amending the defined ideal among its options.\n\nThis is the owner's two-sided rule, in their words in P5-N101's note: an improvement must improve the measures or a flow's adherence and not harm the other, and further review may change the defined ideal.\n\nEnters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence)."
     },
     {
+      "id": "P5-N119",
+      "kind": "work",
+      "title": "The improvement loop in the process pages",
+      "outcome": "A fresh session reads the whole loop in this repository's process pages, and every term it uses has a row.",
+      "stage": "specified",
+      "parent": "P5-N101",
+      "repository": "majodali/project-orchestrator",
+      "fence": "p5-n101-pages",
+      "after": [
+        "P5-N117"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n101-continual-improvement.md",
+        "spec": "docs/specs/p5-n101-continual-improvement.md"
+      },
+      "done": null,
+      "note": "Slot 9 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered), and the only child that writes to this repository. Its criterion is plan criterion 17: docs/process/how-we-work.md gains a section on the loop; docs/process/state-model.md gains improvements and flows; docs/process/task-loop.md names improvement_add, flow_set and measures_read and says the first needs no open task; docs/vocabulary.md gains a row for each ratified term; and the review's criteria stand in one page.\n\nWhat the specification adds for child 9: the invariant row for the 200-entry warning carries the number refinement 5 gives, the lowest above every number the service raises when the slice lands, which the earlier pull request names; and the role pages change with the process pages, with node plugin/scripts/sync_agents.ts --check passing.\n\nThe terms to be given rows are seven: the owner's two, ratified in P5-N101's note — an improvement entry and an improvement review — and the five D608 ratified on 2026-12-07, ideal flow, adherence, departure, value measure and bare fire. The pages must also carry D607's answer of the same date: a session's fault at close is recorded in the improvement list and no longer in docs/open-risks.md, a mitigation of a known risk is an improvement entry, and an unmitigated open risk is not and stays in the register, with D529's rule for when a fault gets a node unchanged.\n\nFenced p5-n101-pages, the fence this node's parent carries, which the fence's own note already names for this child."
+    },
+    {
       "id": "P3-N001",
       "kind": "work",
       "title": "Project comprehension and continuous implementation",
