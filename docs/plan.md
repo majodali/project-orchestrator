@@ -38,7 +38,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The tool points on a node (P6-N007) [majodali/project-orchestrator-service] [planned]
-- A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [specified]
 - The review of the entire tree's titles and when it recurs (P5-N093) [executing]
 - The service's own symptoms as improvement entries (P5-N113) [majodali/project-orchestrator-service] [specified]
 - The project's measures and their trend in the view (P5-N114) [majodali/project-orchestrator-service] [specified]
@@ -50,6 +49,7 @@ Gated nodes:
 
 ## In flight
 
+- A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [specified] — T998
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 
 ## In progress, children carry the work

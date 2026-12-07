@@ -33997,6 +33997,27 @@
           "text": "P6-N055's own round cannot be written as a file: the deployed service is at 4550f08, PR #186's base, so this close predates the feature it verifies."
         }
       ]
+    },
+    {
+      "id": "T998",
+      "node": "P5-N092",
+      "step": "break down",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuyBbX6aDGpSnmR1jJ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T04:23:12Z",
+      "closed": null,
+      "base": "a26785b72b20d06ef8454c8612ddd3f6ff1589de",
+      "ref": null,
+      "pr": null,
+      "summary": "Break down P5-N092 into children, following the specification's cut: the criteria field and note migration, the reviewer's verdict per criterion, and a test's result per criterion.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
