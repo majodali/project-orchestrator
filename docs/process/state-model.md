@@ -91,6 +91,17 @@ Field rules:
   against a fence today. `node_update` of `fence` naming an open
   `execute` task on that same node is refused outright, naming the
   task: the fence is not the worker's to widen.
+- `acceptanceCheck` is `null`, or an object of three keys: `paths`, 1
+  to 100 patterns in the fence's syntax (below, Fences), matched by
+  the same `picomatch` configuration (D413), with a leading `!`
+  refused, naming the pattern; `command`, 1 to 500 characters, one
+  command line; and an optional `note`, at most 500 characters.
+  Absent reads as `null`, and no state file is migrated. Written at
+  the `specify` close, by `node_add`, and corrected by `node_update`;
+  it counts as the node's scope, like `fence`. `node_update` of it
+  naming an open `execute` or `verify` task on that same node is
+  refused outright, naming the task: the acceptance check is neither
+  the worker's nor the reviewer's to change.
 - `nextStep` is `execute` (the default) or `break down`: which step a
   node at `specified` offers, to the implementer or to the planner.
   `task_close` on a `plan` or `specify` step sets it with `next`; a
@@ -226,6 +237,38 @@ refuses — at the write, not as an invariant of the file — a `specify`
 close at status `closed`, and a `node_add` at stage `specified`, that
 leaves the node without a fence.
 
+## The disjointness rule
+
+Where a node carries both a fence and an acceptance check, every
+`acceptanceCheck.paths` entry must be **provably disjoint** from the
+fence resolved (above, *Resolving*), each pattern's trailing `/`
+expanded to `/**`, the expansion the matcher already makes. A segment
+is *literal* when it carries no `*` and no `?`. A path A of
+`acceptanceCheck.paths` is provably disjoint from the fence when
+either holds.
+
+1. **Covered by an exclusion.** Some entry E of the fence's resolved
+   `exclude` is character-identical to A, or E is literal in every
+   segment, ends in `/**`, and its directory part is a prefix of A.
+2. **Divergent from every inclusion.** For every entry I of the
+   fence's resolved `include`, A and I diverge: at some segment
+   position both have a literal segment, the two literals differ, and
+   neither pattern has a `**` segment before it.
+
+The refusal is structural and conservative: a write is admitted only
+when the service can **prove** every acceptance-check path disjoint
+from the fence, so a pair that is in truth disjoint but not provably
+so is refused too; the remedy is a derived fence narrowed off those
+paths, or an earlier node moving the files. A node with no fence
+takes any acceptance check. The rule runs, refusing with nothing
+committed and naming the path, the fence entry and which case failed,
+at four writes: the `specify` close, `node_add`, `node_update` of
+`acceptanceCheck`, and `node_update` of `fence` — pointing a node at a
+wider fence is checked against the acceptance check it already
+carries. It is also a write-time refusal, run before anything is
+committed, not only read back as invariant 16 below: a fence is never
+redefined, so the pair drifts only by a write to the node.
+
 ## The invariants
 
 Checked by `check`, in the service and in CI. Each names the rule it
@@ -270,3 +313,8 @@ serves when one exists.
     when the parent has roles. `fenceRequired` adds none of these: it
     is a write-time refusal, so turning it on cannot wedge a file
     whose nodes were specified before.
+16. Where a node has both a fence and an acceptance check, every
+    acceptance-check path is provably disjoint from the fence (*the
+    disjointness rule*, above). The same rule already refuses the
+    write before it commits, so this invariant is also enforced at
+    write time, not only read back by `check`.
