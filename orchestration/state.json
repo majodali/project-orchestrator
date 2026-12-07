@@ -41870,9 +41870,11 @@
         "give your own six purposes"
       ],
       "default": "adopt the six redrafted purposes as written: P5-N105 writes them with line_set, and amending one later is a single call",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T946 at close.",
+      "chosen": "Adopt with the owner's two amendments. P1: A written process specification and a Claude Code plugin that run role-based agent sessions on one managed project; complete, and kept for its record and the rules it sets. P2: The deployed service that every agent session calls over MCP: the only writer of a project's plan file, the task loop, the fired sessions, the watches and the checks, with the infrastructure it runs on. P3: Work to give every node a stated outcome, the recorded evidence that it holds, and the dependencies between nodes, so a change shows what it puts in question and what can be removed. P4: The rebuild that replaces hand-written registers with one checked state file per project as the single record of progress, written by the service, shown by the view, with a minimal task loop over it. P5: The continuing thread on what the project's owner sees and does: the web view's speed, layout and clarity, and assistant sessions and that view working as one surface. P6: Everything the orchestrator must gain before it can carry a project that is not itself, Allegro being the first, with each missing capability that attempt reveals.",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The attached assistant applied the two amendments to P1 and P4, the only two with a past tense; the owner may amend any wording. P6's name is Requirements for adoption by Allegro, as the owner corrected. The rule for later purposes and summaries: no past tense; outcomes and work are written in the present and future.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "4. Approved - except: 1. P1 remove the text before the first dash, it's redundant. 2. In P1 and anywhere else, don't write the description in past tense, technical summaries are written with the outcomes and work present and future tense.",
       "standing": false,
       "source": null,
       "parked": true
