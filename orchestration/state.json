@@ -45202,9 +45202,11 @@
         "C: A, with a node able to name the ref per point"
       ],
       "default": "A: the node repository's default branch, the subject commit passed in tool",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1021 at close.",
+      "chosen": "A: the node repository's default branch, the subject commit passed in tool for the tool to check out — fork-safe, uniform across the three points, matching the preview dispatch the service already makes, and a pull request cannot change the workflow that judges it; the cost is that two runs of one workflow on the same default-branch head are told apart only by a run-name match",
+      "decided": "2026-12-07",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 82 of 100. Its recommendation is the default, the one its specification is written for: the tool's workflow runs from the default branch, so a pull request cannot change the workflow that judges it, and it matches the preview dispatch the service already makes. A later decision can let a node name the ref. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
