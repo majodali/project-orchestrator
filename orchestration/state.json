@@ -47319,6 +47319,16 @@
         "node": "P2-N258"
       },
       "text": "T1049's own task_open answered Internal Server Error though it had committed (confirmed by a re-read): a live instance of this node's own fault."
+    },
+    {
+      "id": "IE-62",
+      "at": "2026-12-07T22:44:21Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P6-N062"
+      },
+      "text": "task_close for T1051 on P6-N062 (verify) refused at 2026-12-07T22:44:20Z: task T1051 is closed, not open"
     }
   ]
 }
