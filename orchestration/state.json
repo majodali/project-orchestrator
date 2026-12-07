@@ -3222,7 +3222,7 @@
       "kind": "work",
       "title": "The deployment wait's row in the vocabulary",
       "outcome": "The ratified term deployment wait has a row in docs/vocabulary.md of this repository, in the form the file's other rows take.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N096",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n005-pages",
@@ -3236,6 +3236,25 @@
       },
       "done": null,
       "note": "Child C of P5-N096, entered by the break down step T960, 2026-12-07. Criteria: the two of \"Criteria of child C, the vocabulary row\" in docs/specs/p5-n096-deployment-wait.md. Work in majodali/project-orchestrator, one pull request: one row in docs/vocabulary.md for the term deployment wait, which D591 ratified as written on 2026-12-07. It starts by itself (D204).\n\nIt waits on nothing (RU-018). The specification proposed it after the service child; the row needs nothing that child produces — the term is ratified and defined, and both this node's plan and its specification already use it on main — so a dependency there would be a false one.\n\nFence: p6-n005-pages, the existing derived fence over docs/ and .claude/, which admits docs/vocabulary.md and nothing outside this repository's pages. A fence selecting docs/vocabulary.md alone would be narrower and is a legal derived fence under orchestrator-repo; this task did not add one because fence_add is not in the planner role's tool list (.claude/agents/planner.md)."
+    },
+    {
+      "id": "P5-N110",
+      "kind": "check",
+      "title": "Verification of The deployment wait's row in the vocabulary",
+      "outcome": "P5-N109 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N109",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n096-deployment-wait.md",
+        "spec": "docs/specs/p5-n096-deployment-wait.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N099",
@@ -32339,7 +32358,7 @@
       "id": "T963",
       "node": "P5-N109",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2Mu16fNCJfh5wm94dmq",
@@ -32348,11 +32367,11 @@
         "out": null
       },
       "opened": "2026-12-07T01:38:17Z",
-      "closed": null,
+      "closed": "2026-12-07T01:50:45Z",
       "base": "dfa3fecb606c0cc2d3a9ec9eef6ff5bdfa634048",
-      "ref": null,
-      "pr": null,
-      "summary": "Add the ratified term \"deployment wait\" as a row in docs/vocabulary.md.",
+      "ref": "73eb82917ba1e33fa19ea869f057917a39a1d28b",
+      "pr": "majodali/project-orchestrator#244",
+      "summary": "Added the ratified term \"deployment wait\" as a row in docs/vocabulary.md (criteria 19/20 of P5-N096's specification), merged main for the concurrent D531 rows, re-ran npm ci for the moved service pin, and verified lint/format/typecheck/test all pass.",
       "notes": null,
       "taken": "delegated"
     },
