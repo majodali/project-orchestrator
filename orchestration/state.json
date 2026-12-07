@@ -31842,7 +31842,7 @@
       "id": "T950",
       "node": "P5-N103",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtF8ypAwLKfScENaRk",
@@ -31851,13 +31851,39 @@
         "out": null
       },
       "opened": "2026-12-07T01:02:34Z",
-      "closed": null,
+      "closed": "2026-12-07T01:19:53Z",
       "base": "3559c61394e359cb4f9218eb3d0f920dd11e2fe3",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N100 against its outcome and criteria: a node's verification state and each offered step's firing shown in the view, over pull request majodali/project-orchestrator-service#180.",
+      "ref": "e1a1f3ef0fdfed29c45d9105745eb97ae704aaa1",
+      "pr": "majodali/project-orchestrator-service#180",
+      "summary": "Criteria 2-7 met over PR #180: the four plain words on row and panel, a check decision marked \"On its verification.\", each offered step's firing, Fire again journalled as the owner, the report naming that button, a browser check, and green build, lint, format, 1582 tests. Criterion 1 asks a verification stay out of the tree; two carry rows.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 1's \"stays out of the tree\" holds only while waiting: check nodes P5-N098 (in flight) and P2-N247 (held) each carry a tree row today; isHiddenCheck unchanged."
+        },
+        {
+          "kind": "documentation",
+          "text": "PR #180 names three kinds of updated test expectation; test/viewDeployWiring.test.ts's route-allowlist regex is a fourth and is not named, which criterion 7 asks for."
+        },
+        {
+          "kind": "cost",
+          "text": "A write to a node that offers a step now reads the journal in the panel's answer: viewActionLatency's node-action count rises from 17 to 19 GitHub round trips."
+        },
+        {
+          "kind": "defect",
+          "text": "suppressedByHandOff compares only runNowAnswerFor(...), so a decision opened before this deploy, closed later with \"fire it by hand with Run now\", would not restart the fire count."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Criterion 2's \"On its verification.\" marking has no automated test; I checked it by rendering P4-N044's panel from the live state (D096 marked, D093 not)."
+        },
+        {
+          "kind": "documentation",
+          "text": "src/fire/decide.ts comments (lines 14, 20) and three fireDecide.test.ts test names still quote the retired \"fire it by hand with Run now\" wording."
+        }
+      ]
     },
     {
       "id": "T951",
@@ -41486,6 +41512,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T953 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D604",
+      "node": "P5-N103",
+      "question": "P5-N100's criterion 1 opens \"A verification stays out of the tree.\" The work leaves src/model/check.ts's isHiddenCheck as it is, so a check node keeps its own tree row while it is in flight or failed - today P5-N098 (open task T943) and P2-N247 (held) each have one - which docs/process/task-loop.md, \"The check node\", records as the rule. Is criterion 1 met as the work stands, or does it require the row to go in those two states too, amending that rule?",
+      "options": [
+        "Met as it stands: criterion 1's first sentence restates the hidden case, and the parent's row and panel carry the four plain words; keep task-loop.md's rule and close P5-N100",
+        "Not met: rework P5-N100 so a check node carries no tree row in any state, and amend docs/process/task-loop.md, \"The check node\", to match"
+      ],
+      "default": "Met as it stands: criterion 1's first sentence restates the hidden case, and the parent's row and panel carry the four plain words; keep task-loop.md's rule and close P5-N100",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T950 at close.",
       "standing": false,
       "source": null
     }
