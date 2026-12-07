@@ -44552,9 +44552,11 @@
         "reuse the reviewer's trigger, the check node's own fire counting as its own scheduled task"
       ],
       "default": "one per repository, the service falling back to the reviewer's trigger until the owner gives it",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T971 at close.",
+      "chosen": "One higher-review scheduled task per repository, its trigger and secret written into orchestration/orchestrator.json; until the owner makes it, the service falls back to the reviewer's trigger",
+      "decided": "2026-12-07",
+      "rationale": "The owner answered in the assistant session, 2026-12-07, and the session closed the decision on their words. The session recommended the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Let's go with \"blind review claim\". With that change, I can now confirm all eleven decisions as recommended.",
       "standing": false,
       "source": null,
       "parked": true
