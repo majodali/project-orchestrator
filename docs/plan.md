@@ -41,7 +41,6 @@ Gated nodes:
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The first applied change and the containment AWS enforces (P2-N233) [majodali/project-orchestrator-service] [executing]
 - A fire that starts no session found, shown and answered (P2-N252) [majodali/project-orchestrator-service] [executing]
-- A rework in its own pull request (P2-N254) [specified]
 
 ## In flight
 
@@ -51,6 +50,7 @@ Gated nodes:
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - Verification of The plan line's name and purpose in the process pages (P5-N122) [specified] — T984
 - Verification of The improvement list, the owner's notice and a session's fault (P5-N123) [majodali/project-orchestrator-service] [specified] — T986
+- A rework in its own pull request (P2-N254) [specified] — T988
 
 ## In progress, children carry the work
 
