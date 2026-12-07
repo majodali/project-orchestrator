@@ -33662,6 +33662,27 @@
       "summary": "Add the notice control to every page of the view, writing through improvement_add on every page, not only on a node.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T992",
+      "node": "P5-N092",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mu5nSe5yVgzTugsXst",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-07T03:26:08Z",
+      "closed": null,
+      "base": "6140d139d7e43c160e06a10feae9fcc166a59f58",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P5-N092: write the specification of criteria as a node field, the per-criterion verdict and the per-criterion test result, at the depth its three children need, now that D623 has answered the backfill ask. Close naming break down next.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
