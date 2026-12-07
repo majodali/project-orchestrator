@@ -3389,7 +3389,10 @@
       "parent": "P5-N126",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1029: PR #188 cannot be merged: GitHub answers mergeable false, mergeable_state dirty, a content conflict in src/stateTools.ts against main. All eight criteria are met at head 5d3c120 with every check green. The rework merges main into t1001-p5-n126-criteria-field, resolves that one file, and changes nothing else."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -35341,7 +35344,7 @@
       "id": "T1029",
       "node": "P5-N130",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtP1WCMhXVYrLUMBLv",
@@ -35350,13 +35353,35 @@
         "out": null
       },
       "opened": "2026-12-07T18:58:03Z",
-      "closed": null,
+      "closed": "2026-12-07T19:14:10Z",
       "base": "1f31a07f8f42bf2d7c295bd9dd37c2480342137b",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N126 \"Criteria as a field of the node record\" against its eight criteria, re-running the round after the owner answered D633 and D634.",
+      "summary": "PR #188 cannot be merged: GitHub answers mergeable false, mergeable_state dirty, a content conflict in src/stateTools.ts against main. All eight criteria are met at head 5d3c120 with every check green. The rework merges main into t1001-p5-n126-criteria-field, resolves that one file, and changes nothing else.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "Blocking: PR #188 is mergeable false, mergeable_state dirty. git merge-tree confirms one content conflict, src/stateTools.ts, against main; 21 commits landed since its base b004e086."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 6 says criteriaFromNote.ts is called only by the migration, but the spec's The status column requires the view's note fallback, which calls it. The code follows the spec body."
+        },
+        {
+          "kind": "process",
+          "text": "criteria_from_notes is not run by this PR: 0 of 319 live work nodes carry the field. D633 gives the run and its post-run count to P5-N134, not to this node."
+        },
+        {
+          "kind": "process",
+          "text": "The numbers move with the plan: 311/77/468/234 at the PR's base bc2d1a2, 319/79/477/240 at main 575dcc1. The rule is unchanged; only the plan grew."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 7 lists a 0-entry bound; the schema's 0-entry case is covered by the panel's present-but-empty test in viewNodePanel.test.ts, not by the bounds block of criteriaOnNode.test.ts."
+        }
+      ]
     },
     {
       "id": "T1030",
@@ -46025,6 +46050,26 @@
         "node": "P6-N007"
       },
       "text": "The specified fence p6-n007-pages could not admit the plugin/agents/ writes child B's own criteria 12 and 14 oblige: D580's position on P6-N045, reached a second time."
+    },
+    {
+      "id": "IE-36",
+      "at": "2026-12-07T19:14:10Z",
+      "source": "session",
+      "by": "session_015Vm2MtP1WCMhXVYrLUMBLv",
+      "place": {
+        "node": "P5-N130"
+      },
+      "text": "task_open answered Internal Server Error on 3 of 4 calls before committing; one answered the clean refusal main moved since it was read."
+    },
+    {
+      "id": "IE-37",
+      "at": "2026-12-07T19:14:10Z",
+      "source": "session",
+      "by": "session_015Vm2MtP1WCMhXVYrLUMBLv",
+      "place": {
+        "node": "P5-N130"
+      },
+      "text": "task_close answered Internal Server Error twice on the same closed close that later answered the documented unmergeable-PR refusal, so the reason was hidden for two calls."
     }
   ]
 }
