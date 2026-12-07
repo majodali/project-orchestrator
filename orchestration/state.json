@@ -45532,6 +45532,16 @@
         "node": "P6-N007"
       },
       "text": "task_open answered Internal Server Error; the resend with the same idempotencyKey committed and opened T1021. Two of the session's first three service calls 500'd on the first attempt."
+    },
+    {
+      "id": "IE-26",
+      "at": "2026-12-07T09:09:46Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P6-N007"
+      },
+      "text": "task_close for T1021 on P6-N007 (specify) refused at 2026-12-07T09:09:45Z: task T1021 is closed, not open"
     }
   ]
 }
