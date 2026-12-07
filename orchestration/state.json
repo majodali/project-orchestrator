@@ -44381,9 +44381,11 @@
         "Grant a session permission to dispatch GitHub Actions workflows for this node"
       ],
       "default": "The owner dispatches preview.yml (workflow_dispatch) by hand and reports the result",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1005 at close.",
+      "chosen": "Neither as worded: the attached assistant dispatched it, as it has dispatched previews before; Preview deploy run 47753177314 passed at 2026-12-07T05:03Z, after the apply",
+      "decided": "2026-12-07",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 75 of 100. A repeat in substance: the owner asked the assistant to dispatch the preview for P2-N195's mirror check the same day, and that run is the next preview deploy after the apply. No session is granted anything. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
