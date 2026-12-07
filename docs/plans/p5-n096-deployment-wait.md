@@ -202,12 +202,15 @@ operation (P2-N223, criterion 10) approves a pending deployment.
 
 ## Verification criteria
 
-Superseded by the list in
-[the specification](../specs/p5-n096-deployment-wait.md), which keeps
-these except for two corrections it records: criterion 1's source for
-the last read's time, and criterion 9's naming of when the last read
-succeeded, which journal-only state cannot answer. The list below is
-the plan's own record.
+Superseded by the three per-child lists in
+[the specification](../specs/p5-n096-deployment-wait.md), which keep
+these except for three corrections it records: criterion 1's source for
+the last read's time; criterion 9's naming of when the last read
+succeeded, which journal-only state cannot answer; and criterion 7,
+which D592's answer overturns in part — the node of a wait's head
+commit does carry the needs-you mark and does count in the chip,
+reusing the mark the view already has. The list below is the plan's own
+record.
 
 1. On a view page load, and nowhere else, the service reads
    `actions/runs?status=waiting` for each repository the deployment
@@ -276,12 +279,12 @@ asks the owner to ratify the term or strike it.
 
 ## Not this node's work, and one note on its shape
 
-- **Two repositories.** Criteria 1 to 12 and 14 are one pull request
-  in majodali/project-orchestrator-service; criterion 13 is a row in
-  `docs/vocabulary.md` here. The specify step is expected to close
-  `break down`, with one child per repository and the vocabulary child
-  `after` the view child, rather than `execute`: a child writes to one
-  repository (the implementer's page, One repository).
+- **Three children.** T960 broke the node down on 2026-12-07: P5-N107
+  (the read and this page's section) and P5-N108 (the queue, the node
+  and D592's mark) in majodali/project-orchestrator-service, and
+  P5-N109, the vocabulary row, here. P5-N109 waits on neither
+  (RU-018). The specification's "The children" carries the table and
+  each child's criteria.
 - **No dependency on P2-N233.** The first applied change (P2-N223's
   C1) is what produces a real held run, and it is in flight. This node
   does not wait for it: criterion 11 is a measurement and is met by
