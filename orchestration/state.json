@@ -4021,7 +4021,7 @@
     {
       "id": "P5-N116",
       "kind": "work",
-      "title": "A process's ideal flow and its departures",
+      "title": "Ideal flow defined for a process, with departures measured",
       "outcome": "A process can have its ideal flow recorded, and the service reports how far the real flow departs from it, saying what it cannot see.",
       "stage": "specified",
       "parent": "P5-N101",
