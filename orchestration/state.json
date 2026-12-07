@@ -46603,9 +46603,11 @@
         "the owner grants a session read access to this deployment's CloudWatch logs"
       ],
       "default": "the owner pastes the log lines for three occurrences into this node or PR, since that needs no new access grant",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1049 at close.",
+      "chosen": "the owner pastes the log lines for three occurrences into this node or PR (no new access needed)",
+      "decided": "2026-12-07",
+      "rationale": "The owner read the log group and gave the lines in the assistant session on 2026-12-07; the assistant recorded them on P2-N258's note. No access was granted.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "The query produced six results:",
       "standing": false,
       "source": null
     },
