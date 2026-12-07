@@ -30,7 +30,6 @@ Gated nodes:
 
 ## In flight
 
-- The acceptance check in the process pages (P6-N045) [executing] — T951
 - Verification of The counts at the top of the view opening a list of their nodes (P5-N098) [majodali/project-orchestrator-service] [specified] — T943
 - Verification of A node's criteria shown as a table (P5-N102) [majodali/project-orchestrator-service] [specified] — T945
 - The view's account of a workflow run held for the owner's approval (P5-N096) [majodali/project-orchestrator-service] [planned] — T944
@@ -46,6 +45,7 @@ Gated nodes:
 
 - Adoption by Allegro (P6-N001) [broken-down]
 - The acceptance check on a node (P6-N006) [broken-down]
+- The acceptance check in the process pages (P6-N045) [verifying]
 - The view and the owner's experience (P5-N001) [broken-down]
 - Analysis of the view's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - The counts at the top of the view opening a list of their nodes (P5-N090) [majodali/project-orchestrator-service] [verifying]
@@ -183,7 +183,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     An execute close whose pull request touches a file inside the node's acceptance check is refused, and a closed verify close on such a node carries the command, its exit code and its bounded output or is refused.
     after P6-N043 · [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-in-the-service.md)
     Note: Slot A2 of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the fourteen of docs/specs/p6-n006-acceptance-check-in-the-service.md, Criteria of child A2. What each close refuses is docs/plans/p6-n006-acceptance-check-on-a-node.md, The refusals at two closes, which neither specification reopens; read it first. After P6-N043: there is no field to check a close against before A1. Entered specified by the break down step, T902, so it needs no plan or specify step of its own and offers execute. Carries no fence, for the reason P6-N043's note gives.
-  - **The acceptance check in the process pages** (P6-N045, executing)
+  - **The acceptance check in the process pages** (P6-N045, verifying)
     This repository's process pages, role pages and vocabulary carry the acceptance check: the field, the disjointness rule, both closes' refusals, and the reviewer's duty to run the command and report its output; the service pin is bumped.
     after P6-N044 · [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-on-a-node.md)
     Note: Slot B of P6-N006's specification (docs/specs/p6-n006-acceptance-check-on-a-node.md, The children as field values). Its criteria are the fifteen of that document, Criteria of child B. Its repository is this one. After P6-N044: it describes what A1 and A2 enforce, so neither its pages nor the service pin it bumps (criterion 12) can be written before them. Its fence is p6-n006-pages, derived from orchestrator-repo by the break down step, T902, with fence_add. Under D532 this project's state file gains no acceptance check: criterion 14 records that. Entered specified by T902, so it needs no plan or specify step of its own and offers execute.
