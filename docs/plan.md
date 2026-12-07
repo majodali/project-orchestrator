@@ -53,6 +53,7 @@ Gated nodes:
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down] — T998
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T962
 - Verification of A name and a purpose for each plan line (P5-N124) [majodali/project-orchestrator-service] [specified] — T999
+- Verification of The notice control on every page of the view (P5-N125) [majodali/project-orchestrator-service] [specified] — T1000
 
 ## In progress, children carry the work
 
@@ -1123,6 +1124,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The owner records friction wherever they meet it: on a decision, on a task, on every page of the view, not only on a node.
     after P5-N111 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
     Note: Slot 2 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criterion is the rest of plan criterion 3: the control that child 1 put on a node now stands on the decision panel, on a task and on every page of the view, one action with the place attached from the page and never typed, the answer shown on the page (P5-N087). What the specification adds: every control writes through improvement_add with no second code path, and none sets a state-written kind (refinement 4, a notice is not a hand action). Enters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence).
+    - check: **Verification of The notice control on every page of the view** (P5-N125, specified) [majodali/project-orchestrator-service]
+      P5-N112 is verified against its outcome.
+      [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
   - **The service's own symptoms as improvement entries** (P5-N113, specified) [majodali/project-orchestrator-service]
     The service records its own faults where it sees them, without a person noticing first.
     after P5-N111 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
