@@ -5571,3 +5571,4 @@
 {"ts":"2026-12-08T16:51:28Z","event":"fired","node":"P5-N152","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MurNaDiyGbwWubDgQK"}
 {"ts":"2026-12-08T16:51:42Z","event":"state-written","task":null,"node":null,"stage":null,"role":null,"model":null,"session":"session_015Vm2Mu2geyyYrRTpTdLi4J","ref":"d6345c718cbbec867b2004c4e4d1d88289466428","note":"task_next closed T1178 as stale"}
 {"ts":"2026-12-08T16:51:42Z","event":"step-offered","node":"P5-N108","step":"execute"}
+{"ts":"2026-12-08T16:51:28Z","event":"fired-session","node":"P5-N152","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","sessionId":"cse_015Vm2MtFouef4eFCPGLNd1a","sessionUrl":"https://claude.ai/code/cse_015Vm2MtFouef4eFCPGLNd1a"}
