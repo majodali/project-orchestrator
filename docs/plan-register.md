@@ -115,7 +115,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N134 [executing] The criteria in notes moved into the field on the live plan
   - P5-N093 [verifying] Recurring review of all node titles — plan: plans/p5-n093-whole-tree-titles.md · spec: specs/p5-n093-whole-tree-titles.md
   - P5-N096 [broken-down] Workflow runs awaiting the owner's approval shown in the UI — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
-    - P5-N107 [executing] Deployments waiting for your approval, listed on the plan page — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
+    - P5-N107 [verifying] Deployments waiting for your approval, listed on the plan page — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
     - P5-N108 [specified] A waiting deployment in your queue and marked on its node — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
     - P5-N109 [done] The deployment wait's row in the vocabulary — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
   - P5-N099 [done] A name and a purpose for each plan line — plan: plans/p5-n099-plan-line-names.md · spec: specs/p5-n099-plan-line-names.md

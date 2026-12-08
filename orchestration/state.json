@@ -4169,7 +4169,7 @@
       "kind": "work",
       "title": "Deployments waiting for your approval, listed on the plan page",
       "outcome": "The plan page lists every workflow run GitHub holds for the owner's approval, with its repository, workflow, environment, head commit, waiting time and a link to the run, read on the page's own load and recorded in the journal.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N096",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -4182,6 +4182,25 @@
       },
       "done": null,
       "note": "Child A of P5-N096, entered by the break down step T960, 2026-12-07. Criteria: the nineteen of \"Criteria of child A, the read and the plan page's section\" in docs/specs/p5-n096-deployment-wait.md, read with the sections of that document they rest on. Work in majodali/project-orchestrator-service, one pull request. It starts by itself (D204): no new App permission, no new credential, no spending.\n\nD601, parked and open on P5-N096, is this child's: its three options are where the read hangs. task_open answers the decisions above this node, so the implementer reads the chosen option there and builds it; while it is still open, the default — the plan page's own GET, throttled to one read every two minutes per repository — is what criterion 1 specifies and what the implementer builds (criterion 19).\n\nNo fence: the work is src/ and test/ of the service repository, which no fence in the registry admits, and a fence that did would be a root fence, the owner's (the planner's page, Fences)."
+    },
+    {
+      "id": "P5-N138",
+      "kind": "check",
+      "title": "Verification of Deployments waiting for your approval, listed on the plan page",
+      "outcome": "P5-N107 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N107",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n096-deployment-wait.md",
+        "spec": "docs/specs/p5-n096-deployment-wait.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N108",
@@ -38355,7 +38374,7 @@
       "id": "T1081",
       "node": "P5-N107",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtF8UnEPWgzh44pAx1",
@@ -38364,11 +38383,11 @@
         "out": null
       },
       "opened": "2026-12-08T02:27:23Z",
-      "closed": null,
+      "closed": "2026-12-08T02:33:16Z",
       "base": "923e95d2ad72d345d9950ac85c8319f033a65c1b",
-      "ref": null,
-      "pr": null,
-      "summary": "Continue execute on P5-N107 after D655: finish deployment-wait webhook work on PR #212 now that the specification will be corrected to match the webhook mechanism already built.",
+      "ref": "52a13cf8deee69e1c4d7ef525211a8780aa88219",
+      "pr": "majodali/project-orchestrator-service#212",
+      "summary": "Continued after D655 (correct the spec, not PR #212): verified the one open item, the browser check for criteria 12/14 (deploymentWaitCheck.ts), unverified in T1059 — it passes here and CI's own Browser checks job already passed on 52a13cf8. No code change. All other criteria stand as the PR records; criterion 17 still rests on fixtures per RU-019.",
       "notes": null,
       "taken": "service"
     },
