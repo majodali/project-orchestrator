@@ -37786,6 +37786,27 @@
       "summary": "Rework of T1068: add tests for criterion 6 (questions in scopeOf) — a questions change during another session's open task closing that task needs-judgment, and scopeOf asserting questions.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1073",
+      "node": "P5-N133",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtsdwQ97wMkPy2mZvR",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T01:33:15Z",
+      "closed": null,
+      "base": "6b042adb6ebe80dee4f4d378592cded6d25ce7b0",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N114, the project's measures and their trend in the view, against its criteria at the head of its pull requests; round three after T1015 and T1048 both closed blocked.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
