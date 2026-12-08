@@ -12089,10 +12089,7 @@
       "parent": "P2-N256",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1142: Criterion 9 not met: docs/open-risks.md R24's Status says the recorded-round criterion is still open and a needs-judgment ask, which the same pull request's record contradicts. Criteria 1-8 and 10 met. PR #260 also conflicts with main in docs/open-risks.md (mergeable false, dirty). Rework: correct R24's status and resolve that conflict."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -41725,7 +41722,8 @@
       "pr": "majodali/project-orchestrator#260",
       "summary": "Finished criterion 8: PR #262 never merged, superseded twice more (T1111→#277, T1124→#281) by reworks fixing a moving main's vocabulary.md conflicts; #281 verified clean and merged as 880e82b7. Round one's file reads unchanged there. Record updated with the full chain. Checks, tests, lint, format, sync_agents pass.",
       "notes": null,
-      "taken": "delegated"
+      "taken": "delegated",
+      "supersededBy": "majodali/project-orchestrator#291"
     },
     {
       "id": "T1140",
@@ -41950,7 +41948,7 @@
       "id": "T1147",
       "node": "P2-N256",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrKvR6RMTpjhRVXsJn",
@@ -41959,11 +41957,11 @@
         "out": null
       },
       "opened": "2026-12-08T05:48:03Z",
-      "closed": null,
+      "closed": "2026-12-08T05:58:54Z",
       "base": "a96e69fc1762d3582382327e6829eefdc3db4e62",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix docs/open-risks.md R24 status to reflect the recorded round and resolve PR #260's conflict with main",
+      "ref": "3ddb25f3d8d912d5473a1ed036d9615612ccd9bb",
+      "pr": "majodali/project-orchestrator#291",
+      "summary": "Rework of PR #260 (superseded): branched from its head onto t1147-p2-n256-risk-status-fix, merged main (brought in R23 independently added), and rewrote R24's Status in docs/open-risks.md to record the now-complete rework record (criterion 9). PR #291 clean, CI green.",
       "notes": null,
       "taken": "service"
     }
