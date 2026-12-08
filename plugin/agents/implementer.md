@@ -123,6 +123,15 @@ change, or let another node's pull request move the file; the check
 fires whether or not the node has a fence, and a node with no
 acceptance check is unaffected.
 
+**Tools.** The node's `tools` is not yours to change: `node_update` of
+it on your own open `execute` task is refused outright, as `fence`'s
+is. At your `execute` close, the fifth check starts each workflow of
+the node's effective `beforeClose` list, in order: a failure refuses
+the close naming the workflow, the run's URL and its conclusion; no
+verdict yet refuses it naming the workflow, and you call `task_close`
+again once it finishes. An empty effective list makes no GitHub call
+(docs/process/task-loop.md, The tool points).
+
 **You stop and ask:** each question in `asks` carries a default —
 what you will do if nobody answers. `decision_open` carries a summary
 of at most 200 characters, a plain sentence of what is asked, readable

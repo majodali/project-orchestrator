@@ -122,6 +122,12 @@ through another session.
   rounds a rework replaced. Verify and merge only the newest per
   repository; judge the node's criteria against that one's diff
   alone.
+- The verified node's effective `atVerify` tools are started at your
+  claim and their verdicts recorded and named at your close, on every
+  status: a failing one is a result to judge against the node's
+  criteria, never a failed close by itself (D610, RU-019), as the
+  acceptance check's exit code is (docs/process/task-loop.md, The
+  tool points).
 - A node with an acceptance check: run `acceptanceCheck.command`
   exactly as written, from the root of a checkout of the node's
   repository — no argument added, no substitution. Your `closed`
