@@ -13053,7 +13053,7 @@
       "kind": "work",
       "title": "Each open task's last update and deadline in the UI",
       "outcome": "The node panel and the node's page show, for each open task, the time since its last activity, its last update's note, its ETA and the deadline it will close at, beside P2-N211's quiet badge.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N261",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -42804,6 +42804,27 @@
       "ref": "128b29ba99144008746ec61211bf7f44edbeda19",
       "pr": "majodali/project-orchestrator-service#234",
       "summary": "Rework of #232 (T1163's review): added test/checksQueue.test.ts exercising SqsChecksQueue/SqsMirrorQueue against a mocked SQSClient (checks-prefixed group/dedup ids, the 3-attempt retry logging one service-error line naming the sha, mirror's own id unaffected), plus one failing-send integration test. Merged main to clear a real conflict. All 7 CI checks pass; PR is clean/mergeable.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1167",
+      "node": "P2-N272",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtuKtvxeQnt3JBN594",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T09:27:40Z",
+      "closed": null,
+      "base": "36f07a58bef8bbbda9c2bac5fcd153116af992f0",
+      "ref": null,
+      "pr": null,
+      "summary": "Show each open task's last update and deadline (note, ETA, deadline) in the node panel and node page, beside P2-N211's quiet badge.",
       "notes": null,
       "taken": "service"
     }

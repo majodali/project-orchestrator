@@ -5206,3 +5206,4 @@
 {"ts":"2026-12-08T09:26:43Z","event":"step-offered","node":"P2-N284","step":"verify"}
 {"ts":"2026-12-08T09:26:51Z","event":"fired","node":"P2-N272","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","session":"session_015Vm2MqMU9caS9mwnJSDba9"}
 {"ts":"2026-12-08T09:26:51Z","event":"fired-session","node":"P2-N272","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","sessionId":"cse_015Vm2MtuKtvxeQnt3JBN594","sessionUrl":"https://claude.ai/code/cse_015Vm2MtuKtvxeQnt3JBN594"}
+{"ts":"2026-12-08T09:27:40Z","event":"state-written","task":"T1167","node":"P2-N272","stage":null,"role":null,"model":null,"session":"session_015Vm2MtuKtvxeQnt3JBN594","ref":"36f07a58bef8bbbda9c2bac5fcd153116af992f0","note":"task_open T1167 on P2-N272, execute (P2-N272 executing): Show each open task's last update and deadline (note, ETA, deadline) in the node panel and node page, beside P2-N211's quiet badge."}
