@@ -13130,7 +13130,7 @@
       "kind": "work",
       "title": "A write answered as soon as it commits",
       "outcome": "A write's answer is sent as soon as its commit lands; the fire, watch, run-done and triager checks run in a later invocation off the service's queue, and no request is killed by work that follows a commit.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -41795,6 +41795,27 @@
       "ref": null,
       "pr": null,
       "summary": "Add withholdWorkerAccount setting and a shared helper so the claim block, plan_read and open_decisions withhold worker-raised decision text and execute-task summary/showcase/notes during a blind review, per docs/specs/p6-n068-no-route-to-the-worker.md.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1146",
+      "node": "P2-N276",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtrjdF4jUb38tAyAVf",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T05:46:18Z",
+      "closed": null,
+      "base": "309d9ef1b26a3b1491c29dbdb84215fb9a28cb37",
+      "ref": null,
+      "pr": null,
+      "summary": "Move post-commit checks (fire, watch, run-done, triager) out of the write request into a queued invocation drained via the existing FIFO queue, so a write answers as soon as it commits.",
       "notes": null,
       "taken": "service"
     }
