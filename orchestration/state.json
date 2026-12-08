@@ -43036,6 +43036,27 @@
           "text": "P2-N273 is unfenced while D682 (the orchestrator-repo-and-settings root fence) is open, so no fence constrained this pull request's paths. Pre-existing, named in the node's note."
         }
       ]
+    },
+    {
+      "id": "T1172",
+      "node": "P2-N287",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsinrVnE3HGNaejcM2",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T15:44:20Z",
+      "closed": null,
+      "base": "9668e6934b29086dcac9f4274cc790cadc875af6",
+      "ref": null,
+      "pr": null,
+      "summary": "Higher review of P2-N261, the task deadline, against its specification's nine questions: one deadline function used by task_next and task_check_quiet, task_progress, advisory estimateMinutes, the dormant flip, the settings pair, the panel fields, and the closing record.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
