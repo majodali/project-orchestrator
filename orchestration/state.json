@@ -49421,9 +49421,11 @@
         "Drop criterion 12's plugin-sync requirement for this node"
       ],
       "default": "Point P6-N053 at a new derived fence adding plugin/agents/ to its select, so the rework round can land a synced pull request",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1080 at close.",
+      "chosen": "Point P6-N053 at the existing derived fence p6-n006-pages-and-copies, which adds plugin/agents/ to the same select",
+      "decided": "2026-12-08",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 93 of 100. A repeat of D580, which the owner answered: a node that edits .claude/agents/ syncs the generated copies in the same pull request. The fence D580 made already has the select this decision's default asks for, so no new fence is needed. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
