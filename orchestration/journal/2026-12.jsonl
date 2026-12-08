@@ -5673,3 +5673,4 @@
 {"ts":"2026-12-08T22:15:44Z","event":"state-written","task":null,"node":"P2-N290","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"aec64b7a98347156961361e4f63817e8d08dcc32","note":"node_add P2-N290 under P2-N223: UI served under the owner's domain [no task; the owner's instruction: \"The domain will be orchestrator.collab-build.net. Let me know how to apply the IAM changes.\"]"}
 {"ts":"2026-12-08T22:15:44Z","event":"step-offered","node":"P2-N290","step":"plan"}
 {"ts":"2026-12-08T22:15:55Z","event":"fired","node":"P6-N060","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
+{"ts":"2026-12-08T22:15:55Z","event":"fired-session","node":"P6-N060","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","sessionId":"cse_015Vm2MqR7vaVkkV8ZBkMpZC","sessionUrl":"https://claude.ai/code/cse_015Vm2MqR7vaVkkV8ZBkMpZC"}
