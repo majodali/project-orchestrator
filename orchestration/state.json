@@ -40731,6 +40731,27 @@
       "summary": "Verify P5-N093, the whole-tree title round, against its twenty criteria at its pull request's head, after the rework that merges main to clear the docs/vocabulary.md conflict.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1128",
+      "node": "P5-N148",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MstXjbDJPp2fHSQk5F",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T04:40:53Z",
+      "closed": null,
+      "base": "6531ce08ac60384bb7388d947d2dcee952bcf7cf",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N142, Lead time by complexity level and by value level, against its criteria and outcome: the cells by complexity level and by value level, the method and the figures recorded, and that the work stayed inside the node.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
