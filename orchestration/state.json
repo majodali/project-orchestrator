@@ -40304,6 +40304,27 @@
       "summary": "Add estimateMinutes/lastUpdate/staleDeadline fields, taskDeadline.ts, task_progress tool, taskLiveness settings, and wire task_next/task_check_quiet to close tasks past deadline.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1118",
+      "node": "P5-N146",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuEfiwijT7wDS43kA1",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T04:19:16Z",
+      "closed": null,
+      "base": "b0d796ed46a57484933c4f2e3a8968d501308958",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N118, Each improvement confirmed against its figure, against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
