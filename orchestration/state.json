@@ -12205,6 +12205,58 @@
       "note": "The third of P2-N262's four children (the plan's §3 and §4, the specification's §7 to §10): the one tool a diagnosis works through, read-only and bounded, over the service's own log and its own stack and nothing else. No session holds an AWS credential — the function's own execution role makes the call (D148) — and the read is as narrow as D657 settled it.\n\nEntered `specified`: its criteria are the parent's 8, 9 and 10, restated here, with the parent's criterion 8 split in two so the permissions table is its own checkable item, and the parent's criterion 15 narrowed to this repository's checks.\n\nTwo readings a reviewer should know. D674 is parked and open: the `request` subject stands on its default. And the parent's criterion 10 asks for a devops session, while the devops role page is the fourth child, which follows this one; criterion 4 says what the diagnosis is made from instead."
     },
     {
+      "id": "P2-N269",
+      "kind": "work",
+      "title": "Role page for the agent that diagnoses service errors",
+      "outcome": "A role page says what the diagnosing agent may read, that it holds no AWS credential and which role its sessions take tasks under, with the new power in the risk register and its terms in the vocabulary.",
+      "stage": "specified",
+      "parent": "P2-N262",
+      "repository": null,
+      "fence": "p2-n262-devops-page",
+      "acceptanceCheck": {
+        "paths": [
+          "plugin/scripts/sync_agents.ts"
+        ],
+        "command": "node plugin/scripts/sync_agents.ts --check",
+        "note": "The generator's own drift mode is the oracle for criterion 1: the plugin's copy of the new role page must match .claude/agents/devops.md. It lives in plugin/scripts/, outside this node's fence."
+      },
+      "criteria": [
+        {
+          "id": "1",
+          "text": "`.claude/agents/devops.md` is a role page saying what the agent may read, that it holds no AWS credential and writes nothing to AWS, that a recommendation is an improvement entry or an ask and a stack change an ordinary node, and which role its sessions take tasks under (D658); `node plugin/scripts/sync_agents.ts --check` passes, the plugin's generated copy having been written by `node plugin/scripts/sync_agents.ts`."
+        },
+        {
+          "id": "2",
+          "text": "`docs/open-risks.md` carries an entry, at the next free number, for the new standing power — the function reads its own log group and stack — with the bounds that hold it (the specification's §10 statements and resources, no write, no account-wide read) and what widening it would take."
+        },
+        {
+          "id": "3",
+          "text": "`docs/vocabulary.md` carries a row for each of the four terms D659 ratified (a service error, an error line, the errors page, the devops agent) and for each term D675 ratifies, read at its answer or at its default if it is still open (the log envelope, the allowlist of shapes, the request scope)."
+        },
+        {
+          "id": "4",
+          "text": "`docs/process/how-we-work.md` gains at most two sentences saying that a service error is logged, listed in the UI and diagnosed through a read-only tool, within the page's bound; `package.json` pins the service at the merge commit of P2-N268, the read-only tool's node, or later."
+        },
+        {
+          "id": "5",
+          "text": "No assertion in an existing test is removed or weakened; an expectation this change forces may be updated, each named in the pull request. This repository's checks pass: `npm run check`, `npm test`, `npm run lint` and `npm run format`, and `npm run render` leaves no diff beyond the pin drift the session start hook reports, which is not this task's doing (P2-N229). The pull request changes no file the service owns (`orchestration/`, `docs/plan.md`, `docs/plan-register.md`, `docs/backlog.md`) and nothing outside the `p2-n262-devops-page` fence."
+        }
+      ],
+      "after": [
+        "P2-N268"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n262-service-errors.md",
+        "spec": "docs/specs/p2-n262-service-errors.md"
+      },
+      "added": "2026-12-08T03:49:59Z",
+      "done": null,
+      "note": "The fourth of P2-N262's four children, and the only one in this repository (the plan's §3, the specification's §11, D657 and D658): the role page the diagnosing sessions follow, the risk entry for the new standing power, the vocabulary rows and the service pin.\n\nEntered `specified`: its criteria are the parent's 11, 12 and 13, restated here, with 13 split so the vocabulary rows and the how-we-work paragraph are each checkable, D675 named in place of \"this step's own ask\", and the parent's criterion 15 narrowed to this repository's checks. `npm run render` is read as leaving no diff beyond the pin drift P2-N229 covers: a drift between the pin and the deployed service is not this task's doing.\n\nIts fence is `p2-n262-devops-page`, derived off `orchestrator-repo` under T1100: `p2-n223-process-pages` does not admit `.claude/agents/`, which this child must write (the specification's §11). It carries an acceptance check, the generator's own `--check` mode, which lives outside that fence.\n\n`after` names P2-N268, the read-only tool, because criterion 4 pins the service at that node's merge commit."
+    },
+    {
       "id": "P2-N251",
       "kind": "work",
       "title": "Preview stacks made on demand, one for each verification",
