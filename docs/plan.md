@@ -22,7 +22,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing]
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [specified]
 - The live nodes' criteria read from their documents (P5-N129) [specified]
 - The criteria in notes moved into the field on the live plan (P5-N134) [specified]
@@ -36,6 +35,7 @@ Gated nodes:
 ## In flight
 
 - The tool point after the merge (P6-N059) [majodali/project-orchestrator-service] [executing] — T1055
+- The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1056
 
 ## In progress, children carry the work
 
