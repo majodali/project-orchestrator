@@ -136,19 +136,30 @@ narrows a fired reviewer's scope.
 Two repositories, so one child each, as P6-N009 cut its own: the rule
 and its three surfaces in majodali/project-orchestrator-service, and
 the pages in majodali/project-orchestrator, `after` the service child
-it describes. A session writes to one repository (the implementer's
-page, One repository). Both are in this project's approved scope
-(RU-016), so neither child waits for the owner (D204). The specify step T1140 delivered
-`next: "break down"` and the six questions this node's higher review
-reads, and did not wait on ask 4: each child names its own repository
-in the `node_add` that enters it, so the break down needs no answer.
-No fence for the service child: the registry holds none for
-majodali/project-orchestrator-service and a root fence there is the
-owner's (D609, open on P5-N096); this node does not ask it again. The
-pages child carries `p6-n006-pages-and-copies`, the existing derived
-fence that reaches `plugin/agents/`, so the generated copy of the
-reviewer's page is synced in the same pull request (D580, D665); no
-new fence is added.
+it describes. Both are in this project's approved scope (RU-016), so
+neither child waits for the owner (D204). The specify step T1140
+delivered `next: "break down"` and the six questions this node's
+higher review reads, and neither it nor the break down waited on ask
+4: each child names its own repository in the `node_add` that enters
+it. No third child: the rule is one helper read by three call sites,
+and cutting it further would split that helper from the surfaces that
+prove it.
+
+## The children
+
+Two, entered `specified` by the break down step T1143, neither needing
+a plan step of its own. This document is each child's `docs.plan` and
+[the specification](../specs/p6-n068-no-route-to-the-worker.md) its
+`docs.spec`; each child's criteria sit on the node as well, and
+neither carries an acceptance check (D532).
+
+| | A, P6-N069 | B, P6-N070 |
+|---|---|---|
+| Title | The withheld worker account in the service's three reads | The blind read in the process pages |
+| Repository | majodali/project-orchestrator-service | majodali/project-orchestrator |
+| `after` | none | A, whose commit B's service pin carries (RU-018) |
+| Fence | none: the registry holds none for the service repository and a root fence there is the owner's (D609, open on P5-N096), which this node does not ask again | `p6-n006-pages-and-copies`, the existing derived fence reaching `plugin/agents/`, so the reviewer page's generated copy is synced in the same pull request (D580, D665) |
+| Criteria | the specification's sixteen of *Criteria of child A* | its ten of *Criteria of child B* |
 
 ## Criteria
 
