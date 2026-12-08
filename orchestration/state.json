@@ -49633,9 +49633,11 @@
         "Strike criterion 4 from P2-N258 and keep the measurement nowhere"
       ],
       "default": "Waive criterion 4 for this verification and record the twenty-write run on a new node after the deploy — on that answer the re-offered verify closes `closed`, which merges PR #202, and the measurement follows on its own node.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1083 at close.",
+      "chosen": "Waive criterion 4 for this verification; the attached assistant makes the twenty-write run after the deploy and records it on P2-N258's note, with no new node",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. Recorded on P2-N258's note.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-3 agreed as recommended",
       "standing": false,
       "source": null
     },
