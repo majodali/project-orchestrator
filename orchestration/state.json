@@ -12461,7 +12461,7 @@
       "kind": "work",
       "title": "The deadline rule and the progress report in the service",
       "outcome": "The service closes every open task past its deadline as stale, in task_next and task_check_quiet by one shared function, records a session's progress report through task_progress, and names the passed deadline in the refusals a woken session meets.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N261",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -40197,6 +40197,27 @@
       "ref": null,
       "pr": null,
       "summary": "Add taskLiveness settings (disabled) and task-quiet event to orchestrator.json, teach parseSettings the section, extend test, record open-risk.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1117",
+      "node": "P2-N271",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Msjm9aLoLuxuVXeUrt",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T04:15:50Z",
+      "closed": null,
+      "base": "6bf217cf085dd4a57c7f00b87b119ab6b92803ee",
+      "ref": null,
+      "pr": null,
+      "summary": "Add estimateMinutes/lastUpdate/staleDeadline fields, taskDeadline.ts, task_progress tool, taskLiveness settings, and wire task_next/task_check_quiet to close tasks past deadline.",
       "notes": null,
       "taken": "service"
     }
