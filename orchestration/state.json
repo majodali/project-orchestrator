@@ -60337,6 +60337,16 @@
         "node": "P5-N153"
       },
       "text": "task_next refused once: \"main moved from 6908691d since it was read; 3 attempts over 22095ms, the branch kept moving.\" The service's own fire commits were moving main. A retry succeeded."
+    },
+    {
+      "id": "IE-206",
+      "at": "2026-12-08T22:34:38Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P6-N074"
+      },
+      "text": "task_close for T1198 on P6-N074 (verify) refused at 2026-12-08T22:34:38Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
     }
   ],
   "flows": {
