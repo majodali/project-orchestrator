@@ -5226,3 +5226,4 @@
 {"ts":"2026-12-08T09:56:51Z","event":"state-written","task":"T1167","node":"P2-N272","stage":null,"role":null,"model":null,"session":"session_015Vm2MtuKtvxeQnt3JBN594","ref":"661423ef79553aa6839d129dce27f0a43ece408f","note":"task_close T1167 closed (P2-N272 verifying, check node P2-N286): The node panel and node page now show, for each open task, time since last activity, lastUpdate.note, etaAt and the deadline, beside P2-N211's quiet badge, reading taskDeadline.ts's Deadline, no new panel."}
 {"ts":"2026-12-08T09:56:51Z","event":"step-offered","node":"P2-N286","step":"verify"}
 {"ts":"2026-12-08T09:57:03Z","event":"task-quiet-raised","task":"T1086","node":"P5-N127","step":"execute","session":"session_015Vm2Mu6Z5Pi2WHdrzbq9Xh","minutesQuiet":425}
+{"ts":"2026-12-08T09:57:03Z","event":"task-quiet-raised","task":"T1089","node":"P6-N065","step":"verify","session":"session_015Vm2MtJVe4BR844w5Qvcqg","minutesQuiet":420}
