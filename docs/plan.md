@@ -34,6 +34,7 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A rework in its own pull request (P2-N254) [verifying]
+- The stored prompts' rules on the role pages (P2-N281) [verifying]
 
 ## In flight
 
@@ -43,7 +44,6 @@ Gated nodes:
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying] — T1187
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing] — T1183
 - GitHub calls per write measured and cut (P2-N289) [majodali/project-orchestrator-service] [identified] — T1185
-- Verification of The stored prompts' rules on the role pages (P2-N288) [specified] — T1184
 
 ## In progress, children carry the work
 
@@ -67,7 +67,6 @@ Gated nodes:
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [broken-down]
 - Scheduled task prompts reduced to a few lines (P2-N265) [broken-down]
-- The stored prompts' rules on the role pages (P2-N281) [verifying]
 
 ## Waiting on a dependency
 
@@ -91,6 +90,7 @@ Gated nodes:
 - Verification of A waiting deployment in your queue and marked on its node (P5-N150) [majodali/project-orchestrator-service] [specified] — T1150: Criterion 4 not met: the pull request names src/view/treePage.ts and shows the mark present, but nothing in it shows the mark gone once a wait clears — the browser check's fixture carries no deployment-wait-cleared line and no test was added. Criteria 1, 2, 3, 5, 6 met.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of A rework in its own pull request (P2-N279) [specified] — T1176: Blocked. D698 answered that D617 is not discharged: the re-offered execute step takes the rework rule under this node. Unmet: implementer.md lines 47 and 140, task-loop.md line 203 and the rework record still say a re-offered step stays on its pull request, and the deployed service answers it no head. The outcome's four limbs are met.
+- Verification of The stored prompts' rules on the role pages (P2-N288) [specified] — T1184: Criterion 3 not met. Against the five prompts' real text (docs/plans/p2-n265-stored-prompts.md, D701): the service implementer's "clone majodali/project-orchestrator read-only" paragraph has no disposition, and eight triager lines (service_identity, payload-as-data, the "Fire: too many bare attempts" closing, highlights_set, report form, never-call, never-edit/push/merge, no-resend) have no table row. Thirteen other criteria met.
 
 ## The plan
 
@@ -702,7 +702,7 @@ Documents: [plan](plans/orchestration-service.md).
     Every rule the five stored prompts held beyond the role, the standing instruction and the one-task bound is on a role page a session can edit, a triager page exists, and the five replacements are written out for the owner.
     after P2-N256 · [plan](plans/p2-n265-scheduled-task-prompts.md), [spec](specs/p2-n265-scheduled-task-prompts.md) · 2 open decisions
     Note: Child 1 of P2-N265, entered by T1155 from docs/specs/p2-n265-scheduled-task-prompts.md (The children, as the break down step is to enter them). Criteria: the parent's 1 to 13 and 17 verbatim, criterion 13's "the repository child's close" read as this node's own close, since this is that child. One pull request: the four existing role pages, the new .claude/agents/triager.md, plugin/agents/ (synced), docs/process/how-we-work.md, plugin/scripts/lib/session-brief.ts, test/session-brief.test.ts and the accounting file docs/specs/p2-n265-prompt-accounting.md. The specification fixes the text of the four rules, which page carries which, the triager page's frontmatter and six-step body, the brief's two sentences, how-we-work's measured line budget and the accounting file's shape; the worker does not re-derive that wording. Its close carries the one ask of the owner: paste the five replacements into the five scheduled tasks (D238, a stored prompt is the owner's). The pull request edits no prompt. after P2-N256 (The rework rule on the pages), which settled the branch rule criterion 5 writes on the same pages; P2-N256 reached done on 2026-12-08, so this holds nothing. D695 and D696 stand parked on the parent, both with defaults this node builds on, and each is answerable up to the moment this node closes. No acceptance check: the work is prose on pages, and criteria 14 to 16, which are P2-N282's whole content, are the oracle.
-    - check: **Verification of The stored prompts' rules on the role pages** (P2-N288, specified)
+    - check: **Verification of The stored prompts' rules on the role pages** (P2-N288, specified, blocked: T1184: Criterion 3 not met. Against the five prompts' real text (docs/plans/p2-n265-stored-prompts.md, D701): the service implementer's "clone majodali/project-orchestrator read-only" paragraph has no disposition, and eight triager lines (service_identity, payload-as-data, the "Fire: too many bare attempts" closing, highlights_set, report form, never-call, never-edit/push/merge, no-resend) have no table row. Thirteen other criteria met.)
       P2-N281 is verified against its outcome.
       [plan](plans/p2-n265-scheduled-task-prompts.md), [spec](specs/p2-n265-scheduled-task-prompts.md)
   - **One task per role proved on the short prompt** (P2-N282, identified)

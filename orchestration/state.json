@@ -15804,7 +15804,10 @@
       "parent": "P2-N281",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1184: Criterion 3 not met. Against the five prompts' real text (docs/plans/p2-n265-stored-prompts.md, D701): the service implementer's \"clone majodali/project-orchestrator read-only\" paragraph has no disposition, and eight triager lines (service_identity, payload-as-data, the \"Fire: too many bare attempts\" closing, highlights_set, report form, never-call, never-edit/push/merge, no-resend) have no table row. Thirteen other criteria met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -45844,7 +45847,7 @@
       "id": "T1184",
       "node": "P2-N288",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrE8uCEHPWfq4tQPb2",
@@ -45853,13 +45856,35 @@
         "out": null
       },
       "opened": "2026-12-08T16:35:19Z",
-      "closed": null,
+      "closed": "2026-12-08T16:54:19Z",
       "base": "8b025fb1f5fb04f957ab1f5cfc88e9dd6876b059",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N281, The stored prompts' rules on the role pages, against its criteria and outcome.",
+      "summary": "Criterion 3 not met. Against the five prompts' real text (docs/plans/p2-n265-stored-prompts.md, D701): the service implementer's \"clone majodali/project-orchestrator read-only\" paragraph has no disposition, and eight triager lines (service_identity, payload-as-data, the \"Fire: too many bare attempts\" closing, highlights_set, report form, never-call, never-edit/push/merge, no-resend) have no table row. Thirteen other criteria met.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 3: the service implementer prompt's \"clone it read-only\" paragraph has no disposition, and the premise it rests on (\"none of them names a repository\") is false of the real text."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 3: eight lines of the triager's real prompt have no row in its disposition table; three (payload-as-data, never-edit/push/merge, no-resend-after-error) are on no page in substance."
+        },
+        {
+          "kind": "documentation",
+          "text": "The accounting file's reviewer table has a branch-pattern row, but the reviewer's real prompt has no branch line (#284, and the prompt that fired this session): the template assumption is inaccurate."
+        },
+        {
+          "kind": "documentation",
+          "text": "triager.md says mayClose is [] so \"today you close none\", while the prompt in force has it close a \"Fire: too many bare attempts\" decision with \"acknowledge\" (D685 is one such)."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 6's 314 lines holds at the PR head, but how-we-work.md is 324 on origin/main now (649cff12, another node). Whoever re-measures should measure the change, not the merged file."
+        }
+      ]
     },
     {
       "id": "T1185",
@@ -59357,6 +59382,26 @@
         "node": "P5-N108"
       },
       "text": "T1178 on P5-N108 (execute) closed stale at 2026-12-08T16:51:42Z: past its deadline 2026-12-08T16:48:48Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T15:48:48Z (task_open)."
+    },
+    {
+      "id": "IE-188",
+      "at": "2026-12-08T16:54:19Z",
+      "source": "session",
+      "by": "session_015Vm2MrE8uCEHPWfq4tQPb2",
+      "place": {
+        "node": "P2-N288"
+      },
+      "text": "task_open was refused once: \"main moved from d9e5d60 since it was read; 3 attempts over 23495ms, the branch kept moving. Nothing was committed; try again.\" The second call, new key, committed."
+    },
+    {
+      "id": "IE-189",
+      "at": "2026-12-08T16:54:19Z",
+      "source": "session",
+      "by": "session_015Vm2MrE8uCEHPWfq4tQPb2",
+      "place": {
+        "node": "P2-N288"
+      },
+      "text": "npm test flaked once in a fresh clone: \"Worker exited unexpectedly\", 11 of 23 files reached, 10 tests failed. A rerun in the same clone was clean, 319 passed. CI is green at the same commit."
     }
   ],
   "flows": {
