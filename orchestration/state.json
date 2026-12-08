@@ -13121,7 +13121,7 @@
       "kind": "work",
       "title": "Cutover: the deadline switched on, and the pages that tell sessions to report",
       "outcome": "The process and role pages state the deadline, the node's estimate and the progress report, and the same pull request flips taskLiveness.enabled to true, so the deadline begins closing tasks only once sessions have been told how to stay alive.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N261",
       "repository": "majodali/project-orchestrator",
       "criteria": [
@@ -13170,7 +13170,7 @@
         "spec": "docs/specs/p2-n261-task-deadline.md"
       },
       "added": "2026-12-08T04:16:12Z",
-      "done": null,
+      "done": "2026-12-08",
       "note": "Child D of P2-N261, entered by its break down task T1113. The specification's §2, §10 and §11 are the depth. After child B (P2-N271), because this repository never documents behaviour that is not deployed, and after child A (P2-N270), because the taskLiveness section this child flips to true is the one child A adds - a dependency the specification's table (§11) omits, named in the plan as this break down's one finding. The parent's criterion 16 is here rather than on child C: a run closed by the window, not by the 24-hour cap, needs taskLiveness.enabled true, which only this child sets. Unfenced while D682 is open: no fence in the registry admits orchestration/orchestrator.json, and a root fence is the owner's."
     },
     {
@@ -13178,7 +13178,7 @@
       "kind": "check",
       "title": "Verification of Cutover: the deadline switched on, and the pages that tell sessions to report",
       "outcome": "P2-N273 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N273",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -13189,7 +13189,7 @@
         "plan": "docs/plans/p2-n261-task-deadline.md",
         "spec": "docs/specs/p2-n261-task-deadline.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -42964,7 +42964,7 @@
       "id": "T1171",
       "node": "P2-N285",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mr1BJ26RfSAQKrpEgY",
@@ -42973,13 +42973,27 @@
         "out": null
       },
       "opened": "2026-12-08T09:58:59Z",
-      "closed": null,
+      "closed": "2026-12-08T10:04:32Z",
       "base": "ef4fdda06b90cebdbe1091f52690d47a3cca45b3",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N273, the deadline cutover and the pages telling sessions to report, against its criteria and outcome.",
+      "summary": "P2-N273 verified against its outcome: all eight criteria met on majodali/project-orchestrator#295 at 04494d5. Pages state the deadline, planner.md carries estimateMinutes, implementer.md and reviewer.md carry task_progress, sync_agents --check exits 0, taskLiveness.enabled is true, criterion 16 staged and arithmetic reproduced, no test touched, four commands pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "Once this merges and deploys, the first sweep closes T1057, T1058, T1086 and T1089 stale: all four in-flight tasks sit past their window deadline already. Steps re-offer; branches and PRs stand."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 16's record was worked by hand against spec §5, not by the service's taskDeadline: the vendored package predates child B. I reproduced the arithmetic from the journal and it matches."
+        },
+        {
+          "kind": "process",
+          "text": "P2-N273 is unfenced while D682 (the orchestrator-repo-and-settings root fence) is open, so no fence constrained this pull request's paths. Pre-existing, named in the node's note."
+        }
+      ]
     }
   ],
   "decisions": [
