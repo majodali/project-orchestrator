@@ -59,7 +59,7 @@ Dependencies are in the state file, not in sibling order.
   - P6-N013 [identified] Allegro's migration to the orchestrator's model
   - P6-N025 [done] This repository's pin moved past the parked decision
   - P6-N068 [broken-down] Blind review with no route to the worker's account — plan: plans/p6-n068-no-route-to-the-worker.md · spec: specs/p6-n068-no-route-to-the-worker.md
-    - P6-N069 [executing] The withheld worker account in the service's three reads — plan: plans/p6-n068-no-route-to-the-worker.md · spec: specs/p6-n068-no-route-to-the-worker.md
+    - P6-N069 [verifying] The withheld worker account in the service's three reads — plan: plans/p6-n068-no-route-to-the-worker.md · spec: specs/p6-n068-no-route-to-the-worker.md
     - P6-N070 [specified] The blind read in the process pages — plan: plans/p6-n068-no-route-to-the-worker.md · spec: specs/p6-n068-no-route-to-the-worker.md
 - P5-N001 [broken-down] User experience
   - P5-N002 [done] A responsive view: changes shown within seconds and actions acknowledged at once
