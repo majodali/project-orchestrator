@@ -54298,12 +54298,12 @@
         "End it: the attached assistant asks on every decision again"
       ],
       "default": "End it: the attached assistant asks on every decision again",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Opened by the attached assistant to record the owner's answer of 2026-12-08.",
-      "answeredBy": null,
-      "ownerWords": null,
-      "standing": false,
+      "chosen": "Yes, standing, with no cap and every exclusion D423 has. Any reversal by the owner pauses the rule until the owner says to resume. Each improvement review samples the closures since the last one and reports any it would have decided differently. The attached assistant still lists every closure in its next report",
+      "decided": "2026-12-08",
+      "rationale": "The owner asked how the trial went and whether to make it standing; the assistant reported one hundred closures in six days, none reversed, about a fifth of the decisions closed in that time, and recommended this. The owner's words: \"1-6 agreed as recommended\", this being the first ask. D423 stands as written with its limit removed; this replaces D547's limit of one hundred.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-6 agreed as recommended, 7 ratified; 8 done",
+      "standing": true,
       "source": null,
       "replaces": null,
       "replacedBy": null
