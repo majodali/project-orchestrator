@@ -40325,6 +40325,27 @@
       "summary": "Verify P5-N118, Each improvement confirmed against its figure, against its criteria and outcome.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1119",
+      "node": "P5-N136",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Ms9EzqfdE7pg2cCwWD",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T04:19:34Z",
+      "closed": null,
+      "base": "b52be995690aaf723037a25dd5be0c8745a69307",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N093 against its twenty criteria at pull request #262's head, round 3: the rework was to merge main into #262 so it can be merged, keeping both docs/vocabulary.md sections.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
