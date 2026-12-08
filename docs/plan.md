@@ -8,6 +8,10 @@ its stage and its outcome. The state file holds the rest.
 
 ## Waiting on the owner
 
+Open decisions:
+
+- D705 on The tool point after the merge (P6-N059) [majodali/project-orchestrator-service]: Pull request majodali/project-orchestrator-service#214, P6-N059's own, was merged on GitHub at 2026-12-08T03:03:06Z by majodali-project-orchestrator[bot] while the node was still `verifying`, and no journal line in orchestration/journal/2026-12.jsonl records that merge or names #214. No verify round had closed `closed`. Does the unaccounted merge need investigating before more nodes merge? Default: A: record it in docs/open-risks.md as a process fault (D529) and carry on
+
 Gated nodes:
 
 - Allegro's plan state in its own repository (P6-N004): start needs the owner's approval
@@ -25,13 +29,13 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- The tool points in the process pages (P6-N060) [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A rework in its own pull request (P2-N254) [verifying]
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing]
 
 ## In flight
 
-- Verification of The tool point after the merge (P6-N065) [majodali/project-orchestrator-service] [specified] — T1177
 - Verification of Blind review with no route to the worker's account (P6-N073) [specified] — T1179
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1175
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1173
@@ -42,7 +46,6 @@ Gated nodes:
 
 - Requirements for adoption by Allegro (P6-N001) [broken-down]
 - Running custom tools at set points in a node's work (P6-N007) [broken-down]
-- The tool point after the merge (P6-N059) [majodali/project-orchestrator-service] [verifying]
 - Blind review with no route to the worker's account (P6-N068) [verifying]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
@@ -64,7 +67,6 @@ Gated nodes:
 ## Waiting on a dependency
 
 - The pilot's real tasks recorded (P6-N002) [identified] — after methodology-tools' sessions taking tasks from the service (P2-N006)
-- The tool points in the process pages (P6-N060) [specified] — after The tool point after the merge (P6-N059) [majodali/project-orchestrator-service]
 - Allegro's migration to the orchestrator's model (P6-N013) [majodali/allegro] [identified] — after Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]
 - The UI's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
 - A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [identified] — after Running custom tools at set points in a node's work (P6-N007)
@@ -1316,16 +1318,13 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     At a verify claim the service starts the node's verification tools and names them in the answer, and at the close it records each verdict and names it, refusing no close for one.
     after P6-N057 · [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md)
     Note: Slot A3 of P6-N007's specification (docs/specs/p6-n007-tool-points-on-a-node.md, The children as field values). Its criteria are the ten of docs/specs/p6-n007-tool-points-in-the-service.md, Criteria of child A3. Read the design first: that specification's three decisions, its four corrections the deployed service's source forces, and its known limits. The second of the three points. The dispatch goes at the `verify` claim, where the preview dispatch already runs (P2-N074), so the run has the claim's length to finish, and the answer names the workflow, the dispatched ref, that it was dispatched and the runs URL, as the `preview` array does. D610 is the rule to hold to: at the close the service records each verdict and names it in the answer and refuses no close for one, whichever way it falls — the reviewer judges it against the node's criteria (RU-019), as the service judges no acceptance check. Criteria 4 and 5 fix it and leave no branch for a striking. It adds no dispatch or lookup code: it calls A2's module. After P6-N057 and nothing else. It needs nothing P6-N059 produces and P6-N059 needs nothing of it, so the two may run alongside each other (RU-018). Its repository is majodali/project-orchestrator-service, which the node names itself, the parent's being majodali/project-orchestrator after D638. No fence, D609 asking for a root fence there; no acceptance check, for D532's reason. Entered specified by T1027, so it offers execute.
-  - **The tool point after the merge** (P6-N059, verifying) [majodali/project-orchestrator-service]
+  - **The tool point after the merge** (P6-N059, done 2026-12-08) [majodali/project-orchestrator-service]
     At each merge the service makes it starts the merged node's after-merge tools on the default branch, reads each verdict beside the merge watch, and opens one decision on the node for a failure, the node staying `done`.
-    after P6-N057 · [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md)
+    after P6-N057 · [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md) · 1 open decision
     Note: Slot A4 of P6-N007's specification (docs/specs/p6-n007-tool-points-on-a-node.md, The children as field values). Its criteria are the eleven of docs/specs/p6-n007-tool-points-in-the-service.md, Criteria of child A4. Read the design first: that specification's three decisions, its four corrections the deployed service's source forces, and its known limits. The outcome is the specification's, with "of the four" dropped so it meets the 40-word bound; criterion 1 names the four merges. The third of the three points, and the one a baseline needs. There are four merge seams, not three: `node_update`, `task_close`, `decision_close` and the view's accept, which is the specification's correction 4 — `decision_close` is the one the plan does not name, a decision answered being able to finish a node. The dispatch goes beside `appendMergeWatchLines`, after the write that merged has committed, on the default branch with the merge commit as the subject, so the lookup is exact. No tool refuses or undoes a merge and none refuses the write that made it. The verdict is read only after a committing write and on a view page load, never on a timer (D218), under the merge watch's own grace and verdict bound and a read cap of its own, so tool runs and merge watches cannot starve each other. A failure opens exactly one decision on the node and the node stays `done` with no hold set, as a failed deploy is reported today (P2-N080). After P6-N057 and nothing else. It needs nothing P6-N058 produces and P6-N058 needs nothing of it, so the two may run alongside each other (RU-018). Its repository is majodali/project-orchestrator-service, which the node names itself, the parent's being majodali/project-orchestrator after D638. No fence, D609 asking for a root fence there; no acceptance check, for D532's reason. Entered specified by T1027, so it offers execute.
-    - check: **Verification of The tool point after the merge** (P6-N065, specified) [majodali/project-orchestrator-service]
-      P6-N059 is verified against its outcome.
-      [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md)
   - **The tool points in the process pages** (P6-N060, specified)
     This repository's process pages, role pages and vocabulary carry the field, the three points and the term, and the service pin is bumped.
-    after P6-N059 · [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-pages.md)
+    after P6-N058, P6-N059 · [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-pages.md)
     Note: Slot B of P6-N007's specification (docs/specs/p6-n007-tool-points-on-a-node.md, The children as field values). Its criteria are the fifteen of docs/specs/p6-n007-tool-points-in-the-pages.md, Criteria of child B — not the node specification, which the table's "this document" cell named by carry-over from P6-N006, whose child B's criteria did sit in its node specification. T1027 corrected both cells in that table. The pages of what A1 to A4 enforce: `tools` in the state model's field rules, the five checks and the three points in the task loop, the tool run's line pair, three sentences in how we work, the **tool run** vocabulary row citing D611, the three role pages, and the service pin bumped to a commit carrying all four. It records that this project adopts no custom tool and why: its checks already run on every pull request and on `main`, and Allegro is the first user. Its fence is `p6-n006-pages-and-copies`, not the `p6-n007-pages` the specification names. The reason is D580, on P6-N045, which is this child's own position: criterion 12 edits `.claude/agents/*.md` and criterion 14 requires `node plugin/scripts/sync_agents.ts --check` to report the plugin's copies current, so the generated copies under `plugin/agents/` must be written in the same pull request, and the specification's four entries — `docs/`, `.claude/`, `package.json`, `package-lock.json` — admit none of them. D580 answered that by adding a derived fence of `orchestrator-repo` that also selects `plugin/agents/`, which is `p6-n006-pages-and-copies`; its resolved include is exactly this child's work. A fence may serve several nodes, so T1027 added none and set that one, as P5-N099's and P5-N093's specify steps did for the same reason. Nothing here widens what a task may touch, so nothing is the owner's. After P6-N058 and P6-N059: it describes what all four service children enforce, and the pin it bumps cannot name a commit before them. No acceptance check, for D532's reason. Entered specified by T1027, so it offers execute.
 - **The merge rule on a node** (P6-N008, done 2026-12-06)
   Every node carries a merge rule of two values with a project default; under owner approves the verification's pass leaves the node for the owner, whose accept or hand merge finishes it.
