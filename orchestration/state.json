@@ -13035,10 +13035,7 @@
       "parent": "P2-N271",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1132: Every criterion met on PR #224 at 3fe6606: build, 2107 tests, lint and format pass; plan-state check accepts the three new fields with no rendering drift. Blocked only because the pull request cannot be merged - it conflicts with main in loop.ts, stateTools.ts and loopFixes.test.ts. Rework: merge main, keeping both sides."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -41170,7 +41167,8 @@
       "pr": "majodali/project-orchestrator-service#224",
       "summary": "Added estimateMinutes on nodes, lastUpdate/staleDeadline on tasks, the shared taskDeadline function, taskLiveness settings, and task_progress. task_next and task_check_quiet now close deadline-past tasks via that one function, gated on taskLiveness.enabled alone. node_update and a plan/specify task_close can set estimateMinutes. Build, test, lint and format all pass; PR #224 opened, not merged.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#231"
     },
     {
       "id": "T1118",
@@ -42495,7 +42493,7 @@
       "id": "T1157",
       "node": "P2-N271",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqTFRBvtkuvQLaA1we",
@@ -42504,11 +42502,11 @@
         "out": null
       },
       "opened": "2026-12-08T07:53:27Z",
-      "closed": null,
+      "closed": "2026-12-08T08:02:22Z",
       "base": "47fa0c9b7be94ba1897887b9f0ea10c3b817f590",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T1117/PR #224: merge main into the stale-task-deadline branch to resolve conflicts in loop.ts, stateTools.ts and loopFixes.test.ts, keeping both sides; reopen as a new PR.",
+      "ref": "e9a9ca5c5a01ee668002267913b9674a59f219f1",
+      "pr": "majodali/project-orchestrator-service#231",
+      "summary": "Reworked T1117/PR #224: merged main into a new branch from its head, resolving loop.ts and stateTools.ts conflicts by keeping both sides' field appliers, and fixed a stale tool-count literal (36→37) that the merge left textually non-conflicting but wrong. Build, 2208 tests, lint, format all pass.",
       "notes": null,
       "taken": "service"
     },
