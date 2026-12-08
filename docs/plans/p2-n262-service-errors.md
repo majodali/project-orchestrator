@@ -1,8 +1,10 @@
 # Diagnosis of a service error from its own log (P2-N262)
 
-Status: planned (T1062, 2026-12-08). Child of [operations on AWS from source
-control](p2-n223-aws-operations.md), added at the owner's instruction on
-2026-12-08 (IE-69). Reader: the session that specifies, breaks down or
+Status: specified (T1095, 2026-12-08); [the
+specification](../specs/p2-n262-service-errors.md) carries the log envelope,
+the read-only tool's fixed set, its caps and each child's fence. Child of
+[operations on AWS from source control](p2-n223-aws-operations.md), added at
+the owner's instruction on 2026-12-08 (IE-69). Reader: the session that specifies, breaks down or
 executes it, and the owner at its gate. Read from the service's source at
 `de247c2`, the commit its own `/health` reports, and this repository at
 `77e55ad`.
