@@ -38571,6 +38571,27 @@
           "path": "docs/specs/p5-n121-lead-time-correlation.md"
         }
       ]
+    },
+    {
+      "id": "T1086",
+      "node": "P5-N127",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mu6Z5Pi2WHdrzbq9Xh",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T02:51:37Z",
+      "closed": null,
+      "base": "1f7f290f11464a6ad253ce31e8b794c7359f8aff",
+      "ref": null,
+      "pr": null,
+      "summary": "Record a reviewer's verdict (met/not-met/not-assessed) per criterion at verify close, and show it in the status column.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

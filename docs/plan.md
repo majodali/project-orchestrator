@@ -44,7 +44,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The review rules in the process pages (P6-N053) [executing]
-- The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing]
 - Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [planned]
@@ -53,6 +52,7 @@ Gated nodes:
 
 ## In flight
 
+- The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1086
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - The rework rule on the pages (P2-N256) [executing] — T1082
