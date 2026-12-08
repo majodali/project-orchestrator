@@ -15062,7 +15062,7 @@
       "kind": "work",
       "title": "A deadline on each open task, from the node's estimate and the session's ETA",
       "outcome": "Each open task carries a deadline, double the node's estimate from its last activity or the session's last reported ETA, past which the service closes it stale and re-offers the step; the UI shows the last update and ETA.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -15158,7 +15158,7 @@
         "plan": "docs/plans/p2-n261-task-deadline.md",
         "spec": "docs/specs/p2-n261-task-deadline.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": "Added at the owner's instruction, 2026-12-08 (improvement entry IE-68). What happened: tasks T962, T1012, T1024 and T1038 stayed open for up to 23 hours with no session, because task_open answered an error after committing and each session stopped; the UI showed the nodes as running, and the 24-hour stale close was the only remedy. The owner's words: \"Stale checks should be much tighter - the planner should include an estimate for how long a node will take and the service checks for activity after that, say, double that time has elapsed, if there is none, then close it. We could also add regular updates from sessions handling long running tasks, including updating the ETA to avoid being closed prematurely. Updates would give a better liveness test, as well as more insight into what may be blocking it.\"\n\nThe shape the owner agreed: the planner records an estimate on the node at the plan step; a new write lets a working session report progress and a new ETA; the service closes a task as stale when nothing has arrived for double the estimate or the last ETA, and offers the step again; the UI shows the last update and ETA on a running node. The stalled-task signal (P2-N211) did not raise these four to the owner; the plan step says why and what replaces or repairs it.\n\nA follow-up the owner named, to be discussed before it is planned, and not part of this node unless the owner says so: \"we should also use the ETA as a way for agents to stop and ask for help if they're going over the allotted time.\"\n\nNo assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request."
     },
     {
@@ -15481,7 +15481,7 @@
       "kind": "check",
       "title": "Verification of A deadline on each open task, from the node's estimate and the session's ETA",
       "outcome": "P2-N261 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N261",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -15492,7 +15492,7 @@
         "plan": "docs/plans/p2-n261-task-deadline.md",
         "spec": "docs/specs/p2-n261-task-deadline.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -45339,7 +45339,7 @@
       "id": "T1172",
       "node": "P2-N287",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsinrVnE3HGNaejcM2",
@@ -45348,13 +45348,35 @@
         "out": null
       },
       "opened": "2026-12-08T15:44:20Z",
-      "closed": null,
+      "closed": "2026-12-08T15:55:32Z",
       "base": "9668e6934b29086dcac9f4274cc790cadc875af6",
       "ref": null,
       "pr": null,
-      "summary": "Higher review of P2-N261, the task deadline, against its specification's nine questions: one deadline function used by task_next and task_check_quiet, task_progress, advisory estimateMinutes, the dormant flip, the settings pair, the panel fields, and the closing record.",
+      "summary": "Higher review of P2-N261: all nine specification questions met, checked in the service's code and the orchestrator repository, not from the children's closes. Confirmed live: this session's own task_next closed T1057, T1058, T1086 and T1089 by the 60-minute window at 15:43:58Z, each improvement entry naming the deadline, estimate and last activity.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "An open verify task's deadline shows on the check node's page, not on the verified node's panel row: the panel's iteration line is execute-only, as P2-N211's badge is. Child C's finding, confirmed."
+        },
+        {
+          "kind": "cost",
+          "text": "The node page reads orchestration/orchestrator.json a second time at the same commit for the deadline row, a third in production: one more round trip, asserted as read 5 / total 6."
+        },
+        {
+          "kind": "process",
+          "text": "task_check_quiet's deadline close is gated on taskLiveness.enabled alone, so a project not opted in gets no backstop close there, only task_next's cap close. As specified (spec 7); no regression."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 16's staged record in the plan predicted T1057's deadline as 2026-12-08T02:32:23Z; the service then closed T1057 at exactly that deadline. The record could name the real closing."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 18 and the children's still name npm run check for the service repository, which defines no such script; D686 read it as N/A rather than revising the text."
+        }
+      ]
     },
     {
       "id": "T1173",
@@ -58799,6 +58821,26 @@
         "node": "P6-N065"
       },
       "text": "T1089 on P6-N065 (verify) closed stale at 2026-12-08T15:43:58Z: past its deadline 2026-12-08T03:57:19Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T02:57:19Z (task_open)."
+    },
+    {
+      "id": "IE-180",
+      "at": "2026-12-08T15:55:32Z",
+      "source": "session",
+      "by": "session_015Vm2MsinrVnE3HGNaejcM2",
+      "place": {
+        "node": "P2-N287"
+      },
+      "text": "task_next's first call was refused: main moved since it was read, 2 attempts over 15974ms. A retry succeeded. A session reading it as final would stop with no task."
+    },
+    {
+      "id": "IE-181",
+      "at": "2026-12-08T15:55:32Z",
+      "source": "session",
+      "by": "session_015Vm2MsinrVnE3HGNaejcM2",
+      "place": {
+        "node": "P2-N287"
+      },
+      "text": "A reviewer session cannot read a service-repo pull request body: the API needs the repo attached with push credentials. Used the children's review reports and the diffs instead."
     }
   ],
   "flows": {
