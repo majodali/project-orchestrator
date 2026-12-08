@@ -37,7 +37,6 @@ Gated nodes:
 - A rework in its own pull request (P2-N254) [verifying]
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing]
 - Checks runs that finish in time and spend few GitHub calls (P2-N289) [majodali/project-orchestrator-service] [specified]
-- UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [identified]
 - The stored prompts' rules on the role pages (P2-N281) [verifying]
 
 ## In flight
@@ -45,6 +44,7 @@ Gated nodes:
 - The tool points in the process pages (P6-N060) [verifying] — T1194
 - Verification of The live nodes' criteria read from their documents (P5-N153) [specified] — T1192
 - Verification of A waiting deployment in your queue and marked on its node (P5-N150) [majodali/project-orchestrator-service] [specified] — T1193
+- UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [identified] — T1195
 
 ## In progress, children carry the work
 
