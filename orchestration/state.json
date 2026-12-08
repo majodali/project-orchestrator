@@ -42539,7 +42539,7 @@
       "id": "T1158",
       "node": "P2-N281",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuDCBXZUxiT7FaTj3S",
@@ -42548,13 +42548,19 @@
         "out": null
       },
       "opened": "2026-12-08T07:55:42Z",
-      "closed": null,
+      "closed": "2026-12-08T08:15:03Z",
       "base": "daaa10677e6edac4e7f5448568bf457aacff5059",
       "ref": null,
-      "pr": null,
-      "summary": "Replace the five scheduled-task prompts' embedded rules with pointers to role pages; add triager.md; update how-we-work.md, session-brief.ts.",
+      "pr": "majodali/project-orchestrator#294",
+      "summary": "Pages carry the four missing rules, how-we-work.md stays at 314 lines, triager.md exists, briefInstructions carries firedFor's wording. PR #294 open, checks green. Criterion 4 blocks closed: the planner's current prompt, read firsthand by T1138, was never recorded verbatim anywhere; this task has no access to it either.",
       "notes": null,
-      "taken": "delegated"
+      "taken": "delegated",
+      "showcase": [
+        {
+          "title": "The accounting file: the five replacements beside each current prompt, line by line",
+          "path": "docs/specs/p2-n265-prompt-accounting.md"
+        }
+      ]
     },
     {
       "id": "T1159",
@@ -53900,6 +53906,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D701",
+      "node": "P2-N281",
+      "question": "Criterion 4 requires the planner's current prompt (trig_01EL3D7C5ZaAcmCnvGVUAoxd) quoted verbatim. T1138 read it firsthand but never recorded it in any artifact (PR #286 and #290 both checked: neither quotes it, only four rules and one sentence are extracted). This task, the implementer, has no access to that planner session's context either, so it cannot supply the missing text. How should this be resolved?",
+      "options": [
+        "Extend D696's treatment to the planner's prompt too: mark it unread like the other three, keep the accounting file's partial record (the one verbatim sentence plus the four extracted rules), and close this node on that basis",
+        "Fire the planner's scheduled task once more so a fresh planner session can quote its own current prompt verbatim into this pull request before the node closes",
+        "Paste the planner's current prompt text directly, alongside the four D696 prompts"
+      ],
+      "default": "Extend D696's treatment to the planner's prompt too: mark it unread like the other three, keep the accounting file's partial record, and close this node on that basis",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1158 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
