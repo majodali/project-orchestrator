@@ -55907,6 +55907,16 @@
         "node": "P2-N277"
       },
       "text": "task_open answered \"Error POSTing to endpoint: Internal Server Error\" while the claim had in fact committed: plan_read showed T1165 open under this session. The error was after the commit."
+    },
+    {
+      "id": "IE-171",
+      "at": "2026-12-08T09:26:19Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N276"
+      },
+      "text": "task_close for T1166 on P2-N276 (execute) refused at 2026-12-08T09:26:18Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1166: summary has 61 words; at most 60"
     }
   ],
   "flows": {

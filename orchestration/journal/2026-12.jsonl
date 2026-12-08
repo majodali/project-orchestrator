@@ -5200,3 +5200,4 @@
 {"ts":"2026-12-08T08:51:05Z","event":"step-offered","node":"P2-N273","step":"execute"}
 {"ts":"2026-12-08T08:51:05Z","event":"step-offered","node":"P2-N273","step":"break down"}
 {"event":"merge-watch","ts":"2026-12-08T08:51:11Z","repository":"majodali/project-orchestrator-service","sha":"f68ee82402397bf68df9d106dd098bdb9c976fbc","pr":"majodali/project-orchestrator-service#233","node":"P2-N271","task":"T1165","session":"session_015Vm2Ms4guaPSkbATSCVugk"}
+{"ts":"2026-12-08T09:26:19Z","event":"state-written","task":null,"node":"P2-N276","stage":null,"role":null,"model":null,"session":"service","ref":"8515b294dfd4b7ee2494ee6b1ee464db6329a269","note":"improvement_add IE-171: task_close for T1166 on P2-N276 (execute) refused at 2026-12-08T09:26:18Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1166: summary has 61 words; at most 60"}
