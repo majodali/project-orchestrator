@@ -137,11 +137,17 @@ triager's; the remedy does not.
 ## The children this node is broken down into
 
 Four children, cut by feature, the first a thin slice that runs end
-to end on its own.
+to end on its own. Broken down by T1113, 2026-12-08; each child's own
+criteria are on the child.
 
-**A — The quiet-task signal switched on, and the settings.**
-Repository `majodali/project-orchestrator`. No dependency. Adds
-`task-quiet` to `triager.events` in
+| Child | Node | Repository | After | Fence |
+|---|---|---|---|---|
+| **A** Settings for the task deadline and the quiet-task signal | P2-N270 | `majodali/project-orchestrator` | — | none |
+| **B** The deadline rule and the progress report in the service | P2-N271 | `majodali/project-orchestrator-service` | — | `service-repo` |
+| **C** Each open task's last update and deadline in the UI | P2-N272 | `majodali/project-orchestrator-service` | B | `service-repo` |
+| **D** Cutover: the deadline switched on, and the pages that tell sessions to report | P2-N273 | `majodali/project-orchestrator` | A, B | none |
+
+**A (P2-N270)** adds `task-quiet` to `triager.events` in
 `orchestration/orchestrator.json`, adds the `taskLiveness` section
 there with `enabled` false, teaches
 `plugin/scripts/lib/orchestrate.ts` that section, and records in
@@ -149,25 +155,41 @@ docs/open-risks.md that an enumerated `triager.events` list opts a
 project out of events added later, with these four tasks as the
 instance (D529). It repairs P2-N211 for the next incident on its own,
 before any of B. The settings file and its parser land together: the
-specification's finding 1 says why they cannot land apart.
+specification's finding 1 says why they cannot land apart. Seven
+criteria.
 
-**B — The deadline and the progress write.** Repository
-`majodali/project-orchestrator-service`. The node's
-`estimateMinutes`, the task's `lastUpdate`, the `task_progress`
-write, the deadline rule in `task_next` and `task_check_quiet`, the
-named refusal, the settings, and the tests. Independent of A.
+**B (P2-N271)** carries the node's `estimateMinutes`, the task's
+`lastUpdate` and `staleDeadline`, the `task_progress` write, the one
+deadline function, the rule in `task_next` and `task_check_quiet`,
+the named refusal, and the service's own reader of the settings.
+Independent of A, because that reader defaults `enabled` false when
+the section is absent. Fifteen criteria.
 
-**C — Each running task's last update and ETA in the UI.**
-Repository `majodali/project-orchestrator-service`. After B.
+**C (P2-N272)** renders each open task's last activity, its note, its
+ETA and the deadline it will close at on the node panel and the
+node's page, recomputing none of B's numbers. After B. Six criteria.
 
-**D — The estimate and the progress write on the pages.** Repository
-`majodali/project-orchestrator`. After B: this repository never
-documents behaviour that is not deployed. docs/process/task-loop.md,
-docs/process/how-we-work.md, the planner's, implementer's and
-reviewer's pages, `sync_agents.ts --check`, and the one line that
-flips `taskLiveness.enabled` to true — in the same pull request, so
-the deadline starts closing tasks only once the pages have told
-sessions how to stay alive.
+**D (P2-N273)** changes docs/process/task-loop.md,
+docs/process/how-we-work.md and the planner's, implementer's and
+reviewer's pages, runs `sync_agents.ts --check`, and flips
+`taskLiveness.enabled` to true in the same pull request, so the
+deadline starts closing tasks only once the pages have told sessions
+how to stay alive. Eight criteria.
+
+### What this break down decided
+
+1. **D waits on A as well as B.** The specification's §11 table
+   orders D after B alone, but the `taskLiveness` section D flips to
+   true is the one A adds, so D after A is a real dependency, and
+   P2-N273's `after` carries both. This is this break down's one
+   finding against the specification.
+2. **Criterion 16, the recorded run, is on D, not C.** The parent
+   leaves it to "whichever closes last". A run closed by its window
+   rather than by the 24-hour cap needs `taskLiveness.enabled` true,
+   and only D sets it, so only D can record one.
+3. **A and D run unfenced** while D682 is open: no fence in the
+   registry admits `orchestration/orchestrator.json`, a root fence is
+   the owner's, and `fenceRequired` is false here.
 
 ## Criteria
 
