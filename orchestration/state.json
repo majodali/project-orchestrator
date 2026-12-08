@@ -49248,6 +49248,16 @@
         "node": "P2-N252"
       },
       "text": "A needs-judgment task's PR branch goes stale while its asks wait on the owner; the step-offered-again session must rebase before continuing (twice this run)."
+    },
+    {
+      "id": "IE-75",
+      "at": "2026-12-08T01:37:11Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N107"
+      },
+      "text": "task_close for T1059 on P5-N107 (execute) refused at 2026-12-08T01:37:10Z: task T1059 is needs-judgment, not open"
     }
   ]
 }
