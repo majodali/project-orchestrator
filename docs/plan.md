@@ -39,7 +39,6 @@ Gated nodes:
 ## In flight
 
 - The tool points in the process pages (P6-N060) [executing] — T1189
-- Verification of The reviewer's verdict on each criterion (P5-N152) [majodali/project-orchestrator-service] [specified] — T1186
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1190
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying] — T1187
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing] — T1183
@@ -53,7 +52,6 @@ Gated nodes:
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
-- The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [verifying]
 - Workflow runs awaiting the owner's approval shown in the UI (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -1138,13 +1136,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A node carries its criteria as data, the 77 lists now in notes are in the field, and the panel reads the field instead of parsing a note.
     [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
     Note: Child A of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the eight items under Criteria of child A in that document. The field is its The field, the migration tool its The note migration, and the parsing rule's move to src/model/criteriaFromNote.ts; none is reopened. Uniqueness is invariant 19, not a schema refinement, so a violation names the node. No fence: this project's registry holds no root fence reaching majodali/project-orchestrator-service, and a root fence is the owner's (D429). No acceptance check (D532). The backfill of the live nodes from their documents (D623) is child D, not this one.
-  - **The reviewer's verdict on each criterion** (P5-N127, verifying) [majodali/project-orchestrator-service]
+  - **The reviewer's verdict on each criterion** (P5-N127, done 2026-12-08) [majodali/project-orchestrator-service]
     A verify close records met, not met or not assessed on each criterion, and the table shows the last verification's verdict on each row.
     after P5-N126 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
     Note: Child B of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the eight items under Criteria of child B in that document. The verdicts field is its The verdict and the column its The status column; neither is reopened. Waits for P5-N126, whose criteria field the verdicts are keyed to. The whole-node judgement, verifyJudgementOf, is unchanged. D625, parked and open on P5-N092, ratifies or strikes the terms criterion verdict and criterion status; its default is to ratify both, and this child's words follow whatever it says. No fence and no acceptance check, for child A's reasons (D429, D532).
-    - check: **Verification of The reviewer's verdict on each criterion** (P5-N152, specified) [majodali/project-orchestrator-service]
-      P5-N127 is verified against its outcome.
-      [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
   - **A test's result on each criterion** (P5-N128, identified) [majodali/project-orchestrator-service]
     A criterion may name the automated test that implements it, and the table shows that test's last result and when it ran.
     after P6-N007 · [plan](plans/p5-n092-criterion-status.md)
