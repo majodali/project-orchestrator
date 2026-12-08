@@ -44,7 +44,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Running custom tools at set points in a node's work (P6-N007) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A rework in its own pull request (P2-N254) [verifying]
 - Checks runs that finish in time and spend few GitHub calls (P2-N289) [majodali/project-orchestrator-service] [executing]
@@ -52,6 +51,7 @@ Gated nodes:
 
 ## In flight
 
+- Running custom tools at set points in a node's work (P6-N007) [verifying] — T1203
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [planned] — T1202
 
 ## In progress, children carry the work
