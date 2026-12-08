@@ -39,6 +39,7 @@ Gated nodes:
 ## In flight
 
 - The tool points in the process pages (P6-N060) [executing] — T1181
+- Verification of The reviewer's verdict on each criterion (P5-N152) [majodali/project-orchestrator-service] [specified] — T1186
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1173
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing] — T1183
 - GitHub calls per write measured and cut (P2-N289) [majodali/project-orchestrator-service] [identified] — T1185
@@ -1140,6 +1141,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A verify close records met, not met or not assessed on each criterion, and the table shows the last verification's verdict on each row.
     after P5-N126 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
     Note: Child B of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the eight items under Criteria of child B in that document. The verdicts field is its The verdict and the column its The status column; neither is reopened. Waits for P5-N126, whose criteria field the verdicts are keyed to. The whole-node judgement, verifyJudgementOf, is unchanged. D625, parked and open on P5-N092, ratifies or strikes the terms criterion verdict and criterion status; its default is to ratify both, and this child's words follow whatever it says. No fence and no acceptance check, for child A's reasons (D429, D532).
+    - check: **Verification of The reviewer's verdict on each criterion** (P5-N152, specified) [majodali/project-orchestrator-service]
+      P5-N127 is verified against its outcome.
+      [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
   - **A test's result on each criterion** (P5-N128, identified) [majodali/project-orchestrator-service]
     A criterion may name the automated test that implements it, and the table shows that test's last result and when it ran.
     after P6-N007 · [plan](plans/p5-n092-criterion-status.md)
