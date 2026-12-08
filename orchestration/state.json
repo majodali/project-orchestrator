@@ -42938,6 +42938,27 @@
           "text": "Criterion 1's live step-log clause is unverifiable in any round: the deploy follows the merge, which follows a pass. Carried to D699's post-deploy pass by this close's ask."
         }
       ]
+    },
+    {
+      "id": "T1170",
+      "node": "P2-N286",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqxwLvd4XBbHE6ZJqB",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T09:58:40Z",
+      "closed": null,
+      "base": "21babd87f9296230c9b09f0d09d108db02d14133",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N272, each open task's last update and deadline in the UI, against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
