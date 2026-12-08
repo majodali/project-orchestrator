@@ -46926,7 +46926,7 @@
       "id": "T1200",
       "node": "P5-N154",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrkTHZ8eX5eYsx99Mp",
@@ -46935,13 +46935,39 @@
         "out": null
       },
       "opened": "2026-12-08T22:36:31Z",
-      "closed": null,
+      "closed": "2026-12-08T22:50:38Z",
       "base": "2be38bacc6e04c5a28ea76f968d9e1378793a0e0",
       "ref": null,
       "pr": null,
-      "summary": "Higher review of P5-N096, workflow runs awaiting the owner's approval shown in the UI: verify the parent against its specification's questions and outcome, in a read-only clone of the service repository.",
+      "summary": "Higher review of P5-N096 against its outcome. Two of its three surfaces — the plan page's section and the node's own page — name a held run with a link to the run on GitHub; the owner's queue row links the node, not the run. Specification and outcome diverge; which governs is the owner's.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "The outcome wants a run link on each of three surfaces; the owner's queue carries none — a matched row is a node-select button, an unmatched row plain text (src/view/nodePanel.ts, renderOwnerQueue)."
+        },
+        {
+          "kind": "documentation",
+          "text": "P5-N107's outcome still says runs are \"read on the page's own load\", the poll D601 replaced. D678 chose to correct spec and outcome together; only the spec was corrected."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/vocabulary.md's ratified \"deployment wait\" row still defines the wait by reads, not by the webhook D601 chose; D591 ratified that text as written, before D601."
+        },
+        {
+          "kind": "process",
+          "text": "No deployment-wait line exists in orchestration/journal/2026-12.jsonl or journal.jsonl: the webhook path has never seen a real held run (child A criterion 17 took fixtures, RU-019)."
+        },
+        {
+          "kind": "documentation",
+          "text": "Both browser checks do run by hand (T1193's finding 3): they pass at service main ed9fbcf with PLAYWRIGHT_BROWSERS_PATH pointed at a chromium-1255 symlink to this image's chromium-1243."
+        },
+        {
+          "kind": "process",
+          "text": "fire.repositories for majodali/project-orchestrator-service names no reviewer-higher target, so this higher review fired through the plain reviewer target — task-loop.md's documented fallback."
+        }
+      ]
     },
     {
       "id": "T1201",
@@ -58445,6 +58471,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D716",
+      "node": "P5-N154",
+      "question": "P5-N096's outcome requires a held run to be named \"on the plan page, in the owner's queue and on its commit's node, each with a link to the run's page on GitHub, where the owner approves it\". The plan page's section and the node's own page each carry that link; the owner's queue does not. A matched wait's queue row is a node-select button carrying the node's class badge, title and id — it names neither the run nor its repository or workflow and links nothing on GitHub; an unmatched wait's row is plain text naming repository, workflow and environment, with no link at all (src/view/nodePanel.ts, renderOwnerQueue). Child B's criterion 2 specifies exactly that row and was verified met in round 2 of P5-N150, so the specification and the parent's outcome diverge. Which text governs?",
+      "options": [
+        "Amend P5-N096's outcome to describe what shipped — the plan page and the node's own page carry the run link, the queue row links the matched node — the attached assistant carrying it on your words, after which verify is re-offered and closes",
+        "Add a child node under P5-N096 that puts a \"review the run\" link, with the repository, workflow and run, on every queue row, matched or not, and verify the parent again once it is done",
+        "Leave both texts as they are: this report is the record of the divergence, and the next verify round closes closed"
+      ],
+      "default": "Amend P5-N096's outcome to describe what shipped — the plan page and the node's own page carry the run link, the queue row links the matched node — the attached assistant carrying it on your words, after which verify is re-offered and closes",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1200 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -60716,6 +60758,36 @@
         "node": "P2-N290"
       },
       "text": "task_open answered 500 Internal Server Error though the claim had committed; plan_read showed T1195 open, as the role page's own remedy says."
+    },
+    {
+      "id": "IE-210",
+      "at": "2026-12-08T22:50:38Z",
+      "source": "session",
+      "by": "session_015Vm2MrkTHZ8eX5eYsx99Mp",
+      "place": {
+        "node": "P5-N154"
+      },
+      "text": "task_open on P5-N154 answered \"Internal Server Error\" though the claim had committed (T1200): the claim's envelope was lost and had to be rebuilt from task_next and plan_read."
+    },
+    {
+      "id": "IE-211",
+      "at": "2026-12-08T22:50:38Z",
+      "source": "session",
+      "by": "session_015Vm2MrkTHZ8eX5eYsx99Mp",
+      "place": {
+        "node": "P5-N154"
+      },
+      "text": "gh api is refused for majodali/project-orchestrator-service, outside this session's GitHub scope, so pull-request metadata came from plan_read and the code from an anonymous read-only clone."
+    },
+    {
+      "id": "IE-212",
+      "at": "2026-12-08T22:50:38Z",
+      "source": "session",
+      "by": "session_015Vm2MrkTHZ8eX5eYsx99Mp",
+      "place": {
+        "node": "P5-N154"
+      },
+      "text": "The service's pinned playwright (1.65.2, chromium 1255) does not match the cloud image's chromium-1243, so its browser checks hang in chromium.launch() until PLAYWRIGHT_BROWSERS_PATH is redirected."
     }
   ],
   "flows": {

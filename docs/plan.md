@@ -20,6 +20,7 @@ Open decisions:
 - D713 on UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service]: The deploy role's new ACM and Route 53 statements grant nothing until the operations boundary names the same actions, and the operations role is denied every version change to that policy (ops/iam/operations-role.policy.json), so only you can apply it. Which way? Default: Paste the new boundary version as the plan's section 3 gives it, then merge, run Ops apply and set the two variables, in that order
 - D714 on UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service]: Where do the domain name and the hosted zone id go in ops/iam/deploy-role.policy.json, a file in a public repository? scripts/ops-apply.sh substitutes only <ACCOUNT_ID> and <REGION> today, and its plan job prints the rendered document into a public run log either way. Default: Write both as literals in the policy document, neither being a secret
 - D715 on UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service]: Criteria 1, 4, 6, 7, 10 and 14 can only be measured after your three steps (the boundary version, the Ops apply approval, the two repository variables). Does the verification wait for them? Default: The check node's verify step waits until the domain is live
+- D716 on Verification of Workflow runs awaiting the owner's approval shown in the UI (P5-N154) [majodali/project-orchestrator-service]: P5-N096's outcome requires a held run to be named "on the plan page, in the owner's queue and on its commit's node, each with a link to the run's page on GitHub, where the owner approves it". The plan page's section and the node's own page each carry that link; the owner's queue does not. A matched wait's queue row is a node-select button carrying the node's class badge, title and id — it names neither the run nor its repository or workflow and links nothing on GitHub; an unmatched wait's row is plain text naming repository, workflow and environment, with no link at all (src/view/nodePanel.ts, renderOwnerQueue). Child B's criterion 2 specifies exactly that row and was verified met in round 2 of P5-N150, so the specification and the parent's outcome diverge. Which text governs? Default: Amend P5-N096's outcome to describe what shipped — the plan page and the node's own page carry the run link, the queue row links the matched node — the attached assistant carrying it on your words, after which verify is re-offered and closes
 
 Gated nodes:
 
@@ -46,7 +47,6 @@ Gated nodes:
 ## In flight
 
 - Verification of Running custom tools at set points in a node's work (P6-N075) [specified] — T1201
-- Verification of Workflow runs awaiting the owner's approval shown in the UI (P5-N154) [majodali/project-orchestrator-service] [specified] — T1200
 - Checks runs that finish in time and spend few GitHub calls (P2-N289) [majodali/project-orchestrator-service] [executing] — T1197
 
 ## In progress, children carry the work
@@ -1181,9 +1181,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The ratified term deployment wait has a row in docs/vocabulary.md of this repository, in the form the file's other rows take.
     [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md)
     Note: Child C of P5-N096, entered by the break down step T960, 2026-12-07. Criteria: the two of "Criteria of child C, the vocabulary row" in docs/specs/p5-n096-deployment-wait.md. Work in majodali/project-orchestrator, one pull request: one row in docs/vocabulary.md for the term deployment wait, which D591 ratified as written on 2026-12-07. It starts by itself (D204). It waits on nothing (RU-018). The specification proposed it after the service child; the row needs nothing that child produces — the term is ratified and defined, and both this node's plan and its specification already use it on main — so a dependency there would be a false one. Fence: p6-n005-pages, the existing derived fence over docs/ and .claude/, which admits docs/vocabulary.md and nothing outside this repository's pages. A fence selecting docs/vocabulary.md alone would be narrower and is a legal derived fence under orchestrator-repo; this task did not add one because fence_add is not in the planner role's tool list (.claude/agents/planner.md).
-  - check: **Verification of Workflow runs awaiting the owner's approval shown in the UI** (P5-N154, specified) [majodali/project-orchestrator-service]
-    P5-N096 is verified against its outcome.
-    [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md)
 - **A name and a purpose for each plan line** (P5-N099, done 2026-12-07) [majodali/project-orchestrator-service]
   Each plan line carries a name and a one-sentence purpose in the state file, written by a service tool, and docs/plan.md and the view show them above that line's roots.
   [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md)
