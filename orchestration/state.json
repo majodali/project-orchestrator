@@ -61575,6 +61575,16 @@
         "node": "P2-N292"
       },
       "text": "Verifying a service-repository node needs add_repo, a clone and npm ci before any criterion can be run; about four minutes of the window."
+    },
+    {
+      "id": "IE-222",
+      "at": "2026-12-08T23:54:25Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N128"
+      },
+      "text": "task_close for T1208 on P5-N128 (plan) refused at 2026-12-08T23:54:23Z: majodali/project-orchestrator#308 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
     }
   ],
   "flows": {
