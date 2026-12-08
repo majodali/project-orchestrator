@@ -53168,9 +53168,11 @@
         "Widen orchestrator-repo itself - not possible, a fence is never redefined; recorded only to say it was considered"
       ],
       "default": "Add a root fence named orchestrator-repo-and-settings: orchestrator-repo's own patterns plus the literal path orchestration/orchestrator.json, keeping the exclusions of docs/plan.md, docs/plan-register.md and docs/backlog.md, and excluding orchestration/state.json and orchestration/journal/ too",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1105 at close.",
+      "chosen": "Add a root fence named orchestrator-repo-and-settings: orchestrator-repo's own patterns plus the literal path orchestration/orchestrator.json, keeping the exclusions of docs/plan.md, docs/plan-register.md and docs/backlog.md, and excluding orchestration/state.json and orchestration/journal/ too",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. The attached assistant added the root fence orchestrator-repo-and-settings.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-5 agreed as recommended, 6 ratified, 7 merged.",
       "standing": false,
       "source": null,
       "parked": true
