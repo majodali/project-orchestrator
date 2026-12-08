@@ -5113,7 +5113,7 @@
       "kind": "work",
       "title": "Lead time by complexity level and by value level",
       "outcome": "`measures_read` answers lead time by complexity level and by value level, each cell with its count and a thin cell null with its reason, and the measures page shows both tables with their coverage.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N121",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -40419,6 +40419,27 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P2-N270, Settings for the task deadline and the quiet-task signal, against its criteria and outcome: the taskLiveness settings section, its numbers from D652, and the quiet-task signal.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1121",
+      "node": "P5-N142",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtJZrRxnUGk3atxfh5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T04:23:35Z",
+      "closed": null,
+      "base": "83dcd704047663b041caf77fc0d6b24f988c7f18",
+      "ref": null,
+      "pr": null,
+      "summary": "Add byComplexity/byValue cells, coverage counts and minimumPerCell to measures_read's leadTime detail, and show both tables on the measures page.",
       "notes": null,
       "taken": "service"
     }
