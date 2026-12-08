@@ -5344,3 +5344,4 @@
 {"ts":"2026-12-08T15:51:40Z","event":"step-offered","node":"P2-N281","step":"execute"}
 {"ts":"2026-12-08T15:51:47Z","event":"service-error","requestId":"7c4d1448-46ad-5f4c-8afb-77da6f09b8c1","project":"majodali/project-orchestrator","place":"checks-run","step":"fire-check","class":"Dg","message":"main moved from b9f6395751e2cf0e26377711dfb2ed7aae589bc7 since it was read; 1 attempts over 5188ms, the branch kept moving. Nothing was committed; try again.","ms":0}
 {"ts":"2026-12-08T15:51:52Z","event":"fired","node":"P6-N073","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2Mu7D29djZ6ZhkV2hX8"}
+{"ts":"2026-12-08T15:51:52Z","event":"fired-session","node":"P6-N073","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","sessionId":"cse_015Vm2MqQHZNeHqTu53DBhWV","sessionUrl":"https://claude.ai/code/cse_015Vm2MqQHZNeHqTu53DBhWV"}
