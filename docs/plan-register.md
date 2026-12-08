@@ -129,7 +129,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N114 [done] The project's measures and their trend in the UI — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N115 [done] Entries grouped by cause and the node a repeat gets — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N116 [executing] Ideal flow defined for a process, with departures measured — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
-    - P5-N117 [executing] The weekly improvement review — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
+    - P5-N117 [verifying] The weekly improvement review — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N118 [specified] Each improvement confirmed against its figure — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N119 [specified] The improvement loop in the process pages — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N120 [done] Improvement entries routed between projects — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md

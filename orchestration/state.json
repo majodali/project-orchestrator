@@ -4698,7 +4698,7 @@
       "kind": "work",
       "title": "The weekly improvement review",
       "outcome": "A review runs at least weekly, reads the list, the measures and the whole tree, and puts at most five proposals to the owner.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -4714,6 +4714,25 @@
       },
       "done": null,
       "note": "Slot 6 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criteria are plan criteria 12 and 13 and the part of 7 that closes an entry: a review is due 7 days after the last one closed, or at once on a cause that stopped a task; when due the service adds one review node under improve.reviewParent, specified with nextStep: execute, and absent that setting adds none and the check warns, naming the project; the review reads the open entries, the measures and the whole tree and proposes at most five improvements, each with its evidence and the figure it should move with that figure's value then; the proposals are the asks of its first close and the accepted ones are added as nodes under a second task on the same node, the two-task shape P5-N093 uses; and a closed entry is dropped from the state file in the commit that closes it, its record standing in the journal.\n\nWhat the specification adds for child 6: improve.reviewParent and the seven-day interval are a settings section of orchestration/orchestrator.json, read the way src/measure/settings.ts reads its own, where absent, malformed and wrongly typed all parse to the defaults, the interval defaulting to 7 days and reviewParent having no default (refinement 6); no new scheduled task is added, the implementer's existing one taking the review like any other offered step (P2-N046); and the review writes docs/reviews/<date>-improvement-review.md. This node's own work is in the service — the due date, the review node and the settings; that document is written later, by the review task, in the reviewed project's own repository.\n\nEnters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence)."
+    },
+    {
+      "id": "P5-N139",
+      "kind": "check",
+      "title": "Verification of The weekly improvement review",
+      "outcome": "P5-N117 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N117",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n101-continual-improvement.md",
+        "spec": "docs/specs/p5-n101-continual-improvement.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N118",
@@ -38332,7 +38351,7 @@
       "id": "T1079",
       "node": "P5-N117",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mu7wAWw5QGdJheVRxF",
@@ -38341,11 +38360,11 @@
         "out": null
       },
       "opened": "2026-12-08T02:15:01Z",
-      "closed": null,
+      "closed": "2026-12-08T02:33:35Z",
       "base": "48e8ef492850e78645ccb0fbd07fb573befcf464",
-      "ref": null,
-      "pr": null,
-      "summary": "Add the weekly improvement review: a due date in orchestrator.json settings, a review node added under improve.reviewParent when due, and the review's criteria for reading entries, measures and the tree and proposing at most five improvements.",
+      "ref": "2d7bcc4da0a2371768e48752161384a45fbfaedd",
+      "pr": "majodali/project-orchestrator-service#215",
+      "summary": "improve.reviewParent/reviewIntervalDays settings; review_due_check adds the weekly review node under reviewParent when due (7-day interval or a task-stopping entry), warning when reviewParent is unset; improvement_close drops a closed entry, record kept in the journal, id retired.",
       "notes": null,
       "taken": "service"
     },
@@ -49047,6 +49066,18 @@
       "rationale": "Asked by T1080 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D666",
+      "node": "P5-N117",
+      "question": "D609 (root fence over majodali/project-orchestrator-service) is answered but no node_update has set it on any service-side child yet, including P5-N116 and this node. Should a task now apply the root fence (and each pending child's own fence+acceptance check) before more service-side execute tasks open unfenced?",
+      "options": [],
+      "default": "Yes: add a node (or task) to apply D609's root fence and the per-child node_update calls it still owes, soon, so later service-side children are not also entered unfenced.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1079 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -49953,6 +49984,26 @@
         "tool": "measures_read"
       },
       "text": "measures_read's answer runs past 60,000 characters: costPerNodeDone lists every node and every no-cost task in all five windows. Reading one measure costs a session a large part of its context, so sessions will avoid the measures."
+    },
+    {
+      "id": "IE-79",
+      "at": "2026-12-08T02:33:35Z",
+      "source": "session",
+      "by": "session_015Vm2Mu7wAWw5QGdJheVRxF",
+      "place": {
+        "node": "P5-N117"
+      },
+      "text": "npm run check is not a defined script in package.json here; ran build+lint+format+vitest instead, and the equivalent checkState() validity check via tests."
+    },
+    {
+      "id": "IE-80",
+      "at": "2026-12-08T02:33:35Z",
+      "source": "session",
+      "by": "session_015Vm2Mu7wAWw5QGdJheVRxF",
+      "place": {
+        "node": "P5-N117"
+      },
+      "text": "D609's root fence over this service repo is answered but not yet applied: P5-N116 and P5-N117 both entered execute with no fence although their own note said one should land first."
     }
   ]
 }
