@@ -135,7 +135,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N120 [done] Improvement entries routed between projects — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N121 [broken-down] Lead time read against a node's complexity and the value it delivered — plan: plans/p5-n121-lead-time-correlation.md · spec: specs/p5-n121-lead-time-correlation.md
       - P5-N141 [done] Complexity and delivered value recorded on a node — plan: plans/p5-n121-lead-time-correlation.md · spec: specs/p5-n121-lead-time-correlation.md
-      - P5-N142 [executing] Lead time by complexity level and by value level — plan: plans/p5-n121-lead-time-correlation.md · spec: specs/p5-n121-lead-time-correlation.md
+      - P5-N142 [verifying] Lead time by complexity level and by value level — plan: plans/p5-n121-lead-time-correlation.md · spec: specs/p5-n121-lead-time-correlation.md
       - P5-N143 [verifying] Field rules for every field the node record carries — plan: plans/p5-n121-lead-time-correlation.md · spec: specs/p5-n121-lead-time-correlation.md
   - P5-N135 [identified] Title round due
 - P3-N001 [broken-down] Improved project model: outcomes, evidence and dependencies — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
