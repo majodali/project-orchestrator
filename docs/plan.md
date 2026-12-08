@@ -45,7 +45,6 @@ Gated nodes:
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [verifying] — T1091
-- Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service] [broken-down] — T1090
 - Complexity and delivered value recorded on a node (P5-N141) [majodali/project-orchestrator-service] [executing] — T1092
 
 ## In progress, children carry the work
@@ -62,6 +61,7 @@ Gated nodes:
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
 - Ideal flow defined for a process, with departures measured (P5-N116) [majodali/project-orchestrator-service] [verifying]
 - The weekly improvement review (P5-N117) [majodali/project-orchestrator-service] [verifying]
+- Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service] [broken-down]
 - Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]

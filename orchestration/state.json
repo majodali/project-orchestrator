@@ -38896,7 +38896,7 @@
       "id": "T1090",
       "node": "P5-N121",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtNFcD1ZBZyW6ABgs6",
@@ -38905,13 +38905,19 @@
         "out": null
       },
       "opened": "2026-12-08T03:00:19Z",
-      "closed": null,
+      "closed": "2026-12-08T03:11:25Z",
       "base": "03797b21d56fb72e560db5e0a7fc6f0d63658fb6",
-      "ref": null,
-      "pr": null,
-      "summary": "Break down P5-N121 into the three children its specification cuts: complexity and delivered value recorded on a node (service), lead time by complexity and value level (service), and the node record's field rules in this repository's process pages.",
+      "ref": "13555e6",
+      "pr": "majodali/project-orchestrator#271",
+      "summary": "Three children entered specified, each offering execute, with the specification's criteria split at the parent's numbering: P5-N141 the two fields and the owner's control, P5-N142 the measure's two tables, P5-N143 the field rules in this repository, fenced by p5-n101-pages. The plan document records them; D660 to D664 are answered, D670 stands.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Plan of P5-N121, revised by the break down",
+          "path": "docs/plans/p5-n121-lead-time-correlation.md"
+        }
+      ]
     },
     {
       "id": "T1091",
@@ -50642,6 +50648,16 @@
         "node": "P5-N136"
       },
       "text": "task_open and task_close answered Internal Server Error on P5-N136's verify tasks (T1036, T1087). Each session had to read the plan to learn whether its write had landed."
+    },
+    {
+      "id": "IE-83",
+      "at": "2026-12-08T03:11:25Z",
+      "source": "session",
+      "by": "session_015Vm2MtNFcD1ZBZyW6ABgs6",
+      "place": {
+        "node": "P5-N121"
+      },
+      "text": "task_open and all three node_add calls answered Internal Server Error after committing; plan_read showed each had landed (R23, D619)."
     }
   ]
 }
