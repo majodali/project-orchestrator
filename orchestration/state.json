@@ -11525,6 +11525,205 @@
       "note": null
     },
     {
+      "id": "P2-N252",
+      "kind": "work",
+      "title": "Fires that start no session: cause fixed and shown in the UI",
+      "outcome": "When the service fires a scheduled task and no session takes the step, the cause is known, task_open never answers Internal Server Error for it, and the step is fired again without the owner.",
+      "stage": "done",
+      "parent": "P2-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": "2026-12-08",
+      "note": "Added at the owner's instruction, 2026-12-06 (D581, answered B; D529: the fault has stopped tasks). The evidence: the journal's fired lines with no fired-session line after them, P2-N247 verify at 2026-12-06T00:45Z and 01:57Z (D577, unverified for 20 hours), P2-N250 verify at 06:10Z and 20:41Z, P2-N233 execute at 20:42Z, P2-N231 at 04:08Z and P5-N087 at 20:38Z (these two did open tasks). In T923 task_open answered HTTP 500 twice when taken was omitted and no fired-session line existed, and committed when taken was named. Several of these fires went to one scheduled task within the same minute as another.\n\nCriteria:\n1. The cause of a fired line with no fired-session line is found and named in the pull request, with the scheduled-task service's own answer to such a fire quoted.\n2. task_open with taken omitted and no fired-session line answers a committed claim or a refusal in words, never HTTP 500; a test covers it.\n3. A fire that started no session is not counted as an attempt a session wasted: the step is fired again after a bounded wait, and the journal says so.\n4. Fires to one scheduled task are spaced or queued if criterion 1 shows closeness in time is the cause.\n5. A recorded run on the live project shows a step that met the fault being taken without the owner (RU-019).\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137)."
+    },
+    {
+      "id": "P2-N264",
+      "kind": "check",
+      "title": "Verification of Fires that start no session: cause fixed and shown in the UI",
+      "outcome": "P2-N252 is verified against its outcome.",
+      "stage": "done",
+      "parent": "P2-N252",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": "2026-12-08",
+      "note": null
+    },
+    {
+      "id": "P2-N254",
+      "kind": "work",
+      "title": "A rework in its own pull request",
+      "outcome": "A fired session's rework opens a pull request of its own, branched from the pull request under review and carrying its commits, and the service closes the superseded one and merges only the newest.",
+      "stage": "broken-down",
+      "parent": "P2-N001",
+      "repository": "majodali/project-orchestrator",
+      "fence": "p2-n254-pages",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "break down",
+      "docs": {
+        "plan": "docs/plans/p2-n254-rework-pull-request.md",
+        "spec": "docs/specs/p2-n254-rework-pull-request.md"
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-07 (D589; D529, the fault stopped a task). In T933 a fired implementer's push to t899-p2-n195-held-state-on, the branch of majodali/project-orchestrator-service#171, was refused twice by the session's permission check (\"Destructive or Unwanted Actions\", then \"Undermining Oversight\"): the session may push only to branches it made. .claude/agents/implementer.md says a rework stays on its pull request. P6-N008's reworks each opened a new pull request (#219, #223, #226) for the same reason, leaving earlier ones open.\n\nThe plan step settles which way it goes: a way for the fired session to push to the task's branch (the scheduled task's settings are the owner's), or a rule that a rework opens a new pull request carrying the old one's commits, with the service closing the superseded one and the merge and the checks following the new one. It changes the implementer's and reviewer's pages either way."
+    },
+    {
+      "id": "P2-N255",
+      "kind": "work",
+      "title": "The superseded pull request in the service",
+      "outcome": "The service records a replaced pull request on its task as superseded, closes it on GitHub, keeps it out of the node's merge set and out of merge_rule_check, and the rework answer carries the head to branch from.",
+      "stage": "done",
+      "parent": "P2-N254",
+      "repository": "majodali/project-orchestrator-service",
+      "fence": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n254-rework-pull-request.md",
+        "spec": "docs/specs/p2-n254-rework-pull-request.md"
+      },
+      "done": "2026-12-07",
+      "note": "Child 1 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the nine items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 5, 6, 7, 8, 9, 10 (the behaviour), 11, 12 and 16. No fence: this project's registry holds no root fence for the service repository, and a root fence is the owner's. No acceptance check: the behaviour is a sequence of service writes and GitHub calls that no command run from a checkout can exercise, and the evidence is child 2's recorded round."
+    },
+    {
+      "id": "P2-N257",
+      "kind": "check",
+      "title": "Verification of The superseded pull request in the service",
+      "outcome": "P2-N255 is verified against its outcome.",
+      "stage": "done",
+      "parent": "P2-N255",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n254-rework-pull-request.md",
+        "spec": "docs/specs/p2-n254-rework-pull-request.md"
+      },
+      "done": "2026-12-07",
+      "note": null
+    },
+    {
+      "id": "P2-N256",
+      "kind": "work",
+      "title": "The rework rule on the pages",
+      "outcome": "The task loop, the merging page and the implementer's and reviewer's pages state the rework rule and the superseded pull request, and a recorded round shows one rework taken end to end with no permission refusal.",
+      "stage": "executing",
+      "parent": "P2-N254",
+      "repository": "majodali/project-orchestrator",
+      "fence": "p2-n254-pages",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "docs/process/task-loop.md states the rework rule: a rework opens a pull request of its own, branched from the head commit the rework answer names, on a branch named for the rework's own task, its base still the default branch; and it says the superseded pull request is closed by the service and left out of the node's merge set, correcting \"with every other unmerged pull request of the node's closed tasks\" (Pull requests and done)."
+        },
+        {
+          "id": "2",
+          "text": ".claude/agents/implementer.md no longer says a rework stays on its pull request. It says a rework branches from the named head onto a branch named for its own task, carries the superseded pull request's commits, and names that pull request and what failed in its description; the sentence \"only a rework, or a step offered again, stays on its pull request\" keeps the re-offered step and drops the rework."
+        },
+        {
+          "id": "3",
+          "text": ".claude/agents/reviewer.md says a verified node may carry superseded pull requests, that only the newest per repository is verified and merged, and keeps the rule that a branch another pull request used fails verification, saying a rework's own new branch does not trip it."
+        },
+        {
+          "id": "4",
+          "text": "node plugin/scripts/sync_agents.ts --check exits zero, so the plugin's copies of both pages match (D580)."
+        },
+        {
+          "id": "5",
+          "text": "docs/process/merging.md says a superseded pull request closed unmerged does not hold the node, beside the sentence that holds one today (line 64)."
+        },
+        {
+          "id": "6",
+          "text": "One rework round is recorded end to end in docs/plans/p2-n254-rework-record.md: the node, the failed verification, the rework task, its branch, its pull request, the head it branched from, the superseded pull request and its close, and the merge. The record says whether the round was a live one that arose in this node's work or one staged on a throwaway node, and names which. Either meets this criterion."
+        },
+        {
+          "id": "7",
+          "text": "That record names the fired session's identifier and shows its push and its pull request taken with no permission refusal in its transcript."
+        },
+        {
+          "id": "8",
+          "text": "The record names one file that round one changed and shows that content present at the merge commit."
+        },
+        {
+          "id": "9",
+          "text": "docs/open-risks.md records the fault this node closes — the two T933 refusals — with its status (D529)."
+        },
+        {
+          "id": "10",
+          "text": "npm run check, npm test, npm run lint and npm run format pass on this child's pull request, in majodali/project-orchestrator."
+        }
+      ],
+      "after": [
+        "P2-N255"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n254-rework-pull-request.md",
+        "spec": "docs/specs/p2-n254-rework-pull-request.md"
+      },
+      "done": null,
+      "note": "Child 2 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the ten items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 1, 2, 3, 4, 10 (the sentence), 13, 14, 15, 16 and 17. After P2-N255, so this repository never documents behaviour that is not deployed, and so the recorded round exercises the deployed behaviour. No acceptance check: the evidence is the recorded round, not a command. D617 is parked and open on whether the re-offered execute step takes the same rule; if it is answered \"the same rule, under this node\" before this child's execute step, that sentence belongs on these same pages in the same pull request, and the criteria below do not presuppose it."
+    },
+    {
+      "id": "P2-N258",
+      "kind": "work",
+      "title": "A write that answers an error only when nothing was committed",
+      "outcome": "A write tool answers Internal Server Error only when nothing was committed; a write that committed answers its commit, whatever fails after it.",
+      "stage": "done",
+      "parent": "P2-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": "2026-12-08",
+      "note": "Added at the owner's instruction, 2026-12-07 (D619, answered with a node; D529, two faults sharing a cause). The risk is R23 in docs/open-risks.md once D620's renumbering lands (the write-that-errors entry, R21 before it). Recorded occurrences: T856, T974, and the attached assistant's session, where on 2026-12-06 and 2026-12-07 most calls to decision_close, node_add, node_update and highlights_set answered {\"message\":\"Internal Server Error\"} and were found committed on the next read. P2-N206 and P2-N252 each fixed one path and the fault remains. The answer has the shape of the HTTP API's own error, not the service's, which suggests the function ran past the API's time limit after committing.\n\nCriteria:\n1. The cause is found and named in the pull request, with the live function's own log lines for at least three such calls quoted: what ran after the commit, and how long it took.\n2. A write that committed answers committed true with its sha. Work that follows the commit and may fail or run long (the fire check, the watch check, the triager check, the marker, the held state) cannot turn that answer into an error; a failure there is reported in the answer or the journal.\n3. A test covers a write whose after-commit work throws, and one whose after-commit work exceeds the time limit.\n4. A recorded run on the live project: twenty consecutive writes by one session, none answering an error after committing (RU-019).\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137).\n\nEvidence from the live function's log, read by the owner on 2026-12-07 (D648) in log group /aws/lambda/project-orchestrator-service-McpFunction-okheZMAUDwTH. The function writes no log line of its own: only START, END and REPORT. A Logs Insights query for \"Task timed out\" or \"Status: timeout\" over one hour returned six REPORT lines, each Duration 29000.00 ms, Status: timeout, Memory Size 256 MB, Max Memory Used 255 MB (five), 254 MB and 233 MB:\n- 22:26:52.364 RequestId 778ab4a0-bff6-4766-8f44-4545ac01f6fd; the journal's state-written at 22:26:37 (T1050, P5-N126)\n- 22:29:37.660 RequestId 6a256b5b-e9cd-4454-861f-ae1a80dbc394; state-written at 22:29:20 (T1049, P2-N258)\n- 22:30:42.663 RequestId 5f7b212c-497f-4a1d-88d6-e266f9ebd4a4; state-written at 22:30:23 (T1046, P6-N057)\n- 22:33:20.406 RequestId 9649b605-7670-4387-b561-3e9756bd970a; state-written at 22:33:02 (T1051, P6-N062)\n- 22:34:32.357 RequestId c1571d59-4e89-4664-9770-4b816073940c; state-written at 22:34:13 (T1052, P5-N130)\n- 22:43:02.887 RequestId f5930a6a-096e-405a-bfc6-5278ac7e4710; state-written at 22:42:47 (T1051, P6-N062)\nEach killed request began 29 seconds before its REPORT, committed 10 to 14 seconds in, and was killed 15 to 19 seconds after its commit. Requests that end normally report 176 to 179 MB. The attached assistant's reading, not yet confirmed: the function is at its memory ceiling in these requests (the state file is 2.8 MB and the month's journal 4.0 MB), and what runs after the commit stalls there until the limit. Criterion 1 as written cannot be met from the log, because the function logs nothing after a commit; these REPORT lines and the journal times are the record available.\n\nChanged at the owner's instruction, 2026-12-08 (\"1 & 2 agreed as recommended\"), on the log evidence above.\nCriterion 1 now reads: the cause is named in the pull request with the REPORT lines of at least three such calls and the journal times they match. The six recorded above serve.\nCriterion 6, new: MemorySize in template.yaml is 1024, up from 256, and the pull request says so.\nCriterion 7, new: the service logs one line for each step of a write (the read, the commit, and each step after the commit, with the milliseconds each took), holding no secret and no file content, so the next such fault can be read from the function's own log.\n\nD668, answered by the owner 2026-12-08: criterion 4 is waived for the verification, so a verify close can merge the fix. After the fix is deployed the attached assistant makes the twenty consecutive live writes and records the result here; no node is added for it."
+    },
+    {
+      "id": "P2-N263",
+      "kind": "check",
+      "title": "Verification of A write that answers an error only when nothing was committed",
+      "outcome": "P2-N258 is verified against its outcome.",
+      "stage": "done",
+      "parent": "P2-N258",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": "2026-12-08",
+      "note": null
+    },
+    {
       "id": "P2-N223",
       "kind": "work",
       "title": "Operations on AWS from source control, with guardrails",
@@ -11779,7 +11978,7 @@
       "kind": "work",
       "title": "Diagnosis of a service error from its own log",
       "outcome": "Every error the service catches or is killed by is in its own log, on an errors page in the UI, and diagnosable by a devops agent through one read-only service tool, with no AWS credential in any session.",
-      "stage": "specified",
+      "stage": "broken-down",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -11867,6 +12066,51 @@
       "note": "Added at the owner's instruction, 2026-12-08 (improvement entry IE-69). The owner's words: \"How do we log and diagnose service errors? At the moment they are effectively ignored. At a minimum we should be logging every error, and listing them in the UI. A better solution is to have a devops agent that can query cloudwatch logs and have broad read-only access to the AWS account in order to triage and diagnose errors, track issues and implement or recommend changes to the stack to address them - including to improve observability.\"\n\nWhat prompted it: the cause of the writes that answer an error after committing (P2-N258) was found only when the owner read CloudWatch by hand; the function logs nothing of its own, and six requests in one hour were killed at 29 seconds with memory full.\n\nTwo steps, both agreed by the owner. Step one: every error is logged and the UI lists them. A killed request cannot log itself, so the service reads its own CloudWatch log group for timeouts; that needs one read permission on its role, a change to ops/iam applied through the ops workflow the owner approves (P2-N223). Step two: the devops agent, working through the service: a read-only tool that queries CloudWatch and stack state under the service's own role, used by the operations role, so no session holds AWS credentials (D148). Access wider than the service's own logs and stack is a grant and stays the owner's decision (D204); the plan step names exactly what is read. P2-N258's criterion 7 adds the per-step write log this node builds on.\n\nNo secret and no file content is ever logged or shown. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request.\n\nTwo further criteria, from D669 (answered by the owner 2026-12-08; the gaps P2-N258's verification found, kept here and not on a new node): (a) a marker or held-state step that throws after a commit is reported in the write's answer or the journal, not only printed; (b) appendJournalLine logs its read and commit steps and resetState its read step, as the state-write path does."
     },
     {
+      "id": "P2-N266",
+      "kind": "work",
+      "title": "Every error the service catches, on an errors page in the UI",
+      "outcome": "Every failure the service catches writes one error line in its own log and one service-error journal line, with no state write, and the UI lists them newest first on an errors page behind the view cookie.",
+      "stage": "specified",
+      "parent": "P2-N262",
+      "repository": "majodali/project-orchestrator-service",
+      "fence": "service-repo",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "Every `catch` in a production path that today swallows a failure or writes free text to the console writes one error line instead — the 42 `console.error` calls the specification's §12 counts at the service's `bcd2f27` among them; the pull request lists each call site changed and each one left, with why."
+        },
+        {
+          "id": "2",
+          "text": "An error line is one JSON object carrying exactly the specification's §2 keys — the request identifier, the project, the place, the step, the class, the message, the milliseconds, and the optional sha, node and task — written by the same module P2-N258's write-step line uses, so one query selects both; a test asserts the shape and that every other key is dropped. The request scope of the specification's §3 is what supplies the identifier and the project."
+        },
+        {
+          "id": "3",
+          "text": "Each service error appends one `service-error` journal line through `appendJournalLine` — the time, the project, the tool or route, the node or task where known, the class, a bounded message, the request identifier — and writes `orchestration/state.json` not at all. A test covers one whose append fails: the caller's answer is unchanged, the failure logged. On the unhandled-error path (`recordUnhandledError`) the log line and journal line are written before the improvement entry, whose own failure changes neither the caller's answer nor the record; P5-N113's entry itself is unchanged."
+        },
+        {
+          "id": "4",
+          "text": "`GET /view/<owner>/<repo>/errors` lists those lines newest first, each with its time, its place as a link where one exists, its class, its message and its request identifier, behind the view cookie and refused without it; the landing page carries the count of the last 24 hours, linking to it. An unreadable journal leaves the page rendering and saying so."
+        },
+        {
+          "id": "5",
+          "text": "No assertion in an existing test is removed or weakened; an expectation this behaviour forces may be updated, each named in the pull request. The service's own checks pass: build, tests, typecheck, lint, format, `sam validate --lint` and the route check. The pull request changes no file the orchestration service writes (`orchestration/`, `docs/plan.md`, `docs/plan-register.md`, `docs/backlog.md`), and no file outside the `service-repo` fence — no `ops/` document and no `.github/` workflow."
+        }
+      ],
+      "after": [
+        "P2-N258"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n262-service-errors.md",
+        "spec": "docs/specs/p2-n262-service-errors.md"
+      },
+      "added": "2026-12-08T03:46:43Z",
+      "done": null,
+      "note": "The first of P2-N262's four children (the plan's §1, the specification's §2 to §5): the thin slice that runs end to end with no AWS permission at all — an error happens, a line is in the function's log, a line is in the journal, a row is on the errors page. Entered `specified`: its criteria are the parent's 1 to 4, restated here, with the parent's criterion 15 narrowed to this repository's checks.\n\n`after` names P2-N258, done 2026-12-08, whose criterion 7 wrote `src/model/writeLog.ts`: this child extends that one module with the request identifier, the project and the place rather than writing a second (the specification's §12, second finding), so one query selects both events."
+    },
+    {
       "id": "P2-N251",
       "kind": "work",
       "title": "Preview stacks made on demand, one for each verification",
@@ -11886,205 +12130,6 @@
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"We should consider having preview stacks spun up on demand, including allowing multiple simultaneously. I would have been concerned about spin up time, but if a reservation takes 30m or so, then there's really no question. Preview stacks should be deleted once the preview is done. Preview reservations look like an unnecessary bottleneck.\" The 30 minutes was the assistant's estimate for one hand-made record, not a reservation's length; the owner confirmed the node after that correction.\n\nIt replaces the preview reservation (P2-N121). What its plan step must settle, from docs/plans/p2-n121-preview-reservation.md, Option C: the fixture, since every preview writes to majodali/orchestrator-preview and two at once collide there; the endpoint, since PREVIEW_DEPLOYS names one fixed endpoint and the service holds no AWS credential to read a stack's outputs (D544); the preview deploy role, scoped to one stack name and with no right to delete, which P2-N223 now changes by a pull request the owner approves; names against IAM's 64-character limit; a sweep for stacks a failed run leaves behind; and the measured time to make a new stack. It waits for P2-N233, the first apply of the roles from source control."
-    },
-    {
-      "id": "P2-N252",
-      "kind": "work",
-      "title": "Fires that start no session: cause fixed and shown in the UI",
-      "outcome": "When the service fires a scheduled task and no session takes the step, the cause is known, task_open never answers Internal Server Error for it, and the step is fired again without the owner.",
-      "stage": "done",
-      "parent": "P2-N001",
-      "repository": "majodali/project-orchestrator-service",
-      "after": [],
-      "hold": null,
-      "start": "auto",
-      "nextStep": "execute",
-      "docs": {
-        "plan": null,
-        "spec": null
-      },
-      "done": "2026-12-08",
-      "note": "Added at the owner's instruction, 2026-12-06 (D581, answered B; D529: the fault has stopped tasks). The evidence: the journal's fired lines with no fired-session line after them, P2-N247 verify at 2026-12-06T00:45Z and 01:57Z (D577, unverified for 20 hours), P2-N250 verify at 06:10Z and 20:41Z, P2-N233 execute at 20:42Z, P2-N231 at 04:08Z and P5-N087 at 20:38Z (these two did open tasks). In T923 task_open answered HTTP 500 twice when taken was omitted and no fired-session line existed, and committed when taken was named. Several of these fires went to one scheduled task within the same minute as another.\n\nCriteria:\n1. The cause of a fired line with no fired-session line is found and named in the pull request, with the scheduled-task service's own answer to such a fire quoted.\n2. task_open with taken omitted and no fired-session line answers a committed claim or a refusal in words, never HTTP 500; a test covers it.\n3. A fire that started no session is not counted as an attempt a session wasted: the step is fired again after a bounded wait, and the journal says so.\n4. Fires to one scheduled task are spaced or queued if criterion 1 shows closeness in time is the cause.\n5. A recorded run on the live project shows a step that met the fault being taken without the owner (RU-019).\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137)."
-    },
-    {
-      "id": "P2-N264",
-      "kind": "check",
-      "title": "Verification of Fires that start no session: cause fixed and shown in the UI",
-      "outcome": "P2-N252 is verified against its outcome.",
-      "stage": "done",
-      "parent": "P2-N252",
-      "repository": "majodali/project-orchestrator-service",
-      "after": [],
-      "hold": null,
-      "start": "auto",
-      "nextStep": "execute",
-      "docs": {
-        "plan": null,
-        "spec": null
-      },
-      "done": "2026-12-08",
-      "note": null
-    },
-    {
-      "id": "P2-N254",
-      "kind": "work",
-      "title": "A rework in its own pull request",
-      "outcome": "A fired session's rework opens a pull request of its own, branched from the pull request under review and carrying its commits, and the service closes the superseded one and merges only the newest.",
-      "stage": "broken-down",
-      "parent": "P2-N001",
-      "repository": "majodali/project-orchestrator",
-      "fence": "p2-n254-pages",
-      "after": [],
-      "hold": null,
-      "start": "auto",
-      "nextStep": "break down",
-      "docs": {
-        "plan": "docs/plans/p2-n254-rework-pull-request.md",
-        "spec": "docs/specs/p2-n254-rework-pull-request.md"
-      },
-      "done": null,
-      "note": "Added at the owner's instruction, 2026-12-07 (D589; D529, the fault stopped a task). In T933 a fired implementer's push to t899-p2-n195-held-state-on, the branch of majodali/project-orchestrator-service#171, was refused twice by the session's permission check (\"Destructive or Unwanted Actions\", then \"Undermining Oversight\"): the session may push only to branches it made. .claude/agents/implementer.md says a rework stays on its pull request. P6-N008's reworks each opened a new pull request (#219, #223, #226) for the same reason, leaving earlier ones open.\n\nThe plan step settles which way it goes: a way for the fired session to push to the task's branch (the scheduled task's settings are the owner's), or a rule that a rework opens a new pull request carrying the old one's commits, with the service closing the superseded one and the merge and the checks following the new one. It changes the implementer's and reviewer's pages either way."
-    },
-    {
-      "id": "P2-N255",
-      "kind": "work",
-      "title": "The superseded pull request in the service",
-      "outcome": "The service records a replaced pull request on its task as superseded, closes it on GitHub, keeps it out of the node's merge set and out of merge_rule_check, and the rework answer carries the head to branch from.",
-      "stage": "done",
-      "parent": "P2-N254",
-      "repository": "majodali/project-orchestrator-service",
-      "fence": null,
-      "after": [],
-      "hold": null,
-      "start": "auto",
-      "nextStep": "execute",
-      "docs": {
-        "plan": "docs/plans/p2-n254-rework-pull-request.md",
-        "spec": "docs/specs/p2-n254-rework-pull-request.md"
-      },
-      "done": "2026-12-07",
-      "note": "Child 1 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the nine items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 5, 6, 7, 8, 9, 10 (the behaviour), 11, 12 and 16. No fence: this project's registry holds no root fence for the service repository, and a root fence is the owner's. No acceptance check: the behaviour is a sequence of service writes and GitHub calls that no command run from a checkout can exercise, and the evidence is child 2's recorded round."
-    },
-    {
-      "id": "P2-N257",
-      "kind": "check",
-      "title": "Verification of The superseded pull request in the service",
-      "outcome": "P2-N255 is verified against its outcome.",
-      "stage": "done",
-      "parent": "P2-N255",
-      "repository": "majodali/project-orchestrator-service",
-      "after": [],
-      "hold": null,
-      "start": "auto",
-      "nextStep": "execute",
-      "docs": {
-        "plan": "docs/plans/p2-n254-rework-pull-request.md",
-        "spec": "docs/specs/p2-n254-rework-pull-request.md"
-      },
-      "done": "2026-12-07",
-      "note": null
-    },
-    {
-      "id": "P2-N256",
-      "kind": "work",
-      "title": "The rework rule on the pages",
-      "outcome": "The task loop, the merging page and the implementer's and reviewer's pages state the rework rule and the superseded pull request, and a recorded round shows one rework taken end to end with no permission refusal.",
-      "stage": "executing",
-      "parent": "P2-N254",
-      "repository": "majodali/project-orchestrator",
-      "fence": "p2-n254-pages",
-      "criteria": [
-        {
-          "id": "1",
-          "text": "docs/process/task-loop.md states the rework rule: a rework opens a pull request of its own, branched from the head commit the rework answer names, on a branch named for the rework's own task, its base still the default branch; and it says the superseded pull request is closed by the service and left out of the node's merge set, correcting \"with every other unmerged pull request of the node's closed tasks\" (Pull requests and done)."
-        },
-        {
-          "id": "2",
-          "text": ".claude/agents/implementer.md no longer says a rework stays on its pull request. It says a rework branches from the named head onto a branch named for its own task, carries the superseded pull request's commits, and names that pull request and what failed in its description; the sentence \"only a rework, or a step offered again, stays on its pull request\" keeps the re-offered step and drops the rework."
-        },
-        {
-          "id": "3",
-          "text": ".claude/agents/reviewer.md says a verified node may carry superseded pull requests, that only the newest per repository is verified and merged, and keeps the rule that a branch another pull request used fails verification, saying a rework's own new branch does not trip it."
-        },
-        {
-          "id": "4",
-          "text": "node plugin/scripts/sync_agents.ts --check exits zero, so the plugin's copies of both pages match (D580)."
-        },
-        {
-          "id": "5",
-          "text": "docs/process/merging.md says a superseded pull request closed unmerged does not hold the node, beside the sentence that holds one today (line 64)."
-        },
-        {
-          "id": "6",
-          "text": "One rework round is recorded end to end in docs/plans/p2-n254-rework-record.md: the node, the failed verification, the rework task, its branch, its pull request, the head it branched from, the superseded pull request and its close, and the merge. The record says whether the round was a live one that arose in this node's work or one staged on a throwaway node, and names which. Either meets this criterion."
-        },
-        {
-          "id": "7",
-          "text": "That record names the fired session's identifier and shows its push and its pull request taken with no permission refusal in its transcript."
-        },
-        {
-          "id": "8",
-          "text": "The record names one file that round one changed and shows that content present at the merge commit."
-        },
-        {
-          "id": "9",
-          "text": "docs/open-risks.md records the fault this node closes — the two T933 refusals — with its status (D529)."
-        },
-        {
-          "id": "10",
-          "text": "npm run check, npm test, npm run lint and npm run format pass on this child's pull request, in majodali/project-orchestrator."
-        }
-      ],
-      "after": [
-        "P2-N255"
-      ],
-      "hold": null,
-      "start": "auto",
-      "nextStep": "execute",
-      "docs": {
-        "plan": "docs/plans/p2-n254-rework-pull-request.md",
-        "spec": "docs/specs/p2-n254-rework-pull-request.md"
-      },
-      "done": null,
-      "note": "Child 2 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the ten items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 1, 2, 3, 4, 10 (the sentence), 13, 14, 15, 16 and 17. After P2-N255, so this repository never documents behaviour that is not deployed, and so the recorded round exercises the deployed behaviour. No acceptance check: the evidence is the recorded round, not a command. D617 is parked and open on whether the re-offered execute step takes the same rule; if it is answered \"the same rule, under this node\" before this child's execute step, that sentence belongs on these same pages in the same pull request, and the criteria below do not presuppose it."
-    },
-    {
-      "id": "P2-N258",
-      "kind": "work",
-      "title": "A write that answers an error only when nothing was committed",
-      "outcome": "A write tool answers Internal Server Error only when nothing was committed; a write that committed answers its commit, whatever fails after it.",
-      "stage": "done",
-      "parent": "P2-N001",
-      "repository": "majodali/project-orchestrator-service",
-      "after": [],
-      "hold": null,
-      "start": "auto",
-      "nextStep": "execute",
-      "docs": {
-        "plan": null,
-        "spec": null
-      },
-      "done": "2026-12-08",
-      "note": "Added at the owner's instruction, 2026-12-07 (D619, answered with a node; D529, two faults sharing a cause). The risk is R23 in docs/open-risks.md once D620's renumbering lands (the write-that-errors entry, R21 before it). Recorded occurrences: T856, T974, and the attached assistant's session, where on 2026-12-06 and 2026-12-07 most calls to decision_close, node_add, node_update and highlights_set answered {\"message\":\"Internal Server Error\"} and were found committed on the next read. P2-N206 and P2-N252 each fixed one path and the fault remains. The answer has the shape of the HTTP API's own error, not the service's, which suggests the function ran past the API's time limit after committing.\n\nCriteria:\n1. The cause is found and named in the pull request, with the live function's own log lines for at least three such calls quoted: what ran after the commit, and how long it took.\n2. A write that committed answers committed true with its sha. Work that follows the commit and may fail or run long (the fire check, the watch check, the triager check, the marker, the held state) cannot turn that answer into an error; a failure there is reported in the answer or the journal.\n3. A test covers a write whose after-commit work throws, and one whose after-commit work exceeds the time limit.\n4. A recorded run on the live project: twenty consecutive writes by one session, none answering an error after committing (RU-019).\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137).\n\nEvidence from the live function's log, read by the owner on 2026-12-07 (D648) in log group /aws/lambda/project-orchestrator-service-McpFunction-okheZMAUDwTH. The function writes no log line of its own: only START, END and REPORT. A Logs Insights query for \"Task timed out\" or \"Status: timeout\" over one hour returned six REPORT lines, each Duration 29000.00 ms, Status: timeout, Memory Size 256 MB, Max Memory Used 255 MB (five), 254 MB and 233 MB:\n- 22:26:52.364 RequestId 778ab4a0-bff6-4766-8f44-4545ac01f6fd; the journal's state-written at 22:26:37 (T1050, P5-N126)\n- 22:29:37.660 RequestId 6a256b5b-e9cd-4454-861f-ae1a80dbc394; state-written at 22:29:20 (T1049, P2-N258)\n- 22:30:42.663 RequestId 5f7b212c-497f-4a1d-88d6-e266f9ebd4a4; state-written at 22:30:23 (T1046, P6-N057)\n- 22:33:20.406 RequestId 9649b605-7670-4387-b561-3e9756bd970a; state-written at 22:33:02 (T1051, P6-N062)\n- 22:34:32.357 RequestId c1571d59-4e89-4664-9770-4b816073940c; state-written at 22:34:13 (T1052, P5-N130)\n- 22:43:02.887 RequestId f5930a6a-096e-405a-bfc6-5278ac7e4710; state-written at 22:42:47 (T1051, P6-N062)\nEach killed request began 29 seconds before its REPORT, committed 10 to 14 seconds in, and was killed 15 to 19 seconds after its commit. Requests that end normally report 176 to 179 MB. The attached assistant's reading, not yet confirmed: the function is at its memory ceiling in these requests (the state file is 2.8 MB and the month's journal 4.0 MB), and what runs after the commit stalls there until the limit. Criterion 1 as written cannot be met from the log, because the function logs nothing after a commit; these REPORT lines and the journal times are the record available.\n\nChanged at the owner's instruction, 2026-12-08 (\"1 & 2 agreed as recommended\"), on the log evidence above.\nCriterion 1 now reads: the cause is named in the pull request with the REPORT lines of at least three such calls and the journal times they match. The six recorded above serve.\nCriterion 6, new: MemorySize in template.yaml is 1024, up from 256, and the pull request says so.\nCriterion 7, new: the service logs one line for each step of a write (the read, the commit, and each step after the commit, with the milliseconds each took), holding no secret and no file content, so the next such fault can be read from the function's own log.\n\nD668, answered by the owner 2026-12-08: criterion 4 is waived for the verification, so a verify close can merge the fix. After the fix is deployed the attached assistant makes the twenty consecutive live writes and records the result here; no node is added for it."
-    },
-    {
-      "id": "P2-N263",
-      "kind": "check",
-      "title": "Verification of A write that answers an error only when nothing was committed",
-      "outcome": "P2-N258 is verified against its outcome.",
-      "stage": "done",
-      "parent": "P2-N258",
-      "repository": "majodali/project-orchestrator-service",
-      "after": [],
-      "hold": null,
-      "start": "auto",
-      "nextStep": "execute",
-      "docs": {
-        "plan": null,
-        "spec": null
-      },
-      "done": "2026-12-08",
-      "note": null
     },
     {
       "id": "P2-N261",
