@@ -60999,6 +60999,16 @@
         "node": "P6-N075"
       },
       "text": "gh api on majodali/project-orchestrator-service is refused for this session's GitHub scope; the service's tests and pull requests had to be read from an anonymous clone instead."
+    },
+    {
+      "id": "IE-214",
+      "at": "2026-12-08T23:01:21Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P6-N007"
+      },
+      "text": "task_close for T1203 on P6-N007 (execute) refused at 2026-12-08T23:01:21Z: refused: verdicts is only for a verify close, not execute. Nothing was committed."
     }
   ],
   "flows": {
