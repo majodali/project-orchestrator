@@ -43,7 +43,6 @@ Gated nodes:
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing]
-- A write answered as soon as it commits (P2-N276) [majodali/project-orchestrator-service] [executing]
 
 ## In flight
 
@@ -55,6 +54,7 @@ Gated nodes:
 - The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [verifying] — T1157
 - Scheduled task prompts reduced to a few lines (P2-N265) [broken-down] — T1155
 - The stored prompts' rules on the role pages (P2-N281) [executing] — T1158
+- A write answered as soon as it commits (P2-N276) [majodali/project-orchestrator-service] [executing] — T1159
 - Tool list test that names each tool (P2-N280) [majodali/project-orchestrator-service] [executing] — T1156
 
 ## In progress, children carry the work
