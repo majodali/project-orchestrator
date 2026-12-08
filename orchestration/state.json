@@ -47454,7 +47454,7 @@
       "id": "T1209",
       "node": "P2-N292",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqmNaUFjKqqw6ZEdxT",
@@ -47463,13 +47463,107 @@
         "out": null
       },
       "opened": "2026-12-08T23:39:23Z",
-      "closed": null,
+      "closed": "2026-12-08T23:49:08Z",
       "base": "af6cdd3cbc3e74d3f29d1f85778c6027eab0ca7b",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N290 (UI served under the owner's domain) against its criteria and outcome: read the newest pull request per repository at head, check each criterion, the checks, the branch and the service-owned files, and close with the verdict.",
+      "summary": "Verified P2-N290 at majodali/project-orchestrator-service#241 (head bd10866, 7 checks green). Eight criteria met in source: 2, 3, 5, 8, 9, 11, 12, 13. Six (1, 4, 6, 7, 10, 14) need the live domain, which needs the merge the task loop withholds until this closes closed — the owner's call, asked.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criteria 1, 4, 6, 7, 10 and 14 are unmeasurable until the owner's steps 1, 3 and 4 run; the node's own criterion 14 says so. Recorded not-assessed."
+        },
+        {
+          "kind": "process",
+          "text": "D715's default (wait until the domain is live) is unreachable: the domain needs the merge of #241, which the task loop withholds until this verification closes closed."
+        },
+        {
+          "kind": "process",
+          "text": "ops/iam/deploy-role.policy.json and operations-boundary.policy.json carry the literal REPLACE-WITH-THE-OWNERS-HOSTED-ZONE-ID; applied as they stand, both Route 53 statements match no zone (D723)."
+        },
+        {
+          "kind": "documentation",
+          "text": "Specification section 6 cites R20 as a merged pull request rewriting the deploy roles; R20 in docs/open-risks.md is \"A shallow clone answers a wrong merge base\". No entry carries it (D724)."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 3 asks confirmation against sam build's transformed template; the pull request records sam validate --lint. I confirmed the stage id myself with aws-sam-translator 1.118.0."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "not-assessed",
+          "text": "Needs the live domain: the owner's steps 1, 3 and 4 have not run. No request made to production."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "ServiceCertificate: DomainName !Ref DomainName in both places, ValidationMethod DNS, HostedZoneId !Ref HostedZoneId, no SubjectAlternativeNames."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "Four resources with Condition: HasDomain; comment replaced naming P2-N290; DependsOn resolved by my own transform with aws-sam-translator 1.118.0."
+        },
+        {
+          "id": "4",
+          "verdict": "not-assessed",
+          "text": "preview.yml passes neither variable (checked, untouched), but the post-merge preview run's stack resources do not exist yet."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "Both parameters default empty; deploy.sh omits each override on HELD_STATE's pattern; deploy.yml deploy job env from vars.SERVICE_*; grep of src/ names one pre-existing fixture line."
+        },
+        {
+          "id": "6",
+          "verdict": "not-assessed",
+          "text": "DisableExecuteApiEndpoint unset and no .mcp.json, task prompt or webhook touched, but the $ENDPOINT answers with the domain live cannot be taken yet."
+        },
+        {
+          "id": "7",
+          "verdict": "not-assessed",
+          "text": "Cookie has no Domain, guard compares the request's own host, CSP adds only the marker origin, all read in src/; the sign-in and write at the new address cannot be exercised yet."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "Exactly the specification's four statements, conditions and operators; each action cited to the authorization reference; three denials and four COVERED_RESOURCE_TYPES rows present."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "jq -c | wc -c = 7362 of 10,240, recorded and measured again here; the boundary gains the same four byte-identically; runbook O11(h) is the owner's paste step."
+        },
+        {
+          "id": "10",
+          "verdict": "not-assessed",
+          "text": "docs/ops-apply-first-run.md is unchanged: no Ops apply run, plan diff or approval exists for these Sids yet."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "Runbook: removal by clearing both variables with the four deletions named; the console Cancel update step with its reason; \"Which address to use\" names the new address."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "test/deployScriptOwnerDomain.test.ts, in deployScriptHeldState's form; I ran it with the coverage test: 23 tests passed."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "Only additive change to an existing test (17 lines, no deletion); 7 service checks green, state check green on #304 and #306; no pull request touches a service-owned file."
+        },
+        {
+          "id": "14",
+          "verdict": "not-assessed",
+          "text": "The runbook records $0.00/month as an expectation; a month's cost cannot exist before the domain is live."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -59071,6 +59165,22 @@
       "rationale": "Asked by T1206 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D725",
+      "node": "P2-N292",
+      "question": "P2-N290's eight source-measurable criteria are met (T1209); criteria 1, 4, 6, 7, 10 and 14 need the domain live. D715's default — the verify step waits until the domain is live — cannot be reached from where the node stands: the live domain needs your steps 3 and 4, your step 2 is the merge of majodali/project-orchestrator-service#241, and under the task loop that merge happens only when this verification closes `closed`, which those six criteria forbid. Separately, both policy documents still carry the literal REPLACE-WITH-THE-OWNERS-HOSTED-ZONE-ID (D723), so an Ops apply run today would apply Route 53 statements matching no hosted zone. How should this verification end?",
+      "options": [
+        "Substitute the real hosted zone id in ops/iam/deploy-role.policy.json and ops/iam/operations-boundary.policy.json (D723), merge #241 yourself under the owner-approves rule, then do steps 1, 3 and 4; the re-offered verify step measures the six against the live domain",
+        "Take D715's option B: this round's record stands as the verification — eight met, six not assessed — the node passes now, and the six are measured by a follow-up node once the domain is live",
+        "Hold P2-N290 until D713, D714 and D723 are answered, and re-offer verify after your three steps, leaving all six criteria to that round"
+      ],
+      "default": "Substitute the real hosted zone id in both policy documents (D723), merge #241 under the owner-approves rule, then do steps 1, 3 and 4; the re-offered verify step measures the six against the live domain",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1209 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -61442,6 +61552,26 @@
         "node": "P6-N075"
       },
       "text": "The claim named no acceptance check and no atVerify tool, but nothing in the claim says the node's effective atVerify list was empty; the reviewer infers it from the absent toolRuns field."
+    },
+    {
+      "id": "IE-220",
+      "at": "2026-12-08T23:49:08Z",
+      "source": "session",
+      "by": "session_015Vm2MqmNaUFjKqqw6ZEdxT",
+      "place": {
+        "node": "P2-N292"
+      },
+      "text": "No sam CLI in a review session's sandbox: confirming criterion 3's transformed-template claim needed a hand-installed aws-sam-translator 1.118.0."
+    },
+    {
+      "id": "IE-221",
+      "at": "2026-12-08T23:49:08Z",
+      "source": "session",
+      "by": "session_015Vm2MqmNaUFjKqqw6ZEdxT",
+      "place": {
+        "node": "P2-N292"
+      },
+      "text": "Verifying a service-repository node needs add_repo, a clone and npm ci before any criterion can be run; about four minutes of the window."
     }
   ],
   "flows": {
