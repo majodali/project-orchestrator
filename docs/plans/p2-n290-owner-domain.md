@@ -36,8 +36,8 @@ domain (plan decision 9)", a contradiction the execute step corrects.
   `grep -rn "execute-api" src/` answers only `awsSigV4.ts`'s own
   `${service}.${region}.amazonaws.com` construction and the S3 marker's
   bucket host. The production address is written down in three places
-  only: each repository's `.mcp.json`, this repository's `README.md`, and
-  the App's Webhook URL (`docs/runbook.md`, O-N025-3).
+  only: each repository's `.mcp.json`, `README.md`, and the App's Webhook
+  URL (`docs/runbook.md`, O-N025-3).
 - **The view is tied to no host, and its cookie to one.**
   `viewCookieHeader` (`src/view/viewAuth.ts`) sets `HttpOnly; Secure;
   SameSite=Strict; Path=/view` and **no `Domain` attribute**, so the
@@ -174,15 +174,16 @@ were. The runbook gains that step beside O11 and O12.
 
 Each step is the owner's, in this order: (1) paste the new version of
 `ops-project-orchestrator-service-boundary` in the console and make it
-default; (2) merge this node's pull request (`owner-approves`, D509: it
-changes `ops/` and `.github/`) — the deploy it triggers creates nothing
-new, the variables still being unset; (3) run Ops apply, read the plan
-diff naming the two new Sids, and approve the `operations` environment;
+default; (2) merge this node's pull request — the specify step raises its
+merge rule to `owner-approves`, as P2-N232 and P2-N233 carry it, because
+it changes `ops/` and `.github/` (D509), and the deploy the merge triggers
+creates nothing new, the variables still being unset; (3) read the plan
+diff of an Ops apply run and approve its `operations` environment;
 (4) set `SERVICE_DOMAIN_NAME` and `SERVICE_HOSTED_ZONE_ID` and re-run
 Deploy, which requests the certificate, waits for its DNS validation and
-creates the domain, the mapping and the record; (5) sign in once at the new
-address. Steps 1 and 3 no revert undoes; step 4 is undone by clearing the
-variables (§5).
+creates the domain, the mapping and the record; (5) sign in once at the
+new address. Steps 1 and 3 no revert undoes; step 4 is undone by clearing
+the variables (§5).
 
 ### 5. What keeps working, and what moves later
 
@@ -202,9 +203,9 @@ want of a reading, the `route53:ChangeResourceRecordSetsActions` condition
 **Removing the domain again.** Clear both variables and run Deploy:
 CloudFormation deletes the record, the mapping, the domain name and the
 certificate, and the stack returns to the execute-api address alone. If
-the first domain deploy does not finish — its certificate's validation is
-the only step that can wait — clear the variables and run Deploy again
-rather than wait the stack out. The runbook says both.
+the first domain deploy does not finish — its certificate's validation
+being the only step that can wait — clear the variables and run Deploy
+again rather than wait the stack out. The runbook says both.
 
 ### 6. Cost and risk
 
