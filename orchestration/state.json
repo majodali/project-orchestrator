@@ -50826,6 +50826,21 @@
       "rationale": "Asked by T1110 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D685",
+      "node": "P2-N265",
+      "question": "Fire: too many bare attempts: P2-N265 plan has been fired twice since its last close with no task opened by the sessions those fires started.",
+      "options": [
+        "acknowledge",
+        "press P2-N265's Fire again button in the view"
+      ],
+      "default": "acknowledge",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
