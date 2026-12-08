@@ -5164,3 +5164,4 @@
 {"ts":"2026-12-08T08:09:53Z","event":"step-offered","node":"P2-N284","step":"verify"}
 {"event":"checks-resumed","ts":"2026-12-08T08:10:03Z","sha":"bbfc6367adb71b45f00602f26a87b91837cdcf24","parentSha":"f665b025eb9e1eca2a63b2c03c35e8df9eb5d5ed","checks":["triager"]}
 {"ts":"2026-12-08T08:10:09Z","event":"fired","node":"P2-N284","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2Mrd341DX55oJ7AnLWB"}
+{"ts":"2026-12-08T08:11:19Z","event":"state-written","task":"T1163","node":"P2-N284","stage":null,"role":null,"model":null,"session":"session_015Vm2MrKFEe47C7cDdAbDZL","ref":"df6a460f5722d4b4d5d64b04c7d8532be2023093","note":"task_open T1163 on P2-N284, verify: Verify P2-N276 (a write answered as soon as it commits) against its criteria and outcome: read the pull request's diff in a read-only clone, check each criterion, close with the verdict."}
