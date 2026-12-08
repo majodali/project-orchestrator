@@ -284,6 +284,60 @@ is never made for a line that does not exist; and, as every other
 write, without the open task it names, unless it carries
 `ownerInstruction`.
 
+`lineOrder`, an optional top-level array of plan-line identifiers with
+no duplicate, absent until the first write, as `lines` is (P5-N099's
+rework). Every rendering that lists lines — `docs/plan.md`, the view's
+node tree and the view's progress strip — orders through
+`sortLineIds`, which reads only this field, never `state.nodes`; a
+line the order omits sorts after every line it names, ascending among
+the omitted. `line_order_set(order, reason, session, task |
+ownerInstruction, idempotencyKey)` replaces the whole order, one
+commit a call, refused without the open task it names unless it
+carries `ownerInstruction`, as `line_set` is, and refused, naming it,
+when an entry of `order` is not a plan line or repeats one already in
+it.
+
+## Improvements
+
+`improvements`, a top-level array of the state file, beside `nodes`,
+`tasks`, `decisions`, `fences`, `lines` and `highlights` (P5-N101).
+Absent until the first write, as `highlights` and `lines` are: a state
+file without it validates. An entry carries `id` (`IE-<n>`, minted by
+the service), `at`, `source` (`owner`, `session` or `service`), `by`,
+`place` (exactly one of a node, decision, task, view page or tool) and
+`text` (1 to 240 characters), and nothing else.
+
+`improvement_add(place, text, source, session, idempotencyKey)` writes
+one entry and commits, one call one commit, needing **no open task**
+and no `ownerInstruction` — the precedent `highlights_set` set, not
+`line_set`'s: friction is met by a session holding no open task, and
+the write adds and changes no node, task or decision.
+
+`task_close`'s `faults`, at most five entries of a kind and a line of
+up to 200 characters, each becomes an entry with `source: "session"`
+and the task's node as its `place`. This is where a session's fault at
+close is recorded (D607, narrowing D529): a mitigation of a known risk
+is also an improvement entry; an unmitigated open risk is not, and
+stays in [the risk register](../open-risks.md).
+
+The list holds open entries only. An entry is closed when a review has
+read it and either a node carries it or the review records that none
+will; it is dropped from the state file in that commit, its record
+standing in the journal (`improvement-recorded`, `improvement-closed`)
+and in git. Past 200 open entries the check warns, naming the count
+(invariant 18, below); nothing is refused for want of room, a refused
+notice being a lost notice.
+
+## Flows
+
+`flows`, a top-level record of the state file, beside `improvements`.
+A record, set by `flow_set`, carries a name, its ordered steps, and
+its bounds — `maxSteps`, `maxMinutes` and `needsAtHand`, what the
+actor must have at hand without searching for it. The service counts
+only the steps it can see, its own calls and the view's actions; a
+departure it cannot see is recorded as an improvement entry attached
+to the flow and counted against its adherence.
+
 ## The disjointness rule
 
 Where a node carries both a fence and an acceptance check, every
@@ -369,3 +423,6 @@ serves when one exists.
     entry in `lines` whose line has no node, are each a warning, never
     an error (above, *Lines*): a left-over or a not-yet-named line
     never wedges the file.
+18. `improvements` past 200 open entries is a warning, never an error,
+    naming the count (above, *Improvements*): a full list never
+    wedges the file, and no entry is refused for want of room.

@@ -51,8 +51,13 @@ identifier.
    closed. A fix after the close is a rework task.
 5. Close with `task_close`: status `closed`, a summary of at most
    sixty words, and the pull request. Give no token counts: a hook
-   measures the cost. The node then waits for a reviewer. Close
-   `closed` only when every criterion is met. Name a showcase — titles
+   measures the cost. Friction you saw yourself, not the node's own
+   work, goes in `faults` instead of a chat aside — at most five
+   entries of a kind and 200 characters, each becoming its own entry
+   on the project's improvement list (docs/process/how-we-work.md,
+   The improvement loop), never on the task. The node then waits for
+   a reviewer. Close `closed` only when every criterion is met. Name
+   a showcase — titles
    and paths in the pull request, at most twelve, or one report — when
    the task produced something the owner would want to open, such as a
    picture, a page or a report, or asks a decision whose answer depends
