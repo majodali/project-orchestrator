@@ -139,9 +139,10 @@ permanently in scope, starting by itself (D204, RU-016).
    naming its scheduled task by the `trig` identifier
    `orchestration/orchestrator.json` holds.
 2. A replacement holds only the role, the pointer to the role's page,
-   the standing instruction to claim without asking, the one-task bound
-   and the rule that the page wins. It names no step order, no branch
-   rule, no report format and no tool name.
+   the standing instruction to claim without asking (the triager's: do
+   one run and stop), the one-task bound and the rule that the page
+   wins. It names no step order, no branch rule, no report format, no
+   tool name and no repository.
 3. Every line of every current prompt is accounted for in the pull
    request: it is in the replacement, or on a page named with its file
    and section, or added by this node and named with its file. A line
@@ -149,21 +150,29 @@ permanently in scope, starting by itself (D204, RU-016).
 4. The planner's current prompt is quoted verbatim. Each other prompt is
    quoted from the owner's answer to ask 2, or marked unread with the
    assumption the default names.
-5. The four role pages carry the four rules of *Where the current lines
-   go*: the tool names and `ToolSearch`, the branch pattern and the
-   `claude/` branch, `asks` without waiting, and the refusal rules by
-   pointer.
-6. docs/process/how-we-work.md states both refusal rules. The page is
-   314 lines today: it loses a line for each line added, so it does not
-   grow.
+5. The four rules of *Where the current lines go* are on the pages,
+   each on every page whose role can act on it, as the specification's
+   table *Which page carries which rule* sets out: the tool names and
+   `ToolSearch` on all five pages; the branch pattern with the
+   `claude/` branch, and `asks` without waiting, on `planner.md`,
+   `implementer.md` and `reviewer.md`; the two refusal rules, by
+   pointer, on all five. A page that carries no rule is named in that
+   table with the reason.
+6. docs/process/how-we-work.md states both refusal rules in full, in a
+   section of its own. The page is 314 lines at 63f8c21 and is no
+   longer than that after the change, measured with `wc -l`: it loses a
+   line for each line added, so it does not grow.
 7. `.claude/agents/triager.md` holds the triager's whole run:
-   `open_decisions`, closing only the kinds on `triager.mayClose`,
-   otherwise leaving one line of reason or setting a watch,
-   `watch_check_quiet` (D335), `merge_rule_check` (D441, D450),
-   `improvement_group` against `improve.causeParent` (D639), the quiet
-   watches, notifying the owner once, and never passing
+   `open_decisions`; closing a decision only when its kind is on
+   `triager.mayClose`, which is `[]` today, so the page says the
+   triager closes none until the owner adds a kind; otherwise one line
+   of reason or a watch for the assistant; `watch_check_quiet` (D335);
+   `merge_rule_check` (D441, D450); `improvement_group` against
+   `improve.causeParent`, `P5-N101` today (D639); the quiet watches;
+   notifying the owner once a batch; and never passing
    `ownerInstruction` or answering the owner's question. Its sources are
-   docs/specs/p5-n033-watches-and-triager.md ("The stored prompt"),
+   docs/specs/p5-n033-watches-and-triager.md (The three tools, The five
+   conditions, The triager's three outcomes, The stored prompt), D335,
    D441, D450 and D639, each named.
 8. The triager page is reachable as the other role pages are: it names
    its model and the tools its run calls, `node
@@ -176,9 +185,11 @@ permanently in scope, starting by itself (D204, RU-016).
     instructions live: the prompt holds the role and the standing
     instruction, the page holds the rest, and a process change edits the
     page.
-11. No page claims a behaviour that is not built. The pages say the role
-    comes from the prompt unless ask 1 is answered the other way and the
-    service child has merged first.
+11. No page claims a behaviour that is not built: the pages say the
+    role comes from the prompt unless D695 is answered the other way
+    and the service child has merged first, and every page claim about
+    a setting names that setting's value in
+    `orchestration/orchestrator.json` today.
 12. D450 and D639 are named in the pull request as discharged by the
     triager page: both sentences are on the page, so the owner's edit
     replaces the prompt instead of adding to it.
@@ -206,6 +217,11 @@ permanently in scope, starting by itself (D204, RU-016).
 
 Two, cut so the owner reads one sitting and the proof is a node of its
 own. The specify step settles whether they are entered and enters them.
+
+The specification settles the shape of both, and the break down step
+enters them: the service's `specify` close names `break down` as the
+step the node offers next, so the children are added under a task of
+their own.
 
 ### C1 — What leaves the stored prompts, on the pages
 
@@ -240,8 +256,11 @@ nothing (P2-N113, P2-N252).
 
 ## References
 
-docs/process/how-we-work.md, The three ways a task is taken and The
-roles. `.claude/agents/planner.md`, `implementer.md`, `reviewer.md`.
+This node's [specification](../specs/p2-n265-scheduled-task-prompts.md),
+for the four rules as text, which page carries which, the triager
+page's shape, the brief's two sentences, how-we-work's line budget and
+the accounting file. docs/process/how-we-work.md, The three ways a task
+is taken and The roles. `.claude/agents/planner.md`, `implementer.md`, `reviewer.md`.
 docs/specs/p2-n113-fired-session-node.md, The stored prompts, for the
 last text carried to the owner and for `firedFor`.
 docs/specs/p5-n033-watches-and-triager.md, The stored prompt, for the
