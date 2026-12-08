@@ -43,7 +43,11 @@ identifier.
    merge it: the service merges it when the task closes.
 4. Close with `task_close`: status, a summary of at most sixty words,
    the pull request, and the step's result (below). Give no token
-   counts: a hook measures the cost. If the close is refused because
+   counts: a hook measures the cost. Friction you saw yourself goes in
+   `faults` instead of a chat aside — at most five entries of a kind
+   and 200 characters, each becoming its own entry on the project's
+   improvement list (docs/process/how-we-work.md, The improvement
+   loop), never on the task. If the close is refused because
    the pull request's checks are still running, wait and retry. Name
    a showcase — titles and paths in the pull request, at most twelve,
    or one report — when the task produced something the owner would
@@ -73,6 +77,16 @@ identifier.
   it falls.
 - `asks`: each question that is the owner's, with its options and a
   default. A question without a default is not ready to ask.
+
+**The whole-tree title round.** Beyond the one-title rule above, the
+tree is read as a whole, occasionally: every work-node title in tree
+order, done included, against six tests (Thread, One voice, Distinct,
+Plain words, the parent's plan, Self-standing — docs/plans/p5-n093-whole-tree-titles.md).
+The session taking the node's `execute` step reads it and proposes a
+rename table as one owner decision at that close; a second `execute`
+task applies the answer with `node_update`, titles only. Due at 100
+nodes added since the last round or 30 days since it, whichever comes
+first; each round is recorded in docs/title-rounds.md.
 
 **The specify step delivers** the same criteria list at the depth the
 work needs, named in `docs.spec` when it is a separate document. When

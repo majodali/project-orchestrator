@@ -113,6 +113,13 @@ Field rules:
   naming an open `execute` or `verify` task on that same node is
   refused outright, naming the task: the acceptance check is neither
   the worker's nor the reviewer's to change.
+- `criteria` is absent, or 0 to 20 objects of `id` (at most 8
+  characters) and `text` (at most 2000 characters): what a leaf
+  node's `execute` task is checked against, where an interior node
+  with work children is checked against `questions` instead (below).
+  Absent reads as absent, and no state file is migrated. Written at
+  the `plan` or `specify` close, and by `node_add` and `node_update`;
+  it counts as the node's scope, like `title` and `outcome`.
 - `questions` is absent, or 1 to 10 strings of at most 200 characters
   each: what a higher review reads against a parent with work
   children, in place of criteria ([the higher review](task-loop.md#the-higher-review)).
@@ -153,6 +160,12 @@ Field rules:
   field, are the owner's alone, by `ownerInstruction` or the view, a
   session's write refused naming the effective rule that stands. Not
   part of a node's scope: changing it alone closes no open task.
+- `added` is the timestamp `node_add` sets when the node is created,
+  absent for a node added before the field existed and migrating no
+  state file. Lead time, the value measure that reads it against
+  `done`, answers null with its reason when a window's done nodes
+  carry none of it (RU-019, [the measures](#complexity-and-delivered-value)).
+  Not part of the node's scope.
 - `outcome` is one sentence, at most 40 words. Required from `planned`
   on.
 - `step` is `plan`, `specify`, `break down`, `execute` or `verify`.
@@ -168,6 +181,10 @@ Field rules:
   task a `costSource`: `transcript`, `headless` or `reported`.
 - `highWater` maps an identifier prefix (`P2`, `T`, `D`) to the
   highest number removed under it. Absent until something is removed.
+- A decision's `opened` is absent, or the timestamp `decision_open`
+  sets when it opens, migrating no state file. Decision wait, the
+  value measure that reads how long an open decision sits, reads it
+  against `decided`.
 - A decision with `standing: true` is a precedent (today's ruling). A
   closed decision is never edited; closing one with `replaces` sets
   the named decision's `replacedBy` to it, and drops it from standing.
@@ -178,6 +195,67 @@ Field rules:
   invariant reads it.
 - Resources, verification evidence and multi-project state are later
   schema versions, added when the view or the loop needs them.
+
+## Complexity and delivered value
+
+A node may carry two further optional ratings, each an estimate on a
+fixed five-level scale: `complexity`, entered by its planner before
+the work, and `value`, the owner's rating of what the work delivered.
+Lead time (the measures page's seventh value measure) is read against
+both. Neither counts as the node's scope (`scopeOf`), as `budget` and
+`mergeRule` do not: a verify task stands open exactly while the owner
+may rate `value`, and a changed scope at that task's close would gate
+the node and send the reviewer away over a figure the reviewer does
+not judge.
+
+Each is `{ "level": 1 to 5, "basis": "estimate" | "model", "at": ...,
+"by": ... }`, absent until first written, as `added`, `highlights` and
+`improvements` are: a state file without either validates. `basis` is
+`estimate` today; `model` is written by nothing in this project's own
+work and exists so that a project with a target domain model fills
+the same field without a schema change.
+
+- `complexity` is written at a `plan` or `specify` close and by
+  `node_update` under a task, and only while the node's stage is
+  `identified`, `planned` or `specified`: a write under a task at
+  `executing`, `verifying` or `done` is refused, naming the node's
+  stage, so a session cannot raise the complexity its own lead time is
+  read against after the fact. The owner's own write, by
+  `ownerInstruction`, is never refused. The service derives no level:
+  a node whose planner entered none is unrated, counted as such and
+  read against nothing.
+- `value` is written only by the owner — the view's control, or
+  `node_update` with `ownerInstruction` — and only while the node's
+  stage is `verifying` or `done`, a value before then not being one
+  delivered; a session's write under a task is refused, naming who may
+  write it, and no code path infers a level. A node with no `value` of
+  its own reads the nearest ancestor that has one; the answer marks
+  that figure `inherited` and names the ancestor, and a node with no
+  rated ancestor is counted unrated.
+
+The two scales, fixed so that two sessions and two projects agree. The
+service and the view cite these tables rather than restate them; a
+level outside 1 to 5 is refused, naming the scale.
+
+**Complexity** — estimated by the planner, before the work:
+
+| Level | What it means |
+|---|---|
+| 1 | One file or one setting, no design left to make. |
+| 2 | One component, a design already settled, tests already shaped. |
+| 3 | A design decision of its own, or two components changed together. |
+| 4 | A design decision with alternatives to weigh, or a change across repositories. |
+| 5 | A new mechanism, or a change whose shape is not known until work starts. |
+
+**Delivered value** — the owner's, by what the outcome was worth:
+
+| Level | What it means |
+|---|---|
+| 1 | Nothing would be missed if it had not been done. |
+| 2 | A small convenience, or a tidying the owner noticed. |
+| 3 | Work the owner asked for, worth what it cost. |
+| 4 | Work that removed a recurring cost or a standing risk. |
+| 5 | Work that changed what the project can do. |
 
 ## Changing and moving a node's documents
 
@@ -284,6 +362,60 @@ is never made for a line that does not exist; and, as every other
 write, without the open task it names, unless it carries
 `ownerInstruction`.
 
+`lineOrder`, an optional top-level array of plan-line identifiers with
+no duplicate, absent until the first write, as `lines` is (P5-N099's
+rework). Every rendering that lists lines — `docs/plan.md`, the view's
+node tree and the view's progress strip — orders through
+`sortLineIds`, which reads only this field, never `state.nodes`; a
+line the order omits sorts after every line it names, ascending among
+the omitted. `line_order_set(order, reason, session, task |
+ownerInstruction, idempotencyKey)` replaces the whole order, one
+commit a call, refused without the open task it names unless it
+carries `ownerInstruction`, as `line_set` is, and refused, naming it,
+when an entry of `order` is not a plan line or repeats one already in
+it.
+
+## Improvements
+
+`improvements`, a top-level array of the state file, beside `nodes`,
+`tasks`, `decisions`, `fences`, `lines` and `highlights` (P5-N101).
+Absent until the first write, as `highlights` and `lines` are: a state
+file without it validates. An entry carries `id` (`IE-<n>`, minted by
+the service), `at`, `source` (`owner`, `session` or `service`), `by`,
+`place` (exactly one of a node, decision, task, view page or tool) and
+`text` (1 to 240 characters), and nothing else.
+
+`improvement_add(place, text, source, session, idempotencyKey)` writes
+one entry and commits, one call one commit, needing **no open task**
+and no `ownerInstruction` — the precedent `highlights_set` set, not
+`line_set`'s: friction is met by a session holding no open task, and
+the write adds and changes no node, task or decision.
+
+`task_close`'s `faults`, at most five entries of a kind and a line of
+up to 200 characters, each becomes an entry with `source: "session"`
+and the task's node as its `place`. This is where a session's fault at
+close is recorded (D607, narrowing D529): a mitigation of a known risk
+is also an improvement entry; an unmitigated open risk is not, and
+stays in [the risk register](../open-risks.md).
+
+The list holds open entries only. An entry is closed when a review has
+read it and either a node carries it or the review records that none
+will; it is dropped from the state file in that commit, its record
+standing in the journal (`improvement-recorded`, `improvement-closed`)
+and in git. Past 200 open entries the check warns, naming the count
+(invariant 18, below); nothing is refused for want of room, a refused
+notice being a lost notice.
+
+## Flows
+
+`flows`, a top-level record of the state file, beside `improvements`.
+A record, set by `flow_set`, carries a name, its ordered steps, and
+its bounds — `maxSteps`, `maxMinutes` and `needsAtHand`, what the
+actor must have at hand without searching for it. The service counts
+only the steps it can see, its own calls and the view's actions; a
+departure it cannot see is recorded as an improvement entry attached
+to the flow and counted against its adherence.
+
 ## The disjointness rule
 
 Where a node carries both a fence and an acceptance check, every
@@ -369,3 +501,6 @@ serves when one exists.
     entry in `lines` whose line has no node, are each a warning, never
     an error (above, *Lines*): a left-over or a not-yet-named line
     never wedges the file.
+18. `improvements` past 200 open entries is a warning, never an error,
+    naming the count (above, *Improvements*): a full list never
+    wedges the file, and no entry is refused for want of room.

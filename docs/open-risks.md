@@ -487,6 +487,35 @@ links a class in the archived
   P2-N121](specs/p2-n121-preview-reservation.md), "What stays
   impossible this way".
 
+- <a id="r23"></a>**R23 — An enumerated `triager.events` list opts a project out of
+  every event the service adds afterwards.** `parseTriagerSettings`
+  keeps only the names `triager.events` carries, falling back to all
+  of `TRIAGER_EVENTS` only when the list is empty
+  (`src/triager/settings.ts`), and `detectTriagerEvents` evaluates
+  only the enabled ones. A project that names its events list, rather
+  than leaving it empty, silently stops receiving any event the
+  service builds after that list was written — it has opted in to a
+  fixed set, not to "everything", and nothing tells it the set has
+  fallen behind. This project's own `triager.events` omitted
+  `task-quiet`, P2-N211's stalled-task signal, from the day that node
+  landed until this one: four tasks went quiet and uncaught on
+  2026-12-07 — T962 (23h13m), T1012 (19h38m), T1024 (15h52m) and T1038
+  (3h43m) — closed by hand rather than by the triager or the 24-hour
+  limit, because the write path never evaluated `task-quiet` for this
+  project and `runTaskQuietCheck` gates on `settings.enabled` only,
+  not on `triager.events`, so the two paths disagreed about whether
+  the signal was on. *Mitigation*: this project's `triager.events` now
+  names `task-quiet` beside the events it already named (P2-N270,
+  child A of P2-N261); the general fault — an enumerated list drifting
+  behind the service's own event set — has no standing mitigation,
+  because nothing here re-derives the list from the service's own
+  `TRIAGER_EVENTS` or alerts when the two fall out of step. *Status*:
+  open (D529): recorded here rather than given a node of its own,
+  because the instance it names here stopped four tasks for up to a
+  day but failed no `main`, and P2-N261's children repair the signal
+  itself; the general fault behind an enumerated list remains for a
+  future event the service adds.
+
 - <a id="r24"></a>**R24 — The documented rework rule and the fired
   session's own permission check disagreed, so a rework could not
   continue where the process told it to.** Task T933, reworking node
@@ -508,15 +537,16 @@ links a class in the archived
   2026-12-07). The rule is stated in [the task
   loop](process/task-loop.md#the-check-node), [the merge
   rule](process/merging.md) and the implementer's and reviewer's pages
-  (node P2-N256). *Status*: the mechanism is fixed and deployed and
-  the pages now state it; the one piece still open is P2-N256's own
-  criterion of a recorded round showing a rework taken end to end with
-  no permission refusal. This task's own attempt to stage one, on a
-  scratch node added for the purpose, was itself refused by the same
-  kind of permission check ("Destructive or Unwanted Actions") before
-  the node could be claimed; the scratch node was then removed rather
-  than left unclaimed in the live plan. That record is a
-  `needs-judgment` ask on P2-N256, recorded 2026-12-07.
+  (node P2-N256). *Status*: closed. The mechanism is fixed and
+  deployed and the pages state it; the one piece that was still open —
+  P2-N256's own criterion of a recorded round showing a rework taken
+  end to end with no permission refusal — is now met: a live round ran
+  on node P5-N093 (T1036's failed verification, T1043's rework on pull
+  request #262, branched from superseded pull request #238's head,
+  #238 closed unmerged, the round's own file present at the eventual
+  merge commit `880e82b7`), recorded in full in
+  [docs/plans/p2-n254-rework-record.md](plans/p2-n254-rework-record.md).
+  Recorded 2026-12-08.
 
 Unexpected interplay is by nature not enumerable in advance: the
 pilot (plan chunk 5) treats every failure it hits as a candidate

@@ -430,8 +430,9 @@ shell hook, `plugin/scripts/billing_check.sh`.
 
 The service refuses a session's write to a node, a decision, a fence
 or a plan line (`node_update`, `node_add`, `node_remove`,
-`decision_open`, `decision_close`, `fence_add`, `line_set`) unless the
-call names its open task (owner, 2026-11-12). The one exception: a change the owner dictated, carried as
+`decision_open`, `decision_close`, `fence_add`, `line_set`,
+`line_order_set`) unless the call names its open task (owner,
+2026-11-12). The one exception: a change the owner dictated, carried as
 `ownerInstruction`; being asked to work on a node is not that. The
 loop's tools, and the view's actions (the owner's), are unchanged.
 
@@ -497,4 +498,29 @@ line, when no node's identifier is in it — a key is never made for a
 line that does not exist. [The state model](state-model.md#lines) has
 the field, its bounds, and the two warnings the check raises when a
 line and its entry fall out of step.
+
+`line_order_set(order, reason, …)` replaces the whole line order and
+commits, named its open task as `task` exactly as `line_set` is,
+refused without one unless it carries `ownerInstruction`; refused,
+naming it, when an entry of `order` is not a plan line or repeats one.
+[The state model](state-model.md#lines) has the field and what reads
+it.
+
+### `improvement_add`, `flow_set` and `measures_read`
+
+`improvement_add(place, text, source, session, idempotencyKey)` writes
+one entry to `improvements` and commits, needing **no open task** and
+no `ownerInstruction` — the one write with that exemption besides
+`highlights_set`: friction is met by a session holding no task, and
+the write touches nothing but its own entry. `task_close`'s `faults`
+reach the same list, one entry per fault, with no call of their own.
+
+`flow_set` records one ideal flow's name, ordered steps and bounds,
+and `measures_read(project, from, to)` answers the project's fixed
+value measures over five windows, the last 7 days and each of the 4
+weeks before; neither changes a node, task or decision, so the rule
+above does not reach them either. [The state
+model](state-model.md#improvements) has the entry's fields and the
+200-entry warning; [how we work](how-we-work.md#the-improvement-loop)
+has the loop whole.
 

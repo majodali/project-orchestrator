@@ -53,7 +53,12 @@ identifier.
 4. Verify (below).
 5. Close with `task_close` on your task: the status, and a summary of
    at most sixty words. Give no token counts: a hook measures the
-   cost. A close carries an idempotency key you choose; after a lost
+   cost. Friction you saw yourself, not a finding on the verified
+   node, goes in `faults` instead of a chat aside — at most five
+   entries of a kind and 200 characters, each becoming its own entry
+   on the project's improvement list (docs/process/how-we-work.md,
+   The improvement loop), never on the task. A close carries an
+   idempotency key you choose; after a lost
    answer or an error, close again with the same key, once, and the
    service answers from the first close, with no second effect. A
    close with no key is never resent — read the plan instead. Name a

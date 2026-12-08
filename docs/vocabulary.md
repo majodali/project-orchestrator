@@ -358,3 +358,45 @@ key keeps the name `withholdWorkerAccount`).
 | <a id="def-blind-review-claim"></a>blind review claim | A verify claim answered while `review.withholdWorkerAccount` is on, carrying the diff and the node's documents and omitting the pull request's description and the worker's close summaries. | [the plan of P6-N009](plans/p6-n009-review-rules.md), Terms introduced; D616 |
 | <a id="def-higher-review"></a>higher review | The verification of a node with work children, read against the questions its specification fixes, not criteria. | [the plan of P6-N009](plans/p6-n009-review-rules.md), Terms introduced; D616 |
 | <a id="def-review-report"></a>review report | The full text of one review round, carried at the verify close and written as a file in the state repository. | [the plan of P6-N009](plans/p6-n009-review-rules.md), Terms introduced; D616 |
+
+## Ratified 2026-12-07, the title round
+
+Introduced by [the specification of P5-N093](specs/p5-n093-whole-tree-titles.md),
+T932 on node P5-N093, and ratified by the owner as **D586**, 2026-12-07,
+as written.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-title-round"></a>title round | One pass in which every work-node title in the plan is read in tree order against the plan's six tests, the renames that pass them proposed to the owner as one decision, and the answer applied. | [the specification of P5-N093](specs/p5-n093-whole-tree-titles.md#what-a-title-round-is), by D586 |
+
+## Ratified 2026-12-06/07, the improvement loop
+
+Introduced by [the plan of P5-N101](plans/p5-n101-continual-improvement.md),
+T947 on node P5-N101. *Improvement entry* and *improvement review* are
+the owner's own two, ratified in the node's note, 2026-12-06; the
+other five — *ideal flow*, *adherence*, *departure*, *value measure*
+and *bare fire* — ratified by the owner as **D608**, 2026-12-07, all
+five as written. This row is added by child 9, node P5-N119.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-improvement-entry"></a>improvement entry | One recorded piece of friction on the project's improvement list, `improvements` in the state file. | The owner, in P5-N101's note, 2026-12-06 |
+| <a id="def-improvement-review"></a>improvement review | The review that reads the improvement list, the measures and the whole tree, and proposes at most five improvements to the owner. | The owner, in P5-N101's note, 2026-12-06 |
+| <a id="def-ideal-flow"></a>ideal flow | A named record of a process's ordered steps and its bounds, against which the service measures the real flow. | [the plan of P5-N101](plans/p5-n101-continual-improvement.md), Terms introduced; D608 |
+| <a id="def-adherence"></a>adherence | The share of a flow's runs inside its bounds, with the entries attached to that flow counted against it. | [the plan of P5-N101](plans/p5-n101-continual-improvement.md), Terms introduced; D608 |
+| <a id="def-departure"></a>departure | One run's excess over a flow's bounds, or one recorded instance of searching, delay or distraction within it. | [the plan of P5-N101](plans/p5-n101-continual-improvement.md), Terms introduced; D608 |
+| <a id="def-value-measure"></a>value measure | One of the project's fixed measures, each naming the value it returns, its unit and its direction. | [the plan of P5-N101](plans/p5-n101-continual-improvement.md), Terms introduced; D608 |
+| <a id="def-bare-fire"></a>bare fire | A fire whose session opened no task. | [the plan of P5-N101](plans/p5-n101-continual-improvement.md), Terms introduced; D608 |
+
+## Ratified 2026-12-08, lead time's correlation
+
+Introduced by [the plan of P5-N121](plans/p5-n121-lead-time-correlation.md),
+T1077 on node P5-N121, and ratified by the owner as **D664**,
+2026-12-08, all four as written.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-complexity-level"></a>complexity level | A node's place on the project's fixed five-level complexity scale, estimated before its work begins. | [the plan of P5-N121](plans/p5-n121-lead-time-correlation.md), Terms introduced; D664 |
+| <a id="def-delivered-value"></a>delivered value | The owner's rating of what a node's outcome was worth, on a fixed five-level scale, recorded once the node is delivered and never inferred. | [the plan of P5-N121](plans/p5-n121-lead-time-correlation.md), Terms introduced; D664 |
+| <a id="def-basis"></a>basis | Where a complexity or a delivered value came from — an estimate entered by hand, or a reading from the project's target domain model. | [the plan of P5-N121](plans/p5-n121-lead-time-correlation.md), Terms introduced; D664 |
+| <a id="def-inherited-value"></a>inherited value | A delivered value a node reads from its nearest rated ancestor, having none of its own. | [the plan of P5-N121](plans/p5-n121-lead-time-correlation.md), Terms introduced; D664 |
