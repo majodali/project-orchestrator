@@ -7048,6 +7048,88 @@
       "stage": "broken-down",
       "parent": "P2-N001",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "(C1) A write's journal bytes stop growing with the number of past events: bytes read and committed per write, counted by a test before and after, independent of how many periods exist. Recorded whichever way it falls (RU-019)."
+        },
+        {
+          "id": "2",
+          "text": "(C1) Every journal line written since 2026-08-25 is readable from git after the rotation, which is the service's own commit under the allowlist in src/model/store.ts, widened to the journal's directory only."
+        },
+        {
+          "id": "3",
+          "text": "(C1) The fire ledger (src/fire/ledger.ts) reads the rotated journal and finds a line in an earlier period."
+        },
+        {
+          "id": "4",
+          "text": "(C2) deploy.yml calls a write tool against majodali/orchestrator-preview after the preprod smoke test and before live moves, and a failure stops the promotion."
+        },
+        {
+          "id": "5",
+          "text": "(C2) The check is proven to fail: on a deliberate run with the write path broken, the deploy fails naming the write and live does not move; across both runs this repository's orchestration/state.json is unchanged on its default branch."
+        },
+        {
+          "id": "6",
+          "text": "(C3) An open page causes no GitHub API request while the plan does not change: requests per hour of one open tab, before and after, by the method of docs/specs/p5-n003-view-target-form.md, stated beside the 5,000 an hour limit."
+        },
+        {
+          "id": "7",
+          "text": "(C3) A change the service writes shows on an open page within about five seconds (P5-N002's outcome), with no Lambda invocation per poll."
+        },
+        {
+          "id": "8",
+          "text": "(C3) A change made in GitHub by hand still reaches an open page, and the bound is stated and measured."
+        },
+        {
+          "id": "9",
+          "text": "(C4) A write tool answers with no GitHub round trip in the answer path: round trips per call counted before and after, by the method of test/viewActionLatency.test.ts."
+        },
+        {
+          "id": "10",
+          "text": "(C4) The one validity rule still runs first: checkState refuses a violating write at the store, with no version taken and no commit made."
+        },
+        {
+          "id": "11",
+          "text": "(C4) Two writes cannot both win: the store's compare-and-set refuses the second, which reads again and retries, as GitConflictError does today."
+        },
+        {
+          "id": "12",
+          "text": "(C4) Every accepted version is mirrored as one commit in version order, with the retries, their backoff and their limit stated in the specification and proven by a test whose first attempts fail."
+        },
+        {
+          "id": "13",
+          "text": "(C4) Merging or opening a pull request, and any answer citing a commit, waits for that version's mirror or refuses naming the pending version."
+        },
+        {
+          "id": "14",
+          "text": "(C4) A pull request's checks never fail because the mirror lagged: npm run check passes at whatever commit CI reads."
+        },
+        {
+          "id": "15",
+          "text": "(C4) A change to the five owned files that the service did not make is reported as a divergence naming the commit, the paths and the version, and is neither overwritten nor adopted silently."
+        },
+        {
+          "id": "16",
+          "text": "(C4) Divergence is exercised, not argued: a hand-made commit to orchestration/state.json on the fixture repository is detected and reported, and recorded in R10's entry as 2026-09-07's is."
+        },
+        {
+          "id": "17",
+          "text": "(C4) The cutover leaves no window in which neither copy is trustworthy: the first deployment mirrors before answering, the immediate answer is one setting turned on once the mirror is proven, and turning it off restores today's path."
+        },
+        {
+          "id": "18",
+          "text": "(C5) A push to the default branch reaches the service's own route with its signature verified; an unsigned or wrongly signed delivery is refused; C3's safety poll goes with it."
+        },
+        {
+          "id": "19",
+          "text": "(C6) Every record listed under \"What this supersedes\" is corrected in the change that makes the store authoritative, each named in the pull request."
+        },
+        {
+          "id": "20",
+          "text": "(C4) The store's cost is recorded: the resources created, their monthly cost at the plan's present size, and the figure the owner approved. plan_read at a ref is documented as a read of the record, not a second truth."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
