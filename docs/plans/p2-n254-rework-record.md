@@ -55,31 +55,69 @@ ran end to end.
    `majodali/project-orchestrator#238`. `gh api
    repos/majodali/project-orchestrator/pulls/238` confirms on GitHub:
    `state: closed`, `merged: false`.
-5. **The merge.** [Pending at the time of writing. A reviewer claimed
-   P5-N136's `verify` step twice more since criterion 7: task
-   **T1087** closed `needs-judgment` 2026-12-08T03:06:31Z against
-   pull request #262, finding nineteen of the check node's twenty
-   criteria met and opening decision **D671** on whether criterion
-   12 — which no session can meet, since `task_close`'s `asks`
-   carries no `summary` field for D594's over-length question —
-   should be waived, struck from the node, or re-asked. The owner
-   answered D671 2026-12-08 ("Agreed, the test condition can
-   change."): treat D645 as waiving criterion 12 for this round. Task
-   **T1106** then reopened `verify`, found the same nineteen criteria
-   met with criterion 12 waived by D671, and tried a `closed` close
-   against #262's head `3f37945f4a` — refused: the service will not
-   merge #262, now `mergeable: false`, `mergeable_state: dirty`,
-   conflicting with main in `docs/vocabulary.md` against commit
-   `fab24398` (P6-N009's terms merged to main 2026-12-08T03:10:59Z);
-   both sides append a section at the file's end. T1106 closed
-   `blocked` 2026-12-08T04:05:05Z, naming the fix: a rework on
-   P5-N093 that merges main into #262's branch, keeping both
-   `docs/vocabulary.md` sections, changing nothing else. P5-N136 now
-   holds that reason. That rework, and the verify round after it, are
-   P5-N093's own work, under its own task and pull request #262, not
-   this node's criteria; this node's own task does not do them. This
-   section is completed once a later #262 round closes `closed` and
-   the service merges it.]
+5. **The merge.** A reviewer claimed P5-N136's `verify` step twice
+   more since criterion 7: task **T1087** closed `needs-judgment`
+   2026-12-08T03:06:31Z against pull request #262, finding nineteen
+   of the check node's twenty criteria met and opening decision
+   **D671** on whether criterion 12 — which no session can meet,
+   since `task_close`'s `asks` carries no `summary` field for D594's
+   over-length question — should be waived, struck from the node, or
+   re-asked. The owner answered D671 2026-12-08 ("Agreed, the test
+   condition can change."): treat D645 as waiving criterion 12 for
+   this round. Task **T1106** then reopened `verify`, found the same
+   nineteen criteria met with criterion 12 waived by D671, and tried
+   a `closed` close against #262's head `3f37945f4a` — refused: the
+   service would not merge #262, `mergeable: false`,
+   `mergeable_state: dirty`, conflicting with main in
+   `docs/vocabulary.md` against commit `fab24398` (P6-N009's terms
+   merged to main 2026-12-08T03:10:59Z); both sides append a section
+   at the file's end. T1106 closed `blocked` 2026-12-08T04:05:05Z,
+   naming the fix: a rework on P5-N093 that merges main into #262's
+   branch, keeping both `docs/vocabulary.md` sections, changing
+   nothing else.
+
+   That fix was itself a rework, under P5-N093's own `execute` step,
+   not this node's: task **T1111** (session
+   `session_015Vm2MunEXSwwdfijYr8ZEC`, `taken: service`), opened
+   2026-12-08T04:09:28Z, branched from #262's head
+   (`3f37945f4aba01799cc7dddc88dd8f4151564b0e`), merged main keeping
+   both `docs/vocabulary.md` sections, pushed branch
+   `t1111-p5-n093-merge-main` and opened pull request #277, closing
+   with a recorded push and no refusal. The service set T1084's
+   `supersededBy` to #277 and closed #262 unmerged. Verifying it,
+   task **T1119** (`blocked`, closed 2026-12-08T04:29:03Z) found
+   nineteen criteria met, criterion 12 waived, but GitHub still
+   reported #277 `mergeable: false`, `mergeable_state: dirty`: main
+   had gained a second `docs/vocabulary.md` append (P5-N119's
+   improvement-loop section) in the few minutes since #277 branched.
+   T1119 named the same fix again: another rework merging main,
+   keeping both sections in date order.
+
+   That second further rework is task **T1124** (session
+   `session_015Vm2MtVYebLXpraQg9USWw`, `taken: service`), opened
+   2026-12-08T04:33:41Z, branched from #277's head
+   (`c86b01dcefa00f7ad0bb5fb47de24f18716f01fe`), pushed branch
+   `t1124-p5-n093-merge-main`, opened pull request #281 — again a
+   recorded push and pull request with no refusal. The service set
+   T1111's `supersededBy` to #281 and closed #277 unmerged. Verifying
+   it, task **T1127** (session `session_015Vm2MtK7bizZ8XVsunc53X`)
+   found all twenty criteria met (criterion 12 waived by D671),
+   GitHub reporting #281 `mergeable: true`, `mergeable_state: clean`,
+   and closed `closed` 2026-12-08T04:47:21Z. The service merged #281
+   into main as commit `880e82b7222dec407aee6a96835dbb08ea672ad6`
+   (`gh api repos/majodali/project-orchestrator/pulls/281` confirms
+   `merged: true`), and P5-N093 and its check node P5-N136 both moved
+   to `done` 2026-12-08.
+
+   So round one's own rework (T1043, #262) was superseded twice more
+   before anything merged — each later supersession itself a rework
+   of a failed `verify`, not a second case of the same round — and
+   the pull request that actually merged is #281, three steps removed
+   from round one's own #262. Criterion 6 asks for one rework round
+   named end to end, which the chain below gives in full for T1043;
+   criterion 8 asks only that round one's own file still reads the
+   same at the merge that eventually lands it, which it does (next
+   section).
 
 ## Criterion 6 — the round named end to end
 
@@ -114,19 +152,19 @@ refusal is known at all.
 
 Round one (T1034, pull request #238) added, among four files,
 `docs/title-rounds/2026-12-06.md`. Its opening paragraph, unchanged
-since T938 first wrote it and still present at #262's head
-(`3f37945f4aba01799cc7dddc88dd8f4151564b0e`):
+since T938 first wrote it, still present at #262's head
+(`3f37945f4aba01799cc7dddc88dd8f4151564b0e`), carried unchanged
+through both further reworks, and present at the merge commit,
+`880e82b7222dec407aee6a96835dbb08ea672ad6` (`git show
+880e82b7222dec407aee6a96835dbb08ea672ad6:docs/title-rounds/2026-12-06.md`,
+confirmed by this task and, independently, `gh api
+repos/majodali/project-orchestrator/compare/880e82b7222dec407aee6a96835dbb08ea672ad6...main`
+showing it zero commits behind main):
 
 > The first [title round](../title-rounds.md) (P5-N093): every
 > work-node title read in tree order against the plan's six tests
 > ([plan](../plans/p5-n093-whole-tree-titles.md), *What a round judges
 > against*), done nodes included, at commit `6e02cc38e`.
-
-[Completed once #262 merges: the same text, read at the merge commit.
-As of this task, #262 is still open — `mergeable: false`,
-`mergeable_state: dirty`, a conflict in `docs/vocabulary.md` against
-main, per the merge section above — not by anything this node's own
-work can finish.]
 
 ## Terms introduced
 
