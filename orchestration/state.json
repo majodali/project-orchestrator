@@ -12288,7 +12288,7 @@
       "kind": "work",
       "title": "A deadline on each open task, from the node's estimate and the session's ETA",
       "outcome": "Each open task carries a deadline, double the node's estimate from its last activity or the session's last reported ETA, past which the service closes it stale and re-offers the step; the UI shows the last update and ETA.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -12298,11 +12298,11 @@
         },
         {
           "id": "C2",
-          "text": "A task may carry lastUpdate - at, note, etaAt, the last two nullable - absent until its first progress report. (Child B.)"
+          "text": "A task may carry lastUpdate - at, a note of 1 to 200 characters and a nullable etaAt - absent until its first progress report, and staleDeadline, written only by a stale close. (Child B.)"
         },
         {
           "id": "C3",
-          "text": "plan-state check accepts a state file carrying both fields, in the service and in CI, and docs/plan.md, docs/plan-register.md and docs/backlog.md are unchanged by them (invariant 9). (Child B.)"
+          "text": "plan-state check accepts a state file carrying all three new fields, in the service and in CI, and docs/plan.md, docs/plan-register.md and docs/backlog.md are unchanged by them (invariant 9). (Child B.)"
         },
         {
           "id": "C4",
@@ -12338,7 +12338,7 @@
         },
         {
           "id": "C12",
-          "text": "The settings live in orchestration/orchestrator.json with the values ask 2 settles, read by the service with those as defaults when absent, and plugin/scripts/lib/orchestrate.ts accepts the section rather than failing on an unknown key. (Children B and D.)"
+          "text": "The taskLiveness section lives in orchestration/orchestrator.json (D651) with D652's numbers and an enabled flag, read by the service with those numbers as its defaults when absent and enabled false, and plugin/scripts/lib/orchestrate.ts accepts the section rather than failing on an unknown key. (Child A, read by child B.)"
         },
         {
           "id": "C13",
@@ -12350,7 +12350,7 @@
         },
         {
           "id": "C15",
-          "text": "docs/process/task-loop.md and docs/process/how-we-work.md state the deadline in place of \"A task open for over 24 hours is closed stale\", and the planner's page says the plan close delivers estimateMinutes; the implementer's and reviewer's pages say to report with task_progress on a long step. node plugin/scripts/sync_agents.ts --check exits zero. (Child D.)"
+          "text": "docs/process/task-loop.md and docs/process/how-we-work.md state the deadline in place of \"A task open for over 24 hours is closed stale\", and the planner's page says the plan close delivers estimateMinutes; the implementer's and reviewer's pages say to report with task_progress on a long step; and the same pull request flips taskLiveness.enabled to true. node plugin/scripts/sync_agents.ts --check exits zero. (Child D.)"
         },
         {
           "id": "C16",
@@ -12365,13 +12365,24 @@
           "text": "npm run check, npm test, npm run lint and npm run format pass on each child's pull request, in that child's repository. (Every child.)"
         }
       ],
+      "questions": [
+        "Does one function compute every task's deadline - last activity, the window from the node's estimate, an ETA with its grace, the 24-hour cap - and do task_next and task_check_quiet both close by it?",
+        "Is a task closed only once its deadline has passed, with the 24-hour limit absolute whatever ETA was reported, and is a task with no opened time never closed at all?",
+        "Does task_progress record one report by the task's own session, refuse a task not open and another session's task, and no-op inside minReportMinutes saying when the next report is recorded?",
+        "Is estimateMinutes advisory - set by node_update and by a planning close, absent where unset, no state file migrated, and no other session's open task closed as a changed scope by it?",
+        "Does a session that wakes after its task was closed read the deadline it passed and when it closed, from the refusal of an ordinary write and from task_close's own?",
+        "Did the rule stay dormant until the pages told sessions to report: taskLiveness.enabled false where the section is absent, flipped true in the same pull request that changes the pages?",
+        "Do orchestration/orchestrator.json and plugin/scripts/lib/orchestrate.ts agree, landing in one pull request, with triager.events naming task-quiet and the enumerated-list fault recorded as a risk?",
+        "Does each open task's last activity, last note, ETA and closing deadline show on the node panel and the node's page, with P2-N211's quiet badge kept beside them?",
+        "Is one closing recorded - the task, the node, the deadline, the minutes it ran - and does each pull request name every existing expectation the new rule forced and what it now asserts?"
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
       "nextStep": "break down",
       "docs": {
         "plan": "docs/plans/p2-n261-task-deadline.md",
-        "spec": null
+        "spec": "docs/specs/p2-n261-task-deadline.md"
       },
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-08 (improvement entry IE-68). What happened: tasks T962, T1012, T1024 and T1038 stayed open for up to 23 hours with no session, because task_open answered an error after committing and each session stopped; the UI showed the nodes as running, and the 24-hour stale close was the only remedy. The owner's words: \"Stale checks should be much tighter - the planner should include an estimate for how long a node will take and the service checks for activity after that, say, double that time has elapsed, if there is none, then close it. We could also add regular updates from sessions handling long running tasks, including updating the ETA to avoid being closed prematurely. Updates would give a better liveness test, as well as more insight into what may be blocking it.\"\n\nThe shape the owner agreed: the planner records an estimate on the node at the plan step; a new write lets a working session report progress and a new ETA; the service closes a task as stale when nothing has arrived for double the estimate or the last ETA, and offers the step again; the UI shows the last update and ETA on a running node. The stalled-task signal (P2-N211) did not raise these four to the owner; the plan step says why and what replaces or repairs it.\n\nA follow-up the owner named, to be discussed before it is planned, and not part of this node unless the owner says so: \"we should also use the ETA as a way for agents to stop and ask for help if they're going over the allotted time.\"\n\nNo assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request."
@@ -39682,7 +39693,7 @@
       "id": "T1105",
       "node": "P2-N261",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mu5JuZHz18YsXByCB1",
@@ -39691,13 +39702,23 @@
         "out": null
       },
       "opened": "2026-12-08T03:48:55Z",
-      "closed": null,
+      "closed": "2026-12-08T04:04:18Z",
       "base": "4668ee18bf0a89b1c185da5b92d7129fc36297de",
       "ref": null,
-      "pr": null,
-      "summary": "Specify P2-N261: take the deadline rule, the progress write and the settings to the depth each child needs, settle the numbers D651-D653 chose, name each child's fence, and offer break down.",
+      "pr": "majodali/project-orchestrator#275",
+      "summary": "Specified P2-N261. The specification settles the taskLiveness settings with D652's numbers and an enabled flag that keeps the rule dormant until the pages tell sessions to report, the three new fields, one pure deadline function, task_progress with its refusals and no-op, and where the rule runs. Four findings; the settings file moves to child A. Offers break down.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The specification: a deadline on each open task",
+          "path": "docs/specs/p2-n261-task-deadline.md"
+        },
+        {
+          "title": "The plan, with the four asks answered",
+          "path": "docs/plans/p2-n261-task-deadline.md"
+        }
+      ]
     },
     {
       "id": "T1106",
@@ -50667,6 +50688,39 @@
       "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D682",
+      "node": "P2-N261",
+      "question": "Children A and D must write orchestration/orchestrator.json, which no fence in the registry admits: orchestrator-repo includes docs/, .claude/, plugin/, test/, package.json, package-lock.json, README.md and CLAUDE.md, and nothing under orchestration/. A derived fence only narrows, so this needs a root fence, which is yours. Add one?",
+      "options": [
+        "Add a root fence named orchestrator-repo-and-settings: orchestrator-repo's own patterns plus the literal path orchestration/orchestrator.json, keeping the exclusions of docs/plan.md, docs/plan-register.md and docs/backlog.md, and excluding orchestration/state.json and orchestration/journal/ too",
+        "Leave children A and D unfenced: fenceRequired is false here, and CI already fails a pull request that changes a file the service owns",
+        "Widen orchestrator-repo itself - not possible, a fence is never redefined; recorded only to say it was considered"
+      ],
+      "default": "Add a root fence named orchestrator-repo-and-settings: orchestrator-repo's own patterns plus the literal path orchestration/orchestrator.json, keeping the exclusions of docs/plan.md, docs/plan-register.md and docs/backlog.md, and excluding orchestration/state.json and orchestration/journal/ too",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1105 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D683",
+      "node": "P2-N261",
+      "question": "Ratify or strike the two terms the specification introduces: the deadline's source (which of the three rules set a deadline - the window, a reported ETA or the 24-hour cap) and a dormant deadline (the rule deployed with taskLiveness.enabled false, computing the 24-hour cap alone, so nothing changes until the pages tell sessions how to report).",
+      "options": [
+        "Ratify both",
+        "Ratify one and strike the other, naming which"
+      ],
+      "default": "Ratify both",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1105 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
@@ -51887,6 +51941,26 @@
         "node": "P2-N262"
       },
       "text": "The 300-line bound on a hand-written plan is tight for a node with four children and 15 criteria: this page was cut from 302 to 299 lines to carry each child's criteria list."
+    },
+    {
+      "id": "IE-108",
+      "at": "2026-12-08T04:04:18Z",
+      "source": "session",
+      "by": "session_015Vm2Mu5JuZHz18YsXByCB1",
+      "place": {
+        "node": "P2-N261"
+      },
+      "text": "task_open for T1105 answered {\"message\":\"Internal Server Error\"} at 03:48:55Z after the claim had committed; plan_read showed T1105 open. P2-N258's subject, and this node's own case again."
+    },
+    {
+      "id": "IE-109",
+      "at": "2026-12-08T04:04:18Z",
+      "source": "session",
+      "by": "session_015Vm2Mu5JuZHz18YsXByCB1",
+      "place": {
+        "node": "P2-N261"
+      },
+      "text": "test/orchestrate.test.ts parses the real orchestration/orchestrator.json and parseSettings refuses unknown top-level keys, so a settings section added without the parser fails npm test here."
     }
   ]
 }
