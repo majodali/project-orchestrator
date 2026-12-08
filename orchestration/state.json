@@ -53372,6 +53372,18 @@
         "maxMinutes": 60,
         "needsAtHand": "The node and step it was fired for, the role page and the node's criteria, in the answer to task_next."
       }
+    },
+    "node-verified": {
+      "name": "Owner accepts a verified node",
+      "steps": [
+        "The verification closes with its verdict on each criterion",
+        "The owner accepts the result"
+      ],
+      "bounds": {
+        "maxSteps": 2,
+        "maxMinutes": 60,
+        "needsAtHand": "The verdict on each criterion with its evidence, the pull request and the showcase, on the node's panel."
+      }
     }
   }
 }
