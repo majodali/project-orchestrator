@@ -1,9 +1,9 @@
 # Lead time read against a node's complexity and the value it delivered (P5-N121)
 
-Status: planned (T1077, 2026-12-08). Eleventh child of P5-N101,
-continual improvement built into the orchestrator. Reader: the session
-that specifies this node, the sessions that execute its children, and
-each check node's reviewer. The work is in
+Status: broken down (T1090, 2026-12-08; planned T1077, specified
+T1085). Eleventh child of P5-N101, continual improvement built into
+the orchestrator. Reader: the sessions that execute this node's three
+children, and each check node's reviewer. The work is in
 `majodali/project-orchestrator-service` and in this repository, both in
 this project's approved scope (RU-016), and needs no credential or
 setting the owner alone holds, so the start waits on nobody (D204).
@@ -25,11 +25,13 @@ there is one, so these may need to wait, or be entered as estimates."
 fixed five-level scale each; who may write each and when; what the
 service may not infer; what the measure answers and what the view
 shows; and how a project that later gains a target domain model fills
-the same two fields. **The owner's**, asked below as five parked
-decisions, are the two scales, who rates delivered value, the freeze on
-complexity, whether a missing complexity is derived, and the four terms.
-Parked means they stop no step and block only this node's done move
-(runs.md): the work is built on each default below.
+the same two fields. **The owner's** five parked decisions — the two
+scales, who rates delivered value, the freeze on complexity, whether a
+missing complexity is derived, the four terms — are all answered at
+this document's default, D660 to D664 on 2026-12-08. One parked ask
+stands, D670 from the specification: whether lead time's own figure
+excludes check nodes. Parked means it stops no step and blocks only
+this node's done move (runs.md).
 
 ## What was measured
 
@@ -60,25 +62,22 @@ methods named; each figure repeatable.
   owner's words of 2026-11-30, records formal and target domain models
   as a long-term goal of line P3; P3-N001's note says of it "Nothing is
   built for it now."
-- `orchestration/orchestrator.json` carries an `improve` section today,
-  holding `causeParent`, so part 4's setting joins a section that
-  exists.
+- `orchestration/orchestrator.json` carries an `improve` section today
+  holding `causeParent`, so part 4's setting joins one that exists.
 
 ## 1. Both figures are estimates, and the seam for a model
 
 The owner's answer offers two routes, a target domain model or
-estimates, and the measurement closes the first: no project has such a
-model and nothing is built for one. So **both figures are entered by
-hand now**, and each carries a `basis` saying where its level came
-from — `estimate` today, `model` when a project has one to read. The
-field is written by nothing in this node's work; it exists so that a
-project that gains a model fills the same two fields with no schema
-change and the measure's answer says which basis each figure had.
+estimates, and the measurement above closes the first. So **both
+figures are entered by hand now**, each carrying a `basis` saying where
+its level came from — `estimate` today, `model` when a project has one
+to read. The field is written by nothing in this node's work; it exists
+so that a project that gains a model fills the same two fields with no
+schema change, the measure's answer saying which basis each figure had.
 
-Neither figure waits. Lead time's own coverage starts from zero today
-for the same reason both of these do: the field is new. All three grow
-together from the moment this slice lands, and the measure reports the
-coverage with the figure (part 4).
+Neither figure waits. Lead time's own coverage starts from zero for the
+same reason both of these do: the field is new. All three grow from the
+moment P5-N141 lands, and part 4's measure reports the coverage.
 
 ## 2. Complexity: estimated by the planner, before the work
 
@@ -106,7 +105,7 @@ The five levels, fixed so that two sessions and two projects agree:
 | 5 | A new mechanism, or a change whose shape is not known until work starts. |
 
 A node whose planner entered none is **unrated**, counted as such and
-read against nothing. The service derives no level (ask 4): the
+read against nothing. The service derives no level (D663): the
 measurement above says there is no field to derive one from.
 
 ## 3. Delivered value: the owner's, and inherited down
@@ -171,28 +170,33 @@ owner's control sits there.
 
 ## How the work splits
 
-Two slices, because they write to two repositories and a child writes
-to one (the planner's page, the break down step). The **specify** step
-therefore closes `next: break down`, not `execute`, and enters:
+**Three children**, entered by the break down step T1090 on
+2026-12-08. The specification cut this plan's first slice in two at the
+seam between recording a figure and reading it, so each slice is usable
+alone; a child writes to one repository (the planner's page).
 
-| # | Child | Repository | After |
-|---|---|---|---|
-| 1 | The two figures, the measure's answer and the view's two readings | service | — |
-| 2 | The field rules for the node record's new fields | this repo | child 1 |
+| Node | Title | Repository | After | Criteria |
+|---|---|---|---|---|
+| P5-N141 | Complexity and delivered value recorded on a node | service | — | 1–8, 13, 14, 17 |
+| P5-N142 | Lead time by complexity level and by value level | service | P5-N141 | 9–12 |
+| P5-N143 | Field rules for every field the node record carries | this repo | P5-N141 | 15 |
 
-Child 2 is more than this node's own two fields: **P5-N114 added
+Criterion 16 binds all three, and the specification amends criteria 2,
+3, 6, 7, 9, 12 and 15 and adds a seventeenth, which the children carry
+at these numbers. P5-N143's title replaces the specification's "The
+node record's field rules in the process pages", an article in front of
+a project term (node-titles.md, rule 8); its work is more than this
+node's own two fields, because **P5-N114 added
 `added` to the node and `opened` to the decision and no page carries
-either**, and P5-N101's criterion 17, which child 9 (P5-N119) holds,
-names `improvements` and `flows` only. Child 2 closes that gap in the
-same act as its own, so docs/process/state-model.md states every field
-the record carries.
+either** and `criteria` belongs to no other node, while P5-N101's
+criterion 17, which P5-N119 holds, names `improvements` and `flows`
+only.
 
-This node enters its specify step with no fence, as its siblings in the
-service repository do, and gains one with an acceptance check by
-`node_update` before an execute task opens; a root fence over the
-service repository is the owner's and **D609 on P5-N096 already asks
-for one**, so nothing here opens a second ask (P5-N101's
-specification, The fence).
+P5-N141 and P5-N142 enter with no fence, as their siblings in the
+service repository do, each gaining one with an acceptance check before
+its execute task opens; **D609 on P5-N096 already asks** for the root
+fence over that repository. P5-N143 carries `p5-n101-pages`, the derived
+fence P5-N119 holds, and no acceptance check: its oracles sit in `docs/`.
 
 ## Criteria
 
@@ -281,8 +285,8 @@ Coverage starts now, and the measure says so.
 
 ## Terms introduced
 
-Four, each asked below for ratification or striking (ask 5), and each
-given a row in docs/vocabulary.md by child 2 if ratified.
+Four, all ratified as written by D664 on 2026-12-08, and each given a
+row in docs/vocabulary.md by P5-N143.
 
 - **complexity level**: a node's place on the project's fixed
   five-level complexity scale, estimated before its work begins.
