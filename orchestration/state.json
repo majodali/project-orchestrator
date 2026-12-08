@@ -41918,6 +41918,27 @@
       "summary": "Move post-commit checks (fire, watch, run-done, triager) out of the write request into a queued invocation drained via the existing FIFO queue, so a write answers as soon as it commits.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1147",
+      "node": "P2-N256",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrKvR6RMTpjhRVXsJn",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T05:48:03Z",
+      "closed": null,
+      "base": "a96e69fc1762d3582382327e6829eefdc3db4e62",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: fix docs/open-risks.md R24 status to reflect the recorded round and resolve PR #260's conflict with main",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

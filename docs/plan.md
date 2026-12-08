@@ -45,7 +45,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- The rework rule on the pages (P2-N256) [verifying]
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing]
 - The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [verifying]
 
@@ -57,6 +56,7 @@ Gated nodes:
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1086
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
+- The rework rule on the pages (P2-N256) [verifying] — T1147
 - Scheduled task prompts reduced to a few lines (P2-N265) [planned] — T1144
 - A write answered as soon as it commits (P2-N276) [majodali/project-orchestrator-service] [executing] — T1146
 
