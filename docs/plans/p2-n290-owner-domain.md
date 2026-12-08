@@ -108,11 +108,10 @@ parameter is not empty, and four resources that carry it:
    `Stage: "$default"`, no `ApiMappingKey`, so the domain maps at its root
    and `/view`, `/health` and `/mcp/<owner>/<repo>` answer at the paths
    they answer at today.
-4. `AWS::Route53::RecordSet` — an A alias in the hosted zone the
-   parameter names, `Name` the domain, `AliasTarget` the domain name
-   resource's `RegionalDomainName` and `RegionalHostedZoneId`
-   (CloudFormation Template Reference, `AWS::ApiGatewayV2::DomainName`,
-   read 2026-12-08). IPv6 (a second AAAA alias) is not in this slice.
+4. `AWS::Route53::RecordSet` — an A alias in the hosted zone the parameter
+   names, `Name` the domain, `AliasTarget` the domain name resource's
+   `RegionalDomainName` and `RegionalHostedZoneId` (CloudFormation
+   Template Reference, `AWS::ApiGatewayV2::DomainName`, read 2026-12-08).
 
 `DisableExecuteApiEndpoint` is **not** set, so the execute-api address
 keeps answering (§5). Raw resources, not SAM's `Domain` property on the
