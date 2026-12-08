@@ -60188,6 +60188,16 @@
         "node": "P2-N267"
       },
       "text": "T1183 on P2-N267 (execute) closed stale at 2026-12-08T22:17:24Z: past its deadline 2026-12-08T17:32:49Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T16:32:49Z (task_open)."
+    },
+    {
+      "id": "IE-204",
+      "at": "2026-12-08T22:28:35Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N153"
+      },
+      "text": "task_close for T1192 on P5-N153 (verify) refused at 2026-12-08T22:28:35Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
     }
   ],
   "flows": {
