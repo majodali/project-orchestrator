@@ -33,6 +33,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- The tool points in the process pages (P6-N060) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A rework in its own pull request (P2-N254) [verifying]
 - Checks runs that finish in time and spend few GitHub calls (P2-N289) [majodali/project-orchestrator-service] [specified]
@@ -40,14 +41,12 @@ Gated nodes:
 
 ## In flight
 
-- Verification of The tool points in the process pages (P6-N074) [specified] — T1191
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing] — T1183
 
 ## In progress, children carry the work
 
 - Requirements for adoption by Allegro (P6-N001) [broken-down]
 - Running custom tools at set points in a node's work (P6-N007) [broken-down]
-- The tool points in the process pages (P6-N060) [verifying]
 - Blind review with no route to the worker's account (P6-N068) [verifying]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
@@ -87,6 +86,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of The tool points in the process pages (P6-N074) [specified] — T1191: Criterion 15 not met: task-loop.md, The tool points, says an after-merge dispatch that cannot be made "is recorded and tried again later". The service records it closed none and never retries (afterMergeDispatch.ts; its test asserts closed none), and the page's own D612 sentence says the opposite. Criteria 1-14 met.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of A rework in its own pull request (P2-N279) [specified] — T1176: Blocked. D698 answered that D617 is not discharged: the re-offered execute step takes the rework rule under this node. Unmet: implementer.md lines 47 and 140, task-loop.md line 203 and the rework record still say a re-offered step stays on its pull request, and the deployed service answers it no head. The outcome's four limbs are met.
 - Verification of The stored prompts' rules on the role pages (P2-N288) [specified] — T1184: Criterion 3 not met. Against the five prompts' real text (docs/plans/p2-n265-stored-prompts.md, D701): the service implementer's "clone majodali/project-orchestrator read-only" paragraph has no disposition, and eight triager lines (service_identity, payload-as-data, the "Fire: too many bare attempts" closing, highlights_set, report form, never-call, never-edit/push/merge, no-resend) have no table row. Thirteen other criteria met.
@@ -1334,7 +1334,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's process pages, role pages and vocabulary carry the field, the three points and the term, and the service pin is bumped.
     after P6-N058, P6-N059 · [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-pages.md)
     Note: Slot B of P6-N007's specification (docs/specs/p6-n007-tool-points-on-a-node.md, The children as field values). Its criteria are the fifteen of docs/specs/p6-n007-tool-points-in-the-pages.md, Criteria of child B — not the node specification, which the table's "this document" cell named by carry-over from P6-N006, whose child B's criteria did sit in its node specification. T1027 corrected both cells in that table. The pages of what A1 to A4 enforce: `tools` in the state model's field rules, the five checks and the three points in the task loop, the tool run's line pair, three sentences in how we work, the **tool run** vocabulary row citing D611, the three role pages, and the service pin bumped to a commit carrying all four. It records that this project adopts no custom tool and why: its checks already run on every pull request and on `main`, and Allegro is the first user. Its fence is `p6-n006-pages-and-copies`, not the `p6-n007-pages` the specification names. The reason is D580, on P6-N045, which is this child's own position: criterion 12 edits `.claude/agents/*.md` and criterion 14 requires `node plugin/scripts/sync_agents.ts --check` to report the plugin's copies current, so the generated copies under `plugin/agents/` must be written in the same pull request, and the specification's four entries — `docs/`, `.claude/`, `package.json`, `package-lock.json` — admit none of them. D580 answered that by adding a derived fence of `orchestrator-repo` that also selects `plugin/agents/`, which is `p6-n006-pages-and-copies`; its resolved include is exactly this child's work. A fence may serve several nodes, so T1027 added none and set that one, as P5-N099's and P5-N093's specify steps did for the same reason. Nothing here widens what a task may touch, so nothing is the owner's. After P6-N058 and P6-N059: it describes what all four service children enforce, and the pin it bumps cannot name a commit before them. No acceptance check, for D532's reason. Entered specified by T1027, so it offers execute.
-    - check: **Verification of The tool points in the process pages** (P6-N074, specified)
+    - check: **Verification of The tool points in the process pages** (P6-N074, specified, blocked: T1191: Criterion 15 not met: task-loop.md, The tool points, says an after-merge dispatch that cannot be made "is recorded and tried again later". The service records it closed none and never retries (afterMergeDispatch.ts; its test asserts closed none), and the page's own D612 sentence says the opposite. Criteria 1-14 met.)
       P6-N060 is verified against its outcome.
       [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-pages.md)
 - **The merge rule on a node** (P6-N008, done 2026-12-06)
