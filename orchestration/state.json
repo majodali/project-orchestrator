@@ -5058,6 +5058,39 @@
       "note": "Child 2 of the three P5-N121's specification cuts (docs/specs/p5-n121-lead-time-correlation.md, The children as they are to be entered), entered by the break down task T1090, 2026-12-08. Its criteria are P5-N121's 9 to 12 and 16, kept at the parent's numbering; 16 binds every child. It waits on P5-N141, whose two fields it reads, and reuses that child's inheritance walk rather than writing a second one.\n\nWhat that specification adds for this child. `leadTime` (`src/model/projectMeasures.ts:484`) already answers a `detail` of `count` and `excludedForNoAddedField`, and `MeasureFigure` (28) types `detail` as `Record<string, unknown>`, so the new keys join the two rather than replacing them and need no schema change (refinement 2): `byComplexity`, `byValue`, `coverage`, `minimumPerCell` and `excludedCheckNodes`. A cell is `{ median, count }`, or `{ median: null, count, reason }` below `minimumPerCell`. Both tables count `kind: \"work\"` only, because a check node has no plan or specify step and so can carry no complexity, and 224 of the 485 done nodes are verifications (refinement 3); `excludedCheckNodes` names the check nodes done in the window that carried an `added` field. The page's lead-time panel is new — the measures page (`src/view/measuresPage.ts:44`) shows no `detail` today — and reads the nearest window, the last 7 days, naming it, `cell` (35) being the dash-with-`title`-reason idiom a thin cell reuses (refinement 4). `minimumPerCell` joins `ImproveSettings` (`src/improve/settings.ts:38`) parsed as `causeParent` is, default 3, and the pull request names the value it ran with.\n\nD670 stands open and parked on P5-N121: whether lead time's own figure excludes check nodes too. Its default leaves the figure as D605 defined it, which is what this child is built on; the headline `leadTime.value` is P5-N114's delivered figure and this child does not change it unless the owner's answer says to.\n\nEnters with no fence, as P5-N141 does, for the same reason, and gains one with an acceptance check by `node_update` before its execute task opens."
     },
     {
+      "id": "P5-N143",
+      "kind": "work",
+      "title": "Field rules for every field the node record carries",
+      "outcome": "Every field the node record carries has a rule on a process page, and each term the owner ratified has a vocabulary row.",
+      "stage": "specified",
+      "parent": "P5-N121",
+      "repository": "majodali/project-orchestrator",
+      "fence": "p5-n101-pages",
+      "criteria": [
+        {
+          "id": "15",
+          "text": "docs/process/state-model.md gains field rules for `complexity` and `value`, for `added` and `opened`, which P5-N114 added and no page carries, and for `criteria`, which belongs to no other node; `questions` and `tools` are left to P6-N053 and P6-N007's pages child. docs/vocabulary.md gains a row for each term the owner ratifies, and `node plugin/scripts/sync_agents.ts --check` passes where a role page changed."
+        },
+        {
+          "id": "16",
+          "text": "No pull request of this node edits a file the service owns, and `npm run check`, `npm test`, `npm run lint` and `npm run format` pass at each pull request's head in the repository it writes to (P5-N101, criterion 18)."
+        }
+      ],
+      "after": [
+        "P5-N141"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n121-lead-time-correlation.md",
+        "spec": "docs/specs/p5-n121-lead-time-correlation.md"
+      },
+      "added": "2026-12-08T03:03:57Z",
+      "done": null,
+      "note": "Child 3 of the three P5-N121's specification cuts (docs/specs/p5-n121-lead-time-correlation.md, The children as they are to be entered), entered by the break down task T1090, 2026-12-08. Its criteria are P5-N121's 15 and 16, kept at the parent's numbering. It writes to this project's coordinating repository, `majodali/project-orchestrator`, not to its parent's, so `repository` is set on the node itself and the service never offers or fires it under the service repository.\n\nTitled \"Field rules for every field the node record carries\", not the specification's \"The node record's field rules in the process pages\": rule 8 of docs/process/node-titles.md forbids an article in front of a project term, and the outcome is the rules themselves rather than the pages that hold them. Nothing else about the child changes.\n\nIt waits only on P5-N141, whose two fields it describes, and not on P5-N142, which adds no field (RU-018).\n\nWhat that specification adds for this child. The five lines of each scale go into docs/process/state-model.md, read against the service's own table at the commit that table names, the two copies checked by nobody automatically and this child's review being where they are read side by side (refinement 5). A rule for `criteria` goes in beside the node's two new fields and the decision's `opened`, `criteria` belonging to no other node while `questions` is P6-N053's and `tools` is P6-N007's pages child's, each named in their own documents (refinement 6). D664 was answered on 2026-12-08, ratifying all four terms as written, so docs/vocabulary.md gains a row for each of complexity level, delivered value, basis and inherited value.\n\nFenced by `p5-n101-pages`, the derived fence P5-N119 already carries — this repository's `docs/`, `.claude/` and `plugin/agents/`, with the three rendered files excluded — so it needs no `fence_add`. It carries no acceptance check: every oracle for this work sits inside `docs/`, so no path is provably disjoint from that fence (docs/process/state-model.md, The disjointness rule)."
+    },
+    {
       "id": "P5-N135",
       "kind": "work",
       "title": "Title round due",
