@@ -38434,6 +38434,27 @@
       "summary": null,
       "notes": null,
       "taken": "delegated"
+    },
+    {
+      "id": "T1085",
+      "node": "P5-N121",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrcoufNs7192oZPBWz",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T02:32:25Z",
+      "closed": null,
+      "base": "7b0bc2c93a9af41d9d4c6401f9dad05b8ef32964",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P5-N121: carry the plan's sixteen criteria to the depth the work needs, name the fence and the acceptance check, and say whether the node offers execute or break down.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
