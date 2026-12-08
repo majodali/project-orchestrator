@@ -50,7 +50,6 @@ Gated nodes:
 - Verification of The review of the entire tree's titles and when it recurs (P5-N136) [specified] — T1106
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [executing] — T1107
 - The improvement loop in the process pages (P5-N119) [executing] — T1108
-- Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [broken-down] — T1100
 - Every error the service catches, on an errors page in the UI (P2-N266) [majodali/project-orchestrator-service] [executing] — T1104
 - A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [planned] — T1105
 
@@ -77,6 +76,7 @@ Gated nodes:
 - Plan state held in the service's store and mirrored to git (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - A rework in its own pull request (P2-N254) [broken-down]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
+- Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [broken-down]
 
 ## Waiting on a dependency
 

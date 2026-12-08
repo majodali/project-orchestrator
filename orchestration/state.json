@@ -39497,7 +39497,7 @@
       "id": "T1100",
       "node": "P2-N262",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqcGPR88AHTSvnddJm",
@@ -39506,13 +39506,19 @@
         "out": null
       },
       "opened": "2026-12-08T03:41:24Z",
-      "closed": null,
+      "closed": "2026-12-08T04:01:55Z",
       "base": "d8529bfc79e937255afcc74d4bba6e43d6928b60",
       "ref": null,
-      "pr": null,
-      "summary": "Break down P2-N262 into children, one per the specification's steps E1-E4, each with a title, outcome, criteria in the plan document and its fence.",
+      "pr": "majodali/project-orchestrator#274",
+      "summary": "Broke P2-N262 into four children, entered specified with their own criteria: P2-N266 the error line, journal line and errors page; P2-N267 the killed request; P2-N268 the read-only tool; P2-N269 the devops role page here. Added the derived fence p2-n262-devops-page and P2-N269's acceptance check. Corrected the plan's call-site count.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan for diagnosing a service error, with its four children",
+          "path": "docs/plans/p2-n262-service-errors.md"
+        }
+      ]
     },
     {
       "id": "T1101",
@@ -51793,6 +51799,36 @@
         "node": "P2-N261"
       },
       "text": "task_close for T1105 on P2-N261 (specify) refused at 2026-12-08T04:01:43Z: majodali/project-orchestrator#275 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
+    },
+    {
+      "id": "IE-105",
+      "at": "2026-12-08T04:01:55Z",
+      "source": "session",
+      "by": "session_015Vm2MqcGPR88AHTSvnddJm",
+      "place": {
+        "node": "P2-N262"
+      },
+      "text": "task_next answered P2-N262 with repository majodali/project-orchestrator-service, but task_open with that repository was refused: \"P2-N262 belongs to majodali/project-orchestrator\"."
+    },
+    {
+      "id": "IE-106",
+      "at": "2026-12-08T04:01:55Z",
+      "source": "session",
+      "by": "session_015Vm2MqcGPR88AHTSvnddJm",
+      "place": {
+        "node": "P2-N262"
+      },
+      "text": "Two node_add calls answered \"Internal Server Error\" having committed. The first (P2-N266) landed; the resend with the same idempotencyKey answered the first write, so no duplicate."
+    },
+    {
+      "id": "IE-107",
+      "at": "2026-12-08T04:01:55Z",
+      "source": "session",
+      "by": "session_015Vm2MqcGPR88AHTSvnddJm",
+      "place": {
+        "node": "P2-N262"
+      },
+      "text": "The 300-line bound on a hand-written plan is tight for a node with four children and 15 criteria: this page was cut from 302 to 299 lines to carry each child's criteria list."
     }
   ]
 }
