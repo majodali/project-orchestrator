@@ -51609,6 +51609,16 @@
         "node": "P5-N138"
       },
       "text": "task_close for T1096 on P5-N138 (verify) refused at 2026-12-08T03:53:10Z: refused: showcase entry \"report\" is not in majodali/project-orchestrator-service#217's tree at its head (74b0b0e). Nothing was committed."
+    },
+    {
+      "id": "IE-98",
+      "at": "2026-12-08T03:54:45Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N144"
+      },
+      "text": "task_close for T1103 on P5-N144 (verify) refused at 2026-12-08T03:54:44Z: refused: main moved from 6b99a7e043db05ed1d4a8c536796a53d0fa5789d since it was read; 3 attempts over 15474ms, the branch kept moving. Nothing was committed; try again"
     }
   ]
 }
