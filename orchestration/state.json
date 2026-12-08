@@ -12559,7 +12559,7 @@
       "kind": "work",
       "title": "The deadline rule and the progress report in the service",
       "outcome": "The service closes every open task past its deadline as stale, in task_next and task_check_quiet by one shared function, records a session's progress report through task_progress, and names the passed deadline in the refusals a woken session meets.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N261",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -12636,6 +12636,25 @@
       "added": "2026-12-08T04:14:33Z",
       "done": null,
       "note": "Child B of P2-N261, entered by its break down task T1113. The specification's §3 to §8 and findings 2, 3 and 4 are the depth: the three fields, the one deadline function and its precedence, task_progress with its refusals and no-op, where the rule runs and what its reads cost, and the refusal a woken session meets. Independent of child A: the service's own parser defaults enabled false when the section is absent."
+    },
+    {
+      "id": "P2-N277",
+      "kind": "check",
+      "title": "Verification of The deadline rule and the progress report in the service",
+      "outcome": "P2-N271 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N271",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n261-task-deadline.md",
+        "spec": "docs/specs/p2-n261-task-deadline.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N272",
@@ -40436,7 +40455,7 @@
       "id": "T1117",
       "node": "P2-N271",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Msjm9aLoLuxuVXeUrt",
@@ -40445,11 +40464,11 @@
         "out": null
       },
       "opened": "2026-12-08T04:15:50Z",
-      "closed": null,
+      "closed": "2026-12-08T05:00:31Z",
       "base": "6bf217cf085dd4a57c7f00b87b119ab6b92803ee",
-      "ref": null,
-      "pr": null,
-      "summary": "Add estimateMinutes/lastUpdate/staleDeadline fields, taskDeadline.ts, task_progress tool, taskLiveness settings, and wire task_next/task_check_quiet to close tasks past deadline.",
+      "ref": "3fe6606638467f8fd10a57ac9e298afc826e7fcb",
+      "pr": "majodali/project-orchestrator-service#224",
+      "summary": "Added estimateMinutes on nodes, lastUpdate/staleDeadline on tasks, the shared taskDeadline function, taskLiveness settings, and task_progress. task_next and task_check_quiet now close deadline-past tasks via that one function, gated on taskLiveness.enabled alone. node_update and a plan/specify task_close can set estimateMinutes. Build, test, lint and format all pass; PR #224 opened, not merged.",
       "notes": null,
       "taken": "service"
     },
@@ -51850,6 +51869,21 @@
       "rationale": "Opened by the service's fire check (P2-N048, design 2 and 3).",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D686",
+      "node": "P2-N271",
+      "question": "Specification criterion 15 and the parent plan's criterion 18 both name `npm run check` among this child's pull-request checks, but this repository's package.json has no `check` script (only build, test, lint, format, matching this repo's own CLAUDE.md). Should a `check` script be added here, or is the mention a carry-over that means N/A for this repository (which holds no state file of its own to check)?",
+      "options": [
+        "Add an npm run check script to this repository",
+        "Read criterion 15/18's mention of npm run check as N/A for this repository"
+      ],
+      "default": "Read criterion 15/18's mention of npm run check as N/A for this repository",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1117 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -53230,6 +53264,16 @@
         "node": "P5-N148"
       },
       "text": "gh api is refused for majodali/project-orchestrator-service, so a reviewer reads it from a clone and cannot enumerate its pull requests to prove a branch was used by no other one."
+    },
+    {
+      "id": "IE-124",
+      "at": "2026-12-08T05:00:31Z",
+      "source": "session",
+      "by": "session_015Vm2Msjm9aLoLuxuVXeUrt",
+      "place": {
+        "node": "P2-N271"
+      },
+      "text": "GitHub Actions' Checks workflow (pull_request trigger) never ran for PR #224: 0 check-runs, only a queued 'claude' app check-suite. Local build/test/lint/format all passed."
     }
   ]
 }

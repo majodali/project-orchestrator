@@ -22,6 +22,7 @@ Open decisions:
 - D683 on A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service]: Ratify or strike the two terms the specification introduces: the deadline's source (which of the three rules set a deadline - the window, a reported ETA or the 24-hour cap) and a dormant deadline (the rule deployed with taskLiveness.enabled false, computing the 24-hour cap alone, so nothing changes until the pages tell sessions how to report). Default: Ratify both
 - D684 on The rework rule on the pages (P2-N256): PR #262's merge - and so P2-N256's criterion 8 - now waits on a rework on P5-N093 (P5-N136's hold) that merges main into #262's branch to resolve a docs/vocabulary.md conflict with P6-N009's terms, keeping both sections. That rework is outside this node's own task. Wait for that rework and PR #262's merge, then a later task finishes criterion 8, or something else? Default: Wait for the P5-N093 rework to resolve the conflict and PR #262 to merge, then a later task finishes criterion 8
 - D685 on Scheduled task prompts reduced to a short bootstrap (P2-N265): Fire: too many bare attempts: P2-N265 plan has been fired twice since its last close with no task opened by the sessions those fires started. Default: acknowledge
+- D686 on The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service]: Specification criterion 15 and the parent plan's criterion 18 both name `npm run check` among this child's pull-request checks, but this repository's package.json has no `check` script (only build, test, lint, format, matching this repo's own CLAUDE.md). Should a `check` script be added here, or is the mention a carry-over that means N/A for this repository (which holds no state file of its own to check)? Default: Read criterion 15/18's mention of npm run check as N/A for this repository
 
 Gated nodes:
 
@@ -55,7 +56,6 @@ Gated nodes:
 - Each improvement confirmed against its figure (P5-N118) [majodali/project-orchestrator-service] [verifying] — T1123
 - Field rules for every field the node record carries (P5-N143) [verifying] — T1129
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing] — T1130
-- The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [executing] — T1117
 
 ## In progress, children carry the work
 
@@ -81,6 +81,7 @@ Gated nodes:
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [broken-down]
 - A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [broken-down]
+- The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
 
@@ -692,9 +693,9 @@ Documents: [plan](plans/orchestration-service.md).
     This project's orchestration/orchestrator.json carries the taskLiveness settings with the deadline's numbers and enabled false, names task-quiet among the triager's events, the plugin's parser accepts the section, and docs/open-risks.md records the enumerated-list fault.
     [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
     Note: Child A of P2-N261, entered by its break down task T1113. The specification's §2, §11 and finding 1 are the depth. No dependency: it repairs P2-N211's signal for the next incident on its own, before any of child B. Unfenced while D682 is open: no fence in the registry admits orchestration/orchestrator.json, and a root fence is the owner's.
-  - **The deadline rule and the progress report in the service** (P2-N271, executing) [majodali/project-orchestrator-service]
+  - **The deadline rule and the progress report in the service** (P2-N271, verifying) [majodali/project-orchestrator-service]
     The service closes every open task past its deadline as stale, in task_next and task_check_quiet by one shared function, records a session's progress report through task_progress, and names the passed deadline in the refusals a woken session meets.
-    [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
+    [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md) · 1 open decision
     Note: Child B of P2-N261, entered by its break down task T1113. The specification's §3 to §8 and findings 2, 3 and 4 are the depth: the three fields, the one deadline function and its precedence, task_progress with its refusals and no-op, where the rule runs and what its reads cost, and the refusal a woken session meets. Independent of child A: the service's own parser defaults enabled false when the section is absent.
   - **Each open task's last update and deadline in the UI** (P2-N272, specified) [majodali/project-orchestrator-service]
     The node panel and the node's page show, for each open task, the time since its last activity, its last update's note, its ETA and the deadline it will close at, beside P2-N211's quiet badge.
