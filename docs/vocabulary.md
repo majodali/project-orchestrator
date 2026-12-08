@@ -343,3 +343,18 @@ criterion 16.
 | Term | Meaning | Ratified in |
 |---|---|---|
 | <a id="def-plan-line"></a>plan line | The `P<n>` namespace a node's identifier begins with, which `node_add`'s `line` argument names and `highWater` counts. | [the plan of P5-N099](plans/p5-n099-plan-line-names.md#the-field) |
+
+## Ratified 2026-12-07, the review rules
+
+Introduced by [the plan of P6-N009](plans/p6-n009-review-rules.md),
+T971 on node P6-N009, and ratified by the owner as **D616**,
+2026-12-07: *higher review* and *review report* with the plan's
+wording; the third, the plan's *withholding claim*, renamed **blind
+review claim** by the owner, its definition unchanged (the setting's
+key keeps the name `withholdWorkerAccount`).
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-blind-review-claim"></a>blind review claim | A verify claim answered while `review.withholdWorkerAccount` is on, carrying the diff and the node's documents and omitting the pull request's description and the worker's close summaries. | [the plan of P6-N009](plans/p6-n009-review-rules.md), Terms introduced; D616 |
+| <a id="def-higher-review"></a>higher review | The verification of a node with work children, read against the questions its specification fixes, not criteria. | [the plan of P6-N009](plans/p6-n009-review-rules.md), Terms introduced; D616 |
+| <a id="def-review-report"></a>review report | The full text of one review round, carried at the verify close and written as a file in the state repository. | [the plan of P6-N009](plans/p6-n009-review-rules.md), Terms introduced; D616 |

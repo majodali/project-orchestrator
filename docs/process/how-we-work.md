@@ -78,6 +78,18 @@ A node offers no step while it is held or parked, waits for a dependency
 or for approval, has an open task or an open decision, or stands below a
 held node. A task open for over 24 hours is closed `stale`.
 
+A review's claim can be a **blind review claim**: a `review` setting
+gives it the diff and the node's documents and withholds the pull
+request's description and the worker's close summaries ([the task
+loop](task-loop.md#the-blind-review-claim)). `task_open` of `verify`
+refuses the session that closed the check node's previous round
+([the task loop](task-loop.md#the-verify-refusal)). A parent with
+work children gets a **higher review**, verified against its
+specification's `questions` rather than criteria ([the task
+loop](task-loop.md#the-higher-review)). Every round is kept as a
+**review report**, a file under `orchestration/reviews/` ([the task
+loop](task-loop.md#the-review-report)).
+
 A decision can be `parked` instead, stopping no step and blocking
 only its node's merge until closed; a node's `budget` stops the
 service's fire, not its open tasks, and opens one decision when
