@@ -41979,7 +41979,7 @@
       "id": "T1146",
       "node": "P2-N276",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtrjdF4jUb38tAyAVf",
@@ -41988,11 +41988,11 @@
         "out": null
       },
       "opened": "2026-12-08T05:46:18Z",
-      "closed": null,
+      "closed": "2026-12-08T06:33:44Z",
       "base": "309d9ef1b26a3b1491c29dbdb84215fb9a28cb37",
       "ref": null,
-      "pr": null,
-      "summary": "Move post-commit checks (fire, watch, run-done, triager) out of the write request into a queued invocation drained via the existing FIFO queue, so a write answers as soon as it commits.",
+      "pr": "majodali/project-orchestrator-service#228",
+      "summary": "Moved the four post-commit checks and the backlog resume into src/model/postCommitChecks.ts, shared by a new queued checks run (src/checks/) and the unchanged in-request fallback; a write now answers at its commit. Build/tests/lint/format/sam/bundle pass. The live measured run (criteria 9, 12, 13) needs deployment first.",
       "notes": null,
       "taken": "service"
     },
@@ -53348,6 +53348,22 @@
       "rationale": "Asked by T1151 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D699",
+      "node": "P2-N276",
+      "question": "Criteria 9's live-run timing, 12 (the fifty-write measured run) and 13 (the queue drain) need this fix deployed first — this session has no deploy/AWS access, and my own 11-write trial against the live, undeployed service reproduced the pre-fix bug exactly (11/11 timed out at ~29s, each still committing) before I stopped rather than add ~39 more 29-second holds and journal commits to the live backlog for no further proof. How should the live measured run be sequenced?",
+      "options": [
+        "Deploy this PR once reviewed, then a session with deploy/CloudWatch access runs the full fifty-write measured run and records it in a follow-up task on this same node, closing criteria 9, 12 and 13 then",
+        "Accept the eleven-write pre-fix trial already recorded in the PR as sufficient evidence, and strike or reword criteria 9's live-run clause, 12 and 13",
+        "The owner runs the fifty-write measured run themselves against the live deployed endpoint and reports the numbers back for this node to close"
+      ],
+      "default": "Deploy this PR once reviewed, then a session with deploy/CloudWatch access runs the full fifty-write measured run and records it in a follow-up task on this same node, closing criteria 9, 12 and 13 then",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1146 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -55079,6 +55095,16 @@
         "node": "P6-N071"
       },
       "text": "gh api is refused for majodali/project-orchestrator-service, so a reviewer cannot read a pull request's comments there, only the description plan_read carries."
+    },
+    {
+      "id": "IE-158",
+      "at": "2026-12-08T06:33:44Z",
+      "source": "session",
+      "by": "session_015Vm2MtrjdF4jUb38tAyAVf",
+      "place": {
+        "node": "P2-N276"
+      },
+      "text": "The measured-run method (spec §8) has no safeguard against running it pre-deploy, which actively worsens the live backlog; it should say to run it only after the fix deploys."
     }
   ],
   "flows": {
