@@ -1255,6 +1255,80 @@
       "stage": "broken-down",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The review section is read as the fire, watch, triager and measure sections are: absent, malformed or wrongly typed reads as the defaults and throws nothing; a test shows each of the three."
+        },
+        {
+          "id": "2",
+          "text": "withholdWorkerAccount is false as shipped and in this project's own file, and a claim with it off answers today's, each description in full; a test shows the claim unchanged."
+        },
+        {
+          "id": "3",
+          "text": "With it on, the claim carries every changed file of each pull request — path, status, a rename's two paths, lines added and removed — whatever the diff's size."
+        },
+        {
+          "id": "4",
+          "text": "With it on, it carries the patch, cut at diffBytes, and the node's plan and specification at the claim's commit, cut at documentBytes, each cut marked; a test shows one over the cap."
+        },
+        {
+          "id": "5",
+          "text": "With it on, it omits each description and every execute task's summary, marked withheld rather than dropped, and keeps the planning summaries and the failed round's record; tests show each."
+        },
+        {
+          "id": "6",
+          "text": "A failed read of GitHub or of a document never fails a claim: the answer names what could not be read and why, and the claim commits; a test shows it."
+        },
+        {
+          "id": "7",
+          "text": "The diff and the documents are bounded by their own caps, not by P2-N081's envelope budget, shortened naming every cut, and the pull request says how the two bounds sit together."
+        },
+        {
+          "id": "8",
+          "text": "task_open of a verify step is refused when the caller's session closed the check node's previous verify, naming that task, its session and when it closed; it is not refused on the first round, on a task closed stale, or on one whose session is null, and the answer names the task it read. Tests show all four."
+        },
+        {
+          "id": "9",
+          "text": "A node carries questions: absent, or 1 to 10 strings of at most 200 characters; a specify close applies it at closed, node_add takes it and node_update corrects it."
+        },
+        {
+          "id": "10",
+          "text": "A specify close at closed with next: \"break down\" is refused without questions, naming the node; questions counts as the node's scope, and a node_update of it while an open execute or verify task stands on the node is refused, naming it."
+        },
+        {
+          "id": "11",
+          "text": "The check node of a parent with work children is a higher review, derived and carrying no new field: its claim answers the parent's questions, says so, and names its docs.spec where it has none."
+        },
+        {
+          "id": "12",
+          "text": "The service fires such a check node's verify through the reviewer-higher target of the node's repository, falls back to reviewer when none is configured, and says which it used in the fire report; tests show both."
+        },
+        {
+          "id": "13",
+          "text": "A verify close at closed, blocked or needs-judgment carries report, at least one character and at most 60 000; one without it is refused naming the node, one over the cap naming the cap."
+        },
+        {
+          "id": "14",
+          "text": "The service writes each round to the state repository at orchestration/reviews/<verified node>/<round>-<task>.md, in the close's own commit, opening with the node, the check node, the task, status, session, model, date and pull requests, then the report."
+        },
+        {
+          "id": "15",
+          "text": "That path is in the service's own writable allowlist, so this repository's CI guard covers it through plugin/scripts/lib/service-owned-paths.ts with no change to .github/, and plan-state check and invariant 9 pass over a tree carrying report files."
+        },
+        {
+          "id": "16",
+          "text": "The node's page in the view links every round of it, newest first, with the round number, task, status and date."
+        },
+        {
+          "id": "17",
+          "text": "docs/process/task-loop.md carries the withholding claim, the verify refusal, the higher review and the report file; docs/process/state-model.md carries questions; .claude/agents/reviewer.md says what a withholding claim gives and omits and that a refused verify is not retried, with node plugin/scripts/sync_agents.ts --check current; and docs/vocabulary.md carries a row per ratified term."
+        },
+        {
+          "id": "18",
+          "text": "Build, tests, lint and format pass on each pull request, no existing test changes except to add, and no pull request changes a file the service owns."
+        }
+      ],
       "after": [
         "P6-N006"
       ],
