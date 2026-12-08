@@ -1184,7 +1184,10 @@
       "parent": "P6-N007",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1204: Criterion 13 still not met: as PR #305 corrects them, task-loop.md:366-368 and vocabulary.md:426 now say the opposite — toolRuns is written at the verify close (loop.ts:1479) and stays on the closed task, not only while it is open. The other thirteen met; service suite at pin 081b3f7 passes, 2236."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -47139,7 +47142,7 @@
       "id": "T1204",
       "node": "P6-N075",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtPtqHkmx48YDxEJ5u",
@@ -47148,13 +47151,103 @@
         "out": null
       },
       "opened": "2026-12-08T23:03:03Z",
-      "closed": null,
+      "closed": "2026-12-08T23:10:56Z",
       "base": "1b2caf3218270060c0e00f4cfad00deaf4234dbb",
       "ref": null,
       "pr": null,
-      "summary": "Higher review of P6-N007 (custom tools at set points in a node's work) against its specification's questions, round 2 after T1201 closed blocked on criterion 13.",
+      "summary": "Criterion 13 still not met: as PR #305 corrects them, task-loop.md:366-368 and vocabulary.md:426 now say the opposite — toolRuns is written at the verify close (loop.ts:1479) and stays on the closed task, not only while it is open. The other thirteen met; service suite at pin 081b3f7 passes, 2236.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 13: task-loop.md:366-368 and vocabulary.md:426 now say toolRuns lives in state.json only while the task is open and that the journal alone carries it after the close. Both halves are false."
+        },
+        {
+          "kind": "documentation",
+          "text": "task-loop.md:366-368 contradicts point 2 of its own section, line 331, \"the close the service reads each verdict, records it on the task\" - the opposite direction from round 1's finding."
+        },
+        {
+          "kind": "documentation",
+          "text": "task-loop.md:368 is one 118-character line where the file wraps at 73. prettier --check accepts it, so no CI check catches it."
+        },
+        {
+          "kind": "process",
+          "text": "A wording criterion failed twice in opposite directions. The rework was not checked against src/model/loop.ts:1479 or test/toolRunAtVerify.test.ts, which decide it."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "Five children done; newest PR of each merged: service #200, #204, #205, #214 (all ancestors of pin 081b3f7) and #303."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "test/toolsOnNode.test.ts: three-point writes, pattern/sixth-name refusals, three effectiveTools resolutions. Suite passed."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "toolsOnNode.test.ts refuses node_update under an open execute/verify task; scopeOf includes tools (loop.ts:958), loop.test.ts:1294."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "toolRunClient.ts:151 dispatches one input tool; attributes.ts:25-61 is the spec's exact list; bound 8000, truncated true keeps every identifying field."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "toolRunClient.test.ts: one listing no poll, success passes, other conclusions fail, queued decides nothing, pre-dispatch run not taken."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "toolRunOnExecuteClose.test.ts: refusal on failure and on no verdict, a clean close through all five checks, D612 retry dispatching nothing."
+        },
+        {
+          "id": "7",
+          "verdict": "met",
+          "text": "toolRunOnExecuteClose.test.ts: blocked/needs-judgment closes never refused for a tool, each verdict or its absence named."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "toolRunAtVerify.test.ts:185 claim names workflow, ref, dispatched, runs URL; :288 accepts a closed close on a failed verdict (D610)."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "toolRunAfterMergeSeams.test.ts drives all four merges; fireAfterMergeToolCheck.test.ts:167 one decision, node done, no hold; read only from postCommitChecks.ts:387 and view/routes.ts:1158."
+        },
+        {
+          "id": "10",
+          "verdict": "met",
+          "text": "toolRunClient.ts:122-127 fail() names the required permission/trigger and carries status and body; four RU-013 tests plus two close refusals."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "Ran here: tools naming three missing workflows on P5-N022 gave output identical to the baseline, 0 violations 5 warnings exit 0. grep tools src/model/check.ts: no match."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "state.json at 6baa054: 0 of 606 nodes carry tools, 0 tasks carry toolRuns, no tool-run record. Journal pair asserted by toolRunOnExecuteClose and toolRunLedger tests."
+        },
+        {
+          "id": "13",
+          "verdict": "not-met",
+          "text": "PR #305's corrected sentences (task-loop.md:366-368, vocabulary.md:426) contradict loop.ts:1479 and toolRunAtVerify.test.ts:264/421, and point 2 at task-loop.md:331."
+        },
+        {
+          "id": "14",
+          "verdict": "met",
+          "text": "No node names a tool; the spec (p6-n007-tool-points-on-a-node.md:206-208) and P6-N060's note say so and why; toolRunClient.ts:8 needs only D152's Actions: Read and write."
+        }
+      ]
     }
   ],
   "decisions": [

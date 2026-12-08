@@ -5772,3 +5772,5 @@
 {"ts":"2026-12-08T23:07:19Z","event":"step-offered","node":"P2-N290","step":"execute"}
 {"ts":"2026-12-08T23:07:19Z","event":"step-offered","node":"P2-N290","step":"break down"}
 {"event":"merge-watch","ts":"2026-12-08T23:07:25Z","repository":"majodali/project-orchestrator","sha":"f43a4fef210a35b3fbc1e5d4f37d03d291828952","pr":"majodali/project-orchestrator#306","node":"P2-N290","task":"T1202","session":"session_015Vm2MuTZdSEPQM8grtwduh"}
+{"ts":"2026-12-08T23:10:57Z","event":"state-written","task":"T1204","node":"P6-N075","stage":null,"role":null,"model":null,"session":"session_015Vm2MtPtqHkmx48YDxEJ5u","ref":"079b270eced3733e129490c89b3d2cca98e5406f","note":"task_close T1204 blocked (P6-N075 failed; P6-N007 offers execute again, for the rework): Criterion 13 still not met: as PR #305 corrects them, task-loop.md:366-368 and vocabulary.md:426 now say the opposite — toolRuns is written at the verify close (loop.ts:1479) and stays on the closed task, not only while it is open. The other thirteen met; service suite at pin 081b3f7 passes, 2236."}
+{"ts":"2026-12-08T23:10:57Z","event":"step-offered","node":"P6-N007","step":"execute"}
