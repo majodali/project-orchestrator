@@ -13344,7 +13344,7 @@
       "kind": "work",
       "title": "Tool list test that names each tool",
       "outcome": "test/loopFixes.test.ts asserts the server's tools by name, so two pull requests that each add a tool conflict at merge and main's checks never fail on a stale count.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -42319,6 +42319,27 @@
       "ref": null,
       "pr": null,
       "summary": "Break down P2-N265 into its children: the pages-and-brief change in this repository and any companion child in the service repository, per the plan and specification.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1156",
+      "node": "P2-N280",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mt4L76uYh6BdrRjT7t",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T07:52:12Z",
+      "closed": null,
+      "base": "77fa1b52a2338fe75f9e1d4312bd188b30897289",
+      "ref": null,
+      "pr": null,
+      "summary": "Replace the hard-coded tool count in test/loopFixes.test.ts with a sorted, named list of expected tool names, so two PRs that each add a tool conflict in git instead of silently going stale on main.",
       "notes": null,
       "taken": "service"
     }
