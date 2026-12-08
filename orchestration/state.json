@@ -993,6 +993,52 @@
       "stage": "verifying",
       "parent": "P6-N007",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "At each of the four merges the service makes — `node_update` (`src/stateTools.ts:2164`), `task_close` (`:3717`), `decision_close` (`:4715`) and the view's accept (`src/view/routes.ts:2361`) — the service starts each tool of the merged node's effective `afterMerge` list, after the write that merged has committed, beside `appendMergeWatchLines`. A test covers each of the four."
+        },
+        {
+          "id": "2",
+          "text": "The dispatch is on the node repository's default branch and the subject commit is the merge commit, so the run's `head_sha` is the merge commit itself and the lookup is exact; one `tool-run` line opens per merge commit and tool, as a merge watch opens per merge commit."
+        },
+        {
+          "id": "3",
+          "text": "No tool refuses or undoes a merge, and none refuses the write that made it: a dispatch that cannot be made is recorded on the tool run and reported, the merge standing, with a test."
+        },
+        {
+          "id": "4",
+          "text": "The verdict is read only after a committing write and on a view page load, never on a timer (D218), under the merge watch's own `MERGE_WATCH_GRACE_MINUTES`, `MERGE_WATCH_VERDICT_BOUND_MINUTES` and a read cap of its own of ten runs per check, oldest merge first, so tool runs and merge watches cannot starve each other. A test covers the grace, the bound and the cap."
+        },
+        {
+          "id": "5",
+          "text": "A failing verdict opens exactly one decision on the node, naming the repository, the workflow, the run's URL and the conclusion, and the node stays `done` with no hold set and nothing reopened — \"reported as a failed deploy is today\" (P2-N080). A test covers it."
+        },
+        {
+          "id": "6",
+          "text": "A run still running past the verdict bound closes `unread` with a report; one with no run found closes `none` silently, as the merge watch's own two closes do, with a test for each."
+        },
+        {
+          "id": "7",
+          "text": "One decision names how many runs a check closed unread, never one per run, as the merge watch does."
+        },
+        {
+          "id": "8",
+          "text": "A node whose effective `afterMerge` list is empty changes nothing at any of the four merges, with no GitHub call, with a test."
+        },
+        {
+          "id": "9",
+          "text": "The after-merge point is what a baseline needs: a test, or the child's record, shows a tool that measures `main` again and commits the lower value in a commit of its own, and the known limit stands — between a merge and its follow-up commit the baseline is briefly too high, and the follow-up's fresh measure corrects it."
+        },
+        {
+          "id": "10",
+          "text": "Nothing of a tool run is written to `orchestration/state.json`; the journal carries the line pair, and `plan-state check` passes."
+        },
+        {
+          "id": "11",
+          "text": "The repository's own checks pass at the child's head."
+        }
+      ],
       "after": [
         "P6-N057"
       ],
