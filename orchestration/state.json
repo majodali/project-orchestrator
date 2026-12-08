@@ -53340,9 +53340,11 @@
         "Strike all three and name the wording to use"
       ],
       "default": "Ratify all three",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1131 at close.",
+      "chosen": "Ratify all three",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. ",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-5 agreed as recommended, 6 ratified, 7 merged.",
       "standing": false,
       "source": null,
       "parked": true
