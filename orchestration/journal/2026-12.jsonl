@@ -4722,3 +4722,4 @@
 {"ts":"2026-12-08T04:27:05Z","event":"fired","node":"P5-N118","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","session":"session_015Vm2MrXrkjC6diFEq6KsUR"}
 {"ts":"2026-12-08T04:27:05Z","event":"fired-session","node":"P5-N118","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","sessionId":"cse_015Vm2Ms6dEYBuqGD94x2Cxf","sessionUrl":"https://claude.ai/code/cse_015Vm2Ms6dEYBuqGD94x2Cxf"}
 {"ts":"2026-12-08T04:27:19Z","event":"merge-watch-passed","repository":"majodali/project-orchestrator-service","sha":"3ec5b40e4a921e9e2d1b9172779fdea84cfb50df"}
+{"ts":"2026-12-08T04:27:57Z","event":"state-written","task":"T1123","node":"P5-N118","stage":null,"role":null,"model":null,"session":"session_015Vm2Ms6dEYBuqGD94x2Cxf","ref":"c0554e0908a8f280050b7ed2988509f6d4e54d6d","note":"task_open T1123 on P5-N118, execute: Rework: exclude check-kind nodes from acceptedAndDoneSinceReviewBefore so a round's own verification check node is never counted as an improvement."}
