@@ -39954,6 +39954,27 @@
       "summary": "Break down P2-N261 into the four children the plan and specification name (A settings, B service, C view, D pages and cutover), each with title, outcome, criteria, repository and dependencies.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1114",
+      "node": "P5-N144",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtSveMZSHcptYpA8UX",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T04:12:01Z",
+      "closed": null,
+      "base": "2d49a34e4448306f6155102a791e9b564960f89c",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N141 (complexity and delivered value recorded on a node) against its twelve criteria at the head of its pull requests, including the conflict and CI state that refused the previous round's close.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
