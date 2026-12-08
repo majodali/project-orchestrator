@@ -12540,6 +12540,55 @@
       "note": "Child B of P2-N261, entered by its break down task T1113. The specification's §3 to §8 and findings 2, 3 and 4 are the depth: the three fields, the one deadline function and its precedence, task_progress with its refusals and no-op, where the rule runs and what its reads cost, and the refusal a woken session meets. Independent of child A: the service's own parser defaults enabled false when the section is absent."
     },
     {
+      "id": "P2-N272",
+      "kind": "work",
+      "title": "Each open task's last update and deadline in the UI",
+      "outcome": "The node panel and the node's page show, for each open task, the time since its last activity, its last update's note, its ETA and the deadline it will close at, beside P2-N211's quiet badge.",
+      "stage": "specified",
+      "parent": "P2-N261",
+      "repository": "majodali/project-orchestrator-service",
+      "fence": "service-repo",
+      "criteria": [
+        {
+          "id": "C1",
+          "text": "src/view/nodePanel.ts and src/view/nodePage.ts show, for each open task, the time since its last activity, its lastUpdate.note, its etaAt and the deadline it will close at, using the view's existing markers and no new panel."
+        },
+        {
+          "id": "C2",
+          "text": "The row recomputes none of child B's numbers: it reads the Deadline that src/model/taskDeadline.ts answers, where src/view/routes.ts already reads the settings."
+        },
+        {
+          "id": "C3",
+          "text": "P2-N211's quiet badge (src/model/quietTaskBadges.ts) stays, unchanged, beside the new markers."
+        },
+        {
+          "id": "C4",
+          "text": "A task with no lastUpdate, and one whose deadline is null, each render without an empty marker or a broken row."
+        },
+        {
+          "id": "C5",
+          "text": "No assertion in an existing test is removed or weakened. Each expectation this child's behaviour forces is named in its pull request with what it now asserts."
+        },
+        {
+          "id": "C6",
+          "text": "npm run check, npm test, npm run lint and npm run format pass on this child's pull request in majodali/project-orchestrator-service."
+        }
+      ],
+      "after": [
+        "P2-N271"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n261-task-deadline.md",
+        "spec": "docs/specs/p2-n261-task-deadline.md"
+      },
+      "added": "2026-12-08T04:15:11Z",
+      "done": null,
+      "note": "Child C of P2-N261, entered by its break down task T1113. The specification's §9 is the depth. After child B (P2-N271), whose Deadline and lastUpdate it renders. The parent's criterion 16, the recorded run, is on child D, not here: it needs taskLiveness.enabled true, which child D flips."
+    },
+    {
       "id": "P2-N265",
       "kind": "work",
       "title": "Scheduled task prompts reduced to a short bootstrap",
