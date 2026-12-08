@@ -12004,7 +12004,7 @@
       "kind": "work",
       "title": "A write that answers an error only when nothing was committed",
       "outcome": "A write tool answers Internal Server Error only when nothing was committed; a write that committed answers its commit, whatever fails after it.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -12015,7 +12015,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": "Added at the owner's instruction, 2026-12-07 (D619, answered with a node; D529, two faults sharing a cause). The risk is R23 in docs/open-risks.md once D620's renumbering lands (the write-that-errors entry, R21 before it). Recorded occurrences: T856, T974, and the attached assistant's session, where on 2026-12-06 and 2026-12-07 most calls to decision_close, node_add, node_update and highlights_set answered {\"message\":\"Internal Server Error\"} and were found committed on the next read. P2-N206 and P2-N252 each fixed one path and the fault remains. The answer has the shape of the HTTP API's own error, not the service's, which suggests the function ran past the API's time limit after committing.\n\nCriteria:\n1. The cause is found and named in the pull request, with the live function's own log lines for at least three such calls quoted: what ran after the commit, and how long it took.\n2. A write that committed answers committed true with its sha. Work that follows the commit and may fail or run long (the fire check, the watch check, the triager check, the marker, the held state) cannot turn that answer into an error; a failure there is reported in the answer or the journal.\n3. A test covers a write whose after-commit work throws, and one whose after-commit work exceeds the time limit.\n4. A recorded run on the live project: twenty consecutive writes by one session, none answering an error after committing (RU-019).\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137).\n\nEvidence from the live function's log, read by the owner on 2026-12-07 (D648) in log group /aws/lambda/project-orchestrator-service-McpFunction-okheZMAUDwTH. The function writes no log line of its own: only START, END and REPORT. A Logs Insights query for \"Task timed out\" or \"Status: timeout\" over one hour returned six REPORT lines, each Duration 29000.00 ms, Status: timeout, Memory Size 256 MB, Max Memory Used 255 MB (five), 254 MB and 233 MB:\n- 22:26:52.364 RequestId 778ab4a0-bff6-4766-8f44-4545ac01f6fd; the journal's state-written at 22:26:37 (T1050, P5-N126)\n- 22:29:37.660 RequestId 6a256b5b-e9cd-4454-861f-ae1a80dbc394; state-written at 22:29:20 (T1049, P2-N258)\n- 22:30:42.663 RequestId 5f7b212c-497f-4a1d-88d6-e266f9ebd4a4; state-written at 22:30:23 (T1046, P6-N057)\n- 22:33:20.406 RequestId 9649b605-7670-4387-b561-3e9756bd970a; state-written at 22:33:02 (T1051, P6-N062)\n- 22:34:32.357 RequestId c1571d59-4e89-4664-9770-4b816073940c; state-written at 22:34:13 (T1052, P5-N130)\n- 22:43:02.887 RequestId f5930a6a-096e-405a-bfc6-5278ac7e4710; state-written at 22:42:47 (T1051, P6-N062)\nEach killed request began 29 seconds before its REPORT, committed 10 to 14 seconds in, and was killed 15 to 19 seconds after its commit. Requests that end normally report 176 to 179 MB. The attached assistant's reading, not yet confirmed: the function is at its memory ceiling in these requests (the state file is 2.8 MB and the month's journal 4.0 MB), and what runs after the commit stalls there until the limit. Criterion 1 as written cannot be met from the log, because the function logs nothing after a commit; these REPORT lines and the journal times are the record available.\n\nChanged at the owner's instruction, 2026-12-08 (\"1 & 2 agreed as recommended\"), on the log evidence above.\nCriterion 1 now reads: the cause is named in the pull request with the REPORT lines of at least three such calls and the journal times they match. The six recorded above serve.\nCriterion 6, new: MemorySize in template.yaml is 1024, up from 256, and the pull request says so.\nCriterion 7, new: the service logs one line for each step of a write (the read, the commit, and each step after the commit, with the milliseconds each took), holding no secret and no file content, so the next such fault can be read from the function's own log.\n\nD668, answered by the owner 2026-12-08: criterion 4 is waived for the verification, so a verify close can merge the fix. After the fix is deployed the attached assistant makes the twenty consecutive live writes and records the result here; no node is added for it."
     },
     {
@@ -12023,7 +12023,7 @@
       "kind": "check",
       "title": "Verification of A write that answers an error only when nothing was committed",
       "outcome": "P2-N258 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N258",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -12034,7 +12034,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -39066,7 +39066,7 @@
       "id": "T1097",
       "node": "P2-N263",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsbjhFe6TwXXJ4hWBr",
@@ -39075,13 +39075,39 @@
         "out": null
       },
       "opened": "2026-12-08T03:25:37Z",
-      "closed": null,
+      "closed": "2026-12-08T03:35:30Z",
       "base": "53e42ae1e93fde2d63fac9926e9379b6ff05b2e6",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N258 against its criteria, round two, after D668 waived criterion 4's live twenty-write run and D669 settled criteria 2 and 5's two clauses.",
+      "summary": "Criteria 1, 2, 3, 5, 6 and 7 met at PR #202 head 2be2bad, read in a read-only clone: six REPORT lines with journal times in the PR, the three post-commit steps time-bounded, throw and timeout tests, MemorySize 1024, write-step logging. 1897 tests, lint, format, build pass locally. Criterion 4 waived by D668.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "defect",
+          "text": "task_open answered Internal Server Error yet committed T1097, and two task_close calls answered it and committed nothing: the fault P2-N258 fixes, live on the undeployed service."
+        },
+        {
+          "kind": "process",
+          "text": "timedStep, exported from the new src/model/writeLog.ts, has no caller in src/ or test/ at head 2be2bad: dead code shipped with the fix."
+        },
+        {
+          "kind": "defect",
+          "text": "appendJournalLine logs no read or commit write-step line, and resetState none for its read. D669 settles criterion 7 met; the gap is a criterion on P2-N262."
+        },
+        {
+          "kind": "defect",
+          "text": "A marker or held-state step that throws is reported only by console.error, in neither the answer nor the journal. D669 settles criterion 2 met; gap on P2-N262."
+        },
+        {
+          "kind": "defect",
+          "text": "A synchronous CPU stall after the commit stays unbounded: raceWithTimeout's timer cannot fire while the one thread is held. Criterion 6's memory bump mitigates, it does not bound."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 4's twenty consecutive live writes are still unrecorded. D668 leaves them to the attached assistant after the deploy, on P2-N258's note, with no node."
+        }
+      ]
     },
     {
       "id": "T1098",
