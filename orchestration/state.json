@@ -50798,6 +50798,16 @@
         "node": "P2-N263"
       },
       "text": "task_close for T1097 on P2-N263 (verify) refused at 2026-12-08T03:31:43Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
+    },
+    {
+      "id": "IE-85",
+      "at": "2026-12-08T03:33:10Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N263"
+      },
+      "text": "task_close for T1097 on P2-N263 (verify) refused at 2026-12-08T03:33:08Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
     }
   ]
 }
