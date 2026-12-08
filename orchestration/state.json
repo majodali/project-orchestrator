@@ -49673,9 +49673,11 @@
         "Rework: both of the above"
       ],
       "default": "Both met as built, with the two gaps kept as findings and taken by a follow-on node.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1083 at close.",
+      "chosen": "Both met as built; the two gaps become a follow-on node",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. The two gaps are recorded as criteria on P2-N262, the open node for service errors, and get no node of their own.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-3 agreed as recommended",
       "standing": false,
       "source": null
     },
