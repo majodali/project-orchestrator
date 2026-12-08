@@ -8,6 +8,10 @@ its stage and its outcome. The state file holds the rest.
 
 ## Waiting on the owner
 
+Open decisions:
+
+- D650 on First IAM change applied from source control with containment proven (P2-N233) [majodali/project-orchestrator-service]: PR #187 (t1005-p2-n233-claims-dump) adds the claims dump to both .github/workflows/ops-apply.yml jobs for the claims-dump requirement on this node. It is mergeable with all checks green, but untouched since 2026-12-07 — it touches a workflow file, so CODEOWNERS requires the owner's own merge (D509). Merge it now? Default: Merge PR #187 by hand
+
 Gated nodes:
 
 - Allegro's plan state in its own repository (P6-N004): start needs the owner's approval
@@ -35,7 +39,6 @@ Gated nodes:
 - Recurring review of all node titles (P5-N093) [verifying] — T1065
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T1059
 - The project's measures and their trend in the UI (P5-N114) [majodali/project-orchestrator-service] [verifying] — T1064
-- First IAM change applied from source control with containment proven (P2-N233) [majodali/project-orchestrator-service] [verifying] — T1063
 - Service errors logged, listed in the UI and diagnosed by a devops agent (P2-N262) [majodali/project-orchestrator-service] [identified] — T1062
 - A write that answers an error only when nothing was committed (P2-N258) [majodali/project-orchestrator-service] [executing] — T1067
 - Tasks closed early when their session goes quiet (P2-N261) [majodali/project-orchestrator-service] [identified] — T1066
@@ -61,6 +64,7 @@ Gated nodes:
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Plan state held in the service's store and mirrored to git (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
+- First IAM change applied from source control with containment proven (P2-N233) [majodali/project-orchestrator-service] [verifying]
 - A rework in its own pull request (P2-N254) [broken-down]
 
 ## Waiting on a dependency
@@ -91,7 +95,6 @@ Gated nodes:
 - Verification of The review of the entire tree's titles and when it recurs (P5-N136) [specified] — T1036: Blocked. Criterion 8: check nodes P2-N199, P2-N204, P2-N244, P4-N013 still carry their parents' old titles (the plan: a check node's title follows its parent's). Criterion 9: the invariant-4 warning on P2-N252 stands and is not named as left. Criterion 12: D594 carries no 200-character summary. D586: docs/vocabulary.md lacks "title round".
 - Verification of The project's measures and their trend in the view (P5-N133) [majodali/project-orchestrator-service] [specified] — T1048: Criteria 10, 11 and 18 all met at #193's head, the rework's citations included; my build, lint, format and test runs pass. Verification fails because #193 cannot be merged: it conflicts with origin/main in test/loopFixes.test.ts, the tool-count assertion. The rework merges main and takes 30.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
-- Verification of First IAM change applied from source control with containment proven (P2-N260) [majodali/project-orchestrator-service] [specified] — T1061: Criterion 13 not met: PR #196 cannot be merged — GitHub reports mergeableState dirty and git merge-tree shows a conflict in test/loopFixes.test.ts, which the PR sets to 29 while main already sets 30. The claims-dump criterion is also unmet: main's ops-apply.yml carries no claims dump; PR #187 is unmerged.
 
 ## The plan
 
@@ -606,11 +609,8 @@ Documents: [plan](plans/orchestration-service.md).
     Note: Slot C1a of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 1-10 and 13 of docs/specs/p2-n223-iam-in-source-control.md. Every name it uses is fixed in docs/specs/p2-n223-aws-operations.md, "The names, fixed once"; no child invents one. Nothing reaches AWS here. The four deploy-role documents land byte-equal to the pages' blocks, the five bootstrap documents are the owner's to paste at O11, and the apply workflow is not run: C1b is the first apply. owner-approves, because it adds .github/workflows/ops-apply.yml and the service's App holds no workflows permission (D509, P6-N008). The service repository has no root fence, which is the owner's to approve and the plan declined to ask for, so this node carries none.
   - **First IAM change applied from source control with containment proven** (P2-N233, verifying) [majodali/project-orchestrator-service]
     A merged change under ops/iam/ was applied through the operations environment after the owner's bootstrap, and what AWS refuses is recorded.
-    after P2-N232 · [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md)
+    after P2-N232 · [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md) · 1 open decision
     Note: Slot C1b of P2-N223's breakdown (T857, 2026-12-05). Criteria: items 11, 12 and 13 of docs/specs/p2-n223-iam-in-source-control.md. Waits for the owner's approval to start (D204): it is the only child that changes live IAM, and the owner's bootstrap O11 stands in its middle — the boundary, the two operations roles, the operations environment, the two repository variables and CODEOWNERS cannot create themselves, and O11 is written by C1a. The plan's "C1 starts only on the owner's approval" is replaced by this split: C1a's files land without waiting for the console sitting (docs/specs/p2-n223-aws-operations.md, "The children as field values"). owner-approves (D509, P6-N008): its change under ops/iam/ runs the workflow, and a pull request touching a workflow file is merged by the owner. Criterion 12 is a measurement: AWS's answer to each of the four attempts is recorded whichever way it falls (RU-019). Recorded 2026-12-07 at the owner's instruction. Attempts 5 and 6 of Ops apply run 47585969278 failed at "Configure AWS credentials (operations)" with "Not authorized to perform sts:AssumeRoleWithWebIdentity"; the cause was the recreated role's trust policy still holding the <ACCOUNT_ID> placeholder, found by hand. A further criterion: both jobs of .github/workflows/ops-apply.yml carry the claims dump that .github/workflows/deploy.yml and oidc-preflight.yml run when the role cannot be assumed, printing the token's claims beside the expected sub and never the token. It changes a workflow file, so the owner merges that pull request by hand (D509). Recorded 2026-12-07 at the owner's instruction (D635). Criterion 12, read by the attached assistant from Ops containment check run 47894994053 (2026-12-07T18:48Z), which the owner started and approved after doing O12 and merging majodali/project-orchestrator-service#194. All four attempts were denied. 1. The operations role, ec2:DescribeRegions: UnauthorizedOperation, "no identity-based policy allows the ec2:DescribeRegions action". 2. The operations role, iam:PutRolePolicy on ops-containment-check-throwaway: AccessDenied, "no identity-based policy allows the iam:PutRolePolicy action". 3. The operations role, iam:DeleteRolePermissionsBoundary on project-orchestrator-service-deploy: AccessDenied, "with an explicit deny in an identity-based policy". 4. The operations-read role, iam:PutRolePolicy on project-orchestrator-service-deploy: AccessDenied, "no identity-based policy allows the iam:PutRolePolicy action". Read plainly: attempts 1, 2 and 4 were stopped by the role's own policy granting nothing of the kind, and attempt 3 by an explicit deny. None of the four answers names the permissions boundary as what refused it, so the run shows the roles are contained and does not by itself show the boundary acting.
-    - check: **Verification of First IAM change applied from source control with containment proven** (P2-N260, specified, blocked: T1061: Criterion 13 not met: PR #196 cannot be merged — GitHub reports mergeableState dirty and git merge-tree shows a conflict in test/loopFixes.test.ts, which the PR sets to 29 while main already sets 30. The claims-dump criterion is also unmet: main's ops-apply.yml carries no claims dump; PR #187 is unmerged.) [majodali/project-orchestrator-service]
-      P2-N233 is verified against its outcome.
-      [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md)
   - **Rerunning a failed run from the UI** (P2-N234, done 2026-12-06) [majodali/project-orchestrator-service]
     The owner reruns a failed run's failed jobs from the view, through one allowlisted operation the service records, and nothing else.
     [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md)

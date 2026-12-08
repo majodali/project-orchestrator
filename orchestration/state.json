@@ -11066,10 +11066,7 @@
       "parent": "P2-N233",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1061: Criterion 13 not met: PR #196 cannot be merged — GitHub reports mergeableState dirty and git merge-tree shows a conflict in test/loopFixes.test.ts, which the PR sets to 29 while main already sets 30. The claims-dump criterion is also unmet: main's ops-apply.yml carries no claims dump; PR #187 is unmerged."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -36714,7 +36711,8 @@
           "title": "Criterion 12's record of the four denied containment attempts",
           "path": "docs/ops-containment-check-first-run.md"
         }
-      ]
+      ],
+      "supersededBy": "majodali/project-orchestrator-service#208"
     },
     {
       "id": "T1046",
@@ -37251,7 +37249,7 @@
       "id": "T1063",
       "node": "P2-N233",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsVJVnSHJFnFUsxP6v",
@@ -37260,11 +37258,11 @@
         "out": null
       },
       "opened": "2026-12-08T01:13:39Z",
-      "closed": null,
+      "closed": "2026-12-08T01:24:20Z",
       "base": "651630d047e440cbb3ce6c802fe8aa84dc6ed534",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of failed verification T1061: fix merge conflict in test/loopFixes.test.ts (tool count) in PR #196's rework, and land the claims-dump criterion (PR #187 still unmerged).",
+      "ref": "ea9e2ffd6300d6e7275b7db73c8c50cfcddd6ddd",
+      "pr": "majodali/project-orchestrator-service#208",
+      "summary": "Rework of T1061: branched from PR #196's head, merged main to fix the test/loopFixes.test.ts conflict (tools/list count 29→30, main's value). PR #196 superseded by PR #208 (clean, all 7 checks green). Claims-dump criterion: PR #187 already complete/green, just needs the owner's hand-merge (D509, workflow file).",
       "notes": null,
       "taken": "service"
     },
@@ -47684,6 +47682,19 @@
       "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D650",
+      "node": "P2-N233",
+      "question": "PR #187 (t1005-p2-n233-claims-dump) adds the claims dump to both .github/workflows/ops-apply.yml jobs for the claims-dump requirement on this node. It is mergeable with all checks green, but untouched since 2026-12-07 — it touches a workflow file, so CODEOWNERS requires the owner's own merge (D509). Merge it now?",
+      "options": [],
+      "default": "Merge PR #187 by hand",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1063 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
