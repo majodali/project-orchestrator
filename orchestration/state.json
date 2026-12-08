@@ -13140,7 +13140,7 @@
       "kind": "work",
       "title": "Scheduled task prompts reduced to a few lines",
       "outcome": "Each of the five scheduled tasks stores at most five lines: the role, the page to follow and the instruction to claim unasked. Every other rule those prompts held is on a page a session can edit.",
-      "stage": "specified",
+      "stage": "broken-down",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator",
       "fence": "p2-n265-pages-and-brief",
@@ -13241,6 +13241,87 @@
       "added": "2026-12-08T02:03:12Z",
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-08. The stored prompts of the five scheduled tasks each repeat eight or so steps the role pages and the service's own instructions already give, and only the owner can edit a stored prompt, so a process change that touches one becomes an ask of the owner (the triager's grouping sentence on 2026-12-07; D450's sentence, still owed).\n\nWhat stays in a scheduled task, because nothing else can hold it: the repository a session can push to, the model, and the owner's standing instruction to claim without asking (a brief is never the owner's words). What moves out: the role, the step order, the branch naming, the report format, the permission-refusal rule and the firedFor rule. The service knows the role and step when it fires, so task_next can answer them.\n\nThe roles and their scheduled tasks stay as they are (owner, 2026-12-08: \"we should keep all the roles we need\"); this node merges none.\n\nCriteria for the plan step to refine:\n1. A bootstrap prompt of at most five lines for each role, written out for the owner to paste once.\n2. Everything a current stored prompt says beyond the bootstrap is on the role's page or in the service's answer, each line accounted for in the pull request.\n3. A fired session on each role completes one task on the bootstrap prompt, recorded.\n4. The owner's edit of each stored prompt is the last step and is asked once, after 1 to 3.\nA change in the service repository is its own child there."
+    },
+    {
+      "id": "P2-N281",
+      "kind": "work",
+      "title": "The stored prompts' rules on the role pages",
+      "outcome": "Every rule the five stored prompts held beyond the role, the standing instruction and the one-task bound is on a role page a session can edit, a triager page exists, and the five replacements are written out for the owner.",
+      "stage": "specified",
+      "parent": "P2-N265",
+      "repository": "majodali/project-orchestrator",
+      "fence": "p2-n265-pages-and-brief",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "Each of the five stored prompts has a replacement of at most five lines, written out verbatim in a file of the pull request, each naming its scheduled task by the trig identifier orchestration/orchestrator.json holds."
+        },
+        {
+          "id": "2",
+          "text": "A replacement holds only the role, the pointer to the role's page, the standing instruction to claim without asking (the triager's: do one run and stop), the one-task bound and the rule that the page wins. It names no step order, no branch rule, no report format, no tool name and no repository."
+        },
+        {
+          "id": "3",
+          "text": "Every line of every current prompt is accounted for in the pull request: it is in the replacement, or on a page named with its file and section, or added by this node and named with its file. A line dropped carries a sentence saying why."
+        },
+        {
+          "id": "4",
+          "text": "The planner's current prompt is quoted verbatim. Each other prompt is quoted from the owner's answer to D696, or marked unread with the assumption that decision's default names."
+        },
+        {
+          "id": "5",
+          "text": "The four rules of the plan's \"Where the current lines go\" are on the pages, each on every page whose role can act on it, as the specification's table \"Which page carries which rule\" sets out: the tool names and ToolSearch on all five pages; the branch pattern with the claude/ branch, and asks without waiting, on planner.md, implementer.md and reviewer.md; the two refusal rules, by pointer, on all five. A page that carries no rule is named in that table with the reason."
+        },
+        {
+          "id": "6",
+          "text": "docs/process/how-we-work.md states both refusal rules in full, in a section of its own: a permission check that refuses a call to the service is reported word for word, not retried and not worked around; one that refuses an ordinary command is met by another ordinary command that reads the same thing, the refusal noted in the report. The page is 314 lines at 63f8c21 and is no longer than that after the change, measured with wc -l."
+        },
+        {
+          "id": "7",
+          "text": ".claude/agents/triager.md holds the triager's whole run: open_decisions; closing a decision only when its kind is on triager.mayClose, which is [] today, so the page says the triager closes none until the owner adds a kind; otherwise one line of reason or a watch for the assistant; watch_check_quiet (D335); merge_rule_check (D441, D450); improvement_group against improve.causeParent, P5-N101 today (D639); the quiet watches; notifying the owner once a batch; and never passing ownerInstruction or answering the owner's question. Its sources are docs/specs/p5-n033-watches-and-triager.md (The three tools, The five conditions, The triager's three outcomes, The stored prompt), D335, D441, D450 and D639, each named."
+        },
+        {
+          "id": "8",
+          "text": "The triager page is reachable as the other role pages are: it names its model and the tools its run calls, node plugin/scripts/sync_agents.ts has been run and --check is clean."
+        },
+        {
+          "id": "9",
+          "text": "briefInstructions (plugin/scripts/lib/session-brief.ts) no longer tells a fired session to ask before claiming: its sentence carries the firedFor exception as it already carries the orchestrator's, and test/session-brief.test.ts covers both the fired and the unfired wording."
+        },
+        {
+          "id": "10",
+          "text": "docs/process/how-we-work.md says where a fired session's instructions live: the prompt holds the role and the standing instruction, the page holds the rest, and a process change edits the page."
+        },
+        {
+          "id": "11",
+          "text": "No page claims a behaviour that is not built: the pages say the role comes from the prompt unless D695 is answered the other way and the service child has merged first, and every page claim about a setting names that setting's value in orchestration/orchestrator.json today."
+        },
+        {
+          "id": "12",
+          "text": "D450 and D639 are named in the pull request as discharged by the triager page: both sentences are on the page, so the owner's edit replaces the prompt instead of adding to it."
+        },
+        {
+          "id": "13",
+          "text": "The five replacements reach the owner as one ask at this node's close, with each current prompt quoted beside its replacement and a showcase naming the file. The pull request edits no stored prompt: that is the owner's alone (D238)."
+        },
+        {
+          "id": "17",
+          "text": "npm run check, npm test, npm run lint and npm run format pass; the pull request changes none of the five files the service owns."
+        }
+      ],
+      "after": [
+        "P2-N256"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n265-scheduled-task-prompts.md",
+        "spec": "docs/specs/p2-n265-scheduled-task-prompts.md"
+      },
+      "added": "2026-12-08T07:54:03Z",
+      "done": null,
+      "note": "Child 1 of P2-N265, entered by T1155 from docs/specs/p2-n265-scheduled-task-prompts.md (The children, as the break down step is to enter them). Criteria: the parent's 1 to 13 and 17 verbatim, criterion 13's \"the repository child's close\" read as this node's own close, since this is that child.\n\nOne pull request: the four existing role pages, the new .claude/agents/triager.md, plugin/agents/ (synced), docs/process/how-we-work.md, plugin/scripts/lib/session-brief.ts, test/session-brief.test.ts and the accounting file docs/specs/p2-n265-prompt-accounting.md. The specification fixes the text of the four rules, which page carries which, the triager page's frontmatter and six-step body, the brief's two sentences, how-we-work's measured line budget and the accounting file's shape; the worker does not re-derive that wording.\n\nIts close carries the one ask of the owner: paste the five replacements into the five scheduled tasks (D238, a stored prompt is the owner's). The pull request edits no prompt.\n\nafter P2-N256 (The rework rule on the pages), which settled the branch rule criterion 5 writes on the same pages; P2-N256 reached done on 2026-12-08, so this holds nothing. D695 and D696 stand parked on the parent, both with defaults this node builds on, and each is answerable up to the moment this node closes. No acceptance check: the work is prose on pages, and criteria 14 to 16 (P2-N266) are the oracle."
     },
     {
       "id": "P2-N276",
