@@ -42134,7 +42134,7 @@
       "id": "T1151",
       "node": "P2-N279",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mt55kWBCgywLc5DuPB",
@@ -42143,13 +42143,35 @@
         "out": null
       },
       "opened": "2026-12-08T06:22:50Z",
-      "closed": null,
+      "closed": "2026-12-08T06:32:04Z",
       "base": "d3c172180c33d55cc826ea6cac045e9fce12b758",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N254 \"A rework in its own pull request\" against its criteria and outcome: read the newest pull request per repository at its head, check its checks, and close with the verdict.",
+      "summary": "P2-N254's outcome is met in all four limbs, verified live: a fired session's rework opens its own pull request from the reviewed head, and the service records, comments, closes and merges only the newest. One question is the owner's: D617 placed the re-offered execute step's rule under this node, and the pages state it and contradict it.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "implementer.md step 4: \"only a step offered again stays on its pull request\", then a re-offered execute step takes the rework rule (D617). Contradictory; same in the plugin copy."
+        },
+        {
+          "kind": "documentation",
+          "text": "implementer.md's needs-judgment bullet says execute is offered again \"on the same pull request\" once the owner answers - a third statement, against D617. Not named by T1142 or T1148."
+        },
+        {
+          "kind": "process",
+          "text": "Deployed service ca70187: the rework answer with its head is built only for an execute step on a verifying node with a failed check node, so a step re-offered after needs-judgment gets no head."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/plans/p2-n254-rework-record.md names T1111's branch t1111-p5-n093-merge-main; #277's head is t1111-p5-n093-merge-vocab-conflict. Carried from T1142 and T1148."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 14 wants evidence in a fired session's transcript, which no session can read for another. The record meets its substance from each task's close and the journal, and says so."
+        }
+      ]
     },
     {
       "id": "T1152",
@@ -53310,6 +53332,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D698",
+      "node": "P2-N279",
+      "question": "D617 put the re-offered execute step's rule \"under this node\". The pages now carry that sentence (implementer.md step 4), but keep two that contradict it (step 4's \"only a step offered again stays on its pull request\" and the needs-judgment bullet's \"on the same pull request\"), and the deployed service answers no head for that case, so a session following the page must find the head itself. Is D617 discharged, so P2-N254 closes and the reconciliation goes to a new node, or does it stay under this node as a rework?",
+      "options": [
+        "Discharged: close P2-N254, and a new node under P2-N001 reconciles the three sentences and gives the re-offered step a head",
+        "Not discharged: P2-N254 takes it as a rework, reconciling the pages and the answer under this node",
+        "Discharged, and the contradiction is left as it stands"
+      ],
+      "default": "Discharged: close P2-N254, and a new node under P2-N001 reconciles the three sentences and gives the re-offered step a head",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1151 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
