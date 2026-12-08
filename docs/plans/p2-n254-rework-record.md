@@ -55,11 +55,18 @@ ran end to end.
    `majodali/project-orchestrator#238`. `gh api
    repos/majodali/project-orchestrator/pulls/238` confirms on GitHub:
    `state: closed`, `merged: false`.
-5. **The merge.** [Pending at the time of writing — this section is
-   completed once check node P5-N136 is verified `closed` and pull
-   request #262 merges; `mergeRule` on P5-N093 is unset, so the
-   effective rule is `on-green` and a passing verify close merges it
-   itself, no owner action needed.]
+5. **The merge.** [Pending at the time of writing. A reviewer has since
+   claimed P5-N136's `verify` step: task **T1087** closed
+   `needs-judgment` 2026-12-08T03:06:31Z against pull request #262,
+   finding nineteen of the check node's twenty criteria met and
+   opening decision **D671** on whether criterion 12 — which no
+   session can meet, since `task_close`'s `asks` carries no `summary`
+   field for D594's over-length question — should be waived, struck
+   from the node, or re-asked. P5-N136 offers `verify` again once D671
+   is answered; a `closed` close then merges #262 on `on-green` (the
+   project's default, unset on P5-N093), no further owner action
+   needed for the merge itself. This section is completed once that
+   merge lands.]
 
 ## Criterion 6 — the round named end to end
 
@@ -102,7 +109,10 @@ since T938 first wrote it and still present at #262's head
 > ([plan](../plans/p5-n093-whole-tree-titles.md), *What a round judges
 > against*), done nodes included, at commit `6e02cc38e`.
 
-[Completed once #262 merges: the same text, read at the merge commit.]
+[Completed once #262 merges: the same text, read at the merge commit.
+As of this task, #262 is still open — `mergeable: true`,
+`mergeable_state: clean` — held by D671 above, not by anything this
+node's own work can finish.]
 
 ## Terms introduced
 
