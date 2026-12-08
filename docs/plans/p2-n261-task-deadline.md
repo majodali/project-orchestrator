@@ -180,9 +180,10 @@ sessions how to stay alive.
    characters and a nullable `etaAt` — absent until its first
    progress report, and `staleDeadline`, written only by a stale
    close. (Child B.)
-3. `plan-state check` accepts a state file carrying both fields, in
-   the service and in CI, and docs/plan.md, docs/plan-register.md and
-   docs/backlog.md are unchanged by them (invariant 9). (Child B.)
+3. `plan-state check` accepts a state file carrying all three new
+   fields, in the service and in CI, and docs/plan.md,
+   docs/plan-register.md and docs/backlog.md are unchanged by them
+   (invariant 9). (Child B.)
 4. `task_progress` records one report on an open task: the task, the
    calling session, a note of 1 to 200 characters, an optional ETA in
    whole minutes from now, and an optional idempotency key. It
@@ -227,7 +228,8 @@ sessions how to stay alive.
     the deadline in place of "A task open for over 24 hours is closed
     `stale`", and the planner's page says the plan close delivers
     `estimateMinutes`; the implementer's and reviewer's pages say to
-    report with `task_progress` on a long step. `node
+    report with `task_progress` on a long step; and the same pull
+    request flips `taskLiveness.enabled` to true. `node
     plugin/scripts/sync_agents.ts --check` exits zero. (Child D.)
 16. A recorded run shows one task closed by its deadline and its step
     offered again, naming the task, the node, the deadline and the
