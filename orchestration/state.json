@@ -49532,9 +49532,11 @@
         "answer both, with and without check nodes"
       ],
       "default": "leave the figure as D605 defined it; the cells count work nodes only and the answer names the check nodes it held",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1085 at close.",
+      "chosen": "leave the figure as D605 defined it; the cells count work nodes only and the answer names the check nodes it held",
+      "decided": "2026-12-08",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 95 of 100. Its recommendation is the default and changes nothing: the figure stays as D605 defined it, and the answer names the check nodes it held. A later decision can exclude them. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null,
       "parked": true
