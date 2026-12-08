@@ -4132,10 +4132,7 @@
       "parent": "P5-N093",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1036: Blocked. Criterion 8: check nodes P2-N199, P2-N204, P2-N244, P4-N013 still carry their parents' old titles (the plan: a check node's title follows its parent's). Criterion 9: the invariant-4 warning on P2-N252 stands and is not named as left. Criterion 12: D594 carries no 200-character summary. D586: docs/vocabulary.md lacks \"title round\"."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -36875,7 +36872,8 @@
           "title": "The title round's record, with what was applied",
           "path": "docs/title-rounds/2026-12-06.md"
         }
-      ]
+      ],
+      "supersededBy": "majodali/project-orchestrator#262"
     },
     {
       "id": "T1035",
@@ -38456,7 +38454,7 @@
       "id": "T1084",
       "node": "P5-N093",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mu6DEPB9YJCBso46an",
@@ -38465,11 +38463,11 @@
         "out": null
       },
       "opened": "2026-12-08T02:31:30Z",
-      "closed": null,
+      "closed": "2026-12-08T02:36:24Z",
       "base": "2f65d2487fb803e5a3a18b51813e237d1d2264be",
-      "ref": null,
-      "pr": null,
-      "summary": null,
+      "ref": "3f37945f4aba01799cc7dddc88dd8f4151564b0e",
+      "pr": "majodali/project-orchestrator#262",
+      "summary": "No new changes needed: PR #262 already satisfies all twenty criteria via T1043's check-node renames and P2-N252 warning note, and T1065's D645 record. Confirmed clean merge with current main; check, test, lint, format and sync_agents --check all pass.",
       "notes": null,
       "taken": "delegated"
     },
