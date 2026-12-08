@@ -1429,7 +1429,10 @@
       "parent": "P6-N051",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1068: Criterion 6 not met: questions is in scopeOf, but no test shows a questions change during another session's open task closing that task needs-judgment, and none asserts scopeOf for questions; the criterion asks for tests of both halves. The other eleven are met; build, test, lint and format pass."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -37572,7 +37575,7 @@
       "id": "T1068",
       "node": "P6-N064",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mu7ZbbMwaTrMJUMhms",
@@ -37581,13 +37584,35 @@
         "out": null
       },
       "opened": "2026-12-08T01:23:02Z",
-      "closed": null,
+      "closed": "2026-12-08T01:30:21Z",
       "base": "4c3d2460f1e78ba2277d434c30097b8282578f8c",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N051, The verify refusal and the higher review, against its criteria and outcome: read the pull requests at their heads in a read-only clone, check each criterion and the pull request's checks, and close with the verdict.",
+      "summary": "Criterion 6 not met: questions is in scopeOf, but no test shows a questions change during another session's open task closing that task needs-judgment, and none asserts scopeOf for questions; the criterion asks for tests of both halves. The other eleven are met; build, test, lint and format pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 6: the changed-scope half (a questions change closing another session's open task needs-judgment) has no test; scopeOf carries questions but nothing exercises it."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No scopeOf assertion for questions, unlike acceptanceCheck (P6-N006 A1 c3), criteria (P5-N126 A c2) and tools (P6-N007 A1 c3), each of which shipped one in test/loop.test.ts."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Criterion 10's fire-report line in src/fire/run.ts fireText (\"fired through the <target> target\") is implemented but asserted by no test; only target selection and fallback are tested."
+        },
+        {
+          "kind": "documentation",
+          "text": "src/stateTools.ts's higher-review comment says the fire has \"src/fire/decide.ts's own isHigherReview\"; decide.ts imports the one from src/model/loop.ts, so there is one shared function, not two."
+        },
+        {
+          "kind": "process",
+          "text": "Branch t1056-p6-n051-verify-refusal (70392a0, off an older main) is an abandoned second branch of T1056, carrying no pull request; PR #206 is on t1056-p6-n051-higher-review."
+        }
+      ]
     },
     {
       "id": "T1069",
