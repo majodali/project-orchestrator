@@ -53130,9 +53130,11 @@
         "accept that the commit is not live"
       ],
       "default": "rerun the failed run",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
+      "chosen": "accept that the commit is not live",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. The service's main has moved to 9e99030, where all six checks pass and the deploy succeeded; f1818b7 failed only the tool-count assertion (expected 33, found 35).",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-5 agreed as recommended, 6 ratified, 7 merged.",
       "standing": false,
       "source": null
     },
