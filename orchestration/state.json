@@ -12160,6 +12160,51 @@
       "note": "The second of P2-N262's four children (the plan's §2 and §4, the specification's §6): the first AWS read, one action on one resource. A request killed at 29 seconds writes no line of its own, so the errors page reads the function's own log group for it as it renders.\n\nEntered `specified`: its criteria are the parent's 5, 6, 7 and 14, restated here, with the parent's criterion 15 narrowed to this repository's checks and one criterion added — criterion 5, which carries the specification's §9 masking onto what this read puts on the page, because the parent's criterion 9 names E3 alone and this child shows platform lines first.\n\nIts permission is the plan's first finding: `template.yaml`'s `Policies:` is written by CloudFormation under the deploy role's `IamExecutionRoleManagement` statement, so it lands by an ordinary deploy — no `ops/iam` document, no `operations` approval and no wait on P2-N233."
     },
     {
+      "id": "P2-N268",
+      "kind": "work",
+      "title": "A read-only tool for the service's own log and stack",
+      "outcome": "One read-only service tool, service_ops_read, answers fixed questions about the service's own log and stack within named caps, writing nothing and leaving no AWS credential in any session.",
+      "stage": "specified",
+      "parent": "P2-N262",
+      "repository": "majodali/project-orchestrator-service",
+      "fence": "service-repo",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "One read-only tool, `service_ops_read`, answers for the deployment's own project only: the specification's §7 subjects, named filter patterns and windows over the service's own log, and the service's own stack status, last failed events and live and preprod alias versions. It takes no free-form query and no resource name from the caller, writes nothing, and refuses each of §7's seven cases naming why; a test covers each refusal. The `request` subject's one caller-supplied value stands on D674's default, admitting it validated to §7's UUID pattern; should the owner strike it, this criterion is read without that subject and its two refusal cases."
+        },
+        {
+          "id": "2",
+          "text": "The tool's statements are exactly the specification's §10 table — `cloudformation:DescribeStacks` and `cloudformation:DescribeStackEvents` on the service's own stack ARN, `lambda:GetFunctionConfiguration` and `lambda:GetAlias` on the function and its `live` and `preprod` aliases — each scoped to the service's own resource and cited to IAM's actions table in the pull request, with nothing account-wide, no data-plane read and no write anywhere. The stack is named by a new `STACK_NAME` environment variable set to `!Ref AWS::StackName` (§7)."
+        },
+        {
+          "id": "3",
+          "text": "The answer is capped as the specification's §8 names — 200 events, 200 characters an event, 40,000 in an answer, 3,000 ms or the request's own remaining budget, and 24 hours back — so one diagnosis cannot exhaust a request's budget; and nothing it answers, no error line and nothing the errors page shows carries a secret value, a token, file content or the account number, §9's allowlist of shapes and masking table holding that. Tests cover each cap, and a crafted log batch holding all four shows each withheld or masked."
+        },
+        {
+          "id": "4",
+          "text": "A recorded diagnosis: a session is given one real error from the errors page and this tool, and names, from the tool alone, what failed, where and when, with the tool's answers quoted, whichever way it falls (RU-019). The devops role page is P2-N262's fourth child, which follows this one, so the session is briefed from the specification's §7 to §9 instead."
+        },
+        {
+          "id": "5",
+          "text": "No assertion in an existing test is removed or weakened; an expectation this behaviour forces may be updated, each named in the pull request. The service's own checks pass: build, tests, typecheck, lint, format, `sam validate --lint` and the route check. The pull request changes no file the orchestration service writes (`orchestration/`, `docs/plan.md`, `docs/plan-register.md`, `docs/backlog.md`), and no file outside the `service-repo` fence — no `ops/` document and no `.github/` workflow."
+        }
+      ],
+      "after": [
+        "P2-N267"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n262-service-errors.md",
+        "spec": "docs/specs/p2-n262-service-errors.md"
+      },
+      "added": "2026-12-08T03:48:19Z",
+      "done": null,
+      "note": "The third of P2-N262's four children (the plan's §3 and §4, the specification's §7 to §10): the one tool a diagnosis works through, read-only and bounded, over the service's own log and its own stack and nothing else. No session holds an AWS credential — the function's own execution role makes the call (D148) — and the read is as narrow as D657 settled it.\n\nEntered `specified`: its criteria are the parent's 8, 9 and 10, restated here, with the parent's criterion 8 split in two so the permissions table is its own checkable item, and the parent's criterion 15 narrowed to this repository's checks.\n\nTwo readings a reviewer should know. D674 is parked and open: the `request` subject stands on its default. And the parent's criterion 10 asks for a devops session, while the devops role page is the fourth child, which follows this one; criterion 4 says what the diagnosis is made from instead."
+    },
+    {
       "id": "P2-N251",
       "kind": "work",
       "title": "Preview stacks made on demand, one for each verification",
