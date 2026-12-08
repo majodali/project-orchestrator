@@ -48720,9 +48720,11 @@
         "Yes, up to a stated cap"
       ],
       "default": "No: 24 hours stays absolute and task_progress's answer says so",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1066 at close.",
+      "chosen": "No: 24 hours stays absolute and task_progress's answer says so",
+      "decided": "2026-12-08",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 91 of 100. Its recommendation is the default and keeps the rule that exists: 24 hours stays the absolute limit. A later decision can add a cap. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
