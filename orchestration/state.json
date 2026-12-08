@@ -54249,9 +54249,11 @@
         "Strike both, the pages naming each in plain words"
       ],
       "default": "Ratify both, with the plan's wording and a vocabulary row",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1135 at close.",
+      "chosen": "Ratify both, with the plan's wording and a vocabulary row",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. ",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-6 agreed as recommended, 7 ratified; 8 done",
       "standing": false,
       "source": null,
       "parked": true
