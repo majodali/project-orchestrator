@@ -55481,6 +55481,16 @@
         "node": "P2-N265"
       },
       "text": "Four writes (task_open, two node_add, one node_update) answered Internal Server Error although each committed; the idempotent resend gave the first result."
+    },
+    {
+      "id": "IE-161",
+      "at": "2026-12-08T07:58:39Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N265"
+      },
+      "text": "task_close for T1155 on P2-N265 (break down) refused at 2026-12-08T07:58:38Z: task T1155 is closed, not open"
     }
   ],
   "flows": {
