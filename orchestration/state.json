@@ -54060,6 +54060,16 @@
         "node": "P5-N146"
       },
       "text": "A tool shipped by a later sibling reaches no process page: criterion 17's documentation node P5-N119 closed before review_confirm_read existed, so nothing now names it."
+    },
+    {
+      "id": "IE-134",
+      "at": "2026-12-08T05:31:20Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N265"
+      },
+      "text": "task_close for T1138 on P2-N265 (plan) refused at 2026-12-08T05:31:19Z: majodali/project-orchestrator#286 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
     }
   ],
   "flows": {
