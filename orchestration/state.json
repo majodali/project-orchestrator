@@ -13033,65 +13033,78 @@
       "kind": "work",
       "title": "A write answered as soon as it commits",
       "outcome": "A write's answer is sent as soon as its commit lands; the fire, watch, run-done and triager checks run in a later invocation off the service's queue, and no request is killed by work that follows a commit.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "fence": "service-repo",
       "criteria": [
         {
           "id": "1",
-          "text": "Between a write's commit and its answer the request does only the marker write, one queue send, and, when the caller gave an idempotency key, the one idempotent-result append (plan §4): no check of any kind runs in a request that queued its message. A test shows the tool result resolving with no check called, and the step log for one live write carries read, commit, marker, checks-queued and no check:* line."
+          "text": "Between a write's commit and its answer the request does only the `idempotent-result` append when the caller gave a key (§6), the marker write and one queue send: no check, no backlog resume and no `checks-deferred` line in a request that queued its message. A test shows the tool result resolving with no check called, and the step log for one live write carries `read`, `commit`, `marker`, `checks-queued`, `idempotency` when keyed, and no `check:*` line."
         },
         {
           "id": "2",
-          "text": "One message per committed write carries kind \"checks\", the project, the sha, the parentSha and the session, with MessageGroupId checks#<owner>/<repo> and MessageDeduplicationId checks#<owner>/<repo>#<sha>. Tests assert both identifiers and that a mirror message's own group id is unchanged."
+          "text": "One message per committed write carries `kind: \"checks\"`, the owner, the repo, the `sha`, the `parentSha` and the session, with `MessageGroupId` `checks#<owner>/<repo>` and `MessageDeduplicationId` `checks#<owner>/<repo>#<sha>`. Tests assert both identifiers and that a mirror message's own group id is unchanged."
         },
         {
           "id": "3",
-          "text": "src/lambda.ts routes a kind \"checks\" record to the checks runner and every other aws:sqs record to today's mirror path, with a test for each route, including one that runs the checks route with no mirror dependencies configured."
+          "text": "`task_next`'s stale close (§3) queues its checks through the same helper and runs neither `checkFire` nor `checkWatches` in the request; a test covers it, and the run it queues runs all four for that sha."
         },
         {
           "id": "4",
-          "text": "A checks run resumes the pending checks-deferred backlog before its own sha's checks, oldest first, appending the same checks-resumed lines, then runs fire, watch, run-done and triager in that order for its own sha. A test covers a run that finds one pending entry and its own sha."
+          "text": "`src/lambda.ts` routes a `kind: \"checks\"` record to the checks runner and every other `aws:sqs` record to today's mirror path, with the mirror called on those records only. Tests cover each route, a mixed event and a checks-only event with no mirror dependency configured."
         },
         {
           "id": "5",
-          "text": "A run that cannot finish within its invocation's budget reports the message as a batch item failure and writes no checks-deferred line; a redelivery re-runs the four checks for that sha with no second fire, no duplicate watch wake and no duplicate journal line. Tests cover the budget case and the redelivery."
+          "text": "A checks run resumes the pending `checks-deferred` backlog before its own sha's checks, oldest first, appending the same `checks-resumed` lines, each committed before the next entry begins, then runs fire, watch, run-done and triager in that order for its own sha. A test covers a run that finds one pending entry and its own sha."
         },
         {
           "id": "6",
-          "text": "A message that fails five receives reaches the existing dead-letter queue and is reported as a service error in P2-N266's envelope. The pull request names how that report is raised and a test covers it."
+          "text": "On receives one to four, a run that cannot finish within its invocation's budget (its remaining time less `CHECKS_RUN_MARGIN_MS`) reports the message as a batch item failure, writes no `checks-deferred` line and sets no visibility backoff; the redelivery re-runs from the backlog with no second fire, no duplicate journal line and no duplicate wake of a non-repeating watch. Tests cover the budget case and the redelivery."
         },
         {
           "id": "7",
-          "text": "The in-request fallback runs only where no queue is configured or the send failed after two retries within one second, and is otherwise today's code, budget and checks-deferred line included. A test covers a failing send: the checks run in the request, the caller's answer is unchanged, and one error line names the sha."
+          "text": "On the fifth receive, before reporting the failure, the run appends one `checks-deferred` line for its own sha naming the checks it did not finish and one service-error line in P2-N266's envelope naming the sha and the receive count, both best-effort, so a dead-lettered message's checks return to the ledger the next run drains. A test covers it."
         },
         {
           "id": "8",
-          "text": "One checks run reads the state at its parentSha and at its sha once each and shares the pair with both diff checks. The pull request records the before and after milliseconds for one real run, whichever way they fall (RU-019), beside the 2.46 and 2.78 seconds in the node's note, and the idempotency write-step line is added (plan §4)."
+          "text": "The in-request fallback runs only where `CHECKS_QUEUE_URL` is unset or empty, or the send failed three attempts inside one second, and is otherwise today's code, budget and `checks-deferred` line included. No error line is written for a deployment with no queue configured. A test covers a failing send: the checks run in the request, the caller's answer is unchanged, and one error line names the sha."
         },
         {
           "id": "9",
-          "text": "A measured run on the live project: at least fifty consecutive writes by one session while at least one other session is writing to the same project, at least ten of them carrying a note of 2,000 characters or more, each answer and its duration recorded. None answers an error after committing; the longest in-request duration is recorded whichever way it falls (RU-019); and the log group is read for Status: timeout over that window, through the errors page or service_ops_read if P2-N267 and P2-N268 have landed, otherwise from the owner's own pull, with the method named. Any note the run wrote is restored at its end."
+          "text": "One checks run reads the state at its `parentSha` and at its `sha` once each, lazily, and passes the pair to the watch and run-done checks as a parameter; a test counts the reads. The pull request records one real run's before and after milliseconds, whichever way they fall (RU-019), beside the 2.46 and 2.78 seconds in the node's note."
         },
         {
           "id": "10",
-          "text": "The queue drains: ApproximateNumberOfMessages is recorded during that run and after its last write, with the time from the last write to an empty queue, whichever way it falls (RU-019)."
+          "text": "The four checks, `runOne`, the budget and the backlog resume live in one module (`src/model/postCommitChecks.ts`) that both the run and the request-path fallback call, so the paths cannot drift; no single check's behaviour changes, and the module names its callers."
         },
         {
           "id": "11",
-          "text": "The pull request adds no AWS resource, no ops/ document and no .github/ workflow. Its one template change is CHECKS_QUEUE_URL pointing at HeldStateMirrorQueue, and it states why the execution role needs no new statement and why no new queue is created, citing the deploy role's project-orchestrator-service-HeldStateMirror* resource pattern."
+          "text": "The module headers say where the checks now run: `src/model/checkBudget.ts` and `src/model/deferredChecks.ts` each say they are the fallback's, and each new module says what the queue carries and in which group, in the house style of `src/heldState/mirrorQueue.ts`; one of them records that a repeating watch may wake again on a redelivery (§4)."
         },
         {
           "id": "12",
-          "text": "Nothing under src/view/ changes: the view's own post-write checks run as they do today (plan §6)."
+          "text": "The measured run, taken by §8's method, with each call's answer and wall-clock duration recorded as a table: fifty writes with the ten long notes and the restore, the concurrent sessions named from the journal, none of the fifty answering an error after committing, the longest in-request duration recorded whichever way it falls (RU-019), and `Status: timeout` over the window read by the method named."
         },
         {
           "id": "13",
-          "text": "The module headers say where the checks now run: src/model/checkBudget.ts and src/model/deferredChecks.ts each say they are the fallback's, and the new module says what the queue carries and in which group, in the house style of src/heldState/mirrorQueue.ts."
+          "text": "The queue drains: the depth or the journal-derived drain time of §8, with the method named and the number recorded whichever way it falls (RU-019)."
         },
         {
           "id": "14",
-          "text": "No assertion in an existing test is removed or weakened; an expectation this behaviour forces may be updated, each one named in the pull request. The service's own checks pass: build, tests, typecheck, lint, format, sam validate --lint and the route check. The pull request changes no file the orchestration service writes (orchestration/, docs/plan.md, docs/plan-register.md, docs/backlog.md)."
+          "text": "The pull request adds no AWS resource, no `ops/` document and no `.github/` workflow. Its one template change is `CHECKS_QUEUE_URL` pointing at `HeldStateMirrorQueue`, and it states why the execution role needs no new statement and why no new queue is created, citing the deploy role's `project-orchestrator-service-HeldStateMirror*` resource pattern."
+        },
+        {
+          "id": "15",
+          "text": "Nothing under `src/view/` changes, and the merge path's `checkPullRequestWatches` is untouched: both run as they do today (§3)."
+        },
+        {
+          "id": "16",
+          "text": "A checks run wraps itself in a request scope naming the project and `place: \"checks-run\"`, so its step and error lines carry P2-N266's envelope, and logs one `checks-run` line with its own total; `recordIdempotentResult` gains its `idempotency` line. A test asserts the scope the run logs under."
+        },
+        {
+          "id": "17",
+          "text": "No assertion in an existing test is removed or weakened; an expectation this behaviour forces may be updated, each named in the pull request. The service's own checks pass: build, tests, typecheck, lint, format, `sam validate --lint` and the route check. The pull request changes no file the service writes (`orchestration/`, `docs/plan.md`, `docs/plan-register.md`, `docs/backlog.md`)."
         }
       ],
       "complexity": {
@@ -13106,7 +13119,7 @@
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n276-checks-outside-the-request.md",
-        "spec": null
+        "spec": "docs/specs/p2-n276-checks-outside-the-request.md"
       },
       "added": "2026-12-08T04:58:06Z",
       "done": null,
@@ -41428,7 +41441,7 @@
       "id": "T1136",
       "node": "P2-N276",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuqeQxNnygSEWM2kf9",
@@ -41437,13 +41450,19 @@
         "out": null
       },
       "opened": "2026-12-08T05:16:51Z",
-      "closed": null,
+      "closed": "2026-12-08T05:37:18Z",
       "base": "eeb91e36a793ed30691c4e37647326a205e7ecf7",
       "ref": null,
-      "pr": null,
-      "summary": "Specify P2-N276: refine the plan's fourteen criteria to a specification the implementer can work to, set the node's fence, acceptance check and next step.",
+      "pr": "majodali/project-orchestrator#287",
+      "summary": "Specified: the check machinery moves to one module both the queued run and the in-request fallback call; the message's shape and group; the run's margin, its batch-item failure, and the two lines it writes on the fifth receive; the send's retries; the shared state pair; the fence service-repo and why no acceptance check; the measured run's method. Seventeen criteria.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The specification: a write answered as soon as it commits",
+          "path": "docs/specs/p2-n276-checks-outside-the-request.md"
+        }
+      ]
     },
     {
       "id": "T1137",
@@ -54246,6 +54265,36 @@
         "node": "P6-N068"
       },
       "text": "task_close for T1140 on P6-N068 (specify) refused at 2026-12-08T05:36:08Z: majodali/project-orchestrator#288 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
+    },
+    {
+      "id": "IE-139",
+      "at": "2026-12-08T05:37:18Z",
+      "source": "session",
+      "by": "session_015Vm2MuqeQxNnygSEWM2kf9",
+      "place": {
+        "node": "P2-N276"
+      },
+      "text": "A service node fenced to service-repo can carry no acceptance check: every oracle path is inside that fence, and the specify step cannot author one in the service repository."
+    },
+    {
+      "id": "IE-140",
+      "at": "2026-12-08T05:37:18Z",
+      "source": "session",
+      "by": "session_015Vm2MuqeQxNnygSEWM2kf9",
+      "place": {
+        "node": "P2-N276"
+      },
+      "text": ".claude/agents/planner.md tells the planner to add a derived fence with fence_add, but its own frontmatter tools list omits fence_add, so a planner subagent cannot."
+    },
+    {
+      "id": "IE-141",
+      "at": "2026-12-08T05:37:18Z",
+      "source": "session",
+      "by": "session_015Vm2MuqeQxNnygSEWM2kf9",
+      "place": {
+        "node": "P2-N276"
+      },
+      "text": "task_open for T1136 answered Internal Server Error at 05:16Z; plan_read showed the claim had landed. The fault P2-N276 fixes, seen again in this task."
     }
   ],
   "flows": {

@@ -343,4 +343,4 @@ Dependencies are in the state file, not in sibling order.
     - P2-N272 [specified] Each open task's last update and deadline in the UI — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
     - P2-N273 [specified] Cutover: the deadline switched on, and the pages that tell sessions to report — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
   - P2-N265 [planned] Scheduled task prompts reduced to a few lines — plan: plans/p2-n265-scheduled-task-prompts.md
-  - P2-N276 [planned] A write answered as soon as it commits — plan: plans/p2-n276-checks-outside-the-request.md
+  - P2-N276 [specified] A write answered as soon as it commits — plan: plans/p2-n276-checks-outside-the-request.md · spec: specs/p2-n276-checks-outside-the-request.md
