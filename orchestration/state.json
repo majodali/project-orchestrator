@@ -53360,6 +53360,18 @@
         "maxMinutes": 240,
         "needsAtHand": "The question in full, the options, the default, the recommendation and the node it is on, on one screen."
       }
+    },
+    "task-claimed": {
+      "name": "Fired session claims its task",
+      "steps": [
+        "The service offers the step and fires a session",
+        "The session claims the task"
+      ],
+      "bounds": {
+        "maxSteps": 2,
+        "maxMinutes": 60,
+        "needsAtHand": "The node and step it was fired for, the role page and the node's criteria, in the answer to task_next."
+      }
     }
   }
 }
