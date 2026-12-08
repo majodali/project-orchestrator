@@ -6,6 +6,14 @@
   "maxReworkRounds": 2,
   "checkAfterMinutes": 45,
   "weeklyBudget": null,
+  "taskLiveness": {
+    "enabled": false,
+    "defaultEstimateMinutes": 30,
+    "estimateFactor": 2,
+    "minQuietMinutes": 20,
+    "etaGraceMinutes": 10,
+    "minReportMinutes": 5
+  },
   "fire": {
     "enabled": true,
     "perTaskHourlyCap": 30,
@@ -55,7 +63,8 @@
       "post-merge-check-failed",
       "fire-report",
       "stalled",
-      "highlights-stale"
+      "highlights-stale",
+      "task-quiet"
     ],
     "mayClose": []
   },
