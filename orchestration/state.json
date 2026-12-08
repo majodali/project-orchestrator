@@ -49730,6 +49730,20 @@
         "package-lock.json"
       ],
       "note": "Derived from orchestrator-repo, narrowed to the process pages, the role pages and the manifest the service pin lives in. For P6-N009's child B (its specification, Notes on the fields, The fences)."
+    },
+    "service-repo": {
+      "patterns": [
+        "src/",
+        "test/",
+        "docs/",
+        "scripts/",
+        "template.yaml",
+        "README.md",
+        "package.json",
+        "package-lock.json"
+      ],
+      "derivesFrom": null,
+      "note": "The root fence over majodali/project-orchestrator-service, patterns approved by D609. .github/ and ops/ stay outside, because a change there is merged by the owner."
     }
   },
   "highWater": {
