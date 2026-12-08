@@ -5621,3 +5621,6 @@
 {"ts":"2026-12-08T17:06:11Z","event":"state-written","task":null,"node":"P2-N289","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"e5de7ceaba9875183e6bfb8db1a0bf00276af532","note":"node_update P2-N289: note. The owner's instruction: the checks-run step log and three criteria [no task; the owner's instruction: \"Yes, go ahead and add this evidence to the note of the node.\"]"}
 {"ts":"2026-12-08T17:06:20Z","event":"fired","node":"P2-N289","step":"specify","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
 {"ts":"2026-12-08T17:06:20Z","event":"fired-session","node":"P2-N289","step":"specify","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2MqKqfvUXewjYQfv7f8","sessionUrl":"https://claude.ai/code/cse_015Vm2MqKqfvUXewjYQfv7f8"}
+{"ts":"2026-12-08T17:07:18Z","event":"state-written","task":null,"node":null,"stage":null,"role":null,"model":null,"session":"session_015Vm2MqKqfvUXewjYQfv7f8","ref":"e5a1fddce292bec3e4221fd24201bf7f5352a48f","note":"task_next closed T1173, T1181 as stale"}
+{"ts":"2026-12-08T17:07:18Z","event":"step-offered","node":"P6-N060","step":"execute"}
+{"ts":"2026-12-08T17:07:18Z","event":"step-offered","node":"P5-N129","step":"execute"}
