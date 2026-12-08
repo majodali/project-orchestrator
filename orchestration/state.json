@@ -48886,9 +48886,11 @@
         "yes, from the node's children and dependency counts, marked basis `derived`"
       ],
       "default": "no: the node is unrated and counted as such",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1077 at close.",
+      "chosen": "no: the node is unrated and counted as such",
+      "decided": "2026-12-08",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 92 of 100. Its recommendation is the default and adds nothing: a node with no complexity entered is unrated and counted as such. A later decision can add a derived level. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null,
       "parked": true
