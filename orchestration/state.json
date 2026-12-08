@@ -56556,9 +56556,11 @@
         "Leave the wording as it is; each reviewer reads it as the four"
       ],
       "default": "Read it as the service repository's four commands and reword the remaining children's criterion 6 to name them.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1170 at close.",
+      "chosen": "Read it as the service repository's four commands and reword the remaining children's criterion 6 to name them.",
+      "decided": "2026-12-08",
+      "rationale": "Closed by the attached assistant under D423 (standing, made standing with no cap by the owner on 2026-12-08), closure 104. A repeat of D686, which the owner answered: npm run check does not apply to the service repository, whose commands are build, test, lint and format. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
