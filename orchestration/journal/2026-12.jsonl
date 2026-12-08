@@ -5396,3 +5396,4 @@
 {"ts":"2026-12-08T16:00:42Z","event":"state-written","task":null,"node":null,"stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"96635fffa9ff87a72c7479963f3142134133b6c3","note":"highlights_set: 374 character(s)"}
 {"ts":"2026-12-08T16:00:50Z","event":"state-written","task":null,"node":null,"stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"ade5d21d6c07afc2e9bbb2d2ec5f840e6fb703bc","note":"highlights_set: 374 character(s)"}
 {"ts":"2026-12-08T16:00:58Z","event":"state-written","task":null,"node":null,"stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"20a6bcf80383620c72353923bd9e063d09f44ddc","note":"highlights_set: 374 character(s)"}
+{"event":"checks-resumed","ts":"2026-12-08T16:01:07Z","sha":"4665aed46ab574c804b58598f84cdc32b51879d0","parentSha":"58d426c18d648bb55009782fb1a5b9f59fd7f927","checks":["fire","watch","run-done","triager"]}
