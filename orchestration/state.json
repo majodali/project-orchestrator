@@ -13102,7 +13102,7 @@
       "kind": "work",
       "title": "Cutover: the deadline switched on, and the pages that tell sessions to report",
       "outcome": "The process and role pages state the deadline, the node's estimate and the progress report, and the same pull request flips taskLiveness.enabled to true, so the deadline begins closing tasks only once sessions have been told how to stay alive.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N261",
       "repository": "majodali/project-orchestrator",
       "criteria": [
@@ -42825,6 +42825,27 @@
       "ref": null,
       "pr": null,
       "summary": "Show each open task's last update and deadline (note, ETA, deadline) in the node panel and node page, beside P2-N211's quiet badge.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1168",
+      "node": "P2-N273",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuWfeTm2dGKbM2cbSN",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T09:28:58Z",
+      "closed": null,
+      "base": "db95258ad9b8942b4062fa2ed222cdee81376244",
+      "ref": null,
+      "pr": null,
+      "summary": "Cut over to the task deadline: state it in task-loop.md and how-we-work.md, add estimateMinutes/defaultEstimateMinutes to planner.md, task_progress reporting to implementer.md and reviewer.md, flip taskLiveness.enabled true, sync plugin agents.",
       "notes": null,
       "taken": "service"
     }
