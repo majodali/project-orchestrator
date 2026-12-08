@@ -43,7 +43,7 @@ Dependencies are in the state file, not in sibling order.
     - P6-N027 [done] The merge rule in the service and the UI — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
     - P6-N028 [done] The merge rule in the process pages — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
     - P6-N040 [done] A verify close that finds its pull requests already merged
-  - P6-N009 [verifying] Review rules: blind review, refusal and higher review — plan: plans/p6-n009-review-rules.md · spec: specs/p6-n009-review-rules.md
+  - P6-N009 [done] Review rules: blind review, refusal and higher review — plan: plans/p6-n009-review-rules.md · spec: specs/p6-n009-review-rules.md
     - P6-N050 [done] Blind review claim — plan: plans/p6-n009-review-rules.md · spec: specs/p6-n009-review-rules-in-the-service.md
     - P6-N051 [done] The verify refusal and the higher review — plan: plans/p6-n009-review-rules.md · spec: specs/p6-n009-review-rules-in-the-service.md
     - P6-N052 [done] The review round as a file — plan: plans/p6-n009-review-rules.md · spec: specs/p6-n009-review-rules-in-the-service.md

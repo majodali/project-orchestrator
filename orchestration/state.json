@@ -1271,7 +1271,7 @@
       "kind": "work",
       "title": "Review rules: blind review, refusal and higher review",
       "outcome": "A verify claim can withhold the worker's account, a verify is refused to the session that closed the previous one, a parent is verified against its specification's questions, and every round is kept as a file.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator",
       "criteria": [
@@ -1358,7 +1358,7 @@
         "plan": "docs/plans/p6-n009-review-rules.md",
         "spec": "docs/specs/p6-n009-review-rules.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": "Slot C5 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of the review rules, 1 to 6 (\"4 all agreed\").\n\nFour mechanisms: the project setting that gives a verify claim the diff, the criteria, the acceptance check and the check results and omits the pull request's description and the worker's close summary, on for Allegro and off here (P2-N087 gave this project's reviewers the description on purpose, and P2-N051 can compare the two); the refusal of a verify from the session that closed the node's previous verify; the parent's check node verified after its children on its own scheduled task, against the questions its specification fixes; and every review round written as a file in the state repository and linked from the node in the view. Rule 4, that the session handing out the work writes no code, needs no mechanism: the service hands out the work and writes none, and for Allegro each pull request and each conflict becomes a node. Waits for P6-N006, the acceptance check, which a withholding verify claim must carry. Changes docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559."
     },
     {
@@ -1583,21 +1583,18 @@
       "kind": "check",
       "title": "Verification of Review rules: blind review, refusal and higher review",
       "outcome": "P6-N009 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N009",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "gated",
-        "reason": "held for: parked decision(s) D677 open on P6-N009"
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p6-n009-review-rules.md",
         "spec": "docs/specs/p6-n009-review-rules.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -51931,9 +51928,11 @@
         "Leave both: the rule withholds the two named fields and nothing more, and P2-N051's comparison will measure what that is worth"
       ],
       "default": "One node on P6-N001's line closes both routes before P6-N012, and P6-N009 stays done",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1099 at close.",
+      "chosen": "One node on P6-N001's line closes both routes before P6-N012, Allegro's first budgeted run",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. ",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D677 - agreed",
       "standing": false,
       "source": null,
       "parked": true
