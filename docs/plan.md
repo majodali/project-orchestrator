@@ -17,6 +17,7 @@ Open decisions:
 - D686 on The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service]: Specification criterion 15 and the parent plan's criterion 18 both name `npm run check` among this child's pull-request checks, but this repository's package.json has no `check` script (only build, test, lint, format, matching this repo's own CLAUDE.md). Should a `check` script be added here, or is the mention a carry-over that means N/A for this repository (which holds no state file of its own to check)? Default: Read criterion 15/18's mention of npm run check as N/A for this repository
 - D687 on A write answered as soon as it commits (P2-N276) [majodali/project-orchestrator-service]: Ratify or strike the three terms the plan introduces: a checks message (the queue message a committed write sends, naming the sha whose checks are owed), a checks run (the invocation that resumes the backlog and runs the four checks, outside any request), and the in-request fallback (today's path, kept for a deployment with no queue and for a failed send). Default: Ratify all three
 - D688 on A write answered as soon as it commits (P2-N276) [majodali/project-orchestrator-service]: A keyed write still appends its idempotent-result line in the request: a 4-to-9-second commit after its own commit, about 21 of 29 seconds worst case once the checks are gone. The plan leaves it. Does it move off the request, and how? Default: Leave it, and revisit only if the measured run shows a request over 20 seconds
+- D689 on A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service]: Criterion 3 needs one real killed request, or one provoked on the preview deployment, shown on the deployed errors page. This scheduled, unattended session made no live AWS deployment and did not provoke a timeout against shared preview infrastructure without the owner's oversight present. How should this be satisfied? Default: Wait for a real occurrence in production after this PR merges and deploys, recording it the way P2-N258 was originally found
 
 Gated nodes:
 
@@ -34,6 +35,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing]
 - The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
@@ -46,7 +48,6 @@ Gated nodes:
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [executing] — T1107
 - Verification of Each improvement confirmed against its figure (P5-N146) [majodali/project-orchestrator-service] [specified] — T1137
 - The rework rule on the pages (P2-N256) [executing] — T1139
-- A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing] — T1130
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified] — T1138
 - A write answered as soon as it commits (P2-N276) [majodali/project-orchestrator-service] [planned] — T1136
 
@@ -662,7 +663,7 @@ Documents: [plan](plans/orchestration-service.md).
       Note: The first of P2-N262's four children (the plan's §1, the specification's §2 to §5): the thin slice that runs end to end with no AWS permission at all — an error happens, a line is in the function's log, a line is in the journal, a row is on the errors page. Entered `specified`: its criteria are the parent's 1 to 4, restated here, with the parent's criterion 15 narrowed to this repository's checks. `after` names P2-N258, done 2026-12-08, whose criterion 7 wrote `src/model/writeLog.ts`: this child extends that one module with the request identifier, the project and the place rather than writing a second (the specification's §12, second finding), so one query selects both events.
     - **A request killed at its limit on the errors page** (P2-N267, executing) [majodali/project-orchestrator-service]
       The errors page lists every request killed at its limit in the last 24 hours, read from the function's own log group under one scoped read permission, and still renders when that read cannot be made.
-      after P2-N266 · [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
+      after P2-N266 · [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md) · 1 open decision
       Note: The second of P2-N262's four children (the plan's §2 and §4, the specification's §6): the first AWS read, one action on one resource. A request killed at 29 seconds writes no line of its own, so the errors page reads the function's own log group for it as it renders. Entered `specified`: its criteria are the parent's 5, 6, 7 and 14, restated here, with the parent's criterion 15 narrowed to this repository's checks and one criterion added — criterion 5, which carries the specification's §9 masking onto what this read puts on the page, because the parent's criterion 9 names E3 alone and this child shows platform lines first. Its permission is the plan's first finding: `template.yaml`'s `Policies:` is written by CloudFormation under the deploy role's `IamExecutionRoleManagement` statement, so it lands by an ordinary deploy — no `ops/iam` document, no `operations` approval and no wait on P2-N233.
     - **A read-only tool for the service's own log and stack** (P2-N268, specified) [majodali/project-orchestrator-service]
       One read-only service tool, service_ops_read, answers fixed questions about the service's own log and stack within named caps, writing nothing and leaving no AWS credential in any session.

@@ -41025,7 +41025,7 @@
       "id": "T1130",
       "node": "P2-N267",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrbCfu3N39qyfkpYFe",
@@ -41034,11 +41034,11 @@
         "out": null
       },
       "opened": "2026-12-08T04:59:56Z",
-      "closed": null,
+      "closed": "2026-12-08T05:25:05Z",
       "base": "8ce9fec40a0f610aa5b8b402ee9d2cdf5b39fdfa",
       "ref": null,
-      "pr": null,
-      "summary": "Add logs:FilterLogEvents permission and implement the errors page's killed-request listing from the function's own CloudWatch log group, with budget/permission/read-failure handling and masking.",
+      "pr": "majodali/project-orchestrator-service#226",
+      "summary": "Added the execution role's logs:FilterLogEvents permission, the errors page's bounded read of a request killed at its limit (no-permission/refused/out-of-budget handled), a shared allowlist/masking parser for P2-N268, and a cost estimate. Checks all pass. Criterion 3 (shown on a deployed/preview page) not attempted: needs a live AWS deployment.",
       "notes": null,
       "taken": "service"
     },
@@ -52280,6 +52280,21 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D689",
+      "node": "P2-N267",
+      "question": "Criterion 3 needs one real killed request, or one provoked on the preview deployment, shown on the deployed errors page. This scheduled, unattended session made no live AWS deployment and did not provoke a timeout against shared preview infrastructure without the owner's oversight present. How should this be satisfied?",
+      "options": [
+        "Wait for a real occurrence in production after this PR merges and deploys, recording it the way P2-N258 was originally found",
+        "Have a reviewer or owner session dispatch the preview deployment and provoke a timeout during verification"
+      ],
+      "default": "Wait for a real occurrence in production after this PR merges and deploys, recording it the way P2-N258 was originally found",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1130 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -53720,6 +53735,16 @@
         "node": "P5-N149"
       },
       "text": "task_open for P5-N149 answered \"Internal Server Error\"; plan_read then showed T1134 open under this session, so the claim had committed (the write-that-errors risk, R23 per D620)."
+    },
+    {
+      "id": "IE-130",
+      "at": "2026-12-08T05:25:05Z",
+      "source": "session",
+      "by": "session_015Vm2MrbCfu3N39qyfkpYFe",
+      "place": {
+        "node": "P2-N267"
+      },
+      "text": "sam CLI is not preinstalled in the implementer's environment; had to pip-install aws-sam-cli into an isolated venv to run sam validate --lint for criterion 6."
     }
   ],
   "flows": {
