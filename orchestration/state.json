@@ -54196,9 +54196,11 @@
         "Discharged, and the contradiction is left as it stands"
       ],
       "default": "Discharged: close P2-N254, and a new node under P2-N001 reconciles the three sentences and gives the re-offered step a head",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1151 at close.",
+      "chosen": "Not discharged: P2-N254 takes it as a rework, reconciling the pages and the answer under this node",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. ",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-6 agreed as recommended, 7 ratified; 8 done",
       "standing": false,
       "source": null
     },
