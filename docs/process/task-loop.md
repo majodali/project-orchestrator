@@ -86,10 +86,65 @@ owner's accept-review action marks the node's open check nodes done with
 it. Invariant 11: a node at `verifying` has exactly one check node not
 done, and a check node has a parent.
 
+### The deadline
+
+An open task carries a **deadline**: computed fresh wherever it is
+needed, from the task, its node, the journal and the project's
+`taskLiveness` settings (`orchestration/orchestrator.json`: `enabled`,
+`defaultEstimateMinutes`, `estimateFactor`, `minQuietMinutes`,
+`etaGraceMinutes`, `minReportMinutes`). `null` — so the task is never
+closed by it — for one that is not open or whose `opened` is null, an
+imported task among them.
+
+With `enabled` false, which it is until a project's pages have told
+its sessions how to stay alive, the deadline is the task's `opened`
+plus the existing 24-hour cap alone: today's behaviour, unchanged.
+
+With it true:
+
+1. **Last activity** — the latest of the task's `opened`, the last
+   journaled state write naming the task, and its last progress
+   report (`lastUpdate.at`, below).
+2. **The window** — a node's `execute` step uses its own
+   `estimateMinutes`, delivered by a plan or specify close ([how we
+   work](how-we-work.md#the-roles), Planner); every other step, and a
+   node with none, uses `defaultEstimateMinutes`. The window is the
+   estimate times `estimateFactor`, floored at `minQuietMinutes`.
+3. **The deadline** itself is last activity plus the window — or,
+   when the task's last reported ETA plus `etaGraceMinutes` falls
+   later, the ETA instead.
+4. **The cap wins.** A deadline past the task's `opened` plus 24 hours
+   is the cap: a reported ETA never buys more than that.
+
+A working session reports with `task_progress` — its task, its own
+`session`, a `note` of 1 to 200 characters saying what is happening
+and what may be blocking it, and an optional whole-minute `etaMinutes`
+— which replaces the task's `lastUpdate` and moves the deadline. A
+report within `minReportMinutes` of the one before it commits nothing
+and is accepted, answering that nothing was recorded and when the next
+one is due; `task_progress` is refused, naming what it found, when
+the task is not open or its `session` is set and differs from the
+caller's.
+
+The rule runs by one shared function in two places: `task_next`, below,
+and `task_check_quiet`, the triager's hourly backstop ([how we
+work](how-we-work.md#watches-and-the-triager)), so a plan with no
+session calling anything is not left open either. Both close every
+task past its deadline `stale`, keeping its summary, and record the
+deadline they used as the task's `staleDeadline`.
+
+A write naming a task closed this way, and a `task_close` on it, are
+then refused naming the deadline it passed and when it closed, so a
+session that wakes later reports instead of writing into a closed
+task — its branch and pull request stand, and the re-offered step
+continues on them, as a re-offered step does today.
+
 ### `task_next(role?)`
 
-1. Closes every open task older than the 24-hour limit as `stale`, with
-   a summary saying so, in one commit, before answering.
+1. Closes every open task past its deadline (above) as `stale`, with
+   one improvement entry per close naming the deadline, the estimate
+   it came from and the last activity, in one commit, before
+   answering.
 2. Walks the nodes in tree order, answering the first offering a step
    for the given role. A node offers none when `done`, `parked`, held,
    awaiting approval, with an open task, an open decision, or an undone

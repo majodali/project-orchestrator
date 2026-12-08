@@ -82,6 +82,14 @@ comment on that mailbox, carrying only the watch's identifier, which
 the setting session treats as a signal and reads only through
 `watch_list`, never the comment's text.
 
+**Reporting.** On a step that runs long, call `task_progress`: your
+task, your own `session`, a note of what is happening and what may be
+blocking it, and an ETA in whole minutes when the step will outrun its
+window. It moves your task's deadline, so the service does not close
+it `stale` while you are still working; sent too soon after the last
+one, it is accepted and changes nothing (docs/process/task-loop.md,
+The deadline).
+
 **One repository.** A session a scheduled task fired never adds a
 second repository to itself. The allow list in `.claude/settings.json`
 is read only by a session with one repository; with two, the

@@ -44,7 +44,9 @@ Work on a node goes through a task, whoever asked for it.
 3. **Work.** On a new branch from `main`, named for the task (e.g.
    `t153-p4-n038-one-branch`), never one another pull request used; a
    rework or re-offered step keeps its own. Open a pull request, never
-   merge it; commit only while the task is open.
+   merge it; commit only while the task is open. A long step reports
+   with `task_progress` — a note of what is happening and, when it
+   will outrun its window, an ETA — which moves the task's deadline.
 4. **Close.** `task_close` records the status, a summary of at most
    sixty words, the pull request, and the owner's questions as `asks`. A
    hook measures cost; give no token counts.
@@ -76,7 +78,11 @@ rework. [The task loop](task-loop.md#the-check-node) has the detail.
 
 A node offers no step while it is held or parked, waits for a dependency
 or for approval, has an open task or an open decision, or stands below a
-held node. A task open for over 24 hours is closed `stale`.
+held node. An open task carries a **deadline** — last activity plus the
+node's estimate times the factor, or a reported ETA plus its grace,
+whichever is later, capped at 24 hours from the task's open — and the
+service closes a task past it `stale`, its step offered again ([the
+task loop](task-loop.md#the-deadline)).
 
 A review's claim can be a **blind review claim**: a `review` setting
 gives it the diff and the node's documents and withholds the pull
