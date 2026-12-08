@@ -14272,6 +14272,76 @@
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator",
       "fence": "p2-n254-pages",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "docs/process/task-loop.md states the rework rule: a rework opens a pull request of its own, branched from the head commit the `rework` answer names, on a branch named for the rework's own task, its base still the default branch; and it says the superseded pull request is closed by the service and left out of the node's merge set."
+        },
+        {
+          "id": "2",
+          "text": "`.claude/agents/implementer.md` no longer says a rework stays on its pull request, and says what *The pages* above sets out."
+        },
+        {
+          "id": "3",
+          "text": "`.claude/agents/reviewer.md` says a verified node may carry superseded pull requests, that only the newest per repository is verified and merged, and keeps the rule that a branch another pull request used fails verification."
+        },
+        {
+          "id": "4",
+          "text": "`node plugin/scripts/sync_agents.ts --check` exits zero."
+        },
+        {
+          "id": "5",
+          "text": "The `rework` answer of `task_next` and `task_open` carries, for each pull request to continue on, its `owner/repo#number` and the head commit to branch from, null where no task recorded one."
+        },
+        {
+          "id": "6",
+          "text": "A task record may carry `supersededBy`, an `owner/repo#number`; the schema admits it, absent reads as not superseded, and only `task_close` on an `execute` step writes it."
+        },
+        {
+          "id": "7",
+          "text": "At an execute close recording a pull request, when the node already carries a different, unmerged, not-yet-superseded pull request in the same repository from an earlier execute task closed `closed`, the service sets that earlier task's `supersededBy` in the close's own commit."
+        },
+        {
+          "id": "8",
+          "text": "The service then posts one comment on that pull request naming the new one and the node, and closes it unmerged. A GitHub refusal does not fail the close: the record stands, the answer names what was refused, and the journal carries it."
+        },
+        {
+          "id": "9",
+          "text": "A superseded pull request is left out of the node's merge set, so a verification closing `closed`, the owner's accept in the view and `node_update` to `done` each merge only the newest pull request per repository, and no merge refusal names a superseded one."
+        },
+        {
+          "id": "10",
+          "text": "`merge_rule_check` does not hold a node for a superseded pull request, merged or not, and docs/process/merging.md says so beside the sentence that holds one today."
+        },
+        {
+          "id": "11",
+          "text": "`plan-state check` accepts a state file whose task carries `supersededBy`, in the service and in CI, and the renderings are unchanged by the field (invariant 9)."
+        },
+        {
+          "id": "12",
+          "text": "Each of the service's existing tests asserting today's merge set is named in child 1's pull request with what it now asserts (D603)."
+        },
+        {
+          "id": "13",
+          "text": "One rework round is recorded end to end in docs/plans/p2-n254-rework-record.md: the node, the failed verification, the rework task, its branch, its pull request, the head it branched from, the superseded pull request and its close, and the merge. The record says whether the round was a live one that arose in this node's work or one staged on a throwaway node, and names which. Either meets this criterion."
+        },
+        {
+          "id": "14",
+          "text": "That record names the fired session's identifier and shows its push and its pull request taken with no permission refusal in its transcript."
+        },
+        {
+          "id": "15",
+          "text": "The record names one file that round one changed and shows that content present at the merge commit."
+        },
+        {
+          "id": "16",
+          "text": "`npm run check`, `npm test`, `npm run lint` and `npm run format` pass on each child's pull request, in its own repository."
+        },
+        {
+          "id": "17",
+          "text": "docs/open-risks.md records the fault this node closes — the two T933 refusals — with its status (D529)."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
