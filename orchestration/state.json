@@ -4169,6 +4169,32 @@
       "stage": "specified",
       "parent": "P5-N096",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The owner's queue — the node panel with nothing selected — carries a fourth group, Deployments waiting for your approval, with its own data-queue-count, beside the open decisions, the starts waiting on approval and the held nodes, rendering None. and 0 when there is none."
+        },
+        {
+          "id": "2",
+          "text": "Where some merge-watch line's sha equals a wait's head commit, open or closed, the queue entry names and links that node and the node's own panel and page carry the line while the wait stands, as the node already shows its failed watches; where none matches, the queue entry is a plain row rather than a node link. Both cases are shown in the pull request."
+        },
+        {
+          "id": "3",
+          "text": "While a wait on its commit stands, the matched node's tree row carries the needs-you mark the view already has and the node counts in band 1's needs-you chip, the ancestors' count flags moving with it (P5-N037). By reuse, not addition: D438's six statuses gain no member, src/model/check.ts is not edited and orchestration/state.json is not written (D592). A wait matching no merge-watch line marks no node."
+        },
+        {
+          "id": "4",
+          "text": "The pull request names the file where the tree row's data-attention mark and the ancestors' count flags are set, and shows the mark present while a wait stands and gone once it clears."
+        },
+        {
+          "id": "5",
+          "text": "A browser check covers criteria 1, 2 and 3 against a stubbed GitHub answer, as the check at src/view/preview/operationAnswerCheck.ts covers the failed-checks section."
+        },
+        {
+          "id": "6",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each named in the pull request. Tests, typecheck, lint and format pass."
+        }
+      ],
       "after": [
         "P5-N107"
       ],
