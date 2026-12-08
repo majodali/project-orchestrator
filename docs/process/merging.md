@@ -62,7 +62,11 @@ node `done` with the date, and climbs.
    pass, each node held for the merge rule, and finishes one whose
    pull requests all answer merged. A node with no pull request, one
    with some unmerged, and one whose pull request was closed unmerged
-   stay held, the reason unchanged, and wait for the accept. A hand
+   stay held, the reason unchanged, and wait for the accept — except a
+   pull request the service itself has recorded **superseded**: closed
+   unmerged by the service's own rework handling
+   (docs/process/task-loop.md, The check node), it is out of the
+   node's merge set and never holds the node here, merged or not. A hand
    merge before the verification closes is read at that close itself
    now (above), on a node with no open parked decision, finishing it
    there. `merge_rule_check` still finds the rest: a node left held

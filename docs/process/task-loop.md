@@ -56,7 +56,18 @@ question for the owner:
 
 - The parent stays `verifying`, offering `execute` again, the rework;
   `task_next` and `task_open` answer `rework`: the check node, what
-  failed, and the pull requests to continue on.
+  failed, and, for each pull request to continue on, its
+  `owner/repo#number` and the head commit to branch from. A rework
+  opens a pull request of its own: branched from that head, on a
+  branch named for the rework's own task, its base still the default
+  branch, so its diff carries the superseded pull request's commits.
+  At the rework's `execute` close the service records the earlier
+  pull request as **superseded**, posts a comment on it naming the
+  new one, and closes it on GitHub unmerged; a superseded pull
+  request is left out of the node's merge set from then on, whatever
+  happens to it afterward. An `execute` step offered again after a
+  `needs-judgment` close takes the same rule (D617): a pull request
+  of its own, branched from the head the answer names.
 - The rework's close lifts the hold and returns the check node to
   `specified`, so `verify` is offered again.
 - The close carries no `stop`. The view offers no "lift the hold" on a
@@ -322,7 +333,9 @@ budget stops a fire, not a merge due ([the run](runs.md)).
 - A planning step (`plan`, `specify`, `break down`) has no verification:
   its pull request merges at its `closed` close. An `execute` step's
   pull request stays open and merges when verification closes `closed`,
-  with every other unmerged pull request of the node's closed tasks.
+  with the merge set: every other pull request of the node's closed
+  tasks, less any the service has recorded superseded (The check node,
+  above).
 - The owner's acceptance in the view, and `node_update` to `done`, merge
   the same way, validated first, so a refusal merges nothing.
 - The merge goes through GitHub's endpoint, so branch protection

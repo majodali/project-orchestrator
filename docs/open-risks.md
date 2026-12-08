@@ -516,6 +516,38 @@ links a class in the archived
   itself; the general fault behind an enumerated list remains for a
   future event the service adds.
 
+- <a id="r24"></a>**R24 — The documented rework rule and the fired
+  session's own permission check disagreed, so a rework could not
+  continue where the process told it to.** Task T933, reworking node
+  P2-N195, pushed to `t899-p2-n195-held-state-on`, the branch of
+  `majodali/project-orchestrator-service#171`, because the process at
+  the time said a rework continues "on the same pull request"; a
+  fired session pushes only to a branch it made (P2-N254's note; D589,
+  D529). The session's own permission check refused the push twice —
+  "Destructive or Unwanted Actions", then "Undermining Oversight" —
+  and T933 closed `blocked` on it (and on a second, unrelated front:
+  criterion 5's fixture proof needing `majodali/orchestrator-preview`
+  access that session lacked). *Mitigation*: a rework now opens a
+  pull request of its own instead, branched from the head the
+  `rework` answer names, on a branch named for its own task — what a
+  fired session already does without refusal. The service records the
+  pull request it replaces as superseded, closes it on GitHub and
+  leaves it out of the node's merge set
+  (`majodali/project-orchestrator-service#192`, node P2-N255, done
+  2026-12-07). The rule is stated in [the task
+  loop](process/task-loop.md#the-check-node), [the merge
+  rule](process/merging.md) and the implementer's and reviewer's pages
+  (node P2-N256). *Status*: closed. The mechanism is fixed and
+  deployed and the pages state it; the one piece that was still open —
+  P2-N256's own criterion of a recorded round showing a rework taken
+  end to end with no permission refusal — is now met: a live round ran
+  on node P5-N093 (T1036's failed verification, T1043's rework on pull
+  request #262, branched from superseded pull request #238's head,
+  #238 closed unmerged, the round's own file present at the eventual
+  merge commit `880e82b7`), recorded in full in
+  [docs/plans/p2-n254-rework-record.md](plans/p2-n254-rework-record.md).
+  Recorded 2026-12-08.
+
 Unexpected interplay is by nature not enumerable in advance: the
 pilot (plan chunk 5) treats every failure it hits as a candidate
 entry here, and the semantic-audit questions in
