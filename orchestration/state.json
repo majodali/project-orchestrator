@@ -40400,6 +40400,27 @@
       "summary": "Verify P5-N093 against its twenty criteria at pull request #262's head, round 3: the rework was to merge main into #262 so it can be merged, keeping both docs/vocabulary.md sections.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1120",
+      "node": "P2-N274",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mu48yLjxJb5Z1bEHeL",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T04:22:24Z",
+      "closed": null,
+      "base": "746b97bb46f228c810ef2e1fc1d7fa17d438e2ae",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N270, Settings for the task deadline and the quiet-task signal, against its criteria and outcome: the taskLiveness settings section, its numbers from D652, and the quiet-task signal.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

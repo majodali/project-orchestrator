@@ -56,6 +56,7 @@ Gated nodes:
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [executing] — T1107
 - Verification of Each improvement confirmed against its figure (P5-N146) [majodali/project-orchestrator-service] [specified] — T1118
 - Every error the service catches, on an errors page in the UI (P2-N266) [majodali/project-orchestrator-service] [executing] — T1104
+- Verification of Settings for the task deadline and the quiet-task signal (P2-N274) [specified] — T1120
 - The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [executing] — T1117
 
 ## In progress, children carry the work
@@ -695,6 +696,9 @@ Documents: [plan](plans/orchestration-service.md).
     This project's orchestration/orchestrator.json carries the taskLiveness settings with the deadline's numbers and enabled false, names task-quiet among the triager's events, the plugin's parser accepts the section, and docs/open-risks.md records the enumerated-list fault.
     [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
     Note: Child A of P2-N261, entered by its break down task T1113. The specification's §2, §11 and finding 1 are the depth. No dependency: it repairs P2-N211's signal for the next incident on its own, before any of child B. Unfenced while D682 is open: no fence in the registry admits orchestration/orchestrator.json, and a root fence is the owner's.
+    - check: **Verification of Settings for the task deadline and the quiet-task signal** (P2-N274, specified)
+      P2-N270 is verified against its outcome.
+      [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
   - **The deadline rule and the progress report in the service** (P2-N271, executing) [majodali/project-orchestrator-service]
     The service closes every open task past its deadline as stale, in task_next and task_check_quiet by one shared function, records a session's progress report through task_progress, and names the passed deadline in the refusals a woken session meets.
     [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
