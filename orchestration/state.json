@@ -59405,6 +59405,16 @@
         "node": "P2-N288"
       },
       "text": "npm test flaked once in a fresh clone: \"Worker exited unexpectedly\", 11 of 23 files reached, 10 tests failed. A rerun in the same clone was clean, 319 passed. CI is green at the same commit."
+    },
+    {
+      "id": "IE-190",
+      "at": "2026-12-08T17:03:24Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N289"
+      },
+      "text": "task_close for T1185 on P2-N289 (plan) refused at 2026-12-08T17:03:22Z: majodali/project-orchestrator#299 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
     }
   ],
   "flows": {
