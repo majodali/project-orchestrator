@@ -5227,3 +5227,4 @@
 {"ts":"2026-12-08T09:56:51Z","event":"step-offered","node":"P2-N286","step":"verify"}
 {"ts":"2026-12-08T09:57:03Z","event":"task-quiet-raised","task":"T1086","node":"P5-N127","step":"execute","session":"session_015Vm2Mu6Z5Pi2WHdrzbq9Xh","minutesQuiet":425}
 {"ts":"2026-12-08T09:57:03Z","event":"task-quiet-raised","task":"T1089","node":"P6-N065","step":"verify","session":"session_015Vm2MtJVe4BR844w5Qvcqg","minutesQuiet":420}
+{"ts":"2026-12-08T09:57:03Z","event":"triager-fired","events":["decision-opened","task-quiet"],"task":"trig_01ExQeRspHhmCVSCx2t4dL1N","session":"session_015Vm2MqMU9caS9mwnJSDba9"}
