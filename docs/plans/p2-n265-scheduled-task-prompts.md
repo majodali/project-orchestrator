@@ -216,35 +216,40 @@ permanently in scope, starting by itself (D204, RU-016).
 ## The children this breaks into
 
 Two, cut so the owner reads one sitting and the proof is a node of its
-own. The specify step settles whether they are entered and enters them.
+own. T1155 entered both on 2026-12-08, under this node's `break down`
+step; their identifiers and titles are below.
 
-The specification settles the shape of both, and the break down step
-enters them: the service's `specify` close names `break down` as the
-step the node offers next, so the children are added under a task of
-their own.
+### P2-N281 — The stored prompts' rules on the role pages
 
-### C1 — What leaves the stored prompts, on the pages
+Criteria 1 to 13 and 17, entered `specified`, so it offers `execute`
+next: this node's specification is its criteria list and no further
+planning is wanted. One pull request in majodali/project-orchestrator:
+the four role pages, the new triager page, docs/process/how-we-work.md,
+the hook's brief and its test, and the file holding the five
+replacements. Its close carries the one ask of the owner: paste the five
+replacements. Criterion 13's "the repository child's close" is this
+node's own close, since it is that child.
 
-Criteria 1 to 13 and 17. One pull request in
-majodali/project-orchestrator: the four role pages, the new triager
-page, docs/process/how-we-work.md, the hook's brief and its test, and
-the file holding the five replacements. Its close carries the one ask of
-the owner: paste the five replacements.
+`after` P2-N256 (*The rework rule on the pages*), which settled the
+branch rule criterion 5 writes on the same pages. P2-N256 reached `done`
+on 2026-12-08, so the dependency holds nothing. D617 stays parked on
+whether a re-offered execute step takes that branch rule too; writing it
+twice over would contradict one of them.
 
-`after` P2-N256 (the rework rule on the pages, executing), which is
-editing `.claude/agents/implementer.md`, `reviewer.md`,
-docs/process/task-loop.md and docs/process/merging.md now. The branch
-rule criterion 5 writes is the rule P2-N256 settles, and D617 is parked
-on whether a re-offered execute step takes it too; writing it twice over
-would contradict one of them.
+### P2-N282 — One task per role proved on the short prompt
 
-### C2 — One task per role proved on the short prompt
+Criteria 14 to 16, entered `identified`: what evidence counts cannot be
+fixed before the first runs happen, so its own `plan` step writes the
+criteria, starting from those three. `after` P2-N281, and
+`start: approve`: it cannot begin until the owner has edited the
+prompts, which is a setting only they hold (D204). The owner's approval
+of its start is the signal that the edit is done. No file need change: a
+plan whose work is a record closes with the record in its pull request.
 
-Criteria 14 to 16. `after` C1, and `start: approve`: it cannot begin
-until the owner has edited the prompts, which is a setting only they
-hold (D204). The owner's approval of its start is the signal that the
-edit is done. No file need change: a plan whose work is a record closes
-with the record in its pull request.
+Both children take this node's repository, majodali/project-orchestrator,
+and its fence, `p2-n265-pages-and-brief`. Neither carries an acceptance
+check: the work is prose on pages, and P2-N282's criteria are the
+oracle.
 
 ## What this plan does not cover
 
@@ -269,7 +274,8 @@ fire and D121 (no saved prompt acts on the fire's text).
 docs/plans/p2-n254-rework-pull-request.md, for the branch rule.
 D121 (no saved prompt acts on the fire's text), D204, D238 (a stored
 prompt is the owner's), D335, D441, D450, D617, D639, RU-016, RU-019,
-P2-N113, P2-N252, P2-N256.
+P2-N113, P2-N252, P2-N256, and this node's children P2-N281 and
+P2-N282.
 
 ## Terms introduced
 
