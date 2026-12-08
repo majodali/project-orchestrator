@@ -4411,3 +4411,4 @@
 {"ts":"2026-12-08T03:01:46Z","event":"step-offered","node":"P5-N141","step":"execute"}
 {"ts":"2026-12-08T03:01:46Z","event":"step-offered","node":"P5-N141","step":"break down"}
 {"event":"idempotent-result","ts":"2026-12-08T03:01:55Z","tool":"node_add","key":"t1090-child1-complexity-value-field","argsHash":"21db9602334f5e9a74f0747c7345cbe07e0bad753427d5dad18e0b8a2d26d9f8","result":{"committed":true,"branch":"main","sha":"88df4e13bdbc303c6382cd63a826f36bc38faf3e","parentSha":"995b790eabd5da7543707073d28785923ab30468","warnings":[],"warningsOmitted":{"count":3,"subjects":["P5-N116","P5-N140","P3-N008"]},"nodeId":"P5-N141"}}
+{"event":"checks-deferred","ts":"2026-12-08T03:02:04Z","sha":"88df4e13bdbc303c6382cd63a826f36bc38faf3e","parentSha":"995b790eabd5da7543707073d28785923ab30468","session":"session_015Vm2MtNFcD1ZBZyW6ABgs6","checks":["fire","watch","run-done","triager"]}
