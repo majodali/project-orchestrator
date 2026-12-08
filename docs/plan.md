@@ -11,6 +11,7 @@ its stage and its outcome. The state file holds the rest.
 Open decisions:
 
 - D671 on Verification of The review of the entire tree's titles and when it recurs (P5-N136): Criterion 12 of P5-N093 cannot be met by any session. D594's ask came through task_close's asks, which carries no summary field, so D594's 819-character question is what the view cuts at 200, ending mid-list. D645 accepted the gap as a recorded process fault but left criterion 12 standing in the node's criteria, and three rework tasks could not change it. How should the verification treat criterion 12? Default: Treat D645 as waiving criterion 12 for this round: the recorded gap is the criterion's answer, and the next verify closes P5-N093 on the other nineteen
+- D673 on The rework rule on the pages (P2-N256): PR #262's merge - and so P2-N256's criterion 8 - now waits on D671 (on P5-N136, P5-N093's check node): whether criterion 12's unmeetable ask is waived, struck, or re-asked. That decision is the owner's, not this node's. Wait for D671 to be answered and #262 to merge, then finish criterion 8 in a later task, or something else? Default: Wait for D671 (P5-N136) to be answered and PR #262 to merge, then a later task finishes criterion 8
 
 Gated nodes:
 
@@ -28,6 +29,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- The rework rule on the pages (P2-N256) [executing]
 - A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [planned]
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified]
 
@@ -41,7 +43,6 @@ Gated nodes:
 - Verification of Deployments waiting for your approval, listed on the plan page (P5-N138) [majodali/project-orchestrator-service] [specified] — T1096
 - Complexity and delivered value recorded on a node (P5-N141) [majodali/project-orchestrator-service] [executing] — T1092
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [planned] — T1095
-- The rework rule on the pages (P2-N256) [executing] — T1098
 - Verification of A write that answers an error only when nothing was committed (P2-N263) [majodali/project-orchestrator-service] [specified] — T1097
 
 ## In progress, children carry the work
@@ -654,7 +655,7 @@ Documents: [plan](plans/orchestration-service.md).
     Note: Child 1 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the nine items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 5, 6, 7, 8, 9, 10 (the behaviour), 11, 12 and 16. No fence: this project's registry holds no root fence for the service repository, and a root fence is the owner's. No acceptance check: the behaviour is a sequence of service writes and GitHub calls that no command run from a checkout can exercise, and the evidence is child 2's recorded round.
   - **The rework rule on the pages** (P2-N256, executing)
     The task loop, the merging page and the implementer's and reviewer's pages state the rework rule and the superseded pull request, and a recorded round shows one rework taken end to end with no permission refusal.
-    after P2-N255 · [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md)
+    after P2-N255 · [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md) · 1 open decision
     Note: Child 2 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the ten items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 1, 2, 3, 4, 10 (the sentence), 13, 14, 15, 16 and 17. After P2-N255, so this repository never documents behaviour that is not deployed, and so the recorded round exercises the deployed behaviour. No acceptance check: the evidence is the recorded round, not a command. D617 is parked and open on whether the re-offered execute step takes the same rule; if it is answered "the same rule, under this node" before this child's execute step, that sentence belongs on these same pages in the same pull request, and the criteria below do not presuppose it.
 - **A write that answers an error only when nothing was committed** (P2-N258, verifying) [majodali/project-orchestrator-service]
   A write tool answers Internal Server Error only when nothing was committed; a write that committed answers its commit, whatever fails after it.

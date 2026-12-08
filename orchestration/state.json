@@ -39087,7 +39087,7 @@
       "id": "T1098",
       "node": "P2-N256",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtoTRTrZYmfnTFTUSr",
@@ -39096,11 +39096,11 @@
         "out": null
       },
       "opened": "2026-12-08T03:30:11Z",
-      "closed": null,
+      "closed": "2026-12-08T03:33:53Z",
       "base": "56967f5ee506d4966e8f0f95204786409c92af2d",
       "ref": null,
-      "pr": null,
-      "summary": "Check whether PR #262 has merged so criterion 8 (file present at merge commit) can be finished; otherwise report the continuing block.",
+      "pr": "majodali/project-orchestrator#260",
+      "summary": "Criteria 1-7, 9-10 still hold (checks, tests, lint, format, sync_agents all pass). Criterion 8 still awaits PR #262's merge. New since D672: a reviewer (T1087) has claimed P5-N136's verify step and found criterion 12 unmeetable, opening D671 on P5-N136 - the real remaining gate. Updated the record's pending notes to say so.",
       "notes": null,
       "taken": "service"
     }
@@ -49816,6 +49816,21 @@
       "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 96 of 100. A repeat of D642: the record waits for the event it must show, here the merge of project-orchestrator pull request 262, and a later task finishes criterion 8. It is none of D423's excluded kinds.",
       "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
       "ownerWords": "2. Agreed on all points, let's try it.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D673",
+      "node": "P2-N256",
+      "question": "PR #262's merge - and so P2-N256's criterion 8 - now waits on D671 (on P5-N136, P5-N093's check node): whether criterion 12's unmeetable ask is waived, struck, or re-asked. That decision is the owner's, not this node's. Wait for D671 to be answered and #262 to merge, then finish criterion 8 in a later task, or something else?",
+      "options": [
+        "Wait for D671 (P5-N136) to be answered and PR #262 to merge, then a later task finishes criterion 8",
+        "Something else"
+      ],
+      "default": "Wait for D671 (P5-N136) to be answered and PR #262 to merge, then a later task finishes criterion 8",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1098 at close.",
       "standing": false,
       "source": null
     }
