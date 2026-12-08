@@ -13471,10 +13471,7 @@
       "parent": "P2-N276",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1163: Verification failed. Criterion 2: no test asserts the message's MessageGroupId or MessageDeduplicationId, nor that the mirror's group id is unchanged. Criterion 8: the failing-send test asserts no service-error line naming the sha. src/checks/queue.ts has no test at all. Criteria 9's live timing, 12 and 13 deferred (D699); criterion 1's live step log unjudged."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -42582,7 +42579,8 @@
       "pr": "majodali/project-orchestrator-service#232",
       "summary": "Rebuilt #228's work on a new branch (#232): checks moved outside the request, criteria 9(a)/14-17 held. Added the one missing piece, criterion 11's module-header notes (checkBudget.ts, deferredChecks.ts, consumer.ts). Criteria 9's live milliseconds, 12 and 13 stay deferred per D699: the attached assistant measures after deploy, no follow-up task. All 7 CI checks on #232 pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#234"
     },
     {
       "id": "T1160",
@@ -42792,7 +42790,7 @@
       "id": "T1166",
       "node": "P2-N276",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mqf8n8NueFMfU2Ji12",
@@ -42801,11 +42799,11 @@
         "out": null
       },
       "opened": "2026-12-08T08:43:30Z",
-      "closed": null,
+      "closed": "2026-12-08T09:26:43Z",
       "base": "73f412e94e3b4962462c4c8f605c21d4f425b3bf",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of #232: add missing tests for checks-message FIFO ids and queue.ts send failures per T1163's review.",
+      "ref": "128b29ba99144008746ec61211bf7f44edbeda19",
+      "pr": "majodali/project-orchestrator-service#234",
+      "summary": "Rework of #232 (T1163's review): added test/checksQueue.test.ts exercising SqsChecksQueue/SqsMirrorQueue against a mocked SQSClient (checks-prefixed group/dedup ids, the 3-attempt retry logging one service-error line naming the sha, mirror's own id unaffected), plus one failing-send integration test. Merged main to clear a real conflict. All 7 CI checks pass; PR is clean/mergeable.",
       "notes": null,
       "taken": "service"
     }
@@ -55917,6 +55915,26 @@
         "node": "P2-N276"
       },
       "text": "task_close for T1166 on P2-N276 (execute) refused at 2026-12-08T09:26:18Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1166: summary has 61 words; at most 60"
+    },
+    {
+      "id": "IE-172",
+      "at": "2026-12-08T09:26:43Z",
+      "source": "session",
+      "by": "session_015Vm2Mqf8n8NueFMfU2Ji12",
+      "place": {
+        "node": "P2-N276"
+      },
+      "text": "PR's github-actions check-suite stayed queued ~15min with no run; its mergeable_state was dirty (a real conflict in src/stateTools.ts against main) until merged."
+    },
+    {
+      "id": "IE-173",
+      "at": "2026-12-08T09:26:43Z",
+      "source": "session",
+      "by": "session_015Vm2Mqf8n8NueFMfU2Ji12",
+      "place": {
+        "node": "P2-N276"
+      },
+      "text": "sam CLI unavailable in this session; could not run `sam validate --lint` locally. CI ran it and it passed."
     }
   ],
   "flows": {
