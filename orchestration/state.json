@@ -1217,6 +1217,32 @@
       "stage": "done",
       "parent": "P6-N008",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "Criterion 8 of the specification is built as written: at a verify close closed, when every pull request the node's tasks carry is already merged, the done move happens in that commit and no hold is written."
+        },
+        {
+          "id": "2",
+          "text": "The merged state is read from where the service already reads it at close, with no new grant; the pull request says how many GitHub requests the read adds."
+        },
+        {
+          "id": "3",
+          "text": "One pull request unmerged among several keeps today's behaviour. Tests cover all merged, one unmerged, and a node with no pull request."
+        },
+        {
+          "id": "4",
+          "text": "docs/process/merging.md in majodali/project-orchestrator describes the narrower behaviour today; the pull request names the sentence that must change there, and that change is an ask at close, not made from this repository."
+        },
+        {
+          "id": "5",
+          "text": "P6-N027's record is not rewritten: this node's own record says what was claimed and what was built."
+        },
+        {
+          "id": "6",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -1702,6 +1728,24 @@
       "stage": "done",
       "parent": "P6-N010",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "While the decision a reached budget opened is open, the fire check fires nothing under that node, without recomputing the count."
+        },
+        {
+          "id": "2",
+          "text": "A run with no readable start is counted from the earliest record the journal holds for a fire under the node, and the pull request says what it does when there is none."
+        },
+        {
+          "id": "3",
+          "text": "Answering the decision is the only thing that lifts the stop, as P6-N014 specifies."
+        },
+        {
+          "id": "4",
+          "text": "Tests cover the lapse as T584 named it and as D432 describes it. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -1926,6 +1970,24 @@
       "stage": "done",
       "parent": "P6-N001",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The pin moves to a commit of majodali/project-orchestrator-service that is deployed at the time and is c4a143f or later; the pull request names it and how it was read as deployed (service_identity)."
+        },
+        {
+          "id": "2",
+          "text": "`npm run check` reports no canonical-format warning for the state file, and `npm run render` leaves every parked field in place; the pull request shows both."
+        },
+        {
+          "id": "3",
+          "text": "docs/process/state-model.md names the parked field if it does not already, in at most three lines."
+        },
+        {
+          "id": "4",
+          "text": "`npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is committed."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -2283,6 +2345,32 @@
       "stage": "done",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "With a view page open and visible, a commit to the plan by any writer shows on the page within about five seconds, measured in a test with a faked clock and stated in the pull request with the two intervals chosen."
+        },
+        {
+          "id": "2",
+          "text": "The cost is bounded and stated: the number of calls to GitHub per hour that one open page, and five open pages, cause at the chosen intervals, set beside the App's rate limit. If a mechanism other than faster polling is chosen (for instance a conditional request, or a long-held request), the pull request says why and what it costs on Lambda."
+        },
+        {
+          "id": "3",
+          "text": "A page in a hidden tab still does not poll, and polls once when it becomes visible, as today."
+        },
+        {
+          "id": "4",
+          "text": "The rule for typed text is unchanged: when a text field holds text the owner typed, the page shows \"The plan changed\" with its Update button instead of replacing itself."
+        },
+        {
+          "id": "5",
+          "text": "A page read at a named ref still does not update."
+        },
+        {
+          "id": "6",
+          "text": "No existing test changes except where it pins the old interval; each such change is named in the pull request. Build, tests, lint and format pass."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -2623,6 +2711,32 @@
       "stage": "done",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "At 1440 x 900 and at 1920 x 1080 the page's content spans the window's width, less a margin stated in the pull request; no centred band remains on the Plan page, the node page, the task page or any other page of the view. The sign-in page may stay narrow."
+        },
+        {
+          "id": "2",
+          "text": "The tree and the panel divide the width by a stated rule that gives each a useful minimum, and the pull request records the width of each at both sizes, before and after."
+        },
+        {
+          "id": "3",
+          "text": "Long prose stays readable: a note, a decision's text and a task's summary keep a line length the pull request states and justifies, by a limit on the text block and not on the page."
+        },
+        {
+          "id": "4",
+          "text": "At a narrow window (a phone's width, V12) the page still stacks and does not scroll sideways, as today."
+        },
+        {
+          "id": "5",
+          "text": "A test, or a browser check under src/view/preview/ in the manner of the others, shows the content's width at 1440 px; the before-and-after figures are recorded whichever way they fall (RU-019)."
+        },
+        {
+          "id": "6",
+          "text": "Build, tests, lint and format pass on the pull request; no existing test changes except where it pins the old width, each named."
+        }
+      ],
       "after": [
         "P5-N019"
       ],
@@ -2663,6 +2777,36 @@
       "stage": "done",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": ".github/workflows/checks.yml gains a job that runs every hand-run browser check under src/view/preview/ against the view served locally from a fixture, on every pull request, with `permissions: contents: read` and no OIDC permission, as the other jobs have."
+        },
+        {
+          "id": "2",
+          "text": "The job finds the checks by a rule (a folder or a name pattern) stated in the workflow and in docs/runbook.md, so a new browser check is run without editing the workflow; a check added by P5-N017, P5-N019 or a later change is picked up."
+        },
+        {
+          "id": "3",
+          "text": "The pull request shows the job failing when one of the three behaviours is deliberately broken, and passing when it is restored, both runs named."
+        },
+        {
+          "id": "4",
+          "text": "The job's time is stated, and it installs a browser in a way that is cached or otherwise bounded; if it adds more than about three minutes to a pull request, that is an ask with the figures."
+        },
+        {
+          "id": "5",
+          "text": "A dependency added for it (R14) is named with its reason, a development dependency only, and nothing reaches the deployed bundle."
+        },
+        {
+          "id": "6",
+          "text": "docs/runbook.md's list of checks names the job, and says the owner adds it to the required checks only after every open pull request carries it: on 2026-12-01 `Format` was made required while two open pull requests predated the job, and GitHub held them waiting for a check no run on their commits could produce."
+        },
+        {
+          "id": "7",
+          "text": "Build, tests, lint and format pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -2701,6 +2845,32 @@
       "stage": "done",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "In the node panel's tasks section, each pull request the node's closed tasks name shows: open, merged or closed; whether it can be merged and, when not, why in words (a conflict with main, a required check missing or failing); and each check's name and result at its head."
+        },
+        {
+          "id": "2",
+          "text": "The same shows beside the action that accepts a review, and when a pull request cannot be merged the action says so before the owner presses it. The action is not removed: the owner may still accept, and the service's refusal is then shown in words."
+        },
+        {
+          "id": "3",
+          "text": "The state is read as P2-N087 reads it for a verify claim's answer, through the App, and a failure to read it shows \"could not be read\" and never breaks the panel."
+        },
+        {
+          "id": "4",
+          "text": "No GitHub read is added to a page that shows no pull request, and the panel's reads are counted in the pull request against the view's present cost (the owner wants the view's reads of GitHub ended, P5-N022; this node adds none per poll)."
+        },
+        {
+          "id": "5",
+          "text": "A test covers a pull request with all checks passed, one with a failing check, one with a required check that never ran, one in conflict, and one that cannot be read; a browser check under src/view/preview/ shows the words beside the action."
+        },
+        {
+          "id": "6",
+          "text": "Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [
         "P5-N021"
       ],
@@ -2741,6 +2911,28 @@
       "stage": "done",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "After a background update, every row's attention mark and every ancestor's count per status equal what a fresh load of the page would show. A test compares the two over a state that changes in each way: a node starts to need the owner, stops needing them, starts running, finishes."
+        },
+        {
+          "id": "2",
+          "text": "The control that moves to the next node needing the owner uses the patched marks: a browser check under src/view/preview/ shows it reaching a node that began to need the owner after the page loaded."
+        },
+        {
+          "id": "3",
+          "text": "D222's quasi-status for a recently finished node appears and lapses by the same patch, without a reload."
+        },
+        {
+          "id": "4",
+          "text": "The patch still replaces only what changed; the pull request states the bytes fetched on one update before and after."
+        },
+        {
+          "id": "5",
+          "text": "Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [
         "P5-N021"
       ],
@@ -2781,6 +2973,28 @@
       "stage": "done",
       "parent": "P5-N003",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The test reads the folder and asserts that the rule the workflow uses finds exactly the files the folder holds that match `*Check.ts`, with no file name written in the test."
+        },
+        {
+          "id": "2",
+          "text": "It still fails when the rule is wrong: the pull request shows it failing with the workflow's pattern deliberately narrowed, and passing when restored."
+        },
+        {
+          "id": "3",
+          "text": "It fails when the folder holds no check at all, so an emptied folder is not a pass."
+        },
+        {
+          "id": "4",
+          "text": "A sentence in docs/runbook.md, where the browser checks are described, says a new check needs no list edit."
+        },
+        {
+          "id": "5",
+          "text": "Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -3174,6 +3388,24 @@
       "stage": "done",
       "parent": "P5-N033",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "Over the first 24 hours after the deploy, from the journal: the number of triager fires by event, the decisions it closed under `mayClose` with their identifiers, the fire reports raised in the window and how many it closed, and the measured usage of its sessions."
+        },
+        {
+          "id": "2",
+          "text": "The same count D391 reported (13 of 17 reports closable at d1d76cb; 7 of 17 over the one monthly journal file) is taken again at the window's end and set beside it, with P2-N161 deployed or not stated."
+        },
+        {
+          "id": "3",
+          "text": "The result is recorded on P5-N033's note in at most fifteen lines, with one sentence on whether D334's allowed-close list should be re-examined; that question is asked at close as the owner's."
+        },
+        {
+          "id": "4",
+          "text": "No file the service owns is touched and no code changes."
+        }
+      ],
       "after": [
         "P5-N044"
       ],
@@ -3252,6 +3484,24 @@
       "stage": "done",
       "parent": "P5-N005",
       "repository": "majodali/project-orchestrator",
+      "criteria": [
+        {
+          "id": "1",
+          "text": ".claude/settings.json allows the three tools by name, as the project-orchestrator MCP server exposes them: watch_set, watch_list and watch_cancel. Nothing wider is allowed: no wildcard over the server's tools."
+        },
+        {
+          "id": "2",
+          "text": "The plugin's copy of the settings, if it carries permissions, is kept in step by the means the repository already uses, and the pull request says which."
+        },
+        {
+          "id": "3",
+          "text": "Shown, not asserted: after the merge a fired session's watch_set call is recorded in the journal as set, or the refusal is quoted again with what the allow-list did not cover. Either is the record (RU-019); a refusal is an ask at close."
+        },
+        {
+          "id": "4",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint, format and npm run check pass."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -3290,6 +3540,28 @@
       "stage": "done",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "Every page of the view carries a select at its top listing the deployment's projects, the current one selected. Choosing another opens that project's tree."
+        },
+        {
+          "id": "2",
+          "text": "With one project the select is still shown, so its place does not move when a second is added."
+        },
+        {
+          "id": "3",
+          "text": "It works without a full page of script: a plain form that submits on change, with a button when script is off."
+        },
+        {
+          "id": "4",
+          "text": "The index of projects at /view stays as D422 settled it."
+        },
+        {
+          "id": "5",
+          "text": "A browser check covers moving from one project's tree to another's and back. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -3328,6 +3600,32 @@
       "stage": "done",
       "parent": "P5-N001",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The planner's role page states a rule for a title in at most six lines: it names what the node delivers, in plain words the owner uses; it is understood beside its siblings without the note; it carries no identifier, no decision number and no internal label (the plan of P6-N001 called its children G1 and C1 to C8, which collided with the classification tier C2); a check node keeps the form \"Verification of <title>\". The plugin's copy is regenerated."
+        },
+        {
+          "id": "2",
+          "text": "Every node that is not done, and every parent with a child that is not done, is read against the rule. The pull request holds a table of each title changed, old and new, and names each title read and left."
+        },
+        {
+          "id": "3",
+          "text": "The changes are made with node_update under this node's task, titles only: no outcome, stage, note or order changes. A check node's title follows its parent's."
+        },
+        {
+          "id": "4",
+          "text": "Done nodes under done parents are not renamed."
+        },
+        {
+          "id": "5",
+          "text": "Before the changes are made, the table is put to the owner as one decision at the task's close, default to apply it; the changes follow the answer under a second task."
+        },
+        {
+          "id": "6",
+          "text": "`npm run check`, `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is edited by hand."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -3664,6 +3962,24 @@
       "stage": "done",
       "parent": "P5-N050",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The row above the tree carries a \"Collapse all\" control that folds every branch to its top level, and the next reload keeps that fold state as any other."
+        },
+        {
+          "id": "2",
+          "text": "The same row shows the count of nodes shown of the total, and it follows the search box: with a query it is the matches reachable, with none it is what the fold state shows."
+        },
+        {
+          "id": "3",
+          "text": "Neither adds a row or makes the landing page scroll (P5-N063's three bands hold at the sizes its checks use)."
+        },
+        {
+          "id": "4",
+          "text": "Each has a browser check under src/view/preview/. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. D451's leave for view assertions the redesign invalidates applies. Build, tests, lint, format and the browser checks pass."
+        }
+      ],
       "after": [
         "P5-N067"
       ],
@@ -3723,6 +4039,36 @@
       "stage": "done",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "decision_open takes an optional summary, bounded to 200 characters, a plain sentence of what is being asked. The node panel lists each open decision by its summary; where there is none it shows the question's first sentence, cut at the bound."
+        },
+        {
+          "id": "2",
+          "text": "\"View context\" opens, in the panel, the full question, each option, the default, the rationale, the task that asked with its close summary, and the node's pull requests with their check state. The answer buttons are shown only there, after the context, never beside the summary alone."
+        },
+        {
+          "id": "3",
+          "text": "\"Discuss with the assistant\" posts one wake comment to the mailbox a session has registered (P5-N043, src/wake/), naming the decision's identifier and nothing else of its content. The button says when no mailbox is registered and posts nothing. A second press within ten minutes for the same decision posts nothing and says a call is already made."
+        },
+        {
+          "id": "4",
+          "text": "The call is recorded in the journal with the decision and the time. It does not close, change or gate anything."
+        },
+        {
+          "id": "5",
+          "text": "The tree no longer prints a decision's full text in a node's row: it shows the count of open decisions on the node, as a mark the redesign may restyle."
+        },
+        {
+          "id": "6",
+          "text": "The role pages' sentence on raising a decision asks for the summary; that page change is in majodali/project-orchestrator and is named at close for the node that carries it, not made here."
+        },
+        {
+          "id": "7",
+          "text": "Tests cover a decision with and without a summary, the context, a call with and without a mailbox, and the repeat within ten minutes; a browser check covers the two choices. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -3761,6 +4107,32 @@
       "stage": "done",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "A tool, highlights_set, takes a text bounded to 1,200 characters and the session, and stores it in the state file with its time and session; it replaces the previous one, and the journal keeps each. It needs no open task and no ownerInstruction, and changes nothing else."
+        },
+        {
+          "id": "2",
+          "text": "The view shows the panel at the top of a project's tree: the text, how long ago it was written and by which kind of session. Older than 24 hours, it is marked stale."
+        },
+        {
+          "id": "3",
+          "text": "Beside the text the panel shows figures the service computes itself at each read, so they are never stale: work nodes done against total, nodes finished in the last 24 hours and the last 7 days, tasks open, decisions open, nodes waiting on the owner."
+        },
+        {
+          "id": "4",
+          "text": "The triager's events gain one that wakes the attached assistant through the mailbox when the highlights are older than 24 hours and the plan has changed since they were written; it fires at most once a day."
+        },
+        {
+          "id": "5",
+          "text": "The text is shown as text: no markup in it is rendered."
+        },
+        {
+          "id": "6",
+          "text": "Tests cover a set, a replace, the bound, the stale mark and the computed figures; a browser check covers the panel. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -3799,6 +4171,40 @@
       "stage": "done",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "task_close takes an optional showcase: at most twelve entries, each a title and a path in one of the task's pull requests' repositories, or one entry marked as the report. A path is refused if it is absolute, leaves the repository, or is not in the pull request's tree at its head."
+        },
+        {
+          "id": "2",
+          "text": "The node panel has a Showcase section listing the latest task's entries by title; each opens in the browser from the view. The service fetches the file from GitHub at the task's commit, or the merge commit once merged, and serves it only to a signed-in owner, with the content type its extension gives and a size bound the pull request names."
+        },
+        {
+          "id": "3",
+          "text": "An HTML entry is served so that a script in it cannot act as the owner: a sandboxed frame or a separate origin-less response with a content security policy that allows no request to the view's own routes; the pull request says which and a test proves a script in the file cannot read the view cookie or call a view route."
+        },
+        {
+          "id": "4",
+          "text": "Relative links between showcase files in one folder work, so a report may show its own pictures."
+        },
+        {
+          "id": "5",
+          "text": "A decision's context (P5-N051) lists the showcase of the task that asked it."
+        },
+        {
+          "id": "6",
+          "text": "No file is copied into the state: the state holds titles and paths only."
+        },
+        {
+          "id": "7",
+          "text": "The role pages' sentence on what to showcase is in majodali/project-orchestrator and is named at close for a node there, not made here."
+        },
+        {
+          "id": "8",
+          "text": "Tests cover a list, a report, the refusals of criterion 1, the isolation of criterion 3 and a file over the bound; a browser check opens a picture and a page from the panel. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -3837,6 +4243,32 @@
       "stage": "done",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "An iteration is one execute task on a node together with the verify task on its check node that judged it, in order of opening; a planning or specify task before the first execute is shown apart, as preparation. The grouping is computed at read and stored nowhere."
+        },
+        {
+          "id": "2",
+          "text": "The node panel shows the latest iteration open: the execute task's summary and pull request with its check state, the verification's result and summary, any decision either raised, and the showcase where the showcase node has merged. Earlier iterations are folded, each one line: its number, result and date."
+        },
+        {
+          "id": "3",
+          "text": "An iteration still in progress says which half is open and for how long."
+        },
+        {
+          "id": "4",
+          "text": "This replaces the panel's flat list of tasks. In the redesigned panel (P5-N050) it takes the Tasks section's place; if the redesign's panel has not merged when this is built, it takes the present panel's and the pull request says so."
+        },
+        {
+          "id": "5",
+          "text": "Where the review rules of P6-N009 keep a review's full report as a file, the iteration links it; until then it shows the close summary."
+        },
+        {
+          "id": "6",
+          "text": "Tests cover one iteration, three with a failed first, one in progress, and a node with only planning tasks; a browser check covers the fold. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -3875,6 +4307,24 @@
       "stage": "done",
       "parent": "P5-N001",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The planner's, implementer's and reviewer's pages under .claude/agents/ each say, in one sentence where they speak of raising a decision, that decision_open carries a summary of at most 200 characters: a plain sentence of what is asked, readable without the node's note."
+        },
+        {
+          "id": "2",
+          "text": "Once the showcase node (\"A node's showcase, opened from the node panel\") has merged, the same pages say in one sentence when a task names a showcase; if it has not merged when this node is worked, that sentence is left out and named at close."
+        },
+        {
+          "id": "3",
+          "text": "The plugin's copies are regenerated with `node plugin/scripts/sync_agents.ts`. docs/process/how-we-work.md and docs/process/task-loop.md stay inside their line and word bounds."
+        },
+        {
+          "id": "4",
+          "text": "`npm run check`, `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is touched."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -3913,6 +4363,28 @@
       "stage": "done",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "A node with start === \"approve\" and an unfinished dependency is classified as needing the owner, not as waiting, wherever the view marks or counts nodes: the tree, the \"Next node that needs you\" count and the owner's queue. A node on hold, paused by an ancestor, or with a task open is classified as it is today."
+        },
+        {
+          "id": "2",
+          "text": "Such a node still names what it waits on, in its row or its panel, so the owner sees that approving it now starts nothing until the dependency is done."
+        },
+        {
+          "id": "3",
+          "text": "Approving the start early works from the view and leaves the node waiting on its dependency; it then starts by itself when the dependency is done. If the service refuses an early approval today, the pull request says so and that is an ask at close, not a change made here."
+        },
+        {
+          "id": "4",
+          "text": "The offer rule is unchanged: task_next offers no step of a node whose dependency is not done or whose start is not approved. A test pins it."
+        },
+        {
+          "id": "5",
+          "text": "Tests cover the three nodes' shape (approve and waiting), a node only waiting, and a node only needing approval. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -3951,6 +4423,28 @@
       "stage": "done",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The cause is found and named in the pull request: why the page's script did not take the submit of that button in that section."
+        },
+        {
+          "id": "2",
+          "text": "A press of the button in each place it is rendered (the section Failed post-merge checks, the decision in the node panel, the node page) shows the answer's message beside the button and leaves the page in place."
+        },
+        {
+          "id": "3",
+          "text": "With the script absent, the same press answers a page a person can read, with a way back, not JSON."
+        },
+        {
+          "id": "4",
+          "text": "A browser check covers criterion 2 for the section Failed post-merge checks."
+        },
+        {
+          "id": "5",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -3989,6 +4483,32 @@
       "stage": "done",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "Typing a decision's id, such as D577, finds it, open or closed, and choosing the result opens the node that carries it in the node panel with the decision in sight."
+        },
+        {
+          "id": "2",
+          "text": "Typing words from a decision's question or summary finds it the same way."
+        },
+        {
+          "id": "3",
+          "text": "Typing a check node's id finds it and opens its parent in the node panel with the verification in sight; a decision on a check node is reached the same way."
+        },
+        {
+          "id": "4",
+          "text": "Searching nodes by title and id works as before."
+        },
+        {
+          "id": "5",
+          "text": "A browser check covers criteria 1 and 3."
+        },
+        {
+          "id": "6",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -4027,6 +4547,28 @@
       "stage": "done",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "Every link to github.com in the node panel and the node page opens in a new tab, with rel noopener."
+        },
+        {
+          "id": "2",
+          "text": "Every task shown, open or closed, carries a link to its session when the state holds one; a session a scheduled task fired is linked the same way as one a person started."
+        },
+        {
+          "id": "3",
+          "text": "The pull request says which tasks today show no link and why (P5-N024 shipped the session on the task), and how many tasks in the live state hold no session."
+        },
+        {
+          "id": "4",
+          "text": "A browser check covers criteria 1 and 2."
+        },
+        {
+          "id": "5",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -4065,6 +4607,32 @@
       "stage": "done",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "A press of each of the four counts opens a list under it naming every node it counts, by id and title; the list's length equals the count."
+        },
+        {
+          "id": "2",
+          "text": "Choosing a node closes the list, shows the node in the node panel and brings its row into sight in the tree, unfolding its ancestors."
+        },
+        {
+          "id": "3",
+          "text": "A node counted because of its verification or a decision on its check node is listed as the node the panel shows."
+        },
+        {
+          "id": "4",
+          "text": "The list works by keyboard and on a phone's width, and a press outside closes it."
+        },
+        {
+          "id": "5",
+          "text": "A browser check covers criteria 1 and 2."
+        },
+        {
+          "id": "6",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -4343,6 +4911,24 @@
       "stage": "executing",
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "criteria_from_notes is run once on the live project by the deployed service, under this node's task."
+        },
+        {
+          "id": "2",
+          "text": "The count after the run is recorded beside the count before it (77 nodes and 468 items were counted on 2026-12-07, with 234 work nodes answering none), and any difference is explained node by node."
+        },
+        {
+          "id": "3",
+          "text": "No note loses text: a note's criteria list stays in the note unless the tool's specification says it moves."
+        },
+        {
+          "id": "4",
+          "text": "npm run check passes on main after the run."
+        }
+      ],
       "after": [
         "P5-N126"
       ],
@@ -4768,6 +5354,36 @@
       "stage": "done",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "A verification stays out of the tree. Its parent's row and panel say where it stands in plain words: waiting for a reviewer, being reviewed, failed, passed."
+        },
+        {
+          "id": "2",
+          "text": "A decision on a check node shows on the parent's panel, marked as being on its verification."
+        },
+        {
+          "id": "3",
+          "text": "Each offered step on the panel shows its firing: when the service fired it and the session's link, or that it was fired and no session started."
+        },
+        {
+          "id": "4",
+          "text": "A step fired with no session started carries a Fire again button in the view; the press is journalled as the owner's."
+        },
+        {
+          "id": "5",
+          "text": "A decision the fire check opens names that button and the node whose panel holds it, never a button of another application."
+        },
+        {
+          "id": "6",
+          "text": "A browser check covers criteria 1, 3 and 4."
+        },
+        {
+          "id": "7",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -6673,6 +7289,40 @@
       "stage": "done",
       "parent": "P4-N027",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "methodology-tools' CLAUDE.md Binding block reads \"This project follows majodali/methodology v1.6.0 as declared in docs/classification.md\". Nothing else in that block, and no other line of the file, changes."
+        },
+        {
+          "id": "2",
+          "text": "No other file in methodology-tools changes: no hook, no .claude/settings.json, no .mcp.json, no write to its state file or journal (RU-017; adoption of the loop there is P2-N006)."
+        },
+        {
+          "id": "3",
+          "text": "`mtool audit form --repo <methodology-tools> --corpus <majodali/methodology checkout>` over the change reports zero violations and no finding naming the Binding block. The command, the two commits it ran over, and its full output including the version-lag line are recorded in the pull request, whichever way they fall (RU-019)."
+        },
+        {
+          "id": "4",
+          "text": "`mtool links check` over methodology-tools reports no dangling link."
+        },
+        {
+          "id": "5",
+          "text": "The change is one pull request in majodali/methodology-tools, opened by the execute task and never merged by it; the owner merges it (P4-N027's plan, O4; RU-009)."
+        },
+        {
+          "id": "6",
+          "text": "The execute task closes with no pull request in this repository and names methodology-tools' pull request in its summary - the pattern P4-N045 and P4-N047 followed. No file in this repository changes."
+        },
+        {
+          "id": "7",
+          "text": "The close records how the session reached methodology-tools with write access, whichever way it fell. If push access cannot be had, the task closes `blocked` and delivers the change in RU-015's form in this repository instead - final normative text, the current upstream text quoted verbatim beside it, and a provenance line naming the version, the commit and the date - for the owner to carry."
+        },
+        {
+          "id": "8",
+          "text": "The verification runs criterion 3's command itself over the pull request's head: the merge is the owner's and comes after (RU-003, a node completes at the artifact)."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -8417,6 +9067,28 @@
       "stage": "done",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "Under HELD_STATE=mirror, an action from the view (approve a start, lift a hold, accept a review, close a decision) writes the held state and takes its version by the same path a tool write does, in the same order relative to the git write."
+        },
+        {
+          "id": "2",
+          "text": "The V6/V17 guard's purpose is kept: the pull request says what the guard protects, how the view's writes now reach the store without the view's read path gaining those clients, and names each expectation of the guard it had to change."
+        },
+        {
+          "id": "3",
+          "text": "With the setting off, the view's writes behave exactly as today; a test pins it."
+        },
+        {
+          "id": "4",
+          "text": "A test drives one view action and one tool write under the mirror setting and shows consecutive versions, both mirrored in order."
+        },
+        {
+          "id": "5",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the browser checks pass on the pull request."
+        }
+      ],
       "after": [
         "P2-N190"
       ],
@@ -8457,6 +9129,32 @@
       "stage": "done",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "Both documents carry the statements for the four resources, each action derived from the resource's CloudFormation handler permissions and cited as the documents already cite theirs, with the naming caveat the documents already give for generated names. A statement the owner already applied from the assistant's draft is recorded as it stands, corrected if the derivation differs, the difference named."
+        },
+        {
+          "id": "2",
+          "text": "Shown, not asserted: after the owner applies them, a production deploy passes and a preview deploy passes, each recorded with its run. A further refusal is quoted and its action added; that loop is this node's, not a new decision each time."
+        },
+        {
+          "id": "3",
+          "text": "The cause is removed, not only this instance: a pull request that adds a resource type to template.yaml which neither document's policy covers fails a check, naming the resource type and both documents. The pull request says how the check knows what the documents cover, and what it cannot catch."
+        },
+        {
+          "id": "4",
+          "text": "Considered and reported, not necessarily built: the two roles' policies kept in a small template of their own that the owner deploys with one command from their own credentials, so a statement is reviewed in a pull request and applied without hand editing. That is a new setting only the owner holds, so it is the owner's decision, asked at close."
+        },
+        {
+          "id": "5",
+          "text": "No secret, token or account identifier is written to a file or a log; the documents keep <ACCOUNT_ID>."
+        },
+        {
+          "id": "6",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and sam validate --lint pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -8495,6 +9193,28 @@
       "stage": "done",
       "parent": "P2-N137",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "Under HELD_STATE=mirror, every commit appendJournalLine makes takes a held-state version by the path P2-N219 built, in order with the state writes around it, and is mirrored like them."
+        },
+        {
+          "id": "2",
+          "text": "The pull request lists every caller of appendJournalLine, the three routes and any other, and says for each that it is covered."
+        },
+        {
+          "id": "3",
+          "text": "With the setting off, behaviour is exactly today's; a test pins it."
+        },
+        {
+          "id": "4",
+          "text": "A test drives one journal-only action between two state writes under the mirror setting and shows three consecutive versions mirrored in order."
+        },
+        {
+          "id": "5",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the browser checks pass on the pull request."
+        }
+      ],
       "after": [
         "P2-N219"
       ],
@@ -8610,6 +9330,28 @@
       "stage": "done",
       "parent": "P2-N025",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The check fails a pull request that changes orchestration/journal.jsonl or any file under orchestration/journal/, and the pull request shows a failing run for each and a passing run without them."
+        },
+        {
+          "id": "2",
+          "text": "The path rule is taken from one place; if the service's allowlist in src/model/store.ts at this repository's pin can be read for it, the pull request says so and uses it, and if not it says why not."
+        },
+        {
+          "id": "3",
+          "text": "Every page in this repository that names the files the service owns names them as they now are, each change listed in the pull request: CLAUDE.md, docs/process/how-we-work.md, docs/process/task-loop.md (at its 300-line bound) and the role pages under .claude/agents/, with the plugin's copies regenerated by `node plugin/scripts/sync_agents.ts`. \"The five files\" becomes a wording that stays true when the journal is several files."
+        },
+        {
+          "id": "4",
+          "text": "Scripts in this repository that read the journal (plugin/scripts/, for instance the rework-cost and session-brief code) read the monthly files as well as the frozen one; each is named with a test, or named as not reading it."
+        },
+        {
+          "id": "5",
+          "text": "`npm run check`, `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is touched."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -8667,6 +9409,44 @@
       "stage": "done",
       "parent": "P2-N026",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "One deployment answers service_identity for two projects: /mcp/majodali/project-orchestrator and /mcp/majodali/methodology-tools each answer their own project, at the same service commit."
+        },
+        {
+          "id": "2",
+          "text": "plan_read through each path answers that project's own orchestration/state.json at a commit of that repository."
+        },
+        {
+          "id": "3",
+          "text": "A path naming a repository outside the list is refused, nothing is read, no token is minted, and the refusal names neither a token nor the other projects."
+        },
+        {
+          "id": "4",
+          "text": "A deployment with no list, with a malformed or duplicated item, or with MCP_PROJECT and MCP_PROJECTS disagreeing, refuses every call naming what was required and what was found (RU-013); both DEFAULT_PROJECT constants, in src/githubAppConfig.ts and src/serviceInfo.ts, are gone."
+        },
+        {
+          "id": "5",
+          "text": "/mcp with no project segment serves the list's first project."
+        },
+        {
+          "id": "6",
+          "text": "The five getters of src/planRegister/defaultFetcher.ts are keyed by repository, the installation is resolved per repository through the App, and GITHUB_APP_INSTALLATION_ID is gone from the code, the template and the deploy script."
+        },
+        {
+          "id": "7",
+          "text": "A call for a repository the App is not installed on fails naming that repository and the missing installation, and no other repository's call is affected."
+        },
+        {
+          "id": "8",
+          "text": "The service's docs/runbook.md says how a project is added: the list parameter, the App installation, and the state file first, because check 3 of scripts/smoke-test.sh calls plan_read."
+        },
+        {
+          "id": "9",
+          "text": "The owner merges the pull request, that merge deploys, and criteria 1 to 3 are recorded against the deployed commit."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -8705,6 +9485,40 @@
       "stage": "done",
       "parent": "P2-N026",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "nodeSchema carries repository, owner/name or null for the project's coordinating repository, defaulting to null, and SCHEMA_VERSION stays 0."
+        },
+        {
+          "id": "2",
+          "text": "A state file validates and renders both with the field absent and with it set, and plan-state check passes over both."
+        },
+        {
+          "id": "3",
+          "text": "task_next with a repository answers only candidates resolving to it, and every candidate without one, with tests over the trial's two cases: a first-in-line step in the asking repository, and one in another repository passed over (T216, T219; D129)."
+        },
+        {
+          "id": "4",
+          "text": "task_open refuses a node whose resolved repository is not the one the claim names, saying which repository it belongs to."
+        },
+        {
+          "id": "5",
+          "text": "task_close defaults a branch's repository to the node's repository, and to state.project only when it is null; today it defaults to state.project (src/stateTools.ts:828)."
+        },
+        {
+          "id": "6",
+          "text": "The renderings of docs/plan.md and docs/backlog.md, and the view's node page, print a node's repository when it is not the coordinating one and nothing when it is."
+        },
+        {
+          "id": "7",
+          "text": "SERVER_INSTRUCTIONS says a session passes its repository and task_next answers only that repository's steps."
+        },
+        {
+          "id": "8",
+          "text": "The owner merges the pull request and that merge deploys."
+        }
+      ],
       "after": [
         "P2-N054"
       ],
@@ -8745,6 +9559,32 @@
       "stage": "done",
       "parent": "P2-N026",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "/view indexes the deployment's projects, one row each with its offered, in-flight and waiting-on-the-owner counts and a link to its tree."
+        },
+        {
+          "id": "2",
+          "text": "/view/<owner>/<repo> and its node, task and form paths serve each project, and acceptsPost's two regexes (src/view/routes.ts:130-131) match at the new depth."
+        },
+        {
+          "id": "3",
+          "text": "The old /view, /view/node/:id and /view/task/:id redirect to the first project's paths."
+        },
+        {
+          "id": "4",
+          "text": "One view cookie covers every project, with no change to how it is issued: it is already sent with Path=/view (src/view/viewAuth.ts:105) and isViewPath already matches every path under /view/ (src/view/routes.ts:141)."
+        },
+        {
+          "id": "5",
+          "text": "A decision answered or a hold lifted in one project's view commits to that project's repository alone, with its journal line there."
+        },
+        {
+          "id": "6",
+          "text": "The owner merges the pull request and that merge deploys."
+        }
+      ],
       "after": [
         "P2-N054"
       ],
@@ -8785,6 +9625,24 @@
       "stage": "done",
       "parent": "P2-N026",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": ".mcp.json in majodali/methodology-tools names /mcp/majodali/methodology-tools, with the bearer header and the 30000 timeout unchanged and no token in the file."
+        },
+        {
+          "id": "2",
+          "text": "A session started in that repository calls service_identity and it answers majodali/methodology-tools."
+        },
+        {
+          "id": "3",
+          "text": "plan_read there answers that repository's own orchestration/state.json."
+        },
+        {
+          "id": "4",
+          "text": "docs/process/how-we-work.md, \"Enlisting a repository\", says a project's .mcp.json names its own project path, and the file stays at or below 209 lines."
+        }
+      ],
       "after": [
         "P2-N054"
       ],
@@ -8825,6 +9683,28 @@
       "stage": "done",
       "parent": "P2-N026",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "This repository's .mcp.json names /mcp/majodali/project-orchestrator, merged before the service change."
+        },
+        {
+          "id": "2",
+          "text": "The /mcp route with no project segment is gone, and a call to it is refused naming that a project path is required."
+        },
+        {
+          "id": "3",
+          "text": "scripts/smoke-test.sh calls a project path and its four checks pass against the deployed commit; it posts to ${BASE_URL}/mcp today (the specification's finding F9)."
+        },
+        {
+          "id": "4",
+          "text": "No enlisted .mcp.json names the bare path, and docs/mcp-enlistment.template.json carries a project path."
+        },
+        {
+          "id": "5",
+          "text": "The owner merges the pull request and that merge deploys."
+        }
+      ],
       "after": [
         "P2-N058"
       ],
@@ -8865,6 +9745,36 @@
       "stage": "done",
       "parent": "P2-N026",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "`node_update`'s input accepts `repository`: an `owner/name` string, or null to clear it, validated as `node_add` validates it. It is applied under an open task or the owner's instruction like every other field, and refused with nothing committed when the result would violate an invariant."
+        },
+        {
+          "id": "2",
+          "text": "The tool's description and the service's instructions to a session name the field."
+        },
+        {
+          "id": "3",
+          "text": "A test shows `node_update` setting a node's repository and clearing it, and that `task_next` asked for that repository then answers the node and, asked for another, does not."
+        },
+        {
+          "id": "4",
+          "text": "The pull request says whether a change to a node's repository during another session's open task counts as a changed scope, as title, outcome, parent, dependencies and documents do, and a test pins whichever it is. If the plan documents do not settle it, that is an ask with a default, not a silent choice."
+        },
+        {
+          "id": "5",
+          "text": "README.md's settings table matches docs/runbook.md: the `GITHUB_APP_INSTALLATION_ID` row is gone; `MCP_PROJECT` no longer says it defaults to majodali/project-orchestrator; `MCP_PROJECTS` has a row saying it is required and that a deployment with no list refuses every call; and the sentence counting the `GITHUB_APP_*` variables gives the number there now is."
+        },
+        {
+          "id": "6",
+          "text": "No existing test changes except to add the field where a fixture lists a node's fields; any other change to an existing test is an ask."
+        },
+        {
+          "id": "7",
+          "text": "Build, tests, lint and format pass on the pull request."
+        }
+      ],
       "after": [
         "P2-N055"
       ],
@@ -8905,6 +9815,32 @@
       "stage": "done",
       "parent": "P2-N026",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "package.json's project-orchestrator-service pin names child 2's merged commit, and npm run check, npm test, npm run lint and npm run format are green."
+        },
+        {
+          "id": "2",
+          "text": "This project's orchestration/state.json passes plan-state check with the field set on at least one node, and the renderings are current."
+        },
+        {
+          "id": "3",
+          "text": "orchestration/orchestrator.json no longer lists node identifiers per repository."
+        },
+        {
+          "id": "4",
+          "text": "repositoryOf in plugin/scripts/lib/orchestrate.ts reads the node's repository, falling back to state.project; the settings-file validator and the project check there no longer read a repositories key; test/orchestrate.test.ts covers both."
+        },
+        {
+          "id": "5",
+          "text": "docs/process/state-model.md carries the field in its data model and says what null means."
+        },
+        {
+          "id": "6",
+          "text": "The nodes the retired list named - P2-N032, P2-N037, P2-N038, P2-N039, P2-N040 and P2-N041 - carry majodali/project-orchestrator-service in the field, written under this child's own task."
+        }
+      ],
       "after": [
         "P2-N055",
         "P2-N065"
@@ -9224,6 +10160,36 @@
       "stage": "done",
       "parent": "P2-N046",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "Each of the two tasks is fired for a real offered node at least three times, and the record names each fire, its node and its answer."
+        },
+        {
+          "id": "2",
+          "text": "The record says for each run whether task_open was accepted, refused by the check, or stopped by the session's own choice, with the wording observed."
+        },
+        {
+          "id": "3",
+          "text": "It says what each run pushed and whether it opened a pull request unattended, and under which branch name, against the documentation's \"claude/\" default."
+        },
+        {
+          "id": "4",
+          "text": "It says what happened to at least one run that stopped on a permission prompt: whether the fire was spent, whether the node stayed claimed, and what it cost."
+        },
+        {
+          "id": "5",
+          "text": "It gives each fired session's measured cost beside a session the owner started by hand for the same step, by plugin/scripts/lib/task-cost.ts."
+        },
+        {
+          "id": "6",
+          "text": "Met by its numbers whichever way they fall (RU-019): a record showing the check refusing a fired session's writes meets this node and stops the rest of P2-N046 until the plan changes."
+        },
+        {
+          "id": "7",
+          "text": "No token appears in the record, in a commit, in a log or in any session's transcript."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -9262,6 +10228,48 @@
       "stage": "done",
       "parent": "P2-N046",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The service fires only after a write of its own commits, never on a timer or a poll."
+        },
+        {
+          "id": "2",
+          "text": "It writes the journal's `fired` line before the HTTP call, naming the node, the step, the task and the session answered."
+        },
+        {
+          "id": "3",
+          "text": "It does not fire for a node and step while the node has an open task, within checkAfterMinutes of a `fired` line for that pair, or when two such lines stand since the node's last close; the third case is reported to the owner."
+        },
+        {
+          "id": "4",
+          "text": "The fire limits come from orchestration/orchestrator.json, are counted from the journal's last hour, stay under the documented caps of 30 an hour per task and 100 an hour per account, and a 429 stops firing for that task until Retry-After has passed."
+        },
+        {
+          "id": "5",
+          "text": "At most two fires leave one write."
+        },
+        {
+          "id": "6",
+          "text": "The call carries the documented headers, including anthropic-version, and the node, step and commit as `text`; nothing the session does depends on that text (D121)."
+        },
+        {
+          "id": "7",
+          "text": "The token is read at runtime from AWS Secrets Manager and cached briefly; no token is in git, in a log or in the function's configuration."
+        },
+        {
+          "id": "8",
+          "text": "The whole path is behind one setting that is off until P2-N047's record stands, and the tests cover the ledger, the three no-fire rules, the limits and a 429."
+        },
+        {
+          "id": "9",
+          "text": "No model inference runs in the service."
+        },
+        {
+          "id": "10",
+          "text": "One pull request there; the owner merges it and that merge deploys; then this repository's project-orchestrator-service pin moves to the merged commit and npm run check stays green."
+        }
+      ],
       "after": [
         "P2-N047",
         "P2-N055"
@@ -9303,6 +10311,32 @@
       "stage": "done",
       "parent": "P2-N046",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "orchestration/orchestrator.json gains a `fire` section: per repository, per role, the task's trig_ identifier and the name of its AWS Secrets Manager secret, with the fire limits of slice 2. No token is in it."
+        },
+        {
+          "id": "2",
+          "text": "Its shape is checked where the settings file is already checked, and a missing task for an offered step is reported, not fired."
+        },
+        {
+          "id": "3",
+          "text": "The service's docs/runbook.md gains \"Adding a scheduled task\": the owner's actions O1 and O2 in order, where the token is generated and stored, how it is rotated, and that regenerating revokes the previous one at once."
+        },
+        {
+          "id": "4",
+          "text": "The service's docs/deploy-role-permissions.md records the exact resources the IAM change of design 6 needs, written before the owner applies them, as P4-N046 did."
+        },
+        {
+          "id": "5",
+          "text": "The runbook says what to do when firing stops: the 429 and Retry-After, a rotated token, and the setting that turns firing off."
+        },
+        {
+          "id": "6",
+          "text": "One pull request in each repository; the owner merges the service's, and that merge deploys."
+        }
+      ],
       "after": [
         "P2-N048"
       ],
@@ -9343,6 +10377,36 @@
       "stage": "done",
       "parent": "P2-N046",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The \"Delegated tasks\" rule in this repository's CLAUDE.md says what the 2026-11-19 test showed: a session does not start another session's task, and a session fired by a scheduled task claims with task_next without asking a person. The service repository's CLAUDE.md says the same."
+        },
+        {
+          "id": "2",
+          "text": "The role pages under .claude/agents/ and their generated copies say the same, by node plugin/scripts/sync_agents.ts, and docs/process/how-we-work.md's one page on how work starts agrees with them."
+        },
+        {
+          "id": "3",
+          "text": "No page in either repository still tells a session to start another session's task or to send it a brief."
+        },
+        {
+          "id": "4",
+          "text": "The orchestrator role, plugin/scripts/orchestrate_next.ts and plugin/scripts/plan_watch.ts are either removed, with git keeping the history, or kept and recorded as the owner's fallback and as the only time-based nudge; whichever is done, the pages say which and why."
+        },
+        {
+          "id": "5",
+          "text": "The helper-session pattern for a second repository is struck from docs/process/how-we-work.md, since a scheduled task per repository replaces it."
+        },
+        {
+          "id": "6",
+          "text": "Each page stays within its line bound: how-we-work.md at or below 200 lines, CLAUDE.md and the role pages as they stand."
+        },
+        {
+          "id": "7",
+          "text": "One pull request in each repository."
+        }
+      ],
       "after": [
         "P2-N033"
       ],
@@ -9383,6 +10447,40 @@
       "stage": "done",
       "parent": "P2-N046",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "A closed `too-many-attempts` report on a node restarts the count for that node: only `fired` lines after the report's closing are counted, as after a task close. The closing's time is read from the journal (the `decision_close` line), since a decision records a date and not a time; if the journal cannot give it, the pull request says what is used instead and why it cannot count a fire twice or miss one."
+        },
+        {
+          "id": "2",
+          "text": "After the owner acknowledges, the next write's fire check fires the node once if it is still on offer, and opens no report. A test shows this from a state and a journal shaped like P2-N033's on 2026-11-27: two `fired` lines, a report opened, the report closed."
+        },
+        {
+          "id": "3",
+          "text": "Two further bare fires after the acknowledgement open one new report. A test shows it."
+        },
+        {
+          "id": "4",
+          "text": "The answer \"fire it by hand with Run now\" restarts the count the same way; the service does not fire on that answer's write for that node, because the owner said they would. A test shows it, or the pull request says why the option is treated as an acknowledgement and asks."
+        },
+        {
+          "id": "5",
+          "text": "A report still open stops a second report from opening on the same node, as today (`hasOpenReport`), and nothing in this node changes the two hourly caps, the daily cap, the 429 rule or the wait of `checkAfterMinutes` between two fires."
+        },
+        {
+          "id": "6",
+          "text": "The rule is stated in the comment at the top of src/fire/decide.ts or src/fire/run.ts and in docs/runbook.md where firing is described: what a report means, what acknowledging does, and what to do when it repeats."
+        },
+        {
+          "id": "7",
+          "text": "No existing test changes except to add; any other change to an existing test is an ask."
+        },
+        {
+          "id": "8",
+          "text": "Build, tests, lint and format pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -9421,6 +10519,24 @@
       "stage": "done",
       "parent": "P2-N046",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "orchestration/orchestrator.json, under `fire.repositories`, gains `majodali/project-orchestrator-service`.`reviewer` with `trig` `trig_01NAdmvA9ib1UZAeLBe8p7mj` and `secret` `agent/project-orchestrator/reviewer`, the same values as the reviewer entry under majodali/project-orchestrator. Nothing else in the file changes."
+        },
+        {
+          "id": "2",
+          "text": "The pull request says, from the service's source at this repository's pin, that one scheduled task listed under two repositories is counted once against its hourly cap (the cap is counted by `trig_` identifier), and that the service's permission to read the secret already covers the name (`agent/project-orchestrator*`)."
+        },
+        {
+          "id": "3",
+          "text": "`npm run check`, `npm test`, `npm run lint` and `npm run format` pass. No pull request changes one of the five files the service owns."
+        },
+        {
+          "id": "4",
+          "text": "No token value appears anywhere."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -9459,6 +10575,32 @@
       "stage": "done",
       "parent": "P2-N046",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "`node_add` accepts `repository`: an `owner/name` string, or null for the coordinating repository, validated as `node_update` validates it. When the field is absent the node takes its parent's repository, as today."
+        },
+        {
+          "id": "2",
+          "text": "The node is committed with that repository in the same write, so the fire check after that write reads the right one. A test shows a node added under a parent with no repository, with a repository given, is answered by `task_next` for that repository and not for the coordinating one."
+        },
+        {
+          "id": "3",
+          "text": "The tool's description and the service's instructions to a session name the field and say when to use it: a child whose work is in another repository than its parent's."
+        },
+        {
+          "id": "4",
+          "text": ".claude/agents/planner.md in majodali/project-orchestrator is not this node's to change; if the planner's page should mention the field, the pull request says so as an ask."
+        },
+        {
+          "id": "5",
+          "text": "No existing test changes except to add the field where a fixture lists a tool's input; any other change to an existing test is an ask."
+        },
+        {
+          "id": "6",
+          "text": "Build, tests, lint and format pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -9497,6 +10639,44 @@
       "stage": "done",
       "parent": "P2-N046",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The answer to `task_open` of a `verify` step carries, for each pull request the verified node's closed tasks name: the repository and number, the title, the description in full, the head commit, whether it is open and mergeable, and each check run's name and conclusion at that head. Read through the App at the time of the claim."
+        },
+        {
+          "id": "2",
+          "text": "`plan_read` for a node, or a tool of its own, answers the same on request, so a reviewer can read it again later in the run, for instance after waiting for checks. The pull request says which was chosen and why."
+        },
+        {
+          "id": "3",
+          "text": "No code in src/ branches on a repository or project name for this (D067); it works for any pull request in a repository the App can read, and a pull request it cannot read is named in the answer with the reason, and the claim still commits."
+        },
+        {
+          "id": "4",
+          "text": "A failure to read GitHub never fails the claim: the answer says what could not be read. A test shows it."
+        },
+        {
+          "id": "5",
+          "text": "Tests cover: a node with one pull request, a node with two in different repositories, a pull request with a failing check, and an unreadable one. No existing test changes except to add; any other change to an existing test is an ask."
+        },
+        {
+          "id": "6",
+          "text": "In majodali/project-orchestrator, .claude/agents/reviewer.md says where the reviewer reads a pull request's description and checks, and that it no longer asks the owner when it cannot read them directly; `node plugin/scripts/sync_agents.ts --check` reports the plugin copy current. docs/process/task-loop.md is at its 300-line bound, so nothing is added there unless a line is removed."
+        },
+        {
+          "id": "7",
+          "text": "The size of the answer is bounded: a description over a stated length is cut with a marker, and the pull request says how this sits with P2-N081 (bounded size of the service's answers)."
+        },
+        {
+          "id": "8",
+          "text": "The pull request states which permissions of the App this uses (Pull requests: read, Checks: read or Actions: read) and whether the App holds them today on both repositories; if one is missing it is an ask for the owner, named exactly, and not a silent failure."
+        },
+        {
+          "id": "9",
+          "text": "Build, tests, lint and format pass on each pull request. No pull request changes one of the five files the service owns."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -9732,6 +10912,32 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "template.yaml routes, to the existing integration, every path src/view/routes.ts and src/httpApp.ts register: at least GET /view/app.js, GET /view/version, POST /view/decision/{id}/close and POST /view/node/{id}/action. Whether the catch-all GET /view/* is routed, so the service's own \"No page here yet\" answers instead of the gateway's 404, is the implementer's choice, stated in the pull request with its reason; a greedy route must not widen what is reachable beyond what the application registers under /view."
+        },
+        {
+          "id": "2",
+          "text": "A test reads the paths and methods the application registers and the route keys in template.yaml, and fails when a registered path has no route key that matches it. It fails on main as it is today and passes on the pull request. An exemption, if any is needed, is named in the test with its reason."
+        },
+        {
+          "id": "3",
+          "text": "No route's authentication changes: the view's paths stay behind the view's sign-in, the /mcp paths behind the bearer token."
+        },
+        {
+          "id": "4",
+          "text": "docs/runbook.md says which address the owner uses for the view, the production one, and why not the preprod Function URL."
+        },
+        {
+          "id": "5",
+          "text": "Build, tests, lint and format pass on the pull request. No existing test changes except to add; any other change to an existing test is an ask."
+        },
+        {
+          "id": "6",
+          "text": "After the owner's merge and the deploy, at the production endpoint and without credentials: GET /view/version, GET /view/app.js, POST /view/decision/D000/close and POST /view/node/P0-N000/action each answer from the service (a 303 to the sign-in page or the service's own page), not API Gateway's {\"message\":\"Not Found\"}. This cannot be met before the merge: when criteria 1 to 5 are verified the reviewer asks the owner for the merge, as on P2-N055 (D154), until P2-N063 exists."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -9791,6 +10997,44 @@
       "stage": "done",
       "parent": "P2-N063",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "A test in test/, run by the existing Test job under `npm test`, compares every `RouteKey` of an `AWS::ApiGatewayV2::Route` in template.yaml with every path and method the application registers (src/httpApp.ts and the src/view/routes.ts registrations it mounts), and fails when either side has a path the other lacks. The gateway-to-application direction is what this node adds, in test/routeGatewayCoverage.test.ts or beside it, reusing the reading that file and test/viewDeployWiring.test.ts already do."
+        },
+        {
+          "id": "2",
+          "text": "Comparison is by method and path: Hono's `:name` read as `{name}`, `app.get`/`app.post` as `GET`/`POST`, `app.all` as `ANY`, and a path variable's name normalised away on both sides, because API Gateway matches positionally."
+        },
+        {
+          "id": "3",
+          "text": "Break-and-restore in the application-to-gateway direction, both runs recorded in the pull request: with `McpProjectRoute` removed from template.yaml the check fails naming `/mcp/{owner}/{repo}`; restored, it passes."
+        },
+        {
+          "id": "4",
+          "text": "Break-and-restore in the gateway-to-application direction, both runs recorded in the pull request: with a route key in template.yaml that the application registers no path for, the check fails naming that route key; removed, it passes."
+        },
+        {
+          "id": "5",
+          "text": "Every exemption is in one place with the reason it stays. template.yaml's `GET /view/{proxy+}` and the application's `GET /view/*` fallback are either matched to each other or exempted there, so neither direction reports a failure that is not one."
+        },
+        {
+          "id": "6",
+          "text": "No dependency is added (R14): the files are read, nothing is deployed, and no credential is used."
+        },
+        {
+          "id": "7",
+          "text": ".github/workflows/checks.yml still declares `permissions: contents: read` and no `id-token: write` with the check added, and gains no job."
+        },
+        {
+          "id": "8",
+          "text": "No existing test changes except to add. Any other change to an existing test is an ask, not a decision this node takes."
+        },
+        {
+          "id": "9",
+          "text": "`npm test`, `npm run lint`, `npm run format` and `sam validate --lint` pass; documentation moves in the same pull request as the work; no pull request changes one of the five files the service owns."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -9829,6 +11073,68 @@
       "stage": "done",
       "parent": "P2-N063",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": ".github/workflows/preview.yml, on `workflow_dispatch` with the pull request number, deploys that pull request's merge ref (`refs/pull/<n>/merge`) to the preview stack by invoking scripts/deploy.sh with `STACK_NAME` and the preview's own secret names, App ID and project list in the environment, and nothing else. No second `sam deploy` call exists in the repository, and the definition that runs is `main`'s."
+        },
+        {
+          "id": "2",
+          "text": "A head repository other than `majodali/project-orchestrator-service` is refused, naming that head repository, before any credential is configured, and nothing is deployed."
+        },
+        {
+          "id": "3",
+          "text": "The job runs in the `preview` GitHub Environment (D157), with `persist-credentials: false` on checkout, the role assumed after `npm ci`, and one `concurrency` group, because there is one preview stack."
+        },
+        {
+          "id": "4",
+          "text": "The run's own preflight prints the OIDC claim's `sub`, and it is the environment form, ending `:environment:preview`, which the production deploy role's trust policy does not accept. Recorded with that policy's text (RU-019)."
+        },
+        {
+          "id": "5",
+          "text": "The preview deploy role's policy lives in the service repository beside docs/deploy-role-permissions.md, scoped to CloudFormation `stack/project-orchestrator-service-preview/*` and the SAM managed stack, Lambda and IAM names beginning `project-orchestrator-service-preview-`, and Secrets Manager only the three preview secrets; it carries that document's naming caveat."
+        },
+        {
+          "id": "6",
+          "text": "template.yaml resolves `AuthTokenSecretName`, `GithubAppPrivateKeySecretName` and `ViewTokenSecretName` with no default, and scripts/deploy.sh and `sam deploy` each refuse without them (D151 as answered), so no preview can fall back to a production value."
+        },
+        {
+          "id": "7",
+          "text": "The preview answers through its own API Gateway endpoint: `/health` returns 200, and `/mcp/<owner>/<repo>` answers `service_identity` at the pull request's head commit."
+        },
+        {
+          "id": "8",
+          "text": "The run publishes a version, points the preview's `preprod` at it, smoke-tests the preview Function URL, and promotes the preview's own `live` only when that passed."
+        },
+        {
+          "id": "9",
+          "text": "A second preview run onto the existing stack succeeds: deploy.sh's `$LATEST` refusal does not trigger, because the previous run left the preview's `live` at a numbered version."
+        },
+        {
+          "id": "10",
+          "text": "Production is untouched across a preview run: its `live` `FunctionVersion` and the commit `service_identity` answers at the production endpoint are the same before and after, both recorded."
+        },
+        {
+          "id": "11",
+          "text": "The preview serves only `majodali/orchestrator-preview` (D150), and majodali/project-orchestrator's orchestration/state.json gains no commit over a preview run that exercises a write tool, shown by that file's commits across the run."
+        },
+        {
+          "id": "12",
+          "text": "A dispatchable job tears the preview stack down, and the scheduled daily run redeploys the preview from `main` rather than deleting it (F3), because deleting the stack changes the HTTP API id the configuration names. After a teardown production still answers (recorded), the next run recreates the stack, and the runbook says a teardown changes the endpoint, so `PREVIEW_DEPLOYS` must be set again."
+        },
+        {
+          "id": "13",
+          "text": "docs/runbook.md has a preview section: the stable endpoint, how a preview is started, what it serves, how it is torn down, and O-prev-1 to O-prev-5."
+        },
+        {
+          "id": "14",
+          "text": "No secret value appears in the workflow, a run's log, a comment, the runbook or either repository's pull requests."
+        },
+        {
+          "id": "15",
+          "text": "`npm test`, `npm run lint`, `npm run format` and `sam validate --lint` pass; documentation moves in the same pull request as the work; no pull request changes one of the five files the service owns."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -9867,6 +11173,44 @@
       "stage": "done",
       "parent": "P2-N063",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "At `task_open` of a `verify` step, where the verified node's repository has a preview configured and that node carries a pull request, the service dispatches the preview run, and the answer gains the preview endpoint, the pull request, the workflow and where its runs appear."
+        },
+        {
+          "id": "2",
+          "text": "`workflow_dispatch` answers no run identifier, so the answer names the workflow's run list and says the run takes a moment to appear. The service does not poll."
+        },
+        {
+          "id": "3",
+          "text": "`task_next` dispatches nothing, shown by a test: reading the offered work cannot start a deployment."
+        },
+        {
+          "id": "4",
+          "text": "No code in src/ branches on a repository or project name for this (D067). The preview is configuration: one environment variable, `PREVIEW_DEPLOYS`, read by a module in the shape of src/projects.ts, items `<owner>/<repo>|<workflow file>|<endpoint>`, comma separated."
+        },
+        {
+          "id": "5",
+          "text": "A malformed or duplicate item is refused by naming what was required and what was found (RU-013)."
+        },
+        {
+          "id": "6",
+          "text": "A deployment with no preview configured answers a `verify` step exactly as it does today, shown by a test."
+        },
+        {
+          "id": "7",
+          "text": "A failed dispatch is named in the `task_open` answer, with the manual dispatch as the fallback, and the claim still commits."
+        },
+        {
+          "id": "8",
+          "text": "The App permission the dispatch needs, `Actions: Read and write` on majodali/project-orchestrator-service (D152), is named in the service's docs/runbook.md together with `PREVIEW_DEPLOYS` and its one item; no log line and no refusal message carries a token."
+        },
+        {
+          "id": "9",
+          "text": "`npm test`, `npm run lint`, `npm run format` and `sam validate --lint` pass; documentation moves in the same pull request as the work; no pull request changes one of the five files the service owns."
+        }
+      ],
       "after": [
         "P2-N073"
       ],
@@ -9907,6 +11251,32 @@
       "stage": "done",
       "parent": "P2-N063",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": ".claude/agents/reviewer.md says what a reviewer does with a criterion that needs a running deployment: that `task_open` answers a preview endpoint, how it confirms the preview serves the pull request's own commit (`service_identity`), which token it uses, that it calls the preview and never production, and that its record names the endpoint and the commit."
+        },
+        {
+          "id": "2",
+          "text": "That page names `PREVIEW_MCP_AUTH_TOKEN` as the token, never `MCP_AUTH_TOKEN`, and says it is never printed."
+        },
+        {
+          "id": "3",
+          "text": "docs/process/task-loop.md (Pull requests and done) and docs/process/how-we-work.md say the rule itself: a criterion needing a running deployment is verified against a preview before the merge, so no merge waits on the owner. task-loop.md stands at exactly 300 lines, its bound (measured 2026-11-26 on main), so the sentence is carried by the existing bullets rather than added as new lines; how-we-work.md is at 200 lines and stays within the bound."
+        },
+        {
+          "id": "4",
+          "text": "`node plugin/scripts/sync_agents.ts` is run after the role page changes, and `node plugin/scripts/sync_agents.ts --check` reports the plugin copy current."
+        },
+        {
+          "id": "5",
+          "text": "No token value appears anywhere in the pull request."
+        },
+        {
+          "id": "6",
+          "text": "`npm run check`, `npm test`, `npm run lint` and `npm run format` pass; no pull request changes one of the five files the service owns."
+        }
+      ],
       "after": [
         "P2-N073",
         "P2-N074"
@@ -9967,6 +11337,40 @@
       "stage": "done",
       "parent": "P2-N063",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "scripts/deploy.sh and the deploy pass with `PREVIEW_DEPLOYS` unset or empty: the parameter is omitted or given a form `sam deploy` accepts, and template.yaml's default applies. A test runs the script's argument building with the variable unset, empty and set, in the manner of the existing deploy-script tests, and the pull request records the exact `sam deploy` arguments in each case."
+        },
+        {
+          "id": "2",
+          "text": "The service dispatches a preview only for a pull request whose repository is the previewed repository. A pull request of the verified node in another repository is named in the answer as not previewed, with its reason, and no dispatch is made for it. Tests: a node with one pull request in the previewed repository and one in another; a node whose only pull request is in another repository."
+        },
+        {
+          "id": "3",
+          "text": "The service does not dispatch for a pull request it can see is merged or closed (it reads this already for P2-N087's answer); the answer says so. If it cannot read the state, it dispatches and says it could not check."
+        },
+        {
+          "id": "4",
+          "text": "In .github/workflows/preview.yml the gate runs from a file that exists when it runs. The gate still runs before any AWS credential is configured (P2-N073's criterion 2), and it still runs `main`'s gate and never the pull request's own copy: the pull request's code must not be able to weaken the check that decides whether it is deployed. The pull request says how both hold (for instance a checkout of `main` for the gate, then the checkout of the merge ref), and test/previewGateCheck.test.ts still passes."
+        },
+        {
+          "id": "5",
+          "text": ".github/workflows/preview-teardown.yml and the scheduled path of preview.yml are checked for the same fault (a script used before a checkout) and the pull request says what was found."
+        },
+        {
+          "id": "6",
+          "text": "A workflow change cannot be previewed, because the workflow that runs is always `main`'s. docs/runbook.md's preview section says so in one paragraph, with fault C as the example and what to do instead: after a merge that changes a workflow, one dispatch on an open pull request, or the next scheduled run, is its first test."
+        },
+        {
+          "id": "7",
+          "text": "No existing test changes except to add; any other change to an existing test is an ask. Build, tests, lint, format and `sam validate --lint` pass on the pull request."
+        },
+        {
+          "id": "8",
+          "text": "After the merge and the deploy, not provable before them: a preview run started on an open pull request passes its first step, and the next scheduled run passes. The reviewer records the first and, if no pull request is open, says the scheduled run will show it and when."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -10354,6 +11758,24 @@
       "stage": "done",
       "parent": "P2-N113",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The text a fire carries names the node, the step and the step's repository, and no commit."
+        },
+        {
+          "id": "2",
+          "text": "Nothing else about a fire changes: the `fired` and `fired-session` lines, the caps and the ledger are as they were, and the journal still records the state commit where it does today."
+        },
+        {
+          "id": "3",
+          "text": "A test pins the text's form. No existing test changes except where it asserts the old sentence, each named."
+        },
+        {
+          "id": "4",
+          "text": "Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -10411,6 +11833,32 @@
       "stage": "done",
       "parent": "P2-N113",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "A fire whose call fails, or answers without a session identifier, writes one journal line saying which, with the status and a bounded reason, in the manner of `fire-429`. No token and no response body beyond the bound is written."
+        },
+        {
+          "id": "2",
+          "text": "A fire whose call answered a session identifier but whose `fired-session` append failed is retried once, and if it still fails the failure is logged with the identifier so it can be recovered; the pull request says what a later `task_next` from that session is answered."
+        },
+        {
+          "id": "3",
+          "text": "The fire check's counting is unchanged for a fire that did start a session: it is an answered fire once its session opens a task (P2-N122). A fire that started no session counts as a bare attempt as today, and the new line is what tells the two apart in the record."
+        },
+        {
+          "id": "4",
+          "text": "Tests cover a failed call, an answer with no identifier, a failed append that succeeds on retry and one that does not. No existing test changes except to add."
+        },
+        {
+          "id": "5",
+          "text": "docs/runbook.md's section on firing names the new line and what to do when it appears."
+        },
+        {
+          "id": "6",
+          "text": "Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -10449,6 +11897,36 @@
       "stage": "done",
       "parent": "P2-N113",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "A fire counts toward the report only once `checkAfterMinutes` have passed since it with no task opened by its session. Until then the pair neither reports nor fires again."
+        },
+        {
+          "id": "2",
+          "text": "Two fires that are both older than that and both bare report as today, with today's words and answers."
+        },
+        {
+          "id": "3",
+          "text": "A fire that recorded why it started no session (P2-N154's line) may count at once; the pull request says which it chose and why."
+        },
+        {
+          "id": "4",
+          "text": "The restart after an acknowledged report (P2-N082) and the hand-off rule are unchanged."
+        },
+        {
+          "id": "5",
+          "text": "Tests cover: a second fire younger than the waiting time raises no report and no third fire; the same pair after the waiting time reports; a session that opens a task inside the waiting time leaves no report. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request."
+        },
+        {
+          "id": "6",
+          "text": "docs/runbook.md's section on firing says when a report is raised."
+        },
+        {
+          "id": "7",
+          "text": "Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -10487,6 +11965,24 @@
       "stage": "done",
       "parent": "P2-N071",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "`npm run typecheck` passes on the pull request and on main after it merges."
+        },
+        {
+          "id": "2",
+          "text": "The three fixtures carry the fields by a shared helper or a parsed default and not by the same literal repeated, so the next field added to the schema does not break them again; the pull request says which and why."
+        },
+        {
+          "id": "3",
+          "text": "The type check runs as one of this repository's pull-request checks, and the pull request shows it failing on a commit with a type error and passing once fixed. Making it a required check is the owner's action, asked at close, and only after every open pull request carries the job."
+        },
+        {
+          "id": "4",
+          "text": "No test's assertions change; `npm run check`, `npm test`, `npm run lint` and `npm run format` pass."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -10544,6 +12040,36 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "On the node page, a node's note shows its line breaks and blank lines as written: a note with a numbered list shows one item per line, and paragraphs are separated. Long lines still wrap and the page does not scroll sideways (V12)."
+        },
+        {
+          "id": "2",
+          "text": "The same holds wherever the view shows text an author wrote in several lines: a decision's question, options, default, answer and rationale, a hold's reason, and a task's summary, on the node page, the task page and the Plan page. The pull request lists each place it changed and each it left, with the reason."
+        },
+        {
+          "id": "3",
+          "text": "Text between backticks in a note shows in the page's code style. Nothing else is interpreted: no HTML from the text is ever emitted, every character is still escaped, and the Content-Security-Policy is unchanged."
+        },
+        {
+          "id": "4",
+          "text": "A test renders a node whose note has two paragraphs, a numbered list and a backticked name, and shows the breaks and the code style in the page's HTML; a second shows a note containing `<script>` and `&` comes out escaped."
+        },
+        {
+          "id": "5",
+          "text": "The live update (src/view/appScript.ts) still replaces the page without losing the new rendering, shown by the existing tests passing unchanged."
+        },
+        {
+          "id": "6",
+          "text": "No existing test changes except to add, or to follow the changed markup where a test compares the note's exact HTML; each such change is named in the pull request with its reason."
+        },
+        {
+          "id": "7",
+          "text": "Build, tests, lint and format pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -10934,6 +12460,36 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "`node_remove` on a node with any descendant at stage `done` is refused, with nothing committed, and the refusal names each done descendant with its title."
+        },
+        {
+          "id": "2",
+          "text": "The caller can proceed by listing those identifiers in a new input field; the removal then commits, and the journal line names every node removed, done or not."
+        },
+        {
+          "id": "3",
+          "text": "`node_remove`'s answer always lists every node it removed, so a removal of children is never silent, done or not."
+        },
+        {
+          "id": "4",
+          "text": "A node with no done descendant is removed as today. A test shows each of the three cases."
+        },
+        {
+          "id": "5",
+          "text": "The view's remove action, if it has one, follows the same rule; if it has none, the pull request says so."
+        },
+        {
+          "id": "6",
+          "text": "The tool's description says the rule. No existing test changes except to add; any other change to an existing test is an ask."
+        },
+        {
+          "id": "7",
+          "text": "Build, tests, lint and format pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -10972,6 +12528,32 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "docs/runbook.md's paragraphs \"Criterion 7, proven in full ahead of the merge\" and \"Not yet proven\" no longer speak as of pull request #69. They say that #69 merged on 2026-11-29 at 20:51Z, and that Preview deploy runs 13 and 14 (2026-11-29, 21:03Z and 21:13Z, against #71) ran the endpoint-check step: run 13 found a quoting fault in scripts/preview-endpoint-check.sh, and run 14 passed all fourteen steps with the fix."
+        },
+        {
+          "id": "2",
+          "text": "Each figure in those paragraphs is checked against the run itself (its number, time, steps and result), and the pull request says how it was checked. Nothing is asserted that a run does not show."
+        },
+        {
+          "id": "3",
+          "text": "D195: the section's list of the `preview` Environment's variables says that `PREVIEW_STACK_NAME` is provisioned and read by neither workflow, which set the stack's name as a literal; nothing else about it changes."
+        },
+        {
+          "id": "4",
+          "text": "The section still gives the current endpoint, or says where a reader finds it, and says again that a teardown changes it."
+        },
+        {
+          "id": "5",
+          "text": "No file other than docs/runbook.md changes, unless a link elsewhere points at a heading this node renames; any such change is listed in the pull request."
+        },
+        {
+          "id": "6",
+          "text": "Lint and format pass on the pull request; the four checks are green."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -11010,6 +12592,28 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": ".github/workflows/checks.yml gains a job named `Format` that runs `npm run format` on every pull request, in the manner of the Lint job: the same triggers, `permissions: contents: read` and no OIDC permission."
+        },
+        {
+          "id": "2",
+          "text": "The pull request shows the job failing on a commit with an unformatted file and passing once it is formatted, both runs named."
+        },
+        {
+          "id": "3",
+          "text": "docs/runbook.md's list of the checks to require in branch protection names `Format` as a fifth, and says the owner adds it there; that is an action of the owner's, asked at close, and the node does not wait for it."
+        },
+        {
+          "id": "4",
+          "text": "No file is reformatted beyond what the job needs to pass on main as it stands; if main does not pass today, the pull request lists the files it formatted."
+        },
+        {
+          "id": "5",
+          "text": "Build, tests, lint and format pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -11164,6 +12768,48 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "`decision_open` accepts `replaces`, the identifier of one closed decision. The new decision is opened on the same node as the old unless a node is given, and carries the old question unless a question is given."
+        },
+        {
+          "id": "2",
+          "text": "A decision that replaces another is closed like any other. From its close the old decision carries `replacedBy` and the new one `replaces`; neither is otherwise altered, and the old decision's chosen text, date and rationale stay as they were."
+        },
+        {
+          "id": "3",
+          "text": "A decision may be replaced only once at a time: replacing an already replaced decision is refused, naming the one that governs. Replacing an open decision is refused."
+        },
+        {
+          "id": "4",
+          "text": "A standing decision that is replaced is no longer handed to a task as standing; its replacement is, if it is closed as standing."
+        },
+        {
+          "id": "5",
+          "text": "Every answer that carries a decision says so when it is replaced and names what replaced it: `plan_read`, `open_decisions`, the claim's answer at `task_open`, and the view's node page, where a replaced decision is shown as such with a link to the one that governs."
+        },
+        {
+          "id": "6",
+          "text": "Authority is unchanged: opening and closing a replacement needs what any decision needs (an open task or the owner's words), and the journal line names both identifiers."
+        },
+        {
+          "id": "7",
+          "text": "Nothing is computed about what the old decision's dependents are; that is line P3's work (P3-N028). The pull request says so in the tool's description."
+        },
+        {
+          "id": "8",
+          "text": "`plan-state check` enforces the pair: `replaces` names an existing closed decision, `replacedBy` mirrors it, and there is no cycle."
+        },
+        {
+          "id": "9",
+          "text": "Tests cover each refusal, the standing case, and each answer that shows the mark. No existing test changes except to add the fields where a fixture lists a decision's fields."
+        },
+        {
+          "id": "10",
+          "text": "Build, tests, lint and format pass on the pull request. After the deploy, this repository's pin moves so its check knows the two fields, as a second task on this node; docs/process/state-model.md gains the two fields in at most three lines."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -11202,6 +12848,36 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "At a node's merge, a pull request that is closed and unmerged is left out when a later closed execute task on the same node names a different pull request in the same repository; the node is then finished by merging the rest."
+        },
+        {
+          "id": "2",
+          "text": "A closed, unmerged pull request with no later one in its repository on the node is refused as today, with today's words."
+        },
+        {
+          "id": "3",
+          "text": "The task's close answer and the journal name each pull request left out and the one that replaced it, so the record shows what was merged and what was not."
+        },
+        {
+          "id": "4",
+          "text": "A task's `pr` field is not rewritten: the record of what each task delivered stays as it was."
+        },
+        {
+          "id": "5",
+          "text": "The view's accept-review action follows the same rule, since it calls the same merge."
+        },
+        {
+          "id": "6",
+          "text": "Tests cover a superseded pull request left out, one closed with nothing after it refused, two repositories on one node each judged by its own, and the answer's naming. No existing test changes except to add."
+        },
+        {
+          "id": "7",
+          "text": "Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -11240,6 +12916,28 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The vendored copy is refreshed with plugin/scripts/vendor_cost_hook.ts from majodali/project-orchestrator's main at a commit the pull request names, and `vendor_cost_hook.ts --check` reports it level."
+        },
+        {
+          "id": "2",
+          "text": "A check in the service repository's pull-request checks fails when the vendored copy differs from the source at the commit it names; the pull request shows it failing on a deliberate difference and passing when restored. If the check needs the other repository's file, the pull request says how it gets it without a credential, or says why it cannot and asks."
+        },
+        {
+          "id": "3",
+          "text": "The copy records the source commit it was taken from, in one place a reader and the check both use."
+        },
+        {
+          "id": "4",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request."
+        },
+        {
+          "id": "5",
+          "text": "Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -11278,6 +12976,28 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "This repository's pull-request checks run `plugin/scripts/vendor_cost_hook.ts --check` against a read-only checkout of majodali/project-orchestrator-service's main, fetched without a credential if the repository allows it; if it does not, the pull request says so and asks, and does not add a secret."
+        },
+        {
+          "id": "2",
+          "text": "The check fails when the source here differs from the copy there, naming the files that differ. The pull request shows it failing on a deliberate difference and passing when restored, by running the check's own script where GitHub starts no run."
+        },
+        {
+          "id": "3",
+          "text": "A pull request that changes the source on purpose is not blocked for ever: the check passes when the pull request names, in a place the check reads, the node in the service repository that will refresh the copy, and the pull request says what that place is. A check that can only be passed by a simultaneous change in two repositories is not acceptable."
+        },
+        {
+          "id": "4",
+          "text": "The check is not made a required check by this node; that is the owner's action, asked at close, and only once every open pull request carries it."
+        },
+        {
+          "id": "5",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. `npm run check`, `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -11316,6 +13036,32 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "A refused merge's answer and its journal line carry GitHub's raw `mergeable` and `mergeable_state` for the pull request, and, where the merge endpoint was called, its status and a bounded part of its body. No token is written."
+        },
+        {
+          "id": "2",
+          "text": "The service's own sentence about the cause is kept only where the raw answer supports it; \"unknown\" and null are reported as not yet computed, not as blocked."
+        },
+        {
+          "id": "3",
+          "text": "A merge state of \"unknown\" or null is read again a bounded number of times over a bounded time before the close is refused; the pull request names both bounds and keeps the close inside the gateway's time limit."
+        },
+        {
+          "id": "4",
+          "text": "The view's accept-review action shows the same answer, since it calls the same merge."
+        },
+        {
+          "id": "5",
+          "text": "Tests cover blocked, unknown that becomes clean on a later read, unknown that stays unknown, and a failed merge call. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request."
+        },
+        {
+          "id": "6",
+          "text": "Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -11354,6 +13100,28 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "When a merge is refused on a \"blocked\" reading, the answer and the `merge-refused` journal line also carry what GitHub's rules evaluation says for the App's identity on the base branch: each rule that applies, its ruleset, and whether the App can bypass it, bounded. No token is written. If the App's permissions do not allow that read, the pull request says which permission is missing and asks; it does not widen the App itself."
+        },
+        {
+          "id": "2",
+          "text": "The pull request states, from GitHub's documentation and from what the service observes, whether \"blocked\" is a state in which the merge call can still succeed. If it can, the service attempts the merge once and reports the call's status and bounded body instead of refusing unasked; if it cannot, the refusal stays."
+        },
+        {
+          "id": "3",
+          "text": "The pull request records what the new reading shows for one open pull request in majodali/project-orchestrator at the time, and the attached assistant's two observations above are either explained or named as still open."
+        },
+        {
+          "id": "4",
+          "text": "Tests cover a blocked reading with a rule named, one with no rule found, and a rules read that fails. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request."
+        },
+        {
+          "id": "5",
+          "text": "Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -11392,6 +13160,28 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "Both pages wrap at the width the rest of each file uses; no prose line is longer than 80 characters, a table row, a link or a code line excepted, each exception counted in the pull request."
+        },
+        {
+          "id": "2",
+          "text": "docs/process/how-we-work.md is at most 209 lines (D358) and docs/process/task-loop.md at most 300, after the rewrap. The room is made by cutting words, not content: the pull request lists each sentence removed or shortened and says where its content still stands, and nothing about watch, mailbox, triager, the WA- prefix or wake comment that criterion 16 of P5-N044 required is lost."
+        },
+        {
+          "id": "3",
+          "text": "The pull request gives each page's word count before and after, and proposes, as an ask at close and not as a change, a bound in words for each page to stand beside or replace the line bound."
+        },
+        {
+          "id": "4",
+          "text": "The plugin's copies are regenerated where a role page changes; none should need to."
+        },
+        {
+          "id": "5",
+          "text": "`npm run check`, `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is touched."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -11430,6 +13220,28 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The answer to a write is produced once the commit is made and is not held for the checks that follow it. The pull request says how the checks then run within the function's lifetime, and proves by a test that a slow check cannot turn a committed write's answer into an error."
+        },
+        {
+          "id": "2",
+          "text": "If the checks after a commit fail or run out of time, the failure is logged and journaled where the next write's checks pick it up; no fire is lost for good, and the pull request shows which line records it."
+        },
+        {
+          "id": "3",
+          "text": "Each write accepts an optional idempotency key from the caller; a repeat of a key within ten minutes answers the first write's result and commits nothing. node_add with a repeated key adds no second node."
+        },
+        {
+          "id": "4",
+          "text": "The planner's and implementer's pages' rule on a lost answer is named at close for a node in majodali/project-orchestrator: with criterion 3 a session may resend with the same key."
+        },
+        {
+          "id": "5",
+          "text": "Tests cover a slow fire check, a failed one, and a repeated key on node_add and decision_close. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -11468,6 +13280,24 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The planner's and implementer's pages under .claude/agents/ say, where they speak of a lost answer, that a write carries an idempotency key the session chooses; that after a lost answer or an error the session sends the same write again with the same key, once; and that a write without a key is never resent, the plan being read instead. The reviewer's page says the same where it closes a task."
+        },
+        {
+          "id": "2",
+          "text": "The pin in package.json is at a deployed service commit that carries P2-N171, named in the pull request; if it is not there yet, this node moves it."
+        },
+        {
+          "id": "3",
+          "text": "The plugin's copies are regenerated with `node plugin/scripts/sync_agents.ts`. docs/process/task-loop.md and docs/process/how-we-work.md stay inside their line and word bounds; if either states the old rule, it is corrected within them."
+        },
+        {
+          "id": "4",
+          "text": "`npm run check`, `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is touched."
+        }
+      ],
       "after": [
         "P2-N171"
       ],
@@ -11508,6 +13338,28 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "A write that loses the compare-and-set reads the new head, validates its change against it again, and tries again, up to a number of attempts and a total time the pull request names, with a random wait between attempts, the whole staying inside the gateway's time limit with P2-N171's answer-first behaviour."
+        },
+        {
+          "id": "2",
+          "text": "It refuses only when the change no longer validates against the new state, saying what changed under it, or when the attempts are spent, saying so. A change to a different node or decision from the one that landed first never refuses for that reason alone."
+        },
+        {
+          "id": "3",
+          "text": "The view's actions (approve a start, accept a review, answer a decision, lift a hold) take the same path, and a refusal there is shown to the owner in plain words with a button to try again."
+        },
+        {
+          "id": "4",
+          "text": "\"Something smarter\", considered and reported, not necessarily built: the pull request states whether writes of one invocation could be ordered through a queue for each project, as the held state's mirror will be (P2-N137), and recommends whether that belongs here or there."
+        },
+        {
+          "id": "5",
+          "text": "Tests cover two writes to different nodes that both commit, two to the same field where the second refuses on content, and a branch that keeps moving until the attempts are spent. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -11546,6 +13398,32 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "Measured first, in the pull request: the GitHub calls one plan_read, one committing write with its after-commit checks, and one view page make today, by kind, counted in a test with a counting client."
+        },
+        {
+          "id": "2",
+          "text": "The calls for each are cut and the pull request states the new counts. Candidates, the implementer choosing by the measurement: one resolution of the default branch and head for an invocation; conditional requests with ETags, which do not count against the limit when unchanged; reading open pull requests once for an invocation instead of once for a check; skipping an after-commit check whose inputs the write did not change."
+        },
+        {
+          "id": "3",
+          "text": "Every GitHub answer's rate-limit headers are read. When the remaining allowance falls below a share the pull request names, the after-commit checks and the view's background reads are skipped first, so writes by sessions and the owner keep going; a skipped check is journalled and runs on a later write."
+        },
+        {
+          "id": "4",
+          "text": "A refusal by the limit tells the caller in plain words that GitHub's hourly limit is reached and the time it resets, in an MCP answer and in the view, and is never retried before that time (P2-N176's retries do not apply to it)."
+        },
+        {
+          "id": "5",
+          "text": "The health or identity answer carries the remaining allowance and its reset time as last seen, so the attached assistant can read it without a GitHub call."
+        },
+        {
+          "id": "6",
+          "text": "Tests cover the counts of criterion 1 after the change, the low-allowance order of criterion 3, and the refusal of criterion 4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -11584,6 +13462,32 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "docs/deploy-role-permissions.md gains a statement, written out in full, for the bucket CloudFormation creates for `PlanStateBucket` in the service's stack: the actions its creation, update, tagging, encryption, public access block and deletion need, and the lifecycle configuration P2-N137 will add, on the narrowest resource the generated name allows. The pull request quotes the failed run's own event for the denied action, or says that the log does not carry it and how the list was derived."
+        },
+        {
+          "id": "2",
+          "text": "docs/deploy-role-permissions-preview.md is checked the same way for the preview stack, and the pull request says whether the preview role needs the same statement, citing a preview run on a commit that carries the bucket."
+        },
+        {
+          "id": "3",
+          "text": "docs/runbook.md gains an owner action for it, in the form of the others there, with the console steps and the check that it took."
+        },
+        {
+          "id": "4",
+          "text": "The page says in one sentence that a pull request adding a resource type to template.yaml updates this page and names the owner action before it merges; the implementer's role page is not changed here."
+        },
+        {
+          "id": "5",
+          "text": "No code and no template change. No file the service owns is touched. Build, tests, lint and format pass."
+        },
+        {
+          "id": "6",
+          "text": "At close the session asks the owner, as an owner action, to apply the statement and then repeat the failed deploy; it applies nothing itself."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -11622,6 +13526,24 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The checks that run on a pull request (build, test, lint, format, and the browser checks unless the pull request shows they cannot run there) also run on every push to main, without deploying and without delaying deploy.yml."
+        },
+        {
+          "id": "2",
+          "text": "A failure on main is reported once where the owner and the sessions see it; the pull request names the means, preferring what exists (the post-merge check's decision, P2-N129) over a new channel, and says how a second failure of the same cause is not raised again."
+        },
+        {
+          "id": "3",
+          "text": "Considered and reported, not necessarily built: whether the service should merge a pull request only when its checks ran against the current main (GitHub's \"require branches to be up to date\", or a merge queue), with what that costs when twelve sessions merge in an hour. That is the owner's decision, asked at close."
+        },
+        {
+          "id": "4",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -11660,6 +13582,24 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The record a resend is matched against is made with the commit itself, or before the answer is attempted, so every committed write carrying a key is replayable whatever happens to its answer. The pull request says where the record now lives and why a crash between the commit and the record cannot happen, or what a resend does if it does."
+        },
+        {
+          "id": "2",
+          "text": "A resend with the same key and the same arguments answers the first result and commits nothing. The same key with different arguments is refused, naming that."
+        },
+        {
+          "id": "3",
+          "text": "The cause of T733's lost answer on eed3469 is found and reported: P2-N171 was to answer straight after the commit, so an Internal Server Error there is a fault of its own. If the cause is small it is fixed here; otherwise it is an ask at close."
+        },
+        {
+          "id": "4",
+          "text": "Tests cover a commit whose answer is lost and its resend, for task_open, task_close and one node write. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -11698,6 +13638,28 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "preview.yml supplies the smoke test's whole environment in a way that follows the deployed ref: from repository variables read by the script's own list, or from a file in the deployed ref. The pull request names the way and why, and no secret value is written to a log or a file."
+        },
+        {
+          "id": "2",
+          "text": "Shown on this pull request or a scratch one: a ref that adds a required variable to the smoke test passes its preview run with no change to main's preview.yml."
+        },
+        {
+          "id": "3",
+          "text": "deploy.yml is checked for the same trap and the pull request says what it found; a fix there is in scope only if it is the same change."
+        },
+        {
+          "id": "4",
+          "text": "docs/runbook.md, \"How a preview is started\", says in two sentences how a new smoke-test setting reaches a preview."
+        },
+        {
+          "id": "5",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -11736,6 +13698,36 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "A task is quiet when it is open and no write under it (a task, node or decision write by its session, or a commit to its pull request if the service can read that without a new grant) has landed for a set number of minutes. The number is a setting in orchestration/orchestrator.json beside the triager's, default 45, and the pull request says which writes count and why."
+        },
+        {
+          "id": "2",
+          "text": "A quiet task raises one event to the triager, named in TRIAGER_EVENTS, carrying the task, node, step, session and minutes quiet. The same task is not raised again until it has written or a longer set time has passed; the pull request names that rule. The triager's caps still bind."
+        },
+        {
+          "id": "3",
+          "text": "The view marks a quiet task where the owner already looks for attention, with the minutes quiet and the session's identifier, using the view's existing markers and no new panel."
+        },
+        {
+          "id": "4",
+          "text": "The check runs where the service already runs after a write or on the watch tier's timer; the pull request says which, and what it costs in GitHub requests per hour, with no new scheduled task and no model call in the service."
+        },
+        {
+          "id": "5",
+          "text": "plugin/scripts/lib/orchestrate.ts in majodali/project-orchestrator is strict on unknown top-level settings keys: if the setting needs a new top-level key, the pull request says so and the acceptance of that key is an ask at close, not a change made here."
+        },
+        {
+          "id": "6",
+          "text": "Considered and reported, not necessarily built: what the owner or the assistant can then do with a quiet task in one step (close it stale and re-offer the step, or accept the pull request it left), and whether task_close from another session should be allowed for a quiet task. That is the owner's decision, asked at close."
+        },
+        {
+          "id": "7",
+          "text": "Tests cover a task going quiet, the single raise, the re-raise rule and a task that writes again. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -11774,6 +13766,32 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "A session never runs a script against an installed service package that is not the pinned commit: the session start hook reinstalls when the two differ, in a cloud session and wherever else the plan finds it safe, and where it cannot it says so on screen, naming the installed and the pinned commit (RU-013). No per-script guard is added where the hook covers the case."
+        },
+        {
+          "id": "2",
+          "text": "The check of this repository's plan on main and on pull requests no longer fails because the deployed service is newer than a hand-moved pin. The plan names the means and what each costs: the check installing the commit the service reports it runs; the service's deploy moving the pin through a pull request of its own; or the rendering comparison left to the service, which is the only writer and checks every write. Any means that removes or narrows a check, or lets the service write outside its allowlist, is the owner's decision, asked before it is built."
+        },
+        {
+          "id": "3",
+          "text": "A session whose service address has been retired is told at its next call what the address now is, in words its role page tells it to act on, or the retired address answers for a stated time; the plan picks one and says why."
+        },
+        {
+          "id": "4",
+          "text": "Shown, not asserted: a service merge that changes the renderer, made after this lands, leaves the Checks on main passing with no hand-moved pin; and a session started with a stale install runs npm run check clean. Either is recorded with its run."
+        },
+        {
+          "id": "5",
+          "text": "docs/process/how-we-work.md says in three sentences what keeps the three copies current."
+        },
+        {
+          "id": "6",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint, format and npm run check pass in each repository touched."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -11968,6 +13986,32 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The cause of a fired line with no fired-session line is found and named in the pull request, with the scheduled-task service's own answer to such a fire quoted."
+        },
+        {
+          "id": "2",
+          "text": "task_open with taken omitted and no fired-session line answers a committed claim or a refusal in words, never HTTP 500; a test covers it."
+        },
+        {
+          "id": "3",
+          "text": "A fire that started no session is not counted as an attempt a session wasted: the step is fired again after a bounded wait, and the journal says so."
+        },
+        {
+          "id": "4",
+          "text": "Fires to one scheduled task are spaced or queued if criterion 1 shows closeness in time is the cause."
+        },
+        {
+          "id": "5",
+          "text": "A recorded run on the live project shows a step that met the fault being taken without the owner (RU-019)."
+        },
+        {
+          "id": "6",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -12167,6 +14211,28 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The cause is found and named in the pull request, with the live function's own log lines for at least three such calls quoted: what ran after the commit, and how long it took."
+        },
+        {
+          "id": "2",
+          "text": "A write that committed answers committed true with its sha. Work that follows the commit and may fail or run long (the fire check, the watch check, the triager check, the marker, the held state) cannot turn that answer into an error; a failure there is reported in the answer or the journal."
+        },
+        {
+          "id": "3",
+          "text": "A test covers a write whose after-commit work throws, and one whose after-commit work exceeds the time limit."
+        },
+        {
+          "id": "4",
+          "text": "A recorded run on the live project: twenty consecutive writes by one session, none answering an error after committing (RU-019)."
+        },
+        {
+          "id": "5",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
@@ -13546,6 +15612,20 @@
       "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The assertion in test/loopFixes.test.ts (\"what a session is told\") compares tools/list against a sorted list of tool names written in the test, one name per line, and no longer asserts a bare count."
+        },
+        {
+          "id": "2",
+          "text": "The pull request shows that two branches each adding a different tool to that list conflict in git, or says why they do not and what else stops a stale list reaching main."
+        },
+        {
+          "id": "3",
+          "text": "This is the one existing assertion changed, named here by the owner's agreement; no other assertion in an existing test is removed or weakened. Tests, typecheck, lint and format pass."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
