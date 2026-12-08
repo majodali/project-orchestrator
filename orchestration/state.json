@@ -53336,5 +53336,20 @@
       },
       "text": "GitHub Actions' Checks workflow (pull_request trigger) never ran for PR #224: 0 check-runs, only a queued 'claude' app check-suite. Local build/test/lint/format all passed."
     }
-  ]
+  ],
+  "flows": {
+    "decision-answered": {
+      "name": "Owner answers an open decision",
+      "steps": [
+        "See the open decision in the UI",
+        "Read its question, options and recommendation",
+        "Answer it"
+      ],
+      "bounds": {
+        "maxSteps": 3,
+        "maxMinutes": 240,
+        "needsAtHand": "The question in full, the options, the default, the recommendation and the node it is on, on one screen."
+      }
+    }
+  }
 }
