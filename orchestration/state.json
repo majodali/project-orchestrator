@@ -5216,10 +5216,7 @@
       "parent": "P5-N143",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1125: Criterion 15 not met: docs/process/state-model.md:116 says `criteria` is \"absent, or 1 to 20 objects\"; the schema accepts 0 to 20 and docs/specs/p5-n092-criterion-status.md, The field, says \"absent, or 0 to 20 entries\". The other four rules and the four vocabulary rows are correct. Criterion 16 met; all four commands pass."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -40667,7 +40664,8 @@
       "pr": "majodali/project-orchestrator#280",
       "summary": "Added field rules for complexity, value, added and the decision's opened to state-model.md, with the two five-level scales; added vocabulary rows for D664's four ratified terms.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator#282"
     },
     {
       "id": "T1123",
@@ -40905,7 +40903,7 @@
       "id": "T1129",
       "node": "P5-N143",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtKsyprcUDMCQFqwrz",
@@ -40914,11 +40912,11 @@
         "out": null
       },
       "opened": "2026-12-08T04:59:26Z",
-      "closed": null,
+      "closed": "2026-12-08T05:02:28Z",
       "base": "a37fb11a72dd80675464b406c38af46c2e427cf6",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T1125: fix criteria field-rule range mismatch (1-20 vs 0-20) in docs/process/state-model.md",
+      "ref": "ed09c4ce63be35521226d13426fcee743fec9faf",
+      "pr": "majodali/project-orchestrator#282",
+      "summary": "Fixed the one mismatched rule: docs/process/state-model.md:116 now says `criteria` is 0 to 20 objects, matching the schema and docs/specs/p5-n092-criterion-status.md. No other change from #280.",
       "notes": null,
       "taken": "service"
     },
