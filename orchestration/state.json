@@ -1165,10 +1165,7 @@
       "parent": "P6-N060",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1191: Criterion 15 not met: task-loop.md, The tool points, says an after-merge dispatch that cannot be made \"is recorded and tried again later\". The service records it closed none and never retries (afterMergeDispatch.ts; its test asserts closed none), and the page's own D612 sentence says the opposite. Criteria 1-14 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -46249,7 +46246,8 @@
       "pr": "majodali/project-orchestrator#302",
       "summary": "Added the tools field to state-model.md; renamed the execute close's checks to five and added the tool points (before-close, at verification, after merge, the tool-run line pair) to task-loop.md; named the points in how-we-work.md; added the tool-run vocabulary row (D611); updated the role pages; bumped the service pin to 081b3f7 (carries A1-A4).",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator#303"
     },
     {
       "id": "T1190",
@@ -46436,7 +46434,7 @@
       "id": "T1194",
       "node": "P6-N060",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqR7vaVkkV8ZBkMpZC",
@@ -46445,11 +46443,11 @@
         "out": null
       },
       "opened": "2026-12-08T22:18:26Z",
-      "closed": null,
+      "closed": "2026-12-08T22:24:23Z",
       "base": "0b9de031deb81ed5e8ecce12ba7748158e62ed69",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T1191: fix task-loop.md's after-merge dispatch failure sentence to match the no-retry behavior afterMergeDispatch.ts implements, consistent with its own D612 sentence.",
+      "ref": "2f4e3c72cf2487b020be329192f610460aa7628d",
+      "pr": "majodali/project-orchestrator#303",
+      "summary": "Corrected task-loop.md's after-merge dispatch sentence: an unmakeable dispatch is recorded closed with verdict none and tried no second time (afterMergeDispatch.ts), not \"tried again later\" as the page said. Checks, tests, lint, format and sync_agents --check all pass.",
       "notes": null,
       "taken": "service"
     },
