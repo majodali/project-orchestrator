@@ -12427,7 +12427,7 @@
       "kind": "work",
       "title": "Settings for the task deadline and the quiet-task signal",
       "outcome": "This project's orchestration/orchestrator.json carries the taskLiveness settings with the deadline's numbers and enabled false, names task-quiet among the triager's events, the plugin's parser accepts the section, and docs/open-risks.md records the enumerated-list fault.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N261",
       "repository": "majodali/project-orchestrator",
       "criteria": [
@@ -12471,6 +12471,25 @@
       "added": "2026-12-08T04:13:37Z",
       "done": null,
       "note": "Child A of P2-N261, entered by its break down task T1113. The specification's §2, §11 and finding 1 are the depth. No dependency: it repairs P2-N211's signal for the next incident on its own, before any of child B. Unfenced while D682 is open: no fence in the registry admits orchestration/orchestrator.json, and a root fence is the owner's."
+    },
+    {
+      "id": "P2-N274",
+      "kind": "check",
+      "title": "Verification of Settings for the task deadline and the quiet-task signal",
+      "outcome": "P2-N270 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N270",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n261-task-deadline.md",
+        "spec": "docs/specs/p2-n261-task-deadline.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N271",
@@ -40273,7 +40292,7 @@
       "id": "T1116",
       "node": "P2-N270",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtQUZcUihbDX6RtcaH",
@@ -40282,11 +40301,11 @@
         "out": null
       },
       "opened": "2026-12-08T04:15:04Z",
-      "closed": null,
+      "closed": "2026-12-08T04:21:12Z",
       "base": "cb5b281280c386d860e0ef6c5386846351438a6c",
-      "ref": null,
-      "pr": null,
-      "summary": "Add taskLiveness settings (disabled) and task-quiet event to orchestrator.json, teach parseSettings the section, extend test, record open-risk.",
+      "ref": "f04d8c28a10a1912351b2d25866241f5dde71cdb",
+      "pr": "majodali/project-orchestrator#279",
+      "summary": "Added taskLiveness settings (disabled, D652's numbers) and task-quiet to triager.events in orchestrator.json; taught parseSettings the section; extended orchestrate.test.ts; recorded R23 in open-risks.md (D529).",
       "notes": null,
       "taken": "service"
     },
