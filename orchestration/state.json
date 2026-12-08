@@ -50484,10 +50484,10 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-07. Waiting on you: D646 (P5-N120): whether the reviewer's rule admits a correction to a test already failing on main; the assistant recommends yes. Done today: the first apply from source control and its containment check; the mirror check on the fixture; cause grouping turned on (improve.causeParent, D639); the node title rules written as docs/process/node-titles.md and 43 titles renamed under them, UI now naming the whole interface. The service's main checks pass again (D641, the tool count). D423 closures: 87 of 100.",
-    "at": "2026-12-07T22:22:00Z",
+    "text": "2026-12-08. Nothing waits on you from yesterday's list. Done: the lost-answer fix is live (service 4d09cc8, memory 1,024 MB, P2-N258); four orphaned tasks closed; node title rules written and 43 titles renamed; nodes added for task liveness (P2-N261), service errors and a devops agent (P2-N262) and short scheduled-task prompts (P2-N265). Open decisions are in the assistant session. D423 closures: 97 of 100. Measurement write 1 of 20.",
+    "at": "2026-12-08T03:51:02Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "20a93c83d9dcce5c4ffb39cb1d90d69d621617eb"
+    "sha": "9e5fa1222348a0461b4aac8c29eba8d954b68b1f"
   },
   "lines": {
     "P1": {
