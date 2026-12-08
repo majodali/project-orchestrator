@@ -4529,3 +4529,4 @@
 {"ts":"2026-12-08T03:49:22Z","event":"step-offered","node":"P5-N136","step":"verify"}
 {"event":"checks-resumed","ts":"2026-12-08T03:49:34Z","sha":"e3afcf9d743b689ebb1492e831d0f357b3525713","parentSha":"ded9c35c55fff9f6f58231d222205096c573e41f","checks":["triager"]}
 {"ts":"2026-12-08T03:49:40Z","event":"fired","node":"P5-N136","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
+{"ts":"2026-12-08T03:49:40Z","event":"fired-session","node":"P5-N136","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","sessionId":"cse_015Vm2MuLuXMHArkFgTMyeEj","sessionUrl":"https://claude.ai/code/cse_015Vm2MuLuXMHArkFgTMyeEj"}
