@@ -35,12 +35,16 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The acceptance check's refusals at the two closes** (P6-N044) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-in-the-service.md).
 - [x] **The acceptance check in the process pages** (P6-N045) — When: 2026-12-07. Status: done. Pointer: [plan](plans/p6-n006-acceptance-check-on-a-node.md), [spec](specs/p6-n006-acceptance-check-on-a-node.md).
 - [x] **A node's tools and their resolution** (P6-N056) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md).
+- [x] **The tool run and the point before an execute close** (P6-N057) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md).
+- [x] **The tool point at verification** (P6-N058) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md).
 - [x] **The merge rule on a node** (P6-N008) — When: 2026-12-06. Status: done. Pointer: [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md).
 - [x] **The merge rule in the service and the UI** (P6-N027) [majodali/project-orchestrator-service] — When: 2026-12-04. Status: done. Pointer: [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md).
 - [x] **The merge rule in the process pages** (P6-N028) — When: 2026-12-05. Status: done. Pointer: [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md).
 - [x] **A verify close that finds its pull requests already merged** (P6-N040) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Blind review claim** (P6-N050) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md).
+- [x] **The verify refusal and the higher review** (P6-N051) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md).
 - [x] **The review round as a file** (P6-N052) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md).
+- [x] **The review rules in the process pages** (P6-N053) — When: 2026-12-08. Status: done. Pointer: [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules.md).
 - [x] **Parked decisions, the budget and the run** (P6-N010) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md).
 - [x] **The parked decision, the budget and the run in the service** (P6-N014) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md).
 - [x] **The parked decision, the budget and the run in the process pages** (P6-N015) — When: 2026-12-03. Status: done. Pointer: [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md).
@@ -56,8 +60,8 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **An action answered by a fragment** (P5-N021) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The selected node's dependencies in the tree** (P5-N023) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The session on the task** (P5-N024) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
-- [x] **The view at the full width of the window** (P5-N030) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
-- [x] **The view's browser checks in the pull-request checks** (P5-N031) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The UI at the full width of the window** (P5-N030) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The UI's browser checks in the pull-request checks** (P5-N031) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A pull request's check state in the node panel** (P5-N036) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The marks for what needs the owner kept current without a reload** (P5-N037) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The browser checks' test derived from the folder** (P5-N039) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
@@ -73,9 +77,9 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The triager that sorts the general events** (P5-N044) — When: 2026-12-03. Status: done. Pointer: [plan](plans/p5-n033-watches-and-triager.md), [spec](specs/p5-n033-watches-and-triager.md).
 - [x] **The triager's first 24 hours measured** (P5-N047) — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The watch tools allowed in a role's session** (P5-N082) — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
-- [x] **A project select at the top of the view** (P5-N048) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
+- [x] **A project select at the top of the UI** (P5-N048) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Node titles that read as the plan** (P5-N049) — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
-- [x] **The view redesigned for comprehension, attention, progress and reach** (P5-N050) — When: 2026-12-04. Status: done. Pointer: [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md).
+- [x] **The UI redesigned for comprehension, attention, progress and reach** (P5-N050) — When: 2026-12-04. Status: done. Pointer: [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md).
 - [x] **The landing page that fits one screen** (P5-N063) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md).
 - [x] **Six statuses, each a colour and a glyph** (P5-N064) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md).
 - [x] **A parent row that shows its children's progress** (P5-N065) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: [plan](plans/p5-n050-view-redesign.md), [spec](specs/p5-n050-view-redesign.md).
@@ -91,19 +95,25 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The role pages on a decision's summary and a task's showcase** (P5-N058) — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A node that needs your approval shown as needing you while it waits** (P5-N085) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
 - [x] **An operation's answer shown on the page** (P5-N087) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: `orchestration/state.json`.
-- [x] **Search in the view that finds decisions and verifications** (P5-N088) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: `orchestration/state.json`.
+- [x] **Search in the UI that finds decisions and verifications** (P5-N088) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: `orchestration/state.json`.
 - [x] **GitHub in a new tab and each task linked to its session** (P5-N089) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: `orchestration/state.json`.
-- [x] **The counts at the top of the view opening a list of their nodes** (P5-N090) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The counts at the top of the UI opening a list of their nodes** (P5-N090) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A node's criteria shown as a table** (P5-N091) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p5-n091-criteria-table.md), [spec](specs/p5-n091-criteria-table.md).
+- [x] **Criteria as a field of the node record** (P5-N126) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md).
+- [x] **Deployments waiting for your approval, listed on the plan page** (P5-N107) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md).
 - [x] **The deployment wait's row in the vocabulary** (P5-N109) — When: 2026-12-07. Status: done. Pointer: [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md).
 - [x] **A name and a purpose for each plan line** (P5-N099) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md).
 - [x] **The plan line's name and purpose in the service** (P5-N104) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md).
 - [x] **The plan line's name and purpose in the process pages** (P5-N105) — When: 2026-12-07. Status: done. Pointer: [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md).
-- [x] **A node's verification and each step's firing shown in the view** (P5-N100) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: `orchestration/state.json`.
+- [x] **A node's verification and each step's firing shown in the UI** (P5-N100) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: `orchestration/state.json`.
 - [x] **One improvement list fed by the owner and by sessions** (P5-N111) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md).
-- [x] **The notice control on every page of the view** (P5-N112) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md).
+- [x] **The notice control on every page of the UI** (P5-N112) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md).
 - [x] **The service's own symptoms as improvement entries** (P5-N113) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md).
+- [x] **The project's measures and their trend in the UI** (P5-N114) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md).
 - [x] **Entries grouped by cause and the node a repeat gets** (P5-N115) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md).
+- [x] **Ideal flow defined for a process, with departures measured** (P5-N116) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md).
+- [x] **The weekly improvement review** (P5-N117) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md).
+- [x] **Improvement entries routed between projects** (P5-N120) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md).
 - [x] **First risk class end to end** (P3-N010) — When: 2026-10-30. Status: done. Pointer: [plan](archive/plans/p3-n010-one-class-end-to-end.md), [spec](specs/p3-n003-common-risk-catalogue.md).
 - [x] **Catalogue sweep and omission list** (P3-N011) — When: 2026-10-31. Status: done. Pointer: [plan](archive/plans/p3-n011-sweep-and-omission-list.md), [spec](specs/p3-n003-common-risk-catalogue.md).
 - [x] **Sequence mode** (P3-N005) — When: 2026-12-01. Status: done. Pointer: [plan](plans/p3-n005-sequence-mode.md), [spec](specs/p3-n005-sequence-mode.md).
@@ -118,9 +128,9 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The outcome-and-edge form on one subtree** (P3-N026) — When: 2026-11-30. Status: done. Pointer: [spec](specs/p3-n025-outcomes-and-dependencies.md).
 - [x] **Freeze and declare** (P4-N002) — When: 2026-11-09. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **State file and checker** (P4-N003) — When: 2026-11-09. Status: done. Pointer: [plan](plans/rebuild.md).
-- [x] **View on the state file** (P4-N004) — When: 2026-11-10. Status: done. Pointer: [plan](plans/rebuild.md).
+- [x] **UI on the state file** (P4-N004) — When: 2026-11-10. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Service writes the state file** (P4-N005) — When: 2026-11-10. Status: done. Pointer: [plan](plans/rebuild.md).
-- [x] **Decisions answered in the view** (P4-N006) — When: 2026-11-11. Status: done. Pointer: [plan](plans/rebuild.md).
+- [x] **Decisions answered in the UI** (P4-N006) — When: 2026-11-11. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Minimal task loop** (P4-N007) — When: 2026-11-11. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Re-plan, prune and hand back** (P4-N008) — When: 2026-12-04. Status: done. Pointer: [plan](plans/rebuild.md).
 - [x] **Re-plan of the remaining nodes** (P4-N022) — When: 2026-11-13. Status: done. Pointer: [plan](plans/rebuild.md).
@@ -160,9 +170,9 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Pull request checks** (P2-N014) — When: 2026-09-01. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Alias-aware lease table selection** (P2-N015) — When: 2026-09-01. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Deploy, smoke test and promote pipeline** (P2-N016) — When: 2026-09-07. Status: done. Pointer: `orchestration/state.json`.
-- [x] **Owner questions and the plan view** (P2-N003) — When: 2026-11-11. Status: done. Pointer: [plan](archive/plans/p2-n003-owner-questions-and-plan-view.md), [spec](archive/specs/p2-n003-owner-questions-and-plan-view.md).
-- [x] **Web view v1** (P2-N021) — When: 2026-11-02. Status: done. Pointer: [spec](archive/specs/p2-n003-owner-questions-and-plan-view.md).
-- [x] **Web view UX refinement** (P2-N023) — When: 2026-11-07. Status: done. Pointer: [plan](archive/plans/p2-n023-web-view-ux-refinement.md).
+- [x] **Owner questions and the UI** (P2-N003) — When: 2026-11-11. Status: done. Pointer: [plan](archive/plans/p2-n003-owner-questions-and-plan-view.md), [spec](archive/specs/p2-n003-owner-questions-and-plan-view.md).
+- [x] **UI v1** (P2-N021) — When: 2026-11-02. Status: done. Pointer: [spec](archive/specs/p2-n003-owner-questions-and-plan-view.md).
+- [x] **UI refinement** (P2-N023) — When: 2026-11-07. Status: done. Pointer: [plan](archive/plans/p2-n023-web-view-ux-refinement.md).
 - [x] **Generator that copies both session hooks into an enlisted repository** (P2-N180) — When: 2026-12-03. Status: done. Pointer: [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md).
 - [x] **Methodology-tools' instructions on the task loop** (P2-N181) [majodali/methodology-tools] — When: 2026-12-03. Status: done. Pointer: [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md).
 - [x] **A check that guards methodology-tools' service-owned files** (P2-N183) [majodali/methodology-tools] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n006-pilot-adoption.md), [spec](specs/p2-n006-pilot-adoption.md).
@@ -175,14 +185,14 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The divergence the mirror reports** (P2-N192) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
 - [x] **The pending version that holds a merge back** (P2-N193) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
 - [x] **The divergence exercise in the risk register** (P2-N197) — When: 2026-12-05. Status: done. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
-- [x] **The view's own writes recorded in the held state** (P2-N219) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The UI's own writes recorded in the held state** (P2-N219) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The deploy roles' statements for the held state** (P2-N222) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The journal-only view actions in the held state** (P2-N226) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The guard on the service's files widened to the monthly journal** (P2-N141) — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Several projects and repositories in one instance** (P2-N026) — When: 2026-12-04. Status: done. Pointer: [plan](plans/p2-n026-several-projects.md), [spec](specs/p2-n026-several-projects.md).
 - [x] **The project on the endpoint path** (P2-N054) — When: 2026-11-23. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The repository on a node** (P2-N055) — When: 2026-11-24. Status: done. Pointer: `orchestration/state.json`.
-- [x] **The view over several projects** (P2-N057) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The UI over several projects** (P2-N057) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The pilot on this deployment** (P2-N058) — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The bare endpoint path retired** (P2-N059) [majodali/project-orchestrator-service] — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The repository field on node_update, and the README's settings table** (P2-N065) — When: 2026-11-24. Status: done. Pointer: `orchestration/state.json`.
@@ -202,11 +212,11 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Reviewer entry for the service repository in the fire settings** (P2-N083) — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Repository field on node_add** (P2-N086) [majodali/project-orchestrator-service] — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Pull request description and checks in the verify claim's answer** (P2-N087) [majodali/project-orchestrator-service] — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
-- [x] **View that updates itself and leads with what matters** (P2-N028) — When: 2026-12-03. Status: done. Pointer: [plan](plans/view-that-leads-and-updates.md).
+- [x] **UI that updates itself and leads with what matters** (P2-N028) — When: 2026-12-03. Status: done. Pointer: [plan](plans/view-that-leads-and-updates.md).
 - [x] **Tree page that updates itself** (P2-N037) [majodali/project-orchestrator-service] — When: 2026-11-22. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Four lists ahead of the tree** (P2-N038) [majodali/project-orchestrator-service] — When: 2026-11-23. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Rework cost measured against the reviews it replaces** (P2-N029) — When: 2026-11-23. Status: done. Pointer: [plan](plans/p2-n029-rework-cost.md).
-- [x] **The view's four unrouted paths on the production gateway** (P2-N069) [majodali/project-orchestrator-service] — When: 2026-11-26. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The UI's four unrouted paths on the production gateway** (P2-N069) [majodali/project-orchestrator-service] — When: 2026-11-26. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Service change verified before it is deployed** (P2-N063) [majodali/project-orchestrator-service] — When: 2026-11-29. Status: done. Pointer: [plan](plans/p2-n063-verify-before-deploy.md), [spec](specs/p2-n063-verify-before-deploy.md).
 - [x] **Route coverage in the pull-request checks** (P2-N072) [majodali/project-orchestrator-service] — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Preview deployment of an unmerged pull request** (P2-N073) [majodali/project-orchestrator-service] — When: 2026-11-29. Status: done. Pointer: `orchestration/state.json`.
@@ -227,10 +237,10 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The reason a fire recorded no session** (P2-N154) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A fire report that waits for the latest fire's session** (P2-N161) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
 - [x] **This repository's type check passing after the pin move** (P2-N130) — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
-- [x] **Readable long text on the view's node page** (P2-N077) [majodali/project-orchestrator-service] — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
+- [x] **Readable long text on the UI's node page** (P2-N077) [majodali/project-orchestrator-service] — When: 2026-11-27. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Report of a failed deploy after the service's own merge** (P2-N080) — When: 2026-12-02. Status: done. Pointer: [plan](plans/p2-n080-deploy-report.md), [spec](specs/p2-n080-deploy-report.md).
 - [x] **The merge watch and the report** (P2-N118) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
-- [x] **The failed merge in the view** (P2-N119) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The failed merge in the UI** (P2-N119) [majodali/project-orchestrator-service] — When: 2026-12-02. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The rule for a failed check after a merge** (P2-N120) — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Bounded size of the service's answers** (P2-N081) — When: 2026-12-01. Status: done. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
 - [x] **The node index and the answer budgets** (P2-N103) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: [plan](plans/p2-n081-bounded-answers.md), [spec](specs/p2-n081-bounded-answers.md).
@@ -258,16 +268,18 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The checks on every push to main** (P2-N205) [majodali/project-orchestrator-service] — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A committed write replayed when its answer is lost** (P2-N206) [majodali/project-orchestrator-service] — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A preview that takes the smoke test's settings from the ref it deploys** (P2-N207) [majodali/project-orchestrator-service] — When: 2026-12-04. Status: done. Pointer: `orchestration/state.json`.
-- [x] **An open task gone quiet raised to the triager and the view** (P2-N211) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
+- [x] **An open task gone quiet raised to the triager and the UI** (P2-N211) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The plan always checked by the version that wrote it** (P2-N218) — When: 2026-12-07. Status: done. Pointer: [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md).
 - [x] **The installed package checked against the pin** (P2-N228) — When: 2026-12-05. Status: done. Pointer: [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md).
 - [x] **The check run by the deployed service's own version** (P2-N229) — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md).
 - [x] **A retired address that says where to go** (P2-N230) [majodali/project-orchestrator-service] — When: 2026-12-05. Status: done. Pointer: [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md).
 - [x] **The three copies named on the one page** (P2-N231) — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n218-copies-current.md), [spec](plans/p2-n218-copies-current-spec.md).
-- [x] **The deploy roles' policies in source control** (P2-N232) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md).
-- [x] **Rerunning a failed run from the view** (P2-N234) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
-- [x] **A stack's last failure in plain words** (P2-N235) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
+- [x] **Fires that start no session: cause fixed and shown in the UI** (P2-N252) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The superseded pull request in the service** (P2-N255) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md).
+- [x] **A write that answers an error only when nothing was committed** (P2-N258) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: `orchestration/state.json`.
+- [x] **The deploy roles' policies in source control** (P2-N232) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md).
+- [x] **Rerunning a failed run from the UI** (P2-N234) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
+- [x] **A stack's last failure in plain words** (P2-N235) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
 
 ## Upcoming
 
@@ -275,36 +287,29 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The pilot's real tasks recorded** (P6-N002) — When: after P2-N006. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **Allegro's plan state in its own repository** (P6-N004) — When: after P6-N002. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Running custom tools at set points in a node's work** (P6-N007) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-on-a-node.md).
-- [ ] **The tool run and the point before an execute close** (P6-N057) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md).
-- [ ] **The tool point at verification** (P6-N058) [majodali/project-orchestrator-service] — When: after P6-N057. Status: specified, waiting on a dependency. Pointer: [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md).
-- [ ] **The tool point after the merge** (P6-N059) [majodali/project-orchestrator-service] — When: after P6-N057. Status: specified, waiting on a dependency. Pointer: [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md).
-- [ ] **The tool points in the process pages** (P6-N060) — When: after P6-N058, P6-N059. Status: specified, waiting on a dependency. Pointer: [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-pages.md).
-- [ ] **Review rules: blind review, refusal and higher review** (P6-N009) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules.md).
-- [ ] **The verify refusal and the higher review** (P6-N051) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md).
-- [ ] **The review rules in the process pages** (P6-N053) — When: after P6-N051. Status: specified, waiting on a dependency. Pointer: [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules.md).
+- [ ] **The tool point after the merge** (P6-N059) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md).
+- [ ] **The tool points in the process pages** (P6-N060) — When: after P6-N059. Status: specified, waiting on a dependency. Pointer: [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-pages.md).
+- [ ] **Review rules: blind review, refusal and higher review** (P6-N009) — When: not dated. Status: verifying, waiting on the owner. Pointer: [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules.md).
 - [ ] **Allegro's first budgeted run** (P6-N012) [majodali/allegro-plan] — When: after P6-N004, P6-N007, P6-N009. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Allegro's migration to the orchestrator's model** (P6-N013) [majodali/allegro] — When: after P6-N012. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **User experience** (P5-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **Analysis of the UI's layout, comprehensibility and workflows** (P5-N003) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p5-n003-view-faults.md), [spec](specs/p5-n003-view-target-form.md).
 - [ ] **The UI's reads served without a read of GitHub** (P5-N022) [majodali/project-orchestrator-service] — When: after P2-N025. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **A status shown on each criterion** (P5-N092) [majodali/project-orchestrator-service] — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md).
-- [ ] **Criteria as a field of the node record** (P5-N126) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md).
-- [ ] **The reviewer's verdict on each criterion** (P5-N127) [majodali/project-orchestrator-service] — When: after P5-N126. Status: specified, waiting on a dependency. Pointer: [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md).
-- [ ] **A test's result on each criterion** (P5-N128) [majodali/project-orchestrator-service] — When: after P5-N126, P6-N007. Status: identified, waiting on a dependency. Pointer: [plan](plans/p5-n092-criterion-status.md).
-- [ ] **The live nodes' criteria read from their documents** (P5-N129) — When: after P5-N126. Status: specified, waiting on a dependency. Pointer: [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md).
-- [ ] **The criteria in notes moved into the field on the live plan** (P5-N134) — When: after P5-N126. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
+- [ ] **The reviewer's verdict on each criterion** (P5-N127) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md).
+- [ ] **A test's result on each criterion** (P5-N128) [majodali/project-orchestrator-service] — When: after P6-N007. Status: identified, waiting on a dependency. Pointer: [plan](plans/p5-n092-criterion-status.md).
+- [ ] **The live nodes' criteria read from their documents** (P5-N129) — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md).
+- [ ] **The criteria in notes moved into the field on the live plan** (P5-N134) — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
 - [ ] **Recurring review of all node titles** (P5-N093) — When: not dated. Status: verifying, in flight. Pointer: [plan](plans/p5-n093-whole-tree-titles.md), [spec](specs/p5-n093-whole-tree-titles.md).
 - [ ] **Workflow runs awaiting the owner's approval shown in the UI** (P5-N096) [majodali/project-orchestrator-service] — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md).
-- [ ] **Deployments waiting for your approval, listed on the plan page** (P5-N107) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md).
-- [ ] **A waiting deployment in your queue and marked on its node** (P5-N108) [majodali/project-orchestrator-service] — When: after P5-N107. Status: specified, waiting on a dependency. Pointer: [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md).
+- [ ] **A waiting deployment in your queue and marked on its node** (P5-N108) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md).
 - [ ] **Continual improvement built into the orchestrator** (P5-N101) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md).
-- [ ] **The project's measures and their trend in the view** (P5-N114) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md).
-- [ ] **Ideal flow defined for a process, with departures measured** (P5-N116) [majodali/project-orchestrator-service] — When: after P5-N114. Status: specified, waiting on a dependency. Pointer: [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md).
-- [ ] **The weekly improvement review** (P5-N117) [majodali/project-orchestrator-service] — When: after P5-N114. Status: specified, waiting on a dependency. Pointer: [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md).
-- [ ] **Each improvement confirmed against its figure** (P5-N118) [majodali/project-orchestrator-service] — When: after P5-N116, P5-N117. Status: specified, waiting on a dependency. Pointer: [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md).
-- [ ] **The improvement loop in the process pages** (P5-N119) — When: after P5-N117. Status: specified, waiting on a dependency. Pointer: [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md).
-- [ ] **Improvement entries routed between projects** (P5-N120) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md).
-- [ ] **Lead time read against a node's complexity and the value it delivered** (P5-N121) [majodali/project-orchestrator-service] — When: after P5-N114. Status: identified, waiting on a dependency. Pointer: [plan](plans/p5-n101-continual-improvement.md).
+- [ ] **Each improvement confirmed against its figure** (P5-N118) [majodali/project-orchestrator-service] — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md).
+- [ ] **The improvement loop in the process pages** (P5-N119) — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md).
+- [ ] **Lead time read against a node's complexity and the value it delivered** (P5-N121) [majodali/project-orchestrator-service] — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p5-n121-lead-time-correlation.md), [spec](specs/p5-n121-lead-time-correlation.md).
+- [ ] **Complexity and delivered value recorded on a node** (P5-N141) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p5-n121-lead-time-correlation.md), [spec](specs/p5-n121-lead-time-correlation.md).
+- [ ] **Lead time by complexity level and by value level** (P5-N142) [majodali/project-orchestrator-service] — When: after P5-N141. Status: specified, waiting on a dependency. Pointer: [plan](plans/p5-n121-lead-time-correlation.md), [spec](specs/p5-n121-lead-time-correlation.md).
+- [ ] **Field rules for every field the node record carries** (P5-N143) — When: after P5-N141. Status: specified, waiting on a dependency. Pointer: [plan](plans/p5-n121-lead-time-correlation.md), [spec](specs/p5-n121-lead-time-correlation.md).
 - [ ] **Title round due** (P5-N135) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Improved project model: outcomes, evidence and dependencies** (P3-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/comprehension-and-continuous-implementation.md), [spec](specs/p3-n001-comprehension-and-continuous-implementation.md).
 - [ ] **Common risk catalogue** (P3-N003) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n003-common-risk-catalogue.md), [spec](specs/p3-n003-common-risk-catalogue.md).
@@ -326,12 +331,17 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Cutover: reads answered from the held state** (P2-N195) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, waiting on the owner. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
 - [ ] **Documentation of where the plan state lives** (P2-N138) — When: after P2-N137. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n025-service-state-store.md), [spec](specs/p2-n025-held-state.md).
 - [ ] **Scratch project that compares review regimes** (P2-N051) — When: not dated. Status: planned, waiting on the owner. Pointer: [plan](plans/p2-n051-review-regimes.md).
+- [ ] **A rework in its own pull request** (P2-N254) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md).
+- [ ] **The rework rule on the pages** (P2-N256) — When: not dated. Status: executing, ready, starts automatically. Pointer: [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md).
 - [ ] **Operations on AWS from source control, with guardrails** (P2-N223) [majodali/project-orchestrator-service] — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
-- [ ] **First IAM change applied from source control with containment proven** (P2-N233) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md).
+- [ ] **First IAM change applied from source control with containment proven** (P2-N233) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, waiting on the owner. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md).
 - [ ] **Risk and vocabulary entries for operations on AWS** (P2-N236) — When: after P2-N233. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
 - [ ] **The rest of the hand-set configuration in source control** (P2-N237) [majodali/project-orchestrator-service] — When: after P2-N233. Status: identified, waiting on a dependency. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
+- [ ] **Diagnosis of a service error from its own log** (P2-N262) [majodali/project-orchestrator-service] — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md).
+- [ ] **Every error the service catches, on an errors page in the UI** (P2-N266) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md).
+- [ ] **A request killed at its limit on the errors page** (P2-N267) [majodali/project-orchestrator-service] — When: after P2-N266. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md).
+- [ ] **A read-only tool for the service's own log and stack** (P2-N268) [majodali/project-orchestrator-service] — When: after P2-N267. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md).
+- [ ] **Role page for the agent that diagnoses service errors** (P2-N269) — When: after P2-N268. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md).
 - [ ] **Preview stacks made on demand, one for each verification** (P2-N251) [majodali/project-orchestrator-service] — When: after P2-N233. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
-- [ ] **Fires that start no session: cause fixed and shown in the UI** (P2-N252) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: `orchestration/state.json`.
-- [ ] **A rework in its own pull request** (P2-N254) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md).
-- [ ] **The rework rule on the pages** (P2-N256) — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md).
-- [ ] **A write that answers an error only when nothing was committed** (P2-N258) [majodali/project-orchestrator-service] — When: not dated. Status: specified, ready, starts automatically. Pointer: `orchestration/state.json`.
+- [ ] **A deadline on each open task, from the node's estimate and the session's ETA** (P2-N261) [majodali/project-orchestrator-service] — When: not dated. Status: specified, in flight. Pointer: [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md).
+- [ ] **Scheduled task prompts reduced to a short bootstrap** (P2-N265) — When: not dated. Status: identified, ready, starts automatically. Pointer: `orchestration/state.json`.

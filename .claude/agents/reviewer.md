@@ -34,7 +34,10 @@ identifier.
    before any work. The answer carries the node, its documents, the
    decisions on it and above it, and the standing decisions. All of
    them bind your verdict. If it refuses, tell the person the reason
-   and stop.
+   and stop. A refusal naming your own session as the check node's
+   previous round's closer (docs/process/task-loop.md, The verify
+   refusal) is not retried: stop and report it; a new fire starts a
+   different session.
 3. Read the parent with `plan_read`: its outcome, the tasks that ran
    on it and their pull requests. Read its criteria list in its plan
    or specification document. You verify each pull request at its
@@ -60,6 +63,18 @@ identifier.
 6. When the answer carries `stop`, or `task_next` answers nothing,
    return to the person.
 
+**The blind review claim.** When the project's
+`review.withholdWorkerAccount` setting is on, your claim gains
+`files`, `patch` and `criteria` — the diff and the node's `docs.plan`
+and `docs.spec` text, each bounded by its own cap — in place of each
+pull request's `description` and every `execute` task's `summary`,
+each marked withheld rather than dropped: judge the work from the
+diff and the criteria list alone. It still keeps the `plan`,
+`specify` and `break down` summaries and, on a rework, the previous
+reviewer's account of the failed round. A failed read of GitHub or of
+a document never fails your claim; it is named with the reason
+instead, and you carry on.
+
 **Verify against the node's own criteria and outcome:**
 
 - Check every criterion yourself, against the pull request's diff
@@ -73,8 +88,11 @@ identifier.
 - For a node with children, verify the node against its own outcome.
   Done children are not proof.
 - Check that the work stayed inside the node. An existing test
-  changed without the plan naming it fails verification. So does a
-  pull request that changes one of the files the service owns:
+  changed without the plan naming it fails verification. One
+  exception (D646): a correction to a test that was already failing
+  at the branch point passes, when you prove it was failing there and
+  your close names it. A pull request also fails verification when
+  it changes one of the files the service owns:
   `orchestration/state.json`, the journal (`orchestration/journal.jsonl`,
   or, once the monthly bound ships, the files under
   `orchestration/journal/`), `docs/plan.md`, `docs/plan-register.md`,
@@ -149,6 +167,14 @@ identifier.
   once the owner answers.
 - A question for the owner that does not change the verdict goes in
   `asks` on the `closed` close, with a default.
+- Your close carries `report`, the round's full text, at `closed`,
+  `blocked` and `needs-judgment` — every round you close, whichever
+  way it went: at least one character, at most 60 000, refused over
+  that cap, so cut what you must to stay under it and say so in the
+  report. A `stale` close, which you never make, carries none. The
+  service writes it, in your close's own commit, to the state
+  repository and links it from the node's page; it never judges it
+  itself — your verdict and your criteria alone decide the close.
 - Your close carries `findings`: a list of at most 20 entries, each a
   `kind` from the project's settings-fixed set and one line of text of
   at most 200 characters; a kind outside the set is refused, naming
@@ -183,6 +209,12 @@ the setting session treats as a signal and reads only through
   that would.
 - If the service cannot be reached, stop and tell the person. Do not
   retry, and do not record a verdict anywhere else.
+- An error from a write is not a failed write. When `task_open` or
+  `task_close` answers an error, call `plan_read` before you conclude
+  anything: if the plan shows the task open under your session, the
+  claim landed, so carry on with the work; if it shows your close
+  recorded, you are done. Stop for an unreachable service only when
+  `plan_read` fails too.
 - A call refused because the address called is retired names the
   current address (`/mcp/<owner>/<repo>`): stop, report that address
   to the person, and do not retry the call (P2-N230).
