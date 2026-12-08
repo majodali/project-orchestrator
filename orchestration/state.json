@@ -10615,10 +10615,7 @@
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "gated",
-        "reason": "T1024: Scope changed during T1024: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status stale: Closed by the attached assistant at the owner's instruction (\"Yes, go ahead and close them.\"): the session that opened this task ended without working or closing it, and no session holds it."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
