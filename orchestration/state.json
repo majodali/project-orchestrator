@@ -10615,7 +10615,10 @@
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "T1024: Scope changed during T1024: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status stale: Closed by the attached assistant at the owner's instruction (\"Yes, go ahead and close them.\"): the session that opened this task ended without working or closing it, and no session holds it."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -35299,7 +35302,7 @@
       "id": "T1024",
       "node": "P2-N252",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtKgpjHhU6vChKKYYm",
@@ -35308,11 +35311,11 @@
         "out": null
       },
       "opened": "2026-12-07T08:58:20Z",
-      "closed": null,
+      "closed": "2026-12-08T00:50:35Z",
       "base": "d9e5cf758c806ef8f635069b3f9853c30efb3c6f",
       "ref": null,
       "pr": null,
-      "summary": "Continue P2-N252: finish rework on PR #179 (fire-no-session handling) per D595/D596/D636, resolve remaining criteria, keep tests/lint/format/typecheck green.",
+      "summary": "Scope changed during T1024: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status stale: Closed by the attached assistant at the owner's instruction (\"Yes, go ahead and close them.\"): the session that opened this task ended without working or closing it, and no session holds it.",
       "notes": null,
       "taken": "service"
     },
