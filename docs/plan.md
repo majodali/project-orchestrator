@@ -21,7 +21,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Recurring review of all node titles (P5-N093) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Fires that start no session: cause fixed and shown in the UI (P2-N252) [majodali/project-orchestrator-service] [executing]
 - The rework rule on the pages (P2-N256) [executing]
@@ -35,6 +34,7 @@ Gated nodes:
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1060
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
+- Recurring review of all node titles (P5-N093) [verifying] — T1065
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T1059
 - The project's measures and their trend in the UI (P5-N114) [majodali/project-orchestrator-service] [verifying] — T1064
 - First IAM change applied from source control with containment proven (P2-N233) [majodali/project-orchestrator-service] [verifying] — T1063
