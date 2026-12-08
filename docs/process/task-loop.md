@@ -207,10 +207,12 @@ document from `plan`, the specification from `specify`. Then:
   check node is held, as above.
 - `stale`: the record only.
 
-### The execute close's four checks
+### The execute close's five checks
 
 `task_close` on an `execute` step at status `closed` applies these, in
-order, before anything commits, stopping at the first that fires:
+order, before anything commits: the first four stop at the first that
+fires, and the fifth, last, is the only one of the five that starts
+work.
 
 1. **Scope changed** (the rule above, now counting `fence` and
    `acceptanceCheck`): the task closes `needs-judgment` and the node
@@ -231,14 +233,23 @@ order, before anything commits, stopping at the first that fires:
 4. **A file outside the fence**: when the node has a fence, refused,
    naming up to ten such files and counting the rest. A rename counts
    both its paths; a deleted file counts like any other.
+5. **The before-close tools** ([the tool points](#the-tool-points),
+   below): for each workflow of the node's effective `beforeClose`
+   list, in order — a pass lets the close through to the next tool; a
+   failure refuses it, naming the workflow, the run's URL and its
+   conclusion; no verdict yet refuses it, naming the workflow and that
+   the close is to be called again. An empty effective list makes no
+   GitHub call.
 
-Not refused: a close at `blocked` or `needs-judgment` — recorded, and
-the files inside the acceptance check and outside the fence both
-named in the answer, so the next task knows; a `plan`, `specify` or
-`break down` close — its pull request is in the coordinating
-repository and is checked against neither; a node with no fence and
-no acceptance check — takes the close as before, the base check
-still firing.
+Not refused: a close at `blocked` or `needs-judgment` — recorded, with
+the files inside the acceptance check, the files outside the fence,
+and each effective before-close tool's recorded verdict or its absence
+all named in the answer, so the next task knows, the fifth check
+reading only what the journal already carries there and dispatching
+nothing; a `plan`, `specify` or `break down` close — its pull request
+is in the coordinating repository and is checked against none of the
+five; a node with no fence, no acceptance check and no before-close
+tool — takes the close as before, the base check still firing.
 
 The service reads the pull request's changed files and its base from
 GitHub (`Pull requests: Read`, `Metadata: Read`; no new permission —
@@ -281,9 +292,81 @@ given what to run.
 The service itself runs no acceptance check and holds no checkout:
 the command is the reviewer's to run, in the reviewer's own session,
 under that session's own limits, and the service judges the result
-nowhere (RU-019). The three points where a project's own custom tool
-could run one before, at or after a close are tool points, P6-N007's,
-not this loop's.
+nowhere (RU-019). The three points at which the service itself starts
+a project's own custom tool and reads its pass or fail — before an
+execute close, at verification, after the merge — are this loop's own
+([the tool points](#the-tool-points), below), and there too the
+service holds no checkout and runs no project command of its own.
+
+### The tool points
+
+A node's `tools` names, at each of three points in its life, the
+custom tools the service starts there and whose pass or fail it reads
+([the state model](state-model.md#tools), Tools; [the
+vocabulary](../vocabulary.md), *custom tool*, *tool point*). Each is
+dispatched as one `workflow_dispatch` of `.github/workflows/<name>` on
+a stated ref with exactly one input, `tool`, a JSON object carrying
+the point, the node's identifier, title, stage and repository, the
+task, the step, the pull request and its head commit, the dispatched
+ref, the fence's resolved `include` and `exclude`, and the acceptance
+check's `paths`, bounded at 8,000 characters with those three lists
+replaced by their counts past the bound and no identifying field ever
+dropped; the service reads no workflow file itself. The run is found
+by one listing of that workflow's runs for the dispatched ref's head
+commit, with no poll: the newest run created at or after the dispatch
+decides, `success` passing, any other completed conclusion failing,
+`queued` or `running` deciding nothing. A tool that cannot be started
+or read — the workflow missing from the ref, no `workflow_dispatch`
+declared, a fork's head branch, a refused dispatch or read — refuses
+what it gates, naming what was required and what was found, never
+passing for want of an answer (RU-013).
+
+1. **Before an execute close** — the fifth check, above: a failing or
+   an unfinished tool refuses the close; a close at `blocked` or
+   `needs-judgment` is never refused for one.
+2. **At verification.** Dispatched at the `verify` claim, alongside
+   the preview dispatch (P2-N074), so the run has the claim's own
+   length to finish; the claim's answer names each tool's workflow,
+   the dispatched ref, that it was dispatched, and the runs URL. At
+   the close the service reads each verdict, records it on the task
+   and names it in the answer, on every status: a failure refuses no
+   close, the reviewer judging it against the node's criteria,
+   whichever way it falls (D610, RU-019), as the service judges no
+   acceptance check.
+3. **After the merge.** At each of the four merges the service makes
+   — `node_update` to `done`, a `verify` close, a `decision_close`
+   that finishes a node, and the owner's accept in the view — it
+   starts each tool of the merged node's effective `afterMerge` list,
+   after the write that merged has committed, on the node's own
+   default branch with the merge commit as the subject. No tool
+   refuses or undoes a merge, and none refuses the write that made it:
+   a dispatch that cannot be made is recorded and tried again later,
+   the merge standing regardless. The verdict is read only after a
+   committing write and on a view page load, never on a timer (D218),
+   under the merge watch's own grace and verdict bound and a read cap
+   of its own of ten runs per check, oldest merge first, so tool runs
+   and merge watches cannot starve each other. A failing verdict opens
+   exactly one decision on the node, naming the repository, the
+   workflow, the run's URL and the conclusion, and the node stays
+   `done` with no hold set — reported as a failed deploy is today
+   (P2-N080). A run still running past the verdict bound closes
+   `unread` with a decision; one with no run found closes `none`
+   silently; runs the read cap leaves unread past the bound batch into
+   one decision naming the count, never one per run.
+
+**The tool run.** Each dispatch writes one journal line, `tool-run`,
+naming the node, the task, the point, the workflow, the dispatched ref
+and its recorded head, the subject commit, an identifier — a pure
+function of the node, the point, the workflow and the subject commit,
+so a second attempt on the same key computes the same one — and the
+time; closed by a later line, `tool-run-closed`, carrying that
+identifier and the verdict (`passed`, `failed`, `none` or `unread`),
+and, for `passed` or `failed`, the run's URL and conclusion. Nothing of
+a run ever reaches `orchestration/state.json`; the journal alone
+carries the pair. The opening line is written even when the close or
+claim that started the tool is itself then refused (D612), so a
+second attempt on the same subject commit finds it and starts nothing
+twice — departing from the habit that a refused call commits nothing.
 
 ### The blind review claim
 

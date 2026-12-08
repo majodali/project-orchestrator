@@ -119,6 +119,12 @@ approval. A root fence, any widening of what a task may touch, is the
 owner's: put it in `asks`, the patterns as your recommended default,
 rather than add one yourself.
 
+**Tools.** The specify close may also deliver the node's `tools` —
+the custom tools named at each of the three tool points, before an
+execute close, at verification, after the merge — alongside `docs`,
+`fence` and `next`, a project default filling any point left unnamed
+(docs/process/state-model.md, Tools).
+
 **Acceptance check.** The specify close may deliver the node's
 `acceptanceCheck` — paths and a command — alongside `docs`, `fence`
 and `next`. Every path of it must be provably disjoint from the

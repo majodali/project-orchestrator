@@ -411,3 +411,16 @@ T1077 on node P5-N121, and ratified by the owner as **D664**,
 | <a id="def-delivered-value"></a>delivered value | The owner's rating of what a node's outcome was worth, on a fixed five-level scale, recorded once the node is delivered and never inferred. | [the plan of P5-N121](plans/p5-n121-lead-time-correlation.md), Terms introduced; D664 |
 | <a id="def-basis"></a>basis | Where a complexity or a delivered value came from — an estimate entered by hand, or a reading from the project's target domain model. | [the plan of P5-N121](plans/p5-n121-lead-time-correlation.md), Terms introduced; D664 |
 | <a id="def-inherited-value"></a>inherited value | A delivered value a node reads from its nearest rated ancestor, having none of its own. | [the plan of P5-N121](plans/p5-n121-lead-time-correlation.md), Terms introduced; D664 |
+
+## Ratified 2026-12-07, the tool run
+
+Introduced by [the plan of P6-N007](plans/p6-n007-tool-points-on-a-node.md),
+T1021 on node P6-N007, and ratified by the owner as **D611**,
+2026-12-07, with that document's wording, the row added by [P6-N007's
+child B](specs/p6-n007-tool-points-in-the-pages.md), criterion 11.
+*custom tool* and *tool point*, above, are unchanged and still match
+what P6-N007's children A1 to A4 built.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-tool-run"></a>tool run | One start of a custom tool at a tool point and the verdict the service later read for it, recorded as a journal line and never in the state file. | [the plan of P6-N007](plans/p6-n007-tool-points-on-a-node.md), Terms introduced; D611 |
