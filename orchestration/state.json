@@ -5156,6 +5156,32 @@
       "stage": "planned",
       "parent": "P3-N002",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The counts of the plan's §5 are re-read at the commit this node's task reads and recorded: nodes, done nodes, check nodes, after entries, and after entries on nodes not done, whichever way they fall (RU-019). [observed]"
+        },
+        {
+          "id": "2",
+          "text": "Every after entry on a node not done carries a required outcome naming a clause or a numbered criterion of the delivering node; the done nodes' edges stay bare. [enforced]"
+        },
+        {
+          "id": "3",
+          "text": "Every node not done carries an evidence kind on its outcome. [enforced]"
+        },
+        {
+          "id": "4",
+          "text": "The record names every node whose edge or kind was not reconstructed and why. [read]"
+        },
+        {
+          "id": "5",
+          "text": "The plan's §5 questions — the project's own outcomes, whether done nodes' edges are labelled, whether a done node's outcome may be edited — are asks of this node's plan step, answered at its gate before any node is written. [read]"
+        },
+        {
+          "id": "6",
+          "text": "plan-state check passes and the renderings are current. [run]"
+        }
+      ],
       "after": [
         "P3-N027"
       ],
