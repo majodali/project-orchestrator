@@ -40,6 +40,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- Each improvement confirmed against its figure (P5-N118) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The rework rule on the pages (P2-N256) [executing]
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified]
@@ -52,7 +53,6 @@ Gated nodes:
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - Verification of The review of the entire tree's titles and when it recurs (P5-N136) [specified] — T1119
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [executing] — T1107
-- Verification of Each improvement confirmed against its figure (P5-N146) [majodali/project-orchestrator-service] [specified] — T1118
 - Lead time by complexity level and by value level (P5-N142) [majodali/project-orchestrator-service] [executing] — T1121
 - Field rules for every field the node record carries (P5-N143) [executing] — T1122
 - Every error the service catches, on an errors page in the UI (P2-N266) [majodali/project-orchestrator-service] [executing] — T1104
@@ -70,7 +70,6 @@ Gated nodes:
 - Recurring review of all node titles (P5-N093) [verifying]
 - Workflow runs awaiting the owner's approval shown in the UI (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
-- Each improvement confirmed against its figure (P5-N118) [majodali/project-orchestrator-service] [verifying]
 - Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service] [broken-down]
 - Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -110,6 +109,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of Each improvement confirmed against its figure (P5-N146) [majodali/project-orchestrator-service] [specified] — T1118: Criterion 15 not met: acceptedAndDoneSinceReviewBefore answers every done child of the round before, so it always also answers that round's own "Verification of ..." check node as an improvement (evidence: P5-N117's only done child is P5-N139). Exclude kind "check". Criterion 18 met; PR #220's checks and my own build, test, lint, format all pass.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -1226,7 +1226,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     No improvement is believed on its own account: the next review records whether the figure it named moved, and a trade-off goes back to the owner.
     after P5-N116, P5-N117 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
     Note: Slot 8 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criterion is plan criterion 15, and the specification adds nothing to it: the next review records, for each improvement accepted and done since the review before, the figure it named then and now and whether it moved, whichever way it falls (RU-019), so one that did not move is a plan change and not a failed node; and one that moved a measure the right way while reducing a flow's adherence, or the reverse, opens one decision naming both figures, with amending the defined ideal among its options. This is the owner's two-sided rule, in their words in P5-N101's note: an improvement must improve the measures or a flow's adherence and not harm the other, and further review may change the defined ideal. Enters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence).
-    - check: **Verification of Each improvement confirmed against its figure** (P5-N146, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of Each improvement confirmed against its figure** (P5-N146, specified, blocked: T1118: Criterion 15 not met: acceptedAndDoneSinceReviewBefore answers every done child of the round before, so it always also answers that round's own "Verification of ..." check node as an improvement (evidence: P5-N117's only done child is P5-N139). Exclude kind "check". Criterion 18 met; PR #220's checks and my own build, test, lint, format all pass.) [majodali/project-orchestrator-service]
       P5-N118 is verified against its outcome.
       [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
   - **The improvement loop in the process pages** (P5-N119, done 2026-12-08)

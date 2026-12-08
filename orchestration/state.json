@@ -4829,7 +4829,10 @@
       "parent": "P5-N118",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1118: Criterion 15 not met: acceptedAndDoneSinceReviewBefore answers every done child of the round before, so it always also answers that round's own \"Verification of ...\" check node as an improvement (evidence: P5-N117's only done child is P5-N139). Exclude kind \"check\". Criterion 18 met; PR #220's checks and my own build, test, lint, format all pass."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -40363,7 +40366,7 @@
       "id": "T1118",
       "node": "P5-N146",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuEfiwijT7wDS43kA1",
@@ -40372,13 +40375,31 @@
         "out": null
       },
       "opened": "2026-12-08T04:19:16Z",
-      "closed": null,
+      "closed": "2026-12-08T04:26:51Z",
       "base": "b0d796ed46a57484933c4f2e3a8968d501308958",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N118, Each improvement confirmed against its figure, against its criteria and outcome.",
+      "summary": "Criterion 15 not met: acceptedAndDoneSinceReviewBefore answers every done child of the round before, so it always also answers that round's own \"Verification of ...\" check node as an improvement (evidence: P5-N117's only done child is P5-N139). Exclude kind \"check\". Criterion 18 met; PR #220's checks and my own build, test, lint, format all pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "acceptedAndDoneSinceReviewBefore filters only done !== null, so every round's own \"Verification of ...\" check node (kind \"check\") is answered as an accepted improvement."
+        },
+        {
+          "kind": "test-gap",
+          "text": "review_confirm_read itself has no test: only the pure helpers reviewBefore/acceptedAndDoneSinceReviewBefore and the 36-tool count cover it; its two error paths are untested."
+        },
+        {
+          "kind": "documentation",
+          "text": "review_confirm_read is named in no process page. docs/process/task-loop.md's tool section names improvement_add, flow_set and measures_read only, and its node P5-N119 is done."
+        },
+        {
+          "kind": "process",
+          "text": "Two stale assertions in test/loopFixes.test.ts were corrected. The 33-tool one was already failing at the merge-base f1818b7 (35 vs 33), proven by running it unchanged there: D646's exception."
+        }
+      ]
     },
     {
       "id": "T1119",
@@ -52690,6 +52711,16 @@
         "node": "P2-N270"
       },
       "text": "task_close for T1116 on P2-N270 (execute) refused at 2026-12-08T04:20:47Z: refused: main moved from 47b044cb2c6277504100896ebe54e01a2fbb16b7 since it was read; 3 attempts over 16273ms, the branch kept moving. Nothing was committed; try agai"
+    },
+    {
+      "id": "IE-116",
+      "at": "2026-12-08T04:26:51Z",
+      "source": "session",
+      "by": "session_015Vm2MuEfiwijT7wDS43kA1",
+      "place": {
+        "node": "P5-N146"
+      },
+      "text": "task_open for T1118 answered \"Internal Server Error\" but had committed the claim; plan_read showed it open. A further occurrence of R21/R23, whose cause D619 gave a node."
     }
   ]
 }
