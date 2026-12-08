@@ -39,6 +39,7 @@ Gated nodes:
 ## In flight
 
 - Verification of The tool point after the merge (P6-N065) [majodali/project-orchestrator-service] [specified] — T1089
+- Verification of Review rules: blind review, refusal and higher review (P6-N067) [specified] — T1099
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1086
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
@@ -1324,6 +1325,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's process pages, role pages and vocabulary carry the withholding claim, the verify refusal, the higher review and the review report, and the service pin is bumped.
     after P6-N050, P6-N051, P6-N052 · [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules.md)
     Note: Slot B of P6-N009 (its specification, The children as field values). Criteria: the fourteen of Criteria of child B in docs/specs/p6-n009-review-rules.md. Waits for P6-N050, P6-N051 and P6-N052, which it describes and whose commit its pin must carry. Fence p6-n009-pages, derived from orchestrator-repo by T983. Criterion 10 follows D616, a vocabulary row for each term it ratifies and none for one it strikes; criterion 14 keeps this project's own withholdWorkerAccount off on purpose (P2-N087, P2-N051). No acceptance check (D532).
+  - check: **Verification of Review rules: blind review, refusal and higher review** (P6-N067, specified)
+    P6-N009 is verified against its outcome.
+    [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules.md)
 - **Parked decisions, the budget and the run** (P6-N010, done 2026-12-03) [majodali/project-orchestrator-service]
   A parked decision stops no step and blocks only its node's merge, a budget on a parent stops further fires and opens one decision, and a run's end wakes the attached assistant.
   [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md)
