@@ -11263,6 +11263,20 @@
       "stage": "verifying",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "11",
+          "text": "(plan 6) One apply end to end: after O11, a merged change under ops/iam/ runs plan, waits for the owner's approval, applies, and a following production deploy and the next preview deploy both pass with the boundary attached. The runs and the before and after of the changed statement are recorded, and nothing printed names the account number."
+        },
+        {
+          "id": "12",
+          "text": "(plan 5) The containment is shown, not asserted: four attempts recorded with AWS's answer to each — the apply role calling an action outside its boundary, calling iam:PutRolePolicy on a third role, calling iam:DeleteRolePermissionsBoundary on the production deploy role, and the read role calling iam:PutRolePolicy. Recorded whichever way each falls (RU-019)."
+        },
+        {
+          "id": "13",
+          "text": "(plan 17) The repository's checks pass: in the service, build, tests, lint, format, sam validate --lint and the route check; here, npm run check, npm run render with no diff, npm test, npm run lint and npm run format. No pull request changes a file the service owns."
+        }
+      ],
       "after": [
         "P2-N232"
       ],
