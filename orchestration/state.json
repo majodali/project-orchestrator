@@ -13038,7 +13038,10 @@
       "parent": "P2-N271",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1161: C8 not met: the from:cap stale-close entry reads \"open past the 24-hour limit\", naming no deadline, estimate or last activity; spec §7 replaces only the clause after the deadline. Rework: emit \"past its deadline <at>, the 24-hour limit.\" and restate C13's measured reads and C14's expectations in its own PR body. All other criteria met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -42609,7 +42612,7 @@
       "id": "T1161",
       "node": "P2-N277",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Msd2abhsuFU5jnnkA6",
@@ -42618,13 +42621,31 @@
         "out": null
       },
       "opened": "2026-12-08T08:03:42Z",
-      "closed": null,
+      "closed": "2026-12-08T08:14:36Z",
       "base": "4664da349841b43f85f0dad9a54a59f3281d0750",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N271, the deadline rule and the progress report in the service, against its criteria: the second round, after T1132 blocked on an unmergeable pull request.",
+      "ref": "e9a9ca5c5a01ee668002267913b9674a59f219f1",
+      "pr": "majodali/project-orchestrator-service#231",
+      "summary": "C8 not met: the from:cap stale-close entry reads \"open past the 24-hour limit\", naming no deadline, estimate or last activity; spec §7 replaces only the clause after the deadline. Rework: emit \"past its deadline <at>, the 24-hour limit.\" and restate C13's measured reads and C14's expectations in its own PR body. All other criteria met.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "C8: the from:\"cap\" stale-close entry reads \"open past the 24-hour limit\", naming no deadline, estimate or last activity; spec §7 replaces only the clause after the deadline."
+        },
+        {
+          "kind": "documentation",
+          "text": "task_check_quiet's tool description (src/triager/tools.ts:101) still says \"A no-op while the triager is off\"; its deadline close is now gated on taskLiveness.enabled alone."
+        },
+        {
+          "kind": "process",
+          "text": "C13's measured read count and two of C14's three named expectations live only in superseded #224's body; #231 names the tool-count literal alone."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test covers task_progress's cappedAt24Hours sentence, which C10 requires of the answer."
+        }
+      ]
     },
     {
       "id": "T1162",
@@ -55710,6 +55731,16 @@
         "node": "P6-N072"
       },
       "text": "task_open answered \"Internal Server Error\" after committing the claim: plan_read showed T1160 open, so the claim landed and only its envelope (warnings) was lost."
+    },
+    {
+      "id": "IE-166",
+      "at": "2026-12-08T08:14:36Z",
+      "source": "session",
+      "by": "session_015Vm2Msd2abhsuFU5jnnkA6",
+      "place": {
+        "node": "P2-N277"
+      },
+      "text": "task_open for P2-N277/verify answered \"Internal Server Error\" although the claim committed (T1161); plan_read showed it open, per the role page."
     }
   ],
   "flows": {
