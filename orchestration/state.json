@@ -4699,7 +4699,7 @@
       "kind": "work",
       "title": "Ideal flow defined for a process, with departures measured",
       "outcome": "A process can have its ideal flow recorded, and the service reports how far the real flow departs from it, saying what it cannot see.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -4722,7 +4722,7 @@
         "plan": "docs/plans/p5-n101-continual-improvement.md",
         "spec": "docs/specs/p5-n101-continual-improvement.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": "Slot 7 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criterion is plan criterion 14: flow_set records a flow's name, ordered steps and bounds (maxSteps, maxMinutes, needsAtHand) in a flows section of the state file; the service answers per flow the share of runs inside the bounds and the median steps and minutes against them, counting only the steps it can see — its own calls and the view's actions, that limit named in the answer — and counts the flow's entries against its adherence. What the specification adds for child 7 is that same limit, named in the answer rather than left to the reader.\n\nD606, answered 2026-12-07, settles which flows are defined first: the plan's three — the owner answering an open decision in the view, a fired session taking its task, the owner accepting a verified node — and a fourth the owner names, broader and containing them: a small feature from being added to being deployed, which is adding it, reviewing its plan or design, seeing progress being made, responding when issues arise, reviewing results, and seeing it through to deployment. The owner's words give that flow its bound: for a small feature it takes minutes or an hour, and it is very visible in the view as it happens. So this node's work includes the fourth flow's record with that bound, and the view showing a run of a flow against its bounds while the run is still going, not only after it closes.\n\nThe terms ideal flow and departure, which this title and criterion use, are ratified by D608, answered 2026-12-07.\n\nEnters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence)."
     },
     {
@@ -4730,7 +4730,7 @@
       "kind": "check",
       "title": "Verification of Ideal flow defined for a process, with departures measured",
       "outcome": "P5-N116 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N116",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -4741,7 +4741,7 @@
         "plan": "docs/plans/p5-n101-continual-improvement.md",
         "spec": "docs/specs/p5-n101-continual-improvement.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -39440,7 +39440,7 @@
       "id": "T1101",
       "node": "P5-N140",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtDC9oWowSJUgktiwd",
@@ -39449,13 +39449,35 @@
         "out": null
       },
       "opened": "2026-12-08T03:42:44Z",
-      "closed": null,
+      "closed": "2026-12-08T03:50:33Z",
       "base": "9fdd499fdcc454b087855ba2a94a8be7cd651ec1",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N116, Ideal flow defined for a process with departures measured, against its criteria and outcome; report the verdict.",
+      "summary": "Verified P5-N116 at PR #216's head 971c8f8: criteria 14 and 18 both met. flow_set records name, steps and bounds; flows_read and the flows page answer adherence, medians, entries and runs still going, the limit named. No service-owned file touched; all seven checks pass. The four D606 flows remain unseeded — one ask.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "PR #216 merged by the App bot 2026-12-08T03:24:29Z while P5-N116 was verifying and parked D667 still open; no merge-rule-finished journal line names P5-N116."
+        },
+        {
+          "kind": "process",
+          "text": "state.json at origin/main holds no flows key; flows_read answers [] and the page reads 'No flow is set yet'. D667's seeding of the four D606 flows is owned by no node."
+        },
+        {
+          "kind": "process",
+          "text": "P5-N116 carries no fence and no acceptanceCheck, though the specification's 'The fence' said child 7 gains both by node_update before its execute task opens."
+        },
+        {
+          "kind": "documentation",
+          "text": "feature-delivery's maxSteps is fixed nowhere: D606 gives only a minutes bound and D667's recommended numbers covered the other three flows."
+        },
+        {
+          "kind": "process",
+          "text": "Two existing tests changed without the plan naming them: loopFixes tool count 31 to 33, viewDeployWiring route allowlist. Passed as registry assertions that stay exact."
+        }
+      ]
     },
     {
       "id": "T1102",
@@ -50306,6 +50328,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D676",
+      "node": "P5-N116",
+      "question": "D667 says seed all four D606 flows once deployed. PR #216 is merged and the service answers flows_read with none set, so no flow exists and no node owns the call. Who makes it, and what is feature-delivery's maxSteps, which no decision fixes?",
+      "options": [
+        "A: the attached assistant seeds all four under an open task - decision-answered 3/240, task-claimed 2/60, node-verified 2/60 per D667, feature-delivery 6 steps / 60 minutes from D606's own six steps and 'minutes or an hour'",
+        "B: a new child of P5-N101 does the seeding, with the owner's own bounds for all four",
+        "C: leave the flows unset until P5-N118 needs them, and decide the bounds then"
+      ],
+      "default": "A: the attached assistant seeds all four under an open task - decision-answered 3/240, task-claimed 2/60, node-verified 2/60 per D667, feature-delivery 6 steps / 60 minutes from D606's six steps and 'minutes or an hour'.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1101 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
