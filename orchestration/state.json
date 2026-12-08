@@ -45242,6 +45242,27 @@
       "summary": "Verify P6-N059, the tool point after the merge, against its eleven criteria on pull request 214, after T1070 closed blocked on criteria 1, 2 and 9 and T1089 went stale.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1178",
+      "node": "P5-N108",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mtx75gRjM3uXV1YGB5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T15:48:48Z",
+      "closed": null,
+      "base": "2e12cae9bf44e1241be3234692957a6b62845a50",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of T1150: fix criterion 4 — show the needs-you mark gone once a deployment wait clears, with a fixture line and test, on PR #225's successor branch.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
