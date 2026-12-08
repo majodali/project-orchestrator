@@ -53335,6 +53335,16 @@
         "node": "P2-N271"
       },
       "text": "GitHub Actions' Checks workflow (pull_request trigger) never ran for PR #224: 0 check-runs, only a queued 'claude' app check-suite. Local build/test/lint/format all passed."
+    },
+    {
+      "id": "IE-125",
+      "at": "2026-12-08T05:11:02Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N276"
+      },
+      "text": "task_close for T1131 on P2-N276 (plan) refused at 2026-12-08T05:11:01Z: majodali/project-orchestrator#283 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
     }
   ],
   "flows": {
