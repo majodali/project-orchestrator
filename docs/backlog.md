@@ -292,6 +292,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **A stack's last failure in plain words** (P2-N235) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
 - [x] **Every error the service catches, on an errors page in the UI** (P2-N266) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md).
 - [x] **Settings for the task deadline and the quiet-task signal** (P2-N270) — When: 2026-12-08. Status: done. Pointer: [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md).
+- [x] **Tool list test that names each tool** (P2-N280) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: `orchestration/state.json`.
 
 ## Upcoming
 
@@ -355,4 +356,3 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The stored prompts' rules on the role pages** (P2-N281) — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p2-n265-scheduled-task-prompts.md), [spec](specs/p2-n265-scheduled-task-prompts.md).
 - [ ] **One task per role proved on the short prompt** (P2-N282) — When: after P2-N281. Status: identified, waiting on the owner. Pointer: [plan](plans/p2-n265-scheduled-task-prompts.md), [spec](specs/p2-n265-scheduled-task-prompts.md).
 - [ ] **A write answered as soon as it commits** (P2-N276) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p2-n276-checks-outside-the-request.md), [spec](specs/p2-n276-checks-outside-the-request.md).
-- [ ] **Tool list test that names each tool** (P2-N280) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
