@@ -4983,7 +4983,7 @@
       "kind": "work",
       "title": "Complexity and delivered value recorded on a node",
       "outcome": "A node can carry a complexity its planner estimated before the work and a delivered value only the owner writes, each with its basis, both read on the node's own panel beside its lead time.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N121",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -5047,6 +5047,25 @@
       "added": "2026-12-08T03:01:45Z",
       "done": null,
       "note": "Child 1 of the three P5-N121's specification cuts (docs/specs/p5-n121-lead-time-correlation.md, The children as they are to be entered), entered by the break down task T1090, 2026-12-08. Its criteria are P5-N121's 1 to 8, 13, 14, 16 and 17, kept at the parent's numbering so the specification's table reads straight across; 16 binds every child.\n\nWhat that specification adds for this child. Both fields are declared as `added` is — `.optional()` with no default, no record migrating, a file without the key validating (`src/model/schema.ts:243`, `timestamp` at 94 being the type `at` takes) — and both stay out of `scopeOf` (`src/model/loop.ts:861`), as `budget` and `mergeRule` do, because the owner rates a node while it is `verifying`, which is exactly when a verify task stands open on it (refinement 1, criterion 17). `complexity` is applied beside `criteria` in the specify close's one block (`loop.ts:1480`-`1512`), at a `closed` close only. The stage gate and the author gate refuse in `updateNode`'s own idiom (`src/model/mutations.ts:273`), naming what stands and that nothing was committed. The owner's control is a POST route of its own, writing as the view's node action does (`src/view/routes.ts:2248`) and setting no `WriteEventKind`, as a notice sets none. The inheritance walk — nearest ancestor by `parent` carrying a `value` — is one function, computed at read time and written nowhere, which child 2 reads too.\n\nEnters with no fence: the registry holds none over the service repository, a root fence is the owner's, and D609 on P5-N096 already asks for one. It gains a fence and an acceptance check by `node_update` before its execute task opens (the specification, The fence, and why nothing carries an acceptance check)."
+    },
+    {
+      "id": "P5-N144",
+      "kind": "check",
+      "title": "Verification of Complexity and delivered value recorded on a node",
+      "outcome": "P5-N141 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N141",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n121-lead-time-correlation.md",
+        "spec": "docs/specs/p5-n121-lead-time-correlation.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N142",
@@ -38991,7 +39010,7 @@
       "id": "T1092",
       "node": "P5-N141",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mrjt4TMxMoUQfcTwnm",
@@ -39000,11 +39019,11 @@
         "out": null
       },
       "opened": "2026-12-08T03:06:55Z",
-      "closed": null,
+      "closed": "2026-12-08T03:46:21Z",
       "base": "2fbb023c885736d07495434371a47028af69507e",
-      "ref": null,
-      "pr": null,
-      "summary": "Add optional complexity and value fields to a node record with stage/author write gates and read-time inheritance for value.",
+      "ref": "fe039a3128623a47e23bd4fb7ed4aa55d31fad44",
+      "pr": "majodali/project-orchestrator-service#218",
+      "summary": "Added optional complexity (planner-estimated) and value (owner-rated) fields to a node, each on a fixed five-level scale, with the write gates, read-time value inheritance, the node panel's display and one-click rating control, and the scale's provenance table. Neither joins the node's scope. Build, tests, lint and format pass locally; the PR's CI checks never started (noted as a fault).",
       "notes": null,
       "taken": "service"
     },
@@ -51099,6 +51118,16 @@
         "node": "P5-N114"
       },
       "text": "Bare fire: P5-N114 execute fired 2026-12-07T08:48:53Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+    },
+    {
+      "id": "IE-93",
+      "at": "2026-12-08T03:46:21Z",
+      "source": "session",
+      "by": "session_015Vm2Mrjt4TMxMoUQfcTwnm",
+      "place": {
+        "node": "P5-N141"
+      },
+      "text": "PR #218's pull_request-triggered Checks workflow never started a run after 10+ minutes of waiting; verified build/test/lint/format locally instead."
     }
   ]
 }
