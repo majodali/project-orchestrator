@@ -41232,6 +41232,27 @@
       "summary": "Verify P5-N118 (Each improvement confirmed against its figure) against its criteria, round 2 after T1118 found criterion 15 unmet.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1138",
+      "node": "P2-N265",
+      "step": "plan",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtSijrCxEz9N8ani44",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T05:19:43Z",
+      "closed": null,
+      "base": "efbcc8df50419ec3ac2cfae523f23da38756cd36",
+      "ref": null,
+      "pr": null,
+      "summary": "Plan the reduction of each role's scheduled-task stored prompt to a short bootstrap, with everything else moved to the role pages and the service's task_next answer; deliver title, outcome, criteria and the children's shape.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
