@@ -53122,6 +53122,16 @@
         "node": "P5-N136"
       },
       "text": "A verify round is lost whenever main appends to a file the branch also appends to: two rounds here on docs/vocabulary.md alone, each needing a fresh execute task to merge main."
+    },
+    {
+      "id": "IE-122",
+      "at": "2026-12-08T04:50:53Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N148"
+      },
+      "text": "task_close for T1128 on P5-N148 (verify) refused at 2026-12-08T04:50:52Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
     }
   ]
 }
