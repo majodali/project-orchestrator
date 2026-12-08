@@ -40,6 +40,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of Workflow runs awaiting the owner's approval shown in the UI (P5-N154) [majodali/project-orchestrator-service] [specified] — T1200
 - Verification of A request killed at its limit on the errors page (P2-N291) [majodali/project-orchestrator-service] [specified] — T1199
 - Checks runs that finish in time and spend few GitHub calls (P2-N289) [majodali/project-orchestrator-service] [executing] — T1197
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [identified] — T1195
@@ -1178,6 +1179,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The ratified term deployment wait has a row in docs/vocabulary.md of this repository, in the form the file's other rows take.
     [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md)
     Note: Child C of P5-N096, entered by the break down step T960, 2026-12-07. Criteria: the two of "Criteria of child C, the vocabulary row" in docs/specs/p5-n096-deployment-wait.md. Work in majodali/project-orchestrator, one pull request: one row in docs/vocabulary.md for the term deployment wait, which D591 ratified as written on 2026-12-07. It starts by itself (D204). It waits on nothing (RU-018). The specification proposed it after the service child; the row needs nothing that child produces — the term is ratified and defined, and both this node's plan and its specification already use it on main — so a dependency there would be a false one. Fence: p6-n005-pages, the existing derived fence over docs/ and .claude/, which admits docs/vocabulary.md and nothing outside this repository's pages. A fence selecting docs/vocabulary.md alone would be narrower and is a legal derived fence under orchestrator-repo; this task did not add one because fence_add is not in the planner role's tool list (.claude/agents/planner.md).
+  - check: **Verification of Workflow runs awaiting the owner's approval shown in the UI** (P5-N154, specified) [majodali/project-orchestrator-service]
+    P5-N096 is verified against its outcome.
+    [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md)
 - **A name and a purpose for each plan line** (P5-N099, done 2026-12-07) [majodali/project-orchestrator-service]
   Each plan line carries a name and a one-sentence purpose in the state file, written by a service tool, and docs/plan.md and the view show them above that line's roots.
   [plan](plans/p5-n099-plan-line-names.md), [spec](specs/p5-n099-plan-line-names.md)
