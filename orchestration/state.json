@@ -1015,6 +1015,68 @@
       "parent": "P6-N007",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The state model's field rules list tools: the three keys, 0 to 5 names each, the name pattern and its bounds, that absent and an absent point read as unnamed and a point given empty takes no project default, which steps and tools write it, and that it counts as the node's scope."
+        },
+        {
+          "id": "2",
+          "text": "The state model says tools adds no invariant and names why: that a workflow exists is a GitHub read, which check never makes."
+        },
+        {
+          "id": "3",
+          "text": "The state model records the project's tools section of orchestration/orchestrator.json and the effective list, read as the effective merge rule is."
+        },
+        {
+          "id": "4",
+          "text": "The task loop describes the execute close's five checks in their order, the fifth last, naming what each answer carries and that the fifth is the only one that starts work."
+        },
+        {
+          "id": "5",
+          "text": "The task loop says a close at blocked or needs-judgment is never refused for a tool, and that a planning close is checked against none."
+        },
+        {
+          "id": "6",
+          "text": "The task loop describes the verification point: the dispatch at the claim, the four fields the answer names, the verdict at the close, and that a failure refuses no close, the reviewer judging it (D610, RU-019)."
+        },
+        {
+          "id": "7",
+          "text": "The task loop describes the after-merge point at all four merges the service makes, that no tool refuses or undoes a merge, that the verdict is read only after a committing write and on a view page load under the merge watch's grace, verdict bound and read cap, and the one decision a failure opens with the node staying done."
+        },
+        {
+          "id": "8",
+          "text": "The task loop replaces its sentence deferring the three points to P6-N007 with what they are, and still says the service holds no checkout and runs no project command itself."
+        },
+        {
+          "id": "9",
+          "text": "The task loop or the state model carries the tool run: the line pair, its key, its identifier, that nothing of a run reaches the state file, and that a line is written even on a refused close (D612)."
+        },
+        {
+          "id": "10",
+          "text": "How we work names the tool points where it lists what a node carries, in at most three sentences."
+        },
+        {
+          "id": "11",
+          "text": "The vocabulary carries a tool run row with this document's wording, citing D611; the custom tool and tool point rows are unchanged and still match what A1 to A4 built."
+        },
+        {
+          "id": "12",
+          "text": ".claude/agents/planner.md says the specify close delivers the node's tools; .claude/agents/implementer.md says a before-close tool may refuse the close and the session calls it again, and that the field is not the worker's to change; .claude/agents/reviewer.md says a verification tool's verdict is a result to judge against the criteria, not a failed close."
+        },
+        {
+          "id": "13",
+          "text": "package.json's project-orchestrator-service pin is bumped to a commit carrying A1 to A4, and npm run check passes."
+        },
+        {
+          "id": "14",
+          "text": "node plugin/scripts/sync_agents.ts --check reports the plugin's copies current, and npm run check, npm test, npm run lint and npm run format pass."
+        },
+        {
+          "id": "15",
+          "text": "The task records that this project adopts no custom tool and why: its checks already run on every pull request and on main, and Allegro is the first user. No page says the service runs a project command, judges a tool's output, or reruns a run; each sentence the child adds names the field, refusal, point or test it describes."
+        }
+      ],
       "after": [
         "P6-N058",
         "P6-N059"
