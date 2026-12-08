@@ -12951,7 +12951,7 @@
       "kind": "work",
       "title": "The deadline rule and the progress report in the service",
       "outcome": "The service closes every open task past its deadline as stale, in task_next and task_check_quiet by one shared function, records a session's progress report through task_progress, and names the passed deadline in the refusals a woken session meets.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N261",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -13026,7 +13026,7 @@
         "spec": "docs/specs/p2-n261-task-deadline.md"
       },
       "added": "2026-12-08T04:14:33Z",
-      "done": null,
+      "done": "2026-12-08",
       "note": "Child B of P2-N261, entered by its break down task T1113. The specification's §3 to §8 and findings 2, 3 and 4 are the depth: the three fields, the one deadline function and its precedence, task_progress with its refusals and no-op, where the rule runs and what its reads cost, and the refusal a woken session meets. Independent of child A: the service's own parser defaults enabled false when the section is absent."
     },
     {
@@ -13034,7 +13034,7 @@
       "kind": "check",
       "title": "Verification of The deadline rule and the progress report in the service",
       "outcome": "P2-N271 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N271",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -13045,7 +13045,7 @@
         "plan": "docs/plans/p2-n261-task-deadline.md",
         "spec": "docs/specs/p2-n261-task-deadline.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -42753,7 +42753,7 @@
       "id": "T1165",
       "node": "P2-N277",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Ms4guaPSkbATSCVugk",
@@ -42762,13 +42762,31 @@
         "out": null
       },
       "opened": "2026-12-08T08:42:03Z",
-      "closed": null,
+      "closed": "2026-12-08T08:51:05Z",
       "base": "40df06a9129fce60bd0f006914a51ad4c13d0be6",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N271, The deadline rule and the progress report in the service, against its criteria: the rework round after T1161 found C8 unmet.",
+      "summary": "All 15 criteria met on #233 at 8176495. C8's cap entry now names the deadline, as round 2 asked, with an exact-text test. Build, 2208 tests, lint, format and all seven CI checks pass; plan-state check accepts the three new fields with byte-identical output and no rendering drift. Mergeable, clean.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "task_check_quiet's description (src/triager/tools.ts:101) still says \"A no-op while the triager is off\": untrue since C9 gated its deadline close on taskLiveness.enabled alone. Third round raised."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test covers task_progress's cappedAt24Hours sentence (C10): the suite's fixed clock makes opened equal the report's at, so with etaMinutes capped at 1440 the branch is unreachable."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test covers notOpenTaskMessage's stale wording (C11) - the deadline passed, the closing time, the branch. staleDeadline being written is asserted; the sentence a woken session reads is not."
+        },
+        {
+          "kind": "process",
+          "text": "For from:cap the improvement entry names the deadline only, where C8 also asks for the estimate and last activity. Specification §7 prescribes that narrowing, so the criterion reads with it."
+        }
+      ]
     },
     {
       "id": "T1166",
@@ -55879,6 +55897,16 @@
         "node": "P5-N121"
       },
       "text": "Bare fire: P5-N121 specify fired 2026-12-08T02:26:30Z (task trig_01EL3D7C5ZaAcmCnvGVUAoxd) started a session that opened no task."
+    },
+    {
+      "id": "IE-170",
+      "at": "2026-12-08T08:51:05Z",
+      "source": "session",
+      "by": "session_015Vm2Ms4guaPSkbATSCVugk",
+      "place": {
+        "node": "P2-N277"
+      },
+      "text": "task_open answered \"Error POSTing to endpoint: Internal Server Error\" while the claim had in fact committed: plan_read showed T1165 open under this session. The error was after the commit."
     }
   ],
   "flows": {
