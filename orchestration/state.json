@@ -5216,7 +5216,10 @@
       "parent": "P5-N143",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1125: Criterion 15 not met: docs/process/state-model.md:116 says `criteria` is \"absent, or 1 to 20 objects\"; the schema accepts 0 to 20 and docs/specs/p5-n092-criterion-status.md, The field, says \"absent, or 0 to 20 entries\". The other four rules and the four vocabulary rows are correct. Criterion 16 met; all four commands pass."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -40673,7 +40676,7 @@
       "id": "T1125",
       "node": "P5-N147",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqoSqX1UtiwkPTjW52",
@@ -40682,13 +40685,23 @@
         "out": null
       },
       "opened": "2026-12-08T04:34:10Z",
-      "closed": null,
+      "closed": "2026-12-08T04:41:02Z",
       "base": "aa302c1d433bea6f6b327007c17059f6d9ffaf0b",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N143, field rules for every field the node record carries, against its criteria and outcome: read the pull request at its head, check each criterion against the diff and the state model page, and close with the verdict.",
+      "ref": "96f2e8c0d8d6877dbde2c502077a3b7483cecf23",
+      "pr": "majodali/project-orchestrator#280",
+      "summary": "Criterion 15 not met: docs/process/state-model.md:116 says `criteria` is \"absent, or 1 to 20 objects\"; the schema accepts 0 to 20 and docs/specs/p5-n092-criterion-status.md, The field, says \"absent, or 0 to 20 entries\". The other four rules and the four vocabulary rows are correct. Criterion 16 met; all four commands pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "state-model.md:116 states `criteria` is \"absent, or 1 to 20 objects\"; nodeSchema is .max(20).optional() with no minimum, and p5-n092-criterion-status.md says 0 to 20."
+        },
+        {
+          "kind": "documentation",
+          "text": "Service src/model/levelScale.ts still cites the plan at commit 6b6b4bc and asks that its citation move to state-model.md once the scales land there; no node carries that move."
+        }
+      ]
     },
     {
       "id": "T1126",

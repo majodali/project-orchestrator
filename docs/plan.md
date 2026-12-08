@@ -40,6 +40,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- Field rules for every field the node record carries (P5-N143) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The rework rule on the pages (P2-N256) [executing]
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified]
@@ -54,7 +55,6 @@ Gated nodes:
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [executing] — T1107
 - Each improvement confirmed against its figure (P5-N118) [majodali/project-orchestrator-service] [verifying] — T1123
 - Verification of Lead time by complexity level and by value level (P5-N148) [majodali/project-orchestrator-service] [specified] — T1128
-- Verification of Field rules for every field the node record carries (P5-N147) [specified] — T1125
 - Verification of Every error the service catches, on an errors page in the UI (P2-N275) [majodali/project-orchestrator-service] [specified] — T1126
 - The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [executing] — T1117
 
@@ -71,7 +71,6 @@ Gated nodes:
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
 - Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service] [broken-down]
 - Lead time by complexity level and by value level (P5-N142) [majodali/project-orchestrator-service] [verifying]
-- Field rules for every field the node record carries (P5-N143) [verifying]
 - Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -111,6 +110,7 @@ Gated nodes:
 ## Blocked
 
 - Verification of Each improvement confirmed against its figure (P5-N146) [majodali/project-orchestrator-service] [specified] — T1118: Criterion 15 not met: acceptedAndDoneSinceReviewBefore answers every done child of the round before, so it always also answers that round's own "Verification of ..." check node as an improvement (evidence: P5-N117's only done child is P5-N139). Exclude kind "check". Criterion 18 met; PR #220's checks and my own build, test, lint, format all pass.
+- Verification of Field rules for every field the node record carries (P5-N147) [specified] — T1125: Criterion 15 not met: docs/process/state-model.md:116 says `criteria` is "absent, or 1 to 20 objects"; the schema accepts 0 to 20 and docs/specs/p5-n092-criterion-status.md, The field, says "absent, or 0 to 20 entries". The other four rules and the four vocabulary rows are correct. Criterion 16 met; all four commands pass.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -1257,7 +1257,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
       Every field the node record carries has a rule on a process page, and each term the owner ratified has a vocabulary row.
       after P5-N141 · [plan](plans/p5-n121-lead-time-correlation.md), [spec](specs/p5-n121-lead-time-correlation.md)
       Note: Child 3 of the three P5-N121's specification cuts (docs/specs/p5-n121-lead-time-correlation.md, The children as they are to be entered), entered by the break down task T1090, 2026-12-08. Its criteria are P5-N121's 15 and 16, kept at the parent's numbering. It writes to this project's coordinating repository, `majodali/project-orchestrator`, not to its parent's, so `repository` is set on the node itself and the service never offers or fires it under the service repository. Titled "Field rules for every field the node record carries", not the specification's "The node record's field rules in the process pages": rule 8 of docs/process/node-titles.md forbids an article in front of a project term, and the outcome is the rules themselves rather than the pages that hold them. Nothing else about the child changes. It waits only on P5-N141, whose two fields it describes, and not on P5-N142, which adds no field (RU-018). What that specification adds for this child. The five lines of each scale go into docs/process/state-model.md, read against the service's own table at the commit that table names, the two copies checked by nobody automatically and this child's review being where they are read side by side (refinement 5). A rule for `criteria` goes in beside the node's two new fields and the decision's `opened`, `criteria` belonging to no other node while `questions` is P6-N053's and `tools` is P6-N007's pages child's, each named in their own documents (refinement 6). D664 was answered on 2026-12-08, ratifying all four terms as written, so docs/vocabulary.md gains a row for each of complexity level, delivered value, basis and inherited value. Fenced by `p5-n101-pages`, the derived fence P5-N119 already carries — this repository's `docs/`, `.claude/` and `plugin/agents/`, with the three rendered files excluded — so it needs no `fence_add`. It carries no acceptance check: every oracle for this work sits inside `docs/`, so no path is provably disjoint from that fence (docs/process/state-model.md, The disjointness rule).
-      - check: **Verification of Field rules for every field the node record carries** (P5-N147, specified)
+      - check: **Verification of Field rules for every field the node record carries** (P5-N147, specified, blocked: T1125: Criterion 15 not met: docs/process/state-model.md:116 says `criteria` is "absent, or 1 to 20 objects"; the schema accepts 0 to 20 and docs/specs/p5-n092-criterion-status.md, The field, says "absent, or 0 to 20 entries". The other four rules and the four vocabulary rows are correct. Criterion 16 met; all four commands pass.)
         P5-N143 is verified against its outcome.
         [plan](plans/p5-n121-lead-time-correlation.md), [spec](specs/p5-n121-lead-time-correlation.md)
 - **Title round due** (P5-N135, identified)
