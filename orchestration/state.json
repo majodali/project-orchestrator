@@ -796,6 +796,64 @@
       "stage": "broken-down",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "All five children are done, and the pull request of each merged."
+        },
+        {
+          "id": "2",
+          "text": "The service's test output at the verification's commit carries a node write accepted with tools set at each of the three points, one refused for a name failing the pattern or a sixth name, and the effective list resolving from the node, from the project's section and to empty."
+        },
+        {
+          "id": "3",
+          "text": "The same output carries a node_update of tools refused while an open execute or verify task stands on that node, naming the task, and a close whose node's tools differs from the task's base closing needs-judgment."
+        },
+        {
+          "id": "4",
+          "text": "The same output carries one dispatch of .github/workflows/<name> with exactly one input, tool, whose value is JSON text carrying the attributes the specification's The one input lists, the fence's resolved paths among them, and one truncated to 8,000 characters with truncated true and no identifying field dropped."
+        },
+        {
+          "id": "5",
+          "text": "The same output carries a verdict read by one listing with no poll: success passing, another completed conclusion failing, and queued deciding nothing; and a run created before the dispatch not taken."
+        },
+        {
+          "id": "6",
+          "text": "The same output carries an execute close refused for a failed before-close tool, naming the workflow, the run's URL and the conclusion; one refused for a tool with no verdict yet, naming what is running and to call again; one passing all five checks; and a second attempt on the same subject commit that starts nothing twice (D612)."
+        },
+        {
+          "id": "7",
+          "text": "The same output carries a blocked or needs-judgment execute close that no tool refuses, each verdict or its absence named in the answer."
+        },
+        {
+          "id": "8",
+          "text": "The same output carries a verify claim answering each started tool with its workflow, ref, that it was dispatched and its runs URL, and a closed verify close recording a failed verdict and refusing nothing for it (D610)."
+        },
+        {
+          "id": "9",
+          "text": "The same output carries an after-merge dispatch at each of the four merges the service makes, after the merge committed; a failing one opening exactly one decision on the node naming the repository, the workflow, the run's URL and the conclusion, with the node done and no hold set; and a verdict read only after a committing write or a view page load."
+        },
+        {
+          "id": "10",
+          "text": "The same output carries each refusal of RU-013: the workflow missing from the dispatched ref, no workflow_dispatch, a refused dispatch and a refused read, each naming what was required and what was found, none passing for want of an answer."
+        },
+        {
+          "id": "11",
+          "text": "A node naming a workflow that does not exist passes plan-state check, and no invariant mentions tools."
+        },
+        {
+          "id": "12",
+          "text": "Nothing of a tool run is in orchestration/state.json at the verification's commit; the journal carries the line pair."
+        },
+        {
+          "id": "13",
+          "text": "The process pages, role pages and vocabulary describe the field, the three points, the five checks and the tool run, contradict no test, and the tool run row cites D611."
+        },
+        {
+          "id": "14",
+          "text": "This project's nodes name no custom tool, and the record says so and why; the App needs no permission beyond D152's Actions: Read and write."
+        }
+      ],
       "after": [
         "P6-N006"
       ],
