@@ -42079,6 +42079,27 @@
       "summary": "Verify P6-N069, the withheld worker account in the service's three reads, against its criteria and outcome; report the verdict at close.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1150",
+      "node": "P5-N150",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Ms8AVqjTg9SaUdFtMA",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T06:21:22Z",
+      "closed": null,
+      "base": "4a4dcf65759d96cc1da125a0d31912bab9ded551",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N108, a waiting deployment in the owner's queue and marked on its node, against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

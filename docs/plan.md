@@ -56,6 +56,7 @@ Gated nodes:
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1086
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
+- Verification of A waiting deployment in your queue and marked on its node (P5-N150) [majodali/project-orchestrator-service] [specified] — T1150
 - A write answered as soon as it commits (P2-N276) [majodali/project-orchestrator-service] [executing] — T1146
 
 ## In progress, children carry the work
@@ -1170,6 +1171,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A standing deployment wait appears in the owner's queue and on the node of its head commit, whose tree row carries the needs-you mark and counts in the view's needs-you chip while the wait stands.
     after P5-N107 · [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md) · 1 open decision
     Note: Child B of P5-N096, entered by the break down step T960, 2026-12-07. Criteria: the six of "Criteria of child B, the queue, the node and the mark" in docs/specs/p5-n096-deployment-wait.md, read with the sections of that document they rest on. Work in majodali/project-orchestrator-service, one pull request. It starts by itself (D204). It waits on P5-N107, a real dependency: it renders from the journal lines that child defines and from the pure module it adds, src/view/deploymentWaits.ts, neither of which exists before it merges. Criterion 3 carries D592's answer, which T944's criterion 9 did not. The owner answered "yes: reuse the needs-you mark on the done node while a wait on its commit stands" at 01:10:09Z on 2026-12-07, after T944 opened, so it was not in that task's envelope; T944 wrote the decision's default instead. Reuse, not a seventh status: D438's six statuses stand and src/model/check.ts is not edited. No fence, for child A's reason.
+    - check: **Verification of A waiting deployment in your queue and marked on its node** (P5-N150, specified) [majodali/project-orchestrator-service]
+      P5-N108 is verified against its outcome.
+      [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md)
   - **The deployment wait's row in the vocabulary** (P5-N109, done 2026-12-07)
     The ratified term deployment wait has a row in docs/vocabulary.md of this repository, in the form the file's other rows take.
     [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md)
