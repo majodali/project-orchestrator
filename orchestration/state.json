@@ -12219,7 +12219,7 @@
       "kind": "work",
       "title": "A request killed at its limit on the errors page",
       "outcome": "The errors page lists every request killed at its limit in the last 24 hours, read from the function's own log group under one scoped read permission, and still renders when that read cannot be made.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N262",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -40900,6 +40900,27 @@
       "ref": null,
       "pr": null,
       "summary": "Rework T1125: fix criteria field-rule range mismatch (1-20 vs 0-20) in docs/process/state-model.md",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1130",
+      "node": "P2-N267",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrbCfu3N39qyfkpYFe",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T04:59:56Z",
+      "closed": null,
+      "base": "8ce9fec40a0f610aa5b8b402ee9d2cdf5b39fdfa",
+      "ref": null,
+      "pr": null,
+      "summary": "Add logs:FilterLogEvents permission and implement the errors page's killed-request listing from the function's own CloudWatch log group, with budget/permission/read-failure handling and masking.",
       "notes": null,
       "taken": "service"
     }

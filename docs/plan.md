@@ -42,7 +42,6 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The rework rule on the pages (P2-N256) [executing]
-- A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [specified]
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified]
 - A write answered as soon as it commits, its checks run outside the request (P2-N276) [majodali/project-orchestrator-service] [identified]
 
@@ -55,6 +54,7 @@ Gated nodes:
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [executing] — T1107
 - Each improvement confirmed against its figure (P5-N118) [majodali/project-orchestrator-service] [verifying] — T1123
 - Field rules for every field the node record carries (P5-N143) [verifying] — T1129
+- A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing] — T1130
 - The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [executing] — T1117
 
 ## In progress, children carry the work
@@ -668,7 +668,7 @@ Documents: [plan](plans/orchestration-service.md).
       Every failure the service catches writes one error line in its own log and one service-error journal line, with no state write, and the UI lists them newest first on an errors page behind the view cookie.
       after P2-N258 · [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
       Note: The first of P2-N262's four children (the plan's §1, the specification's §2 to §5): the thin slice that runs end to end with no AWS permission at all — an error happens, a line is in the function's log, a line is in the journal, a row is on the errors page. Entered `specified`: its criteria are the parent's 1 to 4, restated here, with the parent's criterion 15 narrowed to this repository's checks. `after` names P2-N258, done 2026-12-08, whose criterion 7 wrote `src/model/writeLog.ts`: this child extends that one module with the request identifier, the project and the place rather than writing a second (the specification's §12, second finding), so one query selects both events.
-    - **A request killed at its limit on the errors page** (P2-N267, specified) [majodali/project-orchestrator-service]
+    - **A request killed at its limit on the errors page** (P2-N267, executing) [majodali/project-orchestrator-service]
       The errors page lists every request killed at its limit in the last 24 hours, read from the function's own log group under one scoped read permission, and still renders when that read cannot be made.
       after P2-N266 · [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
       Note: The second of P2-N262's four children (the plan's §2 and §4, the specification's §6): the first AWS read, one action on one resource. A request killed at 29 seconds writes no line of its own, so the errors page reads the function's own log group for it as it renders. Entered `specified`: its criteria are the parent's 5, 6, 7 and 14, restated here, with the parent's criterion 15 narrowed to this repository's checks and one criterion added — criterion 5, which carries the specification's §9 masking onto what this read puts on the page, because the parent's criterion 9 names E3 alone and this child shows platform lines first. Its permission is the plan's first finding: `template.yaml`'s `Policies:` is written by CloudFormation under the deploy role's `IamExecutionRoleManagement` statement, so it lands by an ordinary deploy — no `ops/iam` document, no `operations` approval and no wait on P2-N233.
