@@ -35,13 +35,13 @@ Gated nodes:
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A rework in its own pull request (P2-N254) [verifying]
-- GitHub calls per write measured and cut (P2-N289) [majodali/project-orchestrator-service] [identified]
 
 ## In flight
 
 - The tool points in the process pages (P6-N060) [executing] — T1181
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1173
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing] — T1183
+- GitHub calls per write measured and cut (P2-N289) [majodali/project-orchestrator-service] [identified] — T1185
 - Verification of The stored prompts' rules on the role pages (P2-N288) [specified] — T1184
 
 ## In progress, children carry the work
