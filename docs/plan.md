@@ -23,7 +23,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [specified]
-- The criteria in notes moved into the field on the live plan (P5-N134) [specified]
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing]
 - The project's measures and their trend in the UI (P5-N114) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
@@ -36,6 +35,7 @@ Gated nodes:
 - The tool point after the merge (P6-N059) [majodali/project-orchestrator-service] [executing] — T1055
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1056
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
+- The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 
 ## In progress, children carry the work
 
@@ -1078,7 +1078,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Every live node past identified whose criteria sit in a document carries them in the field, or is named as skipped with the reason.
     after P5-N126 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
     Note: Child D of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the four items under Criteria of child D in that document. It carries D623, answered 2026-12-07: the set is the rule in that document's The backfill from documents, not its count of 46, and the session recomputes it at its own base. 270 of 328 document references are to a shared document, so which list belongs to which node is a judgement, which is why this is a planner's child and not a script. Waits for P5-N126, the field it writes. Work is in this coordinating repository, under the root fence orchestrator-repo, which the registry already holds and which excludes the three rendered documents. No acceptance check (D532).
-  - **The criteria in notes moved into the field on the live plan** (P5-N134, specified)
+  - **The criteria in notes moved into the field on the live plan** (P5-N134, executing)
     The deployed service's criteria_from_notes has run over the live plan, and every node whose note held a criteria list carries it in its criteria field.
     after P5-N126
     Note: Added at the owner's instruction, 2026-12-07 (D633, raised by the reviewer of P5-N126 in its verification and answered A). P5-N126 builds the criteria field and the tool that fills it from notes; only the deployed service may write the plan, so the run itself falls after that node's merge and deploy, and its specification gave it to no step. Criteria: 1. criteria_from_notes is run once on the live project by the deployed service, under this node's task. 2. The count after the run is recorded beside the count before it (77 nodes and 468 items were counted on 2026-12-07, with 234 work nodes answering none), and any difference is explained node by node. 3. No note loses text: a note's criteria list stays in the note unless the tool's specification says it moves. 4. npm run check passes on main after the run. No file changes; a plan that fits this note needs no file (D137). P5-N129 backfills the nodes whose criteria sit in documents (D623).

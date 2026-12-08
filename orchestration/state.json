@@ -3526,7 +3526,7 @@
       "kind": "work",
       "title": "The criteria in notes moved into the field on the live plan",
       "outcome": "The deployed service's criteria_from_notes has run over the live plan, and every node whose note held a criteria list carries it in its criteria field.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator",
       "after": [
@@ -36451,6 +36451,27 @@
       "ref": null,
       "pr": null,
       "summary": "Backfill criteria field on live work nodes from their plan/spec documents (D623), per P5-N092 child D.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1058",
+      "node": "P5-N134",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqjEqpoxHeF6QTdWzF",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T00:58:17Z",
+      "closed": null,
+      "base": "c14011475b8d972df792e2b4d70a9806595ad980",
+      "ref": null,
+      "pr": null,
+      "summary": "Run criteria_from_notes once on the live plan so every node whose note held a criteria list carries it in the criteria field, and record the before/after counts.",
       "notes": null,
       "taken": "service"
     }
