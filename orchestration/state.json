@@ -53249,9 +53249,11 @@
         "Ratify one and strike the other, naming which"
       ],
       "default": "Ratify both",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1105 at close.",
+      "chosen": "Ratify both",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. ",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-5 agreed as recommended, 6 ratified, 7 merged.",
       "standing": false,
       "source": null,
       "parked": true
