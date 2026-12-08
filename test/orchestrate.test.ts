@@ -1127,6 +1127,18 @@ describe("orchestration/orchestrator.json (criterion 5)", () => {
     expect(parseSettings(JSON.stringify(withSections)).ok).toBe(true);
   });
 
+  it("accepts the real file's `taskLiveness` section (P2-N270 criterion 1), which it does not read", () => {
+    expect(valid).toHaveProperty("taskLiveness");
+    expect(parseSettings(text).ok).toBe(true);
+    const notAnObject = { ...valid, taskLiveness: "on" };
+    expect(parseSettings(JSON.stringify(notAnObject)).ok).toBe(false);
+  });
+
+  it("names `task-quiet` among `triager.events` (P2-N270 criterion 2)", () => {
+    const triager = valid.triager as { events: string[] };
+    expect(triager.events).toContain("task-quiet");
+  });
+
   it("accepts the service's `improve` section, which it does not read (D639)", () => {
     const withImprove = { ...valid, improve: { causeParent: "P5-N101" } };
     expect(parseSettings(JSON.stringify(withImprove)).ok).toBe(true);
@@ -1159,6 +1171,7 @@ describe("orchestration/orchestrator.json (criterion 5)", () => {
     ["`fire` as no object", { ...valid, fire: "on" }],
     ["`triager` as no object", { ...valid, triager: "on" }],
     ["`watch` as no object", { ...valid, watch: true }],
+    ["`taskLiveness` as no object", { ...valid, taskLiveness: "on" }],
     [
       "`fire` with an unknown field",
       {
