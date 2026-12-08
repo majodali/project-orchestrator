@@ -53384,6 +53384,22 @@
         "maxMinutes": 60,
         "needsAtHand": "The verdict on each criterion with its evidence, the pull request and the showcase, on the node's panel."
       }
+    },
+    "feature-delivery": {
+      "name": "Small feature from added to deployed",
+      "steps": [
+        "Add the feature",
+        "Review its plan or design",
+        "See progress being made",
+        "Respond when issues arise",
+        "Review the results",
+        "See it through to deployment"
+      ],
+      "bounds": {
+        "maxSteps": 6,
+        "maxMinutes": 60,
+        "needsAtHand": "The feature's node, its plan, its running task and last update, its open decisions and its deployment state, visible in the UI as it happens."
+      }
     }
   }
 }
