@@ -55610,6 +55610,16 @@
         "node": "P2-N283"
       },
       "text": "task_open for P2-N283 answered \"Internal Server Error\" although the claim had committed (T1162 open, found by plan_read). Cost an extra read to disambiguate."
+    },
+    {
+      "id": "IE-163",
+      "at": "2026-12-08T08:09:28Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N276"
+      },
+      "text": "task_close for T1159 on P2-N276 (execute) refused at 2026-12-08T08:09:28Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1159: summary has 61 words; at most 60"
     }
   ],
   "flows": {
