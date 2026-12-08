@@ -12589,6 +12589,63 @@
       "note": "Child C of P2-N261, entered by its break down task T1113. The specification's §9 is the depth. After child B (P2-N271), whose Deadline and lastUpdate it renders. The parent's criterion 16, the recorded run, is on child D, not here: it needs taskLiveness.enabled true, which child D flips."
     },
     {
+      "id": "P2-N273",
+      "kind": "work",
+      "title": "Cutover: the deadline switched on, and the pages that tell sessions to report",
+      "outcome": "The process and role pages state the deadline, the node's estimate and the progress report, and the same pull request flips taskLiveness.enabled to true, so the deadline begins closing tasks only once sessions have been told how to stay alive.",
+      "stage": "specified",
+      "parent": "P2-N261",
+      "repository": "majodali/project-orchestrator",
+      "criteria": [
+        {
+          "id": "C1",
+          "text": "docs/process/task-loop.md and docs/process/how-we-work.md state the deadline - last activity plus the node's estimate times the factor, or a reported ETA plus its grace, capped at 24 hours - in place of \"A task open for over 24 hours is closed stale\"."
+        },
+        {
+          "id": "C2",
+          "text": ".claude/agents/planner.md says the plan or specify close delivers estimateMinutes, the node's execute step's estimate in whole minutes, and that every other step uses defaultEstimateMinutes."
+        },
+        {
+          "id": "C3",
+          "text": ".claude/agents/implementer.md and .claude/agents/reviewer.md say to report with task_progress on a long step, with a note of what is happening and what may be blocking it, and an ETA when the step will outrun its window."
+        },
+        {
+          "id": "C4",
+          "text": "node plugin/scripts/sync_agents.ts --check exits zero on the pull request, so the plugin's copies match .claude/agents/."
+        },
+        {
+          "id": "C5",
+          "text": "The same pull request flips taskLiveness.enabled to true in orchestration/orchestrator.json, so no deployment closes a task at its window while no page has told its session how to stay alive."
+        },
+        {
+          "id": "C6",
+          "text": "A recorded run shows one task closed by its deadline and its step offered again, naming the task, the node, the deadline and the minutes it ran - a real closing if one has arisen by then, otherwise staged, recorded whichever way it falls (RU-019)."
+        },
+        {
+          "id": "C7",
+          "text": "No assertion in an existing test is removed or weakened. Each expectation this child's behaviour forces is named in its pull request with what it now asserts."
+        },
+        {
+          "id": "C8",
+          "text": "npm run check, npm test, npm run lint and npm run format pass on this child's pull request in majodali/project-orchestrator."
+        }
+      ],
+      "after": [
+        "P2-N270",
+        "P2-N271"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n261-task-deadline.md",
+        "spec": "docs/specs/p2-n261-task-deadline.md"
+      },
+      "added": "2026-12-08T04:16:12Z",
+      "done": null,
+      "note": "Child D of P2-N261, entered by its break down task T1113. The specification's §2, §10 and §11 are the depth. After child B (P2-N271), because this repository never documents behaviour that is not deployed, and after child A (P2-N270), because the taskLiveness section this child flips to true is the one child A adds - a dependency the specification's table (§11) omits, named in the plan as this break down's one finding. The parent's criterion 16 is here rather than on child C: a run closed by the window, not by the 24-hour cap, needs taskLiveness.enabled true, which only this child sets. Unfenced while D682 is open: no fence in the registry admits orchestration/orchestrator.json, and a root fence is the owner's."
+    },
+    {
       "id": "P2-N265",
       "kind": "work",
       "title": "Scheduled task prompts reduced to a short bootstrap",
