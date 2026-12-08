@@ -38747,7 +38747,7 @@
       "id": "T1087",
       "node": "P5-N136",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mu4fE83RiHS2iywc55",
@@ -38756,13 +38756,61 @@
         "out": null
       },
       "opened": "2026-12-08T02:53:04Z",
-      "closed": null,
+      "closed": "2026-12-08T03:06:31Z",
       "base": "395aae2662aea2a7067b98b1914e8f27a73e8eda",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N093 (recurring review of all node titles) against its criteria and outcome, round 2 after T1036 closed blocked on criteria 8, 9 and 12.",
+      "ref": "3f37945f4aba01799cc7dddc88dd8f4151564b0e",
+      "pr": "majodali/project-orchestrator#262",
+      "summary": "Nineteen of twenty criteria met; round 1's criteria 8 and 9 and D586 are fixed. Criterion 12 cannot be met: D594's ask carries no summary, task_close's asks schema has no such field, and no rework can add one. D645 accepted the gap but left the criterion. Asking whether to strike it.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The title round's record, with the rework's three fixes",
+          "path": "docs/title-rounds/2026-12-06.md"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 12: D594 carries no summary; its question is 819 chars and the 200-char cut ends mid-list. 0 of 652 decisions carry one; task_close's asks items have no summary field."
+        },
+        {
+          "kind": "documentation",
+          "text": "Round file says the docs/plan.md regex cross-check \"also matched 286\"; at 6e02cc38e it matches 280 - the six line-root nodes are not in the bold list form."
+        },
+        {
+          "kind": "documentation",
+          "text": "Round file: \"The other 124 standing titles\". 264 standing minus the 122 bare ones leaves 142."
+        },
+        {
+          "kind": "documentation",
+          "text": "Finding 4's tally says five label-bearing titles are renamed; six are, counting P2-N008, which the same paragraph names as the ninth found on this read."
+        },
+        {
+          "kind": "documentation",
+          "text": "\"What was applied\" and D594's rationale say nine Plain-words and seven One-voice renames were dropped; the table holds ten Plain words and six One voice."
+        },
+        {
+          "kind": "documentation",
+          "text": "The parent's-plan and finding-4 sections still describe all 22 renames as made; four were. P2-N001's paragraph says P2-N252 was renamed when D594 declined it."
+        },
+        {
+          "kind": "documentation",
+          "text": "Round file says P2-N252's title and its invariant-4 warning stand; the owner has since renamed it to \"Fires that start no session: cause fixed and shown in the UI\" and the warning is gone."
+        },
+        {
+          "kind": "process",
+          "text": "28 check nodes on main no longer read \"Verification of <parent title>\", incl. P1-N017 and ten under the owner's 2026-12-07 view-to-UI renames. Outside P5-N093; work for P5-N135."
+        },
+        {
+          "kind": "process",
+          "text": "T1034 committed node_update on P2-N175 twice, at 20:46:33Z and 20:46:56Z, with the same title; the second write changed nothing."
+        },
+        {
+          "kind": "process",
+          "text": "task_open and the first task_close of T1087 each answered {\"message\":\"Internal Server Error\"}; the open had committed, the close had not. T1036's task_open did the same."
+        }
+      ]
     },
     {
       "id": "T1088",
@@ -49561,6 +49609,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D671",
+      "node": "P5-N136",
+      "question": "Criterion 12 of P5-N093 cannot be met by any session. D594's ask came through task_close's asks, which carries no summary field, so D594's 819-character question is what the view cuts at 200, ending mid-list. D645 accepted the gap as a recorded process fault but left criterion 12 standing in the node's criteria, and three rework tasks could not change it. How should the verification treat criterion 12?",
+      "options": [
+        "Treat D645 as waiving criterion 12 for this round: the recorded gap is the criterion's answer, and the next verify closes P5-N093 on the other nineteen",
+        "Strike criterion 12 from P5-N093 in a planner task, so the criteria list no longer carries an item no tool can satisfy",
+        "Re-ask D594 with decision_open's replaces and a 200-character summary: it meets criterion 12 to the letter, but asks you the 22-rename question again"
+      ],
+      "default": "Treat D645 as waiving criterion 12 for this round: the recorded gap is the criterion's answer, and the next verify closes P5-N093 on the other nineteen",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1087 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -50497,6 +50561,16 @@
         "node": "P5-N121"
       },
       "text": "task_open for T1085 answered \"Internal Server Error\" though the claim had committed; plan_read showed the task open (R23, the write that errors)."
+    },
+    {
+      "id": "IE-82",
+      "at": "2026-12-08T03:06:31Z",
+      "source": "session",
+      "by": "session_015Vm2Mu4fE83RiHS2iywc55",
+      "place": {
+        "node": "P5-N136"
+      },
+      "text": "task_open and task_close answered Internal Server Error on P5-N136's verify tasks (T1036, T1087). Each session had to read the plan to learn whether its write had landed."
     }
   ]
 }
