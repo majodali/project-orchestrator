@@ -40,7 +40,6 @@ Gated nodes:
 ## In flight
 
 - Verification of The tool point after the merge (P6-N065) [majodali/project-orchestrator-service] [specified] — T1089
-- The review rules in the process pages (P6-N053) [executing] — T1093
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1086
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
@@ -53,6 +52,7 @@ Gated nodes:
 - Running custom tools at set points in a node's work (P6-N007) [broken-down]
 - The tool point after the merge (P6-N059) [majodali/project-orchestrator-service] [verifying]
 - Review rules: blind review, refusal and higher review (P6-N009) [broken-down]
+- The review rules in the process pages (P6-N053) [verifying]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
@@ -1323,7 +1323,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     Every review round is carried in full at the verify close and written as a file in the state repository, linked from the node's page in the view.
     [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
     Note: Slot A3 of P6-N009 (its specification, The children as field values). Criteria: the ten of Criteria of child A3, the review round as a file, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The review round as a file, unreopened. Waits for nothing: it changes the verify close, not the claim (RU-018). Its writable-allowlist criterion is covered in this repository by child B's pin bump, with no change to .github/ (P2-N141). No fence (D609, open on P5-N096). No acceptance check (D532).
-  - **The review rules in the process pages** (P6-N053, executing)
+  - **The review rules in the process pages** (P6-N053, verifying)
     This repository's process pages, role pages and vocabulary carry the withholding claim, the verify refusal, the higher review and the review report, and the service pin is bumped.
     after P6-N050, P6-N051, P6-N052 · [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules.md)
     Note: Slot B of P6-N009 (its specification, The children as field values). Criteria: the fourteen of Criteria of child B in docs/specs/p6-n009-review-rules.md. Waits for P6-N050, P6-N051 and P6-N052, which it describes and whose commit its pin must carry. Fence p6-n009-pages, derived from orchestrator-repo by T983. Criterion 10 follows D616, a vocabulary row for each term it ratifies and none for one it strikes; criterion 14 keeps this project's own withholdWorkerAccount off on purpose (P2-N087, P2-N051). No acceptance check (D532).

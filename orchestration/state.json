@@ -1482,7 +1482,7 @@
       "kind": "work",
       "title": "The review rules in the process pages",
       "outcome": "This repository's process pages, role pages and vocabulary carry the withholding claim, the verify refusal, the higher review and the review report, and the service pin is bumped.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N009",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
@@ -1558,6 +1558,25 @@
       },
       "done": null,
       "note": "Slot B of P6-N009 (its specification, The children as field values). Criteria: the fourteen of Criteria of child B in docs/specs/p6-n009-review-rules.md. Waits for P6-N050, P6-N051 and P6-N052, which it describes and whose commit its pin must carry. Fence p6-n009-pages, derived from orchestrator-repo by T983. Criterion 10 follows D616, a vocabulary row for each term it ratifies and none for one it strikes; criterion 14 keeps this project's own withholdWorkerAccount off on purpose (P2-N087, P2-N051). No acceptance check (D532)."
+    },
+    {
+      "id": "P6-N066",
+      "kind": "check",
+      "title": "Verification of The review rules in the process pages",
+      "outcome": "P6-N053 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N053",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n009-review-rules.md",
+        "spec": "docs/specs/p6-n009-review-rules.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N010",
@@ -38965,7 +38984,7 @@
       "id": "T1093",
       "node": "P6-N053",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrJws5fzJ535BajAXG",
@@ -38974,11 +38993,11 @@
         "out": null
       },
       "opened": "2026-12-08T03:08:18Z",
-      "closed": null,
+      "closed": "2026-12-08T03:15:19Z",
       "base": "3d7690836057f85b0d9c3148f4eae6f01ff4561d",
-      "ref": null,
-      "pr": null,
-      "summary": "Resync plugin/agents/reviewer.md and planner.md after T1080's edits to .claude/agents/, now that the fence includes plugin/agents/, and confirm the service pin and checks still pass.",
+      "ref": "23e0cf1d253aa48ea30e2bac4bc0b737f4e920a9",
+      "pr": "majodali/project-orchestrator#272",
+      "summary": "Carried T1080's review-rules content (now on current main, since its branch had diverged from main's rewritten history) and resynced plugin/agents/planner.md and reviewer.md (criterion 12) now that D665 widened the fence to p6-n006-pages-and-copies. All 14 criteria met; check, test, lint, format and sync_agents --check all pass.",
       "notes": null,
       "taken": "service"
     }
