@@ -33274,7 +33274,7 @@
       "id": "T962",
       "node": "P5-N107",
       "step": "execute",
-      "status": "open",
+      "status": "stale",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mrhe7xnvYjgSJxZsux",
@@ -33283,11 +33283,11 @@
         "out": null
       },
       "opened": "2026-12-07T01:36:21Z",
-      "closed": null,
+      "closed": "2026-12-08T00:49:24Z",
       "base": "d301b14d83d706df05c5014f89612e0d4708c2db",
       "ref": null,
       "pr": null,
-      "summary": "Add a plan-page section listing workflow runs GitHub holds for the owner's deployment approval, per the P5-N096 spec.",
+      "summary": "Closed by the attached assistant at the owner's instruction (\"Yes, go ahead and close them.\"): the session that opened this task ended without working or closing it, and no session holds it.",
       "notes": null,
       "taken": "service"
     },
