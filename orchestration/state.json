@@ -1945,6 +1945,32 @@
       "stage": "broken-down",
       "parent": "P5-N001",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "Every call the page makes is named with what it answers, where its answer comes from, and its measured size at a named commit."
+        },
+        {
+          "id": "2",
+          "text": "The path scheme is stated once, and every path the service serves today is listed with whether it conforms and which node brings it into line."
+        },
+        {
+          "id": "3",
+          "text": "What polling costs in GitHub API requests per hour is measured from the source, with the file and line of each constant; the steps off it are ordered; and where the view's own state lives is named, with what it holds and what is lost when it is gone."
+        },
+        {
+          "id": "4",
+          "text": "The statuses a node shows are named against NodeClass in src/model/check.ts, each removed list mapped to one, D222's quasi-status defined by what derives it, and how an ancestor reflects what is beneath it stated with what is there, what is missing, and how the owner reaches the next node that needs them."
+        },
+        {
+          "id": "5",
+          "text": "The panel's sections are given in order, actionable first and the note last; folding the note's saving is measured; and for the criteria it shows, what the model carries today, what the panel can therefore show and what changes once C2 (P3-N027) lands are each stated with the fields named."
+        },
+        {
+          "id": "6",
+          "text": "Each of the owner's items 1, 2, 3, 6, 7 and 8 is placed as a change in the path or a named node it waits for; the path is at most eight changes, each one node, shippable and judged alone, with what it waits for and the repository it writes to, none outside approved scope (RU-016); the first runs end to end; the hard ordering constraint is named with its measurement; each judgement names what is measured before and after, or the test that shows it, met by its recorded result either way (RU-019); and this document is at most 300 lines and cites every identifier by name."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
