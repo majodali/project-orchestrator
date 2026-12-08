@@ -35,7 +35,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [specified]
 - Each improvement confirmed against its figure (P5-N118) [majodali/project-orchestrator-service] [specified]
 - The improvement loop in the process pages (P5-N119) [specified]
 - Complexity and delivered value recorded on a node (P5-N141) [majodali/project-orchestrator-service] [verifying]
@@ -50,6 +49,7 @@ Gated nodes:
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - Verification of The review of the entire tree's titles and when it recurs (P5-N136) [specified] — T1106
+- A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [executing] — T1107
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [broken-down] — T1100
 - Every error the service catches, on an errors page in the UI (P2-N266) [majodali/project-orchestrator-service] [executing] — T1104
 - A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [planned] — T1105
@@ -1139,7 +1139,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The plan page lists every workflow run GitHub holds for the owner's approval, with its repository, workflow, environment, head commit, waiting time and a link to the run, read on the page's own load and recorded in the journal.
     [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md) · 2 open decisions
     Note: Child A of P5-N096, entered by the break down step T960, 2026-12-07. Criteria: the nineteen of "Criteria of child A, the read and the plan page's section" in docs/specs/p5-n096-deployment-wait.md, read with the sections of that document they rest on. Work in majodali/project-orchestrator-service, one pull request. It starts by itself (D204): no new App permission, no new credential, no spending. D601, parked and open on P5-N096, is this child's: its three options are where the read hangs. task_open answers the decisions above this node, so the implementer reads the chosen option there and builds it; while it is still open, the default — the plan page's own GET, throttled to one read every two minutes per repository — is what criterion 1 specifies and what the implementer builds (criterion 19). No fence: the work is src/ and test/ of the service repository, which no fence in the registry admits, and a fence that did would be a root fence, the owner's (the planner's page, Fences).
-  - **A waiting deployment in your queue and marked on its node** (P5-N108, specified) [majodali/project-orchestrator-service]
+  - **A waiting deployment in your queue and marked on its node** (P5-N108, executing) [majodali/project-orchestrator-service]
     A standing deployment wait appears in the owner's queue and on the node of its head commit, whose tree row carries the needs-you mark and counts in the view's needs-you chip while the wait stands.
     after P5-N107 · [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md)
     Note: Child B of P5-N096, entered by the break down step T960, 2026-12-07. Criteria: the six of "Criteria of child B, the queue, the node and the mark" in docs/specs/p5-n096-deployment-wait.md, read with the sections of that document they rest on. Work in majodali/project-orchestrator-service, one pull request. It starts by itself (D204). It waits on P5-N107, a real dependency: it renders from the journal lines that child defines and from the pure module it adds, src/view/deploymentWaits.ts, neither of which exists before it merges. Criterion 3 carries D592's answer, which T944's criterion 9 did not. The owner answered "yes: reuse the needs-you mark on the done node while a wait on its commit stands" at 01:10:09Z on 2026-12-07, after T944 opened, so it was not in that task's envelope; T944 wrote the decision's default instead. Reuse, not a seventh status: D438's six statuses stand and src/model/check.ts is not edited. No fence, for child A's reason.
