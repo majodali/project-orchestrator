@@ -1015,10 +1015,7 @@
       "parent": "P6-N059",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1070: Blocked. Criterion 1: no test covers any of the four merge seams. Criterion 2: the dispatch resolves the repository from the merge commit's ref, the verdict read from the node's — inconsistent, so a cross-repository lookup is wrong. Criterion 9: the record neither shows a baseline tool nor names the known limit. Criteria 3-8, 10, 11 met.</summary>\n<parameter name=\"pr\">majodali/project-orchestrator-service#209"
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -37548,7 +37545,8 @@
       "pr": "majodali/project-orchestrator-service#209",
       "summary": "Dispatch a node's effective afterMerge tools at each of the four merges, beside appendMergeWatchLines; a new lazy check re-reads verdicts beside the merge watch, opening one decision on a failure or an unread run (node stays done), closing none silently, and batching the cap's own overflow into one decision.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#214"
     },
     {
       "id": "T1056",
@@ -38103,7 +38101,7 @@
       "id": "T1074",
       "node": "P6-N059",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrjtKE7kbJcZN8W1FK",
@@ -38112,11 +38110,11 @@
         "out": null
       },
       "opened": "2026-12-08T02:04:32Z",
-      "closed": null,
+      "closed": "2026-12-08T02:21:52Z",
       "base": "b1ef33cd2e797d742daeb4d19a69ab0ec7d1c45d",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: add merge-seam tests, fix repo/verdict resolution consistency, and document baseline tool + known limit for the after-merge tool point (T1070 rework).",
+      "ref": "7ea860ac0a069e27f5549698dc3e337684905d9d",
+      "pr": "majodali/project-orchestrator-service#214",
+      "summary": "Fixed criterion 2: dispatch now resolves the node's own repository (repositoryOf), never a merge commit's ref, matching the lazy read. Added test/toolRunAfterMergeSeams.test.ts driving all four merge seams (criterion 1). Criterion 9's baseline-tool shape and known limit are recorded in the pull request description.",
       "notes": null,
       "taken": "service"
     },

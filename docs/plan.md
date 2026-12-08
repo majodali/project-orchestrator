@@ -47,7 +47,6 @@ Gated nodes:
 
 ## In flight
 
-- The tool point after the merge (P6-N059) [majodali/project-orchestrator-service] [verifying] — T1074
 - The review rules in the process pages (P6-N053) [executing] — T1080
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
@@ -59,6 +58,7 @@ Gated nodes:
 
 - Requirements for adoption by Allegro (P6-N001) [broken-down]
 - Running custom tools at set points in a node's work (P6-N007) [broken-down]
+- The tool point after the merge (P6-N059) [majodali/project-orchestrator-service] [verifying]
 - Review rules: blind review, refusal and higher review (P6-N009) [broken-down]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
@@ -99,7 +99,6 @@ Gated nodes:
 
 ## Blocked
 
-- Verification of The tool point after the merge (P6-N065) [majodali/project-orchestrator-service] [specified] — T1070: Blocked. Criterion 1: no test covers any of the four merge seams. Criterion 2: the dispatch resolves the repository from the merge commit's ref, the verdict read from the node's — inconsistent, so a cross-repository lookup is wrong. Criterion 9: the record neither shows a baseline tool nor names the known limit. Criteria 3-8, 10, 11 met.</summary> <parameter name="pr">majodali/project-orchestrator-service#209
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## Paused by a hold or a park above
@@ -1278,9 +1277,6 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     At each merge the service makes it starts the merged node's after-merge tools on the default branch, reads each verdict beside the merge watch, and opens one decision on the node for a failure, the node staying `done`.
     after P6-N057 · [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md)
     Note: Slot A4 of P6-N007's specification (docs/specs/p6-n007-tool-points-on-a-node.md, The children as field values). Its criteria are the eleven of docs/specs/p6-n007-tool-points-in-the-service.md, Criteria of child A4. Read the design first: that specification's three decisions, its four corrections the deployed service's source forces, and its known limits. The outcome is the specification's, with "of the four" dropped so it meets the 40-word bound; criterion 1 names the four merges. The third of the three points, and the one a baseline needs. There are four merge seams, not three: `node_update`, `task_close`, `decision_close` and the view's accept, which is the specification's correction 4 — `decision_close` is the one the plan does not name, a decision answered being able to finish a node. The dispatch goes beside `appendMergeWatchLines`, after the write that merged has committed, on the default branch with the merge commit as the subject, so the lookup is exact. No tool refuses or undoes a merge and none refuses the write that made it. The verdict is read only after a committing write and on a view page load, never on a timer (D218), under the merge watch's own grace and verdict bound and a read cap of its own, so tool runs and merge watches cannot starve each other. A failure opens exactly one decision on the node and the node stays `done` with no hold set, as a failed deploy is reported today (P2-N080). After P6-N057 and nothing else. It needs nothing P6-N058 produces and P6-N058 needs nothing of it, so the two may run alongside each other (RU-018). Its repository is majodali/project-orchestrator-service, which the node names itself, the parent's being majodali/project-orchestrator after D638. No fence, D609 asking for a root fence there; no acceptance check, for D532's reason. Entered specified by T1027, so it offers execute.
-    - check: **Verification of The tool point after the merge** (P6-N065, specified, blocked: T1070: Blocked. Criterion 1: no test covers any of the four merge seams. Criterion 2: the dispatch resolves the repository from the merge commit's ref, the verdict read from the node's — inconsistent, so a cross-repository lookup is wrong. Criterion 9: the record neither shows a baseline tool nor names the known limit. Criteria 3-8, 10, 11 met.</summary> <parameter name="pr">majodali/project-orchestrator-service#209) [majodali/project-orchestrator-service]
-      P6-N059 is verified against its outcome.
-      [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md)
   - **The tool points in the process pages** (P6-N060, specified)
     This repository's process pages, role pages and vocabulary carry the field, the three points and the term, and the service pin is bumped.
     after P6-N059 · [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-pages.md)
