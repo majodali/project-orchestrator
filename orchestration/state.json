@@ -4685,6 +4685,16 @@
       "stage": "specified",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "15",
+          "text": "The next review records, for each improvement accepted and done since the review before, the figure it named then and now and whether it moved, whichever way it falls (RU-019); one that moved a measure the right way while reducing adherence, or the reverse, opens one decision naming both figures, with amending the defined ideal among its options."
+        },
+        {
+          "id": "18",
+          "text": "No pull request of this node edits a file the service owns, and npm run check, npm test, npm run lint and npm run format pass at each pull request's head here, with the service repository's own checks passing at its."
+        }
+      ],
       "after": [
         "P5-N116",
         "P5-N117"
