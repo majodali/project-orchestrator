@@ -44,7 +44,6 @@ Gated nodes:
 - Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service] [planned]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [planned]
-- The rework rule on the pages (P2-N256) [executing]
 - A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [planned]
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified]
 
@@ -55,6 +54,7 @@ Gated nodes:
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T1081
 - Ideal flow defined for a process, with departures measured (P5-N116) [majodali/project-orchestrator-service] [executing] — T1076
 - The weekly improvement review (P5-N117) [majodali/project-orchestrator-service] [executing] — T1079
+- The rework rule on the pages (P2-N256) [executing] — T1082
 
 ## In progress, children carry the work
 
