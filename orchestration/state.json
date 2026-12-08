@@ -43078,6 +43078,27 @@
       "summary": "Backfill the criteria field on live work nodes whose criteria sit in their plan/spec documents (D623), per P5-N092 child D.",
       "notes": null,
       "taken": "delegated"
+    },
+    {
+      "id": "T1174",
+      "node": "P5-N134",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqCac2naSwWrYkSG89",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T15:46:58Z",
+      "closed": null,
+      "base": "bd613091ed9fb476777b2cbed587a4760ce3f86c",
+      "ref": null,
+      "pr": null,
+      "summary": "Run criteria_from_notes once on the live plan, record before/after counts, explain any difference node by node, confirm npm run check passes.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

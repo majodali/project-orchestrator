@@ -42,7 +42,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing]
-- The criteria in notes moved into the field on the live plan (P5-N134) [executing]
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing]
@@ -51,6 +50,7 @@ Gated nodes:
 ## In flight
 
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1173
+- The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1174
 - Verification of A deadline on each open task, from the node's estimate and the session's ETA (P2-N287) [majodali/project-orchestrator-service] [specified] — T1172
 
 ## In progress, children carry the work
