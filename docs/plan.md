@@ -46,6 +46,7 @@ Gated nodes:
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [executing] — T1107
+- Verification of Each improvement confirmed against its figure (P5-N146) [majodali/project-orchestrator-service] [specified] — T1137
 - Verification of Lead time read against a node's complexity and the value it delivered (P5-N149) [majodali/project-orchestrator-service] [specified] — T1134
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing] — T1130
 - A write answered as soon as it commits (P2-N276) [majodali/project-orchestrator-service] [planned] — T1136
@@ -1215,6 +1216,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     No improvement is believed on its own account: the next review records whether the figure it named moved, and a trade-off goes back to the owner.
     after P5-N116, P5-N117 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
     Note: Slot 8 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criterion is plan criterion 15, and the specification adds nothing to it: the next review records, for each improvement accepted and done since the review before, the figure it named then and now and whether it moved, whichever way it falls (RU-019), so one that did not move is a plan change and not a failed node; and one that moved a measure the right way while reducing a flow's adherence, or the reverse, opens one decision naming both figures, with amending the defined ideal among its options. This is the owner's two-sided rule, in their words in P5-N101's note: an improvement must improve the measures or a flow's adherence and not harm the other, and further review may change the defined ideal. Enters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence).
+    - check: **Verification of Each improvement confirmed against its figure** (P5-N146, specified) [majodali/project-orchestrator-service]
+      P5-N118 is verified against its outcome.
+      [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
   - **The improvement loop in the process pages** (P5-N119, done 2026-12-08)
     A fresh session reads the whole loop in this repository's process pages, and every term it uses has a row.
     after P5-N117 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)

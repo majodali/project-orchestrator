@@ -41211,6 +41211,27 @@
       "summary": "Specify P2-N276: refine the plan's fourteen criteria to a specification the implementer can work to, set the node's fence, acceptance check and next step.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1137",
+      "node": "P5-N146",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsgHnYYvt7or252A9X",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T05:19:04Z",
+      "closed": null,
+      "base": "c9bfeb93c1bd829a1acc2c55b5da66e47ab8157f",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N118 (Each improvement confirmed against its figure) against its criteria, round 2 after T1118 found criterion 15 unmet.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
