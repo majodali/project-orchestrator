@@ -41949,9 +41949,10 @@
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2MqVsfq8L1jBkuxYqEH",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 0,
+        "out": 0
       },
+      "costSource": "reported",
       "opened": "2026-12-08T05:46:01Z",
       "closed": "2026-12-08T06:18:42Z",
       "base": "cab10eea26ea8639cef0357cd9ebcb9553186af8",
