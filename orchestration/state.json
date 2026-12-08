@@ -56522,9 +56522,11 @@
         "Paste the planner's current prompt text directly, alongside the four D696 prompts"
       ],
       "default": "Extend D696's treatment to the planner's prompt too: mark it unread like the other three, keep the accounting file's partial record, and close this node on that basis",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1158 at close.",
+      "chosen": "The attached assistant records the planner's stored prompt verbatim with the other four in docs/plans/p2-n265-stored-prompts.md, so criterion 4 is met from that file",
+      "decided": "2026-12-08",
+      "rationale": "Closed by the attached assistant under D423 (standing, made standing with no cap by the owner on 2026-12-08), closure 102. A repeat of D696, which the owner answered: the attached assistant reads the stored prompts and records them. The planner's is read the same way. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
