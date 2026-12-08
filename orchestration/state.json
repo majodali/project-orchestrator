@@ -39019,6 +39019,27 @@
       "summary": "Verify P6-N053, The review rules in the process pages, against its criteria and outcome.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1095",
+      "node": "P2-N262",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtgEMKnaFkTbTUcqCh",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T03:24:35Z",
+      "closed": null,
+      "base": "b0f95d4548c3f65555a0485051ab658ea7bb83a2",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P2-N262: take the plan's 15 criteria to the depth the four children need, name the read-only tool's fixed query set, its caps and statements, set the fence, and say whether the node offers execute or break down.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

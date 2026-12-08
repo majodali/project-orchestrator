@@ -30,7 +30,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [planned]
 - The rework rule on the pages (P2-N256) [executing]
 - A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [planned]
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified]
@@ -43,6 +42,7 @@ Gated nodes:
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - Complexity and delivered value recorded on a node (P5-N141) [majodali/project-orchestrator-service] [executing] — T1092
+- Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [planned] — T1095
 
 ## In progress, children carry the work
 
