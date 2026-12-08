@@ -40,7 +40,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Recurring review of all node titles (P5-N093) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The rework rule on the pages (P2-N256) [executing]
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified]
@@ -51,6 +50,7 @@ Gated nodes:
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1086
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
+- Recurring review of all node titles (P5-N093) [verifying] — T1124
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [executing] — T1107
 - Each improvement confirmed against its figure (P5-N118) [majodali/project-orchestrator-service] [verifying] — T1123
 - Lead time by complexity level and by value level (P5-N142) [majodali/project-orchestrator-service] [executing] — T1121

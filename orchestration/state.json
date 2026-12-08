@@ -40630,6 +40630,27 @@
       "summary": "Rework: exclude check-kind nodes from acceptedAndDoneSinceReviewBefore so a round's own verification check node is never counted as an improvement.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1124",
+      "node": "P5-N093",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtVYebLXpraQg9USWw",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T04:33:41Z",
+      "closed": null,
+      "base": "bb07663a0c2340550c9b8b900af9fef07ad0e65a",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of #277's failed verification (T1119): merge main into #277's branch, resolving the vocabulary.md conflict by keeping both appended sections in date order and taking main's side for the service-owned files.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
