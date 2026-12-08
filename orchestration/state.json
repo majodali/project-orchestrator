@@ -41449,6 +41449,27 @@
       "summary": "Finished criterion 8: PR #262 never merged, superseded twice more (T1111→#277, T1124→#281) by reworks fixing a moving main's vocabulary.md conflicts; #281 verified clean and merged as 880e82b7. Round one's file reads unchanged there. Record updated with the full chain. Checks, tests, lint, format, sync_agents pass.",
       "notes": null,
       "taken": "delegated"
+    },
+    {
+      "id": "T1140",
+      "node": "P6-N068",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtxdaN9AhTSMVCZtPs",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T05:29:33Z",
+      "closed": null,
+      "base": "3db3da0aee9820bc898b71cee833ce42e15c4b69",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P6-N068: turn the plan's 18 criteria into the specification the implementer works to, naming the fence, the next step and the acceptance check, or say the plan's list is enough.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
