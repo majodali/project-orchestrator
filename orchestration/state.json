@@ -4853,7 +4853,7 @@
       "kind": "work",
       "title": "The reviewer's verdict on each criterion",
       "outcome": "A verify close records met, not met or not assessed on each criterion, and the table shows the last verification's verdict on each row.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -4902,6 +4902,25 @@
       },
       "done": null,
       "note": "Child B of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the eight items under Criteria of child B in that document. The verdicts field is its The verdict and the column its The status column; neither is reopened. Waits for P5-N126, whose criteria field the verdicts are keyed to. The whole-node judgement, verifyJudgementOf, is unchanged. D625, parked and open on P5-N092, ratifies or strikes the terms criterion verdict and criterion status; its default is to ratify both, and this child's words follow whatever it says. No fence and no acceptance check, for child A's reasons (D429, D532)."
+    },
+    {
+      "id": "P5-N152",
+      "kind": "check",
+      "title": "Verification of The reviewer's verdict on each criterion",
+      "outcome": "P5-N127 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N127",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n092-criterion-status.md",
+        "spec": "docs/specs/p5-n092-criterion-status.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N128",
@@ -45542,7 +45561,7 @@
       "id": "T1175",
       "node": "P5-N127",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsZr6NMZnab2NgKLML",
@@ -45551,11 +45570,11 @@
         "out": null
       },
       "opened": "2026-12-08T15:47:14Z",
-      "closed": null,
+      "closed": "2026-12-08T16:50:55Z",
       "base": "95b4c15bf66ed9e953f338692ecca0f2661372c2",
-      "ref": null,
-      "pr": null,
-      "summary": null,
+      "ref": "8ad12d8a43be9c2582233759fbf252102e7b8896",
+      "pr": "majodali/project-orchestrator-service#237",
+      "summary": "Added verdicts to a verify close (met/not-met/not-assessed per criterion), refusing unknown/repeated ids and a closed close missing one, blocked with none not-met; added the Status column, and fixed the criteria table's wrap CSS which the original commit left targeting the wrong column.",
       "notes": null,
       "taken": "service"
     },
@@ -59241,6 +59260,26 @@
         "node": "P6-N073"
       },
       "text": "GitHub's hourly API limit refused this task's first task_close and every plan_read for 26 minutes, so the round's close waited on the reset rather than the work."
+    },
+    {
+      "id": "IE-185",
+      "at": "2026-12-08T16:50:55Z",
+      "source": "session",
+      "by": "session_015Vm2MsZr6NMZnab2NgKLML",
+      "place": {
+        "node": "P5-N127"
+      },
+      "text": "PR #210 had ~80 unrelated merge commits from being stacked, plus a post-close commit; had to cherry-pick its one real commit onto a fresh branch."
+    },
+    {
+      "id": "IE-186",
+      "at": "2026-12-08T16:50:55Z",
+      "source": "session",
+      "by": "session_015Vm2MsZr6NMZnab2NgKLML",
+      "place": {
+        "node": "P5-N127"
+      },
+      "text": "Playwright chromium.launch() can't find chrome-headless-shell in this sandbox; no browser check runs locally here, verified via CI instead."
     }
   ],
   "flows": {
