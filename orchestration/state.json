@@ -36824,6 +36824,27 @@
       "summary": "Plan step on P2-N262: title, outcome, a plan document with a criteria list for logging every service error, listing them in the UI, and a read-only devops diagnosis tool over CloudWatch and the stack.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1063",
+      "node": "P2-N233",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsVJVnSHJFnFUsxP6v",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T01:13:39Z",
+      "closed": null,
+      "base": "651630d047e440cbb3ce6c802fe8aa84dc6ed534",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of failed verification T1061: fix merge conflict in test/loopFixes.test.ts (tool count) in PR #196's rework, and land the claims-dump criterion (PR #187 still unmerged).",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
