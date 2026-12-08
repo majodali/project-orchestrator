@@ -49798,6 +49798,16 @@
         "node": "P5-N121"
       },
       "text": "T1077: task_close answered Internal Server Error four times. Attempts 1-2 committed nothing (PR #268's checks still running, mergeable unknown); attempt 3 merged the PR at 02:21:35 and committed no state; attempt 4 committed at 02:22:46."
+    },
+    {
+      "id": "IE-78",
+      "at": "2026-12-08T02:24:41Z",
+      "source": "session",
+      "by": "session_015Vm2MuejL8t1DtW55aiuWz",
+      "place": {
+        "tool": "measures_read"
+      },
+      "text": "measures_read's answer runs past 60,000 characters: costPerNodeDone lists every node and every no-cost task in all five windows. Reading one measure costs a session a large part of its context, so sessions will avoid the measures."
     }
   ]
 }
