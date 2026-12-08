@@ -42342,6 +42342,27 @@
       "summary": "Replace the hard-coded tool count in test/loopFixes.test.ts with a sorted, named list of expected tool names, so two PRs that each add a tool conflict in git instead of silently going stale on main.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1157",
+      "node": "P2-N271",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqTFRBvtkuvQLaA1we",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T07:53:27Z",
+      "closed": null,
+      "base": "47fa0c9b7be94ba1897887b9f0ea10c3b817f590",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework T1117/PR #224: merge main into the stale-task-deadline branch to resolve conflicts in loop.ts, stateTools.ts and loopFixes.test.ts, keeping both sides; reopen as a new PR.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
