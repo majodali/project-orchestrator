@@ -40,6 +40,8 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- Lead time by complexity level and by value level (P5-N142) [majodali/project-orchestrator-service] [specified]
+- Field rules for every field the node record carries (P5-N143) [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The rework rule on the pages (P2-N256) [executing]
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified]
@@ -53,7 +55,6 @@ Gated nodes:
 - Verification of The review of the entire tree's titles and when it recurs (P5-N136) [specified] — T1119
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [executing] — T1107
 - Verification of Each improvement confirmed against its figure (P5-N146) [majodali/project-orchestrator-service] [specified] — T1118
-- Verification of Complexity and delivered value recorded on a node (P5-N144) [majodali/project-orchestrator-service] [specified] — T1114
 - Every error the service catches, on an errors page in the UI (P2-N266) [majodali/project-orchestrator-service] [executing] — T1104
 - The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [executing] — T1117
 
@@ -70,7 +71,6 @@ Gated nodes:
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
 - Each improvement confirmed against its figure (P5-N118) [majodali/project-orchestrator-service] [verifying]
 - Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service] [broken-down]
-- Complexity and delivered value recorded on a node (P5-N141) [majodali/project-orchestrator-service] [verifying]
 - Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -93,8 +93,6 @@ Gated nodes:
 - Allegro's migration to the orchestrator's model (P6-N013) [majodali/allegro] [identified] — after Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]
 - The UI's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
 - A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [identified] — after Running custom tools at set points in a node's work (P6-N007)
-- Lead time by complexity level and by value level (P5-N142) [majodali/project-orchestrator-service] [specified] — after Complexity and delivered value recorded on a node (P5-N141) [majodali/project-orchestrator-service]
-- Field rules for every field the node record carries (P5-N143) [specified] — after Complexity and delivered value recorded on a node (P5-N141) [majodali/project-orchestrator-service]
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
 - The order of work read from the edges (P3-N029) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service], This project's nodes in the outcome-and-edge form (P3-N008)
@@ -1239,13 +1237,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Lead time is read beside a node's complexity, estimated by its planner before the work, and the value it delivered, rated by the owner and inherited down, with the unrated counted and named.
     after P5-N114 · [plan](plans/p5-n121-lead-time-correlation.md), [spec](specs/p5-n121-lead-time-correlation.md)
     Note: Added by the break down task T974, 2026-12-07, and not one of the ten children of P5-N101's specification. It carries the second half of D605, answered after that specification was written, which the ten do not cover. The owner's words: "I agree with adding lead time, but we also need a way to correlate lead time with complexity and delivered value. Both of these depend on the target domain model, if there is one, so these may need to wait, or be entered as estimates." Lead time itself is the seventh value measure and belongs to the measures child, P5-N114. This node is the correlation: where a node's complexity and the value it delivered come from, how each is recorded when the project has no target domain model to take it from, and how the view shows lead time against them. Entered identified, not specified, for two reasons. Nothing in the plan or the specification settles how complexity or delivered value is estimated, so a planner decides it rather than an implementer guessing. And the owner's answer says the two may need to wait: waiting here holds nothing else, because no other child depends on this one. It waits for P5-N114, which gives it lead time to read. Enters with no fence, as its siblings in the service repository do, and gains one with an acceptance check before its execute task opens (the specification, The fence, and why nothing carries an acceptance check).
-    - **Complexity and delivered value recorded on a node** (P5-N141, verifying) [majodali/project-orchestrator-service]
+    - **Complexity and delivered value recorded on a node** (P5-N141, done 2026-12-08) [majodali/project-orchestrator-service]
       A node can carry a complexity its planner estimated before the work and a delivered value only the owner writes, each with its basis, both read on the node's own panel beside its lead time.
       [plan](plans/p5-n121-lead-time-correlation.md), [spec](specs/p5-n121-lead-time-correlation.md)
       Note: Child 1 of the three P5-N121's specification cuts (docs/specs/p5-n121-lead-time-correlation.md, The children as they are to be entered), entered by the break down task T1090, 2026-12-08. Its criteria are P5-N121's 1 to 8, 13, 14, 16 and 17, kept at the parent's numbering so the specification's table reads straight across; 16 binds every child. What that specification adds for this child. Both fields are declared as `added` is — `.optional()` with no default, no record migrating, a file without the key validating (`src/model/schema.ts:243`, `timestamp` at 94 being the type `at` takes) — and both stay out of `scopeOf` (`src/model/loop.ts:861`), as `budget` and `mergeRule` do, because the owner rates a node while it is `verifying`, which is exactly when a verify task stands open on it (refinement 1, criterion 17). `complexity` is applied beside `criteria` in the specify close's one block (`loop.ts:1480`-`1512`), at a `closed` close only. The stage gate and the author gate refuse in `updateNode`'s own idiom (`src/model/mutations.ts:273`), naming what stands and that nothing was committed. The owner's control is a POST route of its own, writing as the view's node action does (`src/view/routes.ts:2248`) and setting no `WriteEventKind`, as a notice sets none. The inheritance walk — nearest ancestor by `parent` carrying a `value` — is one function, computed at read time and written nowhere, which child 2 reads too. Enters with no fence: the registry holds none over the service repository, a root fence is the owner's, and D609 on P5-N096 already asks for one. It gains a fence and an acceptance check by `node_update` before its execute task opens (the specification, The fence, and why nothing carries an acceptance check).
-      - check: **Verification of Complexity and delivered value recorded on a node** (P5-N144, specified) [majodali/project-orchestrator-service]
-        P5-N141 is verified against its outcome.
-        [plan](plans/p5-n121-lead-time-correlation.md), [spec](specs/p5-n121-lead-time-correlation.md)
     - **Lead time by complexity level and by value level** (P5-N142, specified) [majodali/project-orchestrator-service]
       `measures_read` answers lead time by complexity level and by value level, each cell with its count and a thin cell null with its reason, and the measures page shows both tables with their coverage.
       after P5-N141 · [plan](plans/p5-n121-lead-time-correlation.md), [spec](specs/p5-n121-lead-time-correlation.md)

@@ -5024,7 +5024,7 @@
       "kind": "work",
       "title": "Complexity and delivered value recorded on a node",
       "outcome": "A node can carry a complexity its planner estimated before the work and a delivered value only the owner writes, each with its basis, both read on the node's own panel beside its lead time.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N121",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -5086,7 +5086,7 @@
         "spec": "docs/specs/p5-n121-lead-time-correlation.md"
       },
       "added": "2026-12-08T03:01:45Z",
-      "done": null,
+      "done": "2026-12-08",
       "note": "Child 1 of the three P5-N121's specification cuts (docs/specs/p5-n121-lead-time-correlation.md, The children as they are to be entered), entered by the break down task T1090, 2026-12-08. Its criteria are P5-N121's 1 to 8, 13, 14, 16 and 17, kept at the parent's numbering so the specification's table reads straight across; 16 binds every child.\n\nWhat that specification adds for this child. Both fields are declared as `added` is — `.optional()` with no default, no record migrating, a file without the key validating (`src/model/schema.ts:243`, `timestamp` at 94 being the type `at` takes) — and both stay out of `scopeOf` (`src/model/loop.ts:861`), as `budget` and `mergeRule` do, because the owner rates a node while it is `verifying`, which is exactly when a verify task stands open on it (refinement 1, criterion 17). `complexity` is applied beside `criteria` in the specify close's one block (`loop.ts:1480`-`1512`), at a `closed` close only. The stage gate and the author gate refuse in `updateNode`'s own idiom (`src/model/mutations.ts:273`), naming what stands and that nothing was committed. The owner's control is a POST route of its own, writing as the view's node action does (`src/view/routes.ts:2248`) and setting no `WriteEventKind`, as a notice sets none. The inheritance walk — nearest ancestor by `parent` carrying a `value` — is one function, computed at read time and written nowhere, which child 2 reads too.\n\nEnters with no fence: the registry holds none over the service repository, a root fence is the owner's, and D609 on P5-N096 already asks for one. It gains a fence and an acceptance check by `node_update` before its execute task opens (the specification, The fence, and why nothing carries an acceptance check)."
     },
     {
@@ -5094,7 +5094,7 @@
       "kind": "check",
       "title": "Verification of Complexity and delivered value recorded on a node",
       "outcome": "P5-N141 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N141",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5105,7 +5105,7 @@
         "plan": "docs/plans/p5-n121-lead-time-correlation.md",
         "spec": "docs/specs/p5-n121-lead-time-correlation.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -40250,7 +40250,7 @@
       "id": "T1114",
       "node": "P5-N144",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtSveMZSHcptYpA8UX",
@@ -40259,13 +40259,39 @@
         "out": null
       },
       "opened": "2026-12-08T04:12:01Z",
-      "closed": null,
+      "closed": "2026-12-08T04:21:58Z",
       "base": "2d49a34e4448306f6155102a791e9b564960f89c",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N141 (complexity and delivered value recorded on a node) against its twelve criteria at the head of its pull requests, including the conflict and CI state that refused the previous round's close.",
+      "ref": "664fe230c5d12fddbc820f0f4664a606b5f1eedb",
+      "pr": "majodali/project-orchestrator-service#219",
+      "summary": "All twelve criteria met at PR #219 head 664fe230, which carries #218's work plus main: build, 2104 tests, lint and format pass locally and all seven CI checks are green; no service-owned file touched; branches distinct. The loopFixes tool-count fix corrects a test already failing at main (D646).",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "P5-N141 executed with no fence and no acceptance check, though its specification (The fence) says each service-side child gains both by node_update before its execute task opens."
+        },
+        {
+          "kind": "process",
+          "text": "test/loopFixes.test.ts's tool count was already failing at the branch point: at main f1818b79 it expects 33 and gets 35. #219's 33->35 is D646's permitted correction, proven by running it at main."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 3's \"carried into docs/process/state-model.md\" is not yet true upstream: levelScale.ts cites the plan at 6b6b4bca. Child 3 (P5-N143, criterion 15) must move the scales and this citation."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 16 names `npm run check`, which the service repository has no script for (npm: missing script). Build, test, lint and format exist and pass. The wording binds children 2 and 3 too."
+        },
+        {
+          "kind": "defect",
+          "text": "nodePanel's lead-time line is omitted entirely when a done node carries no `added` field (552 of 553 nodes today), rather than the dash-with-its-reason idiom the view uses for a thin cell."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test asserts directly that a state file without `complexity` or `value` validates (criteria 1, 2); it rests on `.optional()` with no default and on the 2104 tests over states lacking both."
+        }
+      ]
     },
     {
       "id": "T1115",
