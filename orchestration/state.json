@@ -49091,9 +49091,11 @@
         "Add devops to the role argument of task_next and task_open and to how-we-work's The roles, so the plan can offer it a step"
       ],
       "default": "A role page only: its sessions take tasks as implementer, and the read-only tool is open to any bearer-token holder",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1062 at close.",
+      "chosen": "A role page only: its sessions take tasks as implementer, and the read-only tool is open to any bearer-token holder",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3. All four confirmed as recommended",
       "standing": false,
       "source": null
     },
