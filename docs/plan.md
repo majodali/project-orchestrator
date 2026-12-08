@@ -55,6 +55,7 @@ Gated nodes:
 ## In flight
 
 - A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [identified] — T1208
+- Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service] [specified] — T1209
 
 ## In progress, children carry the work
 
@@ -684,6 +685,9 @@ Documents: [plan](plans/orchestration-service.md).
     The UI, the health check and the MCP endpoint answer at orchestrator.collab-build.net with a valid certificate, declared in the template, with the old address still working.
     [plan](plans/p2-n290-owner-domain.md), [spec](specs/p2-n290-owner-domain.md) · 5 open decisions
     Note: Added at the owner's instruction, 2026-12-08 ("The domain will be orchestrator.collab-build.net. Let me know how to apply the IAM changes."). The owner has collab-build.net registered in Route 53 with a hosted zone. The UI is served by the HTTP API at /view; the direction agreed is an API Gateway custom domain declared in template.yaml (SAM's Domain property: the domain name, the API mapping and the alias record), with an ACM certificate in the API's region validated through the hosted zone. No CloudFront, and a subdomain, not the apex. The deploy role needs new statements (ACM, API Gateway domain names, records in that one hosted zone). They go in ops/iam/deploy-role.policy.json and its page; the owner merges that pull request and approves the Ops apply run's apply job in the operations environment (docs/runbook.md, O11). The plan step checks whether the operations boundary allows them; a change to a bootstrap document is the owner's own console sitting. Criteria for the plan step to refine: 1. https://orchestrator.collab-build.net/view serves the UI with a valid certificate, and /health and /mcp answer there too. 2. The domain name and the hosted zone id arrive as deploy parameters, not literals in src/; neither is a secret. The preview stack is unaffected or gets its own name, as the plan decides. 3. The execute-api address keeps working: the .mcp.json enlistment, the scheduled tasks and the GitHub App's webhook need no change on the day. Moving each to the new name is listed, not done. 4. The plan names anything in the UI or its sign-in tied to the host name, and the work handles it. 5. The deploy role's new statements are the least that works, scoped to the one hosted zone and the one domain name, and applied through Ops apply. 6. The runbook says how to remove the domain again. 7. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the route check pass. A pull request that changes ops/ or .github/ is merged by the owner (D509).
+    - check: **Verification of UI served under the owner's domain** (P2-N292, specified) [majodali/project-orchestrator-service]
+      P2-N290 is verified against its outcome.
+      [plan](plans/p2-n290-owner-domain.md), [spec](specs/p2-n290-owner-domain.md)
 - **Preview stacks made on demand, one for each verification** (P2-N251, identified) [majodali/project-orchestrator-service]
   A verification that needs a preview gets a stack of its own, made when asked for and deleted when the verification is done, several at once, with no reservation to wait for.
   after P2-N233

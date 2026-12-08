@@ -47449,6 +47449,27 @@
       "summary": "Plan child C of P5-N092: a criterion may name the automated test that implements it, and the criterion table shows that test's last result and when it ran. Deliver title, outcome, criteria and a revised plan document under D624's answer.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1209",
+      "node": "P2-N292",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqmNaUFjKqqw6ZEdxT",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T23:39:23Z",
+      "closed": null,
+      "base": "af6cdd3cbc3e74d3f29d1f85778c6027eab0ca7b",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N290 (UI served under the owner's domain) against its criteria and outcome: read the newest pull request per repository at head, check each criterion, the checks, the branch and the service-owned files, and close with the verdict.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
