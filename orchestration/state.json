@@ -36551,6 +36551,27 @@
       "summary": "Add per-criterion verdicts field on verify close, with refusals, verdictsAbsent handling, and a status column in the criteria table.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1061",
+      "node": "P2-N260",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuskRKiKoGQYeCDsyx",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T01:04:24Z",
+      "closed": null,
+      "base": "c7d14cfd8099dbde16c3371add30bafa9d529951",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N233 (First IAM change applied from source control with containment proven) against its criteria and outcome, reading the service repository read-only.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
