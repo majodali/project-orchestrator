@@ -7108,6 +7108,10 @@
         {
           "id": "8",
           "text": "npm run check, npm test, npm run typecheck, npm run lint and npm run format pass, and the pull request changes no file the service owns."
+        },
+        {
+          "id": "9",
+          "text": "The second repository's orientation test passes and is recorded in docs/plans/p2-n006-pilot-adoption-record.md: a fresh session in majodali/methodology-tools, given only that repository's README, states what is done, what is next and what waits on the owner within five minutes, and the owner confirms it from the view within one minute. The record gives the date, the session's tool-call count and the owner's confirmation, as the first repository's did (D070). The owner's confirmation is an ask at close; a session never records it for them."
         }
       ],
       "after": [
