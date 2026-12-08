@@ -51874,9 +51874,11 @@
         "Ratify some and strike the rest, naming which"
       ],
       "default": "Ratify all three",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1095 at close.",
+      "chosen": "Ratify all three",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. The owner wrote D75; the three terms are D675's.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D75 - three terms ratified",
       "standing": false,
       "source": null,
       "parked": true
