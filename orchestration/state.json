@@ -42212,6 +42212,27 @@
       "summary": "Reworked P6-N069 for T1149's four unmet criteria: added a journal-derived-origin test (no rationale, decision_open line alone), a blind open_decisions test naming node, extended the consistency test to cover open_decisions via plan_read, and named src/view/routes.ts and src/triager/ as the two surfaces that read the store directly and never reach the withheld-account helper.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1153",
+      "node": "P6-N071",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mr9fmB96hVbzz2gtyy",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T06:39:22Z",
+      "closed": null,
+      "base": "83c54e1cdaeb2762e2c5f453a06efc00c5371531",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P6-N069, the withheld worker account in the service's three reads, against its criteria and outcome; second round after T1149 found criteria 2, 12, 13 and 14 unmet.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
