@@ -15096,7 +15096,7 @@
       "kind": "work",
       "title": "A request killed at its limit on the errors page",
       "outcome": "The errors page lists every request killed at its limit in the last 24 hours, read from the function's own log group under one scoped read permission, and still renders when that read cannot be made.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N262",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -15139,6 +15139,25 @@
       "added": "2026-12-08T03:47:23Z",
       "done": null,
       "note": "The second of P2-N262's four children (the plan's §2 and §4, the specification's §6): the first AWS read, one action on one resource. A request killed at 29 seconds writes no line of its own, so the errors page reads the function's own log group for it as it renders.\n\nEntered `specified`: its criteria are the parent's 5, 6, 7 and 14, restated here, with the parent's criterion 15 narrowed to this repository's checks and one criterion added — criterion 5, which carries the specification's §9 masking onto what this read puts on the page, because the parent's criterion 9 names E3 alone and this child shows platform lines first.\n\nIts permission is the plan's first finding: `template.yaml`'s `Policies:` is written by CloudFormation under the deploy role's `IamExecutionRoleManagement` statement, so it lands by an ordinary deploy — no `ops/iam` document, no `operations` approval and no wait on P2-N233."
+    },
+    {
+      "id": "P2-N291",
+      "kind": "check",
+      "title": "Verification of A request killed at its limit on the errors page",
+      "outcome": "P2-N267 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N267",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n262-service-errors.md",
+        "spec": "docs/specs/p2-n262-service-errors.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N268",
@@ -46476,7 +46495,7 @@
       "id": "T1196",
       "node": "P2-N267",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuVC6SwKiWEp5fBCuo",
@@ -46485,11 +46504,11 @@
         "out": null
       },
       "opened": "2026-12-08T22:18:56Z",
-      "closed": null,
+      "closed": "2026-12-08T22:26:00Z",
       "base": "49c66d178c1a96b993d5dae1efdcdad2b5d0af20",
-      "ref": null,
-      "pr": null,
-      "summary": "Continue P2-N267 execute: D689 answered criterion 3 (wait for real production occurrence post-merge); finish remaining work and get PR #226 green for merge.",
+      "ref": "31755c34a543cbe4d64c7dda4947314be8f36dc4",
+      "pr": "majodali/project-orchestrator-service#239",
+      "summary": "Rebuilt superseded PR #226 onto a new branch per D617 after D689 answered criterion 3's deferral; merged current main, re-ran build/test/lint/format/sam validate/ops-iam drift — all pass. Criteria 1,2,4,5,6 met; criterion 3 deferred to a real production occurrence per D689, recorded on the node's note when observed.",
       "notes": null,
       "taken": "service"
     },
