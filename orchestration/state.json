@@ -6980,6 +6980,36 @@
       "stage": "executing",
       "parent": "P2-N006",
       "repository": "majodali/methodology-tools",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "methodology-tools' .claude/settings.json registers SessionStart with command node \"${CLAUDE_PROJECT_DIR}/plugin/scripts/session_start.ts\", timeout 300, and PostToolUse with matcher mcp__project-orchestrator__task_close and command node \"${CLAUDE_PROJECT_DIR}/plugin/scripts/task_cost_hook.ts\", timeout 40 — the lines this repository's own .claude/settings.json carries — and enableAllProjectMcpServers stays true."
+        },
+        {
+          "id": "2",
+          "text": "Every file in C1's methodology-tools list is there at the same relative path, each carrying the generator's \"do not edit here\" header."
+        },
+        {
+          "id": "3",
+          "text": "No copy is hand-edited: re-running the generator against the branch leaves no diff, and --check reports no drift."
+        },
+        {
+          "id": "4",
+          "text": "A session started in methodology-tools after the merge has its systemMessage summary and its additionalContext brief quoted in the pull request body, with the node the brief offered."
+        },
+        {
+          "id": "5",
+          "text": "The hooks' Node preflight passes in that session, or its refusal is quoted with what was required and what was found (RU-013)."
+        },
+        {
+          "id": "6",
+          "text": "The pull request body says how the role pages were reached — the plugin loading from checked-in settings, or the vendored copies — and what the session saw of each. Either answer meets this criterion (RU-019)."
+        },
+        {
+          "id": "7",
+          "text": "The pull request changes no file the service owns in methodology-tools, and plan-state check there reports no violation at its head."
+        }
+      ],
       "after": [
         "P2-N180",
         "P2-N181"
