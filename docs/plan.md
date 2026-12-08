@@ -24,7 +24,6 @@ Gated nodes:
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Fires that start no session: cause fixed and shown in the UI (P2-N252) [majodali/project-orchestrator-service] [executing]
 - The rework rule on the pages (P2-N256) [executing]
-- A write that answers an error only when nothing was committed (P2-N258) [majodali/project-orchestrator-service] [executing]
 
 ## In flight
 
@@ -38,6 +37,7 @@ Gated nodes:
 - The project's measures and their trend in the UI (P5-N114) [majodali/project-orchestrator-service] [verifying] — T1064
 - First IAM change applied from source control with containment proven (P2-N233) [majodali/project-orchestrator-service] [verifying] — T1063
 - Service errors logged, listed in the UI and diagnosed by a devops agent (P2-N262) [majodali/project-orchestrator-service] [identified] — T1062
+- A write that answers an error only when nothing was committed (P2-N258) [majodali/project-orchestrator-service] [executing] — T1067
 - Tasks closed early when their session goes quiet (P2-N261) [majodali/project-orchestrator-service] [identified] — T1066
 
 ## In progress, children carry the work
