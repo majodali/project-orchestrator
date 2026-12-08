@@ -5116,7 +5116,7 @@
       "kind": "work",
       "title": "Lead time by complexity level and by value level",
       "outcome": "`measures_read` answers lead time by complexity level and by value level, each cell with its count and a thin cell null with its reason, and the measures page shows both tables with their coverage.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N121",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -5152,7 +5152,7 @@
         "spec": "docs/specs/p5-n121-lead-time-correlation.md"
       },
       "added": "2026-12-08T03:02:48Z",
-      "done": null,
+      "done": "2026-12-08",
       "note": "Child 2 of the three P5-N121's specification cuts (docs/specs/p5-n121-lead-time-correlation.md, The children as they are to be entered), entered by the break down task T1090, 2026-12-08. Its criteria are P5-N121's 9 to 12 and 16, kept at the parent's numbering; 16 binds every child. It waits on P5-N141, whose two fields it reads, and reuses that child's inheritance walk rather than writing a second one.\n\nWhat that specification adds for this child. `leadTime` (`src/model/projectMeasures.ts:484`) already answers a `detail` of `count` and `excludedForNoAddedField`, and `MeasureFigure` (28) types `detail` as `Record<string, unknown>`, so the new keys join the two rather than replacing them and need no schema change (refinement 2): `byComplexity`, `byValue`, `coverage`, `minimumPerCell` and `excludedCheckNodes`. A cell is `{ median, count }`, or `{ median: null, count, reason }` below `minimumPerCell`. Both tables count `kind: \"work\"` only, because a check node has no plan or specify step and so can carry no complexity, and 224 of the 485 done nodes are verifications (refinement 3); `excludedCheckNodes` names the check nodes done in the window that carried an `added` field. The page's lead-time panel is new — the measures page (`src/view/measuresPage.ts:44`) shows no `detail` today — and reads the nearest window, the last 7 days, naming it, `cell` (35) being the dash-with-`title`-reason idiom a thin cell reuses (refinement 4). `minimumPerCell` joins `ImproveSettings` (`src/improve/settings.ts:38`) parsed as `causeParent` is, default 3, and the pull request names the value it ran with.\n\nD670 stands open and parked on P5-N121: whether lead time's own figure excludes check nodes too. Its default leaves the figure as D605 defined it, which is what this child is built on; the headline `leadTime.value` is P5-N114's delivered figure and this child does not change it unless the owner's answer says to.\n\nEnters with no fence, as P5-N141 does, for the same reason, and gains one with an acceptance check by `node_update` before its execute task opens."
     },
     {
@@ -5160,7 +5160,7 @@
       "kind": "check",
       "title": "Verification of Lead time by complexity level and by value level",
       "outcome": "P5-N142 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N142",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5171,7 +5171,7 @@
         "plan": "docs/plans/p5-n121-lead-time-correlation.md",
         "spec": "docs/specs/p5-n121-lead-time-correlation.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -40819,7 +40819,7 @@
       "id": "T1128",
       "node": "P5-N148",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MstXjbDJPp2fHSQk5F",
@@ -40828,13 +40828,39 @@
         "out": null
       },
       "opened": "2026-12-08T04:40:53Z",
-      "closed": null,
+      "closed": "2026-12-08T04:52:31Z",
       "base": "6531ce08ac60384bb7388d947d2dcee952bcf7cf",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N142, Lead time by complexity level and by value level, against its criteria and outcome: the cells by complexity level and by value level, the method and the figures recorded, and that the work stayed inside the node.",
+      "summary": "Verified P5-N142 at #223 head 4e27284: criteria 9, 10, 11, 12 and 16 all met. build, test (2113 pass), lint and format pass; npm run check has no script in this repository. No service-owned file touched. Recorded a defect: leadTime answers no coverage for a window with no node carrying added.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "defect",
+          "text": "leadTime answers no coverage and no tables for a window where no done node carries `added` - 4 of 5 windows at fedd083 - though coverage counts all done work nodes regardless of `added`."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 16 names `npm run check`, which the service repository has no script for (Missing script: \"check\"). Second recurrence; T1114 recorded it on P5-N141."
+        },
+        {
+          "kind": "process",
+          "text": "P5-N142 gained neither the fence nor the acceptance check the specification said each service-side child gains by node_update before its execute task opens. P5-N141 closed done the same way."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test asserts what leadTime answers for a window whose done nodes carry no `added`; the absence is covered at the page, not at the tool answer."
+        },
+        {
+          "kind": "documentation",
+          "text": "The pull request names the default, 3, and the parse rule, but not that improve.minimumPerCell is absent from orchestration/orchestrator.json, so criterion 10's \"value it ran with\" must be inferred."
+        },
+        {
+          "kind": "process",
+          "text": "Three existing leadTime tests had their call sites changed for the new fourth argument. Judged inside the node, no assertion altered, recorded so the judgment is on the record."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -53132,6 +53158,16 @@
         "node": "P5-N148"
       },
       "text": "task_close for T1128 on P5-N148 (verify) refused at 2026-12-08T04:50:52Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
+    },
+    {
+      "id": "IE-123",
+      "at": "2026-12-08T04:52:31Z",
+      "source": "session",
+      "by": "session_015Vm2MstXjbDJPp2fHSQk5F",
+      "place": {
+        "node": "P5-N148"
+      },
+      "text": "gh api is refused for majodali/project-orchestrator-service, so a reviewer reads it from a clone and cannot enumerate its pull requests to prove a branch was used by no other one."
     }
   ]
 }
