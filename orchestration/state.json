@@ -52020,9 +52020,11 @@
         "Add a node in the service to recognize a review node by a field rather than its title, then set reviewParent to P5-N101"
       ],
       "default": "improve.reviewParent stays unset until the owner or a task sets it: review_due_check warns and adds no review node, so no review runs. This reviewer changes no file. Recommended answer: set it to P5-N101 and accept the first review on 2026-12-15.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1102 at close.",
+      "chosen": "Set improve.reviewParent to P5-N101, and improve.reviewIntervalDays to 2 until the open issues are worked through",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. The attached assistant opens the pull request to orchestration/orchestrator.json and the owner merges it.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D680 - agreed. Except weekly is not often enough right now. Let's go with every two days until we work through all issues.",
       "standing": false,
       "source": null
     },
