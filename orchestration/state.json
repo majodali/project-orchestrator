@@ -48754,9 +48754,11 @@
         "rework child A to the literal GET-poll design, setting aside D601's later answer"
       ],
       "default": "correct the specification to describe the webhook mechanism, matching this PR",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1059 at close.",
+      "chosen": "correct the specification to describe the webhook mechanism, matching this PR",
+      "decided": "2026-12-08",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 90 of 100. A repeat of D601, which the owner answered with the webhook: the specification is corrected to the mechanism the owner chose. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
