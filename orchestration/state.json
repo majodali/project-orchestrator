@@ -42959,6 +42959,27 @@
       "summary": "Verify P2-N272, each open task's last update and deadline in the UI, against its criteria and outcome.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1171",
+      "node": "P2-N285",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mr1BJ26RfSAQKrpEgY",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T09:58:59Z",
+      "closed": null,
+      "base": "ef4fdda06b90cebdbe1091f52690d47a3cca45b3",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N273, the deadline cutover and the pages telling sessions to report, against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

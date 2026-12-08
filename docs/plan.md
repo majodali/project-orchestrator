@@ -59,6 +59,7 @@ Gated nodes:
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - Verification of Each open task's last update and deadline in the UI (P2-N286) [majodali/project-orchestrator-service] [specified] — T1170
+- Verification of Cutover: the deadline switched on, and the pages that tell sessions to report (P2-N285) [specified] — T1171
 
 ## In progress, children carry the work
 
@@ -709,6 +710,9 @@ Documents: [plan](plans/orchestration-service.md).
     The process and role pages state the deadline, the node's estimate and the progress report, and the same pull request flips taskLiveness.enabled to true, so the deadline begins closing tasks only once sessions have been told how to stay alive.
     after P2-N270, P2-N271 · [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
     Note: Child D of P2-N261, entered by its break down task T1113. The specification's §2, §10 and §11 are the depth. After child B (P2-N271), because this repository never documents behaviour that is not deployed, and after child A (P2-N270), because the taskLiveness section this child flips to true is the one child A adds - a dependency the specification's table (§11) omits, named in the plan as this break down's one finding. The parent's criterion 16 is here rather than on child C: a run closed by the window, not by the 24-hour cap, needs taskLiveness.enabled true, which only this child sets. Unfenced while D682 is open: no fence in the registry admits orchestration/orchestrator.json, and a root fence is the owner's.
+    - check: **Verification of Cutover: the deadline switched on, and the pages that tell sessions to report** (P2-N285, specified)
+      P2-N273 is verified against its outcome.
+      [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
 - **Scheduled task prompts reduced to a few lines** (P2-N265, broken-down)
   Each of the five scheduled tasks stores at most five lines: the role, the page to follow and the instruction to claim unasked. Every other rule those prompts held is on a page a session can edit.
   [plan](plans/p2-n265-scheduled-task-prompts.md), [spec](specs/p2-n265-scheduled-task-prompts.md) · 2 open decisions
