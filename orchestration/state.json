@@ -2174,7 +2174,7 @@
       "kind": "work",
       "title": "The blind read in the process pages",
       "outcome": "This repository's task loop, how-we-work page, vocabulary and reviewer page carry the blind read, the worker-raised decision, the window and the two routes the service does not close, and the service pin carries child A.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N068",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
@@ -2233,6 +2233,25 @@
       "added": "2026-12-08T05:46:56Z",
       "done": null,
       "note": "Child B of P6-N068 (its specification, The children as field values). Criteria: the ten of Criteria of child B, the pages, in docs/specs/p6-n068-no-route-to-the-worker.md, carried on this node. Waits for P6-N069 (RU-018, a real dependency): it describes what P6-N069 enforces, and criterion 7's service pin must carry that commit.\n\nFence p6-n006-pages-and-copies, the existing derived fence that reaches plugin/agents/, so the generated copy of the reviewer's page is synced in the same pull request (D580, D665); no new fence is added. No acceptance check (D532).\n\nD692 and D693 are parked on the parent; criteria 2 and 4 follow their defaults and are met by whichever way each answer falls."
+    },
+    {
+      "id": "P6-N072",
+      "kind": "check",
+      "title": "Verification of The blind read in the process pages",
+      "outcome": "P6-N070 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N070",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n068-no-route-to-the-worker.md",
+        "spec": "docs/specs/p6-n068-no-route-to-the-worker.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N001",
@@ -42388,7 +42407,7 @@
       "id": "T1154",
       "node": "P6-N070",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsmAj6pJUMEfvYY5du",
@@ -42397,11 +42416,11 @@
         "out": null
       },
       "opened": "2026-12-08T07:51:35Z",
-      "closed": null,
+      "closed": "2026-12-08T07:59:26Z",
       "base": "b6f8ce2393c23c7eb1cb84c94008da88dc6c0390",
-      "ref": null,
-      "pr": null,
-      "summary": "Add the blind read to task-loop.md, how-we-work.md, vocabulary.md and reviewer.md; sync plugin agents; bump service pin.",
+      "ref": "80d42c4b29cf7735300da4f2edb5b5707689878e",
+      "pr": "majodali/project-orchestrator#293",
+      "summary": "Added the blind read's worker-raised decision, the two session-taking reads, the three surfaces' withholding/keeping, the window, and the two outside routes (D692 default) to task-loop.md; pointed how-we-work.md's sentence at both reads; added a Proposed vocabulary row pair pending D693; updated reviewer.md and synced plugin copy; bumped the service pin to aca439e (carries child A).",
       "notes": null,
       "taken": "service"
     },
