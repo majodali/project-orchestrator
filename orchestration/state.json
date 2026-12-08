@@ -45658,7 +45658,7 @@
       "id": "T1179",
       "node": "P6-N073",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqQHZNeHqTu53DBhWV",
@@ -45667,13 +45667,39 @@
         "out": null
       },
       "opened": "2026-12-08T15:53:09Z",
-      "closed": null,
+      "closed": "2026-12-08T16:33:56Z",
       "base": "7f18d0d349763a1d06c2bc4774dbcbb4d4d4b12c",
       "ref": null,
       "pr": null,
-      "summary": "Higher review of P6-N068, Blind review with no route to the worker's account: judge it against its specification's six questions, from the pull requests at their heads.",
+      "summary": "Questions 2-6: yes. Question 1: the three named surfaces withhold, but two reads the plan never surveyed answer a worker-raised decision in full with the setting on - plan_read with no node, and run_read with node (probed at pin aca439e). The outcome's \"no service read\" clause is unmet; the scope is the owner's.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "defect",
+          "text": "plan_read with no `node` answers openDecisions as raw records: a parked worker-raised decision's question in full to a blind reviewer. Not node-scoped, reaches no helper (stateTools.ts:1990)."
+        },
+        {
+          "kind": "defect",
+          "text": "run_read with `node` answers parkedDecisions as id, question and chosen, with no session check and no withholding (stateTools.ts:6468). Needs a run on the node, as a budgeted run has."
+        },
+        {
+          "kind": "defect",
+          "text": "The same bare plan_read answers openTasks as raw records, so an open execute task's summary, notes and showcase are unwithheld; a descendant in rework could have one."
+        },
+        {
+          "kind": "documentation",
+          "text": "task-loop.md's boundary paragraph names state.json and the journal in git, not docs/plan.md and docs/plan-register.md, which render every decision's question and chosen (render.ts:113, :299)."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/vocabulary.md's two rows still sit under \"Proposed 2026-12-08\" though D693 ratified both on 2026-12-08. D700 puts the relabel on the session that closed D693; it has not happened yet."
+        },
+        {
+          "kind": "process",
+          "text": "A service-fired reviewer session holds every tool on the server, run_read and bare plan_read included, which reviewer.md's tool list omits. That list does not bound what a blind reviewer can read."
+        }
+      ]
     },
     {
       "id": "T1180",
@@ -57132,6 +57158,22 @@
       "rationale": "Asked by T1180 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D709",
+      "node": "P6-N073",
+      "question": "P6-N068's outcome says \"no service read gives a reviewer the worker's account\", but two reads the plan never surveyed still answer a worker-raised decision's question in full while review.withholdWorkerAccount is on: plan_read with no `node` (its `openDecisions` block is not node-scoped and reaches no withholding helper) and run_read with `node` (its `parkedDecisions` block needs no `session` at all). Both probed against the pin aca439e; D626 on P6-N050 was exactly this shape - parked, unanswered, worker-raised - while T995 verified it. How far does this node reach?",
+      "options": [
+        "Close both reads under this node: a third child under P6-N068 routing plan_read's openDecisions and openTasks and run_read's parkedDecisions through the same helper, then verify P6-N068 again",
+        "Record both as a further boundary in docs/process/task-loop.md, as D692 recorded the two routes outside the service, and read P6-N068's outcome as the three surfaces it names",
+        "Close P6-N068 now and add a node on P6-N001's line, after it, that closes both reads before P6-N012 turns the setting on"
+      ],
+      "default": "Close both reads under this node: a third child under P6-N068 routing plan_read's openDecisions and openTasks and run_read's parkedDecisions through the same helper, then verify P6-N068 again",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1179 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -59123,6 +59165,36 @@
         "node": "P2-N287"
       },
       "text": "A reviewer session cannot read a service-repo pull request body: the API needs the repo attached with push credentials. Used the children's review reports and the diffs instead."
+    },
+    {
+      "id": "IE-182",
+      "at": "2026-12-08T16:33:56Z",
+      "source": "session",
+      "by": "session_015Vm2MqQHZNeHqTu53DBhWV",
+      "place": {
+        "node": "P6-N073"
+      },
+      "text": "A fired reviewer session cannot reach the service repository through the GitHub API (unattached), so a child's pull-request checks come from its review report or a clone."
+    },
+    {
+      "id": "IE-183",
+      "at": "2026-12-08T16:33:56Z",
+      "source": "session",
+      "by": "session_015Vm2MqQHZNeHqTu53DBhWV",
+      "place": {
+        "node": "P6-N073"
+      },
+      "text": "Verifying a \"no route\" outcome needs the service's whole read surface; nothing in the plan or the state names it, so each reviewer re-derives it by grep. The plan's own survey missed two reads."
+    },
+    {
+      "id": "IE-184",
+      "at": "2026-12-08T16:33:56Z",
+      "source": "session",
+      "by": "session_015Vm2MqQHZNeHqTu53DBhWV",
+      "place": {
+        "node": "P6-N073"
+      },
+      "text": "GitHub's hourly API limit refused this task's first task_close and every plan_read for 26 minutes, so the round's close waited on the reset rather than the work."
     }
   ],
   "flows": {

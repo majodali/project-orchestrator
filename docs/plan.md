@@ -14,6 +14,7 @@ Open decisions:
 - D706 on A rework in its own pull request (P2-N254): D617's rule (an execute step re-offered after a needs-judgment close also takes the rework rule) is now stated without contradiction on every page, but the deployed service still builds the rework answer's head only for a failed verification, not for a plain needs-judgment close (stateTools.ts:2786, loop.ts:291, loop.ts:1709) — T1065 and T1084 on P5-N093 are live evidence. Should a child node be opened under P2-N254 in majodali/project-orchestrator-service to extend head-building to that case, so a future re-offered session has a head to branch from? Default: Yes, open a child node under P2-N254 in majodali/project-orchestrator-service for it
 - D707 on The stored prompts' rules on the role pages (P2-N281): Paste the five replacement prompts (docs/specs/p2-n265-prompt-accounting.md) into the five scheduled tasks by their trig identifier (D238). Default: Paste all five now
 - D708 on The stored prompts' rules on the role pages (P2-N281): majodali/project-orchestrator#284 (open, unmerged) records the triager's real stored prompt, which carries several lines criterion 7's specified page content does not cover (service_identity, the routine-fire-payload reading rule, the specific "Fire: too many bare attempts" closing instruction, highlights_set tied to the payload, a seven-part report format, an explicit never-call list, a never-edit/build/push/merge rule, and a no-resend-on-error rule). Should criterion 7 (and .claude/agents/triager.md) be widened to cover them, once #284 merges? Default: Decide once #284 is merged and the text is confirmed, not now
+- D709 on Verification of Blind review with no route to the worker's account (P6-N073): P6-N068's outcome says "no service read gives a reviewer the worker's account", but two reads the plan never surveyed still answer a worker-raised decision's question in full while review.withholdWorkerAccount is on: plan_read with no `node` (its `openDecisions` block is not node-scoped and reaches no withholding helper) and run_read with `node` (its `parkedDecisions` block needs no `session` at all). Both probed against the pin aca439e; D626 on P6-N050 was exactly this shape - parked, unanswered, worker-raised - while T995 verified it. How far does this node reach? Default: Close both reads under this node: a third child under P6-N068 routing plan_read's openDecisions and openTasks and run_read's parkedDecisions through the same helper, then verify P6-N068 again
 
 Gated nodes:
 
@@ -38,7 +39,6 @@ Gated nodes:
 ## In flight
 
 - The tool points in the process pages (P6-N060) [executing] — T1181
-- Verification of Blind review with no route to the worker's account (P6-N073) [specified] — T1179
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1175
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1173
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying] — T1178
@@ -1414,9 +1414,6 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's task loop, how-we-work page, vocabulary and reviewer page carry the blind read, the worker-raised decision, the window and the two routes the service does not close, and the service pin carries child A.
     after P6-N069 · [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
     Note: Child B of P6-N068 (its specification, The children as field values). Criteria: the ten of Criteria of child B, the pages, in docs/specs/p6-n068-no-route-to-the-worker.md, carried on this node. Waits for P6-N069 (RU-018, a real dependency): it describes what P6-N069 enforces, and criterion 7's service pin must carry that commit. Fence p6-n006-pages-and-copies, the existing derived fence that reaches plugin/agents/, so the generated copy of the reviewer's page is synced in the same pull request (D580, D665); no new fence is added. No acceptance check (D532). D692 and D693 are parked on the parent; criteria 2 and 4 follow their defaults and are met by whichever way each answer falls.
-  - check: **Verification of Blind review with no route to the worker's account** (P6-N073, specified)
-    P6-N068 is verified against its outcome.
-    [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
 
 ## Decisions taken
 
