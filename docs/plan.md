@@ -51,6 +51,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of Running custom tools at set points in a node's work (P6-N075) [specified] — T1207
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [executing] — T1206
 
 ## In progress, children carry the work
@@ -1346,6 +1347,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's process pages, role pages and vocabulary carry the field, the three points and the term, and the service pin is bumped.
     after P6-N058, P6-N059 · [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-pages.md)
     Note: Slot B of P6-N007's specification (docs/specs/p6-n007-tool-points-on-a-node.md, The children as field values). Its criteria are the fifteen of docs/specs/p6-n007-tool-points-in-the-pages.md, Criteria of child B — not the node specification, which the table's "this document" cell named by carry-over from P6-N006, whose child B's criteria did sit in its node specification. T1027 corrected both cells in that table. The pages of what A1 to A4 enforce: `tools` in the state model's field rules, the five checks and the three points in the task loop, the tool run's line pair, three sentences in how we work, the **tool run** vocabulary row citing D611, the three role pages, and the service pin bumped to a commit carrying all four. It records that this project adopts no custom tool and why: its checks already run on every pull request and on `main`, and Allegro is the first user. Its fence is `p6-n006-pages-and-copies`, not the `p6-n007-pages` the specification names. The reason is D580, on P6-N045, which is this child's own position: criterion 12 edits `.claude/agents/*.md` and criterion 14 requires `node plugin/scripts/sync_agents.ts --check` to report the plugin's copies current, so the generated copies under `plugin/agents/` must be written in the same pull request, and the specification's four entries — `docs/`, `.claude/`, `package.json`, `package-lock.json` — admit none of them. D580 answered that by adding a derived fence of `orchestrator-repo` that also selects `plugin/agents/`, which is `p6-n006-pages-and-copies`; its resolved include is exactly this child's work. A fence may serve several nodes, so T1027 added none and set that one, as P5-N099's and P5-N093's specify steps did for the same reason. Nothing here widens what a task may touch, so nothing is the owner's. After P6-N058 and P6-N059: it describes what all four service children enforce, and the pin it bumps cannot name a commit before them. No acceptance check, for D532's reason. Entered specified by T1027, so it offers execute.
+  - check: **Verification of Running custom tools at set points in a node's work** (P6-N075, specified)
+    P6-N007 is verified against its outcome.
+    [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-on-a-node.md)
 - **The merge rule on a node** (P6-N008, done 2026-12-06)
   Every node carries a merge rule of two values with a project default; under owner approves the verification's pass leaves the node for the owner, whose accept or hand merge finishes it.
   after P2-N057 · [plan](plans/p6-n008-merge-rule-on-a-node.md), [spec](specs/p6-n008-merge-rule-on-a-node.md)
