@@ -4815,3 +4815,4 @@
 {"ts":"2026-12-08T05:10:39Z","event":"task-quiet-raised","task":"T1058","node":"P5-N134","step":"execute","session":"session_015Vm2MqjEqpoxHeF6QTdWzF","minutesQuiet":252}
 {"ts":"2026-12-08T05:10:39Z","event":"task-quiet-raised","task":"T1086","node":"P5-N127","step":"execute","session":"session_015Vm2Mu6Z5Pi2WHdrzbq9Xh","minutesQuiet":139}
 {"ts":"2026-12-08T05:10:39Z","event":"task-quiet-raised","task":"T1089","node":"P6-N065","step":"verify","session":"session_015Vm2MtJVe4BR844w5Qvcqg","minutesQuiet":133}
+{"ts":"2026-12-08T05:10:49Z","event":"merge-refused","node":"P2-N276","task":"T1131","session":"session_015Vm2MrncGWVTrsM3bLp7qf","ref":"majodali/project-orchestrator#283","mergeable":true,"mergeableState":"unstable","mergeCall":null,"reason":"its checks are failing or still running","rules":null}
