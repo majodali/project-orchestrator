@@ -329,4 +329,4 @@ Dependencies are in the state file, not in sibling order.
     - P2-N255 [done] The superseded pull request in the service — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
     - P2-N256 [executing] The rework rule on the pages — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
   - P2-N258 [verifying] A write that answers an error only when nothing was committed
-  - P2-N261 [identified] Tasks closed early when their session goes quiet
+  - P2-N261 [planned] A deadline on each open task, from the node's estimate and the session's ETA — plan: plans/p2-n261-task-deadline.md
