@@ -20,6 +20,11 @@ Open decisions:
 - D657 on Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service]: How wide is the devops agent's read? Your words asked for broad read-only access to the AWS account; the node's note narrows it to the service's own logs and stack, wider being a grant you decide (D204). Default: The service's own log group, stack and function only, as the plan's section 4 lists, asking again when a diagnosis is blocked for want of more
 - D658 on Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service]: Is the devops agent a fifth role? The service authenticates a bearer token, not a role: mcpServer.ts gates no tool on a role and task_open takes the role as an argument, so "used by the operations role" cannot be a boundary. Default: A role page only: its sessions take tasks as implementer, and the read-only tool is open to any bearer-token holder
 - D659 on Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service]: Ratify or strike the four terms the plan introduces: a service error (a failure the service catches or is killed by while answering a request, never a refusal), an error line (the one JSON log line written for it), the errors page (/view/<owner>/<repo>/errors), the devops agent (the role page whose sessions diagnose through the read-only tool). Default: Ratify all four
+- D660 on Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service]: The two five-level scales for a node's complexity and its delivered value, as the plan's tables define them — are they right? Default: the five levels of each, as the plan's tables define them
+- D661 on Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service]: Who rates a node's delivered value, and how often? 268 nodes were done in the last 7 days, so a rating per node would spend the owner's attention. Default: the owner only, on any node they choose, inherited by unrated descendants
+- D662 on Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service]: Is a node's complexity frozen when it leaves `specified`, a session's later write refused, so a session cannot raise the figure its own lead time is read against? Default: refused, naming the stage; the owner's own write still lands
+- D663 on Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service]: Where a planner entered no complexity, does the service derive a level? Of 553 nodes, 24 carry criteria and none carries an acceptance check, so there is little to derive one from. Default: no: the node is unrated and counted as such
+- D664 on Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service]: Ratify or strike the four terms this plan introduces: complexity level, delivered value, basis, inherited value. Default: ratify all four as written
 
 Gated nodes:
 
@@ -39,6 +44,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing]
+- Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service] [planned]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [planned]
 - The rework rule on the pages (P2-N256) [executing]
@@ -52,7 +58,6 @@ Gated nodes:
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - Ideal flow defined for a process, with departures measured (P5-N116) [majodali/project-orchestrator-service] [executing] — T1076
 - The weekly improvement review (P5-N117) [majodali/project-orchestrator-service] [executing] — T1079
-- Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service] [identified] — T1077
 
 ## In progress, children carry the work
 
@@ -1191,9 +1196,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     An entry about the orchestrator reaches this project's list wherever it was written, and one about a project's own product stays where it was.
     after P5-N115 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
     Note: Slot 10 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criterion is plan criterion 16, and the specification adds nothing to it: an entry about the orchestrator written in a hosted project's own state file is copied into this project's list, naming the project and the entry it came from; one about the project's own product stays there; and an entry with no about field reads as the project's own, so no entry written by an earlier slice is re-routed by this one. This slice adds the about field the plan's part 1 reserves for it. It is last in the owner's build order, in P5-N101's note, because routing is worth nothing until there is a list to route between and a cause to group by. Enters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence).
-  - **Lead time read against a node's complexity and the value it delivered** (P5-N121, identified) [majodali/project-orchestrator-service]
-    Lead time is read beside a node's complexity and the value it delivered, both taken from the project's target domain model where it has one and entered as estimates where it has not.
-    after P5-N114 · [plan](plans/p5-n101-continual-improvement.md)
+  - **Lead time read against a node's complexity and the value it delivered** (P5-N121, planned) [majodali/project-orchestrator-service]
+    Lead time is read beside a node's complexity, estimated by its planner before the work, and the value it delivered, rated by the owner and inherited down, with the unrated counted and named.
+    after P5-N114 · [plan](plans/p5-n121-lead-time-correlation.md) · 5 open decisions
     Note: Added by the break down task T974, 2026-12-07, and not one of the ten children of P5-N101's specification. It carries the second half of D605, answered after that specification was written, which the ten do not cover. The owner's words: "I agree with adding lead time, but we also need a way to correlate lead time with complexity and delivered value. Both of these depend on the target domain model, if there is one, so these may need to wait, or be entered as estimates." Lead time itself is the seventh value measure and belongs to the measures child, P5-N114. This node is the correlation: where a node's complexity and the value it delivered come from, how each is recorded when the project has no target domain model to take it from, and how the view shows lead time against them. Entered identified, not specified, for two reasons. Nothing in the plan or the specification settles how complexity or delivered value is estimated, so a planner decides it rather than an implementer guessing. And the owner's answer says the two may need to wait: waiting here holds nothing else, because no other child depends on this one. It waits for P5-N114, which gives it lead time to read. Enters with no fence, as its siblings in the service repository do, and gains one with an acceptance check before its execute task opens (the specification, The fence, and why nothing carries an acceptance check).
 - **Title round due** (P5-N135, identified)
   A new title round reads the whole tree again, due by node count or time since the last round.

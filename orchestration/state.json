@@ -4797,10 +4797,76 @@
       "id": "P5-N121",
       "kind": "work",
       "title": "Lead time read against a node's complexity and the value it delivered",
-      "outcome": "Lead time is read beside a node's complexity and the value it delivered, both taken from the project's target domain model where it has one and entered as estimates where it has not.",
-      "stage": "identified",
+      "outcome": "Lead time is read beside a node's complexity, estimated by its planner before the work, and the value it delivered, rated by the owner and inherited down, with the unrated counted and named.",
+      "stage": "planned",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The node record may carry an optional `complexity` — `level`, an integer 1 to 5; `basis`, one of `estimate` and `model`; `at`; and `by`, the task that set it — absent until first written, and a state file without it validates."
+        },
+        {
+          "id": "2",
+          "text": "The node record may carry an optional `value` of the same four fields, `by` being the owner, absent until first written, and a state file without it validates."
+        },
+        {
+          "id": "3",
+          "text": "The two scales are the five levels of the plan's parts 2 and 3, carried into docs/process/state-model.md and cited by the service and the view rather than restated; a level outside 1 to 5 is refused, naming the scale."
+        },
+        {
+          "id": "4",
+          "text": "`complexity` is written by `task_close` on a `plan` or `specify` step and by `node_update` under a task, and only while the node's stage is `identified`, `planned` or `specified`; a write under a task at any later stage is refused, naming the node's stage."
+        },
+        {
+          "id": "5",
+          "text": "`value` is written only by the owner — the view's control, or `node_update` with `ownerInstruction` — and only while the node's stage is `verifying` or `done`; a session's write under a task is refused, naming who may write it, and no code path infers a level."
+        },
+        {
+          "id": "6",
+          "text": "One control on the node detail panel sets `value` in one action, the level picked from the five, the answer shown on the page (P5-N087), writing through the view's node action and setting no `state-written` `kind` (P5-N101's specification, refinement 4)."
+        },
+        {
+          "id": "7",
+          "text": "A node with no `value` of its own reads the nearest ancestor that has one; the answer marks that figure `inherited` and names the ancestor, and a node with no rated ancestor is counted unrated."
+        },
+        {
+          "id": "8",
+          "text": "The service derives no complexity level: a node whose planner entered none is unrated, and no field written during or after a node's work is read as its complexity."
+        },
+        {
+          "id": "9",
+          "text": "`measures_read`'s `leadTime` answers, beside its value, the median lead time by complexity level and by value level, each cell with its count and the unrated in a cell of their own; a cell with fewer nodes than `improve.minimumPerCell` answers null with its reason (RU-019)."
+        },
+        {
+          "id": "10",
+          "text": "`improve.minimumPerCell` is read as `measure`'s settings are — absent, malformed and wrongly typed all parse to the default, 3 (P5-N101's specification, refinement 6) — and the pull request names the value it ran with."
+        },
+        {
+          "id": "11",
+          "text": "The answer names, per window, how many nodes done carry a complexity and by which basis, and how many carry a value of their own, an inherited one or none, whichever way the counts fall (RU-019)."
+        },
+        {
+          "id": "12",
+          "text": "The measures page shows lead time against each of the two, one row per level with the median and the count and a row for the unrated, with criterion 11's coverage counts beside them."
+        },
+        {
+          "id": "13",
+          "text": "The node detail panel shows the node's own complexity with its basis, its value with its own-or-inherited source and the ancestor it came from, and its lead time once the node is done."
+        },
+        {
+          "id": "14",
+          "text": "`basis: \"model\"` is written by nothing in this node's work, and the pull request says so: no project carries a target domain model (P5-N001 item 9, P3-N001's note, \"Nothing is built for it now\"), and the field exists so that one that gains a model fills the same field without a schema change."
+        },
+        {
+          "id": "15",
+          "text": "docs/process/state-model.md gains field rules for `complexity` and `value` and for `added` and `opened`, which P5-N114 added and no page carries; docs/vocabulary.md gains a row for each term the owner ratifies; `node plugin/scripts/sync_agents.ts --check` passes where a role page changed."
+        },
+        {
+          "id": "16",
+          "text": "No pull request of this node edits a file the service owns, and `npm run check`, `npm test`, `npm run lint` and `npm run format` pass at each pull request's head in the repository it writes to (P5-N101, criterion 18)."
+        }
+      ],
       "after": [
         "P5-N114"
       ],
@@ -4808,7 +4874,7 @@
       "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": "docs/plans/p5-n101-continual-improvement.md",
+        "plan": "docs/plans/p5-n121-lead-time-correlation.md",
         "spec": null
       },
       "done": null,
@@ -38190,7 +38256,7 @@
       "id": "T1077",
       "node": "P5-N121",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuejL8t1DtW55aiuWz",
@@ -38199,11 +38265,11 @@
         "out": null
       },
       "opened": "2026-12-08T02:10:54Z",
-      "closed": null,
+      "closed": "2026-12-08T02:22:46Z",
       "base": "367db0ac793685d2894011f42b505b1e37980a06",
       "ref": null,
-      "pr": null,
-      "summary": "Plan P5-N121: decide where a node's complexity and the value it delivered come from, how each is recorded absent a target domain model, and how the view reads lead time against them. Deliver title, outcome, criteria and a revised plan document.",
+      "pr": "majodali/project-orchestrator#268",
+      "summary": "Both figures are estimates: complexity by the planner, frozen at specified; delivered value by the owner, inherited by unrated descendants. Each carries a basis, so a target domain model later fills the same fields. Nothing derived, nothing back-filled — 24 of 553 nodes carry criteria, 0 of 481 done carry added. Sixteen criteria, two children, five parked asks.",
       "notes": null,
       "taken": "service"
     },
@@ -48752,6 +48818,90 @@
       "rationale": "Asked by T1062 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D660",
+      "node": "P5-N121",
+      "question": "The two five-level scales for a node's complexity and its delivered value, as the plan's tables define them — are they right?",
+      "options": [
+        "the five levels of each, as the plan's tables define them",
+        "three levels each: low, medium, high",
+        "Fibonacci 1, 2, 3, 5, 8 for complexity, five levels for value",
+        "other wording the owner gives for any level"
+      ],
+      "default": "the five levels of each, as the plan's tables define them",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1077 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D661",
+      "node": "P5-N121",
+      "question": "Who rates a node's delivered value, and how often? 268 nodes were done in the last 7 days, so a rating per node would spend the owner's attention.",
+      "options": [
+        "the owner only, on any node they choose, inherited by unrated descendants",
+        "the reviewer proposes a level at the verify close and the owner confirms or overrides it",
+        "the owner rates only the nodes the weekly improvement review names"
+      ],
+      "default": "the owner only, on any node they choose, inherited by unrated descendants",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1077 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D662",
+      "node": "P5-N121",
+      "question": "Is a node's complexity frozen when it leaves `specified`, a session's later write refused, so a session cannot raise the figure its own lead time is read against?",
+      "options": [
+        "refused, naming the stage; the owner's own write still lands",
+        "a later write lands, and the measure reads the level the node had at `specified`",
+        "no freeze"
+      ],
+      "default": "refused, naming the stage; the owner's own write still lands",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1077 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D663",
+      "node": "P5-N121",
+      "question": "Where a planner entered no complexity, does the service derive a level? Of 553 nodes, 24 carry criteria and none carries an acceptance check, so there is little to derive one from.",
+      "options": [
+        "no: the node is unrated and counted as such",
+        "yes, from the node's children and dependency counts, marked basis `derived`"
+      ],
+      "default": "no: the node is unrated and counted as such",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1077 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D664",
+      "node": "P5-N121",
+      "question": "Ratify or strike the four terms this plan introduces: complexity level, delivered value, basis, inherited value.",
+      "options": [
+        "ratify all four as written",
+        "strike or rename one or more, the owner naming which"
+      ],
+      "default": "ratify all four as written",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1077 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
