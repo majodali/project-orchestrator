@@ -1184,7 +1184,10 @@
       "parent": "P6-N007",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1201: Criterion 13 not met: task-loop.md:365 and vocabulary.md:426 say nothing of a tool run reaches the state file, but task.toolRuns holds the verify verdict (toolRunAtVerify.test.ts). The other thirteen are met: five children done, their pull requests merged, service tests at pin 081b3f7 pass (2236). Rework: correct the two sentences."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -46973,7 +46976,7 @@
       "id": "T1201",
       "node": "P6-N075",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Msira4SxcjZ8deAKhZ",
@@ -46982,13 +46985,103 @@
         "out": null
       },
       "opened": "2026-12-08T22:38:09Z",
-      "closed": null,
+      "closed": "2026-12-08T22:52:15Z",
       "base": "b6467aa1d9c14dded1d81ac47c870b71fcfbc37d",
       "ref": null,
       "pr": null,
-      "summary": "Higher review of P6-N007 (Running custom tools at set points in a node's work) against its specification's questions, as the fired reviewer session.",
+      "summary": "Criterion 13 not met: task-loop.md:365 and vocabulary.md:426 say nothing of a tool run reaches the state file, but task.toolRuns holds the verify verdict (toolRunAtVerify.test.ts). The other thirteen are met: five children done, their pull requests merged, service tests at pin 081b3f7 pass (2236). Rework: correct the two sentences.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 13: task-loop.md:365-367 and vocabulary.md:426 say nothing of a tool run reaches orchestration/state.json, but task.toolRuns records the verify verdict there."
+        },
+        {
+          "kind": "documentation",
+          "text": "task-loop.md contradicts itself inside The tool points: point 2 says the close records the verdict on the task, the tool run paragraph says nothing of a run reaches the state file."
+        },
+        {
+          "kind": "process",
+          "text": "T1191 found and T1194 fixed one page-versus-implementation contradiction in the same section (PR #303); this second instance of the same class survived child B's verification."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Criterion 10's workflow-missing-from-the-ref case is exercised as a 404 on the branch read, not as a 404 on the dispatch itself. It changed no verdict."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "P6-N056/57/58/59/60 all done; newest PR of each merged: service #200, #204, #205, #214 (ancestors of pin 081b3f7) and project-orchestrator#303."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "toolsOnNode.test.ts: writes accepted at the three points; refusals for a path separator, a bad extension and a sixth name; effectiveTools from node, project section, empty."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "toolsOnNode.test.ts refuses node_update of tools under an open execute and under an open verify task, naming it; loop.test.ts puts tools in scopeOf, the close answering needs-judgment."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "toolRunClient.ts:151 dispatches with inputs {tool}; attributes.ts carries the specification's 16 fields; tests cover the fence's resolved paths and the 8,000-character truncation."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "toolRunClient.test.ts: one listing by head_sha and event=workflow_dispatch, no poll; success passes, any other completed conclusion fails, queued decides nothing; no pre-dispatch run taken."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "toolRunOnExecuteClose.test.ts: refusal naming workflow, run URL and conclusion; refusal with no verdict yet; a close the five checks let through; D612 retry dispatching nothing new."
+        },
+        {
+          "id": "7",
+          "verdict": "met",
+          "text": "toolRunOnExecuteClose.test.ts: a blocked or needs-judgment close is never refused for a tool, the verdict or its absence named in the answer."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "toolRunAtVerify.test.ts: the claim names each tool's workflow, dispatched ref, that it was dispatched and the runs URL; a closed close records a failed verdict and is accepted (D610)."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "All four merge seams tested; a failing run opens one decision naming repository, workflow, run URL and conclusion, node done, no hold; read only post-commit or on a view page load."
+        },
+        {
+          "id": "10",
+          "verdict": "met",
+          "text": "fail() names the required permission, the ref and workflow_dispatch, with status and body as what was found; tests for the 404 read, the 422 dispatch and a refused read; pending refuses."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "Ran here: a node given three nonexistent workflows passes the pinned check, 0 violations and the same 5 pre-existing warnings as the unmodified copy; no tools in src/model/check.ts."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "state.json at this commit: 606 nodes, 0 with tools, no tool-run record (all 22 matches prose). The journal carries tool-run and tool-run-closed in the passing close's test."
+        },
+        {
+          "id": "13",
+          "verdict": "not-met",
+          "text": "task-loop.md:365 and vocabulary.md:426 say nothing of a tool run reaches the state file; task.toolRuns holds the verdict and toolRunAtVerify.test.ts asserts it at head."
+        },
+        {
+          "id": "14",
+          "verdict": "met",
+          "text": "0 of 606 nodes name a tool; PR #302's body records that and why; toolRunClient.ts:8 reuses D152's Actions: Read and write, no new App permission."
+        }
+      ]
     },
     {
       "id": "T1202",
@@ -60809,6 +60902,16 @@
         "node": "P5-N154"
       },
       "text": "The service's pinned playwright (1.65.2, chromium 1255) does not match the cloud image's chromium-1243, so its browser checks hang in chromium.launch() until PLAYWRIGHT_BROWSERS_PATH is redirected."
+    },
+    {
+      "id": "IE-213",
+      "at": "2026-12-08T22:52:15Z",
+      "source": "session",
+      "by": "session_015Vm2Msira4SxcjZ8deAKhZ",
+      "place": {
+        "node": "P6-N075"
+      },
+      "text": "gh api on majodali/project-orchestrator-service is refused for this session's GitHub scope; the service's tests and pull requests had to be read from an anonymous clone instead."
     }
   ],
   "flows": {
