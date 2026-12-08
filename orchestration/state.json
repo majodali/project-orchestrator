@@ -3928,6 +3928,24 @@
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator",
       "fence": "orchestrator-repo",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "Every node in the set The backfill from documents defines — 46 at 5d78fb9, recomputed by the session at its own base — either gains criteria by node_update under the task, or is named as skipped with its reason."
+        },
+        {
+          "id": "2",
+          "text": "A node's entries are the criteria its own document states for it, the ids as that document numbers them, and no text is invented."
+        },
+        {
+          "id": "3",
+          "text": "No node with another session's open task is written, each is named, and no node's note or document is edited."
+        },
+        {
+          "id": "4",
+          "text": "One record under docs/ names every node written, the document each list came from, and every skipped node with its reason, with the counts; The checks pass; the three rendered documents are untouched by the pull request."
+        }
+      ],
       "after": [
         "P5-N126"
       ],
