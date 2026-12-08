@@ -1184,10 +1184,7 @@
       "parent": "P6-N007",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1204: Criterion 13 still not met: as PR #305 corrects them, task-loop.md:366-368 and vocabulary.md:426 now say the opposite — toolRuns is written at the verify close (loop.ts:1479) and stays on the closed task, not only while it is open. The other thirteen met; service suite at pin 081b3f7 passes, 2236."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -47136,7 +47133,8 @@
       "pr": "majodali/project-orchestrator#305",
       "summary": "Corrected task-loop.md:365 and vocabulary.md:426: a tool run's pair also lives on the open task's own toolRuns field in orchestration/state.json, read by a verify claim without a poll; once the task closes, the journal alone carries it.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator#307"
     },
     {
       "id": "T1204",
@@ -47256,7 +47254,7 @@
       "id": "T1205",
       "node": "P6-N007",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MssG6W8rCBJrnCV9ho",
@@ -47265,11 +47263,11 @@
         "out": null
       },
       "opened": "2026-12-08T23:12:25Z",
-      "closed": null,
+      "closed": "2026-12-08T23:18:58Z",
       "base": "76e8a3f5aad663fb2e5bec9afb5be92e0a5b45ba",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: correct task-loop.md and vocabulary.md on where toolRuns lives after task_close, per T1204's failed criterion 13.",
+      "ref": "c9640f9f7021892f2c9996ad204f59d4e783b20e",
+      "pr": "majodali/project-orchestrator#307",
+      "summary": "Fixed criterion 13 for real: task-loop.md and vocabulary.md now say the tool-run line pair is the journal's alone, and separately a verify close's verdicts stay on the task's own toolRuns field once closed — not the reverse PR #305 had it.",
       "notes": null,
       "taken": "service"
     },
