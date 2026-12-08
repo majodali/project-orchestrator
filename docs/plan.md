@@ -31,11 +31,12 @@ Gated nodes:
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing]
 - The project's measures and their trend in the UI (P5-N114) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- The rework rule on the pages (P2-N256) [executing]
 - A write that answers an error only when nothing was committed (P2-N258) [majodali/project-orchestrator-service] [executing]
 
 ## In flight
 
-- The rework rule on the pages (P2-N256) [executing] — T1038
+None.
 
 ## In progress, children carry the work
 
