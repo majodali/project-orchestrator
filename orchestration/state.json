@@ -51783,6 +51783,16 @@
         "node": "P2-N262"
       },
       "text": "task_close for T1100 on P2-N262 (break down) refused at 2026-12-08T03:59:06Z: majodali/project-orchestrator#274 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothin"
+    },
+    {
+      "id": "IE-104",
+      "at": "2026-12-08T04:01:45Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N261"
+      },
+      "text": "task_close for T1105 on P2-N261 (specify) refused at 2026-12-08T04:01:43Z: majodali/project-orchestrator#275 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
     }
   ]
 }
