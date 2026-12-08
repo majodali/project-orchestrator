@@ -10534,7 +10534,10 @@
       "parent": "P2-N233",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1061: Criterion 13 not met: PR #196 cannot be merged — GitHub reports mergeableState dirty and git merge-tree shows a conflict in test/loopFixes.test.ts, which the PR sets to 29 while main already sets 30. The claims-dump criterion is also unmet: main's ops-apply.yml carries no claims dump; PR #187 is unmerged."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -36638,7 +36641,7 @@
       "id": "T1061",
       "node": "P2-N260",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuskRKiKoGQYeCDsyx",
@@ -36647,13 +36650,39 @@
         "out": null
       },
       "opened": "2026-12-08T01:04:24Z",
-      "closed": null,
+      "closed": "2026-12-08T01:11:31Z",
       "base": "c7d14cfd8099dbde16c3371add30bafa9d529951",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N233 (First IAM change applied from source control with containment proven) against its criteria and outcome, reading the service repository read-only.",
+      "summary": "Criterion 13 not met: PR #196 cannot be merged — GitHub reports mergeableState dirty and git merge-tree shows a conflict in test/loopFixes.test.ts, which the PR sets to 29 while main already sets 30. The claims-dump criterion is also unmet: main's ops-apply.yml carries no claims dump; PR #187 is unmerged.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 13: PR #196 (head 6d94f02) is unmergeable - conflict in test/loopFixes.test.ts; it sets tools/list to 29, service main at de247c2 sets 30."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "The node's further criterion (note, 2026-12-07): main's .github/workflows/ops-apply.yml carries no claims dump in either job; that work sits unmerged on PR #187."
+        },
+        {
+          "kind": "process",
+          "text": "The service lists only PR #196 among P2-N233's pull requests (plan_read 01:07Z, unreadable empty), though task T1005 recorded PR #187, so nothing will merge #187."
+        },
+        {
+          "kind": "process",
+          "text": "PR #187's branch t1005-p2-n233-claims-dump forks at db422c9, 15+ commits behind main; diffed against main it would revert much of it. It needs redoing on a current branch."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/ops-apply-first-run.md records the changed statement's 'after' from the file's rendering, not from a post-apply read-back of the role; the document says so itself."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/ops-containment-check-first-run.md records that none of the four denials names the permissions boundary, so the run shows role containment, not the boundary acting."
+        }
+      ]
     }
   ],
   "decisions": [
