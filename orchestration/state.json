@@ -50127,6 +50127,16 @@
       ],
       "derivesFrom": null,
       "note": "The root fence over majodali/project-orchestrator-service, patterns approved by D609. .github/ and ops/ stay outside, because a change there is merged by the owner."
+    },
+    "p2-n262-devops-page": {
+      "derivesFrom": "orchestrator-repo",
+      "select": [
+        "docs/",
+        ".claude/agents/",
+        "plugin/agents/",
+        "package.json"
+      ],
+      "note": "Derived off orchestrator-repo for P2-N262's fourth child, the devops role page: the page itself, the generated copy sync_agents.ts makes of it, the risk and vocabulary entries, the one how-we-work paragraph and the service pin. Narrower than p2-n223-process-pages, which does not admit .claude/agents/ (the specification's §11)."
     }
   },
   "highWater": {
