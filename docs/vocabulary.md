@@ -359,6 +359,16 @@ key keeps the name `withholdWorkerAccount`).
 | <a id="def-higher-review"></a>higher review | The verification of a node with work children, read against the questions its specification fixes, not criteria. | [the plan of P6-N009](plans/p6-n009-review-rules.md), Terms introduced; D616 |
 | <a id="def-review-report"></a>review report | The full text of one review round, carried at the verify close and written as a file in the state repository. | [the plan of P6-N009](plans/p6-n009-review-rules.md), Terms introduced; D616 |
 
+## Ratified 2026-12-07, the title round
+
+Introduced by [the specification of P5-N093](specs/p5-n093-whole-tree-titles.md),
+T932 on node P5-N093, and ratified by the owner as **D586**, 2026-12-07,
+as written.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-title-round"></a>title round | One pass in which every work-node title in the plan is read in tree order against the plan's six tests, the renames that pass them proposed to the owner as one decision, and the answer applied. | [the specification of P5-N093](specs/p5-n093-whole-tree-titles.md#what-a-title-round-is), by D586 |
+
 ## Ratified 2026-12-06/07, the improvement loop
 
 Introduced by [the plan of P5-N101](plans/p5-n101-continual-improvement.md),

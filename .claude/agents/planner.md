@@ -77,6 +77,16 @@ identifier.
 - `asks`: each question that is the owner's, with its options and a
   default. A question without a default is not ready to ask.
 
+**The whole-tree title round.** Beyond the one-title rule above, the
+tree is read as a whole, occasionally: every work-node title in tree
+order, done included, against six tests (Thread, One voice, Distinct,
+Plain words, the parent's plan, Self-standing — docs/plans/p5-n093-whole-tree-titles.md).
+The session taking the node's `execute` step reads it and proposes a
+rename table as one owner decision at that close; a second `execute`
+task applies the answer with `node_update`, titles only. Due at 100
+nodes added since the last round or 30 days since it, whichever comes
+first; each round is recorded in docs/title-rounds.md.
+
 **The specify step delivers** the same criteria list at the depth the
 work needs, named in `docs.spec` when it is a separate document. When
 the plan's list is already enough, say so and close. Its close also
