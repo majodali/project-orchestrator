@@ -113,6 +113,30 @@ Field rules:
   naming an open `execute` or `verify` task on that same node is
   refused outright, naming the task: the acceptance check is neither
   the worker's nor the reviewer's to change.
+- `tools` is `null`, or an object of the three [tool
+  points](../plans/p6-n007-tool-points-on-a-node.md): `beforeClose`, `atVerify`,
+  `afterMerge`, each absent or a list of 0 to 5 workflow file names, 1
+  to 100 characters matching `^[A-Za-z0-9._-]+\.ya?ml$`, no path
+  separator — the service composes `.github/workflows/<name>` in the
+  node's own repository. A point absent reads as unnamed; a point
+  given empty takes no project default. Absent reads as `null`, and
+  no state file is migrated. Written at the `specify` close, by
+  `node_add`, and by `node_update`; it counts as the node's scope,
+  like `fence`. `node_update` of it naming an open `execute` or
+  `verify` task on that same node is refused outright, naming the
+  task: the tool a node is judged by is neither the worker's nor the
+  reviewer's to change. **No invariant** reads it: whether a workflow
+  exists is a GitHub read, which `check` never makes, so a node naming
+  a missing workflow passes `check` and instead refuses the close that
+  needed it.
+- **The effective tools list** at a point is the node's own list for
+  that point when it gives one, else the project's `tools` section of
+  `orchestration/orchestrator.json` — the same three keys, read as the
+  `fire`, `watch`, `triager` and `measure` sections are — else empty,
+  point by point, one function every seam calls — as the effective
+  merge rule is ([the merge rule](merging.md)). Not an invariant, and
+  the invariants below gain none; resolved at write time, for scope,
+  and again at each point it matters.
 - `criteria` is absent, or 0 to 20 objects of `id` (at most 8
   characters) and `text` (at most 2000 characters): what a leaf
   node's `execute` task is checked against, where an interior node

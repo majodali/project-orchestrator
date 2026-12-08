@@ -128,6 +128,15 @@ which case failed. The remedy for a refused pair is a derived fence,
 narrowed off those paths and added with `fence_add` as above, or an
 earlier node moving the files.
 
+**Tools.** The specify close may also deliver the node's `tools` —
+the three points, `beforeClose`, `atVerify` and `afterMerge`, each 0
+to 5 workflow file names — alongside `docs`, `fence` and `next`. A
+point you leave absent takes the project's own default for it; a
+point you give empty takes none. `node_update` of `tools` is refused
+outright, naming the task, while an open `execute` or `verify` task
+stands on the node: once claimed, the tool a node is judged by is
+neither the worker's nor the reviewer's to change.
+
 **The break down step** adds the children with `node_add`, each call
 naming your task as `task`:
 
