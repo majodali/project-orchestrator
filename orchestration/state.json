@@ -4968,7 +4968,7 @@
       "kind": "work",
       "title": "The live nodes' criteria read from their documents",
       "outcome": "Every live node past identified whose criteria sit in a document carries them in the field, or is named as skipped with the reason.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator",
       "fence": "orchestrator-repo",
@@ -5002,6 +5002,25 @@
       },
       "done": null,
       "note": "Child D of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the four items under Criteria of child D in that document. It carries D623, answered 2026-12-07: the set is the rule in that document's The backfill from documents, not its count of 46, and the session recomputes it at its own base. 270 of 328 document references are to a shared document, so which list belongs to which node is a judgement, which is why this is a planner's child and not a script. Waits for P5-N126, the field it writes. Work is in this coordinating repository, under the root fence orchestrator-repo, which the registry already holds and which excludes the three rendered documents. No acceptance check (D532)."
+    },
+    {
+      "id": "P5-N153",
+      "kind": "check",
+      "title": "Verification of The live nodes' criteria read from their documents",
+      "outcome": "P5-N129 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N129",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n092-criterion-status.md",
+        "spec": "docs/specs/p5-n092-criterion-status.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N134",
@@ -46185,7 +46204,7 @@
       "id": "T1190",
       "node": "P5-N129",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MukmiZiqvb9JoBGSH2",
@@ -46194,11 +46213,11 @@
         "out": null
       },
       "opened": "2026-12-08T17:09:00Z",
-      "closed": null,
+      "closed": "2026-12-08T17:20:13Z",
       "base": "d1367b4807b29ef409378e5b9c7b547af2804fbc",
-      "ref": null,
-      "pr": null,
-      "summary": "Backfill the criteria field on live work nodes whose criteria sit in their plan/spec documents (D623), per P5-N092 child D.",
+      "ref": "6d41cb7dbac18bd0796b50d024cd463452945524",
+      "pr": "majodali/project-orchestrator#300",
+      "summary": "Recomputed D623's set at this task's base: 36 live nodes, 27 already carrying criteria, 9 without. Wrote P2-N006's 18 criteria from its plan document; named the other 8 skipped, each with its reason, in docs/plans/p5-n129-criteria-backfill-record.md.",
       "notes": null,
       "taken": "delegated"
     }

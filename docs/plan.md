@@ -38,7 +38,6 @@ Gated nodes:
 
 ## In flight
 
-- The live nodes' criteria read from their documents (P5-N129) [executing] — T1190
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying] — T1187
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing] — T1183
 - GitHub calls per write measured and cut (P2-N289) [majodali/project-orchestrator-service] [planned] — T1188
@@ -52,6 +51,7 @@ Gated nodes:
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
+- The live nodes' criteria read from their documents (P5-N129) [verifying]
 - Workflow runs awaiting the owner's approval shown in the UI (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
@@ -1144,7 +1144,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A criterion may name the automated test that implements it, and the table shows that test's last result and when it ran.
     after P6-N007 · [plan](plans/p5-n092-criterion-status.md)
     Note: Child C of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Entered identified, not specified: where a per-test result comes from is D624, parked and open on P5-N092, its default the service reading a per-test report from the node's tool run at P6-N007's atVerify point. Nothing here pre-empts it, and this node's own plan step writes its criteria once it is answered. Waits for P5-N126, whose criteria field an entry's test name would sit in, and for P6-N007, the tool points, which is planned and unbuilt. The service runs no project command and holds no checkout (P6-N006, P6-N007): this child reads a report, it does not produce one. No fence and no acceptance check, for child A's reasons (D429, D532).
-  - **The live nodes' criteria read from their documents** (P5-N129, executing)
+  - **The live nodes' criteria read from their documents** (P5-N129, verifying)
     Every live node past identified whose criteria sit in a document carries them in the field, or is named as skipped with the reason.
     after P5-N126 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
     Note: Child D of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the four items under Criteria of child D in that document. It carries D623, answered 2026-12-07: the set is the rule in that document's The backfill from documents, not its count of 46, and the session recomputes it at its own base. 270 of 328 document references are to a shared document, so which list belongs to which node is a judgement, which is why this is a planner's child and not a script. Waits for P5-N126, the field it writes. Work is in this coordinating repository, under the root fence orchestrator-repo, which the registry already holds and which excludes the three rendered documents. No acceptance check (D532).
