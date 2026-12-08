@@ -54088,9 +54088,11 @@
         "Always read for a done node (add the round trip)"
       ],
       "default": "Keep best-effort (no added read)",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1107 at close.",
+      "chosen": "Keep best-effort (no added read)",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. ",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-6 agreed as recommended, 7 ratified; 8 done",
       "standing": false,
       "source": null
     },
