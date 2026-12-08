@@ -41839,7 +41839,7 @@
       "id": "T1143",
       "node": "P6-N068",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mu2TGCDpytTmiKzVgi",
@@ -41848,13 +41848,19 @@
         "out": null
       },
       "opened": "2026-12-08T05:43:19Z",
-      "closed": null,
+      "closed": "2026-12-08T05:53:24Z",
       "base": "f7a79315ee19e358d7c9b13808e8e73ac7a7b98f",
-      "ref": null,
-      "pr": null,
-      "summary": "Break P6-N068 down into the two children its specification (T1140) sets as field values: child A, the withheld worker account in the service's three reads, and child B, the blind read in this repository's process pages, after A. Enter both specified with their criteria and record them in the plan.",
+      "ref": "eda12a68e4b3ba17c3ab4b7b7a3d19e5a8c8f0b2",
+      "pr": "majodali/project-orchestrator#289",
+      "summary": "Broke P6-N068 into its specification's two children: P6-N069, the withheld worker account in the service's three reads (no fence, sixteen criteria), and P6-N070, the blind read in the process pages (fence p6-n006-pages-and-copies, ten criteria, after P6-N069). Both entered specified with their criteria on the node; the plan records them.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan, with the two children it was broken into",
+          "path": "docs/plans/p6-n068-no-route-to-the-worker.md"
+        }
+      ]
     },
     {
       "id": "T1144",
@@ -54709,6 +54715,36 @@
         "node": "P2-N278"
       },
       "text": "The session checkout is a shallow clone, so git merge-base and git merge-tree against a pull request head give wrong answers until git fetch --unshallow is run."
+    },
+    {
+      "id": "IE-148",
+      "at": "2026-12-08T05:53:24Z",
+      "source": "session",
+      "by": "session_015Vm2Mu2TGCDpytTmiKzVgi",
+      "place": {
+        "node": "P6-N068"
+      },
+      "text": "task_open of T1143 answered Internal Server Error although the claim had committed; plan_read showed the task open under this session."
+    },
+    {
+      "id": "IE-149",
+      "at": "2026-12-08T05:53:24Z",
+      "source": "session",
+      "by": "session_015Vm2Mu2TGCDpytTmiKzVgi",
+      "place": {
+        "node": "P6-N068"
+      },
+      "text": "node_add of child B: two refusals for main moving, then an Internal Server Error, although the add committed as P6-N070."
+    },
+    {
+      "id": "IE-150",
+      "at": "2026-12-08T05:53:24Z",
+      "source": "session",
+      "by": "session_015Vm2Mu2TGCDpytTmiKzVgi",
+      "place": {
+        "node": "P6-N068"
+      },
+      "text": "The plan was at 288 lines, so recording two children meant trimming prose to keep it under the 300-line cap."
     }
   ],
   "flows": {

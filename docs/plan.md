@@ -51,7 +51,6 @@ Gated nodes:
 ## In flight
 
 - Verification of The tool point after the merge (P6-N065) [majodali/project-orchestrator-service] [specified] — T1089
-- Blind review with no route to the worker's account (P6-N068) [majodali/project-orchestrator-service] [broken-down] — T1143
 - The withheld worker account in the service's three reads (P6-N069) [majodali/project-orchestrator-service] [executing] — T1145
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1086
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
@@ -65,6 +64,7 @@ Gated nodes:
 - Requirements for adoption by Allegro (P6-N001) [broken-down]
 - Running custom tools at set points in a node's work (P6-N007) [broken-down]
 - The tool point after the merge (P6-N059) [majodali/project-orchestrator-service] [verifying]
+- Blind review with no route to the worker's account (P6-N068) [majodali/project-orchestrator-service] [broken-down]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
