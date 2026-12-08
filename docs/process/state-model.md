@@ -113,6 +113,13 @@ Field rules:
   naming an open `execute` or `verify` task on that same node is
   refused outright, naming the task: the acceptance check is neither
   the worker's nor the reviewer's to change.
+- `criteria` is absent, or 1 to 20 objects of `id` (at most 8
+  characters) and `text` (at most 2000 characters): what a leaf
+  node's `execute` task is checked against, where an interior node
+  with work children is checked against `questions` instead (below).
+  Absent reads as absent, and no state file is migrated. Written at
+  the `plan` or `specify` close, and by `node_add` and `node_update`;
+  it counts as the node's scope, like `title` and `outcome`.
 - `questions` is absent, or 1 to 10 strings of at most 200 characters
   each: what a higher review reads against a parent with work
   children, in place of criteria ([the higher review](task-loop.md#the-higher-review)).
@@ -153,6 +160,12 @@ Field rules:
   field, are the owner's alone, by `ownerInstruction` or the view, a
   session's write refused naming the effective rule that stands. Not
   part of a node's scope: changing it alone closes no open task.
+- `added` is the timestamp `node_add` sets when the node is created,
+  absent for a node added before the field existed and migrating no
+  state file. Lead time, the value measure that reads it against
+  `done`, answers null with its reason when a window's done nodes
+  carry none of it (RU-019, [the measures](#complexity-and-delivered-value)).
+  Not part of the node's scope.
 - `outcome` is one sentence, at most 40 words. Required from `planned`
   on.
 - `step` is `plan`, `specify`, `break down`, `execute` or `verify`.
@@ -168,6 +181,10 @@ Field rules:
   task a `costSource`: `transcript`, `headless` or `reported`.
 - `highWater` maps an identifier prefix (`P2`, `T`, `D`) to the
   highest number removed under it. Absent until something is removed.
+- A decision's `opened` is absent, or the timestamp `decision_open`
+  sets when it opens, migrating no state file. Decision wait, the
+  value measure that reads how long an open decision sits, reads it
+  against `decided`.
 - A decision with `standing: true` is a precedent (today's ruling). A
   closed decision is never edited; closing one with `replaces` sets
   the named decision's `replacedBy` to it, and drops it from standing.
@@ -178,6 +195,67 @@ Field rules:
   invariant reads it.
 - Resources, verification evidence and multi-project state are later
   schema versions, added when the view or the loop needs them.
+
+## Complexity and delivered value
+
+A node may carry two further optional ratings, each an estimate on a
+fixed five-level scale: `complexity`, entered by its planner before
+the work, and `value`, the owner's rating of what the work delivered.
+Lead time (the measures page's seventh value measure) is read against
+both. Neither counts as the node's scope (`scopeOf`), as `budget` and
+`mergeRule` do not: a verify task stands open exactly while the owner
+may rate `value`, and a changed scope at that task's close would gate
+the node and send the reviewer away over a figure the reviewer does
+not judge.
+
+Each is `{ "level": 1 to 5, "basis": "estimate" | "model", "at": ...,
+"by": ... }`, absent until first written, as `added`, `highlights` and
+`improvements` are: a state file without either validates. `basis` is
+`estimate` today; `model` is written by nothing in this project's own
+work and exists so that a project with a target domain model fills
+the same field without a schema change.
+
+- `complexity` is written at a `plan` or `specify` close and by
+  `node_update` under a task, and only while the node's stage is
+  `identified`, `planned` or `specified`: a write under a task at
+  `executing`, `verifying` or `done` is refused, naming the node's
+  stage, so a session cannot raise the complexity its own lead time is
+  read against after the fact. The owner's own write, by
+  `ownerInstruction`, is never refused. The service derives no level:
+  a node whose planner entered none is unrated, counted as such and
+  read against nothing.
+- `value` is written only by the owner — the view's control, or
+  `node_update` with `ownerInstruction` — and only while the node's
+  stage is `verifying` or `done`, a value before then not being one
+  delivered; a session's write under a task is refused, naming who may
+  write it, and no code path infers a level. A node with no `value` of
+  its own reads the nearest ancestor that has one; the answer marks
+  that figure `inherited` and names the ancestor, and a node with no
+  rated ancestor is counted unrated.
+
+The two scales, fixed so that two sessions and two projects agree. The
+service and the view cite these tables rather than restate them; a
+level outside 1 to 5 is refused, naming the scale.
+
+**Complexity** — estimated by the planner, before the work:
+
+| Level | What it means |
+|---|---|
+| 1 | One file or one setting, no design left to make. |
+| 2 | One component, a design already settled, tests already shaped. |
+| 3 | A design decision of its own, or two components changed together. |
+| 4 | A design decision with alternatives to weigh, or a change across repositories. |
+| 5 | A new mechanism, or a change whose shape is not known until work starts. |
+
+**Delivered value** — the owner's, by what the outcome was worth:
+
+| Level | What it means |
+|---|---|
+| 1 | Nothing would be missed if it had not been done. |
+| 2 | A small convenience, or a tidying the owner noticed. |
+| 3 | Work the owner asked for, worth what it cost. |
+| 4 | Work that removed a recurring cost or a standing risk. |
+| 5 | Work that changed what the project can do. |
 
 ## Changing and moving a node's documents
 

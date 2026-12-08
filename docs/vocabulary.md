@@ -377,3 +377,16 @@ five as written. This row is added by child 9, node P5-N119.
 | <a id="def-departure"></a>departure | One run's excess over a flow's bounds, or one recorded instance of searching, delay or distraction within it. | [the plan of P5-N101](plans/p5-n101-continual-improvement.md), Terms introduced; D608 |
 | <a id="def-value-measure"></a>value measure | One of the project's fixed measures, each naming the value it returns, its unit and its direction. | [the plan of P5-N101](plans/p5-n101-continual-improvement.md), Terms introduced; D608 |
 | <a id="def-bare-fire"></a>bare fire | A fire whose session opened no task. | [the plan of P5-N101](plans/p5-n101-continual-improvement.md), Terms introduced; D608 |
+
+## Ratified 2026-12-08, lead time's correlation
+
+Introduced by [the plan of P5-N121](plans/p5-n121-lead-time-correlation.md),
+T1077 on node P5-N121, and ratified by the owner as **D664**,
+2026-12-08, all four as written.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-complexity-level"></a>complexity level | A node's place on the project's fixed five-level complexity scale, estimated before its work begins. | [the plan of P5-N121](plans/p5-n121-lead-time-correlation.md), Terms introduced; D664 |
+| <a id="def-delivered-value"></a>delivered value | The owner's rating of what a node's outcome was worth, on a fixed five-level scale, recorded once the node is delivered and never inferred. | [the plan of P5-N121](plans/p5-n121-lead-time-correlation.md), Terms introduced; D664 |
+| <a id="def-basis"></a>basis | Where a complexity or a delivered value came from — an estimate entered by hand, or a reading from the project's target domain model. | [the plan of P5-N121](plans/p5-n121-lead-time-correlation.md), Terms introduced; D664 |
+| <a id="def-inherited-value"></a>inherited value | A delivered value a node reads from its nearest rated ancestor, having none of its own. | [the plan of P5-N121](plans/p5-n121-lead-time-correlation.md), Terms introduced; D664 |
