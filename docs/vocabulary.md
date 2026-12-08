@@ -388,18 +388,16 @@ five as written. This row is added by child 9, node P5-N119.
 | <a id="def-value-measure"></a>value measure | One of the project's fixed measures, each naming the value it returns, its unit and its direction. | [the plan of P5-N101](plans/p5-n101-continual-improvement.md), Terms introduced; D608 |
 | <a id="def-bare-fire"></a>bare fire | A fire whose session opened no task. | [the plan of P5-N101](plans/p5-n101-continual-improvement.md), Terms introduced; D608 |
 
-## Proposed 2026-12-08, no route to the worker's account
+## Ratified 2026-12-08, no route to the worker's account
 
 Introduced by [the plan of P6-N068](plans/p6-n068-no-route-to-the-worker.md),
-T1135 on node P6-N068; that document's ask 3 (and the specification's)
-asks the owner to ratify or strike both, as **D693**, still open. A
-term D693 strikes gains no row here, and the pages name it in plain
-words instead.
+T1135 on node P6-N068, and ratified by the owner as **D693**,
+2026-12-08, both as written.
 
-| Term | Meaning | Proposed in |
+| Term | Meaning | Ratified in |
 |---|---|---|
-| <a id="def-blind-read"></a>blind read | A read of the service made, while `review.withholdWorkerAccount` is on, for the blind reviewer of a node under verification — the claim, and `plan_read` or `open_decisions` named with that reviewer's session. | [the plan of P6-N068](plans/p6-n068-no-route-to-the-worker.md), Terms introduced |
-| <a id="def-worker-raised-decision"></a>worker-raised decision | A decision whose origin task is an `execute` task on the node it sits on. | [the plan of P6-N068](plans/p6-n068-no-route-to-the-worker.md), Terms introduced |
+| <a id="def-blind-read"></a>blind read | A read of the service made, while `review.withholdWorkerAccount` is on, for the blind reviewer of a node under verification — the claim, and `plan_read` or `open_decisions` named with that reviewer's session. | [the plan of P6-N068](plans/p6-n068-no-route-to-the-worker.md), Terms introduced; D693 |
+| <a id="def-worker-raised-decision"></a>worker-raised decision | A decision whose origin task is an `execute` task on the node it sits on. | [the plan of P6-N068](plans/p6-n068-no-route-to-the-worker.md), Terms introduced; D693 |
 
 ## Ratified 2026-12-08, lead time's correlation
 
