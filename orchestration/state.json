@@ -12778,7 +12778,7 @@
       "kind": "work",
       "title": "A deadline on each open task, from the node's estimate and the session's ETA",
       "outcome": "Each open task carries a deadline, double the node's estimate from its last activity or the session's last reported ETA, past which the service closes it stale and re-offers the step; the UI shows the last update and ETA.",
-      "stage": "broken-down",
+      "stage": "verifying",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -13053,7 +13053,7 @@
       "kind": "work",
       "title": "Each open task's last update and deadline in the UI",
       "outcome": "The node panel and the node's page show, for each open task, the time since its last activity, its last update's note, its ETA and the deadline it will close at, beside P2-N211's quiet badge.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N261",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -13094,7 +13094,7 @@
         "spec": "docs/specs/p2-n261-task-deadline.md"
       },
       "added": "2026-12-08T04:15:11Z",
-      "done": null,
+      "done": "2026-12-08",
       "note": "Child C of P2-N261, entered by its break down task T1113. The specification's §9 is the depth. After child B (P2-N271), whose Deadline and lastUpdate it renders. The parent's criterion 16, the recorded run, is on child D, not here: it needs taskLiveness.enabled true, which child D flips."
     },
     {
@@ -13102,7 +13102,7 @@
       "kind": "check",
       "title": "Verification of Each open task's last update and deadline in the UI",
       "outcome": "P2-N272 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N272",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -13113,7 +13113,7 @@
         "plan": "docs/plans/p2-n261-task-deadline.md",
         "spec": "docs/specs/p2-n261-task-deadline.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -13190,6 +13190,25 @@
         "spec": "docs/specs/p2-n261-task-deadline.md"
       },
       "done": "2026-12-08",
+      "note": null
+    },
+    {
+      "id": "P2-N287",
+      "kind": "check",
+      "title": "Verification of A deadline on each open task, from the node's estimate and the session's ETA",
+      "outcome": "P2-N261 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N261",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n261-task-deadline.md",
+        "spec": "docs/specs/p2-n261-task-deadline.md"
+      },
+      "done": null,
       "note": null
     },
     {
@@ -42943,7 +42962,7 @@
       "id": "T1170",
       "node": "P2-N286",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqxwLvd4XBbHE6ZJqB",
@@ -42952,13 +42971,35 @@
         "out": null
       },
       "opened": "2026-12-08T09:58:40Z",
-      "closed": null,
+      "closed": "2026-12-08T10:07:16Z",
       "base": "21babd87f9296230c9b09f0d09d108db02d14133",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N272, each open task's last update and deadline in the UI, against its criteria and outcome.",
+      "summary": "Every criterion met. PR #235 shows each open task's last activity, note, ETA and deadline on the node page and panel, reading taskDeadline.ts's Deadline; the quiet badge is unchanged; absent cases render clean. Build, test, lint and format pass locally and in CI. The service repository has no `npm run check` script (one ask).",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "cost",
+          "text": "The node page and panel each add a read of orchestration/orchestrator.json at a commit already read; statePage's settings text is not shared, so each load costs one more GitHub request."
+        },
+        {
+          "kind": "documentation",
+          "text": "The PR body and routes.ts's comment call the repeat same-SHA read \"free\"; conditionalGet still sends an If-None-Match request, which the PR's own latency test counts as a round trip."
+        },
+        {
+          "kind": "defect",
+          "text": "The panel shows no deadline for an open verify half: the deadlines map holds only the node's own tasks. The check node's own page shows it. Mirrors P2-N211's quiet badge, also execute-only."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test covers the panel's prepSection deadline row for an open prep task with a clock; the no-clock panel test exercises that path only for its absence."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 6 names `npm run check`, a script majodali/project-orchestrator-service does not define; verified with build, test, lint and format instead."
+        }
+      ]
     },
     {
       "id": "T1171",
@@ -54229,6 +54270,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D703",
+      "node": "P2-N272",
+      "question": "Criterion 6 of P2-N261's children names `npm run check`, which majodali/project-orchestrator-service defines no script for (its commands are build, test, lint and format; `npm run check` is the coordinating repository's plan-state check). How should the remaining children's criterion 6 read?",
+      "options": [
+        "Read it as the service repository's four commands (build, test, lint, format) and reword the remaining children's criterion 6 to name them",
+        "Add a `check` script to the service repository that runs those four, and keep the wording",
+        "Leave the wording as it is; each reviewer reads it as the four"
+      ],
+      "default": "Read it as the service repository's four commands and reword the remaining children's criterion 6 to name them.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1170 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -56150,6 +56207,16 @@
         "node": "P2-N284"
       },
       "text": "gh api is refused for majodali/project-orchestrator-service in this session; branch names and commit dates had to be read from a read-only clone instead."
+    },
+    {
+      "id": "IE-175",
+      "at": "2026-12-08T10:07:16Z",
+      "source": "session",
+      "by": "session_015Vm2MqxwLvd4XBbHE6ZJqB",
+      "place": {
+        "node": "P2-N286"
+      },
+      "text": "gh api to the service repository is refused in a reviewer's fired session, and the claim carries no branch name, so the branch rule needed a clone and git ls-remote."
     }
   ],
   "flows": {
