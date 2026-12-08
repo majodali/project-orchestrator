@@ -14,6 +14,7 @@ Open decisions:
 - D668 on Verification of A write that answers an error only when nothing was committed (P2-N263) [majodali/project-orchestrator-service]: Criterion 4 asks for a recorded run of twenty consecutive live writes by one session with none answering an error after committing. D649 settled that the measurement runs against the deployed fix, after PR #202 is merged — but a `closed` verify close is what merges it, and deploying is your action, so neither this verification nor a rework can exercise the criterion. How should it be settled? Default: Waive criterion 4 for this verification and record the twenty-write run on a new node after the deploy — on that answer the re-offered verify closes `closed`, which merges PR #202, and the measurement follows on its own node.
 - D669 on Verification of A write that answers an error only when nothing was committed (P2-N263) [majodali/project-orchestrator-service]: Two clauses are met in substance but not to the letter, and both readings are yours. (a) Criterion 2's last clause says a failure in post-commit work is reported in the answer or the journal: PR #202 reports a step abandoned for time (`markerDeferred`/`heldStateDeferred` in the answer, `checks-deferred` in the journal), but a step that *throws* is still only `console.error`'d, in neither place — unchanged from before this node, and the pull request says so. (b) Criterion 7 says one line for each step of a write: `appendJournalLine` logs no `read` and no `commit` line, and `resetState` no `read` line, though MCP tool calls reach both. I read both criteria as met on the state-write path the node names. Do you agree? Default: Both met as built, with the two gaps kept as findings and taken by a follow-on node.
 - D671 on Verification of The review of the entire tree's titles and when it recurs (P5-N136): Criterion 12 of P5-N093 cannot be met by any session. D594's ask came through task_close's asks, which carries no summary field, so D594's 819-character question is what the view cuts at 200, ending mid-list. D645 accepted the gap as a recorded process fault but left criterion 12 standing in the node's criteria, and three rework tasks could not change it. How should the verification treat criterion 12? Default: Treat D645 as waiving criterion 12 for this round: the recorded gap is the criterion's answer, and the next verify closes P5-N093 on the other nineteen
+- D672 on The rework rule on the pages (P2-N256): Criterion 8 of P2-N256 needs docs/plans/p2-n254-rework-record.md to show round one's file present at PR #262's merge commit. PR #262 is clean and green but unclaimed for verify after waiting ~50 minutes across two monitoring windows. Wait for a later task to finish it once #262 merges, or something else? Default: Wait for a later task to finish criterion 8 once PR #262 merges (continues the chain T1033/D642 set)
 
 Gated nodes:
 
@@ -32,6 +33,7 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [planned]
+- The rework rule on the pages (P2-N256) [executing]
 - A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [planned]
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified]
 
@@ -45,7 +47,6 @@ Gated nodes:
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [verifying] — T1091
 - Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service] [broken-down] — T1090
 - Complexity and delivered value recorded on a node (P5-N141) [majodali/project-orchestrator-service] [executing] — T1092
-- The rework rule on the pages (P2-N256) [executing] — T1082
 
 ## In progress, children carry the work
 
@@ -655,7 +656,7 @@ Documents: [plan](plans/orchestration-service.md).
     Note: Child 1 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the nine items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 5, 6, 7, 8, 9, 10 (the behaviour), 11, 12 and 16. No fence: this project's registry holds no root fence for the service repository, and a root fence is the owner's. No acceptance check: the behaviour is a sequence of service writes and GitHub calls that no command run from a checkout can exercise, and the evidence is child 2's recorded round.
   - **The rework rule on the pages** (P2-N256, executing)
     The task loop, the merging page and the implementer's and reviewer's pages state the rework rule and the superseded pull request, and a recorded round shows one rework taken end to end with no permission refusal.
-    after P2-N255 · [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md)
+    after P2-N255 · [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md) · 1 open decision
     Note: Child 2 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the ten items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 1, 2, 3, 4, 10 (the sentence), 13, 14, 15, 16 and 17. After P2-N255, so this repository never documents behaviour that is not deployed, and so the recorded round exercises the deployed behaviour. No acceptance check: the evidence is the recorded round, not a command. D617 is parked and open on whether the re-offered execute step takes the same rule; if it is answered "the same rule, under this node" before this child's execute step, that sentence belongs on these same pages in the same pull request, and the criteria below do not presuppose it.
 - **A write that answers an error only when nothing was committed** (P2-N258, verifying) [majodali/project-orchestrator-service]
   A write tool answers Internal Server Error only when nothing was committed; a write that committed answers its commit, whatever fails after it.

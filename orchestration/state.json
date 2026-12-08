@@ -38600,7 +38600,7 @@
       "id": "T1082",
       "node": "P2-N256",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsR41VJSxVLZEuWaUT",
@@ -38609,11 +38609,11 @@
         "out": null
       },
       "opened": "2026-12-08T02:29:01Z",
-      "closed": null,
+      "closed": "2026-12-08T03:10:06Z",
       "base": "e8c9b3b9006deba035c6e1568b8362f95b24805f",
       "ref": null,
-      "pr": null,
-      "summary": "Continue P2-N256: find or stage a live rework round and record it end to end in docs/plans/p2-n254-rework-record.md, closing criteria 6-8 on PR #260.",
+      "pr": "majodali/project-orchestrator#260",
+      "summary": "Unchanged pages from T1033 (criteria 1-5, 9). Found and recorded a live rework round on P5-N093: T1036's failed verification, T1043's rework (PR #262, branched from superseded PR #238's head, confirmed by merge-base), and #238's close by T1084. Criteria 6-7 met. Criterion 8 awaits PR #262's merge; no reviewer has yet claimed P5-N136's verify step. Checks pass.",
       "notes": null,
       "taken": "service"
     },
@@ -49665,6 +49665,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T1087 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D672",
+      "node": "P2-N256",
+      "question": "Criterion 8 of P2-N256 needs docs/plans/p2-n254-rework-record.md to show round one's file present at PR #262's merge commit. PR #262 is clean and green but unclaimed for verify after waiting ~50 minutes across two monitoring windows. Wait for a later task to finish it once #262 merges, or something else?",
+      "options": [
+        "Wait for a later task to finish criterion 8 once PR #262 merges (continues the chain T1033/D642 set)",
+        "Something else"
+      ],
+      "default": "Wait for a later task to finish criterion 8 once PR #262 merges (continues the chain T1033/D642 set)",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1082 at close.",
       "standing": false,
       "source": null
     }
