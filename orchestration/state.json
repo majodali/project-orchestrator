@@ -50630,6 +50630,22 @@
       "rationale": "Asked by T1102 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D681",
+      "node": "P5-N107",
+      "question": "Post-merge check failed: repository majodali/project-orchestrator-service, commit f1818b79d8a3ddfb591615e6b0648b7d96e78f3e, pull request majodali/project-orchestrator-service#217 merged, node P5-N107 completed. Failing: Test (https://github.com/majodali/project-orchestrator-service/actions/runs/47982433386/job/147194694322). That commit is still the default branch's head.",
+      "options": [
+        "rerun the failed run",
+        "add a node for the fix",
+        "accept that the commit is not live"
+      ],
+      "default": "rerun the failed run",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
