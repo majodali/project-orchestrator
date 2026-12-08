@@ -50181,9 +50181,11 @@
         "Re-ask D594 with decision_open's replaces and a 200-character summary: it meets criterion 12 to the letter, but asks you the 22-rename question again"
       ],
       "default": "Treat D645 as waiving criterion 12 for this round: the recorded gap is the criterion's answer, and the next verify closes P5-N093 on the other nineteen",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1087 at close.",
+      "chosen": "Treat D645 as waiving criterion 12 for this round: the recorded gap is the criterion's answer, and the next verify closes P5-N093 on the other nineteen",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words: the test condition can change.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Agreed, the test condition can change.",
       "standing": false,
       "source": null
     },
