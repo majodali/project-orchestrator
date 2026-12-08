@@ -139,34 +139,30 @@ plan's of fourteen, keeping T944's wording but for the two corrections.
 
 ### Criteria of child A, the read and the plan page's section
 
-1. The read hangs where D601 says and nowhere else; while D601 is open
-   its default governs, the plan page's own `GET` handler in
-   `src/view/routes.ts`. The pull request records that at the commit it
-   starts from, the service's only `runFireCheck` and
-   `runMergeWatchCheck` call sites are `src/stateTools.ts` and the
-   view's four POST handlers, so no page-load check existed to ride on.
-2. At most one list read per repository every two minutes, from a
-   module-level clock in the same process and not from the journal; no
-   timer and no scheduled task is added (P2-N048, criterion 1). The
-   list read carries `If-None-Match` when the process holds an ETag, so
-   a 304 costs no allowance (P2-N179, criterion 2). The pull request
-   states the cold-start cost: at most one extra read per container.
+1. D601 is answered (owner, 2026-12-07): the service learns of a held
+   run from GitHub's `deployment_review` webhook, delivered to the
+   signed route P2-N136 added, and from nowhere else. No page-load
+   read, timer or scheduled task is added (P2-N048, criterion 1).
+   Corrected 2026-12-08 under D655 and D678: this criterion and
+   criteria 2, 4, 5, 6, 8 and 13 first described a poll on the plan
+   page's own load, D601's default while it was open.
+2. There is no list read to throttle: a delivery is the only trigger.
+   A redelivery of the same run and environment writes no second line
+   (criterion 7).
 3. The repositories read are exactly those `loadProjectList` answers:
    no repository is named in the new code, and none is added for the
    owner to maintain (D067).
-4. The read is skipped, with `recordSkippedCheck` and no GitHub call,
-   while `isGithubAllowanceLow()` is true (P2-N179, criterion 3), and
-   the skip reaches the journal through `flushPendingCheckSkips`.
-5. A run counts as a deployment wait only where `pending_deployments`
-   answers an entry whose `reviewers` is non-empty; a run held only by
-   a wait timer or a branch policy does not, and the pull request
-   records what each case read. The confirmation is sent only for a run
-   no open `deployment-wait` line covers, and for at most ten runs per
-   repository per read, newest first.
-6. The pull request records what the App's own installation token
-   answered for both endpoints, and what `commits/{sha}/check-runs`
-   answered for a held run (the plan's F4), whichever way each falls
-   (RU-019). No new App permission is requested.
+4. A delivery's write is not skipped while `isGithubAllowanceLow()` is
+   true: it is the only record of that wait, and a skipped delivery
+   would lose it, where a skipped poll would only have retried.
+5. A run counts as a deployment wait when a `deployment_review`
+   delivery with action `requested` names it. GitHub sends that event
+   only for a run held on a required reviewer, never for a wait timer
+   or a branch policy, so no confirming read is made.
+6. The event needs the App to hold the Deployments repository
+   permission, read-only, and to subscribe to Deployment review
+   (GitHub's documentation of the event; D679). Both are the owner's to
+   grant (D204). Until then the mechanism records nothing.
 7. The journal lines are `deployment-wait` (`ts`, `repository`,
    `runId` as a string, as `pr` is, `workflow`, `environment`, `sha`,
    `url`) and `deployment-wait-cleared` (`ts`, `repository`, `runId`,
@@ -174,11 +170,9 @@ plan's of fourteen, keeping T944's wording but for the two corrections.
    its other lines take, every field guarded and a malformed line
    skipped. `deployment-wait` is written once per repository, run and
    environment and is not repeated by a later read.
-8. A clearing line's `status` and `conclusion` come from one
-   `GET .../actions/runs/{run_id}`, a run that has left the
-   `status=waiting` list not being in the answer that revealed it; when
-   that read fails both are null and the wait clears anyway, so a wait
-   never stands forever on a failed read.
+8. A clearing line's `status` and `conclusion` come from the
+   `approved` or `rejected` delivery's own `workflow_run`; no further
+   read is made. A rejected delivery always clears the wait.
 9. `orchestration/state.json` is not written at all and
    `src/model/check.ts` is not edited: D438's six statuses gain no
    member and no node's class changes. The needs-you mark and count are
@@ -196,11 +190,9 @@ plan's of fourteen, keeping T944's wording but for the two corrections.
     it has waited, and a link to the run's `html_url` that opens in a
     new tab with `rel="noopener"` (P5-N089, criterion 1). It is absent
     when there is no open wait, as the failed-checks section is.
-13. When this page's own read failed or was skipped, the section renders
-    a line saying the runs could not be read, above whatever open waits
-    the journal carries, and names the commit the journal was read at —
-    not a time of the last successful read, which journal-only state
-    cannot answer.
+13. The page makes no live read of GitHub for this section, so there
+    is no failed read to report: the section shows the open waits the
+    journal carries.
 14. Where some `merge-watch` line's `sha` equals a wait's head commit,
     open or closed, the section's row names and links that node; where
     none matches, the row names the workflow and no node. Both cases
