@@ -34,6 +34,7 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A rework in its own pull request (P2-N254) [verifying]
+- GitHub calls per write measured and cut (P2-N289) [majodali/project-orchestrator-service] [planned]
 - The stored prompts' rules on the role pages (P2-N281) [verifying]
 
 ## In flight
@@ -43,7 +44,6 @@ Gated nodes:
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1173
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying] — T1187
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing] — T1183
-- GitHub calls per write measured and cut (P2-N289) [majodali/project-orchestrator-service] [identified] — T1185
 
 ## In progress, children carry the work
 
@@ -667,8 +667,9 @@ Documents: [plan](plans/orchestration-service.md).
       A role page says what the diagnosing agent may read, that it holds no AWS credential and which role its sessions take tasks under, with the new power in the risk register and its terms in the vocabulary.
       after P2-N268 · [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
       Note: The fourth of P2-N262's four children, and the only one in this repository (the plan's §3, the specification's §11, D657 and D658): the role page the diagnosing sessions follow, the risk entry for the new standing power, the vocabulary rows and the service pin. Entered `specified`: its criteria are the parent's 11, 12 and 13, restated here, with 13 split so the vocabulary rows and the how-we-work paragraph are each checkable, D675 named in place of "this step's own ask", and the parent's criterion 15 narrowed to this repository's checks. `npm run render` is read as leaving no diff beyond the pin drift P2-N229 covers: a drift between the pin and the deployed service is not this task's doing. Its fence is `p2-n262-devops-page`, derived off `orchestrator-repo` under T1100: `p2-n223-process-pages` does not admit `.claude/agents/`, which this child must write (the specification's §11). It carries an acceptance check, the generator's own `--check` mode, which lives outside that fence. `after` names P2-N268, the read-only tool, because criterion 4 pins the service at that node's merge commit.
-  - **GitHub calls per write measured and cut** (P2-N289, identified) [majodali/project-orchestrator-service]
+  - **GitHub calls per write measured and cut** (P2-N289, planned) [majodali/project-orchestrator-service]
     The service's writes and checks use few enough GitHub calls that the App's hourly allowance is never spent, with the cost of one write measured and shown.
+    [plan](plans/p2-n289-github-calls-per-write.md)
     Note: Added at the owner's instruction, 2026-12-08 ("3. Confirmed as recommended"). The service's GitHub App has 5,000 calls an hour. On 2026-12-08 /health showed 1,684 left at 15:58 UTC and 0 at 16:05; every write was refused until the reset at 16:31 ("GitHub's hourly API limit is reached"), which stops fired sessions. After the reset it fell from 5,000 to 4,122 by 16:37, about 140 calls a minute, while 33 commits landed on main, 14 of them "checks resumed" lines: about 27 calls a commit. The checks have run outside the request since P2-N276 deployed (service commit 081b3f7). Criteria for the plan step to refine: 1. The calls one write costs are measured from the service's own logs, by step (read, commit, marker, each check, each journal line), and the table is recorded. 2. The cause of a "checks resumed" line on a checks run with no deferred backlog is named, and such a run writes no journal commit. 3. The calls per write are cut so that the busiest hour observed (about 330 commits) stays under half the allowance; the before and after numbers are recorded whichever way they fall (RU-019). 4. The UI or /health shows the allowance left, and a write refused for the limit says when it resets (it does today; keep it). 5. A measured hour on the live project while fired sessions write: the allowance never reaches zero. 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass. The attached assistant makes P2-N276's fifty-write run (its criterion 12) after this node is done, as the owner confirmed.
 - **Preview stacks made on demand, one for each verification** (P2-N251, identified) [majodali/project-orchestrator-service]
   A verification that needs a preview gets a stack of its own, made when asked for and deleted when the verification is done, several at once, with no reservation to wait for.
