@@ -13102,7 +13102,7 @@
       "kind": "work",
       "title": "Cutover: the deadline switched on, and the pages that tell sessions to report",
       "outcome": "The process and role pages state the deadline, the node's estimate and the progress report, and the same pull request flips taskLiveness.enabled to true, so the deadline begins closing tasks only once sessions have been told how to stay alive.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N261",
       "repository": "majodali/project-orchestrator",
       "criteria": [
@@ -13153,6 +13153,25 @@
       "added": "2026-12-08T04:16:12Z",
       "done": null,
       "note": "Child D of P2-N261, entered by its break down task T1113. The specification's §2, §10 and §11 are the depth. After child B (P2-N271), because this repository never documents behaviour that is not deployed, and after child A (P2-N270), because the taskLiveness section this child flips to true is the one child A adds - a dependency the specification's table (§11) omits, named in the plan as this break down's one finding. The parent's criterion 16 is here rather than on child C: a run closed by the window, not by the 24-hour cap, needs taskLiveness.enabled true, which only this child sets. Unfenced while D682 is open: no fence in the registry admits orchestration/orchestrator.json, and a root fence is the owner's."
+    },
+    {
+      "id": "P2-N285",
+      "kind": "check",
+      "title": "Verification of Cutover: the deadline switched on, and the pages that tell sessions to report",
+      "outcome": "P2-N273 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N273",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n261-task-deadline.md",
+        "spec": "docs/specs/p2-n261-task-deadline.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N265",
@@ -42832,7 +42851,7 @@
       "id": "T1168",
       "node": "P2-N273",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuWfeTm2dGKbM2cbSN",
@@ -42841,13 +42860,23 @@
         "out": null
       },
       "opened": "2026-12-08T09:28:58Z",
-      "closed": null,
+      "closed": "2026-12-08T09:39:42Z",
       "base": "db95258ad9b8942b4062fa2ed222cdee81376244",
-      "ref": null,
-      "pr": null,
-      "summary": "Cut over to the task deadline: state it in task-loop.md and how-we-work.md, add estimateMinutes/defaultEstimateMinutes to planner.md, task_progress reporting to implementer.md and reviewer.md, flip taskLiveness.enabled true, sync plugin agents.",
+      "ref": "04494d547b018416a9c26859dbcd5da57ae3618e",
+      "pr": "majodali/project-orchestrator#295",
+      "summary": "Stated the deadline in task-loop.md and how-we-work.md, added estimateMinutes/defaultEstimateMinutes to planner.md, task_progress reporting to implementer.md and reviewer.md, synced plugin agents, flipped taskLiveness.enabled true, and staged criterion 16's recorded run by hand against T1057.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The pull request",
+          "path": "docs/process/task-loop.md"
+        },
+        {
+          "title": "The staged criterion-16 record",
+          "path": "docs/plans/p2-n261-task-deadline.md"
+        }
+      ]
     },
     {
       "id": "T1169",
