@@ -308,7 +308,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The pilot's real tasks recorded** (P6-N002) — When: after P2-N006. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **Allegro's plan state in its own repository** (P6-N004) — When: after P6-N002. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Running custom tools at set points in a node's work** (P6-N007) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-on-a-node.md).
-- [ ] **The tool points in the process pages** (P6-N060) — When: not dated. Status: executing, ready, starts automatically. Pointer: [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-pages.md).
+- [ ] **The tool points in the process pages** (P6-N060) — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-pages.md).
 - [ ] **Allegro's first budgeted run** (P6-N012) [majodali/allegro-plan] — When: after P6-N004, P6-N007. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Allegro's migration to the orchestrator's model** (P6-N013) [majodali/allegro] — When: after P6-N012. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **Blind review with no route to the worker's account** (P6-N068) — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md).

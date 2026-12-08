@@ -32,7 +32,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The tool points in the process pages (P6-N060) [executing]
 - The live nodes' criteria read from their documents (P5-N129) [executing]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A rework in its own pull request (P2-N254) [verifying]
@@ -40,6 +39,7 @@ Gated nodes:
 
 ## In flight
 
+- The tool points in the process pages (P6-N060) [executing] — T1189
 - Verification of The reviewer's verdict on each criterion (P5-N152) [majodali/project-orchestrator-service] [specified] — T1186
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying] — T1187
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing] — T1183
