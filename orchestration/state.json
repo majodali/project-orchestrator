@@ -56099,9 +56099,11 @@
         "accept the mechanism as shipped and leave the subscription untracked"
       ],
       "default": "the owner ticks Deployment review at their next App visit and says whether it was offered without a permission change",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1096 at close.",
+      "chosen": "the owner ticks Deployment review at their next App visit and says whether it was offered without a permission change",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. The owner granted the App the Deployments repository permission, read-only, and subscribed it to Deployment review. The event was not offered without that permission change.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-6 agreed as recommended, 7 ratified; 8 done",
       "standing": false,
       "source": null
     },
