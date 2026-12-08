@@ -3906,7 +3906,10 @@
       "after": [
         "P5-N126"
       ],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "T1060: Scope changed during T1060: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Added verdicts to a verify close: met, not-met or not-assessed per criterion, keyed to the node's criteria field, refusing unknown/repeated ids and a closed close missing or misstating one, and a blocked close with none not-met. Absent [cut]"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -37159,7 +37162,7 @@
       "id": "T1060",
       "node": "P5-N127",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mt9D3YXbPuqn8kp7kE",
@@ -37168,11 +37171,11 @@
         "out": null
       },
       "opened": "2026-12-08T01:03:28Z",
-      "closed": null,
+      "closed": "2026-12-08T01:24:00Z",
       "base": "aa87a90cffa3ae5f249f04e26f3ba2b47685a776",
       "ref": null,
-      "pr": null,
-      "summary": "Add per-criterion verdicts field on verify close, with refusals, verdictsAbsent handling, and a status column in the criteria table.",
+      "pr": "majodali/project-orchestrator-service#210",
+      "summary": "Scope changed during T1060: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Added verdicts to a verify close: met, not-met or not-assessed per criterion, keyed to the node's criteria field, refusing unknown/repeated ids and a closed close missing or misstating one, and a blocked close with none not-met. Absent [cut]",
       "notes": null,
       "taken": "service"
     },
