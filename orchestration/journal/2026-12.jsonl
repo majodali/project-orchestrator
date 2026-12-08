@@ -4453,3 +4453,4 @@
 {"ts":"2026-12-08T03:23:55Z","event":"state-written","task":null,"node":"P2-N263","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"d544c89c93420908b63e0ee93c02cf18d61d90f2","note":"decision_close D669: Both met as built; the two gaps become a follow-on node [no task; the owner's instruction: \"1-3 agreed as recommended\"]"}
 {"ts":"2026-12-08T03:23:55Z","event":"step-offered","node":"P2-N263","step":"verify"}
 {"ts":"2026-12-08T03:24:08Z","event":"fired","node":"P2-N263","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MrvZk6dF4Jx7LXS9AR"}
+{"ts":"2026-12-08T03:24:08Z","event":"fired-session","node":"P2-N263","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","sessionId":"cse_015Vm2MsbjhFe6TwXXJ4hWBr","sessionUrl":"https://claude.ai/code/cse_015Vm2MsbjhFe6TwXXJ4hWBr"}
