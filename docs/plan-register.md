@@ -33,12 +33,12 @@ Dependencies are in the state file, not in sibling order.
     - P6-N043 [done] A node's acceptance check and the disjointness rule — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-in-the-service.md
     - P6-N044 [done] The acceptance check's refusals at the two closes — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-in-the-service.md
     - P6-N045 [done] The acceptance check in the process pages — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-on-a-node.md
-  - P6-N007 [broken-down] Running custom tools at set points in a node's work — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-on-a-node.md
+  - P6-N007 [verifying] Running custom tools at set points in a node's work — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-on-a-node.md
     - P6-N056 [done] A node's tools and their resolution — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-service.md
     - P6-N057 [done] The tool run and the point before an execute close — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-service.md
     - P6-N058 [done] The tool point at verification — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-service.md
     - P6-N059 [done] The tool point after the merge — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-service.md
-    - P6-N060 [verifying] The tool points in the process pages — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-pages.md
+    - P6-N060 [done] The tool points in the process pages — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-pages.md
   - P6-N008 [done] The merge rule on a node — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
     - P6-N027 [done] The merge rule in the service and the UI — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
     - P6-N028 [done] The merge rule in the process pages — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
