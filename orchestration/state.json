@@ -4846,7 +4846,7 @@
       "kind": "work",
       "title": "Lead time read against a node's complexity and the value it delivered",
       "outcome": "Lead time is read beside a node's complexity, estimated by its planner before the work, and the value it delivered, rated by the owner and inherited down, with the unrated counted and named.",
-      "stage": "specified",
+      "stage": "broken-down",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -4939,6 +4939,76 @@
       },
       "done": null,
       "note": "Added by the break down task T974, 2026-12-07, and not one of the ten children of P5-N101's specification. It carries the second half of D605, answered after that specification was written, which the ten do not cover. The owner's words: \"I agree with adding lead time, but we also need a way to correlate lead time with complexity and delivered value. Both of these depend on the target domain model, if there is one, so these may need to wait, or be entered as estimates.\"\n\nLead time itself is the seventh value measure and belongs to the measures child, P5-N114. This node is the correlation: where a node's complexity and the value it delivered come from, how each is recorded when the project has no target domain model to take it from, and how the view shows lead time against them.\n\nEntered identified, not specified, for two reasons. Nothing in the plan or the specification settles how complexity or delivered value is estimated, so a planner decides it rather than an implementer guessing. And the owner's answer says the two may need to wait: waiting here holds nothing else, because no other child depends on this one. It waits for P5-N114, which gives it lead time to read.\n\nEnters with no fence, as its siblings in the service repository do, and gains one with an acceptance check before its execute task opens (the specification, The fence, and why nothing carries an acceptance check)."
+    },
+    {
+      "id": "P5-N141",
+      "kind": "work",
+      "title": "Complexity and delivered value recorded on a node",
+      "outcome": "A node can carry a complexity its planner estimated before the work and a delivered value only the owner writes, each with its basis, both read on the node's own panel beside its lead time.",
+      "stage": "specified",
+      "parent": "P5-N121",
+      "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The node record may carry an optional `complexity` — `level`, an integer 1 to 5; `basis`, one of `estimate` and `model`; `at`; and `by`, the task that set it — absent until first written, and a state file without it validates."
+        },
+        {
+          "id": "2",
+          "text": "The node record may carry an optional `value` of the same four fields, `by` being the literal `owner`, whose write stands under no task; absent until first written, and a state file without it validates."
+        },
+        {
+          "id": "3",
+          "text": "The two scales are the five levels of the plan's parts 2 and 3, carried into docs/process/state-model.md and cited by the service and the view rather than restated; the one table of level meanings the view's picker reads names the page, the section and the commit it was copied from; a level outside 1 to 5 is refused, naming the scale and that page."
+        },
+        {
+          "id": "4",
+          "text": "`complexity` is written by `task_close` on a `plan` or `specify` step and by `node_update` under a task, and only while the node's stage is `identified`, `planned` or `specified`; a write under a task at any later stage is refused, naming the node's stage."
+        },
+        {
+          "id": "5",
+          "text": "`value` is written only by the owner — the view's control, or `node_update` with `ownerInstruction` — and only while the node's stage is `verifying` or `done`; a session's write under a task is refused, naming who may write it, and no code path infers a level."
+        },
+        {
+          "id": "6",
+          "text": "One control on the node detail panel sets `value` in one action, the level picked from the five, the answer shown on the page (P5-N087), writing through the view's node action and setting no `state-written` `kind` (P5-N101's specification, refinement 4); it is offered only while the node is `verifying` or `done`."
+        },
+        {
+          "id": "7",
+          "text": "A node with no `value` of its own reads the nearest ancestor that has one; the answer marks that figure `inherited` and names the ancestor, and a node with no rated ancestor is counted unrated. The inherited figure is computed at read time and stored nowhere."
+        },
+        {
+          "id": "8",
+          "text": "The service derives no complexity level: a node whose planner entered none is unrated, and no field written during or after a node's work is read as its complexity."
+        },
+        {
+          "id": "13",
+          "text": "The node detail panel shows the node's own complexity with its basis, its value with its own-or-inherited source and the ancestor it came from, and its lead time once the node is done."
+        },
+        {
+          "id": "14",
+          "text": "`basis: \"model\"` is written by nothing in this node's work, and the pull request says so: no project carries a target domain model (P5-N001 item 9, P3-N001's note, \"Nothing is built for it now\"), and the field exists so that one that gains a model fills the same field without a schema change."
+        },
+        {
+          "id": "16",
+          "text": "No pull request of this node edits a file the service owns, and `npm run check`, `npm test`, `npm run lint` and `npm run format` pass at each pull request's head in the repository it writes to (P5-N101, criterion 18)."
+        },
+        {
+          "id": "17",
+          "text": "Neither `complexity` nor `value` is part of the node's scope (`scopeOf`), as `budget` and `mergeRule` are not, so the owner rating a node at `verifying` closes no open verify task as a changed scope; a test shows it."
+        }
+      ],
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n121-lead-time-correlation.md",
+        "spec": "docs/specs/p5-n121-lead-time-correlation.md"
+      },
+      "added": "2026-12-08T03:01:45Z",
+      "done": null,
+      "note": "Child 1 of the three P5-N121's specification cuts (docs/specs/p5-n121-lead-time-correlation.md, The children as they are to be entered), entered by the break down task T1090, 2026-12-08. Its criteria are P5-N121's 1 to 8, 13, 14, 16 and 17, kept at the parent's numbering so the specification's table reads straight across; 16 binds every child.\n\nWhat that specification adds for this child. Both fields are declared as `added` is — `.optional()` with no default, no record migrating, a file without the key validating (`src/model/schema.ts:243`, `timestamp` at 94 being the type `at` takes) — and both stay out of `scopeOf` (`src/model/loop.ts:861`), as `budget` and `mergeRule` do, because the owner rates a node while it is `verifying`, which is exactly when a verify task stands open on it (refinement 1, criterion 17). `complexity` is applied beside `criteria` in the specify close's one block (`loop.ts:1480`-`1512`), at a `closed` close only. The stage gate and the author gate refuse in `updateNode`'s own idiom (`src/model/mutations.ts:273`), naming what stands and that nothing was committed. The owner's control is a POST route of its own, writing as the view's node action does (`src/view/routes.ts:2248`) and setting no `WriteEventKind`, as a notice sets none. The inheritance walk — nearest ancestor by `parent` carrying a `value` — is one function, computed at read time and written nowhere, which child 2 reads too.\n\nEnters with no fence: the registry holds none over the service repository, a root fence is the owner's, and D609 on P5-N096 already asks for one. It gains a fence and an acceptance check by `node_update` before its execute task opens (the specification, The fence, and why nothing carries an acceptance check)."
     },
     {
       "id": "P5-N135",
