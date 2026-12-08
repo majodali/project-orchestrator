@@ -131,6 +131,14 @@ through another session.
   refused, naming the node's command. The exit code is a result to
   judge against the node's criteria, never a failed close by itself
   (RU-019): a non-zero exit refuses no close and changes no stage.
+- A node with an `atVerify` tool: the claim's answer names each one
+  dispatched, its workflow, its ref and the run's URL; at your close
+  the service reads and records each verdict itself. A failed or an
+  unfinished verdict is a result to judge against the node's criteria,
+  never a failed close by itself (D610, RU-019), as the acceptance
+  check's own exit code is: it refuses nothing and decides nothing by
+  itself, whichever way it falls. The tool is not yours to run or
+  change.
 - A pull request that moves a document a node links needs the new
   path named with `docsOnMerge` on that node. Your close is refused
   when a named path has no file on the pull request.

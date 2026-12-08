@@ -16,7 +16,10 @@ Git is the only source of truth.
 
 A node is a piece of work: a title, a one-sentence outcome, a stage, the
 nodes it waits for, the documents that plan it, a fence, a merge
-rule, and an acceptance check. A fence has a name in the project's
+rule, an acceptance check, and its custom tools at three points in its
+life — before an execute close, at verification, and after the merge
+— with a project default ([the task loop](task-loop.md#the-tool-points)).
+A fence has a name in the project's
 registry and may serve several nodes; a merge rule of `on-green`
 (most nodes) lets a passing verification finish the node itself. An
 acceptance check, where a node carries one, is paths plus a command,

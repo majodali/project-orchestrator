@@ -359,6 +359,18 @@ key keeps the name `withholdWorkerAccount`).
 | <a id="def-higher-review"></a>higher review | The verification of a node with work children, read against the questions its specification fixes, not criteria. | [the plan of P6-N009](plans/p6-n009-review-rules.md), Terms introduced; D616 |
 | <a id="def-review-report"></a>review report | The full text of one review round, carried at the verify close and written as a file in the state repository. | [the plan of P6-N009](plans/p6-n009-review-rules.md), Terms introduced; D616 |
 
+## Ratified 2026-12-07, the tool run
+
+Introduced by [the plan of P6-N007](plans/p6-n007-tool-points-on-a-node.md),
+T1021 on node P6-N007, and ratified by the owner as **D611**,
+2026-12-07, with the plan's wording. **Custom tool** and **tool
+point** already have rows, ratified 2026-12-03, unchanged by this and
+still matching what children A1 to A4 built.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-tool-run"></a>tool run | One start of a custom tool at a [tool point](#def-tool-point) and the verdict the service later read for it, recorded as a journal line and never in the state file. | [the plan of P6-N007](plans/p6-n007-tool-points-on-a-node.md), Terms introduced; D611 |
+
 ## Ratified 2026-12-07, the title round
 
 Introduced by [the specification of P5-N093](specs/p5-n093-whole-tree-titles.md),

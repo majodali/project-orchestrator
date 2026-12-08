@@ -123,6 +123,16 @@ change, or let another node's pull request move the file; the check
 fires whether or not the node has a fence, and a node with no
 acceptance check is unaffected.
 
+**Tools.** The node's `tools` is not yours to change either:
+`node_update` of it on your own open `execute` task is refused
+outright, as `fence` and the acceptance check are. At your `execute`
+close, a fifth check, last, after the fence check, starts each tool
+of the node's effective `beforeClose` list: a pass lets the close
+through; a failure refuses it, naming the workflow, the run's URL
+and its conclusion; no verdict yet refuses it, naming what is running
+— call `task_close` again once it finishes. A close at `blocked` or
+`needs-judgment` is never refused for a tool.
+
 **You stop and ask:** each question in `asks` carries a default —
 what you will do if nobody answers. `decision_open` carries a summary
 of at most 200 characters, a plain sentence of what is asked, readable
