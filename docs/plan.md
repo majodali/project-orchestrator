@@ -43,6 +43,7 @@ Gated nodes:
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - Verification of Deployments waiting for your approval, listed on the plan page (P5-N138) [majodali/project-orchestrator-service] [specified] — T1096
+- Verification of Ideal flow defined for a process, with departures measured (P5-N140) [majodali/project-orchestrator-service] [specified] — T1101
 - Complexity and delivered value recorded on a node (P5-N141) [majodali/project-orchestrator-service] [executing] — T1092
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [specified] — T1100
 
@@ -1169,6 +1170,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A process can have its ideal flow recorded, and the service reports how far the real flow departs from it, saying what it cannot see.
     after P5-N114 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
     Note: Slot 7 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered). Its criterion is plan criterion 14: flow_set records a flow's name, ordered steps and bounds (maxSteps, maxMinutes, needsAtHand) in a flows section of the state file; the service answers per flow the share of runs inside the bounds and the median steps and minutes against them, counting only the steps it can see — its own calls and the view's actions, that limit named in the answer — and counts the flow's entries against its adherence. What the specification adds for child 7 is that same limit, named in the answer rather than left to the reader. D606, answered 2026-12-07, settles which flows are defined first: the plan's three — the owner answering an open decision in the view, a fired session taking its task, the owner accepting a verified node — and a fourth the owner names, broader and containing them: a small feature from being added to being deployed, which is adding it, reviewing its plan or design, seeing progress being made, responding when issues arise, reviewing results, and seeing it through to deployment. The owner's words give that flow its bound: for a small feature it takes minutes or an hour, and it is very visible in the view as it happens. So this node's work includes the fourth flow's record with that bound, and the view showing a run of a flow against its bounds while the run is still going, not only after it closes. The terms ideal flow and departure, which this title and criterion use, are ratified by D608, answered 2026-12-07. Enters with no fence, as child 1 does, and gains one with an acceptance check by node_update before its execute task opens (the specification, The fence).
+    - check: **Verification of Ideal flow defined for a process, with departures measured** (P5-N140, specified) [majodali/project-orchestrator-service]
+      P5-N116 is verified against its outcome.
+      [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
   - **The weekly improvement review** (P5-N117, verifying) [majodali/project-orchestrator-service]
     A review runs at least weekly, reads the list, the measures and the whole tree, and puts at most five proposals to the owner.
     after P5-N114, P5-N115 · [plan](plans/p5-n101-continual-improvement.md), [spec](specs/p5-n101-continual-improvement.md)
