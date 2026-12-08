@@ -55,6 +55,7 @@ Gated nodes:
 - Each improvement confirmed against its figure (P5-N118) [majodali/project-orchestrator-service] [verifying] — T1123
 - Field rules for every field the node record carries (P5-N143) [verifying] — T1129
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing] — T1130
+- Verification of The deadline rule and the progress report in the service (P2-N277) [majodali/project-orchestrator-service] [specified] — T1132
 - A write answered as soon as it commits, its checks run outside the request (P2-N276) [majodali/project-orchestrator-service] [identified] — T1131
 
 ## In progress, children carry the work
@@ -697,6 +698,9 @@ Documents: [plan](plans/orchestration-service.md).
     The service closes every open task past its deadline as stale, in task_next and task_check_quiet by one shared function, records a session's progress report through task_progress, and names the passed deadline in the refusals a woken session meets.
     [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md) · 1 open decision
     Note: Child B of P2-N261, entered by its break down task T1113. The specification's §3 to §8 and findings 2, 3 and 4 are the depth: the three fields, the one deadline function and its precedence, task_progress with its refusals and no-op, where the rule runs and what its reads cost, and the refusal a woken session meets. Independent of child A: the service's own parser defaults enabled false when the section is absent.
+    - check: **Verification of The deadline rule and the progress report in the service** (P2-N277, specified) [majodali/project-orchestrator-service]
+      P2-N271 is verified against its outcome.
+      [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
   - **Each open task's last update and deadline in the UI** (P2-N272, specified) [majodali/project-orchestrator-service]
     The node panel and the node's page show, for each open task, the time since its last activity, its last update's note, its ETA and the deadline it will close at, beside P2-N211's quiet badge.
     after P2-N271 · [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
