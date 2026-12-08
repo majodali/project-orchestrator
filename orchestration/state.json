@@ -15243,23 +15243,24 @@
     {
       "id": "P2-N289",
       "kind": "work",
-      "title": "GitHub calls per write measured and cut",
-      "outcome": "The service's writes and checks use few enough GitHub calls that the App's hourly allowance is never spent, with the cost of one write measured and shown.",
-      "stage": "planned",
+      "title": "Checks runs that finish in time and spend few GitHub calls",
+      "outcome": "The service's checks runs finish inside their invocation, and its writes and checks spend few enough GitHub calls that the App's hourly allowance is never spent, with the cost of one write measured and shown.",
+      "stage": "specified",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
+      "fence": "service-repo",
       "criteria": [
         {
           "id": "c1",
-          "text": "Every call through instrumentedFetch is counted in the request scope by family (ref, state read, journal read, other file read, tree, commit, ref update, check runs, pull request, other), with the calls GitHub did not bill (a 304) counted apart, and one github-calls write-step line per request, per checks run and per view request records the counts and the place. Tests cover a 200 and a 304."
+          "text": "Every call through instrumentedFetch is counted in the request scope by family (ref, state read, journal read, other file read, tree, commit, ref update, check runs, pull request, other), with the calls GitHub did not bill (a 304) counted apart, and one github-calls write-step line per request, per checks run and per view request records the counts and the place. The App-JWT calls keep the bare fetch they use today and are counted by nothing, which the pull request states in one line (spec §3). Tests cover a 200, a 304, and a call made outside any request scope, which counts against nothing and throws nothing."
         },
         {
           "id": "c2",
-          "text": "A table of the calls one write costs, by step (read, commit, marker, idempotency, each check, each journal line), measured with c1's counter over at least twenty consecutive real writes and recorded in the pull request whichever way the numbers fall (RU-019), with x-ratelimit-remaining before and after the window named beside it."
+          "text": "A table of the calls one write costs, by step (read, commit, marker, idempotency, each check, each journal line), measured with c1's counter over at least twenty consecutive real writes by the spec §5 method and recorded in the pull request whichever way the numbers fall (RU-019), each commit's own wall-clock duration beside its call count, with x-ratelimit-remaining before and after the window named beside it."
         },
         {
           "id": "c3",
-          "text": "The table also gives the share of a measured hour spent by the view, the merge watch, the checks runs and the commits that append no journal line, so the whole hour is accounted for and not only the writes."
+          "text": "The table also gives the share of a measured hour spent by the view, the merge watch, the checks runs and the commits that append no journal line, by the spec §5 method, so the whole hour is accounted for and not only the writes."
         },
         {
           "id": "c4",
@@ -15279,7 +15280,7 @@
         },
         {
           "id": "c8",
-          "text": "A checks run spends at most half its budget on the backlog and always runs its own sha's checks; what is left stays pending and the next run continues from the oldest. A test covers a run with a backlog larger than its budget."
+          "text": "A checks run spends at most half its budget on the backlog and always runs its own sha's checks; what is left stays pending and the next run continues from the oldest. On its fifth receive a run skips the backlog drain altogether (spec §2). Tests cover a run with a backlog larger than its budget and a fifth receive that drains nothing."
         },
         {
           "id": "c9",
@@ -15295,7 +15296,7 @@
         },
         {
           "id": "c12",
-          "text": "The mean billed calls per commit is recorded before and after the cuts over comparable windows, whichever way it falls (RU-019), with the projection for a 330-commit hour stated. The cut is met when the mean is at most 7.5 and the projection is under 2,500, half the allowance."
+          "text": "The mean billed calls per commit is recorded before and after the cuts over comparable windows by the spec §5 method, whichever way it falls (RU-019), with the projection for a 330-commit hour stated. The node's target is a mean at or under 7.5 and a projection under 2,500, half the allowance; a number that misses it is recorded, said plainly at the close and raised as an ask, not a failed node."
         },
         {
           "id": "c13",
@@ -15307,18 +15308,34 @@
         },
         {
           "id": "c15",
-          "text": "The pull request adds no AWS resource, no ops/ document and no .github/ workflow, and changes no file the orchestration service writes (orchestration/, docs/plan.md, docs/plan-register.md, docs/backlog.md)."
+          "text": "The pull request adds no AWS resource, no ops/ document and no .github/ workflow, changes neither the function's Timeout nor the queue's VisibilityTimeout (spec §2), and changes no file the orchestration service writes (orchestration/, docs/plan.md, docs/plan-register.md, docs/backlog.md)."
         },
         {
           "id": "c16",
           "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. The service's own checks pass: build, tests, typecheck, lint, format, sam validate --lint and the route check."
+        },
+        {
+          "id": "c17",
+          "text": "Every GitHub write a checks run makes is budgeted the way a check already is: before an append, a run with less than its margin left writes nothing, stops the drain and returns, so processOne reports the batch item failure instead of being killed mid-commit. CHECKS_RUN_MARGIN_MS rises to one commit's measured worst plus a second for the response, the figure and its window stated in the module (spec §2). Tests cover a run that stops on the budget and reports the failure, and one with room that does not."
+        },
+        {
+          "id": "c18",
+          "text": "No queue invocation reports Status: timeout in c13's measured hour; the count is recorded whichever way it falls (RU-019), by the spec §5 method, beside the 22 timeouts the owner read between 15:59 and 16:06 UTC on 2026-12-08."
+        },
+        {
+          "id": "c19",
+          "text": "A run at its fifth receive writes its checks-deferred and service-error lines inside its margin, so a dead-lettered message's checks return to the ledger (P2-N276, criterion 7) under load as well as when idle. A test covers a fifth receive that runs out of time and still writes both lines."
+        },
+        {
+          "id": "c20",
+          "text": "The time from a write's commit to the first check:* line carrying its own sha is measured over c13's hour by the spec §5 method, the median and the worst case recorded whichever way they fall (RU-019)."
         }
       ],
       "complexity": {
-        "level": 4,
+        "level": 5,
         "basis": "estimate",
-        "at": "2026-12-08T17:05:50Z",
-        "by": "T1185"
+        "at": "2026-12-08T17:22:03Z",
+        "by": "T1188"
       },
       "after": [],
       "hold": null,
@@ -15326,12 +15343,12 @@
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n289-github-calls-per-write.md",
-        "spec": null
+        "spec": "docs/specs/p2-n289-github-calls-per-write.md"
       },
       "added": "2026-12-08T16:49:38Z",
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-08 (\"3. Confirmed as recommended\"). The service's GitHub App has 5,000 calls an hour. On 2026-12-08 /health showed 1,684 left at 15:58 UTC and 0 at 16:05; every write was refused until the reset at 16:31 (\"GitHub's hourly API limit is reached\"), which stops fired sessions. After the reset it fell from 5,000 to 4,122 by 16:37, about 140 calls a minute, while 33 commits landed on main, 14 of them \"checks resumed\" lines: about 27 calls a commit. The checks have run outside the request since P2-N276 deployed (service commit 081b3f7).\n\nCriteria for the plan step to refine:\n1. The calls one write costs are measured from the service's own logs, by step (read, commit, marker, each check, each journal line), and the table is recorded.\n2. The cause of a \"checks resumed\" line on a checks run with no deferred backlog is named, and such a run writes no journal commit.\n3. The calls per write are cut so that the busiest hour observed (about 330 commits) stays under half the allowance; the before and after numbers are recorded whichever way they fall (RU-019).\n4. The UI or /health shows the allowance left, and a write refused for the limit says when it resets (it does today; keep it).\n5. A measured hour on the live project while fired sessions write: the allowance never reaches zero.\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.\n\nThe attached assistant makes P2-N276's fifty-write run (its criterion 12) after this node is done, as the owner confirmed.\n\nAdded at the owner's instruction, 2026-12-08 (\"Yes, go ahead and add this evidence to the note of the node.\"). The cause of the spent allowance is the checks runs. The owner's log pull for 15:59 to 16:06 UTC shows 22 requests killed at 29 seconds (Status: timeout), 13 of them thirty seconds apart with the queue's request ids. The step log of one, 5e01a39c-451c-5c73-8022-c00e69aca35d (place checks-run):\n- 16:04:20.70 START\n- 16:04:22.99 to 16:04:27.99 the four checks for sha ac5de35 (watch 4978 ms)\n- a 12-second gap, the journal commit for checks-resumed\n- 16:04:40.03 to 16:04:44.74 the four checks for sha 86007ca (watch 4705 ms)\n- 16:04:49.42 marker and check:fire for three more shas, its own 7eef1c8 among them, deferred true; step checks-run 28717 ms\n- 16:04:49.74 REPORT Duration 29000.00 ms, Status: timeout\nSo a run stops only when its time is gone and is killed before it reports the batch failure (P2-N276's criterion 6 says it ends inside its budget); the queue redelivers it and it repeats its reads and its checks-resumed lines. Each backlog entry costs a commit to main of 4 to 12 seconds, so a run clears two entries in thirty seconds and the backlog does not drain. The watch check takes about 5 seconds, up from 2.5 (P2-N276's criterion 9).\n\nThree more criteria for the plan step to refine:\n7. A checks run ends cleanly inside its limit: no Status: timeout for a queue invocation in a measured busy hour.\n8. Clearing a backlog entry needs no commit of its own to main; one run can clear many.\n9. A write's own checks start within a stated time of its commit under load, with the number measured.\n\nThe owner also agreed the title \"Checks runs that finish in time and spend few GitHub calls\"; the attached assistant sets it when no task is open on the node, since a title change during an open task holds the node.",
-      "estimateMinutes": 240
+      "estimateMinutes": 360
     },
     {
       "id": "P2-N251",
@@ -46162,7 +46179,7 @@
       "id": "T1188",
       "node": "P2-N289",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqKqfvUXewjYQfv7f8",
@@ -46171,13 +46188,19 @@
         "out": null
       },
       "opened": "2026-12-08T17:08:29Z",
-      "closed": null,
+      "closed": "2026-12-08T17:22:03Z",
       "base": "5b881a7931e660ecffd727b2c2bec90580cb25ec",
       "ref": null,
-      "pr": null,
-      "summary": "Specify P2-N289: refine the plan step's criteria into the executable specification, name the fence, the next step and the acceptance check, and record what the measurement must capture.",
+      "pr": "majodali/project-orchestrator#301",
+      "summary": "Specified: why a checks run is killed at 29 seconds — an unbudgeted resumed-line commit against a 2-second margin, a killed run naming no batch failure, a lost fifth-receive ledger line — and what a run reserves. Also where the call counter lives and what it must not count. Twenty criteria; fence service-repo; no acceptance check.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The specification: checks runs that finish in time and spend few GitHub calls",
+          "path": "docs/specs/p2-n289-github-calls-per-write.md"
+        }
+      ]
     },
     {
       "id": "T1189",
@@ -57627,6 +57650,23 @@
       "rationale": "Asked by T1179 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D710",
+      "node": "P2-N289",
+      "question": "Six of P2-N289's twenty criteria can only be measured once the fix is deployed (c2, c3, c12, c13, c18, c20), more than P2-N276 carried. Does the waiver D699 and D702 gave P2-N276 apply here, and to which criteria?",
+      "options": [
+        "Ratify the same waiver: the verification judges the code, the tests and each criterion's named method, and the attached assistant makes the live measurements after the deploy and records them on the node, with no follow-up task",
+        "A follow-up child node carries the six live measurements and is verified on its own once the fix is deployed",
+        "The owner takes the measured hour themselves and reports the numbers for this node to close"
+      ],
+      "default": "Ratify the same waiver: the verification judges the code, the tests and each criterion's named method, and the attached assistant makes the live measurements after the deploy and records them on the node, with no follow-up task",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1188 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
@@ -59788,6 +59828,26 @@
         "node": "P5-N129"
       },
       "text": "task_close for T1190 on P5-N129 (execute) refused at 2026-12-08T17:19:15Z: refused: findings are only for a verify close, not execute. Nothing was committed."
+    },
+    {
+      "id": "IE-199",
+      "at": "2026-12-08T17:22:03Z",
+      "source": "session",
+      "by": "session_015Vm2MqKqfvUXewjYQfv7f8",
+      "place": {
+        "node": "P2-N289"
+      },
+      "text": "task_open refused twice: main moved from the read sha, 2 attempts over 14936 ms. A resend with the same idempotencyKey landed."
+    },
+    {
+      "id": "IE-200",
+      "at": "2026-12-08T17:22:03Z",
+      "source": "session",
+      "by": "session_015Vm2MqKqfvUXewjYQfv7f8",
+      "place": {
+        "node": "P2-N289"
+      },
+      "text": "The owner's evidence for P2-N289 landed 25 s after the plan step closed, so the plan never saw the note's items 7-9; the specify step had to settle them."
     }
   ],
   "flows": {
