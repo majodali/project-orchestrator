@@ -7073,6 +7073,40 @@
       "stage": "specified",
       "parent": "P2-N006",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "One node of methodology-tools' plan goes identified → done: plan, specify, execute and verify, each step claimed with task_open by a session started in methodology-tools and closed with task_close (D464)."
+        },
+        {
+          "id": "2",
+          "text": "docs/plans/p2-n006-pilot-adoption-record.md names every task of that run: identifier, node, step, role, model, dates, measured cost, pull request, and what each task was refused or found missing. P6-N001's gate 1 cites this document rather than re-deriving it."
+        },
+        {
+          "id": "3",
+          "text": "Each of those tasks carries the cost hook's measured figure in methodology-tools' own state file, not an estimate, and the record names any failure the hook caused in those sessions."
+        },
+        {
+          "id": "4",
+          "text": "The commits touching methodology-tools' service-owned files on its default branch over the run are listed, and each one is the GitHub App's: no hand edit."
+        },
+        {
+          "id": "5",
+          "text": "The run's cost is set beside what the same four steps cost in this repository, with the method named, and recorded whichever way the comparison falls (RU-019)."
+        },
+        {
+          "id": "6",
+          "text": "Every measurement C2, C3 and C4 recorded in a pull request body is in the record, with the task identifier it came from."
+        },
+        {
+          "id": "7",
+          "text": "Anything the role pages or how we work got wrong, as the run found it, is corrected in this repository or the record says why it stands. The \"Enlisting a repository\" bullet is rewritten to name both hooks' vendored files and the role pages, which D424 and D425 left to this node."
+        },
+        {
+          "id": "8",
+          "text": "npm run check, npm test, npm run typecheck, npm run lint and npm run format pass, and the pull request changes no file the service owns."
+        }
+      ],
       "after": [
         "P2-N182"
       ],
