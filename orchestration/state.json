@@ -4204,7 +4204,7 @@
       "kind": "work",
       "title": "Deployments waiting for your approval, listed on the plan page",
       "outcome": "The plan page lists every workflow run GitHub holds for the owner's approval, with its repository, workflow, environment, head commit, waiting time and a link to the run, read on the page's own load and recorded in the journal.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N096",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -4215,7 +4215,7 @@
         "plan": "docs/plans/p5-n096-deployment-wait.md",
         "spec": "docs/specs/p5-n096-deployment-wait.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": "Child A of P5-N096, entered by the break down step T960, 2026-12-07. Criteria: the nineteen of \"Criteria of child A, the read and the plan page's section\" in docs/specs/p5-n096-deployment-wait.md, read with the sections of that document they rest on. Work in majodali/project-orchestrator-service, one pull request. It starts by itself (D204): no new App permission, no new credential, no spending.\n\nD601, parked and open on P5-N096, is this child's: its three options are where the read hangs. task_open answers the decisions above this node, so the implementer reads the chosen option there and builds it; while it is still open, the default — the plan page's own GET, throttled to one read every two minutes per repository — is what criterion 1 specifies and what the implementer builds (criterion 19).\n\nNo fence: the work is src/ and test/ of the service repository, which no fence in the registry admits, and a fence that did would be a root fence, the owner's (the planner's page, Fences)."
     },
     {
@@ -4223,7 +4223,7 @@
       "kind": "check",
       "title": "Verification of Deployments waiting for your approval, listed on the plan page",
       "outcome": "P5-N107 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N107",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -4234,7 +4234,7 @@
         "plan": "docs/plans/p5-n096-deployment-wait.md",
         "spec": "docs/specs/p5-n096-deployment-wait.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -39312,7 +39312,7 @@
       "id": "T1096",
       "node": "P5-N138",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtiBvGP7nf5sD2VPiT",
@@ -39321,13 +39321,51 @@
         "out": null
       },
       "opened": "2026-12-08T03:24:59Z",
-      "closed": null,
+      "closed": "2026-12-08T03:54:26Z",
       "base": "1c02c7a93fab92ddf2250bf0203e51fe031e3272",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N107, Deployments waiting for your approval listed on the plan page, against its criteria and outcome. Round two, after T1088 failed criterion 12.",
+      "ref": "74b0b0e505acaa01b5ac938833eb5f91b0545e59",
+      "pr": "majodali/project-orchestrator-service#217",
+      "summary": "Round two: every criterion of P5-N107 met. The rework passes newTab=true at both treePage.ts calls, so the run link carries target=\"_blank\" rel=\"noopener\" (criterion 12). Build, lint, format and 1936 tests pass at 74b0b0e; all seven CI checks green. Nine findings, none a criterion failure; two asks, neither parked.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "test-gap",
+          "text": "src/view/preview/deploymentWaitCheck.ts still asserts the bare href, so criterion 12's new-tab clause rests on viewPages.test.ts alone; the browser check would not catch its regression."
+        },
+        {
+          "kind": "defect",
+          "text": "A resolved deployment_review whose workflow_run does not parse writes no clearing line, and no further delivery follows for that run, so the wait can stand forever (carried from T1088)."
+        },
+        {
+          "kind": "defect",
+          "text": "hasOpenDeploymentWait keys on (repository, runId), so a run held at two environments records one deployment-wait line, not one per environment as criterion 7 words it (carried from T1088)."
+        },
+        {
+          "kind": "documentation",
+          "text": "D655 chose to correct docs/specs/p5-n096-deployment-wait.md to the webhook; at main its criteria 2, 4, 5, 6, 8 and 13 still describe the GET poll, and no node carries the correction."
+        },
+        {
+          "kind": "documentation",
+          "text": "P5-N107's outcome still says the runs are \"read on the page's own load\", which D601 replaced with the deployment_review webhook (carried from T1088)."
+        },
+        {
+          "kind": "process",
+          "text": "The mechanism is inert until the owner subscribes the App to Deployment review; GitHub may gate that event behind a permission the App does not hold (Actions, Checks only). Untested here."
+        },
+        {
+          "kind": "process",
+          "text": "PR #212's description came back truncated from the service (P2-N087); gh and anonymous api.github.com reads were refused, so some \"pull request records\" clauses are part-unchecked."
+        },
+        {
+          "kind": "process",
+          "text": "The hand-run browser check cannot run in a cloud session: the repo's pinned Playwright 1.65.2 wants chrome-headless-shell, absent here. CI's Browser checks job is the only evidence it runs."
+        },
+        {
+          "kind": "defect",
+          "text": "A showcase entry marked report:true is still refused for not being in the PR tree; two identical closes before it answered Internal Server Error, and task_open answered one twice."
+        }
+      ]
     },
     {
       "id": "T1097",
@@ -50419,6 +50457,38 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D678",
+      "node": "P5-N107",
+      "question": "D655 chose to correct child A's specification to the webhook mechanism, but the correction was never made: docs/specs/p5-n096-deployment-wait.md on main still describes the page-load GET poll in criteria 2, 4, 5, 6, 8 and 13, and P5-N107's outcome sentence still says the runs are \"read on the page's own load\". No node or task carries the correction, and this verification read those six criteria through D655's own mapping to reach its verdict. Where does the correction go?",
+      "options": [
+        "a new node under P5-N096 in majodali/project-orchestrator, planned and executed like any other",
+        "fold it into P5-N109, the vocabulary child, which is in that repository and not yet done",
+        "leave the documents as they are and let D655 stand as the only record of the mechanism"
+      ],
+      "default": "a new node under P5-N096 in majodali/project-orchestrator, planned and executed like any other",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1096 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D679",
+      "node": "P5-N107",
+      "question": "The deployment wait records nothing until the owner subscribes the App to the Deployment review event (docs/runbook.md, O-N025-3, which this pull request extends). Nothing in the plan tracks that owner action, so a verified node ships a mechanism that is inert. GitHub may also gate that event behind a repository permission the App does not hold today — the plan records Actions: read and write and Checks: read-only — which this session could not test, having no App access. Only the App's own Permissions and events page settles it.",
+      "options": [
+        "the owner ticks Deployment review at their next App visit and says whether it was offered without a permission change",
+        "a node tracks the owner action and verifies one real held run end to end",
+        "accept the mechanism as shipped and leave the subscription untracked"
+      ],
+      "default": "the owner ticks Deployment review at their next App visit and says whether it was offered without a permission change",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1096 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {

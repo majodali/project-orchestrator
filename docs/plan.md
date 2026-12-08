@@ -14,6 +14,8 @@ Open decisions:
 - D675 on Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service]: Ratify or strike the three terms the specification introduces: the log envelope (the single set of keys both the write-step line and the error line carry), the allowlist of shapes (the rule that only the service's own JSON lines and the platform's own START, END, REPORT and Task timed out lines are ever shown), the request scope (the per-request identifier and project the log helper reads). Default: Ratify all three
 - D676 on Ideal flow defined for a process, with departures measured (P5-N116) [majodali/project-orchestrator-service]: D667 says seed all four D606 flows once deployed. PR #216 is merged and the service answers flows_read with none set, so no flow exists and no node owns the call. Who makes it, and what is feature-delivery's maxSteps, which no decision fixes? Default: A: the attached assistant seeds all four under an open task - decision-answered 3/240, task-claimed 2/60, node-verified 2/60 per D667, feature-delivery 6 steps / 60 minutes from D606's six steps and 'minutes or an hour'.
 - D677 on Review rules: blind review, refusal and higher review (P6-N009): A blind review claim withholds a pull request's description and every execute task's summary, but the worker's own account still reaches a reviewer two other ways: a decision the worker opened at close carries their words in the claim's decisions block (D626 on P6-N050 is the live case), and plan_read of the verified node answers its execute summary in full (T995's finding). Close both routes before Allegro turns the setting on? Default: One node on P6-N001's line closes both routes before P6-N012, and P6-N009 stays done
+- D678 on Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service]: D655 chose to correct child A's specification to the webhook mechanism, but the correction was never made: docs/specs/p5-n096-deployment-wait.md on main still describes the page-load GET poll in criteria 2, 4, 5, 6, 8 and 13, and P5-N107's outcome sentence still says the runs are "read on the page's own load". No node or task carries the correction, and this verification read those six criteria through D655's own mapping to reach its verdict. Where does the correction go? Default: a new node under P5-N096 in majodali/project-orchestrator, planned and executed like any other
+- D679 on Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service]: The deployment wait records nothing until the owner subscribes the App to the Deployment review event (docs/runbook.md, O-N025-3, which this pull request extends). Nothing in the plan tracks that owner action, so a verified node ships a mechanism that is inert. GitHub may also gate that event behind a repository permission the App does not hold today — the plan records Actions: read and write and Checks: read-only — which this session could not test, having no App access. Only the App's own Permissions and events page settles it. Default: the owner ticks Deployment review at their next App visit and says whether it was offered without a permission change
 
 Gated nodes:
 
@@ -32,6 +34,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The rework rule on the pages (P2-N256) [executing]
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified]
@@ -43,7 +46,6 @@ Gated nodes:
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - Verification of The review of the entire tree's titles and when it recurs (P5-N136) [specified] — T1106
-- Verification of Deployments waiting for your approval, listed on the plan page (P5-N138) [majodali/project-orchestrator-service] [specified] — T1096
 - Verification of The weekly improvement review (P5-N139) [majodali/project-orchestrator-service] [specified] — T1102
 - Verification of Complexity and delivered value recorded on a node (P5-N144) [majodali/project-orchestrator-service] [specified] — T1103
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [broken-down] — T1100
@@ -60,7 +62,6 @@ Gated nodes:
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
 - Recurring review of all node titles (P5-N093) [verifying]
 - Workflow runs awaiting the owner's approval shown in the UI (P5-N096) [majodali/project-orchestrator-service] [broken-down]
-- Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [verifying]
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
 - The weekly improvement review (P5-N117) [majodali/project-orchestrator-service] [verifying]
 - Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service] [broken-down]
@@ -84,7 +85,6 @@ Gated nodes:
 - Allegro's migration to the orchestrator's model (P6-N013) [majodali/allegro] [identified] — after Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]
 - The UI's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
 - A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [identified] — after Running custom tools at set points in a node's work (P6-N007)
-- A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [specified] — after Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service]
 - Each improvement confirmed against its figure (P5-N118) [majodali/project-orchestrator-service] [specified] — after The weekly improvement review (P5-N117) [majodali/project-orchestrator-service]
 - The improvement loop in the process pages (P5-N119) [specified] — after The weekly improvement review (P5-N117) [majodali/project-orchestrator-service]
 - Lead time by complexity level and by value level (P5-N142) [majodali/project-orchestrator-service] [specified] — after Complexity and delivered value recorded on a node (P5-N141) [majodali/project-orchestrator-service]
@@ -1136,13 +1136,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   A workflow run held by an environment's required reviewer is named on the plan page, in the owner's queue and on its commit's node, each with a link to the run's page on GitHub, where the owner approves it.
   [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md)
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "We should probably add a state to the view to say an approval is pending, and a link to the PR review." The case: Ops apply's Apply job is bound to the operations environment (P2-N223, O11). GitHub holds the run as waiting until the owner approves it on the run's page, under Review deployments; it is not a pull request review. Nothing in the view says so today. The plan step settles how the service learns a run is waiting (the App's permissions today, or a webhook, P2-N136), and whether the wait counts under needs you. A permission new to the App is an ask of the owner (D204). Recorded 2026-12-07 at the owner's instruction, after the first deployment wait (Ops apply run 47585969278): "email is not the best way to alert me. In the view or here in the session are far better." The wait counts under needs you (D592), and it should reach the owner promptly in the view or in the attached assistant's session, not depend on GitHub's email.
-  - **Deployments waiting for your approval, listed on the plan page** (P5-N107, verifying) [majodali/project-orchestrator-service]
+  - **Deployments waiting for your approval, listed on the plan page** (P5-N107, done 2026-12-08) [majodali/project-orchestrator-service]
     The plan page lists every workflow run GitHub holds for the owner's approval, with its repository, workflow, environment, head commit, waiting time and a link to the run, read on the page's own load and recorded in the journal.
-    [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md)
+    [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md) · 2 open decisions
     Note: Child A of P5-N096, entered by the break down step T960, 2026-12-07. Criteria: the nineteen of "Criteria of child A, the read and the plan page's section" in docs/specs/p5-n096-deployment-wait.md, read with the sections of that document they rest on. Work in majodali/project-orchestrator-service, one pull request. It starts by itself (D204): no new App permission, no new credential, no spending. D601, parked and open on P5-N096, is this child's: its three options are where the read hangs. task_open answers the decisions above this node, so the implementer reads the chosen option there and builds it; while it is still open, the default — the plan page's own GET, throttled to one read every two minutes per repository — is what criterion 1 specifies and what the implementer builds (criterion 19). No fence: the work is src/ and test/ of the service repository, which no fence in the registry admits, and a fence that did would be a root fence, the owner's (the planner's page, Fences).
-    - check: **Verification of Deployments waiting for your approval, listed on the plan page** (P5-N138, specified) [majodali/project-orchestrator-service]
-      P5-N107 is verified against its outcome.
-      [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md)
   - **A waiting deployment in your queue and marked on its node** (P5-N108, specified) [majodali/project-orchestrator-service]
     A standing deployment wait appears in the owner's queue and on the node of its head commit, whose tree row carries the needs-you mark and counts in the view's needs-you chip while the wait stands.
     after P5-N107 · [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md)
