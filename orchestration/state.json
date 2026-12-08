@@ -38462,7 +38462,7 @@
       "id": "T1083",
       "node": "P2-N263",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MreHiEwZMfk55HL7uC",
@@ -38471,13 +38471,49 @@
         "out": null
       },
       "opened": "2026-12-08T02:30:24Z",
-      "closed": null,
+      "closed": "2026-12-08T02:39:50Z",
       "base": "aa7160e1f59eed08879526833bde893e5c8d762e",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N258, a write that answers an error only when nothing was committed, against its criteria and outcome: read the pull requests at their heads, check the service-owned files are untouched, and record each criterion's word with its evidence.",
+      "summary": "Criteria 1, 2, 3, 5, 6 and 7 met: the cause is named with six REPORT lines, the marker, held-state and held-status steps are time-bounded, write-step logging and MemorySize 1024 land, 1897 tests, lint, format and build pass, no existing test touched. Criterion 4's twenty-write live run cannot run before the merge it gates (D649).",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The time bound and the write-step logging (store.ts)",
+          "path": "src/model/store.ts"
+        },
+        {
+          "title": "The write-step log line (writeLog.ts)",
+          "path": "src/model/writeLog.ts"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 4's twenty-write live run has no record: D649 defers it to after merge and deploy, and a closed verify is what merges, so no verification or rework can exercise it."
+        },
+        {
+          "kind": "defect",
+          "text": "appendJournalLine logs no read or commit write-step line, and resetState none for its read; MCP tool calls reach both, so a stall there shows post-commit steps only."
+        },
+        {
+          "kind": "defect",
+          "text": "A marker or held-state step that throws is reported in neither the answer nor the journal, only console.error; criterion 2's last clause names those two places."
+        },
+        {
+          "kind": "defect",
+          "text": "A synchronous CPU stall after the commit stays unbounded: raceWithTimeout's timer cannot fire while the one thread is held. Criterion 6's memory bump mitigates, it does not bound."
+        },
+        {
+          "kind": "process",
+          "text": "timedStep, exported from the new src/model/writeLog.ts, has no caller in src/ or test/: dead code shipped with the fix."
+        },
+        {
+          "kind": "defect",
+          "text": "This session's own task_open answered {\"message\":\"Internal Server Error\"} yet committed T1083: the fault P2-N258 fixes, recurring live during its own verification on the undeployed service."
+        }
+      ]
     },
     {
       "id": "T1084",
@@ -49118,6 +49154,39 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D668",
+      "node": "P2-N263",
+      "question": "Criterion 4 asks for a recorded run of twenty consecutive live writes by one session with none answering an error after committing. D649 settled that the measurement runs against the deployed fix, after PR #202 is merged — but a `closed` verify close is what merges it, and deploying is your action, so neither this verification nor a rework can exercise the criterion. How should it be settled?",
+      "options": [
+        "Waive criterion 4 for this verification: the re-offered verify closes `closed` on criteria 1-3 and 5-7, which merges PR #202, and the twenty-write run is recorded on a new node after you deploy",
+        "Merge and deploy PR #202 by hand now, then the re-offered verify runs the twenty writes itself and records the number",
+        "Strike criterion 4 from P2-N258 and keep the measurement nowhere"
+      ],
+      "default": "Waive criterion 4 for this verification and record the twenty-write run on a new node after the deploy — on that answer the re-offered verify closes `closed`, which merges PR #202, and the measurement follows on its own node.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1083 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D669",
+      "node": "P2-N263",
+      "question": "Two clauses are met in substance but not to the letter, and both readings are yours. (a) Criterion 2's last clause says a failure in post-commit work is reported in the answer or the journal: PR #202 reports a step abandoned for time (`markerDeferred`/`heldStateDeferred` in the answer, `checks-deferred` in the journal), but a step that *throws* is still only `console.error`'d, in neither place — unchanged from before this node, and the pull request says so. (b) Criterion 7 says one line for each step of a write: `appendJournalLine` logs no `read` and no `commit` line, and `resetState` no `read` line, though MCP tool calls reach both. I read both criteria as met on the state-write path the node names. Do you agree?",
+      "options": [
+        "Both met as built; the two gaps become a follow-on node",
+        "Rework: a thrown marker or held-state failure must be reported in the answer or the journal",
+        "Rework: log the read and commit steps on appendJournalLine and resetState too",
+        "Rework: both of the above"
+      ],
+      "default": "Both met as built, with the two gaps kept as findings and taken by a follow-on node.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1083 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
