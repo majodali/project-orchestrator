@@ -47529,6 +47529,16 @@
         "tool": "task_open"
       },
       "text": "Tighter stale checks (owner, 2026-12-08): the planner estimates a node's time; the service closes a task with no activity after double it; long tasks send updates and a new ETA. Four tasks sat open with no session."
+    },
+    {
+      "id": "IE-69",
+      "at": "2026-12-08T00:54:35Z",
+      "source": "owner",
+      "by": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "place": {
+        "tool": "task_open"
+      },
+      "text": "Service errors are ignored (owner, 2026-12-08): log every error and list them in the UI; better, a devops agent with read-only AWS access that triages errors from CloudWatch and proposes or makes stack changes."
     }
   ]
 }
