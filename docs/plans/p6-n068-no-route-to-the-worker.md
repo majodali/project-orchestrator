@@ -1,6 +1,10 @@
 # Blind review with no route to the worker's account (P6-N068)
 
-Status: planned (T1135, 2026-12-08). A child of
+Status: specified (T1140, 2026-12-08): the two children, their
+criteria and this node's questions are in
+[the specification](../specs/p6-n068-no-route-to-the-worker.md),
+and this node now offers `break down`. Planned by T1135,
+2026-12-08. A child of
 [P6-N001](p6-n001-adoption-by-allegro.md), added by the owner on
 2026-12-08 out of D677, which the reviewer of P6-N009 raised at T1099's
 close. Reader: the session that specifies this node, the sessions that
@@ -134,14 +138,17 @@ and its three surfaces in majodali/project-orchestrator-service, and
 the pages in majodali/project-orchestrator, `after` the service child
 it describes. A session writes to one repository (the implementer's
 page, One repository). Both are in this project's approved scope
-(RU-016), so neither child waits for the owner (D204). This node
-carries `nextStep: execute` today, set at `node_add`; the specify step
-should deliver `next: "break down"` and the two children, with
-`questions` for the higher review, once ask 4 settles which repository
-this node itself carries. No fence for the service child: the registry
-holds none for majodali/project-orchestrator-service and a root fence
-there is the owner's (D609, open on P5-N096); this node does not ask
-it again.
+(RU-016), so neither child waits for the owner (D204). The specify step T1140 delivered
+`next: "break down"` and the six questions this node's higher review
+reads, and did not wait on ask 4: each child names its own repository
+in the `node_add` that enters it, so the break down needs no answer.
+No fence for the service child: the registry holds none for
+majodali/project-orchestrator-service and a root fence there is the
+owner's (D609, open on P5-N096); this node does not ask it again. The
+pages child carries `p6-n006-pages-and-copies`, the existing derived
+fence that reaches `plugin/agents/`, so the generated copy of the
+reviewer's page is synced in the same pull request (D580, D665); no
+new fence is added.
 
 ## Criteria
 
