@@ -5190,7 +5190,7 @@
       "kind": "work",
       "title": "Workflow runs awaiting the owner's approval shown in the UI",
       "outcome": "A workflow run held by an environment's required reviewer is named on the plan page, in the owner's queue and on its commit's node, each with a link to the run's page on GitHub, where the owner approves it.",
-      "stage": "broken-down",
+      "stage": "verifying",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5247,7 +5247,7 @@
       "kind": "work",
       "title": "A waiting deployment in your queue and marked on its node",
       "outcome": "A standing deployment wait appears in the owner's queue and on the node of its head commit, whose tree row carries the needs-you mark and counts in the view's needs-you chip while the wait stands.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N096",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -5286,7 +5286,7 @@
         "plan": "docs/plans/p5-n096-deployment-wait.md",
         "spec": "docs/specs/p5-n096-deployment-wait.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": "Child B of P5-N096, entered by the break down step T960, 2026-12-07. Criteria: the six of \"Criteria of child B, the queue, the node and the mark\" in docs/specs/p5-n096-deployment-wait.md, read with the sections of that document they rest on. Work in majodali/project-orchestrator-service, one pull request. It starts by itself (D204).\n\nIt waits on P5-N107, a real dependency: it renders from the journal lines that child defines and from the pure module it adds, src/view/deploymentWaits.ts, neither of which exists before it merges.\n\nCriterion 3 carries D592's answer, which T944's criterion 9 did not. The owner answered \"yes: reuse the needs-you mark on the done node while a wait on its commit stands\" at 01:10:09Z on 2026-12-07, after T944 opened, so it was not in that task's envelope; T944 wrote the decision's default instead. Reuse, not a seventh status: D438's six statuses stand and src/model/check.ts is not edited.\n\nNo fence, for child A's reason."
     },
     {
@@ -5294,7 +5294,7 @@
       "kind": "check",
       "title": "Verification of A waiting deployment in your queue and marked on its node",
       "outcome": "P5-N108 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N108",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5305,7 +5305,7 @@
         "plan": "docs/plans/p5-n096-deployment-wait.md",
         "spec": "docs/specs/p5-n096-deployment-wait.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -5345,6 +5345,25 @@
         "spec": "docs/specs/p5-n096-deployment-wait.md"
       },
       "done": "2026-12-07",
+      "note": null
+    },
+    {
+      "id": "P5-N154",
+      "kind": "check",
+      "title": "Verification of Workflow runs awaiting the owner's approval shown in the UI",
+      "outcome": "P5-N096 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N096",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n096-deployment-wait.md",
+        "spec": "docs/specs/p5-n096-deployment-wait.md"
+      },
+      "done": null,
       "note": null
     },
     {
@@ -46476,7 +46495,7 @@
       "id": "T1193",
       "node": "P5-N150",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrMBpMDCexJ4YQZF1V",
@@ -46485,13 +46504,63 @@
         "out": null
       },
       "opened": "2026-12-08T22:18:15Z",
-      "closed": null,
+      "closed": "2026-12-08T22:33:20Z",
       "base": "7fa05f64cc43178589e837cdb044e56f2fe51c59",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N108 (a waiting deployment in your queue and marked on its node) against its criteria and outcome, round two after T1150 failed criterion 4.",
+      "summary": "All six criteria of P5-N108 met on PR #238 (newest; #225 superseded). Criterion 4, T1150's failure, is now shown: two tests in test/viewPages.test.ts prove the needs-you mark and chip count present while a wait stands and gone once cleared. Build, 2238 tests, lint, format and all seven CI checks pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "defect",
+          "text": "From T1150, disclosed in both PRs, no criterion covers it: routes.ts writeAnswer's tree fragment keeps the unwidened journal gate, so a wait-matched node can sit unmarked until the next poll."
+        },
+        {
+          "kind": "process",
+          "text": "PR #238's branch sat 3 commits behind main (#237 merged after its last merge of main), so the net diff vs main reads as whole files deleted. A simulated merge proved it drift, not reversion."
+        },
+        {
+          "kind": "documentation",
+          "text": "Neither PR #238's author nor I could hand-run the browser check (no browser binary in the sandbox). CI's Browser checks job is the only place it runs, and the evidence for criterion 5."
+        },
+        {
+          "kind": "documentation",
+          "text": "PR #225's test plan named a pre-existing test/loopFixes.test.ts failure (33 vs 35). It does not reproduce: 2238 tests pass at 85eb77d, 2252 on the merge with main."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "nodePanel.ts renderOwnerQueue gains group(\"Deployments waiting for your approval\",\"deployments\"); shared helper emits data-queue-count and \"None.\"; default [] gives 0 when none."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "Matched wait maps to nodeSelectLink, unmatched to a plain li with no link; renderNodePanel (best-effort, D690) and renderNodePage carry the line. Browser check covers both cases."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "treePage.ts waitingNodeIds (node!==null only) feeds ownBelow, countBelow, ownerAttentionNodes and treeSkeleton. check.ts untouched, no NodeClass member, state.json not written."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "PR #238 names src/view/treePage.ts; two new tests show data-attention and data-count-owner=3 while the wait stands, and the mark gone with count 2 once deployment-wait-cleared lands."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "deploymentWaitAttentionCheck.ts (413 lines) drives the app over a stubbed reader, covering criteria 1-3; CI's Browser checks job discovers every *Check.ts by readdir and passed on #238."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "Diff vs merge base: 7 files, test/viewPages.test.ts +33/-0. Build, 179 files/2238 tests, lint, format pass at 85eb77d; merged with main: 180 files/2252 tests pass, nothing reverted."
+        }
+      ]
     },
     {
       "id": "T1194",

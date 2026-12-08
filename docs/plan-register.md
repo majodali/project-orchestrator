@@ -117,9 +117,9 @@ Dependencies are in the state file, not in sibling order.
     - P5-N129 [done] The live nodes' criteria read from their documents — plan: plans/p5-n092-criterion-status.md · spec: specs/p5-n092-criterion-status.md
     - P5-N134 [executing] [gated: T1174: Scope changed during T1174: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: criteria_from_notes ran once (2e12cae): 80 nodes written, 0 already had the field, 0 skipped. Before (2026-12-07): 77/468. After: 80/480 — the +3 nodes/+12 items are P5-N134, P2-N258 (both added 12-07) and P2-N280 (added 12-08), all after the [cut]] The criteria in notes moved into the field on the live plan
   - P5-N093 [done] Recurring review of all node titles — plan: plans/p5-n093-whole-tree-titles.md · spec: specs/p5-n093-whole-tree-titles.md
-  - P5-N096 [broken-down] Workflow runs awaiting the owner's approval shown in the UI — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
+  - P5-N096 [verifying] Workflow runs awaiting the owner's approval shown in the UI — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
     - P5-N107 [done] Deployments waiting for your approval, listed on the plan page — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
-    - P5-N108 [verifying] A waiting deployment in your queue and marked on its node — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
+    - P5-N108 [done] A waiting deployment in your queue and marked on its node — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
     - P5-N109 [done] The deployment wait's row in the vocabulary — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
   - P5-N099 [done] A name and a purpose for each plan line — plan: plans/p5-n099-plan-line-names.md · spec: specs/p5-n099-plan-line-names.md
     - P5-N104 [done] The plan line's name and purpose in the service — plan: plans/p5-n099-plan-line-names.md · spec: specs/p5-n099-plan-line-names.md
