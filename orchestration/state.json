@@ -793,7 +793,7 @@
       "kind": "work",
       "title": "Running custom tools at set points in a node's work",
       "outcome": "A node names its custom tools at three points — before an execute close, at verification, and after the merge — with a project default; the service starts each with the node's attributes and reads pass or fail.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator",
       "criteria": [
@@ -864,7 +864,7 @@
         "plan": "docs/plans/p6-n007-tool-points-on-a-node.md",
         "spec": "docs/specs/p6-n007-tool-points-on-a-node.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": "Slot C3a, added by the break down step, T559, and not in the specification's table of ten children. The reason: P6-N001's note carries a settlement later than its plan (T553) and its specification (T557), neither of which names it — \"Settled in the assistant session, 2026-12-03, after Allegro's reply to the answer the owner shared ('1 to 3 agreed; record it; both terms ratified')\". That settlement says the core holds three things, the fence, the acceptance check and the tool points, and that custom tools belong \"with the children that build the fence and the acceptance check\". This node is that third thing; P6-N005 is the fence and P6-N006 the acceptance check.\n\nRead P6-N001's note's custom-tools settlement in full before planning this node, with docs/plans/p6-n001-adoption-by-allegro.md and docs/specs/p6-n001-adoption-by-allegro.md. What it settles: a custom tool is a workflow in the project's own repository that the service starts at a named point and whose pass or fail it reads; the service has no checkout and runs no project command itself, and already starts workflows and reads their results (P2-N074). Three tool points: before the execute task's close is accepted, at verification, and after the merge. A node names its tools at each point and a project sets defaults, so most nodes name none. A failure before the close refuses it; a failure after the merge is reported as a failed deploy is today (P2-N080).\n\nWhat it unblocks, which the fence and the acceptance check alone do not: a baseline, measured before the close and lowered by a follow-up tool that measures main again and commits the lower value in a commit of its own; and a project's own tool that reads the diff and knows the test framework, to which the service passes the files the node allows to change, so the owner's word on a changed test condition reaches it (D383). The known limit the owner recorded stands: between a merge and its follow-up commit the baseline is briefly too high, and the follow-up's fresh measure corrects it.\n\nWaits for P6-N006 so the three fields are specified in one order and the service's pages are changed once at a time. Changes docs/process/state-model.md and docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step; P6-N001's own twenty criteria do not cover the tool points, which is ask 1 of T559's close."
     },
     {
@@ -1180,7 +1180,7 @@
       "kind": "check",
       "title": "Verification of Running custom tools at set points in a node's work",
       "outcome": "P6-N007 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N007",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -1191,7 +1191,7 @@
         "plan": "docs/plans/p6-n007-tool-points-on-a-node.md",
         "spec": "docs/specs/p6-n007-tool-points-on-a-node.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -47299,7 +47299,7 @@
       "id": "T1207",
       "node": "P6-N075",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuV2gAy9Tz8RgK4qt9",
@@ -47308,13 +47308,107 @@
         "out": null
       },
       "opened": "2026-12-08T23:19:56Z",
-      "closed": null,
+      "closed": "2026-12-08T23:30:39Z",
       "base": "3950201ced6926357d959c0ee33b96036ada22a3",
       "ref": null,
       "pr": null,
-      "summary": "Higher review of P6-N007, running custom tools at set points in a node's work: judge the parent against its specification's questions and the node's criteria, third round after T1201 and T1204 both closed blocked on criterion 13.",
+      "summary": "All fourteen criteria met. PR #307 (head c9640f9, checks green) corrects task-loop.md and vocabulary.md to match the service: the tool-run line pair is the journal's alone; a verify close's verdicts stay on the task's toolRuns field. Service suite at pin 081b3f7: 2236 passed, 0 failed. Five children done, newest pull request of each merged.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "docs/plans/p6-n007-tool-points-on-a-node.md:276-278 still defines a tool run as recorded as a journal line and never in the state file. task.toolRuns contradicts it, and D611 ratified that wording."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/vocabulary.md's section header says the tool-run row carries the plan document's wording. After PR #307 the row departs from it, so header and row no longer agree."
+        },
+        {
+          "kind": "defect",
+          "text": "Service loop.ts's scope-changed text names seven fields, but scopeOf (loop.ts:950-964) also counts acceptanceCheck, tools, criteria and questions, so a session is not told which changed."
+        },
+        {
+          "kind": "documentation",
+          "text": "PR #307's body cites loop.ts:1479 for the toolRuns write; at service ed9fbcf it is loop.ts:1495, guard at 1443. The merged pages cite no line, so the diff itself is right."
+        },
+        {
+          "kind": "process",
+          "text": "maxReworkRounds is 2 and this was verify round 3 (T1201, T1204, T1207) after reworks T1203 and T1205: criterion 13 consumed the node's whole rework allowance."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "Five children all stage done. Newest PR of each merged: service #200, #204, #205, #214 (merge commits on service main) and #303 here. #198, #209, #302 superseded and closed unmerged."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "toolsOnNode.test.ts: a tools object accepted at each point; refused for a path separator, a bad extension, a sixth name, a long name, a stray key; effective list from node, project section, empty."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "toolsOnNode.test.ts refuses node_update of tools under an open execute task and under an open verify task, naming it. loop.ts:958 counts tools in scopeOf; loop.test.ts:1294 asserts it."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "toolRunClient.test.ts dispatches with one input, tool. toolRunAttributes.test.ts: fence include/exclude whole under the bound; over it those and acceptanceCheck.paths become counts, truncated true."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "toolRunClient.test.ts: one listing by head_sha, no poll; success passes; any other completed conclusion fails; queued and the rest decide nothing; a run created before the dispatch is never taken."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "toolRunOnExecuteClose.test.ts: refused on a failure naming workflow, run URL and conclusion; refused with no verdict yet; one closing cleanly; a retry after a refused close dispatches nothing (D612)."
+        },
+        {
+          "id": "7",
+          "verdict": "met",
+          "text": "toolRunOnExecuteClose.test.ts: never refuses for a tool, naming the verdict's absence in the answer; names the recorded verdict at a needs-judgment close when one already ran."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "toolRunAtVerify.test.ts: the claim names each tool's workflow, dispatched ref, that it was dispatched and the runs URL; a closed close naming a failed verdict is accepted, refusing nothing (D610)."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "toolRunAfterMergeSeams.test.ts covers the four merges. fireAfterMergeToolCheck.test.ts opens exactly one decision naming workflow, run URL and conclusion; stage done, hold null (lines 202-205)."
+        },
+        {
+          "id": "10",
+          "verdict": "met",
+          "text": "toolRunClient.ts:124-127 names the App permission, the installation and that the workflow must declare workflow_dispatch on the ref, with the status and body. Pending refuses the execute close."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "toolsOnNode.test.ts: passes check with a workflow name that names no real file, making no GitHub call. src/model/check.ts has no occurrence of tools, so no invariant mentions it."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "state.json at origin/main: no node carries tools, no task carries toolRuns; all 22 matches are prose. toolRunLedger and toolRunOrchestration tests assert the journal line pair."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "PR #307 head c9640f9: the line pair journal-only, and separately a verify close's verdicts staying on the task's toolRuns, match loop.ts:1443/1495, schema.ts:584, claimEnvelope.ts:117. Row cites D611."
+        },
+        {
+          "id": "14",
+          "verdict": "met",
+          "text": "No node of this project carries tools; orchestrator.json has no tools section. P6-N060's note records it and why. Dispatch and run read sit inside D152's Actions: Read and write."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -58876,6 +58970,22 @@
       "rationale": "Asked by T1197 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D722",
+      "node": "P6-N007",
+      "question": "D611 ratified the tool run \"with the plan's wording\", and docs/plans/p6-n007-tool-points-on-a-node.md:276-278 still reads \"recorded as a journal line and never in the state file\", which the service contradicts: a verify close records its verdicts on the task's own toolRuns field in orchestration/state.json. PR #307 corrected the vocabulary row, so the row now departs from the wording D611 ratified, while docs/vocabulary.md's own section header still says the row carries that document's wording. Should the ratified wording be amended to match, and where?",
+      "options": [
+        "A: a follow-up node amends the plan's Terms introduced and the vocabulary's provenance sentence, with D611 re-ratified on the corrected wording",
+        "B: amend both now as a plain documentation correction, with D611 left as the record of what was ratified on 2026-12-07",
+        "C: leave both: the plan is a historical record of what was ratified, and the vocabulary row is the current definition"
+      ],
+      "default": "A: a follow-up node amends the plan's Terms introduced and the vocabulary's provenance sentence, with D611 re-ratified on the corrected wording",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1207 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -61227,6 +61337,26 @@
         "node": "P2-N290"
       },
       "text": "The planner's 300-line guide for a hand-written document collides with a specification that must carry a 14-item criteria list; three trimming passes went on prose, not substance."
+    },
+    {
+      "id": "IE-218",
+      "at": "2026-12-08T23:30:39Z",
+      "source": "session",
+      "by": "session_015Vm2MuV2gAy9Tz8RgK4qt9",
+      "place": {
+        "node": "P6-N075"
+      },
+      "text": "Criterion 13's scope is the process pages, role pages and vocabulary, not the plan document carrying a term's ratified wording, so three rounds each fixed one page."
+    },
+    {
+      "id": "IE-219",
+      "at": "2026-12-08T23:30:39Z",
+      "source": "session",
+      "by": "session_015Vm2MuV2gAy9Tz8RgK4qt9",
+      "place": {
+        "node": "P6-N075"
+      },
+      "text": "The claim named no acceptance check and no atVerify tool, but nothing in the claim says the node's effective atVerify list was empty; the reviewer infers it from the absent toolRuns field."
     }
   ],
   "flows": {
