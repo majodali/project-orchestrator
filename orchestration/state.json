@@ -3504,7 +3504,7 @@
       "kind": "work",
       "title": "The live nodes' criteria read from their documents",
       "outcome": "Every live node past identified whose criteria sit in a document carries them in the field, or is named as skipped with the reason.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator",
       "fence": "orchestrator-repo",
@@ -36430,6 +36430,27 @@
       "ref": null,
       "pr": null,
       "summary": "Implement A2: refuse a second verify to the session that closed the previous one, add the node's questions field, and fire a parent's check node as a higher review.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1057",
+      "node": "P5-N129",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MssQWxbqA3QsQPXxo8",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T00:56:09Z",
+      "closed": null,
+      "base": "274429f8f294cf17a0bc7a68ced8973eacb6bc8a",
+      "ref": null,
+      "pr": null,
+      "summary": "Backfill criteria field on live work nodes from their plan/spec documents (D623), per P5-N092 child D.",
       "notes": null,
       "taken": "service"
     }
