@@ -41169,6 +41169,27 @@
       "summary": "Plan P6-N068: close the two remaining routes from a blind review claim to the worker's account — a decision the worker opened, and plan_read of the verified node answering its execute summary. Deliver title, outcome, a plan document with criteria, and the owner's asks.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1136",
+      "node": "P2-N276",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuqeQxNnygSEWM2kf9",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T05:16:51Z",
+      "closed": null,
+      "base": "eeb91e36a793ed30691c4e37647326a205e7ecf7",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P2-N276: refine the plan's fourteen criteria to a specification the implementer can work to, set the node's fence, acceptance check and next step.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
