@@ -11300,7 +11300,10 @@
       "parent": "P2-N233",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: parked decision(s) D650 open on P2-N233; the merge rule owner-approves on P2-N233"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -37848,7 +37851,7 @@
       "id": "T1071",
       "node": "P2-N260",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mue6ss64vYYwFnXUcq",
@@ -37857,13 +37860,53 @@
         "out": null
       },
       "opened": "2026-12-08T01:29:20Z",
-      "closed": null,
+      "closed": "2026-12-08T01:35:14Z",
       "base": "4a29d13ce67001d5ca81ca2c09cb42f5562489ca",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N233, First IAM change applied from source control with containment proven, against its criteria and outcome; round after T1061 closed blocked on criteria 11/13.",
+      "ref": "ea9e2ffd6300d6e7275b7db73c8c50cfcddd6ddd",
+      "pr": "majodali/project-orchestrator-service#208",
+      "summary": "Verified P2-N233 at PR #208 (clean, seven checks green). Criteria 11, 12 and 13 met: the apply's record on main, the four denied containment attempts in #208, all checks passing. The claims-dump criterion's work is complete and cleanly mergeable in #187; it lands only on the owner's hand merge, which parked decision D650 asks.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Criterion 12's record of the four denied containment attempts",
+          "path": "docs/ops-containment-check-first-run.md"
+        },
+        {
+          "title": "Criterion 11's record of the first apply, end to end",
+          "path": "docs/ops-apply-first-run.md"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "process",
+          "text": "The claims dump exists only in PR #187, which the service lists among no task's pull requests, so it lands solely by the owner's hand merge - the question parked decision D650 asks."
+        },
+        {
+          "kind": "process",
+          "text": "T1061's finding that #187 diffed against main would revert much of it does not hold: git merge-tree merges #187 into main cleanly, and its only change against main adds the dump to both jobs."
+        },
+        {
+          "kind": "process",
+          "text": "Could not read #187's own check runs: gh is refused for the service repository here, and the service lists #187 on no pull request, so its green checks rest on PR #208's description alone."
+        },
+        {
+          "kind": "process",
+          "text": "task_open answered Internal Server Error twice; plan_read showed the claim had landed once, as T1071, under the one idempotency key."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/ops-apply-first-run.md's 'after' for the changed statement is the file's rendering, not a post-apply read-back of the role; the document says so itself."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/ops-containment-check-first-run.md records that none of the four denials names the permissions boundary: the run shows role containment, not the boundary acting."
+        },
+        {
+          "kind": "documentation",
+          "text": "Spec criterion 13 names a service 'route check'; checks.yml has no such job, at 1f124a2 or today: the jobs are build, lint, format, test, ops/iam drift, SAM validate --lint and browser checks."
+        }
+      ]
     },
     {
       "id": "T1072",
