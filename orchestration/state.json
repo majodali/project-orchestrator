@@ -42848,6 +42848,27 @@
       "summary": "Cut over to the task deadline: state it in task-loop.md and how-we-work.md, add estimateMinutes/defaultEstimateMinutes to planner.md, task_progress reporting to implementer.md and reviewer.md, flip taskLiveness.enabled true, sync plugin agents.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1169",
+      "node": "P2-N284",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrfpUnx3XggR3Dqus3",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T09:30:17Z",
+      "closed": null,
+      "base": "13fa3edb6b67208ad1ade611ea7266131c5d0d84",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N276 \"A write answered as soon as it commits\" against its criteria, round after T1163's failed verification: the checks message, the queue handler's tests, and the service-error line on a failing send.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
