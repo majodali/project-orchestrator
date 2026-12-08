@@ -42748,6 +42748,27 @@
       "summary": "Reworked T1161's finding: the from:cap stale-close text now names the deadline (\"past its deadline &lt;at&gt;, the 24-hour limit\"), per spec §7. Added an exact-text test assertion. Also merged main (2 new PRs landed since #231) and resolved a tool-list conflict. PR #233; build/test/lint/format and all CI checks pass.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1165",
+      "node": "P2-N277",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Ms4guaPSkbATSCVugk",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T08:42:03Z",
+      "closed": null,
+      "base": "40df06a9129fce60bd0f006914a51ad4c13d0be6",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N271, The deadline rule and the progress report in the service, against its criteria: the rework round after T1161 found C8 unmet.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
