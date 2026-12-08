@@ -46780,7 +46780,7 @@
       "id": "T1199",
       "node": "P2-N291",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuxaP6ujECHgcQqCko",
@@ -46789,13 +46789,67 @@
         "out": null
       },
       "opened": "2026-12-08T22:27:19Z",
-      "closed": null,
+      "closed": "2026-12-08T22:36:54Z",
       "base": "22cc1f5257f8ee2dbd00fe57751be54d39af2045",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N267, a request killed at its limit on the errors page, against its criteria and outcome.",
+      "ref": "31755c34a543cbe4d64c7dda4947314be8f36dc4",
+      "pr": "majodali/project-orchestrator-service#239",
+      "summary": "Criteria 1, 2, 4, 5 and 6 met on PR #239; every check passes and I re-ran build, tests, lint and format myself. Criterion 3 is not met and no rework can reach it: D689 bars provoking one on preview, and a production occurrence follows the merge, which follows a closed close. One ask.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 3: no killed request shown on a deployed errors page, no output recorded; the code is not deployed (preview serves 4ff8a66, expected ebdbb85)."
+        },
+        {
+          "kind": "process",
+          "text": "D689's route to criterion 3 runs only after the merge, but the service merges only at a closed close, which it refuses while a criterion is unmet: the node cannot finish as specified."
+        },
+        {
+          "kind": "defect",
+          "text": "§9 masks every value surviving the allowlist, but buildEntries masks logStream only; requestId renders unmasked. Narrow, worth closing in P2-N268 whose criterion 3 tests the table."
+        },
+        {
+          "kind": "documentation",
+          "text": "§8's two character caps are unimplemented, argued vacuous in a code comment as this read renders no raw text. True here; P2-N268's raw-text answer must implement them."
+        },
+        {
+          "kind": "defect",
+          "text": "Pre-existing, not this node: npm test prints 34 TimeoutOverflowWarning lines from raceWithTimeout's setTimeout (checkBudget.ts:63) on an infinite budget. This PR touches neither."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "template.yaml gains only Sid ReadFunctionLogs, logs:FilterLogEvents on the function's own log group ARN; IamExecutionRoleManagement checked in docs/deploy-role-permissions.md:317-331."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "killedRequests.ts filters the timeouts pattern over 24h, capped 200 events and min(3000ms, remainingBudgetMs less CHECK_TIME_MARGIN_MS); all three reasons named and tested."
+        },
+        {
+          "id": "3",
+          "verdict": "not-met",
+          "text": "Nothing shown on any deployed page and no output recorded: preview serves 4ff8a66, expected ebdbb85. D689 bars provoking on preview; production needs the merge first."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "docs/runbook.md, new section: FilterLogEvents $0/month, 12.5 MB/month floor, retention share ~$0.0045/month, conclusion not worth the owner's console action yet (RU-019)."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "platformLog.ts holds §9's allowlist and all four masking rules, tested rule by rule; the REPORT-line test criterion 5 names passes. §8's two character caps argued vacuous in a comment."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "No existing assertion removed or weakened; all 14 files inside the service-repo fence, no ops/ or .github/; build, test, lint, format re-run by me, all pass."
+        }
+      ]
     },
     {
       "id": "T1200",
@@ -58233,6 +58287,23 @@
       "rationale": "Asked by T1192 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D712",
+      "node": "P2-N291",
+      "question": "P2-N267's criterion 3 — one real or provoked killed request shown on the deployed errors page — cannot be met before the merge. D689 chose to wait for a real production occurrence after this pull request merges and deploys, but the service merges only at a `closed` verify close, which it refuses while a criterion is unmet, and D689's rejected option B was the reviewer provoking one on preview. Criteria 1, 2, 4, 5 and 6 are met. How should P2-N267 finish?",
+      "options": [
+        "Your instruction that D689's deferral satisfies criterion 3: the next verify round closes P2-N267 `closed` citing it, and the real occurrence is recorded on the node's note after the deploy, as D689 says",
+        "Amend P2-N267's criteria: strike criterion 3 here, and carry the production observation as its own node after the merge",
+        "Reverse D689 and have a reviewer or owner session dispatch the preview deployment and provoke a timeout during verification (D689's rejected option B), so criterion 3 is met before the merge",
+        "Leave P2-N267 in `verifying` until a real killed request appears on the deployed errors page, which needs #239 merged by hand or on your instruction first"
+      ],
+      "default": "Your instruction that D689's deferral satisfies criterion 3: the next verify round closes P2-N267 `closed` citing it, and the real occurrence is recorded on the node's note after the deploy, as D689 says",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1199 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -60474,6 +60545,16 @@
         "node": "P6-N074"
       },
       "text": "task_close for T1198 on P6-N074 (verify) refused at 2026-12-08T22:34:38Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
+    },
+    {
+      "id": "IE-207",
+      "at": "2026-12-08T22:36:54Z",
+      "source": "session",
+      "by": "session_015Vm2MuxaP6ujECHgcQqCko",
+      "place": {
+        "node": "P2-N291"
+      },
+      "text": "A verify step cannot record a criterion the owner has already deferred by an answered decision, so D689's deferral still costs a needs-judgment round and a second verification."
     }
   ],
   "flows": {
