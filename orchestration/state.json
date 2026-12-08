@@ -54755,6 +54755,16 @@
         "node": "P2-N265"
       },
       "text": "task_close for T1144 on P2-N265 (specify) refused at 2026-12-08T05:53:43Z: refused: main moved from 06c6e13a167c659327ff9c84c8155096f21827b4 since it was read; 3 attempts over 14893ms, the branch kept moving. Nothing was committed; try agai"
+    },
+    {
+      "id": "IE-152",
+      "at": "2026-12-08T05:54:39Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N265"
+      },
+      "text": "task_close for T1144 on P2-N265 (specify) refused at 2026-12-08T05:54:38Z: majodali/project-orchestrator#290 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
     }
   ],
   "flows": {
