@@ -49790,9 +49790,11 @@
         "Something else"
       ],
       "default": "Wait for a later task to finish criterion 8 once PR #262 merges (continues the chain T1033/D642 set)",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1082 at close.",
+      "chosen": "Wait for a later task to finish criterion 8 once PR #262 merges (continues the chain T1033/D642 set)",
+      "decided": "2026-12-08",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 96 of 100. A repeat of D642: the record waits for the event it must show, here the merge of project-orchestrator pull request 262, and a later task finishes criterion 8. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     }
