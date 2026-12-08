@@ -59851,6 +59851,16 @@
         "node": "P2-N289"
       },
       "text": "The owner's evidence for P2-N289 landed 25 s after the plan step closed, so the plan never saw the note's items 7-9; the specify step had to settle them."
+    },
+    {
+      "id": "IE-201",
+      "at": "2026-12-08T17:23:28Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N108"
+      },
+      "text": "task_close for T1187 on P5-N108 (execute) refused at 2026-12-08T17:23:27Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1187: summary has 66 words; at most 60"
     }
   ],
   "flows": {
