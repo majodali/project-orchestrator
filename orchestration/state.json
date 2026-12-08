@@ -40881,6 +40881,27 @@
           "text": "Three existing leadTime tests had their call sites changed for the new fourth argument. Judged inside the node, no assertion altered, recorded so the judgment is on the record."
         }
       ]
+    },
+    {
+      "id": "T1129",
+      "node": "P5-N143",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtKsyprcUDMCQFqwrz",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T04:59:26Z",
+      "closed": null,
+      "base": "a37fb11a72dd80675464b406c38af46c2e427cf6",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework T1125: fix criteria field-rule range mismatch (1-20 vs 0-20) in docs/process/state-model.md",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

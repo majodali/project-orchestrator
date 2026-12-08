@@ -40,7 +40,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Field rules for every field the node record carries (P5-N143) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The rework rule on the pages (P2-N256) [executing]
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [specified]
@@ -55,6 +54,7 @@ Gated nodes:
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [executing] — T1107
 - Each improvement confirmed against its figure (P5-N118) [majodali/project-orchestrator-service] [verifying] — T1123
+- Field rules for every field the node record carries (P5-N143) [verifying] — T1129
 - The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [executing] — T1117
 
 ## In progress, children carry the work
