@@ -12111,6 +12111,55 @@
       "note": "The first of P2-N262's four children (the plan's §1, the specification's §2 to §5): the thin slice that runs end to end with no AWS permission at all — an error happens, a line is in the function's log, a line is in the journal, a row is on the errors page. Entered `specified`: its criteria are the parent's 1 to 4, restated here, with the parent's criterion 15 narrowed to this repository's checks.\n\n`after` names P2-N258, done 2026-12-08, whose criterion 7 wrote `src/model/writeLog.ts`: this child extends that one module with the request identifier, the project and the place rather than writing a second (the specification's §12, second finding), so one query selects both events."
     },
     {
+      "id": "P2-N267",
+      "kind": "work",
+      "title": "A request killed at its limit on the errors page",
+      "outcome": "The errors page lists every request killed at its limit in the last 24 hours, read from the function's own log group under one scoped read permission, and still renders when that read cannot be made.",
+      "stage": "specified",
+      "parent": "P2-N262",
+      "repository": "majodali/project-orchestrator-service",
+      "fence": "service-repo",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The execution role gains exactly `logs:FilterLogEvents` on the function's own log group ARN, in `template.yaml`. The pull request cites IAM's actions table for it, names D544's answer as D656 amends it, and states that no `ops/iam` document and no boundary change was needed, with the deploy-role statement that makes that so."
+        },
+        {
+          "id": "2",
+          "text": "The errors page, as it renders, filters the function's own log group for `Status: timeout` and `Task timed out` over the last 24 hours, listing each as an error naming the request identifier, the duration, the memory used and the log stream, bounded by the request's own remaining budget (`remainingBudgetMs` less `CHECK_TIME_MARGIN_MS`, specification §6); absent the permission, refused the read or out of budget, it says which and still renders, and tests cover all three."
+        },
+        {
+          "id": "3",
+          "text": "One real killed request, or one provoked on the preview deployment, is shown on the deployed errors page, its output recorded whichever way it falls (RU-019)."
+        },
+        {
+          "id": "4",
+          "text": "The monthly cost of what this node adds is measured and recorded against the stack's measured $0.64 (`docs/runbook.md`): the error lines' ingestion and storage, the never-expiring retention's standing share and the log reads — whichever way it falls (RU-019) — with a reading of whether a retention period is worth the owner's console action."
+        },
+        {
+          "id": "5",
+          "text": "What this read answers and what the page shows is bounded by the specification's §8 caps and §9 allowlist of shapes and masking table, so no secret value, token, file content or account number reaches the page: the same code paths E3's tests cover, and this child's own test shows one platform line parsed to the identifier, duration, memory and stream alone."
+        },
+        {
+          "id": "6",
+          "text": "No assertion in an existing test is removed or weakened; an expectation this behaviour forces may be updated, each named in the pull request. The service's own checks pass: build, tests, typecheck, lint, format, `sam validate --lint` and the route check. The pull request changes no file the orchestration service writes (`orchestration/`, `docs/plan.md`, `docs/plan-register.md`, `docs/backlog.md`), and no file outside the `service-repo` fence — no `ops/` document and no `.github/` workflow."
+        }
+      ],
+      "after": [
+        "P2-N266"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n262-service-errors.md",
+        "spec": "docs/specs/p2-n262-service-errors.md"
+      },
+      "added": "2026-12-08T03:47:23Z",
+      "done": null,
+      "note": "The second of P2-N262's four children (the plan's §2 and §4, the specification's §6): the first AWS read, one action on one resource. A request killed at 29 seconds writes no line of its own, so the errors page reads the function's own log group for it as it renders.\n\nEntered `specified`: its criteria are the parent's 5, 6, 7 and 14, restated here, with the parent's criterion 15 narrowed to this repository's checks and one criterion added — criterion 5, which carries the specification's §9 masking onto what this read puts on the page, because the parent's criterion 9 names E3 alone and this child shows platform lines first.\n\nIts permission is the plan's first finding: `template.yaml`'s `Policies:` is written by CloudFormation under the deploy role's `IamExecutionRoleManagement` statement, so it lands by an ordinary deploy — no `ops/iam` document, no `operations` approval and no wait on P2-N233."
+    },
+    {
       "id": "P2-N251",
       "kind": "work",
       "title": "Preview stacks made on demand, one for each verification",

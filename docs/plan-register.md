@@ -332,6 +332,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N237 [identified] The rest of the hand-set configuration in source control — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N262 [broken-down] Diagnosis of a service error from its own log — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
       - P2-N266 [specified] Every error the service catches, on an errors page in the UI — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
+      - P2-N267 [specified] A request killed at its limit on the errors page — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
   - P2-N251 [identified] Preview stacks made on demand, one for each verification
   - P2-N261 [planned] A deadline on each open task, from the node's estimate and the session's ETA — plan: plans/p2-n261-task-deadline.md
   - P2-N265 [identified] Scheduled task prompts reduced to a short bootstrap
