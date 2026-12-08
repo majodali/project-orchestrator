@@ -38954,6 +38954,27 @@
       "summary": "Add optional complexity and value fields to a node record with stage/author write gates and read-time inheritance for value.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1093",
+      "node": "P6-N053",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrJws5fzJ535BajAXG",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T03:08:18Z",
+      "closed": null,
+      "base": "3d7690836057f85b0d9c3148f4eae6f01ff4561d",
+      "ref": null,
+      "pr": null,
+      "summary": "Resync plugin/agents/reviewer.md and planner.md after T1080's edits to .claude/agents/, now that the fence includes plugin/agents/, and confirm the service pin and checks still pass.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
