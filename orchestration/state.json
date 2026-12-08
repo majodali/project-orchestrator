@@ -12935,17 +12935,93 @@
     {
       "id": "P2-N265",
       "kind": "work",
-      "title": "Scheduled task prompts reduced to a short bootstrap",
-      "outcome": "Each scheduled task's stored prompt is a few lines that never need editing for a process change: the role, its steps and its rules come from the role pages and the service's answer to task_next.",
-      "stage": "identified",
+      "title": "Scheduled task prompts reduced to a few lines",
+      "outcome": "Each of the five scheduled tasks stores at most five lines: the role, the page to follow and the instruction to claim unasked. Every other rule those prompts held is on a page a session can edit.",
+      "stage": "planned",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "Each of the five stored prompts has a replacement of at most five lines, written out verbatim in a file of the pull request, each naming its scheduled task by the trig identifier orchestration/orchestrator.json holds."
+        },
+        {
+          "id": "2",
+          "text": "A replacement holds only the role, the pointer to the role's page, the standing instruction to claim without asking, the one-task bound and the rule that the page wins. It names no step order, no branch rule, no report format and no tool name."
+        },
+        {
+          "id": "3",
+          "text": "Every line of every current prompt is accounted for in the pull request: it is in the replacement, or on a page named with its file and section, or added by this node and named with its file. A line dropped carries a sentence saying why."
+        },
+        {
+          "id": "4",
+          "text": "The planner's current prompt is quoted verbatim. Each other prompt is quoted from the owner's answer to ask 2, or marked unread with the assumption the default names."
+        },
+        {
+          "id": "5",
+          "text": "The four role pages carry the four rules of the plan's \"Where the current lines go\": the tool names and ToolSearch, the branch pattern and the claude/ branch, asks without waiting, and the refusal rules by pointer."
+        },
+        {
+          "id": "6",
+          "text": "docs/process/how-we-work.md states both refusal rules: a permission check that refuses a call to the service is reported word for word, not retried and not worked around; one that refuses an ordinary command is met by another ordinary command that reads the same thing, the refusal noted in the report. The page is 314 lines today: it loses a line for each line added, so it does not grow."
+        },
+        {
+          "id": "7",
+          "text": ".claude/agents/triager.md holds the triager's whole run: open_decisions, closing only the kinds on triager.mayClose, otherwise leaving one line of reason or setting a watch, watch_check_quiet (D335), merge_rule_check (D441, D450), improvement_group against improve.causeParent (D639), the quiet watches, notifying the owner once, and never passing ownerInstruction or answering the owner's question. Its sources are docs/specs/p5-n033-watches-and-triager.md (\"The stored prompt\"), D441, D450 and D639, each named."
+        },
+        {
+          "id": "8",
+          "text": "The triager page is reachable as the other role pages are: it names its model and the tools its run calls, node plugin/scripts/sync_agents.ts has been run and --check is clean."
+        },
+        {
+          "id": "9",
+          "text": "briefInstructions (plugin/scripts/lib/session-brief.ts) no longer tells a fired session to ask before claiming: its sentence carries the firedFor exception as it already carries the orchestrator's, and test/session-brief.test.ts covers both the fired and the unfired wording."
+        },
+        {
+          "id": "10",
+          "text": "docs/process/how-we-work.md says where a fired session's instructions live: the prompt holds the role and the standing instruction, the page holds the rest, and a process change edits the page."
+        },
+        {
+          "id": "11",
+          "text": "No page claims a behaviour that is not built. The pages say the role comes from the prompt unless ask 1 is answered the other way and the service child has merged first."
+        },
+        {
+          "id": "12",
+          "text": "D450 and D639 are named in the pull request as discharged by the triager page: both sentences are on the page, so the owner's edit replaces the prompt instead of adding to it."
+        },
+        {
+          "id": "13",
+          "text": "The five replacements reach the owner as one ask at the repository child's close, with each current prompt quoted beside its replacement and a showcase naming the file. The pull request edits no stored prompt: that is the owner's alone (D238)."
+        },
+        {
+          "id": "14",
+          "text": "After the owner's edit, one fired session on each of the four task-loop scheduled tasks opens and closes one task on the replacement prompt, each recorded by task identifier and journal line (RU-019)."
+        },
+        {
+          "id": "15",
+          "text": "One triager run after the edit does its pass, evidenced by a decision it closed or left a reason on, a notification the owner had, or the owner's own word. With no evidence three days after the edit, the record says that (RU-019)."
+        },
+        {
+          "id": "16",
+          "text": "The faults and improvement entries those first tasks raise are read. Any entry saying a session lacked an instruction its prompt used to give is quoted, and its fix is a line on the role's page, never back in the prompt."
+        },
+        {
+          "id": "17",
+          "text": "npm run check, npm test, npm run lint and npm run format pass; the pull request changes none of the five files the service owns."
+        }
+      ],
+      "complexity": {
+        "level": 3,
+        "basis": "estimate",
+        "at": "2026-12-08T05:34:18Z",
+        "by": "T1138"
+      },
       "after": [],
       "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p2-n265-scheduled-task-prompts.md",
         "spec": null
       },
       "added": "2026-12-08T02:03:12Z",
@@ -41412,7 +41488,7 @@
       "id": "T1138",
       "node": "P2-N265",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtSijrCxEz9N8ani44",
@@ -41421,13 +41497,19 @@
         "out": null
       },
       "opened": "2026-12-08T05:19:43Z",
-      "closed": null,
+      "closed": "2026-12-08T05:34:18Z",
       "base": "efbcc8df50419ec3ac2cfae523f23da38756cd36",
-      "ref": null,
-      "pr": null,
-      "summary": "Plan the reduction of each role's scheduled-task stored prompt to a short bootstrap, with everything else moved to the role pages and the service's task_next answer; deliver title, outcome, criteria and the children's shape.",
+      "ref": "b53691f",
+      "pr": "majodali/project-orchestrator#286",
+      "summary": "Planned. The role, the standing instruction and the one-task bound stay in a stored prompt; the step order, branch rule, report format, refusal rules and tool names leave. Five replacement texts of three lines each are written out, four rules found on no page, the hook's ask-first brief named as the contradiction to remove. Seventeen criteria, two children.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan, with the five texts to paste",
+          "path": "docs/plans/p2-n265-scheduled-task-prompts.md"
+        }
+      ]
     },
     {
       "id": "T1139",
@@ -52601,6 +52683,39 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D695",
+      "node": "P2-N265",
+      "question": "Does the role stay in each stored prompt as one line, or move out to task_next's firedFor, which needs a child in the service repository? P2-N265's note says it moves out.",
+      "options": [
+        "The role stays in the prompt, one line; no change in the service repository",
+        "The role moves out: firedFor gains role, built by a child in majodali/project-orchestrator-service, and the prompt loses that line"
+      ],
+      "default": "The role stays in the prompt: one line no process change touches, no service work, and a session that was fired but matched no firedFor line still knows its role.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1138 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D696",
+      "node": "P2-N265",
+      "question": "Paste the current text of the four stored prompts this planning step could not read - implementer (both tasks), reviewer and triager - so that each of their lines is accounted for.",
+      "options": [
+        "Paste all four",
+        "Paste the triager's only, and take the planner's text as the template for the other three",
+        "Paste none: the planner's text is the template and the triager's substance comes from its specification"
+      ],
+      "default": "The planner's text is taken as the template for the three task-loop prompts and the triager's substance from docs/specs/p5-n033-watches-and-triager.md with D441, D450 and D639; the accounting table marks all four unread.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1138 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
@@ -54091,6 +54206,26 @@
         "node": "P2-N265"
       },
       "text": "task_close for T1138 on P2-N265 (plan) refused at 2026-12-08T05:31:19Z: majodali/project-orchestrator#286 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
+    },
+    {
+      "id": "IE-135",
+      "at": "2026-12-08T05:34:18Z",
+      "source": "session",
+      "by": "session_015Vm2MtSijrCxEz9N8ani44",
+      "place": {
+        "node": "P2-N265"
+      },
+      "text": "A read of majodali/project-orchestrator-service (gh api contents) was refused 403 for this fired session, though RU-016 puts that repository permanently in scope."
+    },
+    {
+      "id": "IE-136",
+      "at": "2026-12-08T05:34:18Z",
+      "source": "session",
+      "by": "session_015Vm2MtSijrCxEz9N8ani44",
+      "place": {
+        "node": "P2-N265"
+      },
+      "text": "npm run check on a clean checkout warns \"state.json is not in the canonical format; rewrite it with plan-state render --write\", which no session may do."
     }
   ],
   "flows": {

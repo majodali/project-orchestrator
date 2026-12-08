@@ -23,6 +23,8 @@ Open decisions:
 - D692 on Blind review with no route to the worker's account (P6-N068) [majodali/project-orchestrator-service]: The two routes outside the service: the pull request body on GitHub (the service writes a close summary into one it opens) and orchestration/state.json in git both carry the worker's account, and no service change closes either. Record them as the boundary, or go further? Default: Record them as the boundary, in this plan and the task loop page
 - D693 on Blind review with no route to the worker's account (P6-N068) [majodali/project-orchestrator-service]: Ratify or strike the two terms the plan introduces: blind read (a read made, while the setting is on, for the blind reviewer of a node under verification) and worker-raised decision (one whose origin task is an execute task on the node it sits on). Default: Ratify both, with the plan's wording and a vocabulary row
 - D694 on Blind review with no route to the worker's account (P6-N068) [majodali/project-orchestrator-service]: This node's own repository: P6-N068 carries majodali/project-orchestrator-service, while its plan, its pages child and its verification are in majodali/project-orchestrator. P6-N009's ask 3 and D567 settled the same case the other way. Default: Set it to majodali/project-orchestrator, the service child naming the service itself
+- D695 on Scheduled task prompts reduced to a few lines (P2-N265): Does the role stay in each stored prompt as one line, or move out to task_next's firedFor, which needs a child in the service repository? P2-N265's note says it moves out. Default: The role stays in the prompt: one line no process change touches, no service work, and a session that was fired but matched no firedFor line still knows its role.
+- D696 on Scheduled task prompts reduced to a few lines (P2-N265): Paste the current text of the four stored prompts this planning step could not read - implementer (both tasks), reviewer and triager - so that each of their lines is accounted for. Default: The planner's text is taken as the template for the three task-loop prompts and the triager's substance from docs/specs/p5-n033-watches-and-triager.md with D441, D450 and D639; the accounting table marks all four unread.
 
 Gated nodes:
 
@@ -42,6 +44,7 @@ Gated nodes:
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing]
 - The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [verifying]
+- Scheduled task prompts reduced to a few lines (P2-N265) [planned]
 
 ## In flight
 
@@ -52,7 +55,6 @@ Gated nodes:
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - Verification of Continual improvement built into the orchestrator (P5-N151) [specified] — T1141
 - Verification of The rework rule on the pages (P2-N278) [specified] — T1142
-- Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified] — T1138
 - A write answered as soon as it commits (P2-N276) [majodali/project-orchestrator-service] [planned] — T1136
 
 ## In progress, children carry the work
@@ -708,8 +710,9 @@ Documents: [plan](plans/orchestration-service.md).
     The process and role pages state the deadline, the node's estimate and the progress report, and the same pull request flips taskLiveness.enabled to true, so the deadline begins closing tasks only once sessions have been told how to stay alive.
     after P2-N271 · [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
     Note: Child D of P2-N261, entered by its break down task T1113. The specification's §2, §10 and §11 are the depth. After child B (P2-N271), because this repository never documents behaviour that is not deployed, and after child A (P2-N270), because the taskLiveness section this child flips to true is the one child A adds - a dependency the specification's table (§11) omits, named in the plan as this break down's one finding. The parent's criterion 16 is here rather than on child C: a run closed by the window, not by the 24-hour cap, needs taskLiveness.enabled true, which only this child sets. Unfenced while D682 is open: no fence in the registry admits orchestration/orchestrator.json, and a root fence is the owner's.
-- **Scheduled task prompts reduced to a short bootstrap** (P2-N265, identified)
-  Each scheduled task's stored prompt is a few lines that never need editing for a process change: the role, its steps and its rules come from the role pages and the service's answer to task_next.
+- **Scheduled task prompts reduced to a few lines** (P2-N265, planned)
+  Each of the five scheduled tasks stores at most five lines: the role, the page to follow and the instruction to claim unasked. Every other rule those prompts held is on a page a session can edit.
+  [plan](plans/p2-n265-scheduled-task-prompts.md) · 2 open decisions
   Note: Added at the owner's instruction, 2026-12-08. The stored prompts of the five scheduled tasks each repeat eight or so steps the role pages and the service's own instructions already give, and only the owner can edit a stored prompt, so a process change that touches one becomes an ask of the owner (the triager's grouping sentence on 2026-12-07; D450's sentence, still owed). What stays in a scheduled task, because nothing else can hold it: the repository a session can push to, the model, and the owner's standing instruction to claim without asking (a brief is never the owner's words). What moves out: the role, the step order, the branch naming, the report format, the permission-refusal rule and the firedFor rule. The service knows the role and step when it fires, so task_next can answer them. The roles and their scheduled tasks stay as they are (owner, 2026-12-08: "we should keep all the roles we need"); this node merges none. Criteria for the plan step to refine: 1. A bootstrap prompt of at most five lines for each role, written out for the owner to paste once. 2. Everything a current stored prompt says beyond the bootstrap is on the role's page or in the service's answer, each line accounted for in the pull request. 3. A fired session on each role completes one task on the bootstrap prompt, recorded. 4. The owner's edit of each stored prompt is the last step and is asked once, after 1 to 3. A change in the service repository is its own child there.
 - **A write answered as soon as it commits** (P2-N276, planned) [majodali/project-orchestrator-service]
   A write's answer is sent as soon as its commit lands; the fire, watch, run-done and triager checks run in a later invocation off the service's queue, and no request is killed by work that follows a commit.
