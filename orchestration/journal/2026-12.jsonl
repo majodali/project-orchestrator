@@ -5073,3 +5073,4 @@
 {"ts":"2026-12-08T07:48:53Z","event":"state-written","task":null,"node":"P5-N107","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"7a4909fca99d79e5e25f8a6aa9300ab3a701eef3","note":"decision_close D681: accept that the commit is not live [no task; the owner's instruction: \"1-5 agreed as recommended, 6 ratified, 7 merged.\"]"}
 {"ts":"2026-12-08T07:49:02Z","event":"task-quiet-raised","task":"T1057","node":"P5-N129","step":"execute","session":"session_015Vm2MssQWxbqA3QsQPXxo8","minutesQuiet":377}
 {"ts":"2026-12-08T07:49:02Z","event":"task-quiet-raised","task":"T1058","node":"P5-N134","step":"execute","session":"session_015Vm2MqjEqpoxHeF6QTdWzF","minutesQuiet":411}
+{"event":"checks-deferred","ts":"2026-12-08T07:49:14Z","sha":"f50a14f63526a5a1406a425dd2a0f75130738a7a","parentSha":"7a4909fca99d79e5e25f8a6aa9300ab3a701eef3","session":"session_015Vm2MuBeQZve9M2xraAqcj","checks":["fire","watch","run-done","triager"]}
