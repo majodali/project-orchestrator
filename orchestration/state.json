@@ -1184,10 +1184,7 @@
       "parent": "P6-N007",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1201: Criterion 13 not met: task-loop.md:365 and vocabulary.md:426 say nothing of a tool run reaches the state file, but task.toolRuns holds the verify verdict (toolRunAtVerify.test.ts). The other thirteen are met: five children done, their pull requests merged, service tests at pin 081b3f7 pass (2236). Rework: correct the two sentences."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -47111,7 +47108,7 @@
       "id": "T1203",
       "node": "P6-N007",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtTc57i6iX9bw1HkY1",
@@ -47120,11 +47117,11 @@
         "out": null
       },
       "opened": "2026-12-08T22:56:06Z",
-      "closed": null,
+      "closed": "2026-12-08T23:02:06Z",
       "base": "eddc8b09f73c269d5b83a258aab8e4e4cdda9d88",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: correct task-loop.md:365 and vocabulary.md:426, which say nothing of a tool run reaches the state file, contradicted by task.toolRuns holding the verify verdict.",
+      "ref": "04e0ae9d65f6908eb6df6ce4e89d0e7086652fb3",
+      "pr": "majodali/project-orchestrator#305",
+      "summary": "Corrected task-loop.md:365 and vocabulary.md:426: a tool run's pair also lives on the open task's own toolRuns field in orchestration/state.json, read by a verify claim without a poll; once the task closes, the journal alone carries it.",
       "notes": null,
       "taken": "service"
     }
