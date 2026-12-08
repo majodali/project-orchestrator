@@ -51696,6 +51696,16 @@
         "node": "P5-N139"
       },
       "text": "main took a \"highlights set\" commit every 6-7s around 03:52-03:54, starving task_close: T1102 and T1096 were both refused in that window."
+    },
+    {
+      "id": "IE-102",
+      "at": "2026-12-08T03:56:08Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N144"
+      },
+      "text": "task_close for T1103 on P5-N144 (verify) refused at 2026-12-08T03:56:07Z: majodali/project-orchestrator-service#218 cannot be merged: it conflicts with its base branch. GitHub's own answer: mergeable false, mergeable_state dirty. Nothing wa"
     }
   ]
 }
