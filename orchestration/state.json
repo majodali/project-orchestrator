@@ -49074,9 +49074,11 @@
         "The account-wide read-only grant, as the original words asked"
       ],
       "default": "The service's own log group, stack and function only, as the plan's section 4 lists, asking again when a diagnosis is blocked for want of more",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1062 at close.",
+      "chosen": "The service's own log group, stack and function only, as the plan's section 4 lists, asking again when a diagnosis is blocked for want of more",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "3. All four confirmed as recommended",
       "standing": false,
       "source": null
     },
