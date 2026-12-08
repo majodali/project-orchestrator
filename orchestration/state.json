@@ -2023,7 +2023,7 @@
       "kind": "work",
       "title": "Blind review with no route to the worker's account",
       "outcome": "With the blind review setting on, no service read gives a reviewer the worker's account: the claim, plan_read of the verified node and open_decisions withhold the worker-raised decisions, the execute summaries and the showcase titles, which the owner's view shows.",
-      "stage": "broken-down",
+      "stage": "verifying",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator",
       "criteria": [
@@ -2236,7 +2236,7 @@
       "kind": "work",
       "title": "The blind read in the process pages",
       "outcome": "This repository's task loop, how-we-work page, vocabulary and reviewer page carry the blind read, the worker-raised decision, the window and the two routes the service does not close, and the service pin carries child A.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N068",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
@@ -2293,7 +2293,7 @@
         "spec": "docs/specs/p6-n068-no-route-to-the-worker.md"
       },
       "added": "2026-12-08T05:46:56Z",
-      "done": null,
+      "done": "2026-12-08",
       "note": "Child B of P6-N068 (its specification, The children as field values). Criteria: the ten of Criteria of child B, the pages, in docs/specs/p6-n068-no-route-to-the-worker.md, carried on this node. Waits for P6-N069 (RU-018, a real dependency): it describes what P6-N069 enforces, and criterion 7's service pin must carry that commit.\n\nFence p6-n006-pages-and-copies, the existing derived fence that reaches plugin/agents/, so the generated copy of the reviewer's page is synced in the same pull request (D580, D665); no new fence is added. No acceptance check (D532).\n\nD692 and D693 are parked on the parent; criteria 2 and 4 follow their defaults and are met by whichever way each answer falls."
     },
     {
@@ -2301,14 +2301,30 @@
       "kind": "check",
       "title": "Verification of The blind read in the process pages",
       "outcome": "P6-N070 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N070",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "gated",
-        "reason": "held for: parked decision(s) D700 open on P6-N070"
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n068-no-route-to-the-worker.md",
+        "spec": "docs/specs/p6-n068-no-route-to-the-worker.md"
       },
+      "done": "2026-12-08",
+      "note": null
+    },
+    {
+      "id": "P6-N073",
+      "kind": "check",
+      "title": "Verification of Blind review with no route to the worker's account",
+      "outcome": "P6-N068 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N068",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -56487,9 +56503,11 @@
         "Leave the section marked Proposed until some later pages node touches the file"
       ],
       "default": "The session or attached assistant that closes D693 carries it in the same pull request",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1160 at close.",
+      "chosen": "The session or attached assistant that closes D693 carries it in the same pull request",
+      "decided": "2026-12-08",
+      "rationale": "Closed by the attached assistant under D423 (standing, made standing with no cap by the owner on 2026-12-08), closure 101. Its recommendation is the default: the attached assistant, who closed D693, relabels the vocabulary section as ratified in a pull request the owner merges. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null,
       "parked": true
