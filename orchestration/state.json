@@ -4170,10 +4170,7 @@
       "parent": "P5-N093",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1106: Nineteen criteria met at #262's head 3f37945f; criterion 12 waived by D671. The closed close was refused: #262 cannot be merged, conflicting with main in docs/vocabulary.md against fab24398 (P6-N009's terms), both appending a section at the file's end. Rework: merge main, keep both sections, change nothing else."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -39244,7 +39241,8 @@
       "pr": "majodali/project-orchestrator#262",
       "summary": "No new changes needed: PR #262 already satisfies all twenty criteria via T1043's check-node renames and P2-N252 warning note, and T1065's D645 record. Confirmed clean merge with current main; check, test, lint, format and sync_agents --check all pass.",
       "notes": null,
-      "taken": "delegated"
+      "taken": "delegated",
+      "supersededBy": "majodali/project-orchestrator#277"
     },
     {
       "id": "T1085",
@@ -40154,7 +40152,7 @@
       "id": "T1111",
       "node": "P5-N093",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MunEXSwwdfijYr8ZEC",
@@ -40163,11 +40161,11 @@
         "out": null
       },
       "opened": "2026-12-08T04:09:28Z",
-      "closed": null,
+      "closed": "2026-12-08T04:17:10Z",
       "base": "59964a07e67835699737a1db42b30522d8f2f7a4",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework PR #262: resolve conflict with main in docs/vocabulary.md (both append sections at file end) by merging main and keeping both sections, no other changes.",
+      "ref": "c86b01dcefa00f7ad0bb5fb47de24f18716f01fe",
+      "pr": "majodali/project-orchestrator#277",
+      "summary": "Rework of #262's failed verification (T1106): branched from #262's head, merged main, kept both appended sections in docs/vocabulary.md (review rules and title round), changed nothing else. PR #277; checks, test, lint, format and sync_agents pass.",
       "notes": null,
       "taken": "service"
     },
