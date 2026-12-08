@@ -1448,6 +1448,64 @@
       "parent": "P6-N009",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n009-pages",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The task loop carries the withholding claim: the review section and its three settings with their defaults, the three blocks a claim gains, what it marks withheld, and that a failed read never fails a claim."
+        },
+        {
+          "id": "2",
+          "text": "The task loop carries the verify refusal: what it reads, the four cases, that no setting turns it off and no project is exempt, and that a refused session stops while a new fire starts another."
+        },
+        {
+          "id": "3",
+          "text": "The task loop carries the higher review: that a check node of a parent with work children is one, derived and carrying no new field; that its claim answers the parent's questions, or names its docs.spec where it has none; and the reviewer-higher fire target with its fallback."
+        },
+        {
+          "id": "4",
+          "text": "The task loop carries the review report: report's bounds, the three statuses that require it, the file's path and its opening block, and that no rendering shows it."
+        },
+        {
+          "id": "5",
+          "text": "The state model's field rules list questions: the bounds, that absent reads as absent and no state file is migrated, which steps and tools write it, that it counts as the node's scope, and the refusal while an open execute or verify task stands on the node."
+        },
+        {
+          "id": "6",
+          "text": "The state model names orchestration/reviews/ where it names the files the service owns and writes."
+        },
+        {
+          "id": "7",
+          "text": "How we work names the withholding claim, the verify refusal, the higher review and the report file in at most four sentences, each pointing at the task loop."
+        },
+        {
+          "id": "8",
+          "text": ".claude/agents/reviewer.md says what a withholding claim gives and what it marks withheld, that a report is carried at closed, blocked and needs-judgment, and that a refused verify is not retried: the session stops and reports."
+        },
+        {
+          "id": "9",
+          "text": ".claude/agents/planner.md says the specify close delivers the node's questions, and that a close with next: \"break down\" is refused without them."
+        },
+        {
+          "id": "10",
+          "text": "The vocabulary carries a row for each term D616 ratifies, with this document's wording and the ratifying decision and date; a term D616 strikes gains no row, and the pages B changes name it in plain words instead."
+        },
+        {
+          "id": "11",
+          "text": "package.json's project-orchestrator-service pin is bumped to a commit carrying A1, A2 and A3, and npm run check passes."
+        },
+        {
+          "id": "12",
+          "text": "node plugin/scripts/sync_agents.ts --check reports the plugin's copies current, and npm run check, npm test, npm run lint and npm run format pass."
+        },
+        {
+          "id": "13",
+          "text": "No page says a reviewer may retry a refused verify, that the service judges a report, or that a withholding claim gives the worker's account; each sentence B adds names the setting, field, refusal or file it describes."
+        },
+        {
+          "id": "14",
+          "text": "B's pull request changes no file the service owns, and this project's own orchestration/orchestrator.json keeps withholdWorkerAccount off, the record saying why (P2-N087, P2-N051)."
+        }
+      ],
       "after": [
         "P6-N050",
         "P6-N051",
