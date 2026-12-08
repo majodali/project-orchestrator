@@ -49011,9 +49011,11 @@
         "The owner's own numbers"
       ],
       "default": "As proposed",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1066 at close.",
+      "chosen": "Tighter: default 30, factor 2, floor 20, grace 10, report 5",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. The assistant recommended the tighter numbers because the orphaned tasks of 2026-12-07 died within two minutes of opening.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "4. Both confirmed",
       "standing": false,
       "source": null
     },
