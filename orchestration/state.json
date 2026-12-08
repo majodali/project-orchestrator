@@ -39893,6 +39893,27 @@
       "summary": "Criteria 1-7, 9-10 still hold (checks, tests, lint, format, sync_agents pass). D671 was answered, but T1106's closed close against PR #262 was refused: #262 conflicts with main in docs/vocabulary.md (P6-N009's terms). T1106 closed blocked, naming a rework on P5-N093 as the fix - outside this node's own criteria. Updated the record's pending notes. Criterion 8 still awaits that merge.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1111",
+      "node": "P5-N093",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MunEXSwwdfijYr8ZEC",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T04:09:28Z",
+      "closed": null,
+      "base": "59964a07e67835699737a1db42b30522d8f2f7a4",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework PR #262: resolve conflict with main in docs/vocabulary.md (both append sections at file end) by merging main and keeping both sections, no other changes.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
