@@ -54260,9 +54260,11 @@
         "The role moves out: firedFor gains role, built by a child in majodali/project-orchestrator-service, and the prompt loses that line"
       ],
       "default": "The role stays in the prompt: one line no process change touches, no service work, and a session that was fired but matched no firedFor line still knows its role.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1138 at close.",
+      "chosen": "The role stays in the prompt, one line; no change in the service repository",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. ",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-6 agreed as recommended, 7 ratified; 8 done",
       "standing": false,
       "source": null,
       "parked": true
