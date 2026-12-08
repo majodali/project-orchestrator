@@ -2025,7 +2025,7 @@
       "outcome": "With the blind review setting on, no service read gives a reviewer the worker's account: the claim, plan_read of the verified node and open_decisions withhold the worker-raised decisions, the execute summaries and the showcase titles, which the owner's view shows.",
       "stage": "broken-down",
       "parent": "P6-N001",
-      "repository": "majodali/project-orchestrator-service",
+      "repository": "majodali/project-orchestrator",
       "criteria": [
         {
           "id": "1",
