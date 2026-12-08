@@ -4896,3 +4896,5 @@
 {"ts":"2026-12-08T05:27:03Z","event":"step-offered","node":"P5-N150","step":"verify"}
 {"event":"checks-resumed","ts":"2026-12-08T05:27:16Z","sha":"cd0cd8bf1ecd35ef1bab70763c012b4c52d51529","parentSha":"2f08c1212647dd0b7e61abd8c5daa6f791aecb53","checks":["watch","run-done","triager"]}
 {"ts":"2026-12-08T05:27:22Z","event":"fired","node":"P5-N150","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2Mtp9MRrtBMfFnZ8m7f"}
+{"ts":"2026-12-08T05:27:33Z","event":"state-written","task":"T1135","node":"P6-N068","stage":null,"role":null,"model":null,"session":"session_015Vm2MtS82xPAGgvLxroLKU","ref":"c98f8f592a276cfeefb0fcf79413f8bb570ffe09","note":"task_close T1135 closed (P6-N068 planned): Planned P6-N068 from the deployed service's code. Three reads answer the worker's account: the claim's decisions block, plan_read of the verified node (wider than T995's summary finding — showcase and decision text too) and open_decisions. Fixed the rule, 18 criteria, and the two routes outside the service it does not close. Four parked asks."}
+{"ts":"2026-12-08T05:27:33Z","event":"step-offered","node":"P6-N068","step":"specify"}

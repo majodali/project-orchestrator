@@ -1960,16 +1960,96 @@
       "id": "P6-N068",
       "kind": "work",
       "title": "Blind review with no route to the worker's account",
-      "outcome": "Under a blind review claim the reviewer reaches the worker's account by no route: a decision the worker opened and plan_read of the verified node withhold it, as the claim already withholds the pull request description and task summaries.",
-      "stage": "identified",
+      "outcome": "With the blind review setting on, no service read gives a reviewer the worker's account: the claim, plan_read of the verified node and open_decisions withhold the worker-raised decisions, the execute summaries and the showcase titles, which the owner's view shows.",
+      "stage": "planned",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The `review` section gains no new key: the rule rests on `withholdWorkerAccount` alone, read as A1 reads it. With it off, a verify claim, a `plan_read` and an `open_decisions` answer exactly what they answer today, down to the last key; tests show all three."
+        },
+        {
+          "id": "2",
+          "text": "A decision's origin is read from `rationale` (`Asked by <taskId> at close.`) against `state.tasks` and otherwise from the journal, as `originsOfDecisions` reads it; a decision is worker-raised when that task is an `execute` task on the node. Tests show both origins and one that is not worker-raised."
+        },
+        {
+          "id": "3",
+          "text": "A decision on the verified node or below it whose origin cannot be read is withheld, the answer naming it and why; a test shows one with neither a matching `rationale` nor a journal line."
+        },
+        {
+          "id": "4",
+          "text": "In a blind review claim, each worker-raised decision of the verified node has `question`, `options`, `default`, `chosen`, `rationale` and `ownerWords` marked withheld rather than dropped, keeping `id`, `node`, `decided`, `source` and `parked`; a test shows D626's shape as the claim answers it."
+        },
+        {
+          "id": "5",
+          "text": "The claim keeps whole every decision that is not worker-raised — the owner's, the planner's asks at close, the ancestors' and the standing ones — so rule 1 still gives the reviewer the plan; a test shows a planner's ask kept beside a worker's withheld."
+        },
+        {
+          "id": "6",
+          "text": "`plan_read` and `open_decisions` take an optional `session`, the caller's own, described as the write tools describe it."
+        },
+        {
+          "id": "7",
+          "text": "`plan_read` of a node withholds when the setting is on and the caller's `session` holds the open `verify` task on that node's check node, or on the check node of an ancestor under verification; tests show both, including a higher review reading a `done` child."
+        },
+        {
+          "id": "8",
+          "text": "A `plan_read` of such a node naming no `session`, while the setting is on, withholds the same, and the answer says the read was withheld for want of a session (ask 1); a test shows it."
+        },
+        {
+          "id": "9",
+          "text": "Withheld in a blind `plan_read`: every `execute` task's `summary`, `showcase` and `notes`, each marked withheld rather than dropped, and every worker-raised decision's text as criterion 4 marks it; a test shows T987's and D626's records reduced."
+        },
+        {
+          "id": "10",
+          "text": "A blind `plan_read` keeps the `plan`, `specify` and `break down` summaries, every `verify` task's `summary` and `findings`, and each task's `id`, `step`, `status`, `pr`, `ref`, `session` and `model`; a test shows it."
+        },
+        {
+          "id": "11",
+          "text": "`plan_read` of a node that is neither under verification nor below one answers in full with the setting on; a test shows one node before its verification and once `done`."
+        },
+        {
+          "id": "12",
+          "text": "`open_decisions`, bare and with `node`, withholds a worker-raised decision's text under the same rule, keeping `id`, `node`, the node's title and the raising `task` and `session`; tests show both calls."
+        },
+        {
+          "id": "13",
+          "text": "The view and the triager answer every word: the pull request names the read path of each, showing neither reaches these tools, and a test reads the withheld decision's text back through the store."
+        },
+        {
+          "id": "14",
+          "text": "A failed journal read never fails a read: the answer names what could not be read and why, and the read still answers; a test shows it."
+        },
+        {
+          "id": "15",
+          "text": "`review.withholdWorkerAccount` stays `false` in this project's own `orchestration/orchestrator.json` (P2-N087)."
+        },
+        {
+          "id": "16",
+          "text": "`docs/process/task-loop.md`, The blind review claim, carries the worker-raised decision, the two reads, the window and the two routes this node does not close; `docs/process/how-we-work.md`'s blind review claim sentence names the two reads; `docs/vocabulary.md` carries a row for each term ask 3 ratifies."
+        },
+        {
+          "id": "17",
+          "text": "`.claude/agents/reviewer.md` says a blind reviewer passes its own `session` on `plan_read` and `open_decisions`, and that a withheld field is not to be read another way, with `node plugin/scripts/sync_agents.ts --check` current."
+        },
+        {
+          "id": "18",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces is updated and named in the pull request (the node's note). Build, tests, lint and format pass on each pull request, and no pull request changes a file the service owns."
+        }
+      ],
+      "complexity": {
+        "level": 3,
+        "basis": "estimate",
+        "at": "2026-12-08T05:27:33Z",
+        "by": "T1135"
+      },
       "after": [],
       "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p6-n068-no-route-to-the-worker.md",
         "spec": null
       },
       "added": "2026-12-08T05:14:42Z",
@@ -41207,7 +41287,7 @@
       "id": "T1135",
       "node": "P6-N068",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtS82xPAGgvLxroLKU",
@@ -41216,13 +41296,19 @@
         "out": null
       },
       "opened": "2026-12-08T05:16:16Z",
-      "closed": null,
+      "closed": "2026-12-08T05:27:33Z",
       "base": "25537c35e5b263df39759f4254760338646b441f",
-      "ref": null,
-      "pr": null,
-      "summary": "Plan P6-N068: close the two remaining routes from a blind review claim to the worker's account — a decision the worker opened, and plan_read of the verified node answering its execute summary. Deliver title, outcome, a plan document with criteria, and the owner's asks.",
+      "ref": "9df9e2d",
+      "pr": "majodali/project-orchestrator#285",
+      "summary": "Planned P6-N068 from the deployed service's code. Three reads answer the worker's account: the claim's decisions block, plan_read of the verified node (wider than T995's summary finding — showcase and decision text too) and open_decisions. Fixed the rule, 18 criteria, and the two routes outside the service it does not close. Four parked asks.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan: the three reads, the rule, and what it does not close",
+          "path": "docs/plans/p6-n068-no-route-to-the-worker.md"
+        }
+      ]
     },
     {
       "id": "T1136",
@@ -52329,6 +52415,73 @@
       "rationale": "Asked by T1107 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D691",
+      "node": "P6-N068",
+      "question": "A blind read that names no session: `plan_read` and `open_decisions` cannot see who calls them, so the withholding rests on the caller naming itself. Which shape?",
+      "options": [
+        "Withhold, the answer saying it was withheld for want of a session",
+        "Answer in full: only a read naming the blind reviewer's own session is withheld",
+        "Refuse such a read outright rather than reduce it"
+      ],
+      "default": "Withhold, the answer saying it was withheld for want of a session",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1135 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D692",
+      "node": "P6-N068",
+      "question": "The two routes outside the service: the pull request body on GitHub (the service writes a close summary into one it opens) and orchestration/state.json in git both carry the worker's account, and no service change closes either. Record them as the boundary, or go further?",
+      "options": [
+        "Record them as the boundary, in this plan and the task loop page",
+        "Add a node that narrows a fired blind reviewer's repository scope so the state repository is unreachable",
+        "Also stop the service writing a close summary into a pull request body it opens"
+      ],
+      "default": "Record them as the boundary, in this plan and the task loop page",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1135 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D693",
+      "node": "P6-N068",
+      "question": "Ratify or strike the two terms the plan introduces: blind read (a read made, while the setting is on, for the blind reviewer of a node under verification) and worker-raised decision (one whose origin task is an execute task on the node it sits on).",
+      "options": [
+        "Ratify both, with the plan's wording and a vocabulary row",
+        "Ratify one and strike the other",
+        "Strike both, the pages naming each in plain words"
+      ],
+      "default": "Ratify both, with the plan's wording and a vocabulary row",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1135 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D694",
+      "node": "P6-N068",
+      "question": "This node's own repository: P6-N068 carries majodali/project-orchestrator-service, while its plan, its pages child and its verification are in majodali/project-orchestrator. P6-N009's ask 3 and D567 settled the same case the other way.",
+      "options": [
+        "Set it to majodali/project-orchestrator, the service child naming the service itself",
+        "Leave it as majodali/project-orchestrator-service"
+      ],
+      "default": "Set it to majodali/project-orchestrator, the service child naming the service itself",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1135 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
@@ -53779,6 +53932,26 @@
         "node": "P2-N267"
       },
       "text": "sam CLI is not preinstalled in the implementer's environment; had to pip-install aws-sam-cli into an isolated venv to run sam validate --lint for criterion 6."
+    },
+    {
+      "id": "IE-131",
+      "at": "2026-12-08T05:27:33Z",
+      "source": "session",
+      "by": "session_015Vm2MtS82xPAGgvLxroLKU",
+      "place": {
+        "node": "P6-N068"
+      },
+      "text": "T995's finding named only the execute summary on plan_read; the same answer also carries showcase titles and whole decision records, so the node's note understates the route."
+    },
+    {
+      "id": "IE-132",
+      "at": "2026-12-08T05:27:33Z",
+      "source": "session",
+      "by": "session_015Vm2MtS82xPAGgvLxroLKU",
+      "place": {
+        "node": "P6-N068"
+      },
+      "text": "task_next with repository majodali/project-orchestrator answered P6-N068, whose repository is majodali/project-orchestrator-service, as its first candidate."
     }
   ],
   "flows": {
