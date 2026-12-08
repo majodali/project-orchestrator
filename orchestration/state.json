@@ -46989,6 +46989,27 @@
       "summary": "Higher review of P6-N007 (Running custom tools at set points in a node's work) against its specification's questions, as the fired reviewer session.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1202",
+      "node": "P2-N290",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuTZdSEPQM8grtwduh",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T22:52:00Z",
+      "closed": null,
+      "base": "88bced3b8323c9d959790bc4451d14a70f8b0785",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P2-N290: refine the plan's 14 criteria to the depth the execute step needs, name the fence, the acceptance check and the next step, and record the parked questions the plan left open.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

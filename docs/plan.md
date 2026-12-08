@@ -41,13 +41,13 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A rework in its own pull request (P2-N254) [verifying]
-- UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [planned]
 - The stored prompts' rules on the role pages (P2-N281) [verifying]
 
 ## In flight
 
 - Verification of Running custom tools at set points in a node's work (P6-N075) [specified] — T1201
 - Checks runs that finish in time and spend few GitHub calls (P2-N289) [majodali/project-orchestrator-service] [executing] — T1197
+- UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [planned] — T1202
 
 ## In progress, children carry the work
 
