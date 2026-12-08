@@ -52,7 +52,6 @@ Gated nodes:
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [verifying] — T1157
-- Scheduled task prompts reduced to a few lines (P2-N265) [broken-down] — T1155
 - The stored prompts' rules on the role pages (P2-N281) [executing] — T1158
 - A write answered as soon as it commits (P2-N276) [majodali/project-orchestrator-service] [executing] — T1159
 - Tool list test that names each tool (P2-N280) [majodali/project-orchestrator-service] [executing] — T1156
@@ -80,6 +79,7 @@ Gated nodes:
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [broken-down]
 - A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [broken-down]
+- Scheduled task prompts reduced to a few lines (P2-N265) [broken-down]
 
 ## Waiting on a dependency
 
