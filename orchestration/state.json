@@ -48972,9 +48972,11 @@
         "Inside the triager section"
       ],
       "default": "A new top-level taskLiveness section",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1066 at close.",
+      "chosen": "A new top-level taskLiveness section",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "4. Both confirmed",
       "standing": false,
       "source": null
     },
