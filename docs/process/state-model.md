@@ -15,6 +15,14 @@ Version 0. One file, `orchestration/state.json`, in the managed
 repository. The schema is code in the service repository and is the
 type's definition for Classification purposes.
 
+The service also writes the journal (`orchestration/journal.jsonl`,
+or, once the monthly bound ships, the files under
+`orchestration/journal/`), the renderings `docs/plan.md`,
+`docs/plan-register.md` and `docs/backlog.md`, and, under
+`orchestration/reviews/`, one file per review round ([the review
+report](task-loop.md#the-review-report)); a pull request touching any
+of them fails this repository's checks.
+
 ```jsonc
 {
   "schema": 0,
@@ -105,6 +113,18 @@ Field rules:
   naming an open `execute` or `verify` task on that same node is
   refused outright, naming the task: the acceptance check is neither
   the worker's nor the reviewer's to change.
+- `questions` is absent, or 1 to 10 strings of at most 200 characters
+  each: what a higher review reads against a parent with work
+  children, in place of criteria ([the higher review](task-loop.md#the-higher-review)).
+  Absent reads as absent, and no state file is migrated. Written at
+  the `specify` close, and by `node_add` and `node_update`; it counts
+  as the node's scope, like `fence`. A `specify` close at `closed`
+  with `next: "break down"` is refused without it, naming the node:
+  an interior node's check node has criteria to read nowhere else.
+  `node_update` of it naming an open `execute` or `verify` task on
+  that same node is refused outright, naming the task: the questions
+  are no more the worker's or the reviewer's to edit than the oracle
+  is.
 - `nextStep` is `execute` (the default) or `break down`: which step a
   node at `specified` offers, to the implementer or to the planner.
   `task_close` on a `plan` or `specify` step sets it with `next`; a

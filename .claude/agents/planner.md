@@ -81,6 +81,14 @@ is to offer, and `fence`, the name of a fence in the registry, applied
 at the close alongside `docs` and `next`; a close without `next` is
 refused.
 
+When the node has work children, the specify close also delivers
+`questions`: 1 to 10 strings of at most 200 characters, which the
+node's own higher review reads in place of a criteria list, applied
+at the close alongside `docs`, `fence` and `next`. A close with
+`next: "break down"` is refused without `questions` — an interior
+node's check node has criteria to read nowhere else; a close with
+`next: "execute"` is not refused for lacking them.
+
 **Fences.** A derived fence — narrower than its parent by construction
 — is yours to add with `fence_add`, under your own task, needing no
 approval. A root fence, any widening of what a task may touch, is the
