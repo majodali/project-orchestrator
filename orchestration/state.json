@@ -47488,6 +47488,16 @@
         "node": "P6-N063"
       },
       "text": "task_open on P6-N063 returned HTTP 500 twice while committing T1054; the idempotency resend answered 500 too. The claim had in fact committed, found only by a later plan_read."
+    },
+    {
+      "id": "IE-67",
+      "at": "2026-12-08T00:24:17Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P6-N063"
+      },
+      "text": "task_close for T1054 on P6-N063 (verify) refused at 2026-12-08T00:24:16Z: task T1054 is closed, not open"
     }
   ]
 }
