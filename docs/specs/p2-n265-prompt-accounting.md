@@ -29,27 +29,42 @@ pull request's checks, one wait at a time**, on close. Both are now on
 `.claude/agents/implementer.md` (criterion 3's "added by this node"), named
 in the tables below.
 
-The planner's own full text remains unread by any artifact in this
-repository, including this task: a fresh planner session would have it
-firsthand, as this task had the implementer's, but no such session ran
-before this close. Its section below quotes what the record holds — the one
-sentence and the four rules — and no more; D696, still open, is the place to
-settle whether the owner pastes the rest.
+The planner's own full text was unread by any artifact in this repository
+at T1158's close, which raised D701 on exactly that gap. The owner
+answered (D701, closing D696's equivalent question for this node): the
+attached assistant reads the stored prompts and records them, so this
+task's T1158 had already done for the implementer's own prompt (above).
+Acting on D701, the attached assistant has recorded the planner's prompt
+verbatim, with the other four, in
+[docs/plans/p2-n265-stored-prompts.md](../plans/p2-n265-stored-prompts.md)
+— majodali/project-orchestrator#284, open at this close, not yet merged.
+Criterion 4 is met from that file (D701); this task does not re-quote the
+text here, to keep one verbatim record rather than two that could drift.
+
+D696 itself, on the parent node P2-N265, is answered the same way ("Paste
+all four") and closed, though parked: it stopped no step here. Its answer
+reaches this node's own criterion 4 only for the planner, which D701 names
+specifically; the other three prompts (service-repository implementer,
+reviewer, triager) stay below as this task left them — quoted from the
+template assumption the plan's default names, not independently read by
+this task — even though the same pull request (#284) now also carries
+their real text. Reconciling those three against that fuller text, where
+it differs from what criterion 7 and the template assumption gave the
+pages, is not this close's call; it is raised as an ask.
 
 ## Planner — `trig_01EL3D7C5ZaAcmCnvGVUAoxd` (majodali/project-orchestrator)
 
-**Current prompt.** Not quoted in full: read firsthand by T1138, but never
-recorded verbatim in any artifact (see above). What the record holds, from
+**Current prompt.** Quoted verbatim in
+[docs/plans/p2-n265-stored-prompts.md](../plans/p2-n265-stored-prompts.md),
+*Planner*, by the attached assistant (D696, D701) — not reread firsthand by
+this task. Read against that file, it holds exactly what T1138 recorded in
 [the plan](../plans/p2-n265-scheduled-task-prompts.md), *Where the current
-lines go*:
-
-> "the session start hook's line about asking a person first does not apply
-> to a run this prompt starts" (quoted verbatim there)
-
-plus the four rules (tools and `ToolSearch`; the branch pattern and the
-`claude/` branch; `asks` without waiting; the two refusal rules) and the
-plan's own statement that "everything else the planner's prompt says is
-already on the page."
+lines go*, plus what the plan there said needed no separate accounting
+(the role's steps, `task_next` and the session identifier, stopping when
+nothing is answered, claiming before any work, `task_close` with asks and
+defaults, the four-part report, and the `firedFor` rule verbatim) — the
+same shape T1158's own disposition table below already gives it, now
+confirmed rather than assumed:
 
 **Replacement** (verbatim, from the plan):
 
@@ -220,10 +235,22 @@ D441, D450 and D639, as the plan and specification direct.
 
 One, carried to `task_close`: paste the five replacements above into the
 five scheduled tasks by their `trig` identifier (D238, a stored prompt is
-the owner's alone). A second, narrower one rides with it: D696 is still
-open; this task answered one quarter of it firsthand (the
-project-orchestrator implementer) and found two lines the plan's four rules
-did not cover (criterion 3 above), so the remaining three prompts —
-service-repository implementer, reviewer, triager — are still worth a
-paste if the owner wants the same confidence for them, rather than the
-template assumption this file records.
+the owner's alone).
+
+A second rides with it. D696 is answered and closed ("Paste all four"),
+and majodali/project-orchestrator#284 (open, not yet merged at this close)
+now records all five prompts' real text, including the triager's —
+substantially longer than the specification's criterion 7 assumed when it
+was written against the unread template. Read against that real text, the
+triager's prompt also carries a `service_identity` check, a
+`routine-fire-payload` reading rule, the specific "Fire: too many bare
+attempts" closing instruction, an explicit `highlights_set` step tied to
+the payload, a seven-part report format, an explicit list of calls it
+never makes, a rule against editing a file, running a build, pushing a
+branch or merging, and a rule against resending a call a tool answered
+with an error — none named by criterion 7, so none are on
+`.claude/agents/triager.md`. This task leaves them off rather than
+widening a specified criterion on its own judgment: default, should the
+owner not answer, is that criterion 7 stands as specified and the
+triager's own next round, verified against a merged #284, is where that
+gap is next in reach.
