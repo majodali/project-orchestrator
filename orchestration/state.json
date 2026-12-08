@@ -4932,7 +4932,10 @@
       "after": [
         "P5-N126"
       ],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "T1174: Scope changed during T1174: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: criteria_from_notes ran once (2e12cae): 80 nodes written, 0 already had the field, 0 skipped. Before (2026-12-07): 77/468. After: 80/480 — the +3 nodes/+12 items are P5-N134, P2-N258 (both added 12-07) and P2-N280 (added 12-08), all after the [cut]"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -45163,7 +45166,7 @@
       "id": "T1174",
       "node": "P5-N134",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqCac2naSwWrYkSG89",
@@ -45172,11 +45175,11 @@
         "out": null
       },
       "opened": "2026-12-08T15:46:58Z",
-      "closed": null,
+      "closed": "2026-12-08T15:50:42Z",
       "base": "bd613091ed9fb476777b2cbed587a4760ce3f86c",
-      "ref": null,
+      "ref": "2e12cae9bf44e1241be3234692957a6b62845a50",
       "pr": null,
-      "summary": "Run criteria_from_notes once on the live plan, record before/after counts, explain any difference node by node, confirm npm run check passes.",
+      "summary": "Scope changed during T1174: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: criteria_from_notes ran once (2e12cae): 80 nodes written, 0 already had the field, 0 skipped. Before (2026-12-07): 77/468. After: 80/480 — the +3 nodes/+12 items are P5-N134, P2-N258 (both added 12-07) and P2-N280 (added 12-08), all after the [cut]",
       "notes": null,
       "taken": "service"
     },
