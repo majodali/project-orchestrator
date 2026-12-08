@@ -5778,3 +5778,4 @@
 {"ts":"2026-12-08T23:11:14Z","event":"state-written","task":"T1204","node":"P6-N075","stage":null,"role":null,"model":null,"session":"cost hook, session 96086af9-9ec4-5fe8-8d24-255fa4c788a0","ref":"728bfc5d05ea4cbef24ca0b6e42851a73422d7b6","note":"task_cost T1204: 78 in, 35942 out, 4608554 cache read, 124808 cache write, claude-opus-5 (transcript)"}
 {"ts":"2026-12-08T23:11:14Z","event":"fired","node":"P6-N007","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","session":"session_015Vm2MtPtqHkmx48YDxEJ5u"}
 {"ts":"2026-12-08T23:11:14Z","event":"fired-session","node":"P6-N007","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","sessionId":"cse_015Vm2MssG6W8rCBJrnCV9ho","sessionUrl":"https://claude.ai/code/cse_015Vm2MssG6W8rCBJrnCV9ho"}
+{"ts":"2026-12-08T23:11:14Z","event":"fired","node":"P2-N290","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","session":"session_015Vm2MtPtqHkmx48YDxEJ5u"}
