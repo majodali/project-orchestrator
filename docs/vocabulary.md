@@ -423,4 +423,4 @@ what P6-N007's children A1 to A4 built.
 
 | Term | Meaning | Ratified in |
 |---|---|---|
-| <a id="def-tool-run"></a>tool run | One start of a custom tool at a tool point and the verdict the service later read for it, recorded as a journal line for good and, while its task stands open, also on the task's own `toolRuns` field in the state file. | [the plan of P6-N007](plans/p6-n007-tool-points-on-a-node.md), Terms introduced; D611 |
+| <a id="def-tool-run"></a>tool run | One start of a custom tool at a tool point and the verdict the service later read for it. The `tool-run`/`tool-run-closed` line pair is the journal's alone, at all three points, for good; separately, a `verify` close also records its verdicts on its own task, as that task's `toolRuns` field in the state file, where they stay once the task is closed. | [the plan of P6-N007](plans/p6-n007-tool-points-on-a-node.md), Terms introduced; D611 |
