@@ -3850,6 +3850,40 @@
       "stage": "executing",
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "verdicts is a field of a task as The verdict states it, written only by a verify close and refused on any other step, naming the step."
+        },
+        {
+          "id": "2",
+          "text": "An id that is not a criterion of the verified node, or a repeated id, is refused naming the id and the node."
+        },
+        {
+          "id": "3",
+          "text": "On a node with criteria, a closed close omitting a criterion, or carrying a verdict other than met, is refused naming the criteria; so is a blocked close carrying no not-met verdict."
+        },
+        {
+          "id": "4",
+          "text": "A blocked or needs-judgment close carrying no verdicts sets verdictsAbsent: true and is accepted, and a node whose criteria are absent or empty takes every verify close exactly as today."
+        },
+        {
+          "id": "5",
+          "text": "The table shows the status column as The status column states it, from the last verify task on the check child only; the whole-node judgement, the verify summary and data-criteria-source's values are otherwise unchanged."
+        },
+        {
+          "id": "6",
+          "text": "The panel of a node with twenty criteria, a 560-character criterion and a status on each reads at a phone's width with no horizontal scrolling of the page."
+        },
+        {
+          "id": "7",
+          "text": "Tests cover each refusal, the accepted absence, a verdict for a removed criterion, and the column with met, not met, not assessed and nothing; a browser check under src/view/preview/ picked up by npm run view:browser-checks shows the column (D131, P5-N031)."
+        },
+        {
+          "id": "8",
+          "text": "No assertion in an existing test is removed or weakened (D451), and The checks pass."
+        }
+      ],
       "after": [
         "P5-N126"
       ],
