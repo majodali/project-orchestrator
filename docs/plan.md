@@ -54,6 +54,7 @@ Gated nodes:
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - Ideal flow defined for a process, with departures measured (P5-N116) [majodali/project-orchestrator-service] [executing] — T1076
 - Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service] [identified] — T1077
+- Verification of Fires that start no session: cause fixed and shown in the UI (P2-N264) [majodali/project-orchestrator-service] [specified] — T1078
 
 ## In progress, children carry the work
 
@@ -654,6 +655,8 @@ Documents: [plan](plans/orchestration-service.md).
 - **Fires that start no session: cause fixed and shown in the UI** (P2-N252, verifying) [majodali/project-orchestrator-service]
   When the service fires a scheduled task and no session takes the step, the cause is known, task_open never answers Internal Server Error for it, and the step is fired again without the owner.
   Note: Added at the owner's instruction, 2026-12-06 (D581, answered B; D529: the fault has stopped tasks). The evidence: the journal's fired lines with no fired-session line after them, P2-N247 verify at 2026-12-06T00:45Z and 01:57Z (D577, unverified for 20 hours), P2-N250 verify at 06:10Z and 20:41Z, P2-N233 execute at 20:42Z, P2-N231 at 04:08Z and P5-N087 at 20:38Z (these two did open tasks). In T923 task_open answered HTTP 500 twice when taken was omitted and no fired-session line existed, and committed when taken was named. Several of these fires went to one scheduled task within the same minute as another. Criteria: 1. The cause of a fired line with no fired-session line is found and named in the pull request, with the scheduled-task service's own answer to such a fire quoted. 2. task_open with taken omitted and no fired-session line answers a committed claim or a refusal in words, never HTTP 500; a test covers it. 3. A fire that started no session is not counted as an attempt a session wasted: the step is fired again after a bounded wait, and the journal says so. 4. Fires to one scheduled task are spaced or queued if criterion 1 shows closeness in time is the cause. 5. A recorded run on the live project shows a step that met the fault being taken without the owner (RU-019). 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
+  - check: **Verification of Fires that start no session: cause fixed and shown in the UI** (P2-N264, specified) [majodali/project-orchestrator-service]
+    P2-N252 is verified against its outcome.
 - **A rework in its own pull request** (P2-N254, broken-down)
   A fired session's rework opens a pull request of its own, branched from the pull request under review and carrying its commits, and the service closes the superseded one and merges only the newest.
   [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md)
