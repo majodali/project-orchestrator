@@ -4205,10 +4205,7 @@
       "parent": "P5-N107",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1088: Criterion 12 not met: the plan page's \"Deployments waiting for your approval\" row links the run without target=\"_blank\" rel=\"noopener\", which criterion 12 and the plan's criterion 4 both require (P5-N089, criterion 1). deploymentWaitsSection's newTab is false at both treePage.ts call sites. Every other criterion met, the six D655 corrected included."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -38613,7 +38610,8 @@
       "pr": "majodali/project-orchestrator-service#212",
       "summary": "Continued after D655 (correct the spec, not PR #212): verified the one open item, the browser check for criteria 12/14 (deploymentWaitCheck.ts), unverified in T1059 — it passes here and CI's own Browser checks job already passed on 52a13cf8. No code change. All other criteria stand as the PR records; criterion 17 still rests on fixtures per RU-019.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#217"
     },
     {
       "id": "T1082",
@@ -38942,7 +38940,7 @@
       "id": "T1091",
       "node": "P5-N107",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MurNaDiyGbwWubDgQK",
@@ -38951,11 +38949,11 @@
         "out": null
       },
       "opened": "2026-12-08T03:06:00Z",
-      "closed": null,
+      "closed": "2026-12-08T03:17:38Z",
       "base": "8fc3e2cf1d95f4b0f0a444a529e82e5f989fddfc",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: add target=\"_blank\" rel=\"noopener\" to deployment-wait run links on the plan page tree, per T1088's failed criterion 12.",
+      "ref": "74b0b0e505acaa01b5ac938833eb5f91b0545e59",
+      "pr": "majodali/project-orchestrator-service#217",
+      "summary": "Rework of T1088: passed newTab=true at both treePage.ts calls to deploymentWaitsSection, so the deployment-wait row's run link opens in a new tab with rel=\"noopener\" (criterion 12, plan criterion 4). Corrected the one existing test whose comment had wrongly reasoned against it.",
       "notes": null,
       "taken": "service"
     },
