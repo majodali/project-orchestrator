@@ -38,7 +38,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The tool point after the merge (P6-N059) [majodali/project-orchestrator-service] [verifying]
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing]
 - Ideal flow defined for a process, with departures measured (P5-N116) [majodali/project-orchestrator-service] [specified]
 - The weekly improvement review (P5-N117) [majodali/project-orchestrator-service] [specified]
@@ -51,6 +50,7 @@ Gated nodes:
 
 ## In flight
 
+- The tool point after the merge (P6-N059) [majodali/project-orchestrator-service] [verifying] — T1074
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 
