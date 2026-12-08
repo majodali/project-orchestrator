@@ -27,13 +27,13 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The rework rule on the pages (P2-N256) [executing]
 
 ## In flight
 
 - Verification of The tool point after the merge (P6-N065) [majodali/project-orchestrator-service] [specified] — T1070
+- The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [verifying] — T1072
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T1059
