@@ -4822,3 +4822,4 @@
 {"event":"checks-resumed","ts":"2026-12-08T05:11:28Z","sha":"c0ef63f35cdce2ff2f5e1256a528b967e471aa83","parentSha":"83d1b0e7e06bb66efea87bcbaa7f76f91953ebb4","checks":["fire","watch","run-done"]}
 {"ts":"2026-12-08T05:11:42Z","event":"state-written","task":null,"node":null,"stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"df7a7d97164ceb51ac8d607fe116cf8bedd8def8","note":"flow_set node-verified set: Seeded per D667 and D676, on the owner's word [no task; the owner's instruction: \"D676 - go ahead and seed the ideal flows\"]"}
 {"ts":"2026-12-08T05:11:51Z","event":"triager-fired","events":["decision-opened","post-merge-check-failed","fire-report"],"task":"trig_01ExQeRspHhmCVSCx2t4dL1N","session":"session_015Vm2MuKDLCwF9i5sqK1NsQ"}
+{"event":"checks-resumed","ts":"2026-12-08T05:11:59Z","sha":"c0ef63f35cdce2ff2f5e1256a528b967e471aa83","parentSha":"83d1b0e7e06bb66efea87bcbaa7f76f91953ebb4","checks":["triager"]}
