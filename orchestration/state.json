@@ -11382,6 +11382,20 @@
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator",
       "fence": "p2-n223-process-pages",
+      "criteria": [
+        {
+          "id": "6",
+          "text": "(plan 15) docs/open-risks.md carries, at the next free R-number, the standing power to rewrite the deploy roles from a merged pull request, with the bounds that hold it; docs/vocabulary.md carries a row for each of the three terms D545 ratified; package.json's pin of the service is kept however D530 settles, and names C1b's merge commit or later while D530 is open."
+        },
+        {
+          "id": "7",
+          "text": "(plan 16) docs/process/how-we-work.md gains at most two sentences saying that an AWS configuration change is a merged pull request plus an approval in the operations environment, and that the view starts operations from an allowlist, within its line bound."
+        },
+        {
+          "id": "8",
+          "text": "(plan 17) The repository's checks pass: in the service, build, tests, lint, format, sam validate --lint and the route check; here, npm run check, npm run render with no diff, npm test, npm run lint and npm run format. No pull request changes a file the service owns."
+        }
+      ],
       "after": [
         "P2-N233"
       ],
