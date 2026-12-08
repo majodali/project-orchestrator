@@ -3461,7 +3461,7 @@
       "kind": "work",
       "title": "The reviewer's verdict on each criterion",
       "outcome": "A verify close records met, not met or not assessed on each criterion, and the table shows the last verification's verdict on each row.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -36528,6 +36528,27 @@
       "ref": null,
       "pr": null,
       "summary": "Implement the read that detects a GitHub Actions run held for owner approval and renders it on the plan page, per D601's current answer.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1060",
+      "node": "P5-N127",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mt9D3YXbPuqn8kp7kE",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T01:03:28Z",
+      "closed": null,
+      "base": "aa87a90cffa3ae5f249f04e26f3ba2b47685a776",
+      "ref": null,
+      "pr": null,
+      "summary": "Add per-criterion verdicts field on verify close, with refusals, verdictsAbsent handling, and a status column in the criteria table.",
       "notes": null,
       "taken": "service"
     }
