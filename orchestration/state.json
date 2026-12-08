@@ -3989,6 +3989,88 @@
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "The read covers every work node in the state file at one named commit, done or not, every plan line's roots included, by the method in How the tree is read. The round's file records the commit, the number of work-node titles read, the state file's node count there, and that check nodes are read as their parents' derived titles (RU-019: the recorded numbers meet this whichever way they fall)."
+        },
+        {
+          "id": "2",
+          "text": "docs/title-rounds.md holds the index described in Where a round is recorded: the pointer to this node's plan, the recurrence condition with both numbers, and one row for this round."
+        },
+        {
+          "id": "3",
+          "text": "docs/title-rounds/2026-12-06.md holds this round, and no hand-written file of this node exceeds 300 lines; a split round file is named in the index."
+        },
+        {
+          "id": "4",
+          "text": "The round's file carries one rename table: identifier, old title, new title, and which of the plan's six tests the old title failed."
+        },
+        {
+          "id": "5",
+          "text": "For each plan line the round's file gives the count of titles read, proposed for rename, and left."
+        },
+        {
+          "id": "6",
+          "text": "Every title left that a reader might question is named with its reason, and each of the 118 titles beginning with no article or determiner (the plan's finding 3) is either in the rename table or in that list."
+        },
+        {
+          "id": "7",
+          "text": "The plan's other tree-level findings are each answered by a proposal or named as not a title's to fix with where it belongs: the five cross-parent near-duplicate pairs, the eight label-bearing titles (P3-N012 stands under D449; P6-N003's \"C2\" names the thing it delivers), and the flat top level, which points at D583."
+        },
+        {
+          "id": "8",
+          "text": "Every proposed title meets the one-title rule as the planner's page states it — a noun phrase of at least two words, in the owner's plain words, no identifier, decision number or internal label, understood beside its siblings without the note — and a check node's keeps the form \"Verification of <title>\"."
+        },
+        {
+          "id": "9",
+          "text": "No proposed title has a comma followed by a past participle, and after the renames plan-state check reports no invariant-4 title warning, or each one standing at the read is named as left with its reason. One stands on 2026-12-06, on P2-N252; the plan named P2-N249, whose warning is gone."
+        },
+        {
+          "id": "10",
+          "text": "For every parent whose children are renamed, the round's file records that the parent's list of child titles now says what will deliver the parent (the plan's test 5), parent by parent."
+        },
+        {
+          "id": "11",
+          "text": "The proposing task closes needs-judgment with one ask: apply the table as shown (the default), apply some, naming which, or apply none. Its close names the round's file in showcase."
+        },
+        {
+          "id": "12",
+          "text": "That ask's summary is one plain sentence of at most 200 characters, readable without the node's note, and says how many renames are proposed."
+        },
+        {
+          "id": "13",
+          "text": "The renames are applied by a second execute task on this node, continuing the same pull request, with node_update calls that change titles only, as Applying the answer states."
+        },
+        {
+          "id": "14",
+          "text": "An answer outside the options is applied as the owner wrote it and recorded verbatim in the round's file."
+        },
+        {
+          "id": "15",
+          "text": "A node holding an open task when the renames are applied is skipped and listed in the round's file as deferred to the next round, with the reason; the open tasks are read immediately before the first node_update."
+        },
+        {
+          "id": "16",
+          "text": "The planner's role page gains the whole-tree review in at most ten lines: what it judges, who reads, how renames reach the owner, the condition that starts the next round with both numbers, and that rounds are recorded in docs/title-rounds.md."
+        },
+        {
+          "id": "17",
+          "text": "The recurrence condition is decidable from the state file and a date alone, and the round's file records this round's date and the highest node identifier in each plan line at that date."
+        },
+        {
+          "id": "18",
+          "text": "The next round's node is entered under P5-N001 at the applying task's close, identified, start: approve, its note naming this round's date and those per-line identifiers."
+        },
+        {
+          "id": "19",
+          "text": "node plugin/scripts/sync_agents.ts --check reports the plugin's copies of the role pages level with .claude/agents/."
+        },
+        {
+          "id": "20",
+          "text": "No pull request of this node edits a file the service owns — orchestration/state.json, the journal, docs/plan.md, docs/plan-register.md, docs/backlog.md — and npm run check, npm test, npm run lint and npm run format pass at the pull request's head."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
