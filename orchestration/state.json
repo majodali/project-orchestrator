@@ -4593,10 +4593,7 @@
       "parent": "P5-N114",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1048: Criteria 10, 11 and 18 all met at #193's head, the rework's citations included; my build, lint, format and test runs pass. Verification fails because #193 cannot be merged: it conflicts with origin/main in test/loopFixes.test.ts, the tool-count assertion. The rework merges main and takes 30."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -35976,7 +35973,8 @@
       "pr": "majodali/project-orchestrator-service#193",
       "summary": "Rework: fixed criterion 11's last clause. costPerNodeDone's source now names run_read's usageAndModels and keeps the plan's \"(P6-N011)\" citation; reworkAndRefusals' source now names run_read's reviewRoundsAndRework. No other code changed.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#211"
     },
     {
       "id": "T1020",
@@ -37419,7 +37417,7 @@
       "id": "T1064",
       "node": "P5-N114",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuRoi1jZLHzXNdnWzQ",
@@ -37428,11 +37426,11 @@
         "out": null
       },
       "opened": "2026-12-08T01:16:28Z",
-      "closed": null,
+      "closed": "2026-12-08T01:28:10Z",
       "base": "7db6986d63f642fc0cd45ecf19d0f0d16787c08b",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T1048: rebase PR #193 onto main to resolve the test/loopFixes.test.ts conflict so verification can merge it; no functional change.",
+      "ref": "35e6b7cdc72e3fb65e279faf9098023e931697db",
+      "pr": "majodali/project-orchestrator-service#211",
+      "summary": "Rebased PR #193 onto main as #211: resolved the tool-count conflict and a build break the merge exposed (addNode's new addedAt parameter not threaded through improvement_group). Build, 1927 tests, lint, format pass; CI green.",
       "notes": null,
       "taken": "service"
     },
