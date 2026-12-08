@@ -12457,6 +12457,89 @@
       "note": "Child A of P2-N261, entered by its break down task T1113. The specification's §2, §11 and finding 1 are the depth. No dependency: it repairs P2-N211's signal for the next incident on its own, before any of child B. Unfenced while D682 is open: no fence in the registry admits orchestration/orchestrator.json, and a root fence is the owner's."
     },
     {
+      "id": "P2-N271",
+      "kind": "work",
+      "title": "The deadline rule and the progress report in the service",
+      "outcome": "The service closes every open task past its deadline as stale, in task_next and task_check_quiet by one shared function, records a session's progress report through task_progress, and names the passed deadline in the refusals a woken session meets.",
+      "stage": "specified",
+      "parent": "P2-N261",
+      "repository": "majodali/project-orchestrator-service",
+      "fence": "service-repo",
+      "criteria": [
+        {
+          "id": "C1",
+          "text": "A node may carry estimateMinutes, a whole number of minutes from 1 to 1440, optional on nodeSchema beside budget and mergeRule, set by node_update under an open task and delivered by a plan or specify task_close. It materialises on no existing record, no state file is migrated, and it is not in scopeOf, so changing it does not close another session's open task as a changed scope."
+        },
+        {
+          "id": "C2",
+          "text": "A task may carry lastUpdate - at, a note of 1 to 200 characters and a nullable etaAt - absent until its first progress report and replaced by each report, and staleDeadline, written only by a stale close. The note is not nullable: specification finding 2 revises the parent's criterion 2."
+        },
+        {
+          "id": "C3",
+          "text": "plan-state check accepts a state file carrying all three new fields, in the service and in CI, and docs/plan.md, docs/plan-register.md and docs/backlog.md are unchanged by them (invariant 9)."
+        },
+        {
+          "id": "C4",
+          "text": "task_progress records one report on an open task: the task, the calling session (required and non-empty), a note of 1 to 200 characters, an optional ETA in whole minutes from now, and an optional idempotency key. It answers the deadline the report sets, whole."
+        },
+        {
+          "id": "C5",
+          "text": "task_progress is refused when there is no such task, when the task is not open - naming its status and, where staleDeadline is set, the deadline it passed and when it closed - or when the task's session is set and differs from the caller's, naming both."
+        },
+        {
+          "id": "C6",
+          "text": "A report sent within minReportMinutes of the task's lastUpdate.at is accepted, commits nothing, and answers recorded false, the deadline as it stands and nextReportAt. A task with no lastUpdate is always recorded."
+        },
+        {
+          "id": "C7",
+          "text": "One pure function in src/model/taskDeadline.ts computes a task's deadline from the task, the node, the journal's last state write by task and the settings - last activity, the window, an ETA with its grace, the 24-hour cap - answering from, windowMinutes, estimateMinutes, estimateFrom, lastActivity and lastActivityFrom, and both task_next and task_check_quiet use it. It answers null, so the task is never closed, when the task is not open or its opened is null."
+        },
+        {
+          "id": "C8",
+          "text": "task_next closes every open task past its deadline as stale before answering, in one commit, keeping the task's summary, with one improvement entry per close naming the deadline, the estimate it came from and what the last activity was, keeping today's opening words so test/loop.test.ts's assertion is neither removed nor weakened."
+        },
+        {
+          "id": "C9",
+          "text": "task_check_quiet closes the same tasks by the same function when it runs, gated on taskLiveness.enabled and not on triager.enabled or triager.events, so a plan with no session calling anything is not left open."
+        },
+        {
+          "id": "C10",
+          "text": "An ETA later than the task's opened plus 24 hours is recorded, and the task is still closed at 24 hours (D653); task_progress's answer says so in one sentence naming when."
+        },
+        {
+          "id": "C11",
+          "text": "A write naming a task closed stale, and a task_close on one, are refused naming the deadline it passed and when it was closed, and saying the step is offered again on the branch the task left."
+        },
+        {
+          "id": "C12",
+          "text": "src/model/taskLiveness.ts parses the taskLiveness section without throwing, taking D652's five numbers as its defaults when the section, the file or a key is absent and enabled false when the section is absent, so a project that has not opted in keeps the 24-hour rule it has today and no state file or test fixture changes meaning."
+        },
+        {
+          "id": "C13",
+          "text": "The pull request names, measured, how many added reads per task_next call the settings and journal reads cost, whichever way the number falls (RU-019)."
+        },
+        {
+          "id": "C14",
+          "text": "No assertion in an existing test is removed or weakened. Each expectation this child's behaviour forces is named in its pull request with what it now asserts."
+        },
+        {
+          "id": "C15",
+          "text": "npm run check, npm test, npm run lint and npm run format pass on this child's pull request in majodali/project-orchestrator-service."
+        }
+      ],
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n261-task-deadline.md",
+        "spec": "docs/specs/p2-n261-task-deadline.md"
+      },
+      "added": "2026-12-08T04:14:33Z",
+      "done": null,
+      "note": "Child B of P2-N261, entered by its break down task T1113. The specification's §3 to §8 and findings 2, 3 and 4 are the depth: the three fields, the one deadline function and its precedence, task_progress with its refusals and no-op, where the rule runs and what its reads cost, and the refusal a woken session meets. Independent of child A: the service's own parser defaults enabled false when the section is absent."
+    },
+    {
       "id": "P2-N265",
       "kind": "work",
       "title": "Scheduled task prompts reduced to a short bootstrap",
