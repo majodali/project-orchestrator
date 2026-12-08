@@ -5230,3 +5230,4 @@
 {"ts":"2026-12-08T09:57:03Z","event":"triager-fired","events":["decision-opened","task-quiet"],"task":"trig_01ExQeRspHhmCVSCx2t4dL1N","session":"session_015Vm2MqMU9caS9mwnJSDba9"}
 {"event":"checks-resumed","ts":"2026-12-08T09:57:22Z","sha":"2a1a0076ee549ffd185e4239684497940dcea9c8","parentSha":"ed3c0b0260da3164630404a8a3a321cd33b69428","checks":["watch","run-done","triager"]}
 {"ts":"2026-12-08T09:57:31Z","event":"fired","node":"P2-N286","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
+{"ts":"2026-12-08T09:57:31Z","event":"fired-session","node":"P2-N286","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","sessionId":"cse_015Vm2MqxwLvd4XBbHE6ZJqB","sessionUrl":"https://claude.ai/code/cse_015Vm2MqxwLvd4XBbHE6ZJqB"}
