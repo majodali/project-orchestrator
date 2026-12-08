@@ -43057,6 +43057,27 @@
       "summary": "Higher review of P2-N261, the task deadline, against its specification's nine questions: one deadline function used by task_next and task_check_quiet, task_progress, advisory estimateMinutes, the dormant flip, the settings pair, the panel fields, and the closing record.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1173",
+      "node": "P5-N129",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqpFD6iEp474WP4G3n",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T15:46:28Z",
+      "closed": null,
+      "base": "a4a5d3fc96a299b5c896b188cd47735586d90277",
+      "ref": null,
+      "pr": null,
+      "summary": "Backfill the criteria field on live work nodes whose criteria sit in their plan/spec documents (D623), per P5-N092 child D.",
+      "notes": null,
+      "taken": "delegated"
     }
   ],
   "decisions": [
