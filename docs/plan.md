@@ -55,7 +55,6 @@ Gated nodes:
 - Recurring review of all node titles (P5-N093) [verifying] — T1111
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [executing] — T1107
 - Verification of The improvement loop in the process pages (P5-N145) [specified] — T1112
-- Complexity and delivered value recorded on a node (P5-N141) [majodali/project-orchestrator-service] [verifying] — T1109
 - Every error the service catches, on an errors page in the UI (P2-N266) [majodali/project-orchestrator-service] [executing] — T1104
 
 ## In progress, children carry the work
@@ -70,6 +69,7 @@ Gated nodes:
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
 - The improvement loop in the process pages (P5-N119) [verifying]
 - Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service] [broken-down]
+- Complexity and delivered value recorded on a node (P5-N141) [majodali/project-orchestrator-service] [verifying]
 - Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -107,7 +107,6 @@ Gated nodes:
 ## Blocked
 
 - Verification of The review of the entire tree's titles and when it recurs (P5-N136) [specified] — T1106: Nineteen criteria met at #262's head 3f37945f; criterion 12 waived by D671. The closed close was refused: #262 cannot be merged, conflicting with main in docs/vocabulary.md against fab24398 (P6-N009's terms), both appending a section at the file's end. Rework: merge main, keep both sections, change nothing else.
-- Verification of Complexity and delivered value recorded on a node (P5-N144) [majodali/project-orchestrator-service] [specified] — T1103: Rework: all twelve criteria met at PR #218 head fe039a3, but the close was refused - #218 conflicts with main in test/viewDeployWiring.test.ts, where #216's flows routes joined the same allowlist regex. Merge origin/main into t1092-p5-n141-complexity-value, resolve that regex to carry both sets of routes, and get CI to run: it has no check runs.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -1224,9 +1223,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
       A node can carry a complexity its planner estimated before the work and a delivered value only the owner writes, each with its basis, both read on the node's own panel beside its lead time.
       [plan](plans/p5-n121-lead-time-correlation.md), [spec](specs/p5-n121-lead-time-correlation.md)
       Note: Child 1 of the three P5-N121's specification cuts (docs/specs/p5-n121-lead-time-correlation.md, The children as they are to be entered), entered by the break down task T1090, 2026-12-08. Its criteria are P5-N121's 1 to 8, 13, 14, 16 and 17, kept at the parent's numbering so the specification's table reads straight across; 16 binds every child. What that specification adds for this child. Both fields are declared as `added` is — `.optional()` with no default, no record migrating, a file without the key validating (`src/model/schema.ts:243`, `timestamp` at 94 being the type `at` takes) — and both stay out of `scopeOf` (`src/model/loop.ts:861`), as `budget` and `mergeRule` do, because the owner rates a node while it is `verifying`, which is exactly when a verify task stands open on it (refinement 1, criterion 17). `complexity` is applied beside `criteria` in the specify close's one block (`loop.ts:1480`-`1512`), at a `closed` close only. The stage gate and the author gate refuse in `updateNode`'s own idiom (`src/model/mutations.ts:273`), naming what stands and that nothing was committed. The owner's control is a POST route of its own, writing as the view's node action does (`src/view/routes.ts:2248`) and setting no `WriteEventKind`, as a notice sets none. The inheritance walk — nearest ancestor by `parent` carrying a `value` — is one function, computed at read time and written nowhere, which child 2 reads too. Enters with no fence: the registry holds none over the service repository, a root fence is the owner's, and D609 on P5-N096 already asks for one. It gains a fence and an acceptance check by `node_update` before its execute task opens (the specification, The fence, and why nothing carries an acceptance check).
-      - check: **Verification of Complexity and delivered value recorded on a node** (P5-N144, specified, blocked: T1103: Rework: all twelve criteria met at PR #218 head fe039a3, but the close was refused - #218 conflicts with main in test/viewDeployWiring.test.ts, where #216's flows routes joined the same allowlist regex. Merge origin/main into t1092-p5-n141-complexity-value, resolve that regex to carry both sets of routes, and get CI to run: it has no check runs.) [majodali/project-orchestrator-service]
-        P5-N141 is verified against its outcome.
-        [plan](plans/p5-n121-lead-time-correlation.md), [spec](specs/p5-n121-lead-time-correlation.md)
     - **Lead time by complexity level and by value level** (P5-N142, specified) [majodali/project-orchestrator-service]
       `measures_read` answers lead time by complexity level and by value level, each cell with its count and a thin cell null with its reason, and the measures page shows both tables with their coverage.
       after P5-N141 · [plan](plans/p5-n121-lead-time-correlation.md), [spec](specs/p5-n121-lead-time-correlation.md)

@@ -5082,10 +5082,7 @@
       "parent": "P5-N141",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1103: Rework: all twelve criteria met at PR #218 head fe039a3, but the close was refused - #218 conflicts with main in test/viewDeployWiring.test.ts, where #216's flows routes joined the same allowlist regex. Merge origin/main into t1092-p5-n141-complexity-value, resolve that regex to carry both sets of routes, and get CI to run: it has no check runs."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -39255,7 +39252,8 @@
       "pr": "majodali/project-orchestrator-service#218",
       "summary": "Added optional complexity (planner-estimated) and value (owner-rated) fields to a node, each on a fixed five-level scale, with the write gates, read-time value inheritance, the node panel's display and one-click rating control, and the scale's provenance table. Neither joins the node's scope. Build, tests, lint and format pass locally; the PR's CI checks never started (noted as a fault).",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#219"
     },
     {
       "id": "T1093",
@@ -39856,7 +39854,7 @@
       "id": "T1109",
       "node": "P5-N141",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsxoE5WCTnUQ2XB3fn",
@@ -39865,11 +39863,11 @@
         "out": null
       },
       "opened": "2026-12-08T04:02:07Z",
-      "closed": null,
+      "closed": "2026-12-08T04:10:40Z",
       "base": "b63cc9c9572268daea40860df6a98a2dc8d92978",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of T1092: resolve main-merge conflict in test/viewDeployWiring.test.ts allowlist regex and get CI to run on PR #218's rework branch.",
+      "ref": "664fe230c5d12fddbc820f0f4664a606b5f1eedb",
+      "pr": "majodali/project-orchestrator-service#219",
+      "summary": "Rework of T1092: merged origin/main into #218's head, resolved the viewDeployWiring.test.ts route-allowlist conflict with #216's flows routes, and bumped loopFixes.test.ts's hardcoded tool count 33→35 for P5-N116's two new tools. Opened PR #219; all seven CI checks (Build, Test, Lint, Format, SAM validate, Browser checks, ops/iam drift) passed green.",
       "notes": null,
       "taken": "service"
     },
