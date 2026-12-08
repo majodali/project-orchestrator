@@ -15,6 +15,7 @@ Open decisions:
 - D708 on The stored prompts' rules on the role pages (P2-N281): majodali/project-orchestrator#284 (open, unmerged) records the triager's real stored prompt, which carries several lines criterion 7's specified page content does not cover (service_identity, the routine-fire-payload reading rule, the specific "Fire: too many bare attempts" closing instruction, highlights_set tied to the payload, a seven-part report format, an explicit never-call list, a never-edit/build/push/merge rule, and a no-resend-on-error rule). Should criterion 7 (and .claude/agents/triager.md) be widened to cover them, once #284 merges? Default: Decide once #284 is merged and the text is confirmed, not now
 - D709 on Verification of Blind review with no route to the worker's account (P6-N073): P6-N068's outcome says "no service read gives a reviewer the worker's account", but two reads the plan never surveyed still answer a worker-raised decision's question in full while review.withholdWorkerAccount is on: plan_read with no `node` (its `openDecisions` block is not node-scoped and reaches no withholding helper) and run_read with `node` (its `parkedDecisions` block needs no `session` at all). Both probed against the pin aca439e; D626 on P6-N050 was exactly this shape - parked, unanswered, worker-raised - while T995 verified it. How far does this node reach? Default: Close both reads under this node: a third child under P6-N068 routing plan_read's openDecisions and openTasks and run_read's parkedDecisions through the same helper, then verify P6-N068 again
 - D710 on Checks runs that finish in time and spend few GitHub calls (P2-N289) [majodali/project-orchestrator-service]: Six of P2-N289's twenty criteria can only be measured once the fix is deployed (c2, c3, c12, c13, c18, c20), more than P2-N276 carried. Does the waiver D699 and D702 gave P2-N276 apply here, and to which criteria? Default: Ratify the same waiver: the verification judges the code, the tests and each criterion's named method, and the attached assistant makes the live measurements after the deploy and records them on the node, with no follow-up task
+- D711 on The live nodes' criteria read from their documents (P5-N129): Should a follow-up node check the 18 criteria lists that T1057 and T1173 backfilled against their own documents, and record each list's source as P5-N129's record does for P2-N006? Those two tasks went stale unverified, so no review has read their 18 writes, and the one case I spot-checked for shape (P2-N025, marked per child) is the shape T1190 skipped P2-N223 for. Default: A. No follow-up: the journal carries each list's source, and the next task on a node checks its own list.
 
 Gated nodes:
 
@@ -40,7 +41,6 @@ Gated nodes:
 ## In flight
 
 - Verification of The tool points in the process pages (P6-N074) [specified] — T1198
-- Verification of The live nodes' criteria read from their documents (P5-N153) [specified] — T1192
 - Verification of A waiting deployment in your queue and marked on its node (P5-N150) [majodali/project-orchestrator-service] [specified] — T1193
 - Verification of A request killed at its limit on the errors page (P2-N291) [majodali/project-orchestrator-service] [specified] — T1199
 - Checks runs that finish in time and spend few GitHub calls (P2-N289) [majodali/project-orchestrator-service] [executing] — T1197
@@ -55,7 +55,6 @@ Gated nodes:
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
-- The live nodes' criteria read from their documents (P5-N129) [verifying]
 - Workflow runs awaiting the owner's approval shown in the UI (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying]
 - Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
@@ -1155,13 +1154,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A criterion may name the automated test that implements it, and the table shows that test's last result and when it ran.
     after P6-N007 · [plan](plans/p5-n092-criterion-status.md)
     Note: Child C of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Entered identified, not specified: where a per-test result comes from is D624, parked and open on P5-N092, its default the service reading a per-test report from the node's tool run at P6-N007's atVerify point. Nothing here pre-empts it, and this node's own plan step writes its criteria once it is answered. Waits for P5-N126, whose criteria field an entry's test name would sit in, and for P6-N007, the tool points, which is planned and unbuilt. The service runs no project command and holds no checkout (P6-N006, P6-N007): this child reads a report, it does not produce one. No fence and no acceptance check, for child A's reasons (D429, D532).
-  - **The live nodes' criteria read from their documents** (P5-N129, verifying)
+  - **The live nodes' criteria read from their documents** (P5-N129, done 2026-12-08)
     Every live node past identified whose criteria sit in a document carries them in the field, or is named as skipped with the reason.
-    after P5-N126 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
+    after P5-N126 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md) · 1 open decision
     Note: Child D of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the four items under Criteria of child D in that document. It carries D623, answered 2026-12-07: the set is the rule in that document's The backfill from documents, not its count of 46, and the session recomputes it at its own base. 270 of 328 document references are to a shared document, so which list belongs to which node is a judgement, which is why this is a planner's child and not a script. Waits for P5-N126, the field it writes. Work is in this coordinating repository, under the root fence orchestrator-repo, which the registry already holds and which excludes the three rendered documents. No acceptance check (D532).
-    - check: **Verification of The live nodes' criteria read from their documents** (P5-N153, specified)
-      P5-N129 is verified against its outcome.
-      [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
   - **The criteria in notes moved into the field on the live plan** (P5-N134, executing, gated: T1174: Scope changed during T1174: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: criteria_from_notes ran once (2e12cae): 80 nodes written, 0 already had the field, 0 skipped. Before (2026-12-07): 77/468. After: 80/480 — the +3 nodes/+12 items are P5-N134, P2-N258 (both added 12-07) and P2-N280 (added 12-08), all after the [cut])
     The deployed service's criteria_from_notes has run over the live plan, and every node whose note held a criteria list carries it in its criteria field.
     after P5-N126

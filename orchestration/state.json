@@ -4968,7 +4968,7 @@
       "kind": "work",
       "title": "The live nodes' criteria read from their documents",
       "outcome": "Every live node past identified whose criteria sit in a document carries them in the field, or is named as skipped with the reason.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator",
       "fence": "orchestrator-repo",
@@ -5000,7 +5000,7 @@
         "plan": "docs/plans/p5-n092-criterion-status.md",
         "spec": "docs/specs/p5-n092-criterion-status.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": "Child D of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the four items under Criteria of child D in that document. It carries D623, answered 2026-12-07: the set is the rule in that document's The backfill from documents, not its count of 46, and the session recomputes it at its own base. 270 of 328 document references are to a shared document, so which list belongs to which node is a judgement, which is why this is a planner's child and not a script. Waits for P5-N126, the field it writes. Work is in this coordinating repository, under the root fence orchestrator-repo, which the registry already holds and which excludes the three rendered documents. No acceptance check (D532)."
     },
     {
@@ -5008,7 +5008,7 @@
       "kind": "check",
       "title": "Verification of The live nodes' criteria read from their documents",
       "outcome": "P5-N129 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N129",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -5019,7 +5019,7 @@
         "plan": "docs/plans/p5-n092-criterion-status.md",
         "spec": "docs/specs/p5-n092-criterion-status.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -46411,7 +46411,7 @@
       "id": "T1192",
       "node": "P5-N153",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuzFq2VKK5v1hA87dd",
@@ -46420,13 +46420,57 @@
         "out": null
       },
       "opened": "2026-12-08T22:17:51Z",
-      "closed": null,
+      "closed": "2026-12-08T22:29:50Z",
       "base": "1a457684d9a381a7b32393cef8f6a4fd92ecf0c7",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N129, the live nodes' criteria read from their documents, against its outcome and criteria: check the backfill of the criteria field on the live work nodes, its pull request's diff and checks, and report the verdict.",
+      "summary": "Verified P5-N129 against its four criteria: all met. I recomputed D623's set independently at T1190's base — 36 nodes, 27 carrying the field, 9 without — matching the record exactly. P2-N006's 18 criteria match its plan. The eight skips are each sound. npm run check: 0 violations; #300 passes.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "Record: the 27 have the field \"from its own planning or specify close\". 18 of them were written by T1057 and T1173, this node's earlier stale tasks, as D623 backfills."
+        },
+        {
+          "kind": "documentation",
+          "text": "No record names the document each of those 18 lists came from; only the journal's node_update notes do. Both tasks closed stale, so no review has read those 18 writes."
+        },
+        {
+          "kind": "process",
+          "text": "Two stale-task pull requests are still open on this node, #267 (t1057) and #296 (t1173); the service records neither (both tasks' pr is null). I judged #300 alone, the newest."
+        },
+        {
+          "kind": "documentation",
+          "text": "P2-N025's backfilled list (T1057, 20 items) is marked per child, (C1) to (C4), while T1190 skipped P2-N223 for exactly that shape. The rounds judged the same case differently."
+        },
+        {
+          "kind": "documentation",
+          "text": "P2-N006 criterion 17 flattens the plan's markdown link to \"how we work (docs/process/how-we-work.md)\". Faithful, path retargeted; the other 17 items are character-identical."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "Recomputed the rule at base 34fbca23 by my own script: 36 in the set, 27 with the field, the same 9 without. All 9 accounted for: P2-N006 written, 8 named skipped."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "P2-N006's 18 field entries, ids 1-18, compared item by item to its plan's Criteria: 17 character-identical, item 17 differs only by a flattened markdown link. No text invented."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "No node of the 9 held another session's open task at base (6 open tasks, none on them). The T1190 state write changed exactly one field, P2-N006.criteria: 0 notes, 0 other fields."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "The record names the node written, its document, the 8 skips with reasons and the counts. npm run check: 0 violations. The PR adds one file; no rendered document touched."
+        }
+      ]
     },
     {
       "id": "T1193",
@@ -57977,6 +58021,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D711",
+      "node": "P5-N129",
+      "question": "Should a follow-up node check the 18 criteria lists that T1057 and T1173 backfilled against their own documents, and record each list's source as P5-N129's record does for P2-N006? Those two tasks went stale unverified, so no review has read their 18 writes, and the one case I spot-checked for shape (P2-N025, marked per child) is the shape T1190 skipped P2-N223 for.",
+      "options": [
+        "A. No follow-up: the journal's node_update note carries each list's source document, and the next task on a node checks its own list.",
+        "B. One follow-up node audits the 18 lists against their documents and extends docs/plans/p5-n129-criteria-backfill-record.md with each source.",
+        "C. A follow-up node audits the 18 and also settles whether a per-child-marked list belongs in the field, which T1057 and T1190 answered differently."
+      ],
+      "default": "A. No follow-up: the journal carries each list's source, and the next task on a node checks its own list.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1192 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -60198,6 +60258,16 @@
         "node": "P5-N153"
       },
       "text": "task_close for T1192 on P5-N153 (verify) refused at 2026-12-08T22:28:35Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
+    },
+    {
+      "id": "IE-205",
+      "at": "2026-12-08T22:29:50Z",
+      "source": "session",
+      "by": "session_015Vm2MuzFq2VKK5v1hA87dd",
+      "place": {
+        "node": "P5-N153"
+      },
+      "text": "task_next refused once: \"main moved from 6908691d since it was read; 3 attempts over 22095ms, the branch kept moving.\" The service's own fire commits were moving main. A retry succeeded."
     }
   ],
   "flows": {
