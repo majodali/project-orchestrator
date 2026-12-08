@@ -4064,7 +4064,7 @@
       "kind": "work",
       "title": "Recurring review of all node titles",
       "outcome": "The titles, read down the whole tree, give the owner a picture they can navigate by; the renames that achieve it are the owner's to approve, and the process says when the tree is read again.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
@@ -4158,7 +4158,7 @@
         "plan": "docs/plans/p5-n093-whole-tree-titles.md",
         "spec": "docs/specs/p5-n093-whole-tree-titles.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": "Added at the owner's instruction, 2026-12-06. The owner's words: \"Node names are still not descriptive or distinct enough to make the project comprehensible or allow intuitive navigation. I don't think this can be fixed at an individual node level, we need to occasionally review the entire tree and get a sense that the node titles form a cohesive comprehensible picture.\"\n\nP5-N049, Node titles that read as the plan, set the rule for one title. This node reviews all of them together. Its plan step decides how the review is done (who reads the tree, what they judge it against, how renames are proposed to the owner and applied), does it once, and says what makes it recur. Renames are the owner's to approve.\n\nRecorded 2026-12-07 at the owner's instruction, from the owner's own review of every title. It binds this title round and later ones, and D594's table is read against it. The owner's words, verbatim; the list of titles that followed was cut off in the message and is added when the owner resends it:\n\nWith the node title review:\n\n* The changes citing \"plain words\" rarely improves comprehension. Project management expression like \"v1\" are ok, changing to \"a first version\" is not an improvement.\n* Each lane has a single root node - it should have the same name as the lane itself.\n* The plan uses the terms \"Web view\" and \"Plan view\" but we should standardize on \"UI\" for the whole UI and \"X view\" for specific views within.\n* I'm struggling to come up with general rules for what makes a good node title. The best guesses I have at the moment:\n   * If a node has a single differentiated output - or a set of outputs with a single differentiating description - then that is a good title.\n   * If a node introduces a new project term, then the term should appear in the title, not necessarily defined in the title, but clarified.\n   * There are many examples of this kind of title: \"The held state written and mirrored beside the record\", \"The store's cost and what a read at a commit means\". These are common heading forms in assistant written text. They use project terms without clarifying them, but describing something of the content. They do not name outcomes. Two common cues: two clauses joined by \"and\", use of articles \"a\" and \"the\" with project terms - although results may vary.\n\nThe six root nodes were renamed to their lines' names the same day.\n\nThe owner's list of titles that exhibit anti-patterns held two entries before it was cut off, and the owner let the session run with what was sent (\"I hit enter by mistake - but I'll let you run with what I sent.\"):\n- P2-N006, Methodology-tools' own sessions on the task loop: \"not clear what \\\"the task loop\\\" is at this point in the plan\", so the outcome is not clear.\n- P2-N180, The vendoring generator widened to both hooks: not clear what the vendoring generator is.\nBoth use a project term the reader has not met at that point in the plan.\n\nWhat follows for the title round. The tests Plain words and One voice produced the renames the owner's guidance speaks against: v1 is acceptable project wording, and a title recast as an article-led noun phrase reads as a heading and stops naming an outcome. The round's tests are rewritten from the owner's guidance before the next round: a title names the node's one differentiated output; a project term the node introduces appears in the title and is made clear there; a term the reader has not met at that point in the plan is not used bare; UI names the whole interface and X view a view within it."
     },
     {
@@ -4166,7 +4166,7 @@
       "kind": "check",
       "title": "Verification of The review of the entire tree's titles and when it recurs",
       "outcome": "P5-N093 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N093",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -4177,7 +4177,7 @@
         "plan": "docs/plans/p5-n093-whole-tree-titles.md",
         "spec": "docs/specs/p5-n093-whole-tree-titles.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -40746,7 +40746,7 @@
       "id": "T1127",
       "node": "P5-N136",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtK7bizZ8XVsunc53X",
@@ -40755,13 +40755,65 @@
         "out": null
       },
       "opened": "2026-12-08T04:39:05Z",
-      "closed": null,
+      "closed": "2026-12-08T04:47:21Z",
       "base": "d78be065480ce46bdb031a3e16b227f11334ca42",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N093, the whole-tree title round, against its twenty criteria at its pull request's head, after the rework that merges main to clear the docs/vocabulary.md conflict.",
+      "ref": "60a5e68dac95a770237de1504422123af7f10596",
+      "pr": "majodali/project-orchestrator#281",
+      "summary": "Twenty criteria met at #281's head 60a5e68d; criterion 12 waived by D671. The vocabulary.md conflict is resolved, both sections kept; the diff is five non-service files, 311 insertions, one merge base. GitHub reports mergeable clean, checks success. Six documentation miscounts in the round's file recorded as findings.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The title round's record",
+          "path": "docs/title-rounds/2026-12-06.md"
+        },
+        {
+          "title": "The title rounds index",
+          "path": "docs/title-rounds.md"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "Round file's method says the docs/plan.md regex cross-check \"also matched 286\". It matches 280 at 6e02cc38e: the six line-root nodes are not bold list items. 280+6=286. Carried rounds 1-4."
+        },
+        {
+          "kind": "documentation",
+          "text": "Round file: \"The other 124 standing titles\". 264 standing less the 122 bare ones leaves 142; the section names 123 unique identifiers, some prose mentions. Carried rounds 1-4."
+        },
+        {
+          "kind": "documentation",
+          "text": "Finding-4 tally says five label-bearing titles are renamed; six are: P1-N003, P1-N004, P1-N005, P1-N008, P2-N008, P2-N021. Carried rounds 1-4."
+        },
+        {
+          "kind": "documentation",
+          "text": "\"What was applied\" says nine Plain-words and seven One-voice renames were dropped; the table holds ten Plain words and six One voice. D594's rationale miscounts alike. Carried."
+        },
+        {
+          "kind": "documentation",
+          "text": "The parent's-plan and finding-4 sections read as if all 22 renames were made; four were. P2-N001's paragraph calls P2-N252 renamed; D594 declined it. Carried rounds 1-4."
+        },
+        {
+          "kind": "documentation",
+          "text": "Round file says P2-N252's title and its invariant-4 warning stand; the owner has since renamed it to \"Fires that start no session: cause fixed and shown in the UI\" and the warning is gone."
+        },
+        {
+          "kind": "process",
+          "text": "T1034 committed node_update on P2-N175 twice, 20:46:33Z and 20:46:56Z, with the same title; the second write changed nothing. Carried rounds 1-4, still unaddressed."
+        },
+        {
+          "kind": "process",
+          "text": "28 check nodes on current main no longer read \"Verification of <parent title>\", from the owner's 2026-12-07 renames. Outside P5-N093; work for P5-N135."
+        },
+        {
+          "kind": "process",
+          "text": "npm run check at #281's head: 0 violations, 3 warnings (invariant 4 on P5-N116 and P5-N140, invariant 5 on P3-N008). All three stand on main; none from this pull request."
+        },
+        {
+          "kind": "process",
+          "text": "Five verify rounds on P5-N093. Rounds 3 and 4 failed on mergeability alone, not the work: docs/vocabulary.md appends against a main gaining sections minutes apart. D529: one cause."
+        }
+      ]
     },
     {
       "id": "T1128",
@@ -53050,6 +53102,26 @@
         "node": "P2-N275"
       },
       "text": "The claim's envelope cut PR #221's description mid-list, and criteria 1 and 5 turn on what it lists, so the repository had to be attached to read the description from the GitHub API."
+    },
+    {
+      "id": "IE-120",
+      "at": "2026-12-08T04:47:21Z",
+      "source": "session",
+      "by": "session_015Vm2MtK7bizZ8XVsunc53X",
+      "place": {
+        "node": "P5-N136"
+      },
+      "text": "task_open of T1127 answered {\"message\":\"Internal Server Error\"} after committing; plan_read showed T1127 open under this session. T1036, T1087, T1106 and T1119 each saw the same."
+    },
+    {
+      "id": "IE-121",
+      "at": "2026-12-08T04:47:21Z",
+      "source": "session",
+      "by": "session_015Vm2MtK7bizZ8XVsunc53X",
+      "place": {
+        "node": "P5-N136"
+      },
+      "text": "A verify round is lost whenever main appends to a file the branch also appends to: two rounds here on docs/vocabulary.md alone, each needing a fresh execute task to merge main."
     }
   ]
 }
