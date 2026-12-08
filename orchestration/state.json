@@ -295,6 +295,88 @@
       "stage": "broken-down",
       "parent": null,
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "Gate 1: G1's document names each real task the methodology-tools pilot ran through its own project path, by identifier and date."
+        },
+        {
+          "id": "2",
+          "text": "Gate 2: docs/classification.md declares C-tier C2, with the owner's ratification recorded and every C2 obligation of methodology v1.6.0 met or its omission declared."
+        },
+        {
+          "id": "3",
+          "text": "Gate 3: every work node of the run carries a merge rule, Allegro's project default is \"owner approves\", and the journal shows no pull request merged in majodali/allegro without the owner's accept or hand merge."
+        },
+        {
+          "id": "4",
+          "text": "No commit the service made for Allegro's project is on majodali/allegro's default branch: the commits under the App's author on that branch are listed, and the expected count is zero."
+        },
+        {
+          "id": "5",
+          "text": "Allegro's backlog and changelog carry no commit of the service, and each work node of the run names the Allegro backlog item it serves."
+        },
+        {
+          "id": "6",
+          "text": "Every execute task of the run closed under a fence written before the work began, and C2's tests show an execute close refused for a file outside the fence, with the file named in the refusal."
+        },
+        {
+          "id": "7",
+          "text": "For every node of the run that has an acceptance check, its paths lie outside that node's fence and the verify close carries what the command printed; and C3's tests show both refusals, the node whose paths lie inside its fence and the close that touches one."
+        },
+        {
+          "id": "8",
+          "text": "One recorded verify claim of the run carries the diff, the criteria, the acceptance check and the check results, and neither the pull request's description nor the worker's close summary."
+        },
+        {
+          "id": "9",
+          "text": "C5's tests show a verify refused to the session that closed the node's previous verify, and no verify of the run was taken by a session that closed the previous one."
+        },
+        {
+          "id": "10",
+          "text": "The run's parent node was verified by its own check node after its children, fired by its own scheduled task, against the questions its specification fixes."
+        },
+        {
+          "id": "11",
+          "text": "Every review round of the run is a file in the state repository, linked from its node in the view."
+        },
+        {
+          "id": "12",
+          "text": "Where a question of the owner's arose during the run it was opened as a parked decision, the step went on, and the node did not finish until it was answered; where none arose the record says so and C6's tests show the behaviour."
+        },
+        {
+          "id": "13",
+          "text": "The run's budget is on its parent node; when it was reached or the node finished, the service fired nothing further under it and opened exactly one decision to the owner."
+        },
+        {
+          "id": "14",
+          "text": "The end report exists in four parts — asks, what is already covered, what changed, terms introduced — written by the attached assistant from the records after the mailbox wake, with the parked decisions as its asks."
+        },
+        {
+          "id": "15",
+          "text": "The end report carries the owner's attention as three figures, the first two labelled estimates, each with the source it was read from."
+        },
+        {
+          "id": "16",
+          "text": "The end report carries pull requests opened, merged, held and reverted, review rounds, rework rounds and findings by kind, each traced to the state file or the journal."
+        },
+        {
+          "id": "17",
+          "text": "The end report carries usage by pull request and by role, summed from the tasks' cost records, and the number of sessions that opened no task."
+        },
+        {
+          "id": "18",
+          "text": "No file of majodali/allegro or of its state repository names a model for a role; the model each task ran on is in its cost record."
+        },
+        {
+          "id": "19",
+          "text": "Allegro's own session instructions say that heavy jobs run one at a time and that a fault probe runs on a copy of the tree."
+        },
+        {
+          "id": "20",
+          "text": "At least one pull request of the run merged in majodali/allegro through the loop, and plan-state check passes over the state repository's state file at that commit."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
