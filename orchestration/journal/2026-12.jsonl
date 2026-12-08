@@ -4374,3 +4374,4 @@
 {"ts":"2026-12-08T02:49:35Z","event":"step-offered","node":"P5-N121","step":"break down"}
 {"ts":"2026-12-08T02:50:27Z","event":"state-written","task":null,"node":"P5-N127","stage":null,"role":null,"model":null,"session":"the owner, in the view","ref":"18eb1623ff9ae7bf449a2a46fda2e8b76f16f7bb","note":"node_update P5-N127: hold lifted. Lift the hold","kind":"lift-hold"}
 {"ts":"2026-12-08T02:50:27Z","event":"step-offered","node":"P5-N127","step":"execute"}
+{"ts":"2026-12-08T02:50:39Z","event":"fired","node":"P5-N127","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","session":"the owner, in the view"}
