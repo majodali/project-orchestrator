@@ -331,7 +331,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N236 [specified] Risk and vocabulary entries for operations on AWS — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N237 [identified] The rest of the hand-set configuration in source control — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N262 [broken-down] Diagnosis of a service error from its own log — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
-      - P2-N266 [specified] Every error the service catches, on an errors page in the UI — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
+      - P2-N266 [executing] Every error the service catches, on an errors page in the UI — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
       - P2-N267 [specified] A request killed at its limit on the errors page — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
       - P2-N268 [specified] A read-only tool for the service's own log and stack — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
   - P2-N251 [identified] Preview stacks made on demand, one for each verification

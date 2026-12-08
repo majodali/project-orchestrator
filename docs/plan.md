@@ -32,7 +32,6 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The rework rule on the pages (P2-N256) [executing]
-- Every error the service catches, on an errors page in the UI (P2-N266) [majodali/project-orchestrator-service] [specified]
 - A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [planned]
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified]
 
@@ -48,6 +47,7 @@ Gated nodes:
 - Verification of The weekly improvement review (P5-N139) [majodali/project-orchestrator-service] [specified] — T1102
 - Verification of Complexity and delivered value recorded on a node (P5-N144) [majodali/project-orchestrator-service] [specified] — T1103
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [broken-down] — T1100
+- Every error the service catches, on an errors page in the UI (P2-N266) [majodali/project-orchestrator-service] [executing] — T1104
 
 ## In progress, children carry the work
 
@@ -661,7 +661,7 @@ Documents: [plan](plans/orchestration-service.md).
     Every error the service catches or is killed by is in its own log, on an errors page in the UI, and diagnosable by a devops agent through one read-only service tool, with no AWS credential in any session.
     [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md) · 2 open decisions
     Note: Added at the owner's instruction, 2026-12-08 (improvement entry IE-69). The owner's words: "How do we log and diagnose service errors? At the moment they are effectively ignored. At a minimum we should be logging every error, and listing them in the UI. A better solution is to have a devops agent that can query cloudwatch logs and have broad read-only access to the AWS account in order to triage and diagnose errors, track issues and implement or recommend changes to the stack to address them - including to improve observability." What prompted it: the cause of the writes that answer an error after committing (P2-N258) was found only when the owner read CloudWatch by hand; the function logs nothing of its own, and six requests in one hour were killed at 29 seconds with memory full. Two steps, both agreed by the owner. Step one: every error is logged and the UI lists them. A killed request cannot log itself, so the service reads its own CloudWatch log group for timeouts; that needs one read permission on its role, a change to ops/iam applied through the ops workflow the owner approves (P2-N223). Step two: the devops agent, working through the service: a read-only tool that queries CloudWatch and stack state under the service's own role, used by the operations role, so no session holds AWS credentials (D148). Access wider than the service's own logs and stack is a grant and stays the owner's decision (D204); the plan step names exactly what is read. P2-N258's criterion 7 adds the per-step write log this node builds on. No secret and no file content is ever logged or shown. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Two further criteria, from D669 (answered by the owner 2026-12-08; the gaps P2-N258's verification found, kept here and not on a new node): (a) a marker or held-state step that throws after a commit is reported in the write's answer or the journal, not only printed; (b) appendJournalLine logs its read and commit steps and resetState its read step, as the state-write path does.
-    - **Every error the service catches, on an errors page in the UI** (P2-N266, specified) [majodali/project-orchestrator-service]
+    - **Every error the service catches, on an errors page in the UI** (P2-N266, executing) [majodali/project-orchestrator-service]
       Every failure the service catches writes one error line in its own log and one service-error journal line, with no state write, and the UI lists them newest first on an errors page behind the view cookie.
       after P2-N258 · [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
       Note: The first of P2-N262's four children (the plan's §1, the specification's §2 to §5): the thin slice that runs end to end with no AWS permission at all — an error happens, a line is in the function's log, a line is in the journal, a row is on the errors page. Entered `specified`: its criteria are the parent's 1 to 4, restated here, with the parent's criterion 15 narrowed to this repository's checks. `after` names P2-N258, done 2026-12-08, whose criterion 7 wrote `src/model/writeLog.ts`: this child extends that one module with the request identifier, the project and the place rather than writing a second (the specification's §12, second finding), so one query selects both events.

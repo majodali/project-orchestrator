@@ -12070,7 +12070,7 @@
       "kind": "work",
       "title": "Every error the service catches, on an errors page in the UI",
       "outcome": "Every failure the service catches writes one error line in its own log and one service-error journal line, with no state write, and the UI lists them newest first on an errors page behind the view cookie.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N262",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -39444,6 +39444,27 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P5-N141, complexity and delivered value recorded on a node, against its criteria and outcome in majodali/project-orchestrator-service.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1104",
+      "node": "P2-N266",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqUCTLhGzqPaBbcq7t",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T03:48:30Z",
+      "closed": null,
+      "base": "f9d783d5ccc3e60838d1d594bc527ed1eb25eaef",
+      "ref": null,
+      "pr": null,
+      "summary": "Add a request scope and error-line/journal-line writing to every production catch, plus an errors page in the view, per P2-N262's E1 criteria.",
       "notes": null,
       "taken": "service"
     }
