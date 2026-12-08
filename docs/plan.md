@@ -42,6 +42,7 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The rework rule on the pages (P2-N256) [executing]
+- Settings for the task deadline and the quiet-task signal (P2-N270) [specified]
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified]
 
 ## In flight
@@ -56,7 +57,7 @@ Gated nodes:
 - Verification of The improvement loop in the process pages (P5-N145) [specified] — T1112
 - Verification of Complexity and delivered value recorded on a node (P5-N144) [majodali/project-orchestrator-service] [specified] — T1114
 - Every error the service catches, on an errors page in the UI (P2-N266) [majodali/project-orchestrator-service] [executing] — T1104
-- A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [specified] — T1113
+- A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [broken-down] — T1113
 
 ## In progress, children carry the work
 
@@ -686,10 +687,14 @@ Documents: [plan](plans/orchestration-service.md).
   A verification that needs a preview gets a stack of its own, made when asked for and deleted when the verification is done, several at once, with no reservation to wait for.
   after P2-N233
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "We should consider having preview stacks spun up on demand, including allowing multiple simultaneously. I would have been concerned about spin up time, but if a reservation takes 30m or so, then there's really no question. Preview stacks should be deleted once the preview is done. Preview reservations look like an unnecessary bottleneck." The 30 minutes was the assistant's estimate for one hand-made record, not a reservation's length; the owner confirmed the node after that correction. It replaces the preview reservation (P2-N121). What its plan step must settle, from docs/plans/p2-n121-preview-reservation.md, Option C: the fixture, since every preview writes to majodali/orchestrator-preview and two at once collide there; the endpoint, since PREVIEW_DEPLOYS names one fixed endpoint and the service holds no AWS credential to read a stack's outputs (D544); the preview deploy role, scoped to one stack name and with no right to delete, which P2-N223 now changes by a pull request the owner approves; names against IAM's 64-character limit; a sweep for stacks a failed run leaves behind; and the measured time to make a new stack. It waits for P2-N233, the first apply of the roles from source control.
-- **A deadline on each open task, from the node's estimate and the session's ETA** (P2-N261, specified) [majodali/project-orchestrator-service]
+- **A deadline on each open task, from the node's estimate and the session's ETA** (P2-N261, broken-down) [majodali/project-orchestrator-service]
   Each open task carries a deadline, double the node's estimate from its last activity or the session's last reported ETA, past which the service closes it stale and re-offers the step; the UI shows the last update and ETA.
   [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md) · 2 open decisions
   Note: Added at the owner's instruction, 2026-12-08 (improvement entry IE-68). What happened: tasks T962, T1012, T1024 and T1038 stayed open for up to 23 hours with no session, because task_open answered an error after committing and each session stopped; the UI showed the nodes as running, and the 24-hour stale close was the only remedy. The owner's words: "Stale checks should be much tighter - the planner should include an estimate for how long a node will take and the service checks for activity after that, say, double that time has elapsed, if there is none, then close it. We could also add regular updates from sessions handling long running tasks, including updating the ETA to avoid being closed prematurely. Updates would give a better liveness test, as well as more insight into what may be blocking it." The shape the owner agreed: the planner records an estimate on the node at the plan step; a new write lets a working session report progress and a new ETA; the service closes a task as stale when nothing has arrived for double the estimate or the last ETA, and offers the step again; the UI shows the last update and ETA on a running node. The stalled-task signal (P2-N211) did not raise these four to the owner; the plan step says why and what replaces or repairs it. A follow-up the owner named, to be discussed before it is planned, and not part of this node unless the owner says so: "we should also use the ETA as a way for agents to stop and ask for help if they're going over the allotted time." No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request.
+  - **Settings for the task deadline and the quiet-task signal** (P2-N270, specified)
+    This project's orchestration/orchestrator.json carries the taskLiveness settings with the deadline's numbers and enabled false, names task-quiet among the triager's events, the plugin's parser accepts the section, and docs/open-risks.md records the enumerated-list fault.
+    [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
+    Note: Child A of P2-N261, entered by its break down task T1113. The specification's §2, §11 and finding 1 are the depth. No dependency: it repairs P2-N211's signal for the next incident on its own, before any of child B. Unfenced while D682 is open: no fence in the registry admits orchestration/orchestrator.json, and a root fence is the owner's.
 - **Scheduled task prompts reduced to a short bootstrap** (P2-N265, identified)
   Each scheduled task's stored prompt is a few lines that never need editing for a process change: the role, its steps and its rules come from the role pages and the service's answer to task_next.
   1 open decision
