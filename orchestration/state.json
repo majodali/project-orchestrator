@@ -37123,6 +37123,27 @@
       "summary": "Rework: address the open points left after T1043's needs-judgment close on the whole-tree title round.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1066",
+      "node": "P2-N261",
+      "step": "plan",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqhCYk73xrrLeUACwB",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T01:19:00Z",
+      "closed": null,
+      "base": "ef176f95ae37f1d25d7c1fc818152e371269e1ae",
+      "ref": null,
+      "pr": null,
+      "summary": "Plan the tighter stale close: a planner estimate on the node, a progress-and-ETA write for working sessions, a stale close at double the estimate or last ETA, and the UI showing last update and ETA. Say why P2-N211 missed T962, T1012, T1024, T1038.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
