@@ -55,7 +55,6 @@ Gated nodes:
 - Verification of Each improvement confirmed against its figure (P5-N146) [majodali/project-orchestrator-service] [specified] — T1118
 - Verification of Complexity and delivered value recorded on a node (P5-N144) [majodali/project-orchestrator-service] [specified] — T1114
 - Every error the service catches, on an errors page in the UI (P2-N266) [majodali/project-orchestrator-service] [executing] — T1104
-- A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [broken-down] — T1113
 - Settings for the task deadline and the quiet-task signal (P2-N270) [executing] — T1116
 - The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [executing] — T1117
 
@@ -85,6 +84,7 @@ Gated nodes:
 - A rework in its own pull request (P2-N254) [broken-down]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [broken-down]
+- A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [broken-down]
 
 ## Waiting on a dependency
 

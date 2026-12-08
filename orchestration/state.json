@@ -40204,7 +40204,7 @@
       "id": "T1113",
       "node": "P2-N261",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mt2LHxtTTkeSCFoTvC",
@@ -40213,13 +40213,19 @@
         "out": null
       },
       "opened": "2026-12-08T04:11:03Z",
-      "closed": null,
+      "closed": "2026-12-08T04:20:35Z",
       "base": "69f98ae2257f6efcad77824f5fa5803d72d2312e",
       "ref": null,
-      "pr": null,
-      "summary": "Break down P2-N261 into the four children the plan and specification name (A settings, B service, C view, D pages and cutover), each with title, outcome, criteria, repository and dependencies.",
+      "pr": "majodali/project-orchestrator#278",
+      "summary": "Broke P2-N261 into the four children the plan and specification cut: P2-N270 the settings, P2-N271 the deadline rule and progress write, P2-N272 the view, P2-N273 the cutover. Each specified with its criteria, repository, order and fence. D waits on A as well as B, the specification's one gap.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan, with the four children and their identifiers",
+          "path": "docs/plans/p2-n261-task-deadline.md"
+        }
+      ]
     },
     {
       "id": "T1114",
@@ -52543,6 +52549,26 @@
         "node": "P5-N118"
       },
       "text": "D609's root fence (service-repo) and D666's follow-up are still unapplied to P5-N116/P5-N117/P5-N118; not the implementer's to set, so this PR proceeds unfenced like its siblings."
+    },
+    {
+      "id": "IE-113",
+      "at": "2026-12-08T04:20:35Z",
+      "source": "session",
+      "by": "session_015Vm2Mt2LHxtTTkeSCFoTvC",
+      "place": {
+        "node": "P2-N261"
+      },
+      "text": "task_open for T1113 and three of four node_add calls answered {\"message\":\"Internal Server Error\"} after committing; each had landed. P2-N258's subject, seen four more times on 2026-12-08."
+    },
+    {
+      "id": "IE-114",
+      "at": "2026-12-08T04:20:35Z",
+      "source": "session",
+      "by": "session_015Vm2Mt2LHxtTTkeSCFoTvC",
+      "place": {
+        "node": "P2-N261"
+      },
+      "text": "The specification's §11 order table omits D's dependency on A, though its §2 says A adds the taskLiveness section D flips to true. Corrected in this break down."
     }
   ]
 }
