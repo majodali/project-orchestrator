@@ -4170,7 +4170,10 @@
       "parent": "P5-N093",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1106: Nineteen criteria met at #262's head 3f37945f; criterion 12 waived by D671. The closed close was refused: #262 cannot be merged, conflicting with main in docs/vocabulary.md against fab24398 (P6-N009's terms), both appending a section at the file's end. Rework: merge main, keep both sections, change nothing else."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -39724,7 +39727,7 @@
       "id": "T1106",
       "node": "P5-N136",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuLuXMHArkFgTMyeEj",
@@ -39733,13 +39736,57 @@
         "out": null
       },
       "opened": "2026-12-08T03:50:53Z",
-      "closed": null,
+      "closed": "2026-12-08T04:05:05Z",
       "base": "257c81a5f0ed988a635d30d91ea6dad91042da86",
       "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N093 (the whole-tree title round) against its twenty criteria, round 3, with D671 on criterion 12.",
+      "pr": "majodali/project-orchestrator#262",
+      "summary": "Nineteen criteria met at #262's head 3f37945f; criterion 12 waived by D671. The closed close was refused: #262 cannot be merged, conflicting with main in docs/vocabulary.md against fab24398 (P6-N009's terms), both appending a section at the file's end. Rework: merge main, keep both sections, change nothing else.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The title round's record",
+          "path": "docs/title-rounds/2026-12-06.md"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "process",
+          "text": "PR #262 cannot be merged: conflict in docs/vocabulary.md against main's fab24398 (03:10:59Z, P6-N009's terms). Both sides append a section at the file's end; the resolution keeps both."
+        },
+        {
+          "kind": "documentation",
+          "text": "Round file: the docs/plan.md regex cross-check \"also matched 286\". It matches 280 at 6e02cc38e; the six plan-line roots render as headings or plain rows, not bold list items. 280+6=286."
+        },
+        {
+          "kind": "documentation",
+          "text": "Round file: \"The other 124 standing titles\". 264 standing less the 122 bare ones named leaves 142, not 124."
+        },
+        {
+          "kind": "documentation",
+          "text": "Round file's finding-4 tally says five label-bearing titles are renamed; six are: P1-N003, P1-N004, P1-N005, P1-N008, P2-N008, P2-N021."
+        },
+        {
+          "kind": "documentation",
+          "text": "\"What was applied\" says nine Plain-words and seven One-voice renames were dropped; the table holds ten Plain words and six One voice. D594's rationale miscounts the same way."
+        },
+        {
+          "kind": "documentation",
+          "text": "The parent's-plan and finding-4 sections read as if all 22 renames were made; four were. P2-N001's paragraph calls P2-N252 renamed and P2-N003's calls P2-N021 renamed; D594 declined both."
+        },
+        {
+          "kind": "process",
+          "text": "T1034 committed node_update on P2-N175 twice, 20:46:33Z and 20:46:56Z, with the same title; the second write changed nothing. Carried from rounds 1 and 2, still unaddressed."
+        },
+        {
+          "kind": "process",
+          "text": "28 check nodes on main no longer read \"Verification of <parent title>\", from the owner's 2026-12-07 renames. Outside P5-N093; work for P5-N135."
+        },
+        {
+          "kind": "process",
+          "text": "task_open of T1106 answered {\"message\":\"Internal Server Error\"} after committing; plan_read showed T1106 open under this session. T1036 and T1087 each saw the same on one call."
+        }
+      ]
     },
     {
       "id": "T1107",

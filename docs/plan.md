@@ -38,6 +38,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- Recurring review of all node titles (P5-N093) [verifying]
 - Each improvement confirmed against its figure (P5-N118) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [specified]
@@ -49,7 +50,6 @@ Gated nodes:
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1086
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
-- Verification of The review of the entire tree's titles and when it recurs (P5-N136) [specified] — T1106
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [executing] — T1107
 - The improvement loop in the process pages (P5-N119) [executing] — T1108
 - Complexity and delivered value recorded on a node (P5-N141) [majodali/project-orchestrator-service] [verifying] — T1109
@@ -64,7 +64,6 @@ Gated nodes:
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
-- Recurring review of all node titles (P5-N093) [verifying]
 - Workflow runs awaiting the owner's approval shown in the UI (P5-N096) [majodali/project-orchestrator-service] [broken-down]
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
 - Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service] [broken-down]
@@ -104,6 +103,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of The review of the entire tree's titles and when it recurs (P5-N136) [specified] — T1106: Nineteen criteria met at #262's head 3f37945f; criterion 12 waived by D671. The closed close was refused: #262 cannot be merged, conflicting with main in docs/vocabulary.md against fab24398 (P6-N009's terms), both appending a section at the file's end. Rework: merge main, keep both sections, change nothing else.
 - Verification of Complexity and delivered value recorded on a node (P5-N144) [majodali/project-orchestrator-service] [specified] — T1103: Rework: all twelve criteria met at PR #218 head fe039a3, but the close was refused - #218 conflicts with main in test/viewDeployWiring.test.ts, where #216's flows routes joined the same allowlist regex. Merge origin/main into t1092-p5-n141-complexity-value, resolve that regex to carry both sets of routes, and get CI to run: it has no check runs.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
@@ -1131,7 +1131,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   The titles, read down the whole tree, give the owner a picture they can navigate by; the renames that achieve it are the owner's to approve, and the process says when the tree is read again.
   [plan](plans/p5-n093-whole-tree-titles.md), [spec](specs/p5-n093-whole-tree-titles.md)
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node names are still not descriptive or distinct enough to make the project comprehensible or allow intuitive navigation. I don't think this can be fixed at an individual node level, we need to occasionally review the entire tree and get a sense that the node titles form a cohesive comprehensible picture." P5-N049, Node titles that read as the plan, set the rule for one title. This node reviews all of them together. Its plan step decides how the review is done (who reads the tree, what they judge it against, how renames are proposed to the owner and applied), does it once, and says what makes it recur. Renames are the owner's to approve. Recorded 2026-12-07 at the owner's instruction, from the owner's own review of every title. It binds this title round and later ones, and D594's table is read against it. The owner's words, verbatim; the list of titles that followed was cut off in the message and is added when the owner resends it: With the node title review: * The changes citing "plain words" rarely improves comprehension. Project management expression like "v1" are ok, changing to "a first version" is not an improvement. * Each lane has a single root node - it should have the same name as the lane itself. * The plan uses the terms "Web view" and "Plan view" but we should standardize on "UI" for the whole UI and "X view" for specific views within. * I'm struggling to come up with general rules for what makes a good node title. The best guesses I have at the moment: * If a node has a single differentiated output - or a set of outputs with a single differentiating description - then that is a good title. * If a node introduces a new project term, then the term should appear in the title, not necessarily defined in the title, but clarified. * There are many examples of this kind of title: "The held state written and mirrored beside the record", "The store's cost and what a read at a commit means". These are common heading forms in assistant written text. They use project terms without clarifying them, but describing something of the content. They do not name outcomes. Two common cues: two clauses joined by "and", use of articles "a" and "the" with project terms - although results may vary. The six root nodes were renamed to their lines' names the same day. The owner's list of titles that exhibit anti-patterns held two entries before it was cut off, and the owner let the session run with what was sent ("I hit enter by mistake - but I'll let you run with what I sent."): - P2-N006, Methodology-tools' own sessions on the task loop: "not clear what \"the task loop\" is at this point in the plan", so the outcome is not clear. - P2-N180, The vendoring generator widened to both hooks: not clear what the vendoring generator is. Both use a project term the reader has not met at that point in the plan. What follows for the title round. The tests Plain words and One voice produced the renames the owner's guidance speaks against: v1 is acceptable project wording, and a title recast as an article-led noun phrase reads as a heading and stops naming an outcome. The round's tests are rewritten from the owner's guidance before the next round: a title names the node's one differentiated output; a project term the node introduces appears in the title and is made clear there; a term the reader has not met at that point in the plan is not used bare; UI names the whole interface and X view a view within it.
-  - check: **Verification of The review of the entire tree's titles and when it recurs** (P5-N136, specified)
+  - check: **Verification of The review of the entire tree's titles and when it recurs** (P5-N136, specified, blocked: T1106: Nineteen criteria met at #262's head 3f37945f; criterion 12 waived by D671. The closed close was refused: #262 cannot be merged, conflicting with main in docs/vocabulary.md against fab24398 (P6-N009's terms), both appending a section at the file's end. Rework: merge main, keep both sections, change nothing else.)
     P5-N093 is verified against its outcome.
     [plan](plans/p5-n093-whole-tree-titles.md), [spec](specs/p5-n093-whole-tree-titles.md)
 - **Workflow runs awaiting the owner's approval shown in the UI** (P5-N096, broken-down) [majodali/project-orchestrator-service]
