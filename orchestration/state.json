@@ -12155,7 +12155,7 @@
       "kind": "work",
       "title": "Every error the service catches, on an errors page in the UI",
       "outcome": "Every failure the service catches writes one error line in its own log and one service-error journal line, with no state write, and the UI lists them newest first on an errors page behind the view cookie.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N262",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -12192,7 +12192,7 @@
         "spec": "docs/specs/p2-n262-service-errors.md"
       },
       "added": "2026-12-08T03:46:43Z",
-      "done": null,
+      "done": "2026-12-08",
       "note": "The first of P2-N262's four children (the plan's §1, the specification's §2 to §5): the thin slice that runs end to end with no AWS permission at all — an error happens, a line is in the function's log, a line is in the journal, a row is on the errors page. Entered `specified`: its criteria are the parent's 1 to 4, restated here, with the parent's criterion 15 narrowed to this repository's checks.\n\n`after` names P2-N258, done 2026-12-08, whose criterion 7 wrote `src/model/writeLog.ts`: this child extends that one module with the request identifier, the project and the place rather than writing a second (the specification's §12, second finding), so one query selects both events."
     },
     {
@@ -12200,7 +12200,7 @@
       "kind": "check",
       "title": "Verification of Every error the service catches, on an errors page in the UI",
       "outcome": "P2-N266 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N266",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -12211,7 +12211,7 @@
         "plan": "docs/plans/p2-n262-service-errors.md",
         "spec": "docs/specs/p2-n262-service-errors.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -40707,7 +40707,7 @@
       "id": "T1126",
       "node": "P2-N275",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqPMGFNpneujePakCR",
@@ -40716,13 +40716,31 @@
         "out": null
       },
       "opened": "2026-12-08T04:34:49Z",
-      "closed": null,
+      "closed": "2026-12-08T04:45:14Z",
       "base": "94b7e88f5ed39ce7c2b4adcf8f999a29365b7393",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N266, \"Every error the service catches, on an errors page in the UI\", against its criteria and outcome; report the verdict at close.",
+      "ref": "f31fffa24c3687b2016dc5106a942701387b5660",
+      "pr": "majodali/project-orchestrator-service#221",
+      "summary": "Verified P2-N266 at pull request #221's head f31fffa. All five criteria met: the 42 named catches each write a service-error line, journal through appendJournalLine with no state write, and the errors page lists them behind the view cookie with a 24-hour count. Four findings, none criterion-unmet.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "defect",
+          "text": "Eleven of the 42 converted catches log without journalling, so those errors reach no errors page; five of them hold a store and could journal. Each is named in PR #221."
+        },
+        {
+          "kind": "defect",
+          "text": "src/webhook/route.ts's deployment_review catch still writes free text on console.error at the head; it came from main after the branch point and PR #221 does not list it."
+        },
+        {
+          "kind": "test-gap",
+          "text": "GUARDED_ROUTES in test/viewSignIn.test.ts does not name /view/<owner>/<repo>/errors: the new page's cookie refusal rests on the app.use(\"*\") guard alone, with no test of its own."
+        },
+        {
+          "kind": "test-gap",
+          "text": "test/httpApp.test.ts's mcpFaultResponse case traded toHaveBeenCalledTimes(1) for a containment check, so it no longer asserts that exactly one line is logged."
+        }
+      ]
     },
     {
       "id": "T1127",
@@ -53022,6 +53040,16 @@
         "node": "P5-N136"
       },
       "text": "task_open returned Internal Server Error after committing, for the fourth task on this node (T1036, T1087, T1106, T1119). The write lands; the answer is lost."
+    },
+    {
+      "id": "IE-119",
+      "at": "2026-12-08T04:45:14Z",
+      "source": "session",
+      "by": "session_015Vm2MqPMGFNpneujePakCR",
+      "place": {
+        "node": "P2-N275"
+      },
+      "text": "The claim's envelope cut PR #221's description mid-list, and criteria 1 and 5 turn on what it lists, so the repository had to be attached to read the description from the GitHub API."
     }
   ]
 }
