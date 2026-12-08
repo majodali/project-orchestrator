@@ -20,6 +20,7 @@ Open decisions:
 - D681 on Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service]: Post-merge check failed: repository majodali/project-orchestrator-service, commit f1818b79d8a3ddfb591615e6b0648b7d96e78f3e, pull request majodali/project-orchestrator-service#217 merged, node P5-N107 completed. Failing: Test (https://github.com/majodali/project-orchestrator-service/actions/runs/47982433386/job/147194694322). That commit is still the default branch's head. Default: rerun the failed run
 - D682 on A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service]: Children A and D must write orchestration/orchestrator.json, which no fence in the registry admits: orchestrator-repo includes docs/, .claude/, plugin/, test/, package.json, package-lock.json, README.md and CLAUDE.md, and nothing under orchestration/. A derived fence only narrows, so this needs a root fence, which is yours. Add one? Default: Add a root fence named orchestrator-repo-and-settings: orchestrator-repo's own patterns plus the literal path orchestration/orchestrator.json, keeping the exclusions of docs/plan.md, docs/plan-register.md and docs/backlog.md, and excluding orchestration/state.json and orchestration/journal/ too
 - D683 on A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service]: Ratify or strike the two terms the specification introduces: the deadline's source (which of the three rules set a deadline - the window, a reported ETA or the 24-hour cap) and a dormant deadline (the rule deployed with taskLiveness.enabled false, computing the 24-hour cap alone, so nothing changes until the pages tell sessions how to report). Default: Ratify both
+- D684 on The rework rule on the pages (P2-N256): PR #262's merge - and so P2-N256's criterion 8 - now waits on a rework on P5-N093 (P5-N136's hold) that merges main into #262's branch to resolve a docs/vocabulary.md conflict with P6-N009's terms, keeping both sections. That rework is outside this node's own task. Wait for that rework and PR #262's merge, then a later task finishes criterion 8, or something else? Default: Wait for the P5-N093 rework to resolve the conflict and PR #262 to merge, then a later task finishes criterion 8
 
 Gated nodes:
 
@@ -41,6 +42,7 @@ Gated nodes:
 - Recurring review of all node titles (P5-N093) [verifying]
 - Each improvement confirmed against its figure (P5-N118) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- The rework rule on the pages (P2-N256) [executing]
 - A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [specified]
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified]
 
@@ -52,7 +54,6 @@ Gated nodes:
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [executing] — T1107
 - Complexity and delivered value recorded on a node (P5-N141) [majodali/project-orchestrator-service] [verifying] — T1109
-- The rework rule on the pages (P2-N256) [executing] — T1110
 - Every error the service catches, on an errors page in the UI (P2-N266) [majodali/project-orchestrator-service] [executing] — T1104
 
 ## In progress, children carry the work
@@ -623,7 +624,7 @@ Documents: [plan](plans/orchestration-service.md).
     Note: Child 1 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the nine items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 5, 6, 7, 8, 9, 10 (the behaviour), 11, 12 and 16. No fence: this project's registry holds no root fence for the service repository, and a root fence is the owner's. No acceptance check: the behaviour is a sequence of service writes and GitHub calls that no command run from a checkout can exercise, and the evidence is child 2's recorded round.
   - **The rework rule on the pages** (P2-N256, executing)
     The task loop, the merging page and the implementer's and reviewer's pages state the rework rule and the superseded pull request, and a recorded round shows one rework taken end to end with no permission refusal.
-    after P2-N255 · [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md)
+    after P2-N255 · [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md) · 1 open decision
     Note: Child 2 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the ten items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 1, 2, 3, 4, 10 (the sentence), 13, 14, 15, 16 and 17. After P2-N255, so this repository never documents behaviour that is not deployed, and so the recorded round exercises the deployed behaviour. No acceptance check: the evidence is the recorded round, not a command. D617 is parked and open on whether the re-offered execute step takes the same rule; if it is answered "the same rule, under this node" before this child's execute step, that sentence belongs on these same pages in the same pull request, and the criteria below do not presuppose it.
 - **A write that answers an error only when nothing was committed** (P2-N258, done 2026-12-08) [majodali/project-orchestrator-service]
   A write tool answers Internal Server Error only when nothing was committed; a write that committed answers its commit, whatever fails after it.

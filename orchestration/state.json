@@ -39877,7 +39877,7 @@
       "id": "T1110",
       "node": "P2-N256",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtcxeWrQayCKVZkbba",
@@ -39886,11 +39886,11 @@
         "out": null
       },
       "opened": "2026-12-08T04:03:20Z",
-      "closed": null,
+      "closed": "2026-12-08T04:08:25Z",
       "base": "f93b5e9afbbf4577b8aa460986f4dfad0704a517",
       "ref": null,
-      "pr": null,
-      "summary": "Check whether D671's answer or PR #262's status unblocks criterion 8; update the rework record's pending note to current status.",
+      "pr": "majodali/project-orchestrator#260",
+      "summary": "Criteria 1-7, 9-10 still hold (checks, tests, lint, format, sync_agents pass). D671 was answered, but T1106's closed close against PR #262 was refused: #262 conflicts with main in docs/vocabulary.md (P6-N009's terms). T1106 closed blocked, naming a rework on P5-N093 as the fix - outside this node's own criteria. Updated the record's pending notes. Criterion 8 still awaits that merge.",
       "notes": null,
       "taken": "service"
     }
@@ -50790,6 +50790,21 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D684",
+      "node": "P2-N256",
+      "question": "PR #262's merge - and so P2-N256's criterion 8 - now waits on a rework on P5-N093 (P5-N136's hold) that merges main into #262's branch to resolve a docs/vocabulary.md conflict with P6-N009's terms, keeping both sections. That rework is outside this node's own task. Wait for that rework and PR #262's merge, then a later task finishes criterion 8, or something else?",
+      "options": [
+        "Wait for the P5-N093 rework to resolve the conflict and PR #262 to merge, then a later task finishes criterion 8",
+        "Something else"
+      ],
+      "default": "Wait for the P5-N093 rework to resolve the conflict and PR #262 to merge, then a later task finishes criterion 8",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1110 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
