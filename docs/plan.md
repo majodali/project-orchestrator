@@ -58,7 +58,6 @@ Gated nodes:
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1086
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
-- Each open task's last update and deadline in the UI (P2-N272) [majodali/project-orchestrator-service] [executing] — T1167
 
 ## In progress, children carry the work
 
@@ -83,6 +82,7 @@ Gated nodes:
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [broken-down]
 - A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [broken-down]
+- Each open task's last update and deadline in the UI (P2-N272) [majodali/project-orchestrator-service] [verifying]
 - Cutover: the deadline switched on, and the pages that tell sessions to report (P2-N273) [verifying]
 - Scheduled task prompts reduced to a few lines (P2-N265) [broken-down]
 
@@ -697,7 +697,7 @@ Documents: [plan](plans/orchestration-service.md).
     The service closes every open task past its deadline as stale, in task_next and task_check_quiet by one shared function, records a session's progress report through task_progress, and names the passed deadline in the refusals a woken session meets.
     [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
     Note: Child B of P2-N261, entered by its break down task T1113. The specification's §3 to §8 and findings 2, 3 and 4 are the depth: the three fields, the one deadline function and its precedence, task_progress with its refusals and no-op, where the rule runs and what its reads cost, and the refusal a woken session meets. Independent of child A: the service's own parser defaults enabled false when the section is absent.
-  - **Each open task's last update and deadline in the UI** (P2-N272, executing) [majodali/project-orchestrator-service]
+  - **Each open task's last update and deadline in the UI** (P2-N272, verifying) [majodali/project-orchestrator-service]
     The node panel and the node's page show, for each open task, the time since its last activity, its last update's note, its ETA and the deadline it will close at, beside P2-N211's quiet badge.
     after P2-N271 · [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
     Note: Child C of P2-N261, entered by its break down task T1113. The specification's §9 is the depth. After child B (P2-N271), whose Deadline and lastUpdate it renders. The parent's criterion 16, the recorded run, is on child D, not here: it needs taskLiveness.enabled true, which child D flips.

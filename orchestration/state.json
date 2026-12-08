@@ -13053,7 +13053,7 @@
       "kind": "work",
       "title": "Each open task's last update and deadline in the UI",
       "outcome": "The node panel and the node's page show, for each open task, the time since its last activity, its last update's note, its ETA and the deadline it will close at, beside P2-N211's quiet badge.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N261",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -13096,6 +13096,25 @@
       "added": "2026-12-08T04:15:11Z",
       "done": null,
       "note": "Child C of P2-N261, entered by its break down task T1113. The specification's §9 is the depth. After child B (P2-N271), whose Deadline and lastUpdate it renders. The parent's criterion 16, the recorded run, is on child D, not here: it needs taskLiveness.enabled true, which child D flips."
+    },
+    {
+      "id": "P2-N286",
+      "kind": "check",
+      "title": "Verification of Each open task's last update and deadline in the UI",
+      "outcome": "P2-N272 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N272",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n261-task-deadline.md",
+        "spec": "docs/specs/p2-n261-task-deadline.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N273",
@@ -42833,7 +42852,7 @@
       "id": "T1167",
       "node": "P2-N272",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtuKtvxeQnt3JBN594",
@@ -42842,11 +42861,11 @@
         "out": null
       },
       "opened": "2026-12-08T09:27:40Z",
-      "closed": null,
+      "closed": "2026-12-08T09:56:51Z",
       "base": "36f07a58bef8bbbda9c2bac5fcd153116af992f0",
-      "ref": null,
-      "pr": null,
-      "summary": "Show each open task's last update and deadline (note, ETA, deadline) in the node panel and node page, beside P2-N211's quiet badge.",
+      "ref": "1bcc51209a6f0cb7adfceb3702b73f28e97d8e26",
+      "pr": "majodali/project-orchestrator-service#235",
+      "summary": "The node panel and node page now show, for each open task, time since last activity, lastUpdate.note, etaAt and the deadline, beside P2-N211's quiet badge, reading taskDeadline.ts's Deadline, no new panel.",
       "notes": null,
       "taken": "service"
     },

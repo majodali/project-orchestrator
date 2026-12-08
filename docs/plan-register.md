@@ -342,7 +342,7 @@ Dependencies are in the state file, not in sibling order.
   - P2-N261 [broken-down] A deadline on each open task, from the node's estimate and the session's ETA — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
     - P2-N270 [done] Settings for the task deadline and the quiet-task signal — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
     - P2-N271 [done] The deadline rule and the progress report in the service — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
-    - P2-N272 [executing] Each open task's last update and deadline in the UI — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
+    - P2-N272 [verifying] Each open task's last update and deadline in the UI — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
     - P2-N273 [verifying] Cutover: the deadline switched on, and the pages that tell sessions to report — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
   - P2-N265 [broken-down] Scheduled task prompts reduced to a few lines — plan: plans/p2-n265-scheduled-task-prompts.md · spec: specs/p2-n265-scheduled-task-prompts.md
     - P2-N281 [executing] The stored prompts' rules on the role pages — plan: plans/p2-n265-scheduled-task-prompts.md · spec: specs/p2-n265-scheduled-task-prompts.md
