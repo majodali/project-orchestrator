@@ -45679,7 +45679,7 @@
       "id": "T1178",
       "node": "P5-N108",
       "step": "execute",
-      "status": "open",
+      "status": "stale",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mtx75gRjM3uXV1YGB5",
@@ -45688,13 +45688,14 @@
         "out": null
       },
       "opened": "2026-12-08T15:48:48Z",
-      "closed": null,
+      "closed": "2026-12-08T16:51:42Z",
       "base": "2e12cae9bf44e1241be3234692957a6b62845a50",
       "ref": null,
       "pr": null,
       "summary": "Rework of T1150: fix criterion 4 — show the needs-you mark gone once a deployment wait clears, with a fixture line and test, on PR #225's successor branch.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "staleDeadline": "2026-12-08T16:48:48Z"
     },
     {
       "id": "T1179",
@@ -59283,6 +59284,16 @@
         "node": "P5-N127"
       },
       "text": "Playwright chromium.launch() can't find chrome-headless-shell in this sandbox; no browser check runs locally here, verified via CI instead."
+    },
+    {
+      "id": "IE-187",
+      "at": "2026-12-08T16:51:42Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N108"
+      },
+      "text": "T1178 on P5-N108 (execute) closed stale at 2026-12-08T16:51:42Z: past its deadline 2026-12-08T16:48:48Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T15:48:48Z (task_open)."
     }
   ],
   "flows": {
