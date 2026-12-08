@@ -3765,6 +3765,32 @@
       "stage": "broken-down",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "A node carries its criteria as data, bounded and scoped as The field states, and nothing in the view parses a criterion."
+        },
+        {
+          "id": "2",
+          "text": "The 77 note lists, 468 items, are in the field, written in one commit by a tool with no note edited; and every live work node past identified whose criteria sit in a document carries them in the field or is named as skipped, with the reason, under docs/."
+        },
+        {
+          "id": "3",
+          "text": "A verify close records met, not met or not assessed on each criterion; one that owes a verdict and gives none, or contradicts its own status, is refused naming the criteria; a node with no field closes and shows exactly as today."
+        },
+        {
+          "id": "4",
+          "text": "The criteria table shows a status column: the last verification's verdict on that row, linked to the verify task, and nothing where there is none. Where an entry names the automated test that implements it, the column shows that test's last result and the time of its run, from the source D624 names and no other."
+        },
+        {
+          "id": "5",
+          "text": "plan-state check reports a node whose criteria repeat an id, naming the node."
+        },
+        {
+          "id": "6",
+          "text": "The three rendered documents are unchanged in form, invariant 9 holds over every child's pull request, each records the numbers it moved — nodes carrying a field, items, nodes answering none — with the script that counted them (RU-019), The checks pass, and no existing assertion is removed or weakened (D451, RU-014)."
+        }
+      ],
       "after": [
         "P5-N091"
       ],
