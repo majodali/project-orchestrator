@@ -224,6 +224,64 @@ a default; the node offers no step until answered.
 
 A report to the owner has the four parts CLAUDE.md fixes (Reporting and writing).
 
+## The improvement loop
+
+Friction reaches one list, `improvements` in the state file, three
+ways: the owner's one-action notice on a node, a decision, a task or
+any page of the view; a session's `faults` at `task_close`, at most
+five short entries of a kind; and the service's own symptoms — a bare
+fire, an unhandled error answered to a caller, a refused `task_close`,
+a task closed `stale`. `improvement_add` writes one entry and
+commits, needing no open task and no `ownerInstruction`, as
+`highlights_set` does: friction is met by a session holding none. A
+session's fault at close moves there too (D607, narrowing D529): a
+mitigation of a known risk is also an improvement entry; an
+unmitigated open risk is not, and stays in [the risk
+register](../open-risks.md). One view page lists every open entry.
+
+The hourly triager groups open entries by `cause`, leaving one it
+cannot place ungrouped rather than guessing; a repeat, or one whose
+place stopped a task, gets exactly one proposed node, `start: approve`
+so an improvement the owner has not seen never consumes the loop by
+itself, and a cause that stopped a task makes a review due at once.
+
+`measures_read(project, from, to)` answers the project's fixed value
+measures — decision wait, offered-step wait, bare fires, rework and
+refusals, cost per node done, hand actions, and lead time — over five
+windows, the last 7 days and each of the 4 weeks before, each naming
+its unit, direction and source; the view shows each as a trend.
+
+A review is due 7 days after the last one closed, or at once on a
+cause that stopped a task: the service adds one review node under the
+project's `improve.reviewParent` setting, specified with
+`nextStep: execute`, warning and adding none when the setting is
+absent. The implementer's existing scheduled task takes it like any
+other offered step, so no new schedule is asked of the owner. It reads
+the open entries, the measures and the whole tree, proposing at most
+five improvements as the asks of its first close, each with its
+evidence and the figure it should move with that figure's value then;
+the accepted ones are added as nodes under a second task on the same
+node. The next review records, for each improvement accepted and done
+since, whether that figure moved, whichever way it falls (RU-019) — one
+that did not move is a plan change, not a failed node — under the
+owner's two-sided rule: an improvement must move the measures or a
+flow's adherence and not harm the other.
+
+`flow_set` records an **ideal flow**'s name, ordered steps and bounds
+(`maxSteps`, `maxMinutes`, `needsAtHand`, what the actor must have at
+hand without searching for it). The service measures **adherence**,
+the share of runs inside the bounds, counting only the steps it can
+see — its own calls and the view's actions; what it cannot see is
+recorded as a **departure**, an improvement entry attached to the flow
+and counted against its adherence.
+
+An entry about the orchestrator written in a hosted project's own list
+is copied into this project's, naming both; one about a project's own
+product stays there, and absent `about` reads as the project's own.
+[The state model](state-model.md#improvements) has the fields and the
+200-entry warning; [the task loop](task-loop.md#improvement_add-flow_set-and-measures_read)
+has the tools.
+
 ## Watches and the triager
 
 A **watch** wakes the session that set it when a stated condition on a
