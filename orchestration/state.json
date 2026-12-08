@@ -39761,6 +39761,27 @@
       "summary": "Add the improvement loop to the process pages: how-we-work.md, state-model.md, task-loop.md gain sections/rows; vocabulary.md gets 7 new term rows; sync agent pages.",
       "notes": null,
       "taken": "delegated"
+    },
+    {
+      "id": "T1109",
+      "node": "P5-N141",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsxoE5WCTnUQ2XB3fn",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T04:02:07Z",
+      "closed": null,
+      "base": "b63cc9c9572268daea40860df6a98a2dc8d92978",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of T1092: resolve main-merge conflict in test/viewDeployWiring.test.ts allowlist regex and get CI to run on PR #218's rework branch.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

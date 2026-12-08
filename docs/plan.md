@@ -36,7 +36,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Each improvement confirmed against its figure (P5-N118) [majodali/project-orchestrator-service] [specified]
-- Complexity and delivered value recorded on a node (P5-N141) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The rework rule on the pages (P2-N256) [executing]
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified]
@@ -50,6 +49,7 @@ Gated nodes:
 - Verification of The review of the entire tree's titles and when it recurs (P5-N136) [specified] — T1106
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [executing] — T1107
 - The improvement loop in the process pages (P5-N119) [executing] — T1108
+- Complexity and delivered value recorded on a node (P5-N141) [majodali/project-orchestrator-service] [verifying] — T1109
 - Every error the service catches, on an errors page in the UI (P2-N266) [majodali/project-orchestrator-service] [executing] — T1104
 - A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [planned] — T1105
 
