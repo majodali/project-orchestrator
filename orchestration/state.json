@@ -51396,6 +51396,16 @@
         "node": "P2-N258"
       },
       "text": "Bare fire: P2-N258 execute fired 2026-12-07T20:38:00Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+    },
+    {
+      "id": "IE-95",
+      "at": "2026-12-08T03:50:19Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N138"
+      },
+      "text": "task_close for T1096 on P5-N138 (verify) refused at 2026-12-08T03:50:12Z: refused: showcase entry \"report\" is not in majodali/project-orchestrator-service#217's tree at its head (74b0b0e). Nothing was committed."
     }
   ]
 }
