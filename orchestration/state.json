@@ -42704,6 +42704,27 @@
       "summary": "Verify P2-N276 (a write answered as soon as it commits) against its criteria and outcome: read the pull request's diff in a read-only clone, check each criterion, close with the verdict.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1164",
+      "node": "P2-N271",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsFX2FmnABeJWfGPE6",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T08:16:10Z",
+      "closed": null,
+      "base": "c9a469ced0b31c9c79f4345ee0c05e5be19e237a",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework T1161's finding: fix the from:cap stale-close improvement entry text to name the deadline, estimate and last activity per spec §7, and restate C13/C14 in the PR body.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
