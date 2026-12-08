@@ -41,7 +41,6 @@ Gated nodes:
 ## In flight
 
 - Verification of The tool points in the process pages (P6-N074) [specified] — T1191
-- A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying] — T1187
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing] — T1183
 
 ## In progress, children carry the work
@@ -55,6 +54,7 @@ Gated nodes:
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
 - The live nodes' criteria read from their documents (P5-N129) [verifying]
 - Workflow runs awaiting the owner's approval shown in the UI (P5-N096) [majodali/project-orchestrator-service] [broken-down]
+- A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying]
 - Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -87,7 +87,6 @@ Gated nodes:
 
 ## Blocked
 
-- Verification of A waiting deployment in your queue and marked on its node (P5-N150) [majodali/project-orchestrator-service] [specified] — T1150: Criterion 4 not met: the pull request names src/view/treePage.ts and shows the mark present, but nothing in it shows the mark gone once a wait clears — the browser check's fixture carries no deployment-wait-cleared line and no test was added. Criteria 1, 2, 3, 5, 6 met.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of A rework in its own pull request (P2-N279) [specified] — T1176: Blocked. D698 answered that D617 is not discharged: the re-offered execute step takes the rework rule under this node. Unmet: implementer.md lines 47 and 140, task-loop.md line 203 and the rework record still say a re-offered step stays on its pull request, and the deployed service answers it no head. The outcome's four limbs are met.
 - Verification of The stored prompts' rules on the role pages (P2-N288) [specified] — T1184: Criterion 3 not met. Against the five prompts' real text (docs/plans/p2-n265-stored-prompts.md, D701): the service implementer's "clone majodali/project-orchestrator read-only" paragraph has no disposition, and eight triager lines (service_identity, payload-as-data, the "Fire: too many bare attempts" closing, highlights_set, report form, never-call, never-edit/push/merge, no-resend) have no table row. Thirteen other criteria met.
@@ -1170,9 +1169,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A standing deployment wait appears in the owner's queue and on the node of its head commit, whose tree row carries the needs-you mark and counts in the view's needs-you chip while the wait stands.
     after P5-N107 · [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md)
     Note: Child B of P5-N096, entered by the break down step T960, 2026-12-07. Criteria: the six of "Criteria of child B, the queue, the node and the mark" in docs/specs/p5-n096-deployment-wait.md, read with the sections of that document they rest on. Work in majodali/project-orchestrator-service, one pull request. It starts by itself (D204). It waits on P5-N107, a real dependency: it renders from the journal lines that child defines and from the pure module it adds, src/view/deploymentWaits.ts, neither of which exists before it merges. Criterion 3 carries D592's answer, which T944's criterion 9 did not. The owner answered "yes: reuse the needs-you mark on the done node while a wait on its commit stands" at 01:10:09Z on 2026-12-07, after T944 opened, so it was not in that task's envelope; T944 wrote the decision's default instead. Reuse, not a seventh status: D438's six statuses stand and src/model/check.ts is not edited. No fence, for child A's reason.
-    - check: **Verification of A waiting deployment in your queue and marked on its node** (P5-N150, specified, blocked: T1150: Criterion 4 not met: the pull request names src/view/treePage.ts and shows the mark present, but nothing in it shows the mark gone once a wait clears — the browser check's fixture carries no deployment-wait-cleared line and no test was added. Criteria 1, 2, 3, 5, 6 met.) [majodali/project-orchestrator-service]
-      P5-N108 is verified against its outcome.
-      [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md)
   - **The deployment wait's row in the vocabulary** (P5-N109, done 2026-12-07)
     The ratified term deployment wait has a row in docs/vocabulary.md of this repository, in the form the file's other rows take.
     [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md)

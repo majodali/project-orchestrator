@@ -5298,10 +5298,7 @@
       "parent": "P5-N108",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1150: Criterion 4 not met: the pull request names src/view/treePage.ts and shows the mark present, but nothing in it shows the mark gone once a wait clears — the browser check's fixture carries no deployment-wait-cleared line and no test was added. Criteria 1, 2, 3, 5, 6 met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -43624,7 +43621,8 @@
       "pr": "majodali/project-orchestrator-service#225",
       "summary": "Added the owner's-queue fourth group, the node's own line on its panel (best-effort) and page, and reused the needs-you mark/count on the matched node's tree row, chip and ancestors via a waitingNodeIds set — no state.json write, no check.ts edit.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#238"
     },
     {
       "id": "T1108",
@@ -46158,7 +46156,7 @@
       "id": "T1187",
       "node": "P5-N108",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsvCx6J3gg8iEPZ3J6",
@@ -46167,11 +46165,11 @@
         "out": null
       },
       "opened": "2026-12-08T16:53:16Z",
-      "closed": null,
+      "closed": "2026-12-08T17:23:48Z",
       "base": "94c8fafce417a7ead297a1ed0835d3d63c5079c5",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T1150/PR#225: show the needs-you mark gone once a deployment wait clears, with fixture line and test for criterion 4.",
+      "ref": "85eb77d7f8cf4fd2979eacd2f00e16d1ba14e132",
+      "pr": "majodali/project-orchestrator-service#238",
+      "summary": "Reworked T1150/PR#225 (superseded), branching from its head: added two vitest tests showing the matched node's needs-you mark and chip count present while a wait stands and gone once deployment-wait-cleared closes it (criterion 4). Merged origin/main, resolving three small import-list conflicts from drift. Build, tests (2238 passed), lint, format, CI pass.",
       "notes": null,
       "taken": "service"
     },
