@@ -15680,7 +15680,7 @@
       "kind": "work",
       "title": "The stored prompts' rules on the role pages",
       "outcome": "Every rule the five stored prompts held beyond the role, the standing instruction and the one-task bound is on a role page a session can edit, a triager page exists, and the five replacements are written out for the owner.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N265",
       "repository": "majodali/project-orchestrator",
       "fence": "p2-n265-pages-and-brief",
@@ -15755,6 +15755,25 @@
       "added": "2026-12-08T07:54:03Z",
       "done": null,
       "note": "Child 1 of P2-N265, entered by T1155 from docs/specs/p2-n265-scheduled-task-prompts.md (The children, as the break down step is to enter them). Criteria: the parent's 1 to 13 and 17 verbatim, criterion 13's \"the repository child's close\" read as this node's own close, since this is that child.\n\nOne pull request: the four existing role pages, the new .claude/agents/triager.md, plugin/agents/ (synced), docs/process/how-we-work.md, plugin/scripts/lib/session-brief.ts, test/session-brief.test.ts and the accounting file docs/specs/p2-n265-prompt-accounting.md. The specification fixes the text of the four rules, which page carries which, the triager page's frontmatter and six-step body, the brief's two sentences, how-we-work's measured line budget and the accounting file's shape; the worker does not re-derive that wording.\n\nIts close carries the one ask of the owner: paste the five replacements into the five scheduled tasks (D238, a stored prompt is the owner's). The pull request edits no prompt.\n\nafter P2-N256 (The rework rule on the pages), which settled the branch rule criterion 5 writes on the same pages; P2-N256 reached done on 2026-12-08, so this holds nothing. D695 and D696 stand parked on the parent, both with defaults this node builds on, and each is answerable up to the moment this node closes. No acceptance check: the work is prose on pages, and criteria 14 to 16, which are P2-N282's whole content, are the oracle."
+    },
+    {
+      "id": "P2-N288",
+      "kind": "check",
+      "title": "Verification of The stored prompts' rules on the role pages",
+      "outcome": "P2-N281 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N281",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n265-scheduled-task-prompts.md",
+        "spec": "docs/specs/p2-n265-scheduled-task-prompts.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N282",
@@ -45660,7 +45679,7 @@
       "id": "T1180",
       "node": "P2-N281",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtNgQgjw4iLhaEKCwJ",
@@ -45669,13 +45688,19 @@
         "out": null
       },
       "opened": "2026-12-08T15:53:53Z",
-      "closed": null,
+      "closed": "2026-12-08T16:33:13Z",
       "base": "324f2bb8d99204df8117d2ad4608598a63ea4832",
-      "ref": null,
-      "pr": null,
-      "summary": "Continue P2-N281: resolve criterion 4 (D701) by adding the planner's prompt to docs/plans/p2-n265-stored-prompts.md alongside the other four, and finish remaining criteria on PR #294.",
+      "ref": "8704a2de0692fd860f6f287107e1baf3334bb3d1",
+      "pr": "majodali/project-orchestrator#294",
+      "summary": "Resolved criterion 4's blocker (D701): accounting file now points to docs/plans/p2-n265-stored-prompts.md (PR #284) for the planner's verbatim prompt, with D696's state corrected. Checks green on PR #294.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The five scheduled prompts, line by line",
+          "path": "docs/specs/p2-n265-prompt-accounting.md"
+        }
+      ]
     },
     {
       "id": "T1181",
@@ -57071,6 +57096,37 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T1182 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D707",
+      "node": "P2-N281",
+      "question": "Paste the five replacement prompts (docs/specs/p2-n265-prompt-accounting.md) into the five scheduled tasks by their trig identifier (D238).",
+      "options": [
+        "Paste all five now",
+        "Paste later, hold this node"
+      ],
+      "default": "Paste all five now",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1180 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D708",
+      "node": "P2-N281",
+      "question": "majodali/project-orchestrator#284 (open, unmerged) records the triager's real stored prompt, which carries several lines criterion 7's specified page content does not cover (service_identity, the routine-fire-payload reading rule, the specific \"Fire: too many bare attempts\" closing instruction, highlights_set tied to the payload, a seven-part report format, an explicit never-call list, a never-edit/build/push/merge rule, and a no-resend-on-error rule). Should criterion 7 (and .claude/agents/triager.md) be widened to cover them, once #284 merges?",
+      "options": [
+        "Widen criterion 7 and the triager page to cover the missing lines",
+        "Leave criterion 7 as specified; the gap is intentional simplification",
+        "Decide once #284 is merged and the text is confirmed, not now"
+      ],
+      "default": "Decide once #284 is merged and the text is confirmed, not now",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1180 at close.",
       "standing": false,
       "source": null
     }
