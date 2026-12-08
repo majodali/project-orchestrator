@@ -48740,6 +48740,16 @@
         "node": "P6-N021"
       },
       "text": "Bare fire: P6-N021 execute fired 2026-12-04T21:26:18Z (task trig_01C5J6Q2eQGVpW3bkL4ffDdx) started a session that opened no task."
+    },
+    {
+      "id": "IE-71",
+      "at": "2026-12-08T01:28:52Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N114"
+      },
+      "text": "task_close for T1064 on P5-N114 (execute) refused at 2026-12-08T01:28:50Z: task T1064 is closed, not open"
     }
   ]
 }
