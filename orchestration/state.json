@@ -51786,9 +51786,11 @@
         "Strike the `request` subject: the tool takes no caller-supplied value at all, and a diagnosis works from the named patterns and windows only"
       ],
       "default": "Admit it, validated to the UUID pattern the specification's §7 names, as the `request` subject",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1095 at close.",
+      "chosen": "Admit it, validated to the UUID pattern the specification's §7 names, as the `request` subject",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. ",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D674 - agreed",
       "standing": false,
       "source": null,
       "parked": true
