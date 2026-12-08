@@ -11859,7 +11859,7 @@
       "kind": "work",
       "title": "The rework rule on the pages",
       "outcome": "The task loop, the merging page and the implementer's and reviewer's pages state the rework rule and the superseded pull request, and a recorded round shows one rework taken end to end with no permission refusal.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N254",
       "repository": "majodali/project-orchestrator",
       "fence": "p2-n254-pages",
@@ -11917,6 +11917,25 @@
       },
       "done": null,
       "note": "Child 2 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the ten items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 1, 2, 3, 4, 10 (the sentence), 13, 14, 15, 16 and 17. After P2-N255, so this repository never documents behaviour that is not deployed, and so the recorded round exercises the deployed behaviour. No acceptance check: the evidence is the recorded round, not a command. D617 is parked and open on whether the re-offered execute step takes the same rule; if it is answered \"the same rule, under this node\" before this child's execute step, that sentence belongs on these same pages in the same pull request, and the criteria below do not presuppose it."
+    },
+    {
+      "id": "P2-N278",
+      "kind": "check",
+      "title": "Verification of The rework rule on the pages",
+      "outcome": "P2-N256 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N256",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n254-rework-pull-request.md",
+        "spec": "docs/specs/p2-n254-rework-pull-request.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N258",
@@ -41414,7 +41433,7 @@
       "id": "T1139",
       "node": "P2-N256",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mt2GpUS4t4AdJpnfmi",
@@ -41423,11 +41442,11 @@
         "out": null
       },
       "opened": "2026-12-08T05:24:15Z",
-      "closed": null,
+      "closed": "2026-12-08T05:28:11Z",
       "base": "3ba1695f56e3f457cd67131fe615dea9cc22e1c1",
-      "ref": null,
-      "pr": null,
-      "summary": "Complete P2-N256 criterion 8: the rework round's rework (T1043, PR #262) was itself superseded twice more (T1111/#277, T1124/#281) before merging; record the final merge and confirm round one's file content survives at it.",
+      "ref": "7a7b8884323fde6ba80c0900d973848d27058e11",
+      "pr": "majodali/project-orchestrator#260",
+      "summary": "Finished criterion 8: PR #262 never merged, superseded twice more (T1111→#277, T1124→#281) by reworks fixing a moving main's vocabulary.md conflicts; #281 verified clean and merged as 880e82b7. Round one's file reads unchanged there. Record updated with the full chain. Checks, tests, lint, format, sync_agents pass.",
       "notes": null,
       "taken": "delegated"
     }
