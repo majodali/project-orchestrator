@@ -56407,9 +56407,11 @@
         "Paste none: the planner's text is the template and the triager's substance comes from its specification"
       ],
       "default": "The planner's text is taken as the template for the three task-loop prompts and the triager's substance from docs/specs/p5-n033-watches-and-triager.md with D441, D450 and D639; the accounting table marks all four unread.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1138 at close.",
+      "chosen": "Paste all four",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. The attached assistant read the five stored prompts and records them in docs/plans/p2-n265-stored-prompts.md by a pull request the owner merges.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-6 agreed as recommended, 7 ratified; 8 done",
       "standing": false,
       "source": null,
       "parked": true
