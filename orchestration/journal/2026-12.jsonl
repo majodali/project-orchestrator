@@ -5629,3 +5629,4 @@
 {"ts":"2026-12-08T17:07:29Z","event":"fired","node":"P5-N129","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","session":"session_015Vm2MqKqfvUXewjYQfv7f8"}
 {"ts":"2026-12-08T17:07:29Z","event":"fired-session","node":"P5-N129","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","sessionId":"cse_015Vm2MukmiZiqvb9JoBGSH2","sessionUrl":"https://claude.ai/code/cse_015Vm2MukmiZiqvb9JoBGSH2"}
 {"ts":"2026-12-08T17:07:58Z","event":"merge-watch-passed","repository":"majodali/project-orchestrator","sha":"659adc57e9f31e1314beddc7b0c480565d82f670"}
+{"ts":"2026-12-08T17:08:11Z","event":"service-error","requestId":"1d59a29d-fcd2-5fa5-88e4-c10fc7af3170","project":"majodali/project-orchestrator","place":"checks-run","step":"merge-watch-check","class":"Dg","message":"main moved from 7527b01e3d0c46bc3c4bec9e56b5b5b8d547aa60 since it was read; 1 attempts over 7285ms, the branch kept moving. Nothing was committed; try again.","ms":0}
