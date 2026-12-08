@@ -53586,6 +53586,16 @@
         "node": "P5-N147"
       },
       "text": "task_open for T1133 answered Internal Server Error although the claim had committed; plan_read showed the task open and the work went on (R21's shape)."
+    },
+    {
+      "id": "IE-127",
+      "at": "2026-12-08T05:17:05Z",
+      "source": "session",
+      "by": "session_015Vm2Ms6dEYBuqGD94x2Cxf",
+      "place": {
+        "task": "T1123"
+      },
+      "text": "PR #222's Checks workflow did not trigger for ~40 min after opening (0 runs, only the Claude app's check-suite queued); ran promptly after a second push. Cause unconfirmed."
     }
   ],
   "flows": {
