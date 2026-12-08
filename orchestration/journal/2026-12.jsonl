@@ -5625,3 +5625,4 @@
 {"ts":"2026-12-08T17:07:18Z","event":"step-offered","node":"P6-N060","step":"execute"}
 {"ts":"2026-12-08T17:07:18Z","event":"step-offered","node":"P5-N129","step":"execute"}
 {"ts":"2026-12-08T17:07:29Z","event":"fired","node":"P6-N060","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","session":"session_015Vm2MqKqfvUXewjYQfv7f8"}
+{"ts":"2026-12-08T17:07:29Z","event":"fired-session","node":"P6-N060","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","sessionId":"cse_015Vm2MtnTeWUe1ZwNEwYzxv","sessionUrl":"https://claude.ai/code/cse_015Vm2MtnTeWUe1ZwNEwYzxv"}
