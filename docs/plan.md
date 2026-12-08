@@ -48,7 +48,6 @@ Gated nodes:
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing]
 - The stored prompts' rules on the role pages (P2-N281) [executing]
-- A write answered as soon as it commits (P2-N276) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
@@ -57,6 +56,7 @@ Gated nodes:
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - Verification of The deadline rule and the progress report in the service (P2-N277) [majodali/project-orchestrator-service] [specified] — T1165
+- A write answered as soon as it commits (P2-N276) [majodali/project-orchestrator-service] [verifying] — T1166
 
 ## In progress, children carry the work
 

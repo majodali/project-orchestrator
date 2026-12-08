@@ -42769,6 +42769,27 @@
       "summary": "Verify P2-N271, The deadline rule and the progress report in the service, against its criteria: the rework round after T1161 found C8 unmet.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1166",
+      "node": "P2-N276",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mqf8n8NueFMfU2Ji12",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T08:43:30Z",
+      "closed": null,
+      "base": "73f412e94e3b4962462c4c8f605c21d4f425b3bf",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of #232: add missing tests for checks-message FIFO ids and queue.ts send failures per T1163's review.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
