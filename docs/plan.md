@@ -40,6 +40,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- Blind review with no route to the worker's account (P6-N068) [majodali/project-orchestrator-service] [identified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The rework rule on the pages (P2-N256) [executing]
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified]
@@ -1414,6 +1415,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
 - **This repository's pin moved past the parked decision** (P6-N025, done 2026-12-03)
   This repository's pinned service version knows a decision's parked field, so `npm run check` reports the state file as canonical and a render keeps the field.
   Note: Added at the owner's instruction, 2026-12-03 (D446, raised by the reviewer of P6-N010 and answered with its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository. Why. package.json pins majodali/project-orchestrator-service at cdd03fa, which predates P6-N014's merge (c4a143f). The pinned CLI does not know a decision's parked field: `npm run check` adds the warning "orchestration/state.json is not in the canonical format", and `npm run render` would strip parked: true from the decisions that carry it. Criteria. 1. The pin moves to a commit of majodali/project-orchestrator-service that is deployed at the time and is c4a143f or later; the pull request names it and how it was read as deployed (service_identity). 2. `npm run check` reports no canonical-format warning for the state file, and `npm run render` leaves every parked field in place; the pull request shows both. 3. docs/process/state-model.md names the parked field if it does not already, in at most three lines. 4. `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is committed.
+- **Blind review with no route to the worker's account** (P6-N068, identified) [majodali/project-orchestrator-service]
+  Under a blind review claim the reviewer reaches the worker's account by no route: a decision the worker opened and plan_read of the verified node withhold it, as the claim already withholds the pull request description and task summaries.
+  Note: Added at the owner's instruction, 2026-12-08 (D677, raised by the reviewer of P6-N009). A blind review claim withholds a pull request's description and every execute task's summary, but the worker's own account still reaches a reviewer two other ways: a decision the worker opened at close carries their words in the claim's decisions block (D626 on P6-N050 is the live case), and plan_read of the verified node answers its execute summary in full (T995's finding). Both routes are closed before P6-N012, Allegro's first budgeted run, turns the setting review.withholdWorkerAccount on; P6-N009 stays done. A decision's text stays readable to the owner and to every session that is not the blind reviewer of that node. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request.
 
 ## Decisions taken
 

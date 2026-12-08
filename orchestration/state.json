@@ -1960,6 +1960,26 @@
       "note": null
     },
     {
+      "id": "P6-N068",
+      "kind": "work",
+      "title": "Blind review with no route to the worker's account",
+      "outcome": "Under a blind review claim the reviewer reaches the worker's account by no route: a decision the worker opened and plan_read of the verified node withhold it, as the claim already withholds the pull request description and task summaries.",
+      "stage": "identified",
+      "parent": "P6-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-08T05:14:42Z",
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-08 (D677, raised by the reviewer of P6-N009). A blind review claim withholds a pull request's description and every execute task's summary, but the worker's own account still reaches a reviewer two other ways: a decision the worker opened at close carries their words in the claim's decisions block (D626 on P6-N050 is the live case), and plan_read of the verified node answers its execute summary in full (T995's finding). Both routes are closed before P6-N012, Allegro's first budgeted run, turns the setting review.withholdWorkerAccount on; P6-N009 stays done. A decision's text stays readable to the owner and to every session that is not the blind reviewer of that node.\n\nNo assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request."
+    },
+    {
       "id": "P5-N001",
       "kind": "work",
       "title": "User experience",
