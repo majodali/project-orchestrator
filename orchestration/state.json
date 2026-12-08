@@ -53186,6 +53186,17 @@
         "package.json"
       ],
       "note": "Derived off orchestrator-repo for P2-N262's fourth child, the devops role page: the page itself, the generated copy sync_agents.ts makes of it, the risk and vocabulary entries, the one how-we-work paragraph and the service pin. Narrower than p2-n223-process-pages, which does not admit .claude/agents/ (the specification's §11)."
+    },
+    "p2-n265-pages-and-brief": {
+      "derivesFrom": "orchestrator-repo",
+      "select": [
+        "docs/",
+        ".claude/",
+        "plugin/agents/",
+        "plugin/scripts/lib/session-brief.ts",
+        "test/session-brief.test.ts"
+      ],
+      "note": "Derived from orchestrator-repo, narrowed to this repository's documents, the role pages and their generated copies, plus the session start hook's brief and its test. p2-n254-pages plus those two files. For P2-N265 and its children (docs/specs/p2-n265-scheduled-task-prompts.md, The fence)."
     }
   },
   "highWater": {
