@@ -4170,7 +4170,10 @@
       "parent": "P5-N093",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1119: Nineteen criteria met at #277's head c86b01dc; criterion 12 waived by D671. #277 cannot be merged: GitHub reports dirty. docs/vocabulary.md conflicts with main's improvement-loop section (P5-N119), both appending at the file's end. Rework: merge main, keep both sections in date order, take main's side for plan.md, state.json and the journal."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -40405,7 +40408,7 @@
       "id": "T1119",
       "node": "P5-N136",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Ms9EzqfdE7pg2cCwWD",
@@ -40414,13 +40417,77 @@
         "out": null
       },
       "opened": "2026-12-08T04:19:34Z",
-      "closed": null,
+      "closed": "2026-12-08T04:29:03Z",
       "base": "b52be995690aaf723037a25dd5be0c8745a69307",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N093 against its twenty criteria at pull request #262's head, round 3: the rework was to merge main into #262 so it can be merged, keeping both docs/vocabulary.md sections.",
+      "ref": "c86b01dcefa00f7ad0bb5fb47de24f18716f01fe",
+      "pr": "majodali/project-orchestrator#277",
+      "summary": "Nineteen criteria met at #277's head c86b01dc; criterion 12 waived by D671. #277 cannot be merged: GitHub reports dirty. docs/vocabulary.md conflicts with main's improvement-loop section (P5-N119), both appending at the file's end. Rework: merge main, keep both sections in date order, take main's side for plan.md, state.json and the journal.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The title round's record",
+          "path": "docs/title-rounds/2026-12-06.md"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "process",
+          "text": "PR #277 cannot be merged. GitHub: mergeable false, mergeable_state dirty, polled 04:21Z. Reproduced locally: merging pr/277 into main 91bd702d fails."
+        },
+        {
+          "kind": "process",
+          "text": "The one real conflict is docs/vocabulary.md: main added the improvement-loop section (P5-N119) at the file's end after #277 merged main; #277 adds the title-round section there."
+        },
+        {
+          "kind": "process",
+          "text": "plan.md, state.json and the journal conflict only as criss-cross artefacts: two merge bases (2d49a34e, 334255bb). #277's blobs for all three are byte-identical to 2d49a34e's."
+        },
+        {
+          "kind": "process",
+          "text": "Tested: with the base pinned to 2d49a34e, docs/vocabulary.md is the only conflict. The rework takes main's side for the three service-owned files."
+        },
+        {
+          "kind": "process",
+          "text": "Third round lost to mergeability, not the work. T1106 failed on the same append pattern against fab24398; T1111's merge was 15 minutes stale. D529: two faults, one cause."
+        },
+        {
+          "kind": "documentation",
+          "text": "Round file: the docs/plan.md regex cross-check \"also matched 286\". I counted 280 at 6e02cc38e; the six plan-line roots are not bold list items. 280+6=286. Carried from rounds 1-3."
+        },
+        {
+          "kind": "documentation",
+          "text": "Round file: \"The other 124 standing titles\". 264 standing less the 122 bare ones named leaves 142. 124 is that section's raw identifier count, two being prose mentions. Carried."
+        },
+        {
+          "kind": "documentation",
+          "text": "Round file's finding-4 tally says five label-bearing titles are renamed; six are: P1-N003, P1-N004, P1-N005, P1-N008, P2-N008, P2-N021. Carried from rounds 1-3."
+        },
+        {
+          "kind": "documentation",
+          "text": "\"What was applied\" says nine Plain-words and seven One-voice renames were dropped; the table holds ten Plain words and six One voice. D594's rationale miscounts alike. Carried."
+        },
+        {
+          "kind": "documentation",
+          "text": "The parent's-plan and finding-4 sections read as if all 22 renames were made; four were. P2-N001's paragraph calls P2-N252 renamed, P2-N003's calls P2-N021 renamed; D594 declined both."
+        },
+        {
+          "kind": "documentation",
+          "text": "Round file says P2-N252's invariant-4 warning stands; the owner has since renamed it to \"Fires that start no session: cause fixed and shown in the UI\" and that warning is gone on main."
+        },
+        {
+          "kind": "process",
+          "text": "T1034 committed node_update on P2-N175 twice, 20:46:33Z and 20:46:56Z, same title; the second write changed nothing. Carried from rounds 1-3, still unaddressed."
+        },
+        {
+          "kind": "process",
+          "text": "npm run check at #277's head: 0 violations, 3 warnings - invariant 4 on P5-N116 and P5-N140, invariant 5 on P3-N008. All three stand on main too; none from this pull request."
+        },
+        {
+          "kind": "process",
+          "text": "task_open of T1119 answered {\"message\":\"Internal Server Error\"} after committing; plan_read showed T1119 open under this session. T1036, T1087 and T1106 each saw the same."
+        }
+      ]
     },
     {
       "id": "T1120",
@@ -52752,6 +52819,26 @@
         "node": "P5-N146"
       },
       "text": "task_open for T1118 answered \"Internal Server Error\" but had committed the claim; plan_read showed it open. A further occurrence of R21/R23, whose cause D619 gave a node."
+    },
+    {
+      "id": "IE-117",
+      "at": "2026-12-08T04:29:03Z",
+      "source": "session",
+      "by": "session_015Vm2Ms9EzqfdE7pg2cCwWD",
+      "place": {
+        "node": "P5-N136"
+      },
+      "text": "Three verify rounds on P5-N136 have failed on mergeability, not the work. docs/vocabulary.md is appended to by many nodes; every rework merge is stale within minutes."
+    },
+    {
+      "id": "IE-118",
+      "at": "2026-12-08T04:29:03Z",
+      "source": "session",
+      "by": "session_015Vm2Ms9EzqfdE7pg2cCwWD",
+      "place": {
+        "node": "P5-N136"
+      },
+      "text": "task_open returned Internal Server Error after committing, for the fourth task on this node (T1036, T1087, T1106, T1119). The write lands; the answer is lost."
     }
   ]
 }
