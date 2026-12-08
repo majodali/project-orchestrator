@@ -13038,10 +13038,7 @@
       "parent": "P2-N271",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1161: C8 not met: the from:cap stale-close entry reads \"open past the 24-hour limit\", naming no deadline, estimate or last activity; spec §7 replaces only the clause after the deadline. Rework: emit \"past its deadline <at>, the 24-hour limit.\" and restate C13's measured reads and C14's expectations in its own PR body. All other criteria met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -42536,7 +42533,8 @@
       "pr": "majodali/project-orchestrator-service#231",
       "summary": "Reworked T1117/PR #224: merged main into a new branch from its head, resolving loop.ts and stateTools.ts conflicts by keeping both sides' field appliers, and fixed a stale tool-count literal (36→37) that the merge left textually non-conflicting but wrong. Build, 2208 tests, lint, format all pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#233"
     },
     {
       "id": "T1158",
@@ -42734,7 +42732,7 @@
       "id": "T1164",
       "node": "P2-N271",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsFX2FmnABeJWfGPE6",
@@ -42743,11 +42741,11 @@
         "out": null
       },
       "opened": "2026-12-08T08:16:10Z",
-      "closed": null,
+      "closed": "2026-12-08T08:40:48Z",
       "base": "c9a469ced0b31c9c79f4345ee0c05e5be19e237a",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework T1161's finding: fix the from:cap stale-close improvement entry text to name the deadline, estimate and last activity per spec §7, and restate C13/C14 in the PR body.",
+      "ref": "817649565ad18cb38773605c6e6a7969f0d5f723",
+      "pr": "majodali/project-orchestrator-service#233",
+      "summary": "Reworked T1161's finding: the from:cap stale-close text now names the deadline (\"past its deadline &lt;at&gt;, the 24-hour limit\"), per spec §7. Added an exact-text test assertion. Also merged main (2 new PRs landed since #231) and resolved a tool-list conflict. PR #233; build/test/lint/format and all CI checks pass.",
       "notes": null,
       "taken": "service"
     }
