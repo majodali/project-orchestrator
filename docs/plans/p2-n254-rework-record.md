@@ -55,18 +55,31 @@ ran end to end.
    `majodali/project-orchestrator#238`. `gh api
    repos/majodali/project-orchestrator/pulls/238` confirms on GitHub:
    `state: closed`, `merged: false`.
-5. **The merge.** [Pending at the time of writing. A reviewer has since
-   claimed P5-N136's `verify` step: task **T1087** closed
-   `needs-judgment` 2026-12-08T03:06:31Z against pull request #262,
-   finding nineteen of the check node's twenty criteria met and
-   opening decision **D671** on whether criterion 12 — which no
-   session can meet, since `task_close`'s `asks` carries no `summary`
-   field for D594's over-length question — should be waived, struck
-   from the node, or re-asked. P5-N136 offers `verify` again once D671
-   is answered; a `closed` close then merges #262 on `on-green` (the
-   project's default, unset on P5-N093), no further owner action
-   needed for the merge itself. This section is completed once that
-   merge lands.]
+5. **The merge.** [Pending at the time of writing. A reviewer claimed
+   P5-N136's `verify` step twice more since criterion 7: task
+   **T1087** closed `needs-judgment` 2026-12-08T03:06:31Z against
+   pull request #262, finding nineteen of the check node's twenty
+   criteria met and opening decision **D671** on whether criterion
+   12 — which no session can meet, since `task_close`'s `asks`
+   carries no `summary` field for D594's over-length question —
+   should be waived, struck from the node, or re-asked. The owner
+   answered D671 2026-12-08 ("Agreed, the test condition can
+   change."): treat D645 as waiving criterion 12 for this round. Task
+   **T1106** then reopened `verify`, found the same nineteen criteria
+   met with criterion 12 waived by D671, and tried a `closed` close
+   against #262's head `3f37945f4a` — refused: the service will not
+   merge #262, now `mergeable: false`, `mergeable_state: dirty`,
+   conflicting with main in `docs/vocabulary.md` against commit
+   `fab24398` (P6-N009's terms merged to main 2026-12-08T03:10:59Z);
+   both sides append a section at the file's end. T1106 closed
+   `blocked` 2026-12-08T04:05:05Z, naming the fix: a rework on
+   P5-N093 that merges main into #262's branch, keeping both
+   `docs/vocabulary.md` sections, changing nothing else. P5-N136 now
+   holds that reason. That rework, and the verify round after it, are
+   P5-N093's own work, under its own task and pull request #262, not
+   this node's criteria; this node's own task does not do them. This
+   section is completed once a later #262 round closes `closed` and
+   the service merges it.]
 
 ## Criterion 6 — the round named end to end
 
@@ -110,9 +123,10 @@ since T938 first wrote it and still present at #262's head
 > against*), done nodes included, at commit `6e02cc38e`.
 
 [Completed once #262 merges: the same text, read at the merge commit.
-As of this task, #262 is still open — `mergeable: true`,
-`mergeable_state: clean` — held by D671 above, not by anything this
-node's own work can finish.]
+As of this task, #262 is still open — `mergeable: false`,
+`mergeable_state: dirty`, a conflict in `docs/vocabulary.md` against
+main, per the merge section above — not by anything this node's own
+work can finish.]
 
 ## Terms introduced
 
