@@ -5554,3 +5554,5 @@
 {"event":"checks-resumed","ts":"2026-12-08T16:48:58Z","sha":"cbaab25cef0551347b97eb190107ae8c62129015","parentSha":"468eddedec0b772b42a61d342feabb4c22831304","checks":["fire","watch","run-done","triager"]}
 {"event":"checks-resumed","ts":"2026-12-08T16:49:09Z","sha":"a7107a6d1aaddb2eca8a04413368a118f0ac7b57","parentSha":"44aab91ab0aa5c8efe916cb8995edb44968cfc1d","checks":["fire","watch","run-done","triager"]}
 {"event":"checks-resumed","ts":"2026-12-08T16:49:29Z","sha":"81a83b7004068fc40f9a98aa5996dd76bfce6d43","parentSha":"33bba72465ed54d611ebe9c5397b7f51ae14f848","checks":["fire","watch","run-done","triager"]}
+{"ts":"2026-12-08T16:49:39Z","event":"state-written","task":null,"node":"P2-N289","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"d21515ddae6fa570bb0444d71282c486155633c8","note":"node_add P2-N289 under P2-N223: GitHub calls per write measured and cut [no task; the owner's instruction: \"3. Confirmed as recommended\"]"}
+{"ts":"2026-12-08T16:49:39Z","event":"step-offered","node":"P2-N289","step":"plan"}
