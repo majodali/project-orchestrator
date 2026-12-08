@@ -54,6 +54,7 @@ Gated nodes:
 - Verification of The deadline rule and the progress report in the service (P2-N277) [majodali/project-orchestrator-service] [specified] — T1161
 - The stored prompts' rules on the role pages (P2-N281) [executing] — T1158
 - A write answered as soon as it commits (P2-N276) [majodali/project-orchestrator-service] [executing] — T1159
+- Verification of Tool list test that names each tool (P2-N283) [majodali/project-orchestrator-service] [specified] — T1162
 
 ## In progress, children carry the work
 
@@ -726,6 +727,8 @@ Documents: [plan](plans/orchestration-service.md).
 - **Tool list test that names each tool** (P2-N280, verifying) [majodali/project-orchestrator-service]
   test/loopFixes.test.ts asserts the server's tools by name, so two pull requests that each add a tool conflict at merge and main's checks never fail on a stale count.
   Note: Added at the owner's instruction, 2026-12-08, under D529: two recorded faults share one cause. The service's main checks failed at 110584f (D641, expected 28 tools, found 29) and at f1818b7 (D681, expected 33, found 35), each time because pull requests that each added a tool merged one after another and the test's hard-coded count went stale on main. Criteria: 1. The assertion in test/loopFixes.test.ts ("what a session is told") compares tools/list against a sorted list of tool names written in the test, one name per line, and no longer asserts a bare count. 2. The pull request shows that two branches each adding a different tool to that list conflict in git, or says why they do not and what else stops a stale list reaching main. 3. This is the one existing assertion changed, named here by the owner's agreement; no other assertion in an existing test is removed or weakened. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
+  - check: **Verification of Tool list test that names each tool** (P2-N283, specified) [majodali/project-orchestrator-service]
+    P2-N280 is verified against its outcome.
 
 ### Improved project model: outcomes, evidence and dependencies (P3)
 
