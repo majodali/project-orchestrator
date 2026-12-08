@@ -51,6 +51,7 @@ Gated nodes:
 ## In flight
 
 - The tool point after the merge (P6-N059) [majodali/project-orchestrator-service] [verifying] — T1074
+- Verification of The verify refusal and the higher review (P6-N064) [majodali/project-orchestrator-service] [specified] — T1075
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 
@@ -1314,6 +1315,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     A verify is refused to the session that closed the node's previous one, a node carries the questions its specification fixes, and a parent's check node is fired as a higher review.
     after P6-N050 · [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
     Note: Slot A2 of P6-N009 (its specification, The children as field values). Criteria: the twelve of Criteria of child A2, the verify refusal and the higher review, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The refusal of a second verify by one session and The higher review, unreopened. Waits for P6-N050, whose claim its higher review extends. Criteria 4 to 7 and 9 are written on D614's default, the questions field; another answer revises those five and no other, in the service document, before this node is executed (the specification, What the open asks leave). D613 leaves the fallback to the reviewer target in force, so rule 5's stronger model is not yet in force. No fence (D609, open on P5-N096). No acceptance check (D532).
+    - check: **Verification of The verify refusal and the higher review** (P6-N064, specified) [majodali/project-orchestrator-service]
+      P6-N051 is verified against its outcome.
+      [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
   - **The review round as a file** (P6-N052, done 2026-12-07) [majodali/project-orchestrator-service]
     Every review round is carried in full at the verify close and written as a file in the state repository, linked from the node's page in the view.
     [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
