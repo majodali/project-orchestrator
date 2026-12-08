@@ -4842,3 +4842,4 @@
 {"ts":"2026-12-08T05:14:42Z","event":"state-written","task":null,"node":"P6-N068","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"71161625e2c740ae20e363d61ba300f9c73791a8","note":"node_add P6-N068 under P6-N001: Blind review with no route to the worker's account [no task; the owner's instruction: \"D677 - agreed\"]"}
 {"ts":"2026-12-08T05:14:42Z","event":"step-offered","node":"P6-N068","step":"plan"}
 {"ts":"2026-12-08T05:14:51Z","event":"fired","node":"P6-N068","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"session_015Vm2Mucvh8uzeeRQG3KBCk"}
+{"ts":"2026-12-08T05:14:51Z","event":"fired-session","node":"P6-N068","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2MtS82xPAGgvLxroLKU","sessionUrl":"https://claude.ai/code/cse_015Vm2MtS82xPAGgvLxroLKU"}
