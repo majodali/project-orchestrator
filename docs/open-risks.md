@@ -548,6 +548,21 @@ links a class in the archived
   [docs/plans/p2-n254-rework-record.md](plans/p2-n254-rework-record.md).
   Recorded 2026-12-08.
 
+- <a id="r25"></a>**R25 — A merge the journal does not record.**
+  The service merges a node's pull request inside the `task_close`
+  request and writes the state and the journal line after it. A
+  request killed between the two leaves the pull request merged, the
+  task open and no line naming the merge. *Seen*: 2026-12-08,
+  `majodali/project-orchestrator-service#214` (node P6-N059) merged at
+  03:03:06Z during T1089's verify close, in the hour the function was
+  being killed at 29 seconds; T1089 stayed open until it was closed
+  stale, and T1177 verified the node again (D705). *Mitigation*: the
+  cause of the killed requests is removed (nodes P2-N258 and P2-N276,
+  deployed 2026-12-08), and a second verify round finds the pull
+  request already merged and closes the node. *Status*: open as a
+  recorded process fault (D529); no node. A second occurrence after
+  P2-N276's deploy gets one. Recorded 2026-12-08.
+
 Unexpected interplay is by nature not enumerable in advance: the
 pilot (plan chunk 5) treats every failure it hits as a candidate
 entry here, and the semantic-audit questions in
