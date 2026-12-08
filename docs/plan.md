@@ -56,7 +56,6 @@ Gated nodes:
 ## In flight
 
 - Verification of The tool point after the merge (P6-N065) [majodali/project-orchestrator-service] [specified] — T1089
-- The withheld worker account in the service's three reads (P6-N069) [majodali/project-orchestrator-service] [verifying] — T1152
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1086
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
@@ -67,6 +66,7 @@ Gated nodes:
 - Running custom tools at set points in a node's work (P6-N007) [broken-down]
 - The tool point after the merge (P6-N059) [majodali/project-orchestrator-service] [verifying]
 - Blind review with no route to the worker's account (P6-N068) [majodali/project-orchestrator-service] [broken-down]
+- The withheld worker account in the service's three reads (P6-N069) [majodali/project-orchestrator-service] [verifying]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
@@ -108,7 +108,6 @@ Gated nodes:
 
 ## Blocked
 
-- Verification of The withheld worker account in the service's three reads (P6-N071) [majodali/project-orchestrator-service] [specified] — T1149: Criteria 2, 12, 13 and 14 not met: no test shows a journal-derived origin withheld; no test shows a blind open_decisions with `node`; the consistency test covers the claim and plan_read, not open_decisions; and the pull request names neither src/view/routes.ts nor src/triager/. The other twelve are met.
 - Verification of A waiting deployment in your queue and marked on its node (P5-N150) [majodali/project-orchestrator-service] [specified] — T1150: Criterion 4 not met: the pull request names src/view/treePage.ts and shows the mark present, but nothing in it shows the mark gone once a wait clears — the browser check's fixture carries no deployment-wait-cleared line and no test was added. Criteria 1, 2, 3, 5, 6 met.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The deadline rule and the progress report in the service (P2-N277) [majodali/project-orchestrator-service] [specified] — T1132: Every criterion met on PR #224 at 3fe6606: build, 2107 tests, lint and format pass; plan-state check accepts the three new fields with no rendering drift. Blocked only because the pull request cannot be merged - it conflicts with main in loop.ts, stateTools.ts and loopFixes.test.ts. Rework: merge main, keeping both sides.
@@ -1428,9 +1427,6 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     While the blind review setting is on, the claim's decisions block, plan_read and open_decisions each withhold the worker-raised decisions and the execute account, marked rather than dropped, and answer unchanged with the setting off.
     [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
     Note: Child A of P6-N068 (its specification, The children as field values). Criteria: the sixteen of Criteria of child A, the service's three reads, in docs/specs/p6-n068-no-route-to-the-worker.md, carried on this node. No fence: the registry holds none for majodali/project-orchestrator-service and a root fence there is the owner's (D609, open on P5-N096); this node does not ask it again. No acceptance check (D532). D691 is parked on the parent; criterion 8 follows its default. An answer naming option B (answer in full) or C (refuse the read) changes that criterion and no other, as a rework of this node. No assertion in an existing test is removed or weakened; an expectation this behaviour forces may be updated, each one named in the pull request.
-    - check: **Verification of The withheld worker account in the service's three reads** (P6-N071, specified, blocked: T1149: Criteria 2, 12, 13 and 14 not met: no test shows a journal-derived origin withheld; no test shows a blind open_decisions with `node`; the consistency test covers the claim and plan_read, not open_decisions; and the pull request names neither src/view/routes.ts nor src/triager/. The other twelve are met.) [majodali/project-orchestrator-service]
-      P6-N069 is verified against its outcome.
-      [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
   - **The blind read in the process pages** (P6-N070, specified)
     This repository's task loop, how-we-work page, vocabulary and reviewer page carry the blind read, the worker-raised decision, the window and the two routes the service does not close, and the service pin carries child A.
     after P6-N069 · [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)

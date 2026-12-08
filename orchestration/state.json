@@ -2159,10 +2159,7 @@
       "parent": "P6-N069",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1149: Criteria 2, 12, 13 and 14 not met: no test shows a journal-derived origin withheld; no test shows a blind open_decisions with `node`; the consistency test covers the claim and plan_read, not open_decisions; and the pull request names neither src/view/routes.ts nor src/triager/. The other twelve are met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -41976,7 +41973,8 @@
           "title": "plan_read and open_decisions, blind (integration tests)",
           "path": "test/blindRead.test.ts"
         }
-      ]
+      ],
+      "supersededBy": "majodali/project-orchestrator-service#229"
     },
     {
       "id": "T1146",
@@ -42198,7 +42196,7 @@
       "id": "T1152",
       "node": "P6-N069",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtpGY15mmkAXjxbkoi",
@@ -42207,11 +42205,11 @@
         "out": null
       },
       "opened": "2026-12-08T06:28:41Z",
-      "closed": null,
+      "closed": "2026-12-08T06:37:58Z",
       "base": "189ad474ba42b98cece75927652b87380d6ef4c9",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of P6-N069: fix criteria 2, 12, 13, 14 — journal-derived origin withholding, blind open_decisions with node, consistency test across all three surfaces, and pull request naming src/view/routes.ts and src/triager/.",
+      "ref": "825de7570312e374f1112c6747b3a868c505004f",
+      "pr": "majodali/project-orchestrator-service#229",
+      "summary": "Reworked P6-N069 for T1149's four unmet criteria: added a journal-derived-origin test (no rationale, decision_open line alone), a blind open_decisions test naming node, extended the consistency test to cover open_decisions via plan_read, and named src/view/routes.ts and src/triager/ as the two surfaces that read the store directly and never reach the withheld-account helper.",
       "notes": null,
       "taken": "service"
     }
