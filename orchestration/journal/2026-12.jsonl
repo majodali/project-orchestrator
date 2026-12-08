@@ -4876,3 +4876,4 @@
 {"ts":"2026-12-08T05:18:37Z","event":"state-written","task":null,"node":"P2-N265","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"5e8ec0f9ba0c88984f576492af8f5655766226f9","note":"decision_close D685: acknowledge [no task; the owner's instruction: \"2. Agreed on all points, let's try it.\"]"}
 {"ts":"2026-12-08T05:18:37Z","event":"step-offered","node":"P2-N265","step":"plan"}
 {"ts":"2026-12-08T05:18:45Z","event":"fired","node":"P2-N265","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
+{"ts":"2026-12-08T05:18:45Z","event":"fired-session","node":"P2-N265","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2MtSijrCxEz9N8ani44","sessionUrl":"https://claude.ai/code/cse_015Vm2MtSijrCxEz9N8ani44"}
