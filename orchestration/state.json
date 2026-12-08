@@ -46051,7 +46051,7 @@
       "id": "T1183",
       "node": "P2-N267",
       "step": "execute",
-      "status": "open",
+      "status": "stale",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mtq97xLgEfu2YcvnFB",
@@ -46060,13 +46060,14 @@
         "out": null
       },
       "opened": "2026-12-08T16:32:49Z",
-      "closed": null,
+      "closed": "2026-12-08T22:17:24Z",
       "base": "3dcaf83a461e1eb2e06ae55fdbfaebb502a03243",
       "ref": null,
       "pr": null,
       "summary": "Continue P2-N267 execute: criterion 3 needs a real/provoked killed request shown on the deployed errors page; D689 answered to wait for a real production occurrence after this PR merges and deploys.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "staleDeadline": "2026-12-08T17:32:49Z"
     },
     {
       "id": "T1184",
@@ -59989,6 +59990,16 @@
         "node": "P5-N127"
       },
       "text": "Bare fire: P5-N127 execute fired 2026-12-08T15:44:54Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+    },
+    {
+      "id": "IE-203",
+      "at": "2026-12-08T22:17:24Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N267"
+      },
+      "text": "T1183 on P2-N267 (execute) closed stale at 2026-12-08T22:17:24Z: past its deadline 2026-12-08T17:32:49Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T16:32:49Z (task_open)."
     }
   ],
   "flows": {

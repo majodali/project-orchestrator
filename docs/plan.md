@@ -36,13 +36,14 @@ Gated nodes:
 - The tool points in the process pages (P6-N060) [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A rework in its own pull request (P2-N254) [verifying]
+- A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing]
 - Checks runs that finish in time and spend few GitHub calls (P2-N289) [majodali/project-orchestrator-service] [specified]
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [identified]
 - The stored prompts' rules on the role pages (P2-N281) [verifying]
 
 ## In flight
 
-- A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing] — T1183
+None.
 
 ## In progress, children carry the work
 
