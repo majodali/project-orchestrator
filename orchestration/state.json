@@ -1961,7 +1961,7 @@
       "kind": "work",
       "title": "Blind review with no route to the worker's account",
       "outcome": "With the blind review setting on, no service read gives a reviewer the worker's account: the claim, plan_read of the verified node and open_decisions withhold the worker-raised decisions, the execute summaries and the showcase titles, which the owner's view shows.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -2044,13 +2044,21 @@
         "at": "2026-12-08T05:27:33Z",
         "by": "T1135"
       },
+      "questions": [
+        "With the setting on, does any service read still answer a reviewer the worker's account - the claim's decisions, plan_read of the verified node or one below it, or open_decisions?",
+        "With the setting off, does each of the three reads answer exactly what it answered before this node, key for key?",
+        "Is every withheld field marked rather than dropped, so an answer's shape does not move with the setting?",
+        "Does an unreadable decision origin fail closed, and does a failed journal read still answer?",
+        "Do the pages and the reviewer's page describe the rule the service enforces, with its window and the two routes this node does not close?",
+        "Can the owner and the triager still read every withheld word?"
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
-      "nextStep": "execute",
+      "nextStep": "break down",
       "docs": {
         "plan": "docs/plans/p6-n068-no-route-to-the-worker.md",
-        "spec": null
+        "spec": "docs/specs/p6-n068-no-route-to-the-worker.md"
       },
       "added": "2026-12-08T05:14:42Z",
       "done": null,
@@ -41555,7 +41563,7 @@
       "id": "T1140",
       "node": "P6-N068",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtxdaN9AhTSMVCZtPs",
@@ -41564,13 +41572,19 @@
         "out": null
       },
       "opened": "2026-12-08T05:29:33Z",
-      "closed": null,
+      "closed": "2026-12-08T05:39:00Z",
       "base": "3db3da0aee9820bc898b71cee833ce42e15c4b69",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify P6-N068: turn the plan's 18 criteria into the specification the implementer works to, naming the fence, the next step and the acceptance check, or say the plan's list is enough.",
+      "ref": "cf3b07727cfcdaf07888e51d6cfb077e9415f703",
+      "pr": "majodali/project-orchestrator#288",
+      "summary": "The specification of P6-N068: two children as field values — the service's three reads (no fence) and the pages here under p6-n006-pages-and-copies, which reaches plugin/agents/ (D580, D665) — sixteen criteria for A, ten for B, six questions for the higher review, and what the four parked asks leave. Next: break down.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The specification: the two children, their criteria and the questions",
+          "path": "docs/specs/p6-n068-no-route-to-the-worker.md"
+        }
+      ]
     },
     {
       "id": "T1141",
@@ -54295,6 +54309,16 @@
         "node": "P2-N276"
       },
       "text": "task_open for T1136 answered Internal Server Error at 05:16Z; plan_read showed the claim had landed. The fault P2-N276 fixes, seen again in this task."
+    },
+    {
+      "id": "IE-142",
+      "at": "2026-12-08T05:39:00Z",
+      "source": "session",
+      "by": "session_015Vm2MtxdaN9AhTSMVCZtPs",
+      "place": {
+        "node": "P6-N068"
+      },
+      "text": "task_open of P6-N068 specify answered Internal Server Error though the claim had committed (T1140); the session read the plan to learn it landed."
     }
   ],
   "flows": {
