@@ -1385,7 +1385,7 @@
       "kind": "work",
       "title": "The verify refusal and the higher review",
       "outcome": "A verify is refused to the session that closed the node's previous one, a node carries the questions its specification fixes, and a parent's check node is fired as a higher review.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N009",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -1400,6 +1400,25 @@
       },
       "done": null,
       "note": "Slot A2 of P6-N009 (its specification, The children as field values). Criteria: the twelve of Criteria of child A2, the verify refusal and the higher review, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The refusal of a second verify by one session and The higher review, unreopened. Waits for P6-N050, whose claim its higher review extends. Criteria 4 to 7 and 9 are written on D614's default, the questions field; another answer revises those five and no other, in the service document, before this node is executed (the specification, What the open asks leave). D613 leaves the fallback to the reviewer target in force, so rule 5's stronger model is not yet in force. No fence (D609, open on P5-N096). No acceptance check (D532)."
+    },
+    {
+      "id": "P6-N064",
+      "kind": "check",
+      "title": "Verification of The verify refusal and the higher review",
+      "outcome": "P6-N051 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N051",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n009-review-rules.md",
+        "spec": "docs/specs/p6-n009-review-rules-in-the-service.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N052",
@@ -36974,7 +36993,7 @@
       "id": "T1056",
       "node": "P6-N051",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mt3Q3GQBkpA2fJYiPk",
@@ -36983,13 +37002,23 @@
         "out": null
       },
       "opened": "2026-12-08T00:55:26Z",
-      "closed": null,
+      "closed": "2026-12-08T01:20:16Z",
       "base": "57e9e51cab846a51d0172e60956cb6ee933d7afe",
-      "ref": null,
-      "pr": null,
-      "summary": "Implement A2: refuse a second verify to the session that closed the previous one, add the node's questions field, and fire a parent's check node as a higher review.",
+      "ref": "938e7d66239cd1d0349b8152815fb4d36b4ff731",
+      "pr": "majodali/project-orchestrator-service#206",
+      "summary": "Implemented A2: task_open refuses a second verify by the session that closed the check node's previous one; added the node's `questions` field with its scope and break-down rules; fired a higher review through the reviewer-higher fire target, falling back to reviewer.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The implementation",
+          "path": "src/model/loop.ts"
+        },
+        {
+          "title": "The new tests",
+          "path": "test/verifyRefusalAndHigherReview.test.ts"
+        }
+      ]
     },
     {
       "id": "T1057",
