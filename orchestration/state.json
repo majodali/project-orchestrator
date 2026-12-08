@@ -52569,6 +52569,16 @@
         "node": "P2-N261"
       },
       "text": "The specification's §11 order table omits D's dependency on A, though its §2 says A adds the taskLiveness section D flips to true. Corrected in this break down."
+    },
+    {
+      "id": "IE-115",
+      "at": "2026-12-08T04:20:48Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N270"
+      },
+      "text": "task_close for T1116 on P2-N270 (execute) refused at 2026-12-08T04:20:47Z: refused: main moved from 47b044cb2c6277504100896ebe54e01a2fbb16b7 since it was read; 3 attempts over 16273ms, the branch kept moving. Nothing was committed; try agai"
     }
   ]
 }
