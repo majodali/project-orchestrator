@@ -13324,6 +13324,29 @@
       "note": "Child 1 of P2-N265, entered by T1155 from docs/specs/p2-n265-scheduled-task-prompts.md (The children, as the break down step is to enter them). Criteria: the parent's 1 to 13 and 17 verbatim, criterion 13's \"the repository child's close\" read as this node's own close, since this is that child.\n\nOne pull request: the four existing role pages, the new .claude/agents/triager.md, plugin/agents/ (synced), docs/process/how-we-work.md, plugin/scripts/lib/session-brief.ts, test/session-brief.test.ts and the accounting file docs/specs/p2-n265-prompt-accounting.md. The specification fixes the text of the four rules, which page carries which, the triager page's frontmatter and six-step body, the brief's two sentences, how-we-work's measured line budget and the accounting file's shape; the worker does not re-derive that wording.\n\nIts close carries the one ask of the owner: paste the five replacements into the five scheduled tasks (D238, a stored prompt is the owner's). The pull request edits no prompt.\n\nafter P2-N256 (The rework rule on the pages), which settled the branch rule criterion 5 writes on the same pages; P2-N256 reached done on 2026-12-08, so this holds nothing. D695 and D696 stand parked on the parent, both with defaults this node builds on, and each is answerable up to the moment this node closes. No acceptance check: the work is prose on pages, and criteria 14 to 16 (P2-N266) are the oracle."
     },
     {
+      "id": "P2-N282",
+      "kind": "work",
+      "title": "One task per role proved on the short prompt",
+      "outcome": "One fired session on each of the four task-loop scheduled tasks, and one triager run, have each done their work on the replacement prompt, recorded by task identifier and journal line.",
+      "stage": "identified",
+      "parent": "P2-N265",
+      "repository": "majodali/project-orchestrator",
+      "fence": "p2-n265-pages-and-brief",
+      "after": [
+        "P2-N281"
+      ],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n265-scheduled-task-prompts.md",
+        "spec": "docs/specs/p2-n265-scheduled-task-prompts.md"
+      },
+      "added": "2026-12-08T07:55:09Z",
+      "done": null,
+      "note": "Child 2 of P2-N265, entered by T1155 from docs/specs/p2-n265-scheduled-task-prompts.md (The children, as the break down step is to enter them).\n\nEntered identified, not specified: what evidence counts cannot be fixed before the first runs happen, so its own plan step writes the criteria from the parent's 14 to 16, which are the starting point:\n\n14. After the owner's edit, one fired session on each of the four task-loop scheduled tasks opens and closes one task on the replacement prompt, each recorded by task identifier and journal line (RU-019).\n15. One triager run after the edit does its pass, evidenced by a decision it closed or left a reason on, a notification the owner had, or the owner's own word. With no evidence three days after the edit, the record says that (RU-019).\n16. The faults and improvement entries those first tasks raise are read. Any entry saying a session lacked an instruction its prompt used to give is quoted, and its fix is a line on the role's page, never back in the prompt.\n\nafter P2-N281, and start: approve, because it cannot begin until the owner has edited the five stored prompts, a setting only they hold (D204); the owner's approval of its start is the signal that the edit is done. No file need change: a plan whose work is a record closes with the record in its pull request. Criteria 14 to 16 are this node's whole content and the oracle for P2-N281's prose, which is why neither node carries an acceptance check."
+    },
+    {
       "id": "P2-N276",
       "kind": "work",
       "title": "A write answered as soon as it commits",
