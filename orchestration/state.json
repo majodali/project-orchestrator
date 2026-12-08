@@ -4849,7 +4849,7 @@
       "kind": "work",
       "title": "Lead time read against a node's complexity and the value it delivered",
       "outcome": "Lead time is read beside a node's complexity, estimated by its planner before the work, and the value it delivered, rated by the owner and inherited down, with the unrated counted and named.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -4859,11 +4859,11 @@
         },
         {
           "id": "2",
-          "text": "The node record may carry an optional `value` of the same four fields, `by` being the owner, absent until first written, and a state file without it validates."
+          "text": "The node record may carry an optional `value` of the same four fields, `by` being the literal `owner`, whose write stands under no task; absent until first written, and a state file without it validates."
         },
         {
           "id": "3",
-          "text": "The two scales are the five levels of the plan's parts 2 and 3, carried into docs/process/state-model.md and cited by the service and the view rather than restated; a level outside 1 to 5 is refused, naming the scale."
+          "text": "The two scales are the five levels of the plan's parts 2 and 3, carried into docs/process/state-model.md and cited by the service and the view rather than restated; the one table of level meanings the view's picker reads names the page, the section and the commit it was copied from; a level outside 1 to 5 is refused, naming the scale and that page."
         },
         {
           "id": "4",
@@ -4875,11 +4875,11 @@
         },
         {
           "id": "6",
-          "text": "One control on the node detail panel sets `value` in one action, the level picked from the five, the answer shown on the page (P5-N087), writing through the view's node action and setting no `state-written` `kind` (P5-N101's specification, refinement 4)."
+          "text": "One control on the node detail panel sets `value` in one action, the level picked from the five, the answer shown on the page (P5-N087), writing through the view's node action and setting no `state-written` `kind` (P5-N101's specification, refinement 4); it is offered only while the node is `verifying` or `done`."
         },
         {
           "id": "7",
-          "text": "A node with no `value` of its own reads the nearest ancestor that has one; the answer marks that figure `inherited` and names the ancestor, and a node with no rated ancestor is counted unrated."
+          "text": "A node with no `value` of its own reads the nearest ancestor that has one; the answer marks that figure `inherited` and names the ancestor, and a node with no rated ancestor is counted unrated. The inherited figure is computed at read time and stored nowhere."
         },
         {
           "id": "8",
@@ -4887,7 +4887,7 @@
         },
         {
           "id": "9",
-          "text": "`measures_read`'s `leadTime` answers, beside its value, the median lead time by complexity level and by value level, each cell with its count and the unrated in a cell of their own; a cell with fewer nodes than `improve.minimumPerCell` answers null with its reason (RU-019)."
+          "text": "`measures_read`'s `leadTime` keeps its value and its two `detail` keys and answers beside them the median lead time by complexity level and by value level, over the window's work nodes, each cell with its count and the unrated in a cell of their own; a cell with fewer nodes than `improve.minimumPerCell` answers null with its reason (RU-019); and `excludedCheckNodes` names how many check nodes the window's figure held."
         },
         {
           "id": "10",
@@ -4899,7 +4899,7 @@
         },
         {
           "id": "12",
-          "text": "The measures page shows lead time against each of the two, one row per level with the median and the count and a row for the unrated, with criterion 11's coverage counts beside them."
+          "text": "The measures page shows lead time against each of the two for the nearest window, naming the window it read, one row per level with the median and the count and a row for the unrated, a thin cell a dash carrying its reason, with criterion 11's coverage counts beside them."
         },
         {
           "id": "13",
@@ -4911,22 +4911,34 @@
         },
         {
           "id": "15",
-          "text": "docs/process/state-model.md gains field rules for `complexity` and `value` and for `added` and `opened`, which P5-N114 added and no page carries; docs/vocabulary.md gains a row for each term the owner ratifies; `node plugin/scripts/sync_agents.ts --check` passes where a role page changed."
+          "text": "docs/process/state-model.md gains field rules for `complexity` and `value`, for `added` and `opened`, which P5-N114 added and no page carries, and for `criteria`, which belongs to no other node; `questions` and `tools` are left to P6-N053 and P6-N007's pages child. docs/vocabulary.md gains a row for each term the owner ratifies, and `node plugin/scripts/sync_agents.ts --check` passes where a role page changed."
         },
         {
           "id": "16",
           "text": "No pull request of this node edits a file the service owns, and `npm run check`, `npm test`, `npm run lint` and `npm run format` pass at each pull request's head in the repository it writes to (P5-N101, criterion 18)."
+        },
+        {
+          "id": "17",
+          "text": "Neither `complexity` nor `value` is part of the node's scope (`scopeOf`), as `budget` and `mergeRule` are not, so the owner rating a node at `verifying` closes no open verify task as a changed scope; a test shows it."
         }
+      ],
+      "questions": [
+        "Can the owner rate a node's delivered value in one action on the node's panel, and does the page show the figure it recorded?",
+        "Is a node's complexity entered by its planner before the work, refused once the node leaves `specified`, and derived by nothing?",
+        "Does `measures_read` answer lead time by complexity level and by value level, each cell with its count, the unrated in their own cell, and a cell below the minimum null with its reason?",
+        "Does the answer say how thin it is: how many nodes done carry a complexity and by which basis, and how many a value of their own, an inherited one or none?",
+        "Can a reader see the correlation without opening the state file, from the measures page's two tables and a node's own two figures beside its lead time?",
+        "Does every field the node record carries have a rule on a process page, and does each term the owner ratified have a vocabulary row?"
       ],
       "after": [
         "P5-N114"
       ],
       "hold": null,
       "start": "auto",
-      "nextStep": "execute",
+      "nextStep": "break down",
       "docs": {
         "plan": "docs/plans/p5-n121-lead-time-correlation.md",
-        "spec": null
+        "spec": "docs/specs/p5-n121-lead-time-correlation.md"
       },
       "done": null,
       "note": "Added by the break down task T974, 2026-12-07, and not one of the ten children of P5-N101's specification. It carries the second half of D605, answered after that specification was written, which the ten do not cover. The owner's words: \"I agree with adding lead time, but we also need a way to correlate lead time with complexity and delivered value. Both of these depend on the target domain model, if there is one, so these may need to wait, or be entered as estimates.\"\n\nLead time itself is the seventh value measure and belongs to the measures child, P5-N114. This node is the correlation: where a node's complexity and the value it delivered come from, how each is recorded when the project has no target domain model to take it from, and how the view shows lead time against them.\n\nEntered identified, not specified, for two reasons. Nothing in the plan or the specification settles how complexity or delivered value is estimated, so a planner decides it rather than an implementer guessing. And the owner's answer says the two may need to wait: waiting here holds nothing else, because no other child depends on this one. It waits for P5-N114, which gives it lead time to read.\n\nEnters with no fence, as its siblings in the service repository do, and gains one with an acceptance check before its execute task opens (the specification, The fence, and why nothing carries an acceptance check)."
@@ -38540,7 +38552,7 @@
       "id": "T1085",
       "node": "P5-N121",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrcoufNs7192oZPBWz",
@@ -38549,13 +38561,19 @@
         "out": null
       },
       "opened": "2026-12-08T02:32:25Z",
-      "closed": null,
+      "closed": "2026-12-08T02:49:34Z",
       "base": "7b0bc2c93a9af41d9d4c6401f9dad05b8ef32964",
       "ref": null,
-      "pr": null,
-      "summary": "Specify P5-N121: carry the plan's sixteen criteria to the depth the work needs, name the fence and the acceptance check, and say whether the node offers execute or break down.",
+      "pr": "majodali/project-orchestrator#270",
+      "summary": "The specification: six refinements the plan could not settle without the code — neither figure counts as the node's scope, the measure's detail is extended not replaced, the cells count work nodes only (224 of 485 done nodes are verifications), the page's panel reads one window, the scales are cited once, criterion 15 takes `criteria`. Three children, not two.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Specification of P5-N121",
+          "path": "docs/specs/p5-n121-lead-time-correlation.md"
+        }
+      ]
     }
   ],
   "decisions": [
@@ -49187,6 +49205,23 @@
       "rationale": "Asked by T1083 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D670",
+      "node": "P5-N121",
+      "question": "Lead time's figure counts check nodes: 224 of the 485 done nodes are verifications. The cells by level count work nodes only. Should the figure exclude them too, so the median matches its cells?",
+      "options": [
+        "leave the figure as D605 defined it; the cells count work nodes only and the answer names the check nodes it held",
+        "exclude check nodes from the figure too, child 2 changing P5-N114's measure",
+        "answer both, with and without check nodes"
+      ],
+      "default": "leave the figure as D605 defined it; the cells count work nodes only and the answer names the check nodes it held",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1085 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
@@ -50113,6 +50148,16 @@
         "node": "P5-N117"
       },
       "text": "D609's root fence over this service repo is answered but not yet applied: P5-N116 and P5-N117 both entered execute with no fence although their own note said one should land first."
+    },
+    {
+      "id": "IE-81",
+      "at": "2026-12-08T02:49:34Z",
+      "source": "session",
+      "by": "session_015Vm2MrcoufNs7192oZPBWz",
+      "place": {
+        "node": "P5-N121"
+      },
+      "text": "task_open for T1085 answered \"Internal Server Error\" though the claim had committed; plan_read showed the task open (R23, the write that errors)."
     }
   ]
 }
