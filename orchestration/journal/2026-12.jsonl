@@ -4872,3 +4872,4 @@
 {"ts":"2026-12-08T05:18:07Z","event":"state-written","task":null,"node":"P2-N256","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"d7c63e90db4f854e975e4b68ea139ab08ce9ca90","note":"decision_close D684: Wait for the P5-N093 rework to resolve the conflict and PR #262 to merge, then a later task finishes criterion 8 [no task; the owner's instruction: \"2. Agreed on all points, let's try it.\"]"}
 {"ts":"2026-12-08T05:18:07Z","event":"step-offered","node":"P2-N256","step":"execute"}
 {"ts":"2026-12-08T05:18:16Z","event":"fired","node":"P2-N256","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
+{"event":"checks-deferred","ts":"2026-12-08T05:18:23Z","sha":"981b94e71d56c8ba1a170423fefcc0443c6cfd7f","parentSha":"d7c63e90db4f854e975e4b68ea139ab08ce9ca90","session":"session_015Vm2MuBeQZve9M2xraAqcj","checks":["fire","watch","run-done","triager"]}
