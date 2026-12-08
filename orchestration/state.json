@@ -4632,6 +4632,16 @@
       "stage": "specified",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "14",
+          "text": "flow_set records a flow's name, ordered steps and bounds (maxSteps, maxMinutes, needsAtHand), the flows first defined being part 5's four, D606's answer; the service answers per flow the share of runs inside the bounds and the median steps and minutes against them, counting only the steps it can see — its own calls and the view's actions, that limit named in the answer — counts the flow's entries against its adherence, and shows a run against its bounds while it is still going."
+        },
+        {
+          "id": "18",
+          "text": "No pull request of this node edits a file the service owns, and npm run check, npm test, npm run lint and npm run format pass at each pull request's head here, with the service repository's own checks passing at its."
+        }
+      ],
       "after": [
         "P5-N114"
       ],
