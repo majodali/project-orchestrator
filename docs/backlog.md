@@ -282,6 +282,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The deploy roles' policies in source control** (P2-N232) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md).
 - [x] **Rerunning a failed run from the UI** (P2-N234) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
 - [x] **A stack's last failure in plain words** (P2-N235) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
+- [x] **Settings for the task deadline and the quiet-task signal** (P2-N270) — When: 2026-12-08. Status: done. Pointer: [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md).
 
 ## Upcoming
 
@@ -344,8 +345,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Role page for the agent that diagnoses service errors** (P2-N269) — When: after P2-N268. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md).
 - [ ] **Preview stacks made on demand, one for each verification** (P2-N251) [majodali/project-orchestrator-service] — When: after P2-N233. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **A deadline on each open task, from the node's estimate and the session's ETA** (P2-N261) [majodali/project-orchestrator-service] — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md).
-- [ ] **Settings for the task deadline and the quiet-task signal** (P2-N270) — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md).
 - [ ] **The deadline rule and the progress report in the service** (P2-N271) [majodali/project-orchestrator-service] — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md).
 - [ ] **Each open task's last update and deadline in the UI** (P2-N272) [majodali/project-orchestrator-service] — When: after P2-N271. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md).
-- [ ] **Cutover: the deadline switched on, and the pages that tell sessions to report** (P2-N273) — When: after P2-N270, P2-N271. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md).
+- [ ] **Cutover: the deadline switched on, and the pages that tell sessions to report** (P2-N273) — When: after P2-N271. Status: specified, waiting on a dependency. Pointer: [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md).
 - [ ] **Scheduled task prompts reduced to a short bootstrap** (P2-N265) — When: not dated. Status: identified, ready, starts automatically. Pointer: `orchestration/state.json`.

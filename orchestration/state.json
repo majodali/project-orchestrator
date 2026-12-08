@@ -12430,7 +12430,7 @@
       "kind": "work",
       "title": "Settings for the task deadline and the quiet-task signal",
       "outcome": "This project's orchestration/orchestrator.json carries the taskLiveness settings with the deadline's numbers and enabled false, names task-quiet among the triager's events, the plugin's parser accepts the section, and docs/open-risks.md records the enumerated-list fault.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N261",
       "repository": "majodali/project-orchestrator",
       "criteria": [
@@ -12472,7 +12472,7 @@
         "spec": "docs/specs/p2-n261-task-deadline.md"
       },
       "added": "2026-12-08T04:13:37Z",
-      "done": null,
+      "done": "2026-12-08",
       "note": "Child A of P2-N261, entered by its break down task T1113. The specification's §2, §11 and finding 1 are the depth. No dependency: it repairs P2-N211's signal for the next incident on its own, before any of child B. Unfenced while D682 is open: no fence in the registry admits orchestration/orchestrator.json, and a root fence is the owner's."
     },
     {
@@ -12480,7 +12480,7 @@
       "kind": "check",
       "title": "Verification of Settings for the task deadline and the quiet-task signal",
       "outcome": "P2-N270 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N270",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -12491,7 +12491,7 @@
         "plan": "docs/plans/p2-n261-task-deadline.md",
         "spec": "docs/specs/p2-n261-task-deadline.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -40426,7 +40426,7 @@
       "id": "T1120",
       "node": "P2-N274",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mu48yLjxJb5Z1bEHeL",
@@ -40435,13 +40435,23 @@
         "out": null
       },
       "opened": "2026-12-08T04:22:24Z",
-      "closed": null,
+      "closed": "2026-12-08T04:28:38Z",
       "base": "746b97bb46f228c810ef2e1fc1d7fa17d438e2ae",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N270, Settings for the task deadline and the quiet-task signal, against its criteria and outcome: the taskLiveness settings section, its numbers from D652, and the quiet-task signal.",
+      "summary": "P2-N270 verified: all seven criteria met. taskLiveness carries D652's five numbers and enabled false (C1); triager.events gains task-quiet, seven in all (C2); parseSettings knows the section (C3); the real-file test covers it (C4); open-risks R23 records the fault with its four tasks (C5); no assertion weakened (C6); check, test, lint, format pass (C7).",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "docs/open-risks.md has two risks numbered R21, anchors at lines 271 and 319; pre-existing at branch point b0d796e, not this node's doing. R23 is the next free number."
+        },
+        {
+          "kind": "documentation",
+          "text": "C4 says the real-file expectation is extended to the new section, but parseSettings surfaces no service-owned section in its value. Met by its own expectation, as D639's improve is."
+        }
+      ]
     },
     {
       "id": "T1121",

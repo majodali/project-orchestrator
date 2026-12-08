@@ -56,7 +56,6 @@ Gated nodes:
 - Lead time by complexity level and by value level (P5-N142) [majodali/project-orchestrator-service] [executing] — T1121
 - Field rules for every field the node record carries (P5-N143) [executing] — T1122
 - Every error the service catches, on an errors page in the UI (P2-N266) [majodali/project-orchestrator-service] [executing] — T1104
-- Verification of Settings for the task deadline and the quiet-task signal (P2-N274) [specified] — T1120
 - The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [executing] — T1117
 
 ## In progress, children carry the work
@@ -84,7 +83,6 @@ Gated nodes:
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [broken-down]
 - A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [broken-down]
-- Settings for the task deadline and the quiet-task signal (P2-N270) [verifying]
 
 ## Waiting on a dependency
 
@@ -105,7 +103,7 @@ Gated nodes:
 - Role page for the agent that diagnoses service errors (P2-N269) [specified] — after A read-only tool for the service's own log and stack (P2-N268) [majodali/project-orchestrator-service]
 - Preview stacks made on demand, one for each verification (P2-N251) [majodali/project-orchestrator-service] [identified] — after First IAM change applied from source control with containment proven (P2-N233) [majodali/project-orchestrator-service]
 - Each open task's last update and deadline in the UI (P2-N272) [majodali/project-orchestrator-service] [specified] — after The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service]
-- Cutover: the deadline switched on, and the pages that tell sessions to report (P2-N273) [specified] — after Settings for the task deadline and the quiet-task signal (P2-N270), The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service]
+- Cutover: the deadline switched on, and the pages that tell sessions to report (P2-N273) [specified] — after The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service]
 
 ## Blocked
 
@@ -692,13 +690,10 @@ Documents: [plan](plans/orchestration-service.md).
   Each open task carries a deadline, double the node's estimate from its last activity or the session's last reported ETA, past which the service closes it stale and re-offers the step; the UI shows the last update and ETA.
   [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md) · 2 open decisions
   Note: Added at the owner's instruction, 2026-12-08 (improvement entry IE-68). What happened: tasks T962, T1012, T1024 and T1038 stayed open for up to 23 hours with no session, because task_open answered an error after committing and each session stopped; the UI showed the nodes as running, and the 24-hour stale close was the only remedy. The owner's words: "Stale checks should be much tighter - the planner should include an estimate for how long a node will take and the service checks for activity after that, say, double that time has elapsed, if there is none, then close it. We could also add regular updates from sessions handling long running tasks, including updating the ETA to avoid being closed prematurely. Updates would give a better liveness test, as well as more insight into what may be blocking it." The shape the owner agreed: the planner records an estimate on the node at the plan step; a new write lets a working session report progress and a new ETA; the service closes a task as stale when nothing has arrived for double the estimate or the last ETA, and offers the step again; the UI shows the last update and ETA on a running node. The stalled-task signal (P2-N211) did not raise these four to the owner; the plan step says why and what replaces or repairs it. A follow-up the owner named, to be discussed before it is planned, and not part of this node unless the owner says so: "we should also use the ETA as a way for agents to stop and ask for help if they're going over the allotted time." No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request.
-  - **Settings for the task deadline and the quiet-task signal** (P2-N270, verifying)
+  - **Settings for the task deadline and the quiet-task signal** (P2-N270, done 2026-12-08)
     This project's orchestration/orchestrator.json carries the taskLiveness settings with the deadline's numbers and enabled false, names task-quiet among the triager's events, the plugin's parser accepts the section, and docs/open-risks.md records the enumerated-list fault.
     [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
     Note: Child A of P2-N261, entered by its break down task T1113. The specification's §2, §11 and finding 1 are the depth. No dependency: it repairs P2-N211's signal for the next incident on its own, before any of child B. Unfenced while D682 is open: no fence in the registry admits orchestration/orchestrator.json, and a root fence is the owner's.
-    - check: **Verification of Settings for the task deadline and the quiet-task signal** (P2-N274, specified)
-      P2-N270 is verified against its outcome.
-      [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
   - **The deadline rule and the progress report in the service** (P2-N271, executing) [majodali/project-orchestrator-service]
     The service closes every open task past its deadline as stale, in task_next and task_check_quiet by one shared function, records a session's progress report through task_progress, and names the passed deadline in the refusals a woken session meets.
     [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
@@ -709,7 +704,7 @@ Documents: [plan](plans/orchestration-service.md).
     Note: Child C of P2-N261, entered by its break down task T1113. The specification's §9 is the depth. After child B (P2-N271), whose Deadline and lastUpdate it renders. The parent's criterion 16, the recorded run, is on child D, not here: it needs taskLiveness.enabled true, which child D flips.
   - **Cutover: the deadline switched on, and the pages that tell sessions to report** (P2-N273, specified)
     The process and role pages state the deadline, the node's estimate and the progress report, and the same pull request flips taskLiveness.enabled to true, so the deadline begins closing tasks only once sessions have been told how to stay alive.
-    after P2-N270, P2-N271 · [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
+    after P2-N271 · [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
     Note: Child D of P2-N261, entered by its break down task T1113. The specification's §2, §10 and §11 are the depth. After child B (P2-N271), because this repository never documents behaviour that is not deployed, and after child A (P2-N270), because the taskLiveness section this child flips to true is the one child A adds - a dependency the specification's table (§11) omits, named in the plan as this break down's one finding. The parent's criterion 16 is here rather than on child C: a run closed by the window, not by the 24-hour cap, needs taskLiveness.enabled true, which only this child sets. Unfenced while D682 is open: no fence in the registry admits orchestration/orchestrator.json, and a root fence is the owner's.
 - **Scheduled task prompts reduced to a short bootstrap** (P2-N265, identified)
   Each scheduled task's stored prompt is a few lines that never need editing for a process change: the role, its steps and its rules come from the role pages and the service's answer to task_next.
