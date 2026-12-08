@@ -43,7 +43,6 @@ Gated nodes:
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing]
-- The stored prompts' rules on the role pages (P2-N281) [specified]
 - A write answered as soon as it commits (P2-N276) [majodali/project-orchestrator-service] [executing]
 
 ## In flight
@@ -55,6 +54,7 @@ Gated nodes:
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [verifying] — T1157
 - Scheduled task prompts reduced to a few lines (P2-N265) [broken-down] — T1155
+- The stored prompts' rules on the role pages (P2-N281) [executing] — T1158
 - Tool list test that names each tool (P2-N280) [majodali/project-orchestrator-service] [executing] — T1156
 
 ## In progress, children carry the work
@@ -710,7 +710,7 @@ Documents: [plan](plans/orchestration-service.md).
   Each of the five scheduled tasks stores at most five lines: the role, the page to follow and the instruction to claim unasked. Every other rule those prompts held is on a page a session can edit.
   [plan](plans/p2-n265-scheduled-task-prompts.md), [spec](specs/p2-n265-scheduled-task-prompts.md) · 2 open decisions
   Note: Added at the owner's instruction, 2026-12-08. The stored prompts of the five scheduled tasks each repeat eight or so steps the role pages and the service's own instructions already give, and only the owner can edit a stored prompt, so a process change that touches one becomes an ask of the owner (the triager's grouping sentence on 2026-12-07; D450's sentence, still owed). What stays in a scheduled task, because nothing else can hold it: the repository a session can push to, the model, and the owner's standing instruction to claim without asking (a brief is never the owner's words). What moves out: the role, the step order, the branch naming, the report format, the permission-refusal rule and the firedFor rule. The service knows the role and step when it fires, so task_next can answer them. The roles and their scheduled tasks stay as they are (owner, 2026-12-08: "we should keep all the roles we need"); this node merges none. Criteria for the plan step to refine: 1. A bootstrap prompt of at most five lines for each role, written out for the owner to paste once. 2. Everything a current stored prompt says beyond the bootstrap is on the role's page or in the service's answer, each line accounted for in the pull request. 3. A fired session on each role completes one task on the bootstrap prompt, recorded. 4. The owner's edit of each stored prompt is the last step and is asked once, after 1 to 3. A change in the service repository is its own child there.
-  - **The stored prompts' rules on the role pages** (P2-N281, specified)
+  - **The stored prompts' rules on the role pages** (P2-N281, executing)
     Every rule the five stored prompts held beyond the role, the standing instruction and the one-task bound is on a role page a session can edit, a triager page exists, and the five replacements are written out for the owner.
     after P2-N256 · [plan](plans/p2-n265-scheduled-task-prompts.md), [spec](specs/p2-n265-scheduled-task-prompts.md)
     Note: Child 1 of P2-N265, entered by T1155 from docs/specs/p2-n265-scheduled-task-prompts.md (The children, as the break down step is to enter them). Criteria: the parent's 1 to 13 and 17 verbatim, criterion 13's "the repository child's close" read as this node's own close, since this is that child. One pull request: the four existing role pages, the new .claude/agents/triager.md, plugin/agents/ (synced), docs/process/how-we-work.md, plugin/scripts/lib/session-brief.ts, test/session-brief.test.ts and the accounting file docs/specs/p2-n265-prompt-accounting.md. The specification fixes the text of the four rules, which page carries which, the triager page's frontmatter and six-step body, the brief's two sentences, how-we-work's measured line budget and the accounting file's shape; the worker does not re-derive that wording. Its close carries the one ask of the owner: paste the five replacements into the five scheduled tasks (D238, a stored prompt is the owner's). The pull request edits no prompt. after P2-N256 (The rework rule on the pages), which settled the branch rule criterion 5 writes on the same pages; P2-N256 reached done on 2026-12-08, so this holds nothing. D695 and D696 stand parked on the parent, both with defaults this node builds on, and each is answerable up to the moment this node closes. No acceptance check: the work is prose on pages, and criteria 14 to 16 (P2-N266) are the oracle.

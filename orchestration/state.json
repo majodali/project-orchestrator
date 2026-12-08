@@ -13247,7 +13247,7 @@
       "kind": "work",
       "title": "The stored prompts' rules on the role pages",
       "outcome": "Every rule the five stored prompts held beyond the role, the standing instruction and the one-task bound is on a role page a session can edit, a triager page exists, and the five replacements are written out for the owner.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N265",
       "repository": "majodali/project-orchestrator",
       "fence": "p2-n265-pages-and-brief",
@@ -42467,6 +42467,27 @@
       "summary": "Rework T1117/PR #224: merge main into the stale-task-deadline branch to resolve conflicts in loop.ts, stateTools.ts and loopFixes.test.ts, keeping both sides; reopen as a new PR.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1158",
+      "node": "P2-N281",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuDCBXZUxiT7FaTj3S",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T07:55:42Z",
+      "closed": null,
+      "base": "daaa10677e6edac4e7f5448568bf457aacff5059",
+      "ref": null,
+      "pr": null,
+      "summary": "Replace the five scheduled-task prompts' embedded rules with pointers to role pages; add triager.md; update how-we-work.md, session-brief.ts.",
+      "notes": null,
+      "taken": "delegated"
     }
   ],
   "decisions": [
