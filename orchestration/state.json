@@ -46389,6 +46389,27 @@
           "text": "\"a dispatch that cannot be made is recorded and tried again later\" (task-loop.md, point 3) states a retry the service never makes, against the same section's D612 sentence."
         }
       ]
+    },
+    {
+      "id": "T1192",
+      "node": "P5-N153",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuzFq2VKK5v1hA87dd",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T22:17:51Z",
+      "closed": null,
+      "base": "1a457684d9a381a7b32393cef8f6a4fd92ecf0c7",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N129, the live nodes' criteria read from their documents, against its outcome and criteria: check the backfill of the criteria field on the live work nodes, its pull request's diff and checks, and report the verdict.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
