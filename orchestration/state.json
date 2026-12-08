@@ -36474,6 +36474,27 @@
       "summary": "Run criteria_from_notes once on the live plan so every node whose note held a criteria list carries it in the criteria field, and record the before/after counts.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1059",
+      "node": "P5-N107",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mtcx9eioYgFD8GLqLi",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T00:58:33Z",
+      "closed": null,
+      "base": "4f8ee533490c126eb874932ca7eafff127946164",
+      "ref": null,
+      "pr": null,
+      "summary": "Implement the read that detects a GitHub Actions run held for owner approval and renders it on the plan page, per D601's current answer.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

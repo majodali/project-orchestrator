@@ -23,7 +23,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [specified]
-- Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing]
 - The project's measures and their trend in the UI (P5-N114) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Fires that start no session: cause fixed and shown in the UI (P2-N252) [majodali/project-orchestrator-service] [executing]
@@ -36,6 +35,7 @@ Gated nodes:
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing] — T1056
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
+- Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T1059
 
 ## In progress, children carry the work
 
