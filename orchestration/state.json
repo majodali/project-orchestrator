@@ -48736,9 +48736,11 @@
         "Fold it into this node"
       ],
       "default": "It stays out of this node and gets its own node when the owner says so",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1066 at close.",
+      "chosen": "It stays out of this node and gets its own node when the owner says so",
+      "decided": "2026-12-08",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 89 of 100. A repeat of the owner's own answer on 2026-12-08: the ETA as a call for help is discussed later and stays out of this node. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null,
       "parked": true
