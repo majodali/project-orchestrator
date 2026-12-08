@@ -51731,6 +51731,16 @@
         "node": "P5-N144"
       },
       "text": "task_close for T1103 on P5-N144 (verify) refused at 2026-12-08T03:56:07Z: majodali/project-orchestrator-service#218 cannot be merged: it conflicts with its base branch. GitHub's own answer: mergeable false, mergeable_state dirty. Nothing wa"
+    },
+    {
+      "id": "IE-103",
+      "at": "2026-12-08T03:59:07Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N262"
+      },
+      "text": "task_close for T1100 on P2-N262 (break down) refused at 2026-12-08T03:59:06Z: majodali/project-orchestrator#274 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothin"
     }
   ]
 }
