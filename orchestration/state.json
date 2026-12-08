@@ -59696,6 +59696,16 @@
         "node": "P5-N152"
       },
       "text": "The repo's pinned playwright 1.65.2 wants chromium_headless_shell-1255; this box carries 1243, so npm run view:browser-checks cannot be run by hand in a cloud session. T1175 hit the same."
+    },
+    {
+      "id": "IE-196",
+      "at": "2026-12-08T17:18:45Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N289"
+      },
+      "text": "task_close for T1188 on P2-N289 (specify) refused at 2026-12-08T17:18:43Z: majodali/project-orchestrator#301 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
     }
   ],
   "flows": {
