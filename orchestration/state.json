@@ -4685,7 +4685,7 @@
       "kind": "work",
       "title": "The weekly improvement review",
       "outcome": "A review runs at least weekly, reads the list, the measures and the whole tree, and puts at most five proposals to the owner.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
       "after": [
@@ -38227,6 +38227,27 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P2-N252 (fires that start no session: cause fixed and shown in the UI) against its criteria and outcome, reading the work in a read-only clone of the service repository.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1079",
+      "node": "P5-N117",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mu7wAWw5QGdJheVRxF",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T02:15:01Z",
+      "closed": null,
+      "base": "48e8ef492850e78645ccb0fbd07fb573befcf464",
+      "ref": null,
+      "pr": null,
+      "summary": "Add the weekly improvement review: a due date in orchestrator.json settings, a review node added under improve.reviewParent when due, and the review's criteria for reading entries, measures and the tree and proposing at most five improvements.",
       "notes": null,
       "taken": "service"
     }
