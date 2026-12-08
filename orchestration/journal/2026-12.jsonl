@@ -5591,3 +5591,4 @@
 {"event":"checks-resumed","ts":"2026-12-08T16:54:36Z","sha":"54d4f5117fed7417d35c852a56de82cdddccf450","parentSha":"d5385c41735cc1356b4d32111e54d9a2db43bf8f","checks":["fire","watch","run-done","triager"]}
 {"ts":"2026-12-08T16:54:45Z","event":"state-written","task":"T1184","node":"P2-N288","stage":null,"role":null,"model":null,"session":"cost hook, session a0b372d7-25c4-5081-8b34-3bf57b5be573","ref":"557d3cc82e42e512c8be2beed77387591583a0ed","note":"task_cost T1184: 80 in, 56752 out, 4357279 cache read, 136681 cache write, claude-opus-5 (transcript)"}
 {"event":"checks-resumed","ts":"2026-12-08T16:55:01Z","sha":"f97bb1c99ab783d671f9e1f9238949324331e38c","parentSha":"0fcf04de8f66d2402de20537d969aa229759fc14","checks":["fire","watch","run-done","triager"]}
+{"event":"checks-resumed","ts":"2026-12-08T16:55:12Z","sha":"61f4a920f8ba5bff86eac525f81e2900b0dd3240","parentSha":"b8877f0947791d3fa27f51b9f4b1bbca35ac7d8e","checks":["fire","watch","run-done","triager"]}
