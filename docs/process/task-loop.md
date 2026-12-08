@@ -362,9 +362,14 @@ function of the node, the point, the workflow and the subject commit,
 so a second attempt on the same key computes the same one — and the
 time; closed by a later line, `tool-run-closed`, carrying that
 identifier and the verdict (`passed`, `failed`, `none` or `unread`),
-and, for `passed` or `failed`, the run's URL and conclusion. Nothing of
-a run ever reaches `orchestration/state.json`; the journal alone
-carries the pair. The opening line is written even when the close or
+and, for `passed` or `failed`, the run's URL and conclusion. This line
+pair is the journal's alone, at all three points, for good. Separately,
+a `verify` close records its verdicts on its own task, as the task's
+own `toolRuns` field in `orchestration/state.json`, by `task_close`,
+and they stay on the closed task's record, read back by `plan_read`,
+`task_open` and `task_next`; the `verify` claim's own answer names each
+tool it dispatched from the dispatch itself, not from the state file.
+The opening line is written even when the close or
 claim that started the tool is itself then refused (D612), so a
 second attempt on the same subject commit finds it and starts nothing
 twice — departing from the habit that a refused call commits nothing.
