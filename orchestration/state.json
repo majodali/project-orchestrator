@@ -52008,9 +52008,11 @@
         "leave the documents as they are and let D655 stand as the only record of the mechanism"
       ],
       "default": "a new node under P5-N096 in majodali/project-orchestrator, planned and executed like any other",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1096 at close.",
+      "chosen": "No node: the attached assistant corrects docs/specs/p5-n096-deployment-wait.md and P5-N107's outcome in one pull request the owner merges",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. ",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D678 - agreed, no node, do it yourself",
       "standing": false,
       "source": null
     },
