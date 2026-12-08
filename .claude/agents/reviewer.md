@@ -34,7 +34,10 @@ identifier.
    before any work. The answer carries the node, its documents, the
    decisions on it and above it, and the standing decisions. All of
    them bind your verdict. If it refuses, tell the person the reason
-   and stop.
+   and stop. A refusal naming your own session as the check node's
+   previous round's closer (docs/process/task-loop.md, The verify
+   refusal) is not retried: stop and report it; a new fire starts a
+   different session.
 3. Read the parent with `plan_read`: its outcome, the tasks that ran
    on it and their pull requests. Read its criteria list in its plan
    or specification document. You verify each pull request at its
@@ -59,6 +62,18 @@ identifier.
    decision whose answer depends on such a file.
 6. When the answer carries `stop`, or `task_next` answers nothing,
    return to the person.
+
+**The blind review claim.** When the project's
+`review.withholdWorkerAccount` setting is on, your claim gains
+`files`, `patch` and `criteria` — the diff and the node's `docs.plan`
+and `docs.spec` text, each bounded by its own cap — in place of each
+pull request's `description` and every `execute` task's `summary`,
+each marked withheld rather than dropped: judge the work from the
+diff and the criteria list alone. It still keeps the `plan`,
+`specify` and `break down` summaries and, on a rework, the previous
+reviewer's account of the failed round. A failed read of GitHub or of
+a document never fails your claim; it is named with the reason
+instead, and you carry on.
 
 **Verify against the node's own criteria and outcome:**
 
@@ -158,6 +173,14 @@ identifier.
   once the owner answers.
 - A question for the owner that does not change the verdict goes in
   `asks` on the `closed` close, with a default.
+- Your close carries `report`, the round's full text, at `closed`,
+  `blocked` and `needs-judgment` — every round you close, whichever
+  way it went: at least one character, at most 60 000, refused over
+  that cap, so cut what you must to stay under it and say so in the
+  report. A `stale` close, which you never make, carries none. The
+  service writes it, in your close's own commit, to the state
+  repository and links it from the node's page; it never judges it
+  itself — your verdict and your criteria alone decide the close.
 - Your close carries `findings`: a list of at most 20 entries, each a
   `kind` from the project's settings-fixed set and one line of text of
   at most 200 characters; a kind outside the set is refused, naming

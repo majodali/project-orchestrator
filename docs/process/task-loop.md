@@ -230,6 +230,77 @@ nowhere (RU-019). The three points where a project's own custom tool
 could run one before, at or after a close are tool points, P6-N007's,
 not this loop's.
 
+### The blind review claim
+
+Rule 1: one setting, under `orchestration/orchestrator.json`'s
+`review` key, read as `fire`, `watch`, `triager` and `measure` are —
+absent, malformed or wrongly typed reads as the defaults and throws
+nothing. Three settings: `withholdWorkerAccount`, `false` as shipped
+and in this project's own file, on purpose (P2-N087), so P2-N051 can
+compare the two regimes; `true` in Allegro's; `diffBytes`, the cap on
+the patch, 40 000; `documentBytes`, the cap on each document, 20 000.
+
+While `withholdWorkerAccount` is on, a `verify` step's claim gains
+three blocks: `files`, each pull request's changed files — path,
+status, a rename's two paths, lines added and removed — whatever the
+diff's size; `patch`, the unified diff in that file order, cut at
+`diffBytes` with one line naming the characters and the files
+dropped; and `criteria`, the text of the node's `docs.plan` and
+`docs.spec` at the claim's commit, each cut at `documentBytes` with
+the same marker. It marks withheld, rather than drops, each pull
+request's `description` and the `summary` of every `execute` task on
+the node, so the answer's shape does not move with the setting, and
+it keeps the `plan`, `specify` and `break down` summaries and, on a
+rework, the previous reviewer's account of the failed round. `patch`
+and `criteria` are bounded by `diffBytes` and `documentBytes` alone,
+not by the claim's envelope budget (P2-N081), so reducing the
+envelope never drops the diff.
+
+A failed read, of GitHub or of a document, never fails a claim: the
+answer names what could not be read and why, and the claim still
+commits.
+
+### The verify refusal
+
+Rule 3: a mend is read by another reviewer. `task_open` of a `verify`
+step is refused when the caller's `session` is the session that
+closed the check node's previous verify — the closed `verify` task on
+it, latest by closing time, whose status is not `stale`. The refusal
+names that task, its session and when it closed. It does not fire on
+the first round, on a task closed `stale` (which no session did), or
+on one whose `session` is null; the answer names the task it read and
+the case it found. No setting turns it off and no project is exempt.
+A refused session stops; every fire starts a new one (P2-N046).
+
+### The higher review
+
+Rule 5: a check node of a parent with work children is a **higher
+review**, derived at the claim and at the fire, carrying no new field
+in the state. Its claim answers the parent's `questions` and says so;
+where the parent carries none, it names the parent's `docs.spec`
+instead. The service fires such a check node's `verify` through the
+`reviewer-higher` target of the node's repository in `fire`, falling
+back to `reviewer` when none is configured and saying in the fire
+report which it used.
+
+### The review report
+
+Rule 6: every round kept in full where the owner can read it. A
+`verify` close carries `report`, the round's full text: at least one
+character, at most 60 000, refused over that naming the cap. It is
+required at `closed`, `blocked` and `needs-judgment` — every round,
+whichever way it went; a `stale` close, which no session makes,
+carries none.
+
+The service writes it, in the close's own commit, to the state
+repository at `orchestration/reviews/<verified node>/<round>-<task>.md`,
+the round being the count of `verify` tasks on that check node
+including this one. The file opens with the node, the check node, the
+task, status, session, model, date and pull requests, then the report
+verbatim. No rendering shows it, so invariant 9 holds and nothing
+migrates. The node's page in the view links every round, newest
+first, with its round number, task, status and date.
+
 ### Stop conditions as code
 
 Each returns the session to the owner: the next step unavailable, the
