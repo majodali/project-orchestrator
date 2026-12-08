@@ -38353,6 +38353,27 @@
       "summary": "Add the withholding/blind-review claim, verify refusal, higher review and review report to the task loop, how-we-work, reviewer/planner role pages and vocabulary (D616); bump the service pin.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1081",
+      "node": "P5-N107",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtF8UnEPWgzh44pAx1",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T02:27:23Z",
+      "closed": null,
+      "base": "923e95d2ad72d345d9950ac85c8319f033a65c1b",
+      "ref": null,
+      "pr": null,
+      "summary": "Continue execute on P5-N107 after D655: finish deployment-wait webhook work on PR #212 now that the specification will be corrected to match the webhook mechanism already built.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
