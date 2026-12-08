@@ -4601,3 +4601,4 @@
 {"ts":"2026-12-08T04:01:04Z","event":"fired-session","node":"P5-N141","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","sessionId":"cse_015Vm2MsxoE5WCTnUQ2XB3fn","sessionUrl":"https://claude.ai/code/cse_015Vm2MsxoE5WCTnUQ2XB3fn"}
 {"ts":"2026-12-08T04:01:04Z","event":"fired","node":"P2-N256","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
 {"ts":"2026-12-08T04:01:04Z","event":"fired-session","node":"P2-N256","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","sessionId":"cse_015Vm2MtcxeWrQayCKVZkbba","sessionUrl":"https://claude.ai/code/cse_015Vm2MtcxeWrQayCKVZkbba"}
+{"ts":"2026-12-08T04:01:37Z","event":"merge-refused","node":"P2-N261","task":"T1105","session":"session_015Vm2Mu5JuZHz18YsXByCB1","ref":"majodali/project-orchestrator#275","mergeable":true,"mergeableState":"unstable","mergeCall":null,"reason":"its checks are failing or still running","rules":null}
