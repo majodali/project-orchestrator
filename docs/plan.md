@@ -45,6 +45,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- The rework rule on the pages (P2-N256) [verifying]
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing]
 - The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [verifying]
 
@@ -56,7 +57,6 @@ Gated nodes:
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1086
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
-- Verification of The rework rule on the pages (P2-N278) [specified] — T1142
 - Scheduled task prompts reduced to a few lines (P2-N265) [planned] — T1144
 - A write answered as soon as it commits (P2-N276) [majodali/project-orchestrator-service] [executing] — T1146
 
@@ -80,7 +80,6 @@ Gated nodes:
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Plan state held in the service's store and mirrored to git (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - A rework in its own pull request (P2-N254) [broken-down]
-- The rework rule on the pages (P2-N256) [verifying]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [broken-down]
 - A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [broken-down]
@@ -108,6 +107,7 @@ Gated nodes:
 ## Blocked
 
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
+- Verification of The rework rule on the pages (P2-N278) [specified] — T1142: Criterion 9 not met: docs/open-risks.md R24's Status says the recorded-round criterion is still open and a needs-judgment ask, which the same pull request's record contradicts. Criteria 1-8 and 10 met. PR #260 also conflicts with main in docs/open-risks.md (mergeable false, dirty). Rework: correct R24's status and resolve that conflict.
 - Verification of The deadline rule and the progress report in the service (P2-N277) [majodali/project-orchestrator-service] [specified] — T1132: Every criterion met on PR #224 at 3fe6606: build, 2107 tests, lint and format pass; plan-state check accepts the three new fields with no rendering drift. Blocked only because the pull request cannot be merged - it conflicts with main in loop.ts, stateTools.ts and loopFixes.test.ts. Rework: merge main, keeping both sides.
 
 ## The plan
@@ -628,7 +628,7 @@ Documents: [plan](plans/orchestration-service.md).
     The task loop, the merging page and the implementer's and reviewer's pages state the rework rule and the superseded pull request, and a recorded round shows one rework taken end to end with no permission refusal.
     after P2-N255 · [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md)
     Note: Child 2 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the ten items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 1, 2, 3, 4, 10 (the sentence), 13, 14, 15, 16 and 17. After P2-N255, so this repository never documents behaviour that is not deployed, and so the recorded round exercises the deployed behaviour. No acceptance check: the evidence is the recorded round, not a command. D617 is parked and open on whether the re-offered execute step takes the same rule; if it is answered "the same rule, under this node" before this child's execute step, that sentence belongs on these same pages in the same pull request, and the criteria below do not presuppose it.
-    - check: **Verification of The rework rule on the pages** (P2-N278, specified)
+    - check: **Verification of The rework rule on the pages** (P2-N278, specified, blocked: T1142: Criterion 9 not met: docs/open-risks.md R24's Status says the recorded-round criterion is still open and a needs-judgment ask, which the same pull request's record contradicts. Criteria 1-8 and 10 met. PR #260 also conflicts with main in docs/open-risks.md (mergeable false, dirty). Rework: correct R24's status and resolve that conflict.)
       P2-N256 is verified against its outcome.
       [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md)
 - **A write that answers an error only when nothing was committed** (P2-N258, done 2026-12-08) [majodali/project-orchestrator-service]
