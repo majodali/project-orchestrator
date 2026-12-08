@@ -34934,7 +34934,7 @@
       "id": "T1012",
       "node": "P6-N051",
       "step": "execute",
-      "status": "open",
+      "status": "stale",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqpFDGnCzCQz33fL3v",
@@ -34943,11 +34943,11 @@
         "out": null
       },
       "opened": "2026-12-07T05:12:20Z",
-      "closed": null,
+      "closed": "2026-12-08T00:49:59Z",
       "base": "1a4e063ac2fbefa903d6c00116f1690bf998d106",
       "ref": null,
       "pr": null,
-      "summary": "Implement the verify refusal (second verify by the same session) and the parent's higher-review check-node fire, per P6-N009's spec, child A2.",
+      "summary": "Closed by the attached assistant at the owner's instruction (\"Yes, go ahead and close them.\"): the session that opened this task ended without working or closing it, and no session holds it.",
       "notes": null,
       "taken": "service"
     },
