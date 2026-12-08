@@ -36,7 +36,6 @@ Gated nodes:
 ## In flight
 
 - Verification of The tool point after the merge (P6-N065) [majodali/project-orchestrator-service] [specified] — T1089
-- Verification of The review rules in the process pages (P6-N066) [specified] — T1094
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1086
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
@@ -49,8 +48,7 @@ Gated nodes:
 - Requirements for adoption by Allegro (P6-N001) [broken-down]
 - Running custom tools at set points in a node's work (P6-N007) [broken-down]
 - The tool point after the merge (P6-N059) [majodali/project-orchestrator-service] [verifying]
-- Review rules: blind review, refusal and higher review (P6-N009) [broken-down]
-- The review rules in the process pages (P6-N053) [verifying]
+- Review rules: blind review, refusal and higher review (P6-N009) [verifying]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
@@ -1304,7 +1302,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   - **A verify close that finds its pull requests already merged** (P6-N040, done 2026-12-05) [majodali/project-orchestrator-service]
     A verify close whose pull requests are all merged already does the done move in that commit, as criterion 8 of the merge rule's specification says, so an owner-approves node is not held gated for a merge that has happened.
     Note: Added at the owner's instruction, 2026-12-05 (D524, raised by the implementer of P6-N028 at T807 and answered as its default). This node's plan needs no file (D137, standing): docs/specs/p6-n008-merge-rule-on-a-node.md, criterion 8, is its specification. One pull request in majodali/project-orchestrator-service. It starts by itself (D204). Why. P6-N027 is done and its task summaries say all fourteen criteria of the specification were met. T807's session read the compiled model: closeOut's verify case and mergesAtClose consult only deferredCauses (the merge rule, parked decisions), never GitHub's merged state, so an owner-approves node always holds gated at that close even when every pull request is merged. Criterion 8 was claimed and not built. Criteria. 1. Criterion 8 of the specification is built as written: at a verify close closed, when every pull request the node's tasks carry is already merged, the done move happens in that commit and no hold is written. 2. The merged state is read from where the service already reads it at close, with no new grant; the pull request says how many GitHub requests the read adds. 3. One pull request unmerged among several keeps today's behaviour. Tests cover all merged, one unmerged, and a node with no pull request. 4. docs/process/merging.md in majodali/project-orchestrator describes the narrower behaviour today; the pull request names the sentence that must change there, and that change is an ask at close, not made from this repository. 5. P6-N027's record is not rewritten: this node's own record says what was claimed and what was built. 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format and the browser checks pass on the pull request.
-- **Review rules: blind review, refusal and higher review** (P6-N009, broken-down)
+- **Review rules: blind review, refusal and higher review** (P6-N009, verifying)
   A verify claim can withhold the worker's account, a verify is refused to the session that closed the previous one, a parent is verified against its specification's questions, and every round is kept as a file.
   after P6-N006 · [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules.md)
   Note: Slot C5 of P6-N001's plan (docs/plans/p6-n001-adoption-by-allegro.md, The children) and of its specification (docs/specs/p6-n001-adoption-by-allegro.md). Read both before planning this node; P6-N001's note holds the owner's words verbatim, including the settlement of the review rules, 1 to 6 ("4 all agreed"). Four mechanisms: the project setting that gives a verify claim the diff, the criteria, the acceptance check and the check results and omits the pull request's description and the worker's close summary, on for Allegro and off here (P2-N087 gave this project's reviewers the description on purpose, and P2-N051 can compare the two); the refusal of a verify from the session that closed the node's previous verify; the parent's check node verified after its children on its own scheduled task, against the questions its specification fixes; and every review round written as a file in the state repository and linked from the node in the view. Rule 4, that the session handing out the work writes no code, needs no mechanism: the service hands out the work and writes none, and for Allegro each pull request and each conflict becomes a node. Waits for P6-N006, the acceptance check, which a withholding verify claim must carry. Changes docs/process/task-loop.md as well as the service, so its plan step cuts one child per repository. Criteria are written at this node's own plan step. Entered by the break down step, T559.
@@ -1320,13 +1318,10 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     Every review round is carried in full at the verify close and written as a file in the state repository, linked from the node's page in the view.
     [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
     Note: Slot A3 of P6-N009 (its specification, The children as field values). Criteria: the ten of Criteria of child A3, the review round as a file, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The review round as a file, unreopened. Waits for nothing: it changes the verify close, not the claim (RU-018). Its writable-allowlist criterion is covered in this repository by child B's pin bump, with no change to .github/ (P2-N141). No fence (D609, open on P5-N096). No acceptance check (D532).
-  - **The review rules in the process pages** (P6-N053, verifying)
+  - **The review rules in the process pages** (P6-N053, done 2026-12-08)
     This repository's process pages, role pages and vocabulary carry the withholding claim, the verify refusal, the higher review and the review report, and the service pin is bumped.
     after P6-N050, P6-N051, P6-N052 · [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules.md)
     Note: Slot B of P6-N009 (its specification, The children as field values). Criteria: the fourteen of Criteria of child B in docs/specs/p6-n009-review-rules.md. Waits for P6-N050, P6-N051 and P6-N052, which it describes and whose commit its pin must carry. Fence p6-n009-pages, derived from orchestrator-repo by T983. Criterion 10 follows D616, a vocabulary row for each term it ratifies and none for one it strikes; criterion 14 keeps this project's own withholdWorkerAccount off on purpose (P2-N087, P2-N051). No acceptance check (D532).
-    - check: **Verification of The review rules in the process pages** (P6-N066, specified)
-      P6-N053 is verified against its outcome.
-      [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules.md)
 - **Parked decisions, the budget and the run** (P6-N010, done 2026-12-03) [majodali/project-orchestrator-service]
   A parked decision stops no step and blocks only its node's merge, a budget on a parent stops further fires and opens one decision, and a run's end wakes the attached assistant.
   [plan](plans/p6-n010-parked-decisions-and-runs.md), [spec](specs/p6-n010-parked-decisions-and-runs.md)

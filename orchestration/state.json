@@ -1271,7 +1271,7 @@
       "kind": "work",
       "title": "Review rules: blind review, refusal and higher review",
       "outcome": "A verify claim can withhold the worker's account, a verify is refused to the session that closed the previous one, a parent is verified against its specification's questions, and every round is kept as a file.",
-      "stage": "broken-down",
+      "stage": "verifying",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator",
       "criteria": [
@@ -1482,7 +1482,7 @@
       "kind": "work",
       "title": "The review rules in the process pages",
       "outcome": "This repository's process pages, role pages and vocabulary carry the withholding claim, the verify refusal, the higher review and the review report, and the service pin is bumped.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N009",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
@@ -1556,7 +1556,7 @@
         "plan": "docs/plans/p6-n009-review-rules.md",
         "spec": "docs/specs/p6-n009-review-rules.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": "Slot B of P6-N009 (its specification, The children as field values). Criteria: the fourteen of Criteria of child B in docs/specs/p6-n009-review-rules.md. Waits for P6-N050, P6-N051 and P6-N052, which it describes and whose commit its pin must carry. Fence p6-n009-pages, derived from orchestrator-repo by T983. Criterion 10 follows D616, a vocabulary row for each term it ratifies and none for one it strikes; criterion 14 keeps this project's own withholdWorkerAccount off on purpose (P2-N087, P2-N051). No acceptance check (D532)."
     },
     {
@@ -1564,8 +1564,27 @@
       "kind": "check",
       "title": "Verification of The review rules in the process pages",
       "outcome": "P6-N053 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N053",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n009-review-rules.md",
+        "spec": "docs/specs/p6-n009-review-rules.md"
+      },
+      "done": "2026-12-08",
+      "note": null
+    },
+    {
+      "id": "P6-N067",
+      "kind": "check",
+      "title": "Verification of Review rules: blind review, refusal and higher review",
+      "outcome": "P6-N009 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N009",
       "repository": "majodali/project-orchestrator",
       "after": [],
       "hold": null,
@@ -39003,7 +39022,7 @@
       "id": "T1094",
       "node": "P6-N066",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MueYB9wZy8Mg7wDKhP",
@@ -39012,13 +39031,31 @@
         "out": null
       },
       "opened": "2026-12-08T03:23:21Z",
-      "closed": null,
+      "closed": "2026-12-08T03:35:54Z",
       "base": "7a0ec628f5cd710cab5fcbc2f75553b9e139cf7e",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P6-N053, The review rules in the process pages, against its criteria and outcome.",
+      "ref": "23e0cf1d253aa48ea30e2bac4bc0b737f4e920a9",
+      "pr": "majodali/project-orchestrator#272",
+      "summary": "All fourteen criteria met. The pages carry the blind review claim, the verify refusal, the higher review and the review report; `questions` is in the state model; the vocabulary has D616's three rows; the pin is e4b7bfa, which carries A1, A2 and A3. check, test, lint, format and sync_agents --check all pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "A1's cut marker reads \"N more characters cut\" while N is droppedBytes (service src/review/cut.ts:34,61). task-loop.md carries the plan's wording, so the slip is A1's."
+        },
+        {
+          "kind": "documentation",
+          "text": "task-loop.md says withholdWorkerAccount is false \"in this project's own file\", but orchestration/orchestrator.json carries no review key; it reads false by default. Off either way."
+        },
+        {
+          "kind": "documentation",
+          "text": "task-loop.md and the plan say withholdWorkerAccount is \"true in Allegro's\". majodali/allegro-plan has no such file yet (P6-N004 awaits the owner), so the clause states an intention."
+        },
+        {
+          "kind": "process",
+          "text": "Main's history was rewritten while T1080's PR #269 was open, so T1093 cherry-picked its content onto current main. #269 is closed; branch t1080-p6-n053-review-pages is left behind."
+        }
+      ]
     },
     {
       "id": "T1095",
