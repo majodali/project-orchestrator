@@ -273,6 +273,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The deploy roles' policies in source control** (P2-N232) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-iam-in-source-control.md).
 - [x] **Rerunning a failed run from the UI** (P2-N234) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
 - [x] **A stack's last failure in plain words** (P2-N235) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
+- [x] **Fires that start no session: cause fixed and shown in the UI** (P2-N252) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The superseded pull request in the service** (P2-N255) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md).
 
 ## Upcoming
@@ -332,7 +333,6 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The rest of the hand-set configuration in source control** (P2-N237) [majodali/project-orchestrator-service] — When: after P2-N233. Status: identified, waiting on a dependency. Pointer: [plan](plans/p2-n223-aws-operations.md), [spec](specs/p2-n223-aws-operations.md).
 - [ ] **Diagnosis of a service error from its own log** (P2-N262) [majodali/project-orchestrator-service] — When: not dated. Status: planned, ready, starts automatically. Pointer: [plan](plans/p2-n262-service-errors.md).
 - [ ] **Preview stacks made on demand, one for each verification** (P2-N251) [majodali/project-orchestrator-service] — When: after P2-N233. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
-- [ ] **Fires that start no session: cause fixed and shown in the UI** (P2-N252) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **A rework in its own pull request** (P2-N254) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md).
 - [ ] **The rework rule on the pages** (P2-N256) — When: not dated. Status: executing, ready, starts automatically. Pointer: [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md).
 - [ ] **A write that answers an error only when nothing was committed** (P2-N258) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: `orchestration/state.json`.

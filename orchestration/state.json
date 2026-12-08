@@ -11554,7 +11554,7 @@
       "kind": "work",
       "title": "Fires that start no session: cause fixed and shown in the UI",
       "outcome": "When the service fires a scheduled task and no session takes the step, the cause is known, task_open never answers Internal Server Error for it, and the step is fired again without the owner.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -11565,7 +11565,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": "Added at the owner's instruction, 2026-12-06 (D581, answered B; D529: the fault has stopped tasks). The evidence: the journal's fired lines with no fired-session line after them, P2-N247 verify at 2026-12-06T00:45Z and 01:57Z (D577, unverified for 20 hours), P2-N250 verify at 06:10Z and 20:41Z, P2-N233 execute at 20:42Z, P2-N231 at 04:08Z and P5-N087 at 20:38Z (these two did open tasks). In T923 task_open answered HTTP 500 twice when taken was omitted and no fired-session line existed, and committed when taken was named. Several of these fires went to one scheduled task within the same minute as another.\n\nCriteria:\n1. The cause of a fired line with no fired-session line is found and named in the pull request, with the scheduled-task service's own answer to such a fire quoted.\n2. task_open with taken omitted and no fired-session line answers a committed claim or a refusal in words, never HTTP 500; a test covers it.\n3. A fire that started no session is not counted as an attempt a session wasted: the step is fired again after a bounded wait, and the journal says so.\n4. Fires to one scheduled task are spaced or queued if criterion 1 shows closeness in time is the cause.\n5. A recorded run on the live project shows a step that met the fault being taken without the owner (RU-019).\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137)."
     },
     {
@@ -11573,7 +11573,7 @@
       "kind": "check",
       "title": "Verification of Fires that start no session: cause fixed and shown in the UI",
       "outcome": "P2-N252 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N252",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -11584,7 +11584,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -38213,7 +38213,7 @@
       "id": "T1078",
       "node": "P2-N264",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrceypDmNUgeSyYeiJ",
@@ -38222,13 +38222,31 @@
         "out": null
       },
       "opened": "2026-12-08T02:11:27Z",
-      "closed": null,
+      "closed": "2026-12-08T02:20:46Z",
       "base": "ce6e4f8d8d05d7268f6d2430de7c01bb96a4bd7b",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N252 (fires that start no session: cause fixed and shown in the UI) against its criteria and outcome, reading the work in a read-only clone of the service repository.",
+      "ref": "5cd902481a003d7eb1c389a033c6fda5d1b4e714",
+      "pr": "majodali/project-orchestrator-service#179",
+      "summary": "Verified P2-N252 at PR #179 head 5cd9024 in a read-only clone. Criteria 1-3 met and accepted by D595, 4 void by D596, 5 waived by D595, 6 met: no assertion removed, the one changed expectation named. Build, test (151 files, 1894 passed), lint, format pass. Four findings recorded.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "defect",
+          "text": "src/httpApp.ts: mcpFaultResponse is only in the catch around transport.handleRequest; a throw in peekToolCall, server.connect or the finally closes still gets Hono's bare 500; no app.onError."
+        },
+        {
+          "kind": "defect",
+          "text": "No improvement entry matches \"Unhandled error:\" (75 entries), so the catch #179 amends has never fired live; the observed 500 body is the HTTP API's JSON, as P2-N258's note already says."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 3 says a sessionless fire is not counted as a wasted attempt, but a session-unconfirmed line puts that fire in decide.ts countableBare at once, reaching too-many-attempts sooner."
+        },
+        {
+          "kind": "documentation",
+          "text": "PR #179 names Hono's c.text(\"Internal Server Error\",500) as the live fault; the recorded bodies (IE-66, IE-73, this task's own claim) are JSON {\"message\":...}, which a different producer answers."
+        }
+      ]
     },
     {
       "id": "T1079",
@@ -49612,6 +49630,16 @@
         "node": "P5-N107"
       },
       "text": "task_close for T1059 on P5-N107 (execute) refused at 2026-12-08T01:37:10Z: task T1059 is needs-judgment, not open"
+    },
+    {
+      "id": "IE-76",
+      "at": "2026-12-08T02:20:46Z",
+      "source": "session",
+      "by": "session_015Vm2MrceypDmNUgeSyYeiJ",
+      "place": {
+        "node": "P2-N264"
+      },
+      "text": "task_open for T1078 on P2-N264 answered {\"message\":\"Internal Server Error\"} after committing the claim at 02:11:33Z; no \"Unhandled error:\" symptom was recorded (P2-N258's subject)."
     }
   ]
 }

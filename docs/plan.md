@@ -54,7 +54,6 @@ Gated nodes:
 - Ideal flow defined for a process, with departures measured (P5-N116) [majodali/project-orchestrator-service] [executing] — T1076
 - The weekly improvement review (P5-N117) [majodali/project-orchestrator-service] [executing] — T1079
 - Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service] [identified] — T1077
-- Verification of Fires that start no session: cause fixed and shown in the UI (P2-N264) [majodali/project-orchestrator-service] [specified] — T1078
 
 ## In progress, children carry the work
 
@@ -76,7 +75,6 @@ Gated nodes:
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Plan state held in the service's store and mirrored to git (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
-- Fires that start no session: cause fixed and shown in the UI (P2-N252) [majodali/project-orchestrator-service] [verifying]
 - A rework in its own pull request (P2-N254) [broken-down]
 - A write that answers an error only when nothing was committed (P2-N258) [majodali/project-orchestrator-service] [verifying]
 
@@ -650,11 +648,9 @@ Documents: [plan](plans/orchestration-service.md).
   A verification that needs a preview gets a stack of its own, made when asked for and deleted when the verification is done, several at once, with no reservation to wait for.
   after P2-N233
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "We should consider having preview stacks spun up on demand, including allowing multiple simultaneously. I would have been concerned about spin up time, but if a reservation takes 30m or so, then there's really no question. Preview stacks should be deleted once the preview is done. Preview reservations look like an unnecessary bottleneck." The 30 minutes was the assistant's estimate for one hand-made record, not a reservation's length; the owner confirmed the node after that correction. It replaces the preview reservation (P2-N121). What its plan step must settle, from docs/plans/p2-n121-preview-reservation.md, Option C: the fixture, since every preview writes to majodali/orchestrator-preview and two at once collide there; the endpoint, since PREVIEW_DEPLOYS names one fixed endpoint and the service holds no AWS credential to read a stack's outputs (D544); the preview deploy role, scoped to one stack name and with no right to delete, which P2-N223 now changes by a pull request the owner approves; names against IAM's 64-character limit; a sweep for stacks a failed run leaves behind; and the measured time to make a new stack. It waits for P2-N233, the first apply of the roles from source control.
-- **Fires that start no session: cause fixed and shown in the UI** (P2-N252, verifying) [majodali/project-orchestrator-service]
+- **Fires that start no session: cause fixed and shown in the UI** (P2-N252, done 2026-12-08) [majodali/project-orchestrator-service]
   When the service fires a scheduled task and no session takes the step, the cause is known, task_open never answers Internal Server Error for it, and the step is fired again without the owner.
   Note: Added at the owner's instruction, 2026-12-06 (D581, answered B; D529: the fault has stopped tasks). The evidence: the journal's fired lines with no fired-session line after them, P2-N247 verify at 2026-12-06T00:45Z and 01:57Z (D577, unverified for 20 hours), P2-N250 verify at 06:10Z and 20:41Z, P2-N233 execute at 20:42Z, P2-N231 at 04:08Z and P5-N087 at 20:38Z (these two did open tasks). In T923 task_open answered HTTP 500 twice when taken was omitted and no fired-session line existed, and committed when taken was named. Several of these fires went to one scheduled task within the same minute as another. Criteria: 1. The cause of a fired line with no fired-session line is found and named in the pull request, with the scheduled-task service's own answer to such a fire quoted. 2. task_open with taken omitted and no fired-session line answers a committed claim or a refusal in words, never HTTP 500; a test covers it. 3. A fire that started no session is not counted as an attempt a session wasted: the step is fired again after a bounded wait, and the journal says so. 4. Fires to one scheduled task are spaced or queued if criterion 1 shows closeness in time is the cause. 5. A recorded run on the live project shows a step that met the fault being taken without the owner (RU-019). 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
-  - check: **Verification of Fires that start no session: cause fixed and shown in the UI** (P2-N264, specified) [majodali/project-orchestrator-service]
-    P2-N252 is verified against its outcome.
 - **A rework in its own pull request** (P2-N254, broken-down)
   A fired session's rework opens a pull request of its own, branched from the pull request under review and carrying its commits, and the service closes the superseded one and merges only the newest.
   [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md)
