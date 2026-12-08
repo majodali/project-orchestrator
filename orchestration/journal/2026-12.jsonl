@@ -4339,3 +4339,4 @@
 {"ts":"2026-12-08T02:25:51Z","event":"fired","node":"P5-N107","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","session":"session_015Vm2MrvZk6dF4Jx7LXS9AR"}
 {"ts":"2026-12-08T02:26:18Z","event":"state-written","task":null,"node":"P2-N261","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"810c006136b8ff41842cb5a863fa26440b7fd134","note":"decision_close D653: No: 24 hours stays absolute and task_progress's answer says so [no task; the owner's instruction: \"2. Agreed on all points, let's try it.\"]"}
 {"ts":"2026-12-08T02:26:30Z","event":"fired","node":"P5-N121","step":"specify","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"session_015Vm2MrvZk6dF4Jx7LXS9AR"}
+{"ts":"2026-12-08T02:26:30Z","event":"fired-session","node":"P5-N121","step":"specify","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2MqHBRcK8n7tyTGXf6j","sessionUrl":"https://claude.ai/code/cse_015Vm2MqHBRcK8n7tyTGXf6j"}
