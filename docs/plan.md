@@ -27,7 +27,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- Fires that start no session: cause fixed and shown in the UI (P2-N252) [majodali/project-orchestrator-service] [executing]
 - The rework rule on the pages (P2-N256) [executing]
 
 ## In flight
@@ -39,6 +38,7 @@ Gated nodes:
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T1059
 - The project's measures and their trend in the UI (P5-N114) [majodali/project-orchestrator-service] [verifying] — T1064
 - Service errors logged, listed in the UI and diagnosed by a devops agent (P2-N262) [majodali/project-orchestrator-service] [identified] — T1062
+- Fires that start no session: cause fixed and shown in the UI (P2-N252) [majodali/project-orchestrator-service] [executing] — T1069
 - A write that answers an error only when nothing was committed (P2-N258) [majodali/project-orchestrator-service] [executing] — T1067
 - Tasks closed early when their session goes quiet (P2-N261) [majodali/project-orchestrator-service] [identified] — T1066
 
