@@ -1076,7 +1076,7 @@
       "kind": "work",
       "title": "The tool points in the process pages",
       "outcome": "This repository's process pages, role pages and vocabulary carry the field, the three points and the term, and the service pin is bumped.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N007",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
@@ -1155,6 +1155,25 @@
       },
       "done": null,
       "note": "Slot B of P6-N007's specification (docs/specs/p6-n007-tool-points-on-a-node.md, The children as field values). Its criteria are the fifteen of docs/specs/p6-n007-tool-points-in-the-pages.md, Criteria of child B — not the node specification, which the table's \"this document\" cell named by carry-over from P6-N006, whose child B's criteria did sit in its node specification. T1027 corrected both cells in that table.\n\nThe pages of what A1 to A4 enforce: `tools` in the state model's field rules, the five checks and the three points in the task loop, the tool run's line pair, three sentences in how we work, the **tool run** vocabulary row citing D611, the three role pages, and the service pin bumped to a commit carrying all four. It records that this project adopts no custom tool and why: its checks already run on every pull request and on `main`, and Allegro is the first user.\n\nIts fence is `p6-n006-pages-and-copies`, not the `p6-n007-pages` the specification names. The reason is D580, on P6-N045, which is this child's own position: criterion 12 edits `.claude/agents/*.md` and criterion 14 requires `node plugin/scripts/sync_agents.ts --check` to report the plugin's copies current, so the generated copies under `plugin/agents/` must be written in the same pull request, and the specification's four entries — `docs/`, `.claude/`, `package.json`, `package-lock.json` — admit none of them. D580 answered that by adding a derived fence of `orchestrator-repo` that also selects `plugin/agents/`, which is `p6-n006-pages-and-copies`; its resolved include is exactly this child's work. A fence may serve several nodes, so T1027 added none and set that one, as P5-N099's and P5-N093's specify steps did for the same reason. Nothing here widens what a task may touch, so nothing is the owner's.\n\nAfter P6-N058 and P6-N059: it describes what all four service children enforce, and the pin it bumps cannot name a commit before them. No acceptance check, for D532's reason. Entered specified by T1027, so it offers execute."
+    },
+    {
+      "id": "P6-N074",
+      "kind": "check",
+      "title": "Verification of The tool points in the process pages",
+      "outcome": "P6-N060 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N060",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n007-tool-points-on-a-node.md",
+        "spec": "docs/specs/p6-n007-tool-points-in-the-pages.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N008",
@@ -46145,7 +46164,7 @@
       "id": "T1189",
       "node": "P6-N060",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtnTeWUe1ZwNEwYzxv",
@@ -46154,11 +46173,11 @@
         "out": null
       },
       "opened": "2026-12-08T17:08:47Z",
-      "closed": null,
+      "closed": "2026-12-08T17:19:34Z",
       "base": "6a23b6fd3fcf36cc09271c24e1db12c5f384d579",
-      "ref": null,
-      "pr": null,
-      "summary": "Add the tools field, three tool points, and tool-run vocabulary to process pages, role pages, and bump the service pin per P6-N007 child B.",
+      "ref": "45094807c5a19d1bbba9d5088dd669a3b91c362a",
+      "pr": "majodali/project-orchestrator#302",
+      "summary": "Added the tools field to state-model.md; renamed the execute close's checks to five and added the tool points (before-close, at verification, after merge, the tool-run line pair) to task-loop.md; named the points in how-we-work.md; added the tool-run vocabulary row (D611); updated the role pages; bumped the service pin to 081b3f7 (carries A1-A4).",
       "notes": null,
       "taken": "service"
     },
