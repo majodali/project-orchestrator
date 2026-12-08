@@ -10583,6 +10583,25 @@
       "note": "Slot C5 of P2-N223's breakdown (T857, 2026-12-05). The only child entering identified: its criteria are not written, because the GitHub App permission its comparison needs must be settled first (docs/specs/p2-n223-aws-operations.md, \"What this document does not settle\"). Its plan step settles that and asks the owner if a new App permission is wanted; the outcome above is the specification's sentence, to be confirmed or reframed there.\n\ndocs/specs/p2-n223-aws-operations.md carries its scope, not its criteria.\n\nNever a secret value, only a secret's name (S-001); the node's first item is the two repository variables AWS_OPS_ROLE_ARN and AWS_OPS_READ_ROLE_ARN, which the owner sets at O11.\n\nWaits for C1b (P2-N233): the variables it declares are the ones O11 creates."
     },
     {
+      "id": "P2-N262",
+      "kind": "work",
+      "title": "Service errors logged, listed in the UI and diagnosed by a devops agent",
+      "outcome": "Every service error is logged and listed in the UI, including a request killed at its time limit, and a devops agent diagnoses errors through a read-only service tool over CloudWatch and the stack, holding no AWS credentials.",
+      "stage": "identified",
+      "parent": "P2-N223",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-08 (improvement entry IE-69). The owner's words: \"How do we log and diagnose service errors? At the moment they are effectively ignored. At a minimum we should be logging every error, and listing them in the UI. A better solution is to have a devops agent that can query cloudwatch logs and have broad read-only access to the AWS account in order to triage and diagnose errors, track issues and implement or recommend changes to the stack to address them - including to improve observability.\"\n\nWhat prompted it: the cause of the writes that answer an error after committing (P2-N258) was found only when the owner read CloudWatch by hand; the function logs nothing of its own, and six requests in one hour were killed at 29 seconds with memory full.\n\nTwo steps, both agreed by the owner. Step one: every error is logged and the UI lists them. A killed request cannot log itself, so the service reads its own CloudWatch log group for timeouts; that needs one read permission on its role, a change to ops/iam applied through the ops workflow the owner approves (P2-N223). Step two: the devops agent, working through the service: a read-only tool that queries CloudWatch and stack state under the service's own role, used by the operations role, so no session holds AWS credentials (D148). Access wider than the service's own logs and stack is a grant and stays the owner's decision (D204); the plan step names exactly what is read. P2-N258's criterion 7 adds the per-step write log this node builds on.\n\nNo secret and no file content is ever logged or shown. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request."
+    },
+    {
       "id": "P2-N251",
       "kind": "work",
       "title": "Preview stacks made on demand, one for each verification",
