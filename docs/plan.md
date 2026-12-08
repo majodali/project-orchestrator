@@ -27,7 +27,6 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing]
-- The stored prompts' rules on the role pages (P2-N281) [executing]
 
 ## In flight
 
@@ -38,6 +37,7 @@ Gated nodes:
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying] — T1178
 - Verification of A rework in its own pull request (P2-N279) [specified] — T1176
 - Verification of A deadline on each open task, from the node's estimate and the session's ETA (P2-N287) [majodali/project-orchestrator-service] [specified] — T1172
+- The stored prompts' rules on the role pages (P2-N281) [executing] — T1180
 
 ## In progress, children carry the work
 
