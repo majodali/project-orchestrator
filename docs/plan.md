@@ -33,6 +33,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The review rules in the process pages (P6-N053) [executing]
+- Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [verifying]
 - Complexity and delivered value recorded on a node (P5-N141) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [planned]
@@ -46,7 +47,6 @@ Gated nodes:
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - Verification of The review of the entire tree's titles and when it recurs (P5-N136) [specified] — T1087
-- Verification of Deployments waiting for your approval, listed on the plan page (P5-N138) [majodali/project-orchestrator-service] [specified] — T1088
 - Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service] [broken-down] — T1090
 - The rework rule on the pages (P2-N256) [executing] — T1082
 
@@ -61,7 +61,6 @@ Gated nodes:
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
 - Recurring review of all node titles (P5-N093) [verifying]
 - Workflow runs awaiting the owner's approval shown in the UI (P5-N096) [majodali/project-orchestrator-service] [broken-down]
-- Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [verifying]
 - Continual improvement built into the orchestrator (P5-N101) [broken-down]
 - Ideal flow defined for a process, with departures measured (P5-N116) [majodali/project-orchestrator-service] [verifying]
 - The weekly improvement review (P5-N117) [majodali/project-orchestrator-service] [verifying]
@@ -99,6 +98,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of Deployments waiting for your approval, listed on the plan page (P5-N138) [majodali/project-orchestrator-service] [specified] — T1088: Criterion 12 not met: the plan page's "Deployments waiting for your approval" row links the run without target="_blank" rel="noopener", which criterion 12 and the plan's criterion 4 both require (P5-N089, criterion 1). deploymentWaitsSection's newTab is false at both treePage.ts call sites. Every other criterion met, the six D655 corrected included.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -1120,7 +1120,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The plan page lists every workflow run GitHub holds for the owner's approval, with its repository, workflow, environment, head commit, waiting time and a link to the run, read on the page's own load and recorded in the journal.
     [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md)
     Note: Child A of P5-N096, entered by the break down step T960, 2026-12-07. Criteria: the nineteen of "Criteria of child A, the read and the plan page's section" in docs/specs/p5-n096-deployment-wait.md, read with the sections of that document they rest on. Work in majodali/project-orchestrator-service, one pull request. It starts by itself (D204): no new App permission, no new credential, no spending. D601, parked and open on P5-N096, is this child's: its three options are where the read hangs. task_open answers the decisions above this node, so the implementer reads the chosen option there and builds it; while it is still open, the default — the plan page's own GET, throttled to one read every two minutes per repository — is what criterion 1 specifies and what the implementer builds (criterion 19). No fence: the work is src/ and test/ of the service repository, which no fence in the registry admits, and a fence that did would be a root fence, the owner's (the planner's page, Fences).
-    - check: **Verification of Deployments waiting for your approval, listed on the plan page** (P5-N138, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of Deployments waiting for your approval, listed on the plan page** (P5-N138, specified, blocked: T1088: Criterion 12 not met: the plan page's "Deployments waiting for your approval" row links the run without target="_blank" rel="noopener", which criterion 12 and the plan's criterion 4 both require (P5-N089, criterion 1). deploymentWaitsSection's newTab is false at both treePage.ts call sites. Every other criterion met, the six D655 corrected included.) [majodali/project-orchestrator-service]
       P5-N107 is verified against its outcome.
       [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md)
   - **A waiting deployment in your queue and marked on its node** (P5-N108, specified) [majodali/project-orchestrator-service]

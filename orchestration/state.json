@@ -4186,7 +4186,10 @@
       "parent": "P5-N107",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1088: Criterion 12 not met: the plan page's \"Deployments waiting for your approval\" row links the run without target=\"_blank\" rel=\"noopener\", which criterion 12 and the plan's criterion 4 both require (P5-N089, criterion 1). deploymentWaitsSection's newTab is false at both treePage.ts call sites. Every other criterion met, the six D655 corrected included."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -38688,7 +38691,7 @@
       "id": "T1088",
       "node": "P5-N138",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuHCHq8aDRtDnuG6mj",
@@ -38697,13 +38700,51 @@
         "out": null
       },
       "opened": "2026-12-08T02:54:54Z",
-      "closed": null,
+      "closed": "2026-12-08T03:02:16Z",
       "base": "e0c7ff3add5ae39ee7e03cba962682d8448cd56f",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N107 (deployments waiting for your approval, listed on the plan page) against its criteria and outcome, at each pull request's head.",
+      "ref": "52a13cf8deee69e1c4d7ef525211a8780aa88219",
+      "pr": "majodali/project-orchestrator-service#212",
+      "summary": "Criterion 12 not met: the plan page's \"Deployments waiting for your approval\" row links the run without target=\"_blank\" rel=\"noopener\", which criterion 12 and the plan's criterion 4 both require (P5-N089, criterion 1). deploymentWaitsSection's newTab is false at both treePage.ts call sites. Every other criterion met, the six D655 corrected included.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 12: the plan page's run link carries no target=\"_blank\" rel=\"noopener\"; deploymentWaitsSection's newTab defaults false and treePage.ts:845 and :886 pass three arguments."
+        },
+        {
+          "kind": "test-gap",
+          "text": "viewPages.test.ts:803 and deploymentWaitCheck.ts both assert the bare href, so criterion 12's new-tab clause is untested and all seven CI checks stayed green."
+        },
+        {
+          "kind": "defect",
+          "text": "A resolved deployment_review whose workflow_run does not parse writes no clearing line and no further delivery follows for that run, so the wait can stand forever (criterion 8's fallback)."
+        },
+        {
+          "kind": "defect",
+          "text": "The redelivery guard keys on (repository, runId) alone, so a run held at two environments records one deployment-wait line, not one per environment as criterion 7 words it."
+        },
+        {
+          "kind": "documentation",
+          "text": "D655 chose to correct docs/specs/p5-n096-deployment-wait.md to the webhook mechanism; at main 3ce4bdd its criteria 2, 4, 5, 6, 8 and 13 still describe the GET poll."
+        },
+        {
+          "kind": "documentation",
+          "text": "P5-N107's outcome still says the runs are \"read on the page's own load\", which D601 replaced with the deployment_review webhook."
+        },
+        {
+          "kind": "documentation",
+          "text": "P5-N107's note cites nineteen child-A criteria and a criterion 19; the specification's list carries eighteen."
+        },
+        {
+          "kind": "process",
+          "text": "The mechanism is inert until the owner subscribes the App to Deployment review (docs/runbook.md, O-N025-3); no node or decision tracks that owner action."
+        },
+        {
+          "kind": "process",
+          "text": "PR #212's description came back truncated from the service (P2-N087), and gh and anonymous api.github.com reads were refused, so \"the pull request records\" clauses are part-unchecked."
+        }
+      ]
     },
     {
       "id": "T1089",
