@@ -13474,7 +13474,10 @@
       "parent": "P2-N276",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1163: Verification failed. Criterion 2: no test asserts the message's MessageGroupId or MessageDeduplicationId, nor that the mirror's group id is unchanged. Criterion 8: the failing-send test asserts no service-error line naming the sha. src/checks/queue.ts has no test at all. Criteria 9's live timing, 12 and 13 deferred (D699); criterion 1's live step log unjudged."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -42688,7 +42691,7 @@
       "id": "T1163",
       "node": "P2-N284",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrKFEe47C7cDdAbDZL",
@@ -42697,13 +42700,35 @@
         "out": null
       },
       "opened": "2026-12-08T08:11:19Z",
-      "closed": null,
+      "closed": "2026-12-08T08:22:13Z",
       "base": "df6a460f5722d4b4d5d64b04c7d8532be2023093",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N276 (a write answered as soon as it commits) against its criteria and outcome: read the pull request's diff in a read-only clone, check each criterion, close with the verdict.",
+      "summary": "Verification failed. Criterion 2: no test asserts the message's MessageGroupId or MessageDeduplicationId, nor that the mirror's group id is unchanged. Criterion 8: the failing-send test asserts no service-error line naming the sha. src/checks/queue.ts has no test at all. Criteria 9's live timing, 12 and 13 deferred (D699); criterion 1's live step log unjudged.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 2: no test asserts the message's MessageGroupId or MessageDeduplicationId, nor that the mirror's group id is unchanged; `checks#` is in no test file."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 8: the failing-send test asserts the fallback ran and the answer is unchanged, but not the one `checks-send` service-error line naming the sha."
+        },
+        {
+          "kind": "test-gap",
+          "text": "src/checks/queue.ts has no test: SqsChecksQueue is constructed nowhere under test/, so its three attempts (0/150/350 ms) and its error line are unexercised."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 1's live step-log clause needs the deployment; D699 waived only criterion 9's live timing, 12 and 13, so it is unjudged this round, not failed."
+        },
+        {
+          "kind": "documentation",
+          "text": "Spec 1 says checkPullRequestWatches stays in src/stateTools.ts; #232 moved its body to makeCheckPullRequestWatches in postCommitChecks.ts. Behaviour and call sites identical."
+        }
+      ]
     },
     {
       "id": "T1164",
@@ -55784,6 +55809,26 @@
         "node": "P2-N277"
       },
       "text": "task_open for P2-N277/verify answered \"Internal Server Error\" although the claim committed (T1161); plan_read showed it open, per the role page."
+    },
+    {
+      "id": "IE-167",
+      "at": "2026-12-08T08:22:13Z",
+      "source": "session",
+      "by": "session_015Vm2MrKFEe47C7cDdAbDZL",
+      "place": {
+        "node": "P2-N284"
+      },
+      "text": "PR #232's description came back truncated ('[cut]') in the claim's envelope, so the implementer's record of criterion 9's numbers was unreadable; the clone served instead."
+    },
+    {
+      "id": "IE-168",
+      "at": "2026-12-08T08:22:13Z",
+      "source": "session",
+      "by": "session_015Vm2MrKFEe47C7cDdAbDZL",
+      "place": {
+        "node": "P2-N284"
+      },
+      "text": "task_open answered Internal Server Error although the claim committed (T1163 open under this session); plan_read was needed to tell a lost answer from a failed write."
     }
   ],
   "flows": {
