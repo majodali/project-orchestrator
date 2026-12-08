@@ -38592,6 +38592,27 @@
       "summary": "Record a reviewer's verdict (met/not-met/not-assessed) per criterion at verify close, and show it in the status column.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1087",
+      "node": "P5-N136",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mu4fE83RiHS2iywc55",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T02:53:04Z",
+      "closed": null,
+      "base": "395aae2662aea2a7067b98b1914e8f27a73e8eda",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N093 (recurring review of all node titles) against its criteria and outcome, round 2 after T1036 closed blocked on criteria 8, 9 and 12.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
