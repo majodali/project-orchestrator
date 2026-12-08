@@ -21,11 +21,14 @@ Open decisions:
 - D696 on Scheduled task prompts reduced to a few lines (P2-N265): Paste the current text of the four stored prompts this planning step could not read - implementer (both tasks), reviewer and triager - so that each of their lines is accounted for. Default: The planner's text is taken as the template for the three task-loop prompts and the triager's substance from docs/specs/p5-n033-watches-and-triager.md with D441, D450 and D639; the accounting table marks all four unread.
 - D697 on Continual improvement built into the orchestrator (P5-N101): P5-N101's outcome has five limbs. Notice, the measures and the ideal flows run live on this project; grouping by cause and the weekly review have never run, and so nothing has been confirmed against a figure. Both gaps wait on acts you hold, each already decided: D639's grouping sentence in the hourly triager's stored prompt, and D680's pull request setting improve.reviewParent to P5-N101 and improve.reviewIntervalDays to 2. Does P5-N101 move done now on the capability being built and verified, or stay gated until the loop is seen turning here? Default: This ask is parked, so P5-N151 stays gated until you answer; my recommendation is the first option - accept P5-N101 done now, with the two acts carried under D639 and D680.
 - D698 on Verification of A rework in its own pull request (P2-N279): D617 put the re-offered execute step's rule "under this node". The pages now carry that sentence (implementer.md step 4), but keep two that contradict it (step 4's "only a step offered again stays on its pull request" and the needs-judgment bullet's "on the same pull request"), and the deployed service answers no head for that case, so a session following the page must find the head itself. Is D617 discharged, so P2-N254 closes and the reconciliation goes to a new node, or does it stay under this node as a rework? Default: Discharged: close P2-N254, and a new node under P2-N001 reconciles the three sentences and gives the re-offered step a head
+- D700 on The blind read in the process pages (P6-N070): When D693 closes, who relabels docs/vocabulary.md's "Proposed 2026-12-08, no route to the worker's account" section as ratified (naming D693 and its date) or drops the row of a struck term? P6-N070 carries no further step, and no node holds the follow-through. Default: The session or attached assistant that closes D693 carries it in the same pull request
 
 Gated nodes:
 
 - Allegro's plan state in its own repository (P6-N004): start needs the owner's approval
 - Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]: start needs the owner's approval
+- The blind read in the process pages (P6-N070): held for: parked decision(s) D700 open on P6-N070
+- Verification of The blind read in the process pages (P6-N072): held for: parked decision(s) D700 open on P6-N070
 - Continual improvement built into the orchestrator (P5-N101): held for: parked decision(s) D697 open on P5-N101
 - Verification of Continual improvement built into the orchestrator (P5-N151): held for: parked decision(s) D697 open on P5-N101
 - Title round due (P5-N135): start needs the owner's approval
@@ -47,7 +50,6 @@ Gated nodes:
 ## In flight
 
 - Verification of The tool point after the merge (P6-N065) [majodali/project-orchestrator-service] [specified] — T1089
-- Verification of The blind read in the process pages (P6-N072) [specified] — T1160
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1086
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
@@ -61,7 +63,6 @@ Gated nodes:
 - Running custom tools at set points in a node's work (P6-N007) [broken-down]
 - The tool point after the merge (P6-N059) [majodali/project-orchestrator-service] [verifying]
 - Blind review with no route to the worker's account (P6-N068) [majodali/project-orchestrator-service] [broken-down]
-- The blind read in the process pages (P6-N070) [verifying]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
@@ -1439,9 +1440,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     Note: Child A of P6-N068 (its specification, The children as field values). Criteria: the sixteen of Criteria of child A, the service's three reads, in docs/specs/p6-n068-no-route-to-the-worker.md, carried on this node. No fence: the registry holds none for majodali/project-orchestrator-service and a root fence there is the owner's (D609, open on P5-N096); this node does not ask it again. No acceptance check (D532). D691 is parked on the parent; criterion 8 follows its default. An answer naming option B (answer in full) or C (refuse the read) changes that criterion and no other, as a rework of this node. No assertion in an existing test is removed or weakened; an expectation this behaviour forces may be updated, each one named in the pull request.
   - **The blind read in the process pages** (P6-N070, verifying)
     This repository's task loop, how-we-work page, vocabulary and reviewer page carry the blind read, the worker-raised decision, the window and the two routes the service does not close, and the service pin carries child A.
-    after P6-N069 · [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
+    after P6-N069 · [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md) · 1 open decision
     Note: Child B of P6-N068 (its specification, The children as field values). Criteria: the ten of Criteria of child B, the pages, in docs/specs/p6-n068-no-route-to-the-worker.md, carried on this node. Waits for P6-N069 (RU-018, a real dependency): it describes what P6-N069 enforces, and criterion 7's service pin must carry that commit. Fence p6-n006-pages-and-copies, the existing derived fence that reaches plugin/agents/, so the generated copy of the reviewer's page is synced in the same pull request (D580, D665); no new fence is added. No acceptance check (D532). D692 and D693 are parked on the parent; criteria 2 and 4 follow their defaults and are met by whichever way each answer falls.
-    - check: **Verification of The blind read in the process pages** (P6-N072, specified)
+    - check: **Verification of The blind read in the process pages** (P6-N072, specified, gated: held for: parked decision(s) D700 open on P6-N070)
       P6-N070 is verified against its outcome.
       [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
 

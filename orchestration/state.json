@@ -2243,7 +2243,10 @@
       "parent": "P6-N070",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: parked decision(s) D700 open on P6-N070"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -42575,7 +42578,7 @@
       "id": "T1160",
       "node": "P6-N072",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuuvtC6AisnXpNThBU",
@@ -42584,13 +42587,23 @@
         "out": null
       },
       "opened": "2026-12-08T08:02:56Z",
-      "closed": null,
+      "closed": "2026-12-08T08:13:20Z",
       "base": "233f6f437e0ce146a1a295bf0b44b2f428eb4127",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P6-N070, The blind read in the process pages, against its criteria and outcome.",
+      "ref": "80d42c4b29cf7735300da4f2edb5b5707689878e",
+      "pr": "majodali/project-orchestrator#293",
+      "summary": "P6-N070 verified: all ten criteria met on PR #293 at 80d42c4b. The three pages and the reviewer's page carry the blind read, the worker-raised decision, the window and D692's two routes; the pin aca439ee is #229's merge, carrying child A. check/test/lint/format and sync_agents --check pass. Two documentation findings, one parked ask.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "vocabulary.md's two rows sit under a \"Proposed 2026-12-08\" heading with a \"Proposed in\" column, not the file's ratified row shape: D693 is open, so no ratifying decision or date exists yet."
+        },
+        {
+          "kind": "documentation",
+          "text": "how-we-work.md's new sentence names the blind read only for a session naming itself, omitting that a plan_read with no session withholds too (D691's default); task-loop.md, which it links, has it."
+        }
+      ]
     },
     {
       "id": "T1161",
@@ -53849,6 +53862,23 @@
       "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D700",
+      "node": "P6-N070",
+      "question": "When D693 closes, who relabels docs/vocabulary.md's \"Proposed 2026-12-08, no route to the worker's account\" section as ratified (naming D693 and its date) or drops the row of a struck term? P6-N070 carries no further step, and no node holds the follow-through.",
+      "options": [
+        "The session or attached assistant that closes D693 carries it in the same pull request",
+        "A new node under P6-N068 for the vocabulary follow-through",
+        "Leave the section marked Proposed until some later pages node touches the file"
+      ],
+      "default": "The session or attached assistant that closes D693 carries it in the same pull request",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1160 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
@@ -55670,6 +55700,16 @@
         "node": "P2-N276"
       },
       "text": "T1146 closed needs-judgment with criterion 11 (module-header notes for checkBudget.ts/deferredChecks.ts and the repeating-watch note) silently unmet; not raised in its asks."
+    },
+    {
+      "id": "IE-165",
+      "at": "2026-12-08T08:13:20Z",
+      "source": "session",
+      "by": "session_015Vm2MuuvtC6AisnXpNThBU",
+      "place": {
+        "node": "P6-N072"
+      },
+      "text": "task_open answered \"Internal Server Error\" after committing the claim: plan_read showed T1160 open, so the claim landed and only its envelope (warnings) was lost."
     }
   ],
   "flows": {
