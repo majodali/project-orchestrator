@@ -13338,6 +13338,26 @@
       "added": "2026-12-08T04:58:06Z",
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-08. P2-N258 raised the function's memory to 1024 MB and bounded three post-commit steps; requests are still killed at 29 seconds at about the same rate (23 in the 25 minutes after the deploy of service commit 4d09cc8, using 369 to 861 MB). Every one of the 23 matches a write in the journal followed by a checks-deferred or checks-resumed line.\n\nThe cause, read from the function's own step log, which the owner pulled for request 61dc614d-f935-446d-a92f-5a5aea804f16 (the attached assistant's node_update on P2-N258, answered Internal Server Error after 29.4 s, committed as 69ecfa3):\n- 03:56:54.99 START\n- 03:56:58.85 read, 2452 ms\n- 03:57:04.89 commit, 5587 ms (sha 69ecfa3)\n- 03:57:04.99 marker, 101 ms\n- 03:57:06.62 to 03:57:09.28 the four checks for another write's sha 1037365 (watch 2461 ms): an earlier write's deferred checks, resumed\n- 03:57:13.18 to 03:57:16.04 the four checks for a third sha 16f0845 (watch 2776 ms): another resumed set\n- 03:57:20.07 check:fire for sha 024cf2c deferred true; marker deferred true; check:fire for this write's own sha 69ecfa3 deferred true\n- 03:57:24.03 REPORT Duration 29000.00 ms, Status: timeout\nThe four-second gaps before 03:57:13 and 03:57:20 match the journal's checks-resumed lines at 03:57:09 and 03:57:16, and its checks-deferred line at 03:57:21: each is a commit to GitHub.\n\nSo a write spends its request paying for earlier writes' deferred checks, each resumed set costing about 2.7 seconds of checks and about 4 seconds for the journal line that records it; it then has no time for its own checks, defers them with one more journal commit, and is killed before it answers. The debt passes to the next write. The checks' budget is the caller's remaining time less a 5-second margin (src/model/checkBudget.ts, P2-N171), and a commit to GitHub takes 4 to 9 seconds, so the margin cannot hold the line it must write. P2-N258's criterion 4 was met (twenty quiet highlights_set writes) and did not prove the fix, because the fault shows only when the plan is busy.\n\nThe direction the owner agreed: the checks run in a separate invocation, through the queue the service already has (src/heldState/mirrorQueue.ts), so a write answers as soon as it commits. The plan step settles the mechanism, what happens to checks-deferred and checks-resumed, and the IAM or template change it needs (a change under ops/ or .github/ is merged by the owner).\n\nCriteria for the plan step to refine:\n1. A write's request does nothing after its commit that can run long: its answer is sent before any check starts.\n2. The four checks run for every committed write, in order, outside the request; a failed or late check is retried or reported, never lost.\n3. A measured run on the live project while fired sessions are writing: at least fifty consecutive writes by one session, with long notes among them, none answering an error after committing, and the log group showing no Status: timeout line in that window.\n4. The watch check's 2.5 seconds is explained or reduced.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass."
+    },
+    {
+      "id": "P2-N280",
+      "kind": "work",
+      "title": "Tool list test that names each tool",
+      "outcome": "test/loopFixes.test.ts asserts the server's tools by name, so two pull requests that each add a tool conflict at merge and main's checks never fail on a stale count.",
+      "stage": "specified",
+      "parent": "P2-N001",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-08T07:49:29Z",
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-08, under D529: two recorded faults share one cause. The service's main checks failed at 110584f (D641, expected 28 tools, found 29) and at f1818b7 (D681, expected 33, found 35), each time because pull requests that each added a tool merged one after another and the test's hard-coded count went stale on main.\n\nCriteria:\n1. The assertion in test/loopFixes.test.ts (\"what a session is told\") compares tools/list against a sorted list of tool names written in the test, one name per line, and no longer asserts a bare count.\n2. The pull request shows that two branches each adding a different tool to that list conflict in git, or says why they do not and what else stops a stale list reaching main.\n3. This is the one existing assertion changed, named here by the owner's agreement; no other assertion in an existing test is removed or weakened. Tests, typecheck, lint and format pass.\n\nA plan that fits this note needs no file (D137)."
     }
   ],
   "tasks": [
