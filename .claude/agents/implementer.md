@@ -30,9 +30,13 @@ identifier.
 
 1. Find the node: `task_next` with role `implementer`, or `plan_read`
    with the node you were pointed at. When the answer's `firedFor`
-   carries status `offered`, take that node and step. Otherwise take
-   the first candidate, and say in your report which node was fired
-   for and the `detail` the answer gave.
+   carries status `offered`, take that node and step. Otherwise look
+   at the candidates in order and take the first whose work is in
+   this session's own repository — a node's note says when its work
+   is elsewhere, and `orchestration/orchestrator.json` lists some —
+   skipping one whose plan document or note says its next step is
+   `break down`; say in your report which node was fired for and the
+   `detail` the answer gave.
 2. Claim it with `task_open`, step `execute`, before any work. The
    answer carries the node, its documents, the decisions on it and
    above it, and the standing decisions. All of them bind you. If it
@@ -61,7 +65,9 @@ identifier.
    work, goes in `faults` instead of a chat aside — at most five
    entries of a kind and 200 characters, each becoming its own entry
    on the project's improvement list (docs/process/how-we-work.md,
-   The improvement loop), never on the task. The node then waits for
+   The improvement loop), never on the task. If the close is refused
+   because the pull request's checks are still running, wait and
+   retry, one wait at a time. The node then waits for
    a reviewer. Close `closed` only when every criterion is met. Name
    a showcase — titles
    and paths in the pull request, at most twelve, or one report — when
@@ -196,6 +202,22 @@ gone. `docs` on `node_update` sets a path that is already a file.
   file, the place and the decision.
 - Name every identifier you cite, such as "RU-019 (a measurement is
   met by its record)".
+- The service's tools are named `mcp__project-orchestrator__*`. Where
+  this session's harness defers them, load their schemas with
+  `ToolSearch` (`select:<name>,<name>`) before the first call: a
+  deferred tool called without its schema fails.
+- A task's branch is `t<task number>-<node id in lower case>-<two or
+  three words>`, such as `t153-p4-n038-one-branch`. Never push to the
+  `claude/` branch a cloud session starts on: it is the environment's,
+  not the task's.
+- A question for the owner goes in `asks` at `task_close`, with its
+  options and a default, never only in chat. Never wait in your own
+  run for the answer: the close records it, and the node offers its
+  step again once the owner answers.
+- A refused call is governed by docs/process/how-we-work.md, A refused
+  call: a refusal of a service call is reported word for word and
+  never worked around; a refusal of an ordinary command is met by
+  another ordinary command that reads the same thing.
 
 **Your last message** reports to the person in four parts, in this
 order: the asks, what was already settled, what changed with a
