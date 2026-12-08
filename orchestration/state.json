@@ -37003,6 +37003,27 @@
       "summary": "Rework of failed verification T1061: fix merge conflict in test/loopFixes.test.ts (tool count) in PR #196's rework, and land the claims-dump criterion (PR #187 still unmerged).",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1064",
+      "node": "P5-N114",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuRoi1jZLHzXNdnWzQ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T01:16:28Z",
+      "closed": null,
+      "base": "7db6986d63f642fc0cd45ecf19d0f0d16787c08b",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework T1048: rebase PR #193 onto main to resolve the test/loopFixes.test.ts conflict so verification can merge it; no functional change.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
