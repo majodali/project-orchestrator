@@ -4942,7 +4942,7 @@
       "kind": "work",
       "title": "Lead time read against a node's complexity and the value it delivered",
       "outcome": "Lead time is read beside a node's complexity, estimated by its planner before the work, and the value it delivered, rated by the owner and inherited down, with the unrated counted and named.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -5033,7 +5033,7 @@
         "plan": "docs/plans/p5-n121-lead-time-correlation.md",
         "spec": "docs/specs/p5-n121-lead-time-correlation.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": "Added by the break down task T974, 2026-12-07, and not one of the ten children of P5-N101's specification. It carries the second half of D605, answered after that specification was written, which the ten do not cover. The owner's words: \"I agree with adding lead time, but we also need a way to correlate lead time with complexity and delivered value. Both of these depend on the target domain model, if there is one, so these may need to wait, or be entered as estimates.\"\n\nLead time itself is the seventh value measure and belongs to the measures child, P5-N114. This node is the correlation: where a node's complexity and the value it delivered come from, how each is recorded when the project has no target domain model to take it from, and how the view shows lead time against them.\n\nEntered identified, not specified, for two reasons. Nothing in the plan or the specification settles how complexity or delivered value is estimated, so a planner decides it rather than an implementer guessing. And the owner's answer says the two may need to wait: waiting here holds nothing else, because no other child depends on this one. It waits for P5-N114, which gives it lead time to read.\n\nEnters with no fence, as its siblings in the service repository do, and gains one with an acceptance check before its execute task opens (the specification, The fence, and why nothing carries an acceptance check)."
     },
     {
@@ -5245,7 +5245,7 @@
       "kind": "check",
       "title": "Verification of Lead time read against a node's complexity and the value it delivered",
       "outcome": "P5-N121 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N121",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5256,7 +5256,7 @@
         "plan": "docs/plans/p5-n121-lead-time-correlation.md",
         "spec": "docs/specs/p5-n121-lead-time-correlation.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -41153,7 +41153,7 @@
       "id": "T1134",
       "node": "P5-N149",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mresw6LBzombe1Bmfy",
@@ -41162,13 +41162,27 @@
         "out": null
       },
       "opened": "2026-12-08T05:15:45Z",
-      "closed": null,
+      "closed": "2026-12-08T05:22:38Z",
       "base": "edf1817d8c00989f29fd11f57bec1880212dce45",
       "ref": null,
       "pr": null,
-      "summary": "Higher review of P5-N121, lead time read against a node's complexity and the value it delivered, against its specification's six questions.",
+      "summary": "Higher review of P5-N121 against its six questions: all met. Verified the merged service code (clone at 9e99030), the live measures_read answer, and this repository's state-model and vocabulary pages. One gap named, not this node's: `tools` is the only node field still without a process-page rule, owed by P6-N060.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "src/model/levelScale.ts still cites docs/plans/p5-n121-lead-time-correlation.md at 6b6b4bc and asks that the citation move to state-model.md once child 3 lands; #282 landed it. Tables match verbatim."
+        },
+        {
+          "kind": "documentation",
+          "text": "`tools` is the one node field with no rule on any docs/process page. The specification leaves it to P6-N007's pages child P6-N060, which is not done."
+        },
+        {
+          "kind": "process",
+          "text": "Coverage is empty: of 149 work nodes done in the last 7 days, 0 carry a complexity and 0 a value, own or inherited; lead time's count is 5 of 298 done. The tables read nothing until nodes are rated."
+        }
+      ]
     },
     {
       "id": "T1135",
@@ -53675,6 +53689,16 @@
         "task": "T1123"
       },
       "text": "PR #222's Checks workflow did not trigger for ~40 min after opening (0 runs, only the Claude app's check-suite queued); ran promptly after a second push. Cause unconfirmed."
+    },
+    {
+      "id": "IE-129",
+      "at": "2026-12-08T05:22:38Z",
+      "source": "session",
+      "by": "session_015Vm2Mresw6LBzombe1Bmfy",
+      "place": {
+        "node": "P5-N149"
+      },
+      "text": "task_open for P5-N149 answered \"Internal Server Error\"; plan_read then showed T1134 open under this session, so the claim had committed (the write-that-errors risk, R23 per D620)."
     }
   ],
   "flows": {
