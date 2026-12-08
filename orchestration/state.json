@@ -3925,10 +3925,7 @@
       "after": [
         "P5-N126"
       ],
-      "hold": {
-        "kind": "gated",
-        "reason": "T1060: Scope changed during T1060: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Added verdicts to a verify close: met, not-met or not-assessed per criterion, keyed to the node's criteria field, refusing unknown/repeated ids and a closed close missing or misstating one, and a blocked close with none not-met. Absent [cut]"
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {

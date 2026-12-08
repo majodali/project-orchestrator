@@ -32,7 +32,6 @@ Gated nodes:
 
 - Allegro's plan state in its own repository (P6-N004): start needs the owner's approval
 - Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]: start needs the owner's approval
-- The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service]: T1060: Scope changed during T1060: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Added verdicts to a verify close: met, not-met or not-assessed per criterion, keyed to the node's criteria field, refusing unknown/repeated ids and a closed close missing or misstating one, and a blocked close with none not-met. Absent [cut]
 - Title round due (P5-N135): start needs the owner's approval
 - Article 8 amendment proposal (P3-N012): Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.
 - This project's nodes in the outcome-and-edge form (P3-N008): owner review of the plan
@@ -45,6 +44,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - The review rules in the process pages (P6-N053) [executing]
+- The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing]
 - Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [planned]
@@ -1096,7 +1096,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A node carries its criteria as data, the 77 lists now in notes are in the field, and the panel reads the field instead of parsing a note.
     [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
     Note: Child A of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the eight items under Criteria of child A in that document. The field is its The field, the migration tool its The note migration, and the parsing rule's move to src/model/criteriaFromNote.ts; none is reopened. Uniqueness is invariant 19, not a schema refinement, so a violation names the node. No fence: this project's registry holds no root fence reaching majodali/project-orchestrator-service, and a root fence is the owner's (D429). No acceptance check (D532). The backfill of the live nodes from their documents (D623) is child D, not this one.
-  - **The reviewer's verdict on each criterion** (P5-N127, executing, gated: T1060: Scope changed during T1060: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Added verdicts to a verify close: met, not-met or not-assessed per criterion, keyed to the node's criteria field, refusing unknown/repeated ids and a closed close missing or misstating one, and a blocked close with none not-met. Absent [cut]) [majodali/project-orchestrator-service]
+  - **The reviewer's verdict on each criterion** (P5-N127, executing) [majodali/project-orchestrator-service]
     A verify close records met, not met or not assessed on each criterion, and the table shows the last verification's verdict on each row.
     after P5-N126 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
     Note: Child B of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the eight items under Criteria of child B in that document. The verdicts field is its The verdict and the column its The status column; neither is reopened. Waits for P5-N126, whose criteria field the verdicts are keyed to. The whole-node judgement, verifyJudgementOf, is unchanged. D625, parked and open on P5-N092, ratifies or strikes the terms criterion verdict and criterion status; its default is to ratify both, and this child's words follow whatever it says. No fence and no acceptance check, for child A's reasons (D429, D532).
