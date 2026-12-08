@@ -5157,7 +5157,7 @@
       "kind": "work",
       "title": "Field rules for every field the node record carries",
       "outcome": "Every field the node record carries has a rule on a process page, and each term the owner ratified has a vocabulary row.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N121",
       "repository": "majodali/project-orchestrator",
       "fence": "p5-n101-pages",
@@ -40440,6 +40440,27 @@
       "ref": null,
       "pr": null,
       "summary": "Add byComplexity/byValue cells, coverage counts and minimumPerCell to measures_read's leadTime detail, and show both tables on the measures page.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1122",
+      "node": "P5-N143",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtSRdwxqFmgqngRQPB",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T04:24:02Z",
+      "closed": null,
+      "base": "9321b23e7940e4c22e6a482d2392b4e7b7f78d32",
+      "ref": null,
+      "pr": null,
+      "summary": "Add field rules for complexity, value, added, opened, criteria to state-model.md; add vocabulary rows for the four D664-ratified terms.",
       "notes": null,
       "taken": "service"
     }
