@@ -339,6 +339,7 @@ Dependencies are in the state file, not in sibling order.
       - P2-N268 [specified] A read-only tool for the service's own log and stack — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
       - P2-N269 [specified] Role page for the agent that diagnoses service errors — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
     - P2-N289 [specified] Checks runs that finish in time and spend few GitHub calls — plan: plans/p2-n289-github-calls-per-write.md · spec: specs/p2-n289-github-calls-per-write.md
+    - P2-N290 [identified] UI served under the owner's domain
   - P2-N251 [identified] Preview stacks made on demand, one for each verification
   - P2-N261 [done] A deadline on each open task, from the node's estimate and the session's ETA — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
     - P2-N270 [done] Settings for the task deadline and the quiet-task signal — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
