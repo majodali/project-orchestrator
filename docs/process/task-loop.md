@@ -260,6 +260,61 @@ A failed read, of GitHub or of a document, never fails a claim: the
 answer names what could not be read and why, and the claim still
 commits.
 
+A **worker-raised decision** of a node is one whose origin task is an
+`execute` task on that node. The origin is read from the decision's
+`rationale` — `Asked by <taskId> at close.` — against `state.tasks`,
+and otherwise from the journal's `state-written` line, as
+`originsOfDecisions` already reads it for `open_decisions`. A decision
+on the verified node or below it whose origin cannot be read is
+withheld — fail closed — the answer naming it and why. Kept, wherever
+withheld: `id`, `node`, `decided`, `source` and `parked`, marked
+withheld rather than dropped, so an answer's shape does not move with
+the setting; withheld: `question`, `options`, `default`, `chosen`,
+`rationale` and `ownerWords`. One helper decides this for all three
+surfaces below, so they cannot drift.
+
+Two more reads, besides the claim, carry the same withholding while
+`withholdWorkerAccount` is on: `plan_read` and `open_decisions`, each
+taking an optional `session`, the caller's own, described as the write
+tools describe it. A read of a node is a **blind read** when the
+setting is on and the caller's `session` holds the open `verify` task
+on that node's own check node, or on the check node of an ancestor
+under verification — the higher review's case. A `plan_read` naming no
+`session`, while the setting is on, withholds the same, the answer
+saying the read was withheld for want of a session. The window is
+exactly this: a node under verification or below one, and no other
+node, whatever the setting — a node that is neither answers in full,
+so a `done` node's record stays whole for every later reader.
+
+What each surface withholds and keeps, past the decisions above:
+
+- **The claim**, on a `verify` step: withholds each pull request's
+  `description` and every `execute` task's `summary`; keeps the
+  `plan`, `specify` and `break down` summaries and, on a rework, the
+  previous reviewer's account, as above.
+- **A blind `plan_read`**: withholds every `execute` task's `summary`,
+  `showcase` and `notes`; keeps the `plan`, `specify` and `break down`
+  summaries, every `verify` task's own `summary` and `findings`, and
+  each task's `id`, `step`, `status`, `pr`, `ref`, `session` and
+  `model`.
+- **A blind `open_decisions`**, bare or with `node`: withholds a
+  worker-raised decision's text under the rule above, keeping `id`,
+  `node`, the node's title and the raising `task` and `session`.
+
+A failed journal read never fails a read: the answer names what could
+not be read and why, and the read still answers.
+
+**What this node does not close.** Two routes outside the service
+still carry the worker's account, and this rule is their boundary, not
+a narrowing of either (D692): the pull request's body on GitHub, which
+carries the close summary as its body when a session closes with
+`branch` rather than a pull request, served to any session that can
+read the repository; and the state file and the journal in git,
+`orchestration/state.json` carrying every summary and every decision
+in full on `main` of the state repository. The view and the hourly
+triager read the store directly, never these tools, so withholding
+inside the tools costs them nothing.
+
 ### The verify refusal
 
 Rule 3: a mend is read by another reviewer. `task_open` of a `verify`
