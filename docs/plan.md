@@ -50,7 +50,6 @@ Gated nodes:
 
 ## In flight
 
-- The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [verifying] — T1072
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 
@@ -59,6 +58,7 @@ Gated nodes:
 - Requirements for adoption by Allegro (P6-N001) [broken-down]
 - Running custom tools at set points in a node's work (P6-N007) [broken-down]
 - Review rules: blind review, refusal and higher review (P6-N009) [broken-down]
+- The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [verifying]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
@@ -101,7 +101,6 @@ Gated nodes:
 ## Blocked
 
 - Verification of The tool point after the merge (P6-N065) [majodali/project-orchestrator-service] [specified] — T1070: Blocked. Criterion 1: no test covers any of the four merge seams. Criterion 2: the dispatch resolves the repository from the merge commit's ref, the verdict read from the node's — inconsistent, so a cross-repository lookup is wrong. Criterion 9: the record neither shows a baseline tool nor names the known limit. Criteria 3-8, 10, 11 met.</summary> <parameter name="pr">majodali/project-orchestrator-service#209
-- Verification of The verify refusal and the higher review (P6-N064) [majodali/project-orchestrator-service] [specified] — T1068: Criterion 6 not met: questions is in scopeOf, but no test shows a questions change during another session's open task closing that task needs-judgment, and none asserts scopeOf for questions; the criterion asks for tests of both halves. The other eleven are met; build, test, lint and format pass.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## Paused by a hold or a park above
@@ -1311,9 +1310,6 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     A verify is refused to the session that closed the node's previous one, a node carries the questions its specification fixes, and a parent's check node is fired as a higher review.
     after P6-N050 · [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
     Note: Slot A2 of P6-N009 (its specification, The children as field values). Criteria: the twelve of Criteria of child A2, the verify refusal and the higher review, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The refusal of a second verify by one session and The higher review, unreopened. Waits for P6-N050, whose claim its higher review extends. Criteria 4 to 7 and 9 are written on D614's default, the questions field; another answer revises those five and no other, in the service document, before this node is executed (the specification, What the open asks leave). D613 leaves the fallback to the reviewer target in force, so rule 5's stronger model is not yet in force. No fence (D609, open on P5-N096). No acceptance check (D532).
-    - check: **Verification of The verify refusal and the higher review** (P6-N064, specified, blocked: T1068: Criterion 6 not met: questions is in scopeOf, but no test shows a questions change during another session's open task closing that task needs-judgment, and none asserts scopeOf for questions; the criterion asks for tests of both halves. The other eleven are met; build, test, lint and format pass.) [majodali/project-orchestrator-service]
-      P6-N051 is verified against its outcome.
-      [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)
   - **The review round as a file** (P6-N052, done 2026-12-07) [majodali/project-orchestrator-service]
     Every review round is carried in full at the verify close and written as a file in the state repository, linked from the node's page in the view.
     [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules-in-the-service.md)

@@ -1432,10 +1432,7 @@
       "parent": "P6-N051",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1068: Criterion 6 not met: questions is in scopeOf, but no test shows a questions change during another session's open task closing that task needs-judgment, and none asserts scopeOf for questions; the criterion asks for tests of both halves. The other eleven are met; build, test, lint and format pass."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -37562,7 +37559,8 @@
           "title": "The new tests",
           "path": "test/verifyRefusalAndHigherReview.test.ts"
         }
-      ]
+      ],
+      "supersededBy": "majodali/project-orchestrator-service#213"
     },
     {
       "id": "T1057",
@@ -38009,7 +38007,7 @@
       "id": "T1072",
       "node": "P6-N051",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Ms2BbU1wTqfeSVziy3",
@@ -38018,11 +38016,11 @@
         "out": null
       },
       "opened": "2026-12-08T01:32:00Z",
-      "closed": null,
+      "closed": "2026-12-08T01:41:46Z",
       "base": "1068d4d96106f15d5b87e4c34fe45653f37d516e",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of T1068: add tests for criterion 6 (questions in scopeOf) — a questions change during another session's open task closing that task needs-judgment, and scopeOf asserting questions.",
+      "ref": "0803e6844ebe23d35bc6fb47083076b003d47a21",
+      "pr": "majodali/project-orchestrator-service#213",
+      "summary": "Rework of T1068: added the two tests criterion 6 was missing — a direct scopeOf assertion that questions is part of a node's scope, and a task_close test where questions changes via node_update during another session's open specify task, forcing needs-judgment as a changed scope.",
       "notes": null,
       "taken": "service"
     },
