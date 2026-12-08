@@ -5285,3 +5285,5 @@
 {"ts":"2026-12-08T15:43:58Z","event":"step-offered","node":"P5-N127","step":"execute"}
 {"ts":"2026-12-08T15:43:58Z","event":"step-offered","node":"P5-N129","step":"execute"}
 {"ts":"2026-12-08T15:43:58Z","event":"step-offered","node":"P5-N134","step":"execute"}
+{"ts":"2026-12-08T15:44:06Z","event":"state-written","task":null,"node":"P2-N267","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"f38a86c76cf5e05a9fcfd9a6dc67ff3cda5312aa","note":"decision_close D689: Wait for a real occurrence in production after this PR merges and deploys, recording it the way P2-N258 was originally found [no task; the owner's instruction: \"1-6 agreed as recommended, 7 ratified; 8 done\"]"}
+{"ts":"2026-12-08T15:44:06Z","event":"step-offered","node":"P2-N267","step":"execute"}

@@ -54050,9 +54050,11 @@
         "Have a reviewer or owner session dispatch the preview deployment and provoke a timeout during verification"
       ],
       "default": "Wait for a real occurrence in production after this PR merges and deploys, recording it the way P2-N258 was originally found",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1130 at close.",
+      "chosen": "Wait for a real occurrence in production after this PR merges and deploys, recording it the way P2-N258 was originally found",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. ",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-6 agreed as recommended, 7 ratified; 8 done",
       "standing": false,
       "source": null
     },
