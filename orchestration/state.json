@@ -54286,6 +54286,27 @@
       "rationale": "Asked by T1170 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D704",
+      "node": null,
+      "question": "The D423 trial reached one hundred closures on 2026-12-08 with none reversed. Does it become a standing rule?",
+      "opened": "2026-12-08T15:42:13Z",
+      "options": [
+        "Yes, standing, with no cap and every exclusion D423 has. Any reversal by the owner pauses the rule until the owner says to resume. Each improvement review samples the closures since the last one and reports any it would have decided differently. The attached assistant still lists every closure in its next report",
+        "Continue the trial to a further limit",
+        "End it: the attached assistant asks on every decision again"
+      ],
+      "default": "End it: the attached assistant asks on every decision again",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Opened by the attached assistant to record the owner's answer of 2026-12-08.",
+      "answeredBy": null,
+      "ownerWords": null,
+      "standing": false,
+      "source": null,
+      "replaces": null,
+      "replacedBy": null
     }
   ],
   "fences": {
