@@ -4837,3 +4837,4 @@
 {"ts":"2026-12-08T05:13:41Z","event":"step-offered","node":"P2-N276","step":"specify"}
 {"event":"merge-watch","ts":"2026-12-08T05:13:46Z","repository":"majodali/project-orchestrator","sha":"f5c38308bda128fba5aaaff22b4b47ec3210c078","pr":"majodali/project-orchestrator#283","node":"P2-N276","task":"T1131","session":"session_015Vm2MrncGWVTrsM3bLp7qf"}
 {"ts":"2026-12-08T05:14:07Z","event":"state-written","task":null,"node":"P2-N262","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"2b0a81e364ba2d124bb070a40786419cb6b00335","note":"decision_close D675: Ratify all three [no task; the owner's instruction: \"D75 - three terms ratified\"]"}
+{"event":"checks-resumed","ts":"2026-12-08T05:14:20Z","sha":"fa24f592f1dae89c999d2330733299bc693b79ff","parentSha":"94cc218543e5f15e25f5ecbff8814e4a9e707da8","checks":["watch","run-done","triager"]}
