@@ -5280,3 +5280,8 @@
 {"ts":"2026-12-08T15:43:28Z","event":"task-quiet-raised","task":"T1058","node":"P5-N134","step":"execute","session":"session_015Vm2MqjEqpoxHeF6QTdWzF","minutesQuiet":885}
 {"ts":"2026-12-08T15:43:49Z","event":"state-written","task":null,"node":"P2-N279","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"1bc75c0f4e1d93b2d71cb20dc79d13e99f8443a4","note":"decision_close D698: Not discharged: P2-N254 takes it as a rework, reconciling the pages and the answer under this node [no task; the owner's instruction: \"1-6 agreed as recommended, 7 ratified; 8 done\"]"}
 {"ts":"2026-12-08T15:43:49Z","event":"step-offered","node":"P2-N279","step":"verify"}
+{"ts":"2026-12-08T15:43:58Z","event":"state-written","task":null,"node":null,"stage":null,"role":null,"model":null,"session":"session_015Vm2MsinrVnE3HGNaejcM2","ref":"195d2e3f37ce7ccc40be08705550a9264e19885b","note":"task_next closed T1057, T1058, T1086, T1089 as stale"}
+{"ts":"2026-12-08T15:43:58Z","event":"step-offered","node":"P6-N065","step":"verify"}
+{"ts":"2026-12-08T15:43:58Z","event":"step-offered","node":"P5-N127","step":"execute"}
+{"ts":"2026-12-08T15:43:58Z","event":"step-offered","node":"P5-N129","step":"execute"}
+{"ts":"2026-12-08T15:43:58Z","event":"step-offered","node":"P5-N134","step":"execute"}
