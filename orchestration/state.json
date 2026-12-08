@@ -49190,9 +49190,11 @@
         "no freeze"
       ],
       "default": "refused, naming the stage; the owner's own write still lands",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1077 at close.",
+      "chosen": "refused, naming the stage; the owner's own write still lands",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "5. All four confirmed as recommended",
       "standing": false,
       "source": null,
       "parked": true
