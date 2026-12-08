@@ -46727,12 +46727,15 @@
       "step": "execute",
       "status": "needs-judgment",
       "role": "implementer",
-      "model": null,
+      "model": "claude-sonnet-5",
       "session": "session_015Vm2Mr36d6J7fQ47HCUF3d",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 374,
+        "out": 162492,
+        "cacheRead": 60550911,
+        "cacheWrite": 429172
       },
+      "costSource": "transcript",
       "opened": "2026-12-08T22:19:10Z",
       "closed": "2026-12-08T22:54:44Z",
       "base": "9d7eec548e582e809a6a8babe79924ce7f257b46",
