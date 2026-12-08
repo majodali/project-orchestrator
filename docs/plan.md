@@ -55,6 +55,7 @@ Gated nodes:
 - Each improvement confirmed against its figure (P5-N118) [majodali/project-orchestrator-service] [verifying] — T1123
 - Lead time by complexity level and by value level (P5-N142) [majodali/project-orchestrator-service] [executing] — T1121
 - Verification of Field rules for every field the node record carries (P5-N147) [specified] — T1125
+- Verification of Every error the service catches, on an errors page in the UI (P2-N275) [majodali/project-orchestrator-service] [specified] — T1126
 - The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [executing] — T1117
 
 ## In progress, children carry the work
@@ -671,6 +672,9 @@ Documents: [plan](plans/orchestration-service.md).
       Every failure the service catches writes one error line in its own log and one service-error journal line, with no state write, and the UI lists them newest first on an errors page behind the view cookie.
       after P2-N258 · [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
       Note: The first of P2-N262's four children (the plan's §1, the specification's §2 to §5): the thin slice that runs end to end with no AWS permission at all — an error happens, a line is in the function's log, a line is in the journal, a row is on the errors page. Entered `specified`: its criteria are the parent's 1 to 4, restated here, with the parent's criterion 15 narrowed to this repository's checks. `after` names P2-N258, done 2026-12-08, whose criterion 7 wrote `src/model/writeLog.ts`: this child extends that one module with the request identifier, the project and the place rather than writing a second (the specification's §12, second finding), so one query selects both events.
+      - check: **Verification of Every error the service catches, on an errors page in the UI** (P2-N275, specified) [majodali/project-orchestrator-service]
+        P2-N266 is verified against its outcome.
+        [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
     - **A request killed at its limit on the errors page** (P2-N267, specified) [majodali/project-orchestrator-service]
       The errors page lists every request killed at its limit in the last 24 hours, read from the function's own log group under one scoped read permission, and still renders when that read cannot be made.
       after P2-N266 · [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)

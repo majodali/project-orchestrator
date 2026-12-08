@@ -40672,6 +40672,27 @@
       "summary": "Verify P5-N143, field rules for every field the node record carries, against its criteria and outcome: read the pull request at its head, check each criterion against the diff and the state model page, and close with the verdict.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1126",
+      "node": "P2-N275",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqPMGFNpneujePakCR",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T04:34:49Z",
+      "closed": null,
+      "base": "94b7e88f5ed39ce7c2b4adcf8f999a29365b7393",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N266, \"Every error the service catches, on an errors page in the UI\", against its criteria and outcome; report the verdict at close.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
