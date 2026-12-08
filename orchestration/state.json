@@ -60576,6 +60576,16 @@
         "node": "P2-N291"
       },
       "text": "A verify step cannot record a criterion the owner has already deferred by an answered decision, so D689's deferral still costs a needs-judgment round and a second verification."
+    },
+    {
+      "id": "IE-208",
+      "at": "2026-12-08T22:40:32Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N290"
+      },
+      "text": "task_close for T1195 on P2-N290 (plan) refused at 2026-12-08T22:40:31Z: majodali/project-orchestrator#304 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
     }
   ],
   "flows": {
