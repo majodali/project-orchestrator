@@ -21,6 +21,7 @@ Open decisions:
 - D661 on Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service]: Who rates a node's delivered value, and how often? 268 nodes were done in the last 7 days, so a rating per node would spend the owner's attention. Default: the owner only, on any node they choose, inherited by unrated descendants
 - D662 on Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service]: Is a node's complexity frozen when it leaves `specified`, a session's later write refused, so a session cannot raise the figure its own lead time is read against? Default: refused, naming the stage; the owner's own write still lands
 - D664 on Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service]: Ratify or strike the four terms this plan introduces: complexity level, delivered value, basis, inherited value. Default: ratify all four as written
+- D665 on The review rules in the process pages (P6-N053): Criterion 12 needs plugin/agents/reviewer.md and planner.md re-synced after this PR's edits to .claude/agents/reviewer.md and planner.md, but this node's fence (p6-n009-pages) selects only docs/, .claude/, package.json and package-lock.json from the root fence's include, leaving out plugin/ (which the root fence orchestrator-repo does carry). I can't touch plugin/ here (outside the fence) or repoint the node at a wider fence (fence and node_update of it are both refused outright while my execute task is open). How should the rework reach a synced plugin/agents/? Default: Point P6-N053 at a new derived fence adding plugin/agents/ to its select, so the rework round can land a synced pull request
 
 Gated nodes:
 
@@ -38,6 +39,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- The review rules in the process pages (P6-N053) [executing]
 - Recurring review of all node titles (P5-N093) [verifying]
 - Lead time read against a node's complexity and the value it delivered (P5-N121) [majodali/project-orchestrator-service] [planned]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
@@ -48,7 +50,6 @@ Gated nodes:
 
 ## In flight
 
-- The review rules in the process pages (P6-N053) [executing] — T1080
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
 - Deployments waiting for your approval, listed on the plan page (P5-N107) [majodali/project-orchestrator-service] [executing] — T1081
@@ -1312,7 +1313,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     Note: Slot A3 of P6-N009 (its specification, The children as field values). Criteria: the ten of Criteria of child A3, the review round as a file, in docs/specs/p6-n009-review-rules-in-the-service.md. The mechanism is the plan's The review round as a file, unreopened. Waits for nothing: it changes the verify close, not the claim (RU-018). Its writable-allowlist criterion is covered in this repository by child B's pin bump, with no change to .github/ (P2-N141). No fence (D609, open on P5-N096). No acceptance check (D532).
   - **The review rules in the process pages** (P6-N053, executing)
     This repository's process pages, role pages and vocabulary carry the withholding claim, the verify refusal, the higher review and the review report, and the service pin is bumped.
-    after P6-N050, P6-N051, P6-N052 · [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules.md)
+    after P6-N050, P6-N051, P6-N052 · [plan](plans/p6-n009-review-rules.md), [spec](specs/p6-n009-review-rules.md) · 1 open decision
     Note: Slot B of P6-N009 (its specification, The children as field values). Criteria: the fourteen of Criteria of child B in docs/specs/p6-n009-review-rules.md. Waits for P6-N050, P6-N051 and P6-N052, which it describes and whose commit its pin must carry. Fence p6-n009-pages, derived from orchestrator-repo by T983. Criterion 10 follows D616, a vocabulary row for each term it ratifies and none for one it strikes; criterion 14 keeps this project's own withholdWorkerAccount off on purpose (P2-N087, P2-N051). No acceptance check (D532).
 - **Parked decisions, the budget and the run** (P6-N010, done 2026-12-03) [majodali/project-orchestrator-service]
   A parked decision stops no step and blocks only its node's merge, a budget on a parent stops further fires and opens one decision, and a run's end wakes the attached assistant.
