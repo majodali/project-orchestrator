@@ -48928,6 +48928,16 @@
         "node": "P5-N114"
       },
       "text": "task_close for T1064 on P5-N114 (execute) refused at 2026-12-08T01:28:50Z: task T1064 is closed, not open"
+    },
+    {
+      "id": "IE-72",
+      "at": "2026-12-08T01:32:40Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N094"
+      },
+      "text": "Bare fire: P5-N094 verify fired 2026-12-06T21:05:18Z (task trig_01NAdmvA9ib1UZAeLBe8p7mj) started a session that opened no task."
     }
   ]
 }
