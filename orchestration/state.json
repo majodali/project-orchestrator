@@ -8386,6 +8386,80 @@
       "stage": "broken-down",
       "parent": "P2-N001",
       "repository": null,
+      "criteria": [
+        {
+          "id": "1",
+          "text": "methodology-tools' `.claude/settings.json` registers the session start hook at `SessionStart` and the cost hook at `PostToolUse` with matcher `mcp__project-orchestrator__task_close`, with the commands and timeouts this repository's own `.claude/settings.json` uses, and `enableAllProjectMcpServers` stays true."
+        },
+        {
+          "id": "2",
+          "text": "Every file the two hooks need is in methodology-tools as a vendored copy carrying the generator's \"do not edit here\" header: `task_cost_hook.ts` and `lib/task-cost.ts`, `session_start.ts`, `lib/cloud-install.ts`, `lib/session-brief.ts` and anything those import. No copy there is hand-edited."
+        },
+        {
+          "id": "3",
+          "text": "One generator writes them, extending `plugin/scripts/vendor_cost_hook.ts`'s file list and consumers rather than adding a second mechanism, and `--check` names the files that differ when a copy or the source moves."
+        },
+        {
+          "id": "4",
+          "text": "This repository's pull-request checks run that `--check` against a read-only checkout of methodology-tools' default branch, as P2-N158 does for the service repository, and a deliberate source change passes by naming the node in `plugin/scripts/vendor-drift-exception.json`. The pull request shows the check failing on a deliberate difference and passing when restored."
+        },
+        {
+          "id": "5",
+          "text": "A session started in methodology-tools shows the session start hook's screen summary and brief: both are quoted in the adoption record, with the node the brief offered."
+        },
+        {
+          "id": "6",
+          "text": "The hooks' Node preflight passes in methodology-tools' cloud environment, or its refusal is recorded with what was required and what was found (RU-013)."
+        },
+        {
+          "id": "7",
+          "text": "The three role pages are available to a session started in methodology-tools. The adoption record says which way it was reached — the plugin loading from checked-in settings, or the pages vendored under `.claude/agents/` — and what was observed."
+        },
+        {
+          "id": "8",
+          "text": "methodology-tools' `CLAUDE.md` names the task loop, points at `docs/process/how-we-work.md` in this repository, and names the files only the service writes: `orchestration/state.json`, the journal, `docs/plan-register.md`, `docs/plan.md` and `docs/backlog.md`."
+        },
+        {
+          "id": "9",
+          "text": "methodology-tools' `docs/classification.md` records K-003 as amended for an orchestrated project: its state file is the progress truth and its Backlog is a rendering (RU-021)."
+        },
+        {
+          "id": "10",
+          "text": "methodology-tools' `project-orchestrator-service` pin is no older than this repository's own pin; `npm run check` there reports no violation; and `npm run render` there writes no change. The canonical-format warning D458 measured is either gone or recorded beside the same reading taken in this repository on the same day, which carried that warning at `8a13585` (RU-019)."
+        },
+        {
+          "id": "11",
+          "text": "A pull request in methodology-tools that hand-edits a file the service owns fails a check there. The pull request shows it failing on a deliberate edit and passing when restored."
+        },
+        {
+          "id": "12",
+          "text": "A task closed in methodology-tools carries the cost hook's measured figure in its own state file, not an estimate, and the hook is not the source of any failure in that session."
+        },
+        {
+          "id": "13",
+          "text": "One node of methodology-tools' plan goes from `identified` to `done` through the loop — plan, specify, execute and verify — each step claimed with `task_open` by a session started in methodology-tools and closed with `task_close`."
+        },
+        {
+          "id": "14",
+          "text": "The adoption record names every task of that run: identifier, node, step, role, model, dates, measured cost, pull request, and what each task was refused or found missing."
+        },
+        {
+          "id": "15",
+          "text": "No file the service owns in methodology-tools is edited by hand over the run: the commits touching those files on its default branch are listed, and each one is the App's."
+        },
+        {
+          "id": "16",
+          "text": "The run's cost is recorded against what the same steps cost in this repository, whichever way the comparison falls."
+        },
+        {
+          "id": "17",
+          "text": "Anything the role pages or how we work (docs/process/how-we-work.md) got wrong, as the run found it, is corrected in this repository or the record says why it stands. The \"Enlisting a repository\" bullet that bundles the two hooks with `enableAllProjectMcpServers` is in scope here: D424 and D425 left it to this node."
+        },
+        {
+          "id": "18",
+          "text": "Nothing this repository's service owns changes by hand here: `npm run check`, `npm test`, `npm run lint` and `npm run format` pass on every pull request of this node."
+        }
+      ],
       "after": [
         "P4-N027"
       ],
