@@ -51780,9 +51780,11 @@
         "C: leave the flows unset until P5-N118 needs them, and decide the bounds then"
       ],
       "default": "A: the attached assistant seeds all four under an open task - decision-answered 3/240, task-claimed 2/60, node-verified 2/60 per D667, feature-delivery 6 steps / 60 minutes from D606's six steps and 'minutes or an hour'.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1101 at close.",
+      "chosen": "A: the attached assistant seeds all four under an open task - decision-answered 3/240, task-claimed 2/60, node-verified 2/60 per D667, feature-delivery 6 steps / 60 minutes from D606's own six steps and 'minutes or an hour'",
+      "decided": "2026-12-08",
+      "rationale": "The owner answered in the assistant session on 2026-12-08, and the session closed the decision on their words. The attached assistant seeded the four flows by flow_set on the owner's word, with no task.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D676 - go ahead and seed the ideal flows",
       "standing": false,
       "source": null
     },
