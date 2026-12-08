@@ -4928,7 +4928,7 @@
       "kind": "work",
       "title": "Lead time read against a node's complexity and the value it delivered",
       "outcome": "Lead time is read beside a node's complexity, estimated by its planner before the work, and the value it delivered, rated by the owner and inherited down, with the unrated counted and named.",
-      "stage": "broken-down",
+      "stage": "verifying",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -5179,7 +5179,7 @@
       "kind": "work",
       "title": "Field rules for every field the node record carries",
       "outcome": "Every field the node record carries has a rule on a process page, and each term the owner ratified has a vocabulary row.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N121",
       "repository": "majodali/project-orchestrator",
       "fence": "p5-n101-pages",
@@ -5204,7 +5204,7 @@
         "spec": "docs/specs/p5-n121-lead-time-correlation.md"
       },
       "added": "2026-12-08T03:03:57Z",
-      "done": null,
+      "done": "2026-12-08",
       "note": "Child 3 of the three P5-N121's specification cuts (docs/specs/p5-n121-lead-time-correlation.md, The children as they are to be entered), entered by the break down task T1090, 2026-12-08. Its criteria are P5-N121's 15 and 16, kept at the parent's numbering. It writes to this project's coordinating repository, `majodali/project-orchestrator`, not to its parent's, so `repository` is set on the node itself and the service never offers or fires it under the service repository.\n\nTitled \"Field rules for every field the node record carries\", not the specification's \"The node record's field rules in the process pages\": rule 8 of docs/process/node-titles.md forbids an article in front of a project term, and the outcome is the rules themselves rather than the pages that hold them. Nothing else about the child changes.\n\nIt waits only on P5-N141, whose two fields it describes, and not on P5-N142, which adds no field (RU-018).\n\nWhat that specification adds for this child. The five lines of each scale go into docs/process/state-model.md, read against the service's own table at the commit that table names, the two copies checked by nobody automatically and this child's review being where they are read side by side (refinement 5). A rule for `criteria` goes in beside the node's two new fields and the decision's `opened`, `criteria` belonging to no other node while `questions` is P6-N053's and `tools` is P6-N007's pages child's, each named in their own documents (refinement 6). D664 was answered on 2026-12-08, ratifying all four terms as written, so docs/vocabulary.md gains a row for each of complexity level, delivered value, basis and inherited value.\n\nFenced by `p5-n101-pages`, the derived fence P5-N119 already carries — this repository's `docs/`, `.claude/` and `plugin/agents/`, with the three rendered files excluded — so it needs no `fence_add`. It carries no acceptance check: every oracle for this work sits inside `docs/`, so no path is provably disjoint from that fence (docs/process/state-model.md, The disjointness rule)."
     },
     {
@@ -5212,9 +5212,28 @@
       "kind": "check",
       "title": "Verification of Field rules for every field the node record carries",
       "outcome": "P5-N143 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N143",
       "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n121-lead-time-correlation.md",
+        "spec": "docs/specs/p5-n121-lead-time-correlation.md"
+      },
+      "done": "2026-12-08",
+      "note": null
+    },
+    {
+      "id": "P5-N149",
+      "kind": "check",
+      "title": "Verification of Lead time read against a node's complexity and the value it delivered",
+      "outcome": "P5-N121 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N121",
+      "repository": "majodali/project-orchestrator-service",
       "after": [],
       "hold": null,
       "start": "auto",
@@ -40987,7 +41006,7 @@
       "id": "T1133",
       "node": "P5-N147",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsfNEW6zV6V4Ac69AM",
@@ -40996,13 +41015,33 @@
         "out": null
       },
       "opened": "2026-12-08T05:03:37Z",
-      "closed": null,
+      "closed": "2026-12-08T05:13:02Z",
       "base": "b1abb7b17f0a0c8e6f8af4cb1645dcbd3a4f9d6b",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P5-N143, Field rules for every field the node record carries, against its criteria and outcome: second round after T1125 found criterion 15 unmet.",
+      "ref": "ed09c4ce63be35521226d13426fcee743fec9faf",
+      "pr": "majodali/project-orchestrator#282",
+      "summary": "Both criteria met. #282's two doc files add correct rules for criteria (0 to 20, round 1's failure fixed), complexity, value, added and the decision's opened, plus four D664 vocabulary rows; all ten scale lines match the service's levelScale.ts verbatim. check, test, lint, format and sync_agents --check all pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The new field rules and the two five-level scales",
+          "path": "docs/process/state-model.md"
+        },
+        {
+          "title": "D664's four vocabulary rows",
+          "path": "docs/vocabulary.md"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "complexity rule names executing/verifying/done as refused; the gate refuses under a task at any stage but identified/planned/specified, so also broken-down and parked. Illustration only."
+        },
+        {
+          "kind": "documentation",
+          "text": "Service src/model/levelScale.ts still cites the plan at commit 6b6b4bc and asks its citation move to state-model.md once the scales land; #282 is that landing and no node carries the move."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -53347,6 +53386,16 @@
         "node": "P2-N276"
       },
       "text": "task_close for T1131 on P2-N276 (plan) refused at 2026-12-08T05:11:01Z: majodali/project-orchestrator#283 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
+    },
+    {
+      "id": "IE-126",
+      "at": "2026-12-08T05:13:02Z",
+      "source": "session",
+      "by": "session_015Vm2MsfNEW6zV6V4Ac69AM",
+      "place": {
+        "node": "P5-N147"
+      },
+      "text": "task_open for T1133 answered Internal Server Error although the claim had committed; plan_read showed the task open and the work went on (R21's shape)."
     }
   ],
   "flows": {
