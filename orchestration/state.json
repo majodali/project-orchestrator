@@ -3552,10 +3552,7 @@
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
       "after": [],
-      "hold": {
-        "kind": "gated",
-        "reason": "T1043: Scope changed during T1043: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Fixed T1036's four unmet criteria: renamed the four check nodes (P2-N199, P2-N204, P2-N244, P4-N013) to follow their parents' D594 renames; named P2-N252's standing invariant-4 warning as left, with reason; ratified \"title round\" in vocabulary.md per D586; documented [cut]"
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
