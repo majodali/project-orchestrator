@@ -26,6 +26,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- A rework in its own pull request (P2-N254) [verifying]
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing]
 
 ## In flight
@@ -35,7 +36,6 @@ Gated nodes:
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1175
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1173
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying] — T1178
-- Verification of A rework in its own pull request (P2-N279) [specified] — T1176
 - The stored prompts' rules on the role pages (P2-N281) [executing] — T1180
 
 ## In progress, children carry the work
@@ -57,7 +57,6 @@ Gated nodes:
 - methodology-tools' sessions taking tasks from the service (P2-N006) [broken-down]
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Plan state held in the service's store and mirrored to git (P2-N137) [majodali/project-orchestrator-service] [broken-down]
-- A rework in its own pull request (P2-N254) [verifying]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [broken-down]
 - Scheduled task prompts reduced to a few lines (P2-N265) [broken-down]
@@ -84,6 +83,7 @@ Gated nodes:
 
 - Verification of A waiting deployment in your queue and marked on its node (P5-N150) [majodali/project-orchestrator-service] [specified] — T1150: Criterion 4 not met: the pull request names src/view/treePage.ts and shows the mark present, but nothing in it shows the mark gone once a wait clears — the browser check's fixture carries no deployment-wait-cleared line and no test was added. Criteria 1, 2, 3, 5, 6 met.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
+- Verification of A rework in its own pull request (P2-N279) [specified] — T1176: Blocked. D698 answered that D617 is not discharged: the re-offered execute step takes the rework rule under this node. Unmet: implementer.md lines 47 and 140, task-loop.md line 203 and the rework record still say a re-offered step stays on its pull request, and the deployed service answers it no head. The outcome's four limbs are met.
 
 ## The plan
 
@@ -603,7 +603,7 @@ Documents: [plan](plans/orchestration-service.md).
     The task loop, the merging page and the implementer's and reviewer's pages state the rework rule and the superseded pull request, and a recorded round shows one rework taken end to end with no permission refusal.
     after P2-N255 · [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md)
     Note: Child 2 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the ten items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 1, 2, 3, 4, 10 (the sentence), 13, 14, 15, 16 and 17. After P2-N255, so this repository never documents behaviour that is not deployed, and so the recorded round exercises the deployed behaviour. No acceptance check: the evidence is the recorded round, not a command. D617 is parked and open on whether the re-offered execute step takes the same rule; if it is answered "the same rule, under this node" before this child's execute step, that sentence belongs on these same pages in the same pull request, and the criteria below do not presuppose it.
-  - check: **Verification of A rework in its own pull request** (P2-N279, specified)
+  - check: **Verification of A rework in its own pull request** (P2-N279, specified, blocked: T1176: Blocked. D698 answered that D617 is not discharged: the re-offered execute step takes the rework rule under this node. Unmet: implementer.md lines 47 and 140, task-loop.md line 203 and the rework record still say a re-offered step stays on its pull request, and the deployed service answers it no head. The outcome's four limbs are met.)
     P2-N254 is verified against its outcome.
     [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md)
 - **A write that answers an error only when nothing was committed** (P2-N258, done 2026-12-08) [majodali/project-orchestrator-service]

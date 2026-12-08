@@ -14414,7 +14414,10 @@
       "parent": "P2-N254",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1176: Blocked. D698 answered that D617 is not discharged: the re-offered execute step takes the rework rule under this node. Unmet: implementer.md lines 47 and 140, task-loop.md line 203 and the rework record still say a re-offered step stays on its pull request, and the deployed service answers it no head. The outcome's four limbs are met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -45451,7 +45454,7 @@
       "id": "T1176",
       "node": "P2-N279",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Msxbose5JRxZG2eDgd",
@@ -45460,13 +45463,43 @@
         "out": null
       },
       "opened": "2026-12-08T15:47:23Z",
-      "closed": null,
+      "closed": "2026-12-08T15:56:11Z",
       "base": "40f821e992650adba166569bc5b586c41308e8b6",
       "ref": null,
       "pr": null,
-      "summary": "Higher review of P2-N254, a rework in its own pull request: judge the node against its outcome and criteria, after D698 was answered as a rework under this node.",
+      "summary": "Blocked. D698 answered that D617 is not discharged: the re-offered execute step takes the rework rule under this node. Unmet: implementer.md lines 47 and 140, task-loop.md line 203 and the rework record still say a re-offered step stays on its pull request, and the deployed service answers it no head. The outcome's four limbs are met.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": ".claude/agents/implementer.md:47 (plugin copy :48) \"only a step offered again stays on its pull request\" contradicts D617's sentence four lines below it (:51-52)."
+        },
+        {
+          "kind": "documentation",
+          "text": ".claude/agents/implementer.md:140-141 (plugin copy :141-142): execute \"is offered again on the same pull request once the owner answers\" - a third statement, against D617."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/process/task-loop.md:203 \"offering the step again once answered, on the same pull request\" contradicts the same file's lines 68-70, which state D617's rule. Not named in round 1."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/plans/p2-n254-rework-record.md step 4 calls T1065 and T1084 continuing on #262 without a new branch \"the re-offered-step rule\", which is the rule D617 replaced."
+        },
+        {
+          "kind": "process",
+          "text": "Deployed service 081b3f7: rework is built only at stage verifying with a failed check node (stateTools.ts:2786, loop.ts:291); a needs-judgment close leaves the stage (loop.ts:1709), so no head."
+        },
+        {
+          "kind": "process",
+          "text": "Commit 3f37945f was pushed in T1065's window by fired session ...MryJDDosSUnVERQTjm onto t1043's branch, no refusal in its close: D617's premise did not bite in that one observed case."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/plans/p2-n254-rework-record.md:85 names T1111's branch t1111-p5-n093-merge-main; #277's head is t1111-p5-n093-merge-vocab-conflict. Uncorrected since T1142, T1148 and round 1."
+        }
+      ]
     },
     {
       "id": "T1177",
