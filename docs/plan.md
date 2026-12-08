@@ -721,7 +721,7 @@ Documents: [plan](plans/orchestration-service.md).
 - **A write answered as soon as it commits** (P2-N276, executing) [majodali/project-orchestrator-service]
   A write's answer is sent as soon as its commit lands; the fire, watch, run-done and triager checks run in a later invocation off the service's queue, and no request is killed by work that follows a commit.
   [plan](plans/p2-n276-checks-outside-the-request.md), [spec](specs/p2-n276-checks-outside-the-request.md) · 2 open decisions
-  Note: measured run write 7/50
+  Note: measured run write 8/50
 
 ### Improved project model: outcomes, evidence and dependencies (P3)
 
