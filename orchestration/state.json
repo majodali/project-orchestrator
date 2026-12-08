@@ -4113,7 +4113,10 @@
         }
       ],
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "T1065: Scope changed during T1065: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: D645 answered: accept the D594 ask's missing-summary gap as a process fault, no change to D594. Recorded in docs/title-rounds/2026-12-06.md. Checks, tests, lint, format, sync_agents pass at PR #262 head."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -37502,7 +37505,7 @@
       "id": "T1065",
       "node": "P5-N093",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MryJDDosSUnVERQTjm",
@@ -37511,11 +37514,11 @@
         "out": null
       },
       "opened": "2026-12-08T01:18:09Z",
-      "closed": null,
+      "closed": "2026-12-08T01:29:43Z",
       "base": "96021217985701cdf0e67633edb12ec7df4f7cab",
       "ref": null,
-      "pr": null,
-      "summary": "Rework: address the open points left after T1043's needs-judgment close on the whole-tree title round.",
+      "pr": "majodali/project-orchestrator#262",
+      "summary": "Scope changed during T1065: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: D645 answered: accept the D594 ask's missing-summary gap as a process fault, no change to D594. Recorded in docs/title-rounds/2026-12-06.md. Checks, tests, lint, format, sync_agents pass at PR #262 head.",
       "notes": null,
       "taken": "service"
     },
