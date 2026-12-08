@@ -50267,9 +50267,11 @@
         "Something else"
       ],
       "default": "Wait for D671 (P5-N136) to be answered and PR #262 to merge, then a later task finishes criterion 8",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1098 at close.",
+      "chosen": "Wait for D671 (P5-N136) to be answered and PR #262 to merge, then a later task finishes criterion 8",
+      "decided": "2026-12-08",
+      "rationale": "Closed by the attached assistant under D423 (standing, its limit raised to one hundred by the owner on 2026-12-05, D547), closure 97 of 100. A repeat of D642 and D672, and the owner has since answered D671: the record waits for project-orchestrator pull request 262 to merge and a later task finishes criterion 8. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
