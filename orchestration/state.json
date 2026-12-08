@@ -7322,6 +7322,48 @@
       "stage": "broken-down",
       "parent": "P2-N025",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "9",
+          "text": "(C4) A write tool answers with no GitHub round trip in the answer path: round trips per call counted before and after, by the method of test/viewActionLatency.test.ts."
+        },
+        {
+          "id": "10",
+          "text": "(C4) The one validity rule still runs first: checkState refuses a violating write at the store, with no version taken and no commit made."
+        },
+        {
+          "id": "11",
+          "text": "(C4) Two writes cannot both win: the store's compare-and-set refuses the second, which reads again and retries, as GitConflictError does today."
+        },
+        {
+          "id": "12",
+          "text": "(C4) Every accepted version is mirrored as one commit in version order, with the retries, their backoff and their limit stated in the specification and proven by a test whose first attempts fail."
+        },
+        {
+          "id": "13",
+          "text": "(C4) Merging or opening a pull request, and any answer citing a commit, waits for that version's mirror or refuses naming the pending version."
+        },
+        {
+          "id": "14",
+          "text": "(C4) A pull request's checks never fail because the mirror lagged: npm run check passes at whatever commit CI reads."
+        },
+        {
+          "id": "15",
+          "text": "(C4) A change to the five owned files that the service did not make is reported as a divergence naming the commit, the paths and the version, and is neither overwritten nor adopted silently."
+        },
+        {
+          "id": "16",
+          "text": "(C4) Divergence is exercised, not argued: a hand-made commit to orchestration/state.json on the fixture repository is detected and reported, and recorded in R10's entry as 2026-09-07's is."
+        },
+        {
+          "id": "17",
+          "text": "(C4) The cutover leaves no window in which neither copy is trustworthy: the first deployment mirrors before answering, the immediate answer is one setting turned on once the mirror is proven, and turning it off restores today's path."
+        },
+        {
+          "id": "20",
+          "text": "(C4) The store's cost is recorded: the resources created, their monthly cost at the plan's present size, and the figure the owner approved. plan_read at a ref is documented as a read of the record, not a second truth."
+        }
+      ],
       "after": [
         "P2-N135"
       ],
