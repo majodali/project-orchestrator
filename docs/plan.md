@@ -11,6 +11,7 @@ its stage and its outcome. The state file holds the rest.
 Open decisions:
 
 - D705 on The tool point after the merge (P6-N059) [majodali/project-orchestrator-service]: Pull request majodali/project-orchestrator-service#214, P6-N059's own, was merged on GitHub at 2026-12-08T03:03:06Z by majodali-project-orchestrator[bot] while the node was still `verifying`, and no journal line in orchestration/journal/2026-12.jsonl records that merge or names #214. No verify round had closed `closed`. Does the unaccounted merge need investigating before more nodes merge? Default: A: record it in docs/open-risks.md as a process fault (D529) and carry on
+- D706 on A rework in its own pull request (P2-N254): D617's rule (an execute step re-offered after a needs-judgment close also takes the rework rule) is now stated without contradiction on every page, but the deployed service still builds the rework answer's head only for a failed verification, not for a plain needs-judgment close (stateTools.ts:2786, loop.ts:291, loop.ts:1709) — T1065 and T1084 on P5-N093 are live evidence. Should a child node be opened under P2-N254 in majodali/project-orchestrator-service to extend head-building to that case, so a future re-offered session has a head to branch from? Default: Yes, open a child node under P2-N254 in majodali/project-orchestrator-service for it
 
 Gated nodes:
 
@@ -30,6 +31,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- A rework in its own pull request (P2-N254) [verifying]
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing]
 
 ## In flight
@@ -39,7 +41,6 @@ Gated nodes:
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1175
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1173
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying] — T1178
-- A rework in its own pull request (P2-N254) [verifying] — T1182
 - The stored prompts' rules on the role pages (P2-N281) [executing] — T1180
 
 ## In progress, children carry the work
@@ -595,7 +596,7 @@ Documents: [plan](plans/orchestration-service.md).
   Note: Added at the owner's instruction, 2026-12-06 (D581, answered B; D529: the fault has stopped tasks). The evidence: the journal's fired lines with no fired-session line after them, P2-N247 verify at 2026-12-06T00:45Z and 01:57Z (D577, unverified for 20 hours), P2-N250 verify at 06:10Z and 20:41Z, P2-N233 execute at 20:42Z, P2-N231 at 04:08Z and P5-N087 at 20:38Z (these two did open tasks). In T923 task_open answered HTTP 500 twice when taken was omitted and no fired-session line existed, and committed when taken was named. Several of these fires went to one scheduled task within the same minute as another. Criteria: 1. The cause of a fired line with no fired-session line is found and named in the pull request, with the scheduled-task service's own answer to such a fire quoted. 2. task_open with taken omitted and no fired-session line answers a committed claim or a refusal in words, never HTTP 500; a test covers it. 3. A fire that started no session is not counted as an attempt a session wasted: the step is fired again after a bounded wait, and the journal says so. 4. Fires to one scheduled task are spaced or queued if criterion 1 shows closeness in time is the cause. 5. A recorded run on the live project shows a step that met the fault being taken without the owner (RU-019). 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
 - **A rework in its own pull request** (P2-N254, verifying)
   A fired session's rework opens a pull request of its own, branched from the pull request under review and carrying its commits, and the service closes the superseded one and merges only the newest.
-  [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md)
+  [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md) · 1 open decision
   Note: Added at the owner's instruction, 2026-12-07 (D589; D529, the fault stopped a task). In T933 a fired implementer's push to t899-p2-n195-held-state-on, the branch of majodali/project-orchestrator-service#171, was refused twice by the session's permission check ("Destructive or Unwanted Actions", then "Undermining Oversight"): the session may push only to branches it made. .claude/agents/implementer.md says a rework stays on its pull request. P6-N008's reworks each opened a new pull request (#219, #223, #226) for the same reason, leaving earlier ones open. The plan step settles which way it goes: a way for the fired session to push to the task's branch (the scheduled task's settings are the owner's), or a rule that a rework opens a new pull request carrying the old one's commits, with the service closing the superseded one and the merge and the checks following the new one. It changes the implementer's and reviewer's pages either way.
   - **The superseded pull request in the service** (P2-N255, done 2026-12-07) [majodali/project-orchestrator-service]
     The service records a replaced pull request on its task as superseded, closes it on GitHub, keeps it out of the node's merge set and out of merge_rule_check, and the rework answer carries the head to branch from.

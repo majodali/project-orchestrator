@@ -45702,7 +45702,7 @@
       "id": "T1182",
       "node": "P2-N254",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqK3YnBQCMAUh1XEiu",
@@ -45711,11 +45711,11 @@
         "out": null
       },
       "opened": "2026-12-08T16:00:09Z",
-      "closed": null,
+      "closed": "2026-12-08T16:32:22Z",
       "base": "aa366a5ad5451c0fd7b1527b6d95e6b528c08cb9",
       "ref": null,
-      "pr": null,
-      "summary": "Rework: reconcile the re-offered-step contradiction across implementer.md, task-loop.md and the rework record per D698/D617, and fix the record's branch-name error.",
+      "pr": "majodali/project-orchestrator#298",
+      "summary": "Reconciled the re-offered-step contradiction: implementer.md and task-loop.md now state D617 without contradicting it; plugin synced. Fixed the record's mislabeling of T1065/T1084 and a branch-name error; reopened R24. The deployed service still gives no head for an execute step re-offered after a plain needs-judgment close — a project-orchestrator-service change, outside this fence.",
       "notes": null,
       "taken": "service"
     }
@@ -57034,6 +57034,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T1177 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D706",
+      "node": "P2-N254",
+      "question": "D617's rule (an execute step re-offered after a needs-judgment close also takes the rework rule) is now stated without contradiction on every page, but the deployed service still builds the rework answer's head only for a failed verification, not for a plain needs-judgment close (stateTools.ts:2786, loop.ts:291, loop.ts:1709) — T1065 and T1084 on P5-N093 are live evidence. Should a child node be opened under P2-N254 in majodali/project-orchestrator-service to extend head-building to that case, so a future re-offered session has a head to branch from?",
+      "options": [
+        "Yes, open a child node under P2-N254 in majodali/project-orchestrator-service for it",
+        "No, accept the gap as a recorded fault (R24) and close P2-N254 without it",
+        "Something else"
+      ],
+      "default": "Yes, open a child node under P2-N254 in majodali/project-orchestrator-service for it",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1182 at close.",
       "standing": false,
       "source": null
     }
