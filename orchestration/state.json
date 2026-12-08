@@ -7749,6 +7749,12 @@
       "stage": "specified",
       "parent": "P2-N025",
       "repository": null,
+      "criteria": [
+        {
+          "id": "19",
+          "text": "(C6) Every record listed under \"What this supersedes\" is corrected in the change that makes the store authoritative, each named in the pull request."
+        }
+      ],
       "after": [
         "P2-N137"
       ],
