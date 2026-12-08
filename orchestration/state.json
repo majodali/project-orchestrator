@@ -53571,6 +53571,26 @@
         "test/session-brief.test.ts"
       ],
       "note": "Derived from orchestrator-repo, narrowed to this repository's documents, the role pages and their generated copies, plus the session start hook's brief and its test. p2-n254-pages plus those two files. For P2-N265 and its children (docs/specs/p2-n265-scheduled-task-prompts.md, The fence)."
+    },
+    "orchestrator-repo-and-settings": {
+      "patterns": [
+        "docs/",
+        ".claude/",
+        "plugin/",
+        "test/",
+        "package.json",
+        "package-lock.json",
+        "README.md",
+        "CLAUDE.md",
+        "orchestration/orchestrator.json",
+        "!docs/plan.md",
+        "!docs/plan-register.md",
+        "!docs/backlog.md",
+        "!orchestration/state.json",
+        "!orchestration/journal/"
+      ],
+      "derivesFrom": null,
+      "note": "A root fence: orchestrator-repo's own patterns plus the literal path orchestration/orchestrator.json, for a node that must write the settings file. The files the service owns stay excluded. Approved by D682."
     }
   },
   "highWater": {
