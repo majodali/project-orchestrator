@@ -44,7 +44,6 @@ Gated nodes:
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The rework rule on the pages (P2-N256) [executing]
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified]
-- A write answered as soon as it commits, its checks run outside the request (P2-N276) [majodali/project-orchestrator-service] [identified]
 
 ## In flight
 
@@ -56,6 +55,7 @@ Gated nodes:
 - Each improvement confirmed against its figure (P5-N118) [majodali/project-orchestrator-service] [verifying] — T1123
 - Field rules for every field the node record carries (P5-N143) [verifying] — T1129
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing] — T1130
+- A write answered as soon as it commits, its checks run outside the request (P2-N276) [majodali/project-orchestrator-service] [identified] — T1131
 
 ## In progress, children carry the work
 
