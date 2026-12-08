@@ -4828,7 +4828,7 @@
       "kind": "work",
       "title": "The improvement loop in the process pages",
       "outcome": "A fresh session reads the whole loop in this repository's process pages, and every term it uses has a row.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N101",
       "repository": "majodali/project-orchestrator",
       "fence": "p5-n101-pages",
@@ -4844,6 +4844,25 @@
       },
       "done": null,
       "note": "Slot 9 of P5-N101's specification (docs/specs/p5-n101-continual-improvement.md, The children as they are to be entered), and the only child that writes to this repository. Its criterion is plan criterion 17: docs/process/how-we-work.md gains a section on the loop; docs/process/state-model.md gains improvements and flows; docs/process/task-loop.md names improvement_add, flow_set and measures_read and says the first needs no open task; docs/vocabulary.md gains a row for each ratified term; and the review's criteria stand in one page.\n\nWhat the specification adds for child 9: the invariant row for the 200-entry warning carries the number refinement 5 gives, the lowest above every number the service raises when the slice lands, which the earlier pull request names; and the role pages change with the process pages, with node plugin/scripts/sync_agents.ts --check passing.\n\nThe terms to be given rows are seven: the owner's two, ratified in P5-N101's note — an improvement entry and an improvement review — and the five D608 ratified on 2026-12-07, ideal flow, adherence, departure, value measure and bare fire. The pages must also carry D607's answer of the same date: a session's fault at close is recorded in the improvement list and no longer in docs/open-risks.md, a mitigation of a known risk is an improvement entry, and an unmitigated open risk is not and stays in the register, with D529's rule for when a fault gets a node unchanged.\n\nFenced p5-n101-pages, the fence this node's parent carries, which the fence's own note already names for this child.\n\nA further criterion, from D640 (answered by the owner 2026-12-07, no new node): docs/process/state-model.md's Lines section names the lineOrder field and what it holds, and docs/process/task-loop.md's list of writes that need an open task names line_order_set beside line_set. P5-N099 added both and is done, so the two sentences ride with this node's edit of the same pages."
+    },
+    {
+      "id": "P5-N145",
+      "kind": "check",
+      "title": "Verification of The improvement loop in the process pages",
+      "outcome": "P5-N119 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N119",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n101-continual-improvement.md",
+        "spec": "docs/specs/p5-n101-continual-improvement.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N120",
@@ -39813,7 +39832,7 @@
       "id": "T1108",
       "node": "P5-N119",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsjKMoR6pVeJeYnjqR",
@@ -39822,11 +39841,11 @@
         "out": null
       },
       "opened": "2026-12-08T04:00:56Z",
-      "closed": null,
+      "closed": "2026-12-08T04:07:51Z",
       "base": "c04979672536a0a46aa315d5c681c5fb8b4513a6",
-      "ref": null,
-      "pr": null,
-      "summary": "Add the improvement loop to the process pages: how-we-work.md, state-model.md, task-loop.md gain sections/rows; vocabulary.md gets 7 new term rows; sync agent pages.",
+      "ref": "7901ca82103efb7fedc2f4b1d867fcb6c2b8275b",
+      "pr": "majodali/project-orchestrator#276",
+      "summary": "Added the improvement loop to the process pages: how-we-work.md's new section, state-model.md's improvements/flows/lineOrder, task-loop.md's tool names and task-rule list, vocabulary.md's seven term rows. Role pages note faults; sync_agents.ts --check passes.",
       "notes": null,
       "taken": "delegated"
     },
