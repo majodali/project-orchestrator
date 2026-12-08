@@ -39467,6 +39467,27 @@
       "summary": "Add a request scope and error-line/journal-line writing to every production catch, plus an errors page in the view, per P2-N262's E1 criteria.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1105",
+      "node": "P2-N261",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mu5JuZHz18YsXByCB1",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T03:48:55Z",
+      "closed": null,
+      "base": "4668ee18bf0a89b1c185da5b92d7129fc36297de",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P2-N261: take the deadline rule, the progress write and the settings to the depth each child needs, settle the numbers D651-D653 chose, name each child's fence, and offer break down.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

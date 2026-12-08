@@ -32,7 +32,6 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The rework rule on the pages (P2-N256) [executing]
-- A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [planned]
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified]
 
 ## In flight
@@ -48,6 +47,7 @@ Gated nodes:
 - Verification of Complexity and delivered value recorded on a node (P5-N144) [majodali/project-orchestrator-service] [specified] — T1103
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [broken-down] — T1100
 - Every error the service catches, on an errors page in the UI (P2-N266) [majodali/project-orchestrator-service] [executing] — T1104
+- A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [planned] — T1105
 
 ## In progress, children carry the work
 
