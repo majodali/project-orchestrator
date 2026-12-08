@@ -2151,6 +2151,71 @@
       "note": "Child A of P6-N068 (its specification, The children as field values). Criteria: the sixteen of Criteria of child A, the service's three reads, in docs/specs/p6-n068-no-route-to-the-worker.md, carried on this node. No fence: the registry holds none for majodali/project-orchestrator-service and a root fence there is the owner's (D609, open on P5-N096); this node does not ask it again. No acceptance check (D532).\n\nD691 is parked on the parent; criterion 8 follows its default. An answer naming option B (answer in full) or C (refuse the read) changes that criterion and no other, as a rework of this node.\n\nNo assertion in an existing test is removed or weakened; an expectation this behaviour forces may be updated, each one named in the pull request."
     },
     {
+      "id": "P6-N070",
+      "kind": "work",
+      "title": "The blind read in the process pages",
+      "outcome": "This repository's task loop, how-we-work page, vocabulary and reviewer page carry the blind read, the worker-raised decision, the window and the two routes the service does not close, and the service pin carries child A.",
+      "stage": "specified",
+      "parent": "P6-N068",
+      "repository": "majodali/project-orchestrator",
+      "fence": "p6-n006-pages-and-copies",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "`docs/process/task-loop.md`, The blind review claim, carries the worker-raised decision and how its origin is read; the two reads that take a `session`; what each of the three surfaces withholds and what it keeps; and the window — a node under verification or below one, and no other node, whatever the setting."
+        },
+        {
+          "id": "2",
+          "text": "The same section carries the two routes this node does not close, the pull request's body on GitHub and the state file and journal in git, in the words D692's answer settles."
+        },
+        {
+          "id": "3",
+          "text": "`docs/process/how-we-work.md`'s blind review claim sentence names the two reads, in at most two sentences, each pointing at the task loop."
+        },
+        {
+          "id": "4",
+          "text": "`docs/vocabulary.md` carries a row for each term D693 ratifies, with the plan's wording and the ratifying decision and date, in that file's row shape; a term D693 strikes gains no row, and the pages name it in plain words instead."
+        },
+        {
+          "id": "5",
+          "text": "`.claude/agents/reviewer.md` says a blind reviewer passes its own `session` on `plan_read` and `open_decisions`, and that a withheld field is not to be read another way — not from git, not from the pull request's body, not through another session."
+        },
+        {
+          "id": "6",
+          "text": "`node plugin/scripts/sync_agents.ts --check` reports the plugin's copies current, the synced copies landing in this same pull request."
+        },
+        {
+          "id": "7",
+          "text": "`package.json`'s `project-orchestrator-service` pin is bumped to a commit carrying child A, and `npm run check` passes."
+        },
+        {
+          "id": "8",
+          "text": "This project's own `orchestration/orchestrator.json` keeps `review.withholdWorkerAccount` false, the record saying why (P2-N087, so P2-N051 can compare the two regimes)."
+        },
+        {
+          "id": "9",
+          "text": "No page says that a reviewer may read a withheld field another way, that `plan_read` or `open_decisions` withhold while the setting is off, or that this node closes the two outside routes; each sentence this node adds names the setting, the field, the tool or the route it describes."
+        },
+        {
+          "id": "10",
+          "text": "`npm run check`, `npm test`, `npm run lint` and `npm run format` pass; no assertion in an existing test is removed or weakened; and this node's pull request changes no file the service owns."
+        }
+      ],
+      "after": [
+        "P6-N069"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n068-no-route-to-the-worker.md",
+        "spec": "docs/specs/p6-n068-no-route-to-the-worker.md"
+      },
+      "added": "2026-12-08T05:46:56Z",
+      "done": null,
+      "note": "Child B of P6-N068 (its specification, The children as field values). Criteria: the ten of Criteria of child B, the pages, in docs/specs/p6-n068-no-route-to-the-worker.md, carried on this node. Waits for P6-N069 (RU-018, a real dependency): it describes what P6-N069 enforces, and criterion 7's service pin must carry that commit.\n\nFence p6-n006-pages-and-copies, the existing derived fence that reaches plugin/agents/, so the generated copy of the reviewer's page is synced in the same pull request (D580, D665); no new fence is added. No acceptance check (D532).\n\nD692 and D693 are parked on the parent; criteria 2 and 4 follow their defaults and are met by whichever way each answer falls."
+    },
+    {
       "id": "P5-N001",
       "kind": "work",
       "title": "User experience",

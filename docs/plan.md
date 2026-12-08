@@ -89,6 +89,7 @@ Gated nodes:
 - The pilot's real tasks recorded (P6-N002) [identified] — after methodology-tools' sessions taking tasks from the service (P2-N006)
 - The tool points in the process pages (P6-N060) [specified] — after The tool point after the merge (P6-N059) [majodali/project-orchestrator-service]
 - Allegro's migration to the orchestrator's model (P6-N013) [majodali/allegro] [identified] — after Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]
+- The blind read in the process pages (P6-N070) [specified] — after The withheld worker account in the service's three reads (P6-N069) [majodali/project-orchestrator-service]
 - The UI's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
 - A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [identified] — after Running custom tools at set points in a node's work (P6-N007)
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
@@ -1425,6 +1426,10 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     While the blind review setting is on, the claim's decisions block, plan_read and open_decisions each withhold the worker-raised decisions and the execute account, marked rather than dropped, and answer unchanged with the setting off.
     [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
     Note: Child A of P6-N068 (its specification, The children as field values). Criteria: the sixteen of Criteria of child A, the service's three reads, in docs/specs/p6-n068-no-route-to-the-worker.md, carried on this node. No fence: the registry holds none for majodali/project-orchestrator-service and a root fence there is the owner's (D609, open on P5-N096); this node does not ask it again. No acceptance check (D532). D691 is parked on the parent; criterion 8 follows its default. An answer naming option B (answer in full) or C (refuse the read) changes that criterion and no other, as a rework of this node. No assertion in an existing test is removed or weakened; an expectation this behaviour forces may be updated, each one named in the pull request.
+  - **The blind read in the process pages** (P6-N070, specified)
+    This repository's task loop, how-we-work page, vocabulary and reviewer page carry the blind read, the worker-raised decision, the window and the two routes the service does not close, and the service pin carries child A.
+    after P6-N069 · [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
+    Note: Child B of P6-N068 (its specification, The children as field values). Criteria: the ten of Criteria of child B, the pages, in docs/specs/p6-n068-no-route-to-the-worker.md, carried on this node. Waits for P6-N069 (RU-018, a real dependency): it describes what P6-N069 enforces, and criterion 7's service pin must carry that commit. Fence p6-n006-pages-and-copies, the existing derived fence that reaches plugin/agents/, so the generated copy of the reviewer's page is synced in the same pull request (D580, D665); no new fence is added. No acceptance check (D532). D692 and D693 are parked on the parent; criteria 2 and 4 follow their defaults and are met by whichever way each answer falls.
 
 ## Decisions taken
 
