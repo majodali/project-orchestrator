@@ -143,6 +143,7 @@ accepted at once. The service now fires one for an offered step
 - docs/process/how-we-work.md — how we work, on one page
 - docs/process/task-loop.md, docs/process/state-model.md — what the
   service enforces
+- docs/process/node-titles.md — the rules for a node's title
 - docs/open-risks.md — risk register
 - docs/plan.md — what is done and what is next, rendered
 - docs/backlog.md — the Backlog, rendered

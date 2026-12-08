@@ -60,6 +60,8 @@ identifier.
   decision number or internal label — not "G1" or "C3", which once
   collided with the classification tier C2 on P6-N001's children. A
   check node's title is "Verification of \<title\>".
+  docs/process/node-titles.md holds the owner's naming rules; follow
+  them.
 - `outcome`: one sentence of at most 40 words, saying what is true
   when the node is done.
 - A revised plan document, named in `docs.plan`. Revise the plan the
@@ -165,6 +167,12 @@ changed scope. Another node's documents change with `docs`.
 - Report what you observed. Never state a cause you did not test.
 - If the service cannot be reached, stop and tell the person. Do not
   retry, and do not work around it by editing the state file.
+- An error from a write is not a failed write. When `task_open` or
+  `task_close` answers an error, call `plan_read` before you conclude
+  anything: if the plan shows the task open under your session, the
+  claim landed, so carry on with the work; if it shows your close
+  recorded, you are done. Stop for an unreachable service only when
+  `plan_read` fails too.
 - A call refused because the address called is retired names the
   current address (`/mcp/<owner>/<repo>`): stop, report that address
   to the person, and do not retry the call (P2-N230).

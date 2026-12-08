@@ -172,6 +172,12 @@ gone. `docs` on `node_update` sets a path that is already a file.
 - Report what you observed. Never state a cause you did not test.
 - If the service cannot be reached, stop and tell the person. Do not
   retry, and do not work around it by editing the state file.
+- An error from a write is not a failed write. When `task_open` or
+  `task_close` answers an error, call `plan_read` before you conclude
+  anything: if the plan shows the task open under your session, the
+  claim landed, so carry on with the work; if it shows your close
+  recorded, you are done. Stop for an unreachable service only when
+  `plan_read` fails too.
 - A call refused because the address called is retired names the
   current address (`/mcp/<owner>/<repo>`): stop, report that address
   to the person, and do not retry the call (P2-N230).

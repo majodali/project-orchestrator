@@ -74,8 +74,11 @@ identifier.
 - For a node with children, verify the node against its own outcome.
   Done children are not proof.
 - Check that the work stayed inside the node. An existing test
-  changed without the plan naming it fails verification. So does a
-  pull request that changes one of the files the service owns:
+  changed without the plan naming it fails verification. One
+  exception (D646): a correction to a test that was already failing
+  at the branch point passes, when you prove it was failing there and
+  your close names it. A pull request also fails verification when
+  it changes one of the files the service owns:
   `orchestration/state.json`, the journal (`orchestration/journal.jsonl`,
   or, once the monthly bound ships, the files under
   `orchestration/journal/`), `docs/plan.md`, `docs/plan-register.md`,
@@ -190,6 +193,12 @@ the setting session treats as a signal and reads only through
   that would.
 - If the service cannot be reached, stop and tell the person. Do not
   retry, and do not record a verdict anywhere else.
+- An error from a write is not a failed write. When `task_open` or
+  `task_close` answers an error, call `plan_read` before you conclude
+  anything: if the plan shows the task open under your session, the
+  claim landed, so carry on with the work; if it shows your close
+  recorded, you are done. Stop for an unreachable service only when
+  `plan_read` fails too.
 - A call refused because the address called is retired names the
   current address (`/mcp/<owner>/<repo>`): stop, report that address
   to the person, and do not retry the call (P2-N230).

@@ -278,13 +278,15 @@ export function parseSettings(text: string | null): Read<Settings> {
     "fire",
     "triager",
     "watch",
+    "improve",
   ]);
   if (extra.length > 0) return bad(`unknown field ${extra.join(", ")}`);
-  // The triager's and the watch tier's sections belong to the service,
-  // which parses them itself (src/triager/settings.ts and
-  // src/watch/settings.ts there). Nothing here reads them, so this
+  // The triager's, the watch tier's and the improvement loop's sections
+  // belong to the service, which parses them itself
+  // (src/triager/settings.ts, src/watch/settings.ts and
+  // src/improve/settings.ts there). Nothing here reads them, so this
   // check only requires that each, when present, is an object.
-  for (const section of ["triager", "watch"]) {
+  for (const section of ["triager", "watch", "improve"]) {
     if (v[section] !== undefined && !isRecord(v[section]))
       return bad(`\`${section}\` is no object`);
   }

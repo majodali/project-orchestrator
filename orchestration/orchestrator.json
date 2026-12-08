@@ -58,5 +58,8 @@
       "highlights-stale"
     ],
     "mayClose": []
+  },
+  "improve": {
+    "causeParent": "P5-N101"
   }
 }

@@ -1127,6 +1127,13 @@ describe("orchestration/orchestrator.json (criterion 5)", () => {
     expect(parseSettings(JSON.stringify(withSections)).ok).toBe(true);
   });
 
+  it("accepts the service's `improve` section, which it does not read (D639)", () => {
+    const withImprove = { ...valid, improve: { causeParent: "P5-N101" } };
+    expect(parseSettings(JSON.stringify(withImprove)).ok).toBe(true);
+    const notAnObject = { ...valid, improve: "P5-N101" };
+    expect(parseSettings(JSON.stringify(notAnObject)).ok).toBe(false);
+  });
+
   it("no longer carries a `repositories` key (P2-N056 criterion 3, 4)", () => {
     expect(valid).not.toHaveProperty("repositories");
   });
