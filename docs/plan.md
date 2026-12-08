@@ -22,7 +22,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The tool point after the merge (P6-N059) [majodali/project-orchestrator-service] [specified]
 - The verify refusal and the higher review (P6-N051) [majodali/project-orchestrator-service] [executing]
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [specified]
 - The live nodes' criteria read from their documents (P5-N129) [specified]
@@ -36,7 +35,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- The tool point after the merge (P6-N059) [majodali/project-orchestrator-service] [executing] — T1055
 
 ## In progress, children carry the work
 
@@ -1250,7 +1249,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     At a verify claim the service starts the node's verification tools and names them in the answer, and at the close it records each verdict and names it, refusing no close for one.
     after P6-N057 · [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md)
     Note: Slot A3 of P6-N007's specification (docs/specs/p6-n007-tool-points-on-a-node.md, The children as field values). Its criteria are the ten of docs/specs/p6-n007-tool-points-in-the-service.md, Criteria of child A3. Read the design first: that specification's three decisions, its four corrections the deployed service's source forces, and its known limits. The second of the three points. The dispatch goes at the `verify` claim, where the preview dispatch already runs (P2-N074), so the run has the claim's length to finish, and the answer names the workflow, the dispatched ref, that it was dispatched and the runs URL, as the `preview` array does. D610 is the rule to hold to: at the close the service records each verdict and names it in the answer and refuses no close for one, whichever way it falls — the reviewer judges it against the node's criteria (RU-019), as the service judges no acceptance check. Criteria 4 and 5 fix it and leave no branch for a striking. It adds no dispatch or lookup code: it calls A2's module. After P6-N057 and nothing else. It needs nothing P6-N059 produces and P6-N059 needs nothing of it, so the two may run alongside each other (RU-018). Its repository is majodali/project-orchestrator-service, which the node names itself, the parent's being majodali/project-orchestrator after D638. No fence, D609 asking for a root fence there; no acceptance check, for D532's reason. Entered specified by T1027, so it offers execute.
-  - **The tool point after the merge** (P6-N059, specified) [majodali/project-orchestrator-service]
+  - **The tool point after the merge** (P6-N059, executing) [majodali/project-orchestrator-service]
     At each merge the service makes it starts the merged node's after-merge tools on the default branch, reads each verdict beside the merge watch, and opens one decision on the node for a failure, the node staying `done`.
     after P6-N057 · [plan](plans/p6-n007-tool-points-on-a-node.md), [spec](specs/p6-n007-tool-points-in-the-service.md)
     Note: Slot A4 of P6-N007's specification (docs/specs/p6-n007-tool-points-on-a-node.md, The children as field values). Its criteria are the eleven of docs/specs/p6-n007-tool-points-in-the-service.md, Criteria of child A4. Read the design first: that specification's three decisions, its four corrections the deployed service's source forces, and its known limits. The outcome is the specification's, with "of the four" dropped so it meets the 40-word bound; criterion 1 names the four merges. The third of the three points, and the one a baseline needs. There are four merge seams, not three: `node_update`, `task_close`, `decision_close` and the view's accept, which is the specification's correction 4 — `decision_close` is the one the plan does not name, a decision answered being able to finish a node. The dispatch goes beside `appendMergeWatchLines`, after the write that merged has committed, on the default branch with the merge commit as the subject, so the lookup is exact. No tool refuses or undoes a merge and none refuses the write that made it. The verdict is read only after a committing write and on a view page load, never on a timer (D218), under the merge watch's own grace and verdict bound and a read cap of its own, so tool runs and merge watches cannot starve each other. A failure opens exactly one decision on the node and the node stays `done` with no hold set, as a failed deploy is reported today (P2-N080). After P6-N057 and nothing else. It needs nothing P6-N058 produces and P6-N058 needs nothing of it, so the two may run alongside each other (RU-018). Its repository is majodali/project-orchestrator-service, which the node names itself, the parent's being majodali/project-orchestrator after D638. No fence, D609 asking for a root fence there; no acceptance check, for D532's reason. Entered specified by T1027, so it offers execute.
