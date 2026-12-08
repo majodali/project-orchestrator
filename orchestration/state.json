@@ -4571,7 +4571,10 @@
       "parent": "P5-N108",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1150: Criterion 4 not met: the pull request names src/view/treePage.ts and shows the mark present, but nothing in it shows the mark gone once a wait clears — the browser check's fixture carries no deployment-wait-cleared line and no test was added. Criteria 1, 2, 3, 5, 6 met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -42113,7 +42116,7 @@
       "id": "T1150",
       "node": "P5-N150",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Ms8AVqjTg9SaUdFtMA",
@@ -42122,13 +42125,31 @@
         "out": null
       },
       "opened": "2026-12-08T06:21:22Z",
-      "closed": null,
+      "closed": "2026-12-08T06:34:32Z",
       "base": "4a4dcf65759d96cc1da125a0d31912bab9ded551",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N108, a waiting deployment in the owner's queue and marked on its node, against its criteria and outcome.",
+      "summary": "Criterion 4 not met: the pull request names src/view/treePage.ts and shows the mark present, but nothing in it shows the mark gone once a wait clears — the browser check's fixture carries no deployment-wait-cleared line and no test was added. Criteria 1, 2, 3, 5, 6 met.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 4's second half: nothing in PR #225 shows the needs-you mark gone once a deployment wait clears. Its first half (naming src/view/treePage.ts) and the mark-present case are shown."
+        },
+        {
+          "kind": "test-gap",
+          "text": "deploymentWaitAttentionCheck.ts's journalText() has two deployment-wait lines and no deployment-wait-cleared line, so nothing exercises waitingNodeIds emptying when a matched wait closes."
+        },
+        {
+          "kind": "defect",
+          "text": "routes.ts writeAnswer: its tree fragment uses the unwidened journal gate, so a wait-matched node outside the write's own reasons is patched unmarked until the next /api/tree poll. Disclosed in the PR."
+        },
+        {
+          "kind": "documentation",
+          "text": "The PR's test plan names a pre-existing test/loopFixes.test.ts failure (33 vs 35) that does not reproduce at head 0af39b4: npm test is 172 files / 2146 tests passing."
+        }
+      ]
     },
     {
       "id": "T1151",

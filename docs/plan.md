@@ -46,6 +46,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing]
 - The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [verifying]
@@ -59,7 +60,6 @@ Gated nodes:
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1086
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
-- Verification of A waiting deployment in your queue and marked on its node (P5-N150) [majodali/project-orchestrator-service] [specified] — T1150
 
 ## In progress, children carry the work
 
@@ -71,7 +71,6 @@ Gated nodes:
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
 - Workflow runs awaiting the owner's approval shown in the UI (P5-N096) [majodali/project-orchestrator-service] [broken-down]
-- A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying]
 - Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -110,6 +109,7 @@ Gated nodes:
 ## Blocked
 
 - Verification of The withheld worker account in the service's three reads (P6-N071) [majodali/project-orchestrator-service] [specified] — T1149: Criteria 2, 12, 13 and 14 not met: no test shows a journal-derived origin withheld; no test shows a blind open_decisions with `node`; the consistency test covers the claim and plan_read, not open_decisions; and the pull request names neither src/view/routes.ts nor src/triager/. The other twelve are met.
+- Verification of A waiting deployment in your queue and marked on its node (P5-N150) [majodali/project-orchestrator-service] [specified] — T1150: Criterion 4 not met: the pull request names src/view/treePage.ts and shows the mark present, but nothing in it shows the mark gone once a wait clears — the browser check's fixture carries no deployment-wait-cleared line and no test was added. Criteria 1, 2, 3, 5, 6 met.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of The deadline rule and the progress report in the service (P2-N277) [majodali/project-orchestrator-service] [specified] — T1132: Every criterion met on PR #224 at 3fe6606: build, 2107 tests, lint and format pass; plan-state check accepts the three new fields with no rendering drift. Blocked only because the pull request cannot be merged - it conflicts with main in loop.ts, stateTools.ts and loopFixes.test.ts. Rework: merge main, keeping both sides.
 
@@ -1173,7 +1173,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A standing deployment wait appears in the owner's queue and on the node of its head commit, whose tree row carries the needs-you mark and counts in the view's needs-you chip while the wait stands.
     after P5-N107 · [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md) · 1 open decision
     Note: Child B of P5-N096, entered by the break down step T960, 2026-12-07. Criteria: the six of "Criteria of child B, the queue, the node and the mark" in docs/specs/p5-n096-deployment-wait.md, read with the sections of that document they rest on. Work in majodali/project-orchestrator-service, one pull request. It starts by itself (D204). It waits on P5-N107, a real dependency: it renders from the journal lines that child defines and from the pure module it adds, src/view/deploymentWaits.ts, neither of which exists before it merges. Criterion 3 carries D592's answer, which T944's criterion 9 did not. The owner answered "yes: reuse the needs-you mark on the done node while a wait on its commit stands" at 01:10:09Z on 2026-12-07, after T944 opened, so it was not in that task's envelope; T944 wrote the decision's default instead. Reuse, not a seventh status: D438's six statuses stand and src/model/check.ts is not edited. No fence, for child A's reason.
-    - check: **Verification of A waiting deployment in your queue and marked on its node** (P5-N150, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of A waiting deployment in your queue and marked on its node** (P5-N150, specified, blocked: T1150: Criterion 4 not met: the pull request names src/view/treePage.ts and shows the mark present, but nothing in it shows the mark gone once a wait clears — the browser check's fixture carries no deployment-wait-cleared line and no test was added. Criteria 1, 2, 3, 5, 6 met.) [majodali/project-orchestrator-service]
       P5-N108 is verified against its outcome.
       [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md)
   - **The deployment wait's row in the vocabulary** (P5-N109, done 2026-12-07)
