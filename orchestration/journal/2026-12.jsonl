@@ -4527,3 +4527,4 @@
 {"event":"checks-resumed","ts":"2026-12-08T03:49:12Z","sha":"e3afcf9d743b689ebb1492e831d0f357b3525713","parentSha":"ded9c35c55fff9f6f58231d222205096c573e41f","checks":["fire","watch","run-done"]}
 {"ts":"2026-12-08T03:49:22Z","event":"state-written","task":null,"node":"P5-N136","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"d9c027a3ab65c80b0e7d9d4aff3e25a8ac605e18","note":"decision_close D671: Treat D645 as waiving criterion 12 for this round: the recorded gap is the criterion's answer, and the next verify closes P5-N093 on the other nineteen [no task; the owner's instruction: \"Agreed, the test condition can change.\"]"}
 {"ts":"2026-12-08T03:49:22Z","event":"step-offered","node":"P5-N136","step":"verify"}
+{"event":"checks-resumed","ts":"2026-12-08T03:49:34Z","sha":"e3afcf9d743b689ebb1492e831d0f357b3525713","parentSha":"ded9c35c55fff9f6f58231d222205096c573e41f","checks":["triager"]}
