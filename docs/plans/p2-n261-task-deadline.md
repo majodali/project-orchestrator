@@ -4,6 +4,12 @@ Reader: the owner, and a session taking a step on this node or on one
 of its children. It assumes docs/process/how-we-work.md and
 docs/process/task-loop.md.
 
+Specified by T1105, 2026-12-08: the depth each child needs is in
+[the specification](../specs/p2-n261-task-deadline.md), which settles
+the settings section, the fields, the deadline function,
+`task_progress` and where the rule runs. Where the two differ the
+specification is the later word, and it names each difference.
+
 ## What is wrong today
 
 A task is closed by the service only when it has been open past
@@ -133,14 +139,17 @@ triager's; the remedy does not.
 Four children, cut by feature, the first a thin slice that runs end
 to end on its own.
 
-**A — The quiet-task signal switched on for this project.**
+**A — The quiet-task signal switched on, and the settings.**
 Repository `majodali/project-orchestrator`. No dependency. Adds
 `task-quiet` to `triager.events` in
-`orchestration/orchestrator.json`, and records in
+`orchestration/orchestrator.json`, adds the `taskLiveness` section
+there with `enabled` false, teaches
+`plugin/scripts/lib/orchestrate.ts` that section, and records in
 docs/open-risks.md that an enumerated `triager.events` list opts a
 project out of events added later, with these four tasks as the
 instance (D529). It repairs P2-N211 for the next incident on its own,
-before any of B.
+before any of B. The settings file and its parser land together: the
+specification's finding 1 says why they cannot land apart.
 
 **B — The deadline and the progress write.** Repository
 `majodali/project-orchestrator-service`. The node's
@@ -155,8 +164,10 @@ Repository `majodali/project-orchestrator-service`. After B.
 `majodali/project-orchestrator`. After B: this repository never
 documents behaviour that is not deployed. docs/process/task-loop.md,
 docs/process/how-we-work.md, the planner's, implementer's and
-reviewer's pages, `sync_agents.ts --check`, and the new settings
-section accepted by `plugin/scripts/lib/orchestrate.ts`.
+reviewer's pages, `sync_agents.ts --check`, and the one line that
+flips `taskLiveness.enabled` to true — in the same pull request, so
+the deadline starts closing tasks only once the pages have told
+sessions how to stay alive.
 
 ## Criteria
 
@@ -165,8 +176,10 @@ section accepted by `plugin/scripts/lib/orchestrate.ts`.
    specify `task_close`. It is absent on every node that has none,
    no state file is migrated, and changing it does not close another
    session's open task as a changed scope. (Child B.)
-2. A task may carry `lastUpdate` — `at`, `note`, `etaAt`, the last
-   two nullable — absent until its first progress report. (Child B.)
+2. A task may carry `lastUpdate` — `at`, a `note` of 1 to 200
+   characters and a nullable `etaAt` — absent until its first
+   progress report, and `staleDeadline`, written only by a stale
+   close. (Child B.)
 3. `plan-state check` accepts a state file carrying both fields, in
    the service and in CI, and docs/plan.md, docs/plan-register.md and
    docs/backlog.md are unchanged by them (invariant 9). (Child B.)
@@ -197,11 +210,12 @@ section accepted by `plugin/scripts/lib/orchestrate.ts`.
 11. A write naming a task closed `stale`, and a `task_close` on one,
     are refused naming the deadline it passed and when it was closed.
     (Child B.)
-12. The four settings live in `orchestration/orchestrator.json` with
-    the values ask 2 settles, read by the service with those as
-    defaults when absent, and `plugin/scripts/lib/orchestrate.ts`
-    accepts the section rather than failing on an unknown key.
-    (Children B and D.)
+12. The `taskLiveness` section lives in
+    `orchestration/orchestrator.json` (D651) with D652's numbers and
+    an `enabled` flag, read by the service with those numbers as its
+    defaults when absent and `enabled` false, and
+    `plugin/scripts/lib/orchestrate.ts` accepts the section rather
+    than failing on an unknown key. (Child A, read by child B.)
 13. The node panel and the node's page show, for each open task, the
     time since its last activity, its last update's note, its ETA and
     the deadline it will close at, using the view's existing markers
@@ -226,26 +240,24 @@ section accepted by `plugin/scripts/lib/orchestrate.ts`.
     pass on each child's pull request, in that child's repository.
     (Every child.)
 
-## Asks
+## Asks, answered 2026-12-08
 
-1. A new top-level `taskLiveness` section in
-   `orchestration/orchestrator.json` for the four settings, as
-   P2-N211's criterion 5 requires a new top-level key to be asked.
-   Options: the new section; four flat top-level keys beside
-   `checkAfterMinutes`; inside the `triager` section. Default: the
-   new section — the close is the task loop's, not the triager's.
-2. The numbers: `defaultEstimateMinutes` 60, `estimateFactor` 2,
-   `minQuietMinutes` 30, `etaGraceMinutes` 15, `minReportMinutes` 5.
-   The two recorded execute tasks of P2-N211 ran 37 and 16 minutes,
-   so a 120-minute silence is well clear of a working session.
-   Default: as proposed.
-3. Whether a reported ETA may push a task past the 24-hour limit.
-   Default: no — 24 hours stays absolute and `task_progress`'s answer
+1. **D651**: a new top-level `taskLiveness` section in
+   `orchestration/orchestrator.json`, over flat keys beside
+   `checkAfterMinutes` or a place inside `triager`.
+2. **D652**: not the 60/2/30/15/5 this plan proposed but tighter
+   numbers — `defaultEstimateMinutes` 30, `estimateFactor` 2,
+   `minQuietMinutes` 20, `etaGraceMinutes` 10, `minReportMinutes` 5.
+   The orphaned tasks of 2026-12-07 died within two minutes of
+   opening. The specification's §2 carries these values; the numbers
+   this plan argued for are superseded.
+3. **D653**: no — a reported ETA never pushes a task past the
+   24-hour limit, which stays absolute, and `task_progress`'s answer
    says so.
-4. Parked: the follow-up the owner named — "we should also use the
+4. **D654**: the follow-up the owner named — "we should also use the
    ETA as a way for agents to stop and ask for help if they're going
-   over the allotted time". Default: it stays out of this node and
-   gets its own node when the owner says so.
+   over the allotted time" — stays out of this node and gets its own
+   node when the owner says so.
 
 ## Terms introduced
 
