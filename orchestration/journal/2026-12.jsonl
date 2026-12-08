@@ -4806,3 +4806,4 @@
 {"ts":"2026-12-08T05:02:04Z","event":"merge-watch-passed","repository":"majodali/project-orchestrator","sha":"880e82b7222dec407aee6a96835dbb08ea672ad6"}
 {"ts":"2026-12-08T05:02:28Z","event":"state-written","task":"T1129","node":"P5-N143","stage":null,"role":null,"model":null,"session":"session_015Vm2MtKsyprcUDMCQFqwrz","ref":"c2c72c4eddafd540ca2af6f8c15cc40f8e3cc2c5","note":"task_close T1129 closed (P5-N147 specified again): Fixed the one mismatched rule: docs/process/state-model.md:116 now says `criteria` is 0 to 20 objects, matching the schema and docs/specs/p5-n092-criterion-status.md. No other change from #280.; majodali/project-orchestrator#280 superseded by majodali/project-orchestrator#282"}
 {"ts":"2026-12-08T05:02:28Z","event":"step-offered","node":"P5-N147","step":"verify"}
+{"ts":"2026-12-08T05:02:37Z","event":"fired","node":"P5-N147","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MuKDLCwF9i5sqK1NsQ"}
