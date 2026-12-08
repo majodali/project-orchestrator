@@ -15409,20 +15409,85 @@
       "kind": "work",
       "title": "UI served under the owner's domain",
       "outcome": "The UI, the health check and the MCP endpoint answer at orchestrator.collab-build.net with a valid certificate, declared in the template, with the old address still working.",
-      "stage": "identified",
+      "stage": "planned",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "https://orchestrator.collab-build.net/view answers the sign-in page over TLS with a chain that validates (curl -o /dev/null -w '%{http_code} %{ssl_verify_result}', a verify result of 0 recorded); /health answers 200 there unauthenticated; and /mcp/majodali/project-orchestrator answers 401 without the bearer token and a tools list with it. All four answers recorded."
+        },
+        {
+          "id": "2",
+          "text": "The certificate covers exactly orchestrator.collab-build.net: DomainName identical to the one DomainValidationOptions entry, ValidationMethod: DNS, validated through the hosted zone the parameter names, and no SubjectAlternativeNames, wildcard or apex."
+        },
+        {
+          "id": "3",
+          "text": "template.yaml declares the certificate, the domain name, the root API mapping to the $default stage and the A alias record, each carrying Condition: HasDomain, with the mapping's DependsOn naming SAM's generated stage as sam build's transformed template spells it, and the comment \"No custom domain (plan decision 9)\" replaced by one naming this node and the owner's instruction."
+        },
+        {
+          "id": "4",
+          "text": "With DomainName at its default no deploy declares any of the four, shown by the preview run's stack resources after the merge; preview.yml passes neither variable."
+        },
+        {
+          "id": "5",
+          "text": "DomainName and HostedZoneId are parameters defaulting to \"\", passed by scripts/deploy.sh from DOMAIN_NAME and HOSTED_ZONE_ID, omitted when empty as HELD_STATE is, and read in deploy.yml from vars.SERVICE_DOMAIN_NAME and vars.SERVICE_HOSTED_ZONE_ID. No host name, domain or zone id is a literal under src/: grep -rn \"collab-build\\|execute-api\" src/ recorded, naming nothing new."
+        },
+        {
+          "id": "6",
+          "text": "DisableExecuteApiEndpoint is not set, and with the domain live $ENDPOINT/health and $ENDPOINT/mcp/majodali/project-orchestrator answer as they did before, both recorded. The pull request changes no .mcp.json, no scheduled task's prompt and no webhook URL, and the plan's section 5 lists every place the old address is written down."
+        },
+        {
+          "id": "7",
+          "text": "The host-name ties in the UI are named and handled: the cookie carries no Domain attribute (host-only, so one fresh sign-in), the cross-site guard compares the request's own host, and the CSP names only 'self'. A sign-in and one write through the view (a decision closed or a node action) are exercised at the new address."
+        },
+        {
+          "id": "8",
+          "text": "The deploy role gains the two statements the plan's section 3 table gives and no others, each action cited to the service authorization reference as the document's other statements are. The preview document carries a statement with the same Sid for each new resource type, denying those actions, and COVERED_RESOURCE_TYPES in test/deployRolePermissionCoverage.test.ts names all four types."
+        },
+        {
+          "id": "9",
+          "text": "ops/iam/deploy-role.policy.json stays under IAM's 10,240-character inline role policy limit, its minified length recorded whichever way it falls (RU-019); the boundary document gains the same two statements, and the runbook carries the owner's step to paste the new boundary version, beside O11 and O12."
+        },
+        {
+          "id": "10",
+          "text": "The two statements reach AWS through Ops apply, never by hand: the run id, the plan diff naming the two new Sids and the owner's approval recorded in docs/ops-apply-first-run.md's form, with nothing printed naming the account number."
+        },
+        {
+          "id": "11",
+          "text": "The runbook says how to remove the domain again - clear both variables, run Deploy, what CloudFormation deletes, what to do if the first domain deploy does not finish - and its \"Which address to use\" section names the new address."
+        },
+        {
+          "id": "12",
+          "text": "A test asserts this slice's own wiring - each of the four resources carrying the condition, and scripts/deploy.sh omitting each override when its variable is unset - in the form of test/deployScriptHeldState.test.ts."
+        },
+        {
+          "id": "13",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. The repository's checks pass: in the service, build, tests, lint, format, sam validate --lint, the ops/iam drift check and the browser checks; here, npm run check, npm test, npm run lint, npm run format and npm run render with no diff. No pull request changes a file the service owns."
+        },
+        {
+          "id": "14",
+          "text": "The month's cost of the domain and the certificate is recorded, whichever way it falls (RU-019). Criteria 1, 4, 6, 7, 10 and this one can only be measured after the owner's steps 1, 3 and 4 of the plan's section 4."
+        }
+      ],
+      "complexity": {
+        "level": 3,
+        "basis": "estimate",
+        "at": "2026-12-08T22:42:38Z",
+        "by": "T1195"
+      },
       "after": [],
       "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p2-n290-owner-domain.md",
         "spec": null
       },
       "added": "2026-12-08T22:15:44Z",
       "done": null,
-      "note": "Added at the owner's instruction, 2026-12-08 (\"The domain will be orchestrator.collab-build.net. Let me know how to apply the IAM changes.\"). The owner has collab-build.net registered in Route 53 with a hosted zone. The UI is served by the HTTP API at /view; the direction agreed is an API Gateway custom domain declared in template.yaml (SAM's Domain property: the domain name, the API mapping and the alias record), with an ACM certificate in the API's region validated through the hosted zone. No CloudFront, and a subdomain, not the apex.\n\nThe deploy role needs new statements (ACM, API Gateway domain names, records in that one hosted zone). They go in ops/iam/deploy-role.policy.json and its page; the owner merges that pull request and approves the Ops apply run's apply job in the operations environment (docs/runbook.md, O11). The plan step checks whether the operations boundary allows them; a change to a bootstrap document is the owner's own console sitting.\n\nCriteria for the plan step to refine:\n1. https://orchestrator.collab-build.net/view serves the UI with a valid certificate, and /health and /mcp answer there too.\n2. The domain name and the hosted zone id arrive as deploy parameters, not literals in src/; neither is a secret. The preview stack is unaffected or gets its own name, as the plan decides.\n3. The execute-api address keeps working: the .mcp.json enlistment, the scheduled tasks and the GitHub App's webhook need no change on the day. Moving each to the new name is listed, not done.\n4. The plan names anything in the UI or its sign-in tied to the host name, and the work handles it.\n5. The deploy role's new statements are the least that works, scoped to the one hosted zone and the one domain name, and applied through Ops apply.\n6. The runbook says how to remove the domain again.\n7. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the route check pass.\n\nA pull request that changes ops/ or .github/ is merged by the owner (D509)."
+      "note": "Added at the owner's instruction, 2026-12-08 (\"The domain will be orchestrator.collab-build.net. Let me know how to apply the IAM changes.\"). The owner has collab-build.net registered in Route 53 with a hosted zone. The UI is served by the HTTP API at /view; the direction agreed is an API Gateway custom domain declared in template.yaml (SAM's Domain property: the domain name, the API mapping and the alias record), with an ACM certificate in the API's region validated through the hosted zone. No CloudFront, and a subdomain, not the apex.\n\nThe deploy role needs new statements (ACM, API Gateway domain names, records in that one hosted zone). They go in ops/iam/deploy-role.policy.json and its page; the owner merges that pull request and approves the Ops apply run's apply job in the operations environment (docs/runbook.md, O11). The plan step checks whether the operations boundary allows them; a change to a bootstrap document is the owner's own console sitting.\n\nCriteria for the plan step to refine:\n1. https://orchestrator.collab-build.net/view serves the UI with a valid certificate, and /health and /mcp answer there too.\n2. The domain name and the hosted zone id arrive as deploy parameters, not literals in src/; neither is a secret. The preview stack is unaffected or gets its own name, as the plan decides.\n3. The execute-api address keeps working: the .mcp.json enlistment, the scheduled tasks and the GitHub App's webhook need no change on the day. Moving each to the new name is listed, not done.\n4. The plan names anything in the UI or its sign-in tied to the host name, and the work handles it.\n5. The deploy role's new statements are the least that works, scoped to the one hosted zone and the one domain name, and applied through Ops apply.\n6. The runbook says how to remove the domain again.\n7. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the route check pass.\n\nA pull request that changes ops/ or .github/ is merged by the owner (D509).",
+      "estimateMinutes": 180
     },
     {
       "id": "P2-N251",
@@ -46606,7 +46671,7 @@
       "id": "T1195",
       "node": "P2-N290",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtQ8xeRDNbpaUz21JS",
@@ -46615,13 +46680,19 @@
         "out": null
       },
       "opened": "2026-12-08T22:18:36Z",
-      "closed": null,
+      "closed": "2026-12-08T22:42:38Z",
       "base": "3c2e604b289d3c0e5be685f1518b711df4938238",
       "ref": null,
-      "pr": null,
-      "summary": "Plan the custom domain orchestrator.collab-build.net for the UI, health check and MCP endpoint: an API Gateway custom domain in template.yaml with an ACM certificate, the deploy role's new statements, and the old address kept working.",
+      "pr": "majodali/project-orchestrator#304",
+      "summary": "Planned P2-N290: four resources in template.yaml conditioned on two deploy parameters, the deploy role's ACM and Route 53 statements, the boundary version only the owner can paste, and the owner's five steps in order. 14 criteria. The execute-api address keeps answering; the moves are listed, not done.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan: the domain, the two IAM statements, and the owner's steps",
+          "path": "docs/plans/p2-n290-owner-domain.md"
+        }
+      ]
     },
     {
       "id": "T1196",
@@ -58325,6 +58396,55 @@
       "rationale": "Asked by T1199 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D713",
+      "node": "P2-N290",
+      "question": "The deploy role's new ACM and Route 53 statements grant nothing until the operations boundary names the same actions, and the operations role is denied every version change to that policy (ops/iam/operations-role.policy.json), so only you can apply it. Which way?",
+      "options": [
+        "Paste the new boundary version as docs/plans/p2-n290-owner-domain.md section 3 gives it (ACM and Route 53, scoped to the one certificate pattern and the one hosted zone), then merge, run Ops apply and set the two variables, in that order",
+        "Leave the boundary as it is: you request and validate the certificate in the console and its ARN arrives as a deploy parameter, so only Route 53 has to be added to the boundary",
+        "Leave the boundary as it is and create the certificate, domain, mapping and record by hand in the console, outside source control"
+      ],
+      "default": "Paste the new boundary version as the plan's section 3 gives it, then merge, run Ops apply and set the two variables, in that order",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1195 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D714",
+      "node": "P2-N290",
+      "question": "Where do the domain name and the hosted zone id go in ops/iam/deploy-role.policy.json, a file in a public repository? scripts/ops-apply.sh substitutes only <ACCOUNT_ID> and <REGION> today, and its plan job prints the rendered document into a public run log either way.",
+      "options": [
+        "Write both as literals in the policy document, neither being a secret",
+        "Add a third and fourth placeholder, <DOMAIN_NAME> and <HOSTED_ZONE_ID>, rendered by ops-apply.sh from the same repository variables deploy.yml reads"
+      ],
+      "default": "Write both as literals in the policy document, neither being a secret",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1195 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D715",
+      "node": "P2-N290",
+      "question": "Criteria 1, 4, 6, 7, 10 and 14 can only be measured after your three steps (the boundary version, the Ops apply approval, the two repository variables). Does the verification wait for them?",
+      "options": [
+        "The check node's verify step waits until the domain is live, as P2-N233's verification waits",
+        "The reviewer verifies the rest at once and records those six as not assessed, re-verifying after your steps"
+      ],
+      "default": "The check node's verify step waits until the domain is live",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1195 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
@@ -60586,6 +60706,16 @@
         "node": "P2-N290"
       },
       "text": "task_close for T1195 on P2-N290 (plan) refused at 2026-12-08T22:40:31Z: majodali/project-orchestrator#304 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
+    },
+    {
+      "id": "IE-209",
+      "at": "2026-12-08T22:42:38Z",
+      "source": "session",
+      "by": "session_015Vm2MtQ8xeRDNbpaUz21JS",
+      "place": {
+        "node": "P2-N290"
+      },
+      "text": "task_open answered 500 Internal Server Error though the claim had committed; plan_read showed T1195 open, as the role page's own remedy says."
     }
   ],
   "flows": {
