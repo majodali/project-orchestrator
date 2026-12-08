@@ -2159,7 +2159,10 @@
       "parent": "P6-N069",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1149: Criteria 2, 12, 13 and 14 not met: no test shows a journal-derived origin withheld; no test shows a blind open_decisions with `node`; the consistency test covers the claim and plan_read, not open_decisions; and the pull request names neither src/view/routes.ts nor src/triager/. The other twelve are met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -42063,7 +42066,7 @@
       "id": "T1149",
       "node": "P6-N071",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuAEavgvEhaBJNLu9F",
@@ -42072,13 +42075,39 @@
         "out": null
       },
       "opened": "2026-12-08T06:20:01Z",
-      "closed": null,
+      "closed": "2026-12-08T06:27:12Z",
       "base": "bc58577aa8f249a3abdb20acba95960feef6c34c",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N069, the withheld worker account in the service's three reads, against its criteria and outcome; report the verdict at close.",
+      "summary": "Criteria 2, 12, 13 and 14 not met: no test shows a journal-derived origin withheld; no test shows a blind open_decisions with `node`; the consistency test covers the claim and plan_read, not open_decisions; and the pull request names neither src/view/routes.ts nor src/triager/. The other twelve are met.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 2: no test classifies a decision whose origin is read from the journal's state-written line; every classify test passes an empty journal."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 12: no test calls open_decisions with `node` while the setting is on; only the bare call is shown (test/blindRead.test.ts:295)."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 13: the consistency test (test/blindRead.test.ts:386) compares the claim and plan_read only; open_decisions is absent from it."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 14: the pull request names neither src/view/routes.ts nor src/triager/; both read the store directly (src/triager/run.ts:98), so only the record is missing."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Criteria 4 and 9 name D626 and T987; the tests use fixtures D900 and T003. The shape is shown, the named records are not; accepted as met."
+        },
+        {
+          "kind": "process",
+          "text": "blindRead answers in full to any caller naming a session other than the verify task's holder. That is criterion 7 as written; D691, parked, is where it belongs."
+        }
+      ]
     },
     {
       "id": "T1150",
@@ -54971,6 +55000,26 @@
         "node": "P2-N278"
       },
       "text": "The session's main checkout is a shallow clone (.git/shallow, 5 tips), so merge-base and ancestry gave wrong answers; a full clone was needed to judge what a pull request changes."
+    },
+    {
+      "id": "IE-156",
+      "at": "2026-12-08T06:27:12Z",
+      "source": "session",
+      "by": "session_015Vm2MuAEavgvEhaBJNLu9F",
+      "place": {
+        "node": "P6-N071"
+      },
+      "text": "task_open answered \"Internal Server Error\" though the claim landed (T1149); only plan_read showed it."
+    },
+    {
+      "id": "IE-157",
+      "at": "2026-12-08T06:27:12Z",
+      "source": "session",
+      "by": "session_015Vm2MuAEavgvEhaBJNLu9F",
+      "place": {
+        "node": "P6-N071"
+      },
+      "text": "gh api is refused for majodali/project-orchestrator-service, so a reviewer cannot read a pull request's comments there, only the description plan_read carries."
     }
   ],
   "flows": {
