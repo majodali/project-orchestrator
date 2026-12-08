@@ -340,12 +340,13 @@ passing for want of an answer (RU-013).
    after the write that merged has committed, on the node's own
    default branch with the merge commit as the subject. No tool
    refuses or undoes a merge, and none refuses the write that made it:
-   a dispatch that cannot be made is recorded and tried again later,
-   the merge standing regardless. The verdict is read only after a
-   committing write and on a view page load, never on a timer (D218),
-   under the merge watch's own grace and verdict bound and a read cap
-   of its own of ten runs per check, oldest merge first, so tool runs
-   and merge watches cannot starve each other. A failing verdict opens
+   a dispatch that cannot be made is recorded closed, verdict `none`,
+   and tried no second time, the merge standing regardless. The
+   verdict is read only after a committing write and on a view page
+   load, never on a timer (D218), under the merge watch's own grace
+   and verdict bound and a read cap of its own of ten runs per check,
+   oldest merge first, so tool runs and merge watches cannot starve
+   each other. A failing verdict opens
    exactly one decision on the node, naming the repository, the
    workflow, the run's URL and the conclusion, and the node stays
    `done` with no hold set — reported as a failed deploy is today
