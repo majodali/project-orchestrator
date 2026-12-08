@@ -54745,6 +54745,16 @@
         "node": "P6-N068"
       },
       "text": "The plan was at 288 lines, so recording two children meant trimming prose to keep it under the 300-line cap."
+    },
+    {
+      "id": "IE-151",
+      "at": "2026-12-08T05:53:44Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N265"
+      },
+      "text": "task_close for T1144 on P2-N265 (specify) refused at 2026-12-08T05:53:43Z: refused: main moved from 06c6e13a167c659327ff9c84c8155096f21827b4 since it was read; 3 attempts over 14893ms, the branch kept moving. Nothing was committed; try agai"
     }
   ],
   "flows": {
