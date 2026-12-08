@@ -46,6 +46,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- The blind read in the process pages (P6-N070) [specified]
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing]
@@ -56,7 +57,6 @@ Gated nodes:
 ## In flight
 
 - Verification of The tool point after the merge (P6-N065) [majodali/project-orchestrator-service] [specified] — T1089
-- Verification of The withheld worker account in the service's three reads (P6-N071) [majodali/project-orchestrator-service] [specified] — T1153
 - The reviewer's verdict on each criterion (P5-N127) [majodali/project-orchestrator-service] [executing] — T1086
 - The live nodes' criteria read from their documents (P5-N129) [executing] — T1057
 - The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1058
@@ -67,7 +67,6 @@ Gated nodes:
 - Running custom tools at set points in a node's work (P6-N007) [broken-down]
 - The tool point after the merge (P6-N059) [majodali/project-orchestrator-service] [verifying]
 - Blind review with no route to the worker's account (P6-N068) [majodali/project-orchestrator-service] [broken-down]
-- The withheld worker account in the service's three reads (P6-N069) [majodali/project-orchestrator-service] [verifying]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
@@ -91,7 +90,6 @@ Gated nodes:
 - The pilot's real tasks recorded (P6-N002) [identified] — after methodology-tools' sessions taking tasks from the service (P2-N006)
 - The tool points in the process pages (P6-N060) [specified] — after The tool point after the merge (P6-N059) [majodali/project-orchestrator-service]
 - Allegro's migration to the orchestrator's model (P6-N013) [majodali/allegro] [identified] — after Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]
-- The blind read in the process pages (P6-N070) [specified] — after The withheld worker account in the service's three reads (P6-N069) [majodali/project-orchestrator-service]
 - The UI's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
 - A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [identified] — after Running custom tools at set points in a node's work (P6-N007)
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
@@ -1424,13 +1422,10 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   With the blind review setting on, no service read gives a reviewer the worker's account: the claim, plan_read of the verified node and open_decisions withhold the worker-raised decisions, the execute summaries and the showcase titles, which the owner's view shows.
   [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md) · 4 open decisions
   Note: Added at the owner's instruction, 2026-12-08 (D677, raised by the reviewer of P6-N009). A blind review claim withholds a pull request's description and every execute task's summary, but the worker's own account still reaches a reviewer two other ways: a decision the worker opened at close carries their words in the claim's decisions block (D626 on P6-N050 is the live case), and plan_read of the verified node answers its execute summary in full (T995's finding). Both routes are closed before P6-N012, Allegro's first budgeted run, turns the setting review.withholdWorkerAccount on; P6-N009 stays done. A decision's text stays readable to the owner and to every session that is not the blind reviewer of that node. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request.
-  - **The withheld worker account in the service's three reads** (P6-N069, verifying) [majodali/project-orchestrator-service]
+  - **The withheld worker account in the service's three reads** (P6-N069, done 2026-12-08) [majodali/project-orchestrator-service]
     While the blind review setting is on, the claim's decisions block, plan_read and open_decisions each withhold the worker-raised decisions and the execute account, marked rather than dropped, and answer unchanged with the setting off.
     [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
     Note: Child A of P6-N068 (its specification, The children as field values). Criteria: the sixteen of Criteria of child A, the service's three reads, in docs/specs/p6-n068-no-route-to-the-worker.md, carried on this node. No fence: the registry holds none for majodali/project-orchestrator-service and a root fence there is the owner's (D609, open on P5-N096); this node does not ask it again. No acceptance check (D532). D691 is parked on the parent; criterion 8 follows its default. An answer naming option B (answer in full) or C (refuse the read) changes that criterion and no other, as a rework of this node. No assertion in an existing test is removed or weakened; an expectation this behaviour forces may be updated, each one named in the pull request.
-    - check: **Verification of The withheld worker account in the service's three reads** (P6-N071, specified) [majodali/project-orchestrator-service]
-      P6-N069 is verified against its outcome.
-      [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
   - **The blind read in the process pages** (P6-N070, specified)
     This repository's task loop, how-we-work page, vocabulary and reviewer page carry the blind read, the worker-raised decision, the window and the two routes the service does not close, and the service pin carries child A.
     after P6-N069 · [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)

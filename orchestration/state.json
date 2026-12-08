@@ -2069,7 +2069,7 @@
       "kind": "work",
       "title": "The withheld worker account in the service's three reads",
       "outcome": "While the blind review setting is on, the claim's decisions block, plan_read and open_decisions each withhold the worker-raised decisions and the execute account, marked rather than dropped, and answer unchanged with the setting off.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N068",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -2147,7 +2147,7 @@
         "spec": "docs/specs/p6-n068-no-route-to-the-worker.md"
       },
       "added": "2026-12-08T05:45:01Z",
-      "done": null,
+      "done": "2026-12-08",
       "note": "Child A of P6-N068 (its specification, The children as field values). Criteria: the sixteen of Criteria of child A, the service's three reads, in docs/specs/p6-n068-no-route-to-the-worker.md, carried on this node. No fence: the registry holds none for majodali/project-orchestrator-service and a root fence there is the owner's (D609, open on P5-N096); this node does not ask it again. No acceptance check (D532).\n\nD691 is parked on the parent; criterion 8 follows its default. An answer naming option B (answer in full) or C (refuse the read) changes that criterion and no other, as a rework of this node.\n\nNo assertion in an existing test is removed or weakened; an expectation this behaviour forces may be updated, each one named in the pull request."
     },
     {
@@ -2155,7 +2155,7 @@
       "kind": "check",
       "title": "Verification of The withheld worker account in the service's three reads",
       "outcome": "P6-N069 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N069",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -2166,7 +2166,7 @@
         "plan": "docs/plans/p6-n068-no-route-to-the-worker.md",
         "spec": "docs/specs/p6-n068-no-route-to-the-worker.md"
       },
-      "done": null,
+      "done": "2026-12-08",
       "note": null
     },
     {
@@ -42217,7 +42217,7 @@
       "id": "T1153",
       "node": "P6-N071",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mr9fmB96hVbzz2gtyy",
@@ -42226,13 +42226,39 @@
         "out": null
       },
       "opened": "2026-12-08T06:39:22Z",
-      "closed": null,
+      "closed": "2026-12-08T06:48:47Z",
       "base": "83c54e1cdaeb2762e2c5f453a06efc00c5371531",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P6-N069, the withheld worker account in the service's three reads, against its criteria and outcome; second round after T1149 found criteria 2, 12, 13 and 14 unmet.",
+      "ref": "825de7570312e374f1112c6747b3a868c505004f",
+      "pr": "majodali/project-orchestrator-service#229",
+      "summary": "All sixteen criteria met. The rework covers T1149's four: a journal-derived origin test proved non-vacuous (toEqual rejects the fail-closed reason), a blind open_decisions(node) test, open_decisions tied to plan_read on D920, and PR #229 names src/view/routes.ts and src/triager/. Build, 2189 tests, lint and format pass in a read-only clone.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "test-gap",
+          "text": "Criterion 10: no blind plan_read assertion on a verify task's summary and findings; shown only at helper level, where a non-execute task is left untouched."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Criteria 4 and 9 name D626 and T987; the tests use fixtures D900, D920, T003 and T005. The shape is shown, the named records are not; accepted as met, as T1149 accepted it."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Criterion 12 names the kept `session` key; neither open_decisions test asserts it. It is kept by construction, being outside WITHHOLDABLE_DECISION_FIELDS."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 13 as written is unsatisfiable: the claim carries only decided decisions, open_decisions only open ones, so no one record reaches all three. PR #229 covers it pairwise."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 6 is met by reusing sessionField, so plan_read and open_decisions now describe `session` as \"Who is writing\" — the write tools' words on two tools that write nothing."
+        },
+        {
+          "kind": "process",
+          "text": "blindRead answers in full to any caller naming a session other than the verify task's holder. That is criterion 7 as written; D691, parked on P6-N068, is where it belongs."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -55145,6 +55171,16 @@
         "node": "P2-N276"
       },
       "text": "The measured-run method (spec §8) has no safeguard against running it pre-deploy, which actively worsens the live backlog; it should say to run it only after the fix deploys."
+    },
+    {
+      "id": "IE-159",
+      "at": "2026-12-08T06:48:47Z",
+      "source": "session",
+      "by": "session_015Vm2Mr9fmB96hVbzz2gtyy",
+      "place": {
+        "node": "P6-N071"
+      },
+      "text": "task_open answered \"Error POSTing to endpoint: Internal Server Error\" while committing the claim; plan_read showed T1153 open, so the claim had landed and its envelope was lost."
     }
   ],
   "flows": {
