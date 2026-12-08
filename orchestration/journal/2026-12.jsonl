@@ -4737,3 +4737,4 @@
 {"ts":"2026-12-08T04:31:54Z","event":"step-offered","node":"P2-N275","step":"verify"}
 {"event":"checks-resumed","ts":"2026-12-08T04:32:06Z","sha":"cab616a146bbcbb9e46cc8d625a46e62c68ea846","parentSha":"33d14f6d3aeb0576b2153f81d7153d1c71449336","checks":["watch","run-done","triager"]}
 {"ts":"2026-12-08T04:32:12Z","event":"fired","node":"P5-N093","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","session":"session_015Vm2MrMjoGxb8y5G3CqqUa"}
+{"ts":"2026-12-08T04:32:12Z","event":"fired-session","node":"P5-N093","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","sessionId":"cse_015Vm2MtVYebLXpraQg9USWw","sessionUrl":"https://claude.ai/code/cse_015Vm2MtVYebLXpraQg9USWw"}
