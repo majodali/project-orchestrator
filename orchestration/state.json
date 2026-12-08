@@ -41129,6 +41129,27 @@
           "text": "Service src/model/levelScale.ts still cites the plan at commit 6b6b4bc and asks its citation move to state-model.md once the scales land; #282 is that landing and no node carries the move."
         }
       ]
+    },
+    {
+      "id": "T1134",
+      "node": "P5-N149",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mresw6LBzombe1Bmfy",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T05:15:45Z",
+      "closed": null,
+      "base": "edf1817d8c00989f29fd11f57bec1880212dce45",
+      "ref": null,
+      "pr": null,
+      "summary": "Higher review of P5-N121, lead time read against a node's complexity and the value it delivered, against its specification's six questions.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
