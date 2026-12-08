@@ -113,7 +113,7 @@ Field rules:
   naming an open `execute` or `verify` task on that same node is
   refused outright, naming the task: the acceptance check is neither
   the worker's nor the reviewer's to change.
-- `criteria` is absent, or 1 to 20 objects of `id` (at most 8
+- `criteria` is absent, or 0 to 20 objects of `id` (at most 8
   characters) and `text` (at most 2000 characters): what a leaf
   node's `execute` task is checked against, where an interior node
   with work children is checked against `questions` instead (below).
