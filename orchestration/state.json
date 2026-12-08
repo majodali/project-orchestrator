@@ -52444,6 +52444,16 @@
         "node": "P2-N261"
       },
       "text": "test/orchestrate.test.ts parses the real orchestration/orchestrator.json and parseSettings refuses unknown top-level keys, so a settings section added without the parser fails npm test here."
+    },
+    {
+      "id": "IE-110",
+      "at": "2026-12-08T04:16:35Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N145"
+      },
+      "text": "task_close for T1112 on P5-N145 (verify) refused at 2026-12-08T04:16:33Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
     }
   ]
 }
