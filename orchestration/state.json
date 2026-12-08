@@ -4846,10 +4846,7 @@
       "parent": "P5-N118",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1118: Criterion 15 not met: acceptedAndDoneSinceReviewBefore answers every done child of the round before, so it always also answers that round's own \"Verification of ...\" check node as an improvement (evidence: P5-N117's only done child is P5-N139). Exclude kind \"check\". Criterion 18 met; PR #220's checks and my own build, test, lint, format all pass."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -40522,7 +40519,8 @@
       "pr": "majodali/project-orchestrator-service#220",
       "summary": "Added review_confirm_read (reads the done children of the review before a given review node) and reviewBefore/acceptedAndDoneSinceReviewBefore in improvementReview.ts; reviewNodeInput gained a fifth criterion carrying plan criterion 15 onto every future review node. Build, tests, lint, format all pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#222"
     },
     {
       "id": "T1116",
@@ -40771,7 +40769,7 @@
       "id": "T1123",
       "node": "P5-N118",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Ms6dEYBuqGD94x2Cxf",
@@ -40780,11 +40778,11 @@
         "out": null
       },
       "opened": "2026-12-08T04:27:57Z",
-      "closed": null,
+      "closed": "2026-12-08T05:16:01Z",
       "base": "c0554e0908a8f280050b7ed2988509f6d4e54d6d",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: exclude check-kind nodes from acceptedAndDoneSinceReviewBefore so a round's own verification check node is never counted as an improvement.",
+      "ref": "8b4da309835eda094200d756088c73ba7526042b",
+      "pr": "majodali/project-orchestrator-service#222",
+      "summary": "Rework of #220: acceptedAndDoneSinceReviewBefore now excludes kind \"check\" nodes, so a round's own verification check node is never counted as an accepted improvement. Added a regression test. Merged latest main (unrelated conflict in a stale tool-count assertion, resolved to the correct count of 36). Build, test, lint, format all pass; PR #222 clean.",
       "notes": null,
       "taken": "service"
     },
