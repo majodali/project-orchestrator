@@ -45697,6 +45697,27 @@
       "summary": "Add the tool field, its three points, and tool-run vocabulary to the process pages, role pages, and bump the service pin per P6-N007's child B.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1182",
+      "node": "P2-N254",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqK3YnBQCMAUh1XEiu",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T16:00:09Z",
+      "closed": null,
+      "base": "aa366a5ad5451c0fd7b1527b6d95e6b528c08cb9",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: reconcile the re-offered-step contradiction across implementer.md, task-loop.md and the rework record per D698/D617, and fix the record's branch-name error.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
