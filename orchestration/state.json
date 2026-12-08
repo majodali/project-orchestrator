@@ -55869,6 +55869,16 @@
         "node": "P2-N284"
       },
       "text": "task_open answered Internal Server Error although the claim committed (T1163 open under this session); plan_read was needed to tell a lost answer from a failed write."
+    },
+    {
+      "id": "IE-169",
+      "at": "2026-12-08T08:43:40Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N121"
+      },
+      "text": "Bare fire: P5-N121 specify fired 2026-12-08T02:26:30Z (task trig_01EL3D7C5ZaAcmCnvGVUAoxd) started a session that opened no task."
     }
   ],
   "flows": {
