@@ -297,6 +297,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **The deadline rule and the progress report in the service** (P2-N271) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md).
 - [x] **Each open task's last update and deadline in the UI** (P2-N272) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md).
 - [x] **Cutover: the deadline switched on, and the pages that tell sessions to report** (P2-N273) — When: 2026-12-08. Status: done. Pointer: [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md).
+- [x] **A write answered as soon as it commits** (P2-N276) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: [plan](plans/p2-n276-checks-outside-the-request.md), [spec](specs/p2-n276-checks-outside-the-request.md).
 - [x] **Tool list test that names each tool** (P2-N280) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: `orchestration/state.json`.
 
 ## Upcoming
@@ -355,4 +356,3 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Scheduled task prompts reduced to a few lines** (P2-N265) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n265-scheduled-task-prompts.md), [spec](specs/p2-n265-scheduled-task-prompts.md).
 - [ ] **The stored prompts' rules on the role pages** (P2-N281) — When: not dated. Status: executing, ready, starts automatically. Pointer: [plan](plans/p2-n265-scheduled-task-prompts.md), [spec](specs/p2-n265-scheduled-task-prompts.md).
 - [ ] **One task per role proved on the short prompt** (P2-N282) — When: after P2-N281. Status: identified, waiting on the owner. Pointer: [plan](plans/p2-n265-scheduled-task-prompts.md), [spec](specs/p2-n265-scheduled-task-prompts.md).
-- [ ] **A write answered as soon as it commits** (P2-N276) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, waiting on the owner. Pointer: [plan](plans/p2-n276-checks-outside-the-request.md), [spec](specs/p2-n276-checks-outside-the-request.md).

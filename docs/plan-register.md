@@ -347,5 +347,5 @@ Dependencies are in the state file, not in sibling order.
   - P2-N265 [broken-down] Scheduled task prompts reduced to a few lines — plan: plans/p2-n265-scheduled-task-prompts.md · spec: specs/p2-n265-scheduled-task-prompts.md
     - P2-N281 [executing] The stored prompts' rules on the role pages — plan: plans/p2-n265-scheduled-task-prompts.md · spec: specs/p2-n265-scheduled-task-prompts.md
     - P2-N282 [identified] One task per role proved on the short prompt — plan: plans/p2-n265-scheduled-task-prompts.md · spec: specs/p2-n265-scheduled-task-prompts.md
-  - P2-N276 [verifying] A write answered as soon as it commits — plan: plans/p2-n276-checks-outside-the-request.md · spec: specs/p2-n276-checks-outside-the-request.md
+  - P2-N276 [done] A write answered as soon as it commits — plan: plans/p2-n276-checks-outside-the-request.md · spec: specs/p2-n276-checks-outside-the-request.md
   - P2-N280 [done] Tool list test that names each tool
