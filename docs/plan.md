@@ -37,6 +37,7 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The rework rule on the pages (P2-N256) [executing]
+- The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [verifying]
 - Scheduled task prompts reduced to a short bootstrap (P2-N265) [identified]
 
 ## In flight
@@ -49,7 +50,6 @@ Gated nodes:
 - A waiting deployment in your queue and marked on its node (P5-N108) [majodali/project-orchestrator-service] [executing] — T1107
 - Verification of Lead time read against a node's complexity and the value it delivered (P5-N149) [majodali/project-orchestrator-service] [specified] — T1134
 - A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service] [executing] — T1130
-- Verification of The deadline rule and the progress report in the service (P2-N277) [majodali/project-orchestrator-service] [specified] — T1132
 - A write answered as soon as it commits (P2-N276) [majodali/project-orchestrator-service] [planned] — T1136
 
 ## In progress, children carry the work
@@ -77,7 +77,6 @@ Gated nodes:
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [broken-down]
 - A deadline on each open task, from the node's estimate and the session's ETA (P2-N261) [majodali/project-orchestrator-service] [broken-down]
-- The deadline rule and the progress report in the service (P2-N271) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
 
@@ -102,6 +101,7 @@ Gated nodes:
 ## Blocked
 
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
+- Verification of The deadline rule and the progress report in the service (P2-N277) [majodali/project-orchestrator-service] [specified] — T1132: Every criterion met on PR #224 at 3fe6606: build, 2107 tests, lint and format pass; plan-state check accepts the three new fields with no rendering drift. Blocked only because the pull request cannot be merged - it conflicts with main in loop.ts, stateTools.ts and loopFixes.test.ts. Rework: merge main, keeping both sides.
 
 ## The plan
 
@@ -691,7 +691,7 @@ Documents: [plan](plans/orchestration-service.md).
     The service closes every open task past its deadline as stale, in task_next and task_check_quiet by one shared function, records a session's progress report through task_progress, and names the passed deadline in the refusals a woken session meets.
     [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md) · 1 open decision
     Note: Child B of P2-N261, entered by its break down task T1113. The specification's §3 to §8 and findings 2, 3 and 4 are the depth: the three fields, the one deadline function and its precedence, task_progress with its refusals and no-op, where the rule runs and what its reads cost, and the refusal a woken session meets. Independent of child A: the service's own parser defaults enabled false when the section is absent.
-    - check: **Verification of The deadline rule and the progress report in the service** (P2-N277, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of The deadline rule and the progress report in the service** (P2-N277, specified, blocked: T1132: Every criterion met on PR #224 at 3fe6606: build, 2107 tests, lint and format pass; plan-state check accepts the three new fields with no rendering drift. Blocked only because the pull request cannot be merged - it conflicts with main in loop.ts, stateTools.ts and loopFixes.test.ts. Rework: merge main, keeping both sides.) [majodali/project-orchestrator-service]
       P2-N271 is verified against its outcome.
       [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md)
   - **Each open task's last update and deadline in the UI** (P2-N272, specified) [majodali/project-orchestrator-service]
