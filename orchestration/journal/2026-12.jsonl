@@ -4316,3 +4316,4 @@
 {"ts":"2026-12-08T02:13:29Z","event":"step-offered","node":"P6-N053","step":"execute"}
 {"ts":"2026-12-08T02:13:29Z","event":"step-offered","node":"P6-N053","step":"break down"}
 {"ts":"2026-12-08T02:15:01Z","event":"state-written","task":"T1079","node":"P5-N117","stage":null,"role":null,"model":null,"session":"session_015Vm2Mu7wAWw5QGdJheVRxF","ref":"48e8ef492850e78645ccb0fbd07fb573befcf464","note":"task_open T1079 on P5-N117, execute (P5-N117 executing): Add the weekly improvement review: a due date in orchestrator.json settings, a review node added under improve.reviewParent when due, and the review's criteria for reading entries, measures and the tree and proposing at most five improvements."}
+{"ts":"2026-12-08T02:15:14Z","event":"fired","node":"P6-N053","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","session":"session_015Vm2MrvZk6dF4Jx7LXS9AR"}
