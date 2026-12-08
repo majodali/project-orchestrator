@@ -54226,6 +54226,16 @@
         "node": "P2-N265"
       },
       "text": "npm run check on a clean checkout warns \"state.json is not in the canonical format; rewrite it with plan-state render --write\", which no session may do."
+    },
+    {
+      "id": "IE-137",
+      "at": "2026-12-08T05:35:52Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N276"
+      },
+      "text": "task_close for T1136 on P2-N276 (specify) refused at 2026-12-08T05:35:50Z: majodali/project-orchestrator#287 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
     }
   ],
   "flows": {
