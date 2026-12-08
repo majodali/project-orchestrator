@@ -80,6 +80,13 @@ reviewer's account of the failed round. A failed read of GitHub or of
 a document never fails your claim; it is named with the reason
 instead, and you carry on.
 
+Pass your own `session` on `plan_read` and `open_decisions` too, as
+you pass it everywhere else: the setting makes them blind reads for
+the node under your verification, or below it, the same way it makes
+your claim one. A field either of them withholds is not to be read
+another way — not from git, not from the pull request's body, not
+through another session.
+
 **Verify against the node's own criteria and outcome:**
 
 - Check every criterion yourself, against the pull request's diff

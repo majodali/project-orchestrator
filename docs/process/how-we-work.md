@@ -81,6 +81,10 @@ held node. A task open for over 24 hours is closed `stale`.
 A review's claim can be a **blind review claim**: a `review` setting
 gives it the diff and the node's documents and withholds the pull
 request's description and the worker's close summaries ([the task
+loop](task-loop.md#the-blind-review-claim)). The same setting makes
+`plan_read` and `open_decisions` blind reads for a session naming
+itself as the node's verifying reviewer, withholding the same
+worker-raised account there too ([the task
 loop](task-loop.md#the-blind-review-claim)). `task_open` of `verify`
 refuses the session that closed the check node's previous round
 ([the task loop](task-loop.md#the-verify-refusal)). A parent with
