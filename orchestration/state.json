@@ -4259,7 +4259,7 @@
       "kind": "work",
       "title": "A waiting deployment in your queue and marked on its node",
       "outcome": "A standing deployment wait appears in the owner's queue and on the node of its head commit, whose tree row carries the needs-you mark and counts in the view's needs-you chip while the wait stands.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N096",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -4300,6 +4300,25 @@
       },
       "done": null,
       "note": "Child B of P5-N096, entered by the break down step T960, 2026-12-07. Criteria: the six of \"Criteria of child B, the queue, the node and the mark\" in docs/specs/p5-n096-deployment-wait.md, read with the sections of that document they rest on. Work in majodali/project-orchestrator-service, one pull request. It starts by itself (D204).\n\nIt waits on P5-N107, a real dependency: it renders from the journal lines that child defines and from the pure module it adds, src/view/deploymentWaits.ts, neither of which exists before it merges.\n\nCriterion 3 carries D592's answer, which T944's criterion 9 did not. The owner answered \"yes: reuse the needs-you mark on the done node while a wait on its commit stands\" at 01:10:09Z on 2026-12-07, after T944 opened, so it was not in that task's envelope; T944 wrote the decision's default instead. Reuse, not a seventh status: D438's six statuses stand and src/model/check.ts is not edited.\n\nNo fence, for child A's reason."
+    },
+    {
+      "id": "P5-N150",
+      "kind": "check",
+      "title": "Verification of A waiting deployment in your queue and marked on its node",
+      "outcome": "P5-N108 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N108",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n096-deployment-wait.md",
+        "spec": "docs/specs/p5-n096-deployment-wait.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N109",
@@ -40293,7 +40312,7 @@
       "id": "T1107",
       "node": "P5-N108",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqoDxNxzNZa6nxJyKf",
@@ -40302,11 +40321,11 @@
         "out": null
       },
       "opened": "2026-12-08T03:59:37Z",
-      "closed": null,
+      "closed": "2026-12-08T05:27:03Z",
       "base": "75b8252c6002411a025fccecea3f9f8491dc3ab0",
-      "ref": null,
-      "pr": null,
-      "summary": "Add a Deployments waiting for your approval queue group, link matched merge-watch nodes, reuse the needs-you mark for a standing deployment wait, and cover it with a browser check.",
+      "ref": "0af39b47570dfd2ea042e4476495925a14658e79",
+      "pr": "majodali/project-orchestrator-service#225",
+      "summary": "Added the owner's-queue fourth group, the node's own line on its panel (best-effort) and page, and reused the needs-you mark/count on the matched node's tree row, chip and ancestors via a waitingNodeIds set — no state.json write, no check.ts edit.",
       "notes": null,
       "taken": "service"
     },
@@ -52293,6 +52312,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T1130 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D690",
+      "node": "P5-N108",
+      "question": "Should the single-node panel route (GET /api/node/:id) always read the journal for a `done` node, so a standing deployment wait's own line is guaranteed to show there too (not just best-effort, i.e. only when another reason already triggers the read), at the cost of one extra round trip on every `done` node's panel view?",
+      "options": [
+        "Keep best-effort (no added read)",
+        "Always read for a done node (add the round trip)"
+      ],
+      "default": "Keep best-effort (no added read)",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1107 at close.",
       "standing": false,
       "source": null
     }
