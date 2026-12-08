@@ -40651,6 +40651,27 @@
       "summary": "Rework of #277's failed verification (T1119): merge main into #277's branch, resolving the vocabulary.md conflict by keeping both appended sections in date order and taking main's side for the service-owned files.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1125",
+      "node": "P5-N147",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqoSqX1UtiwkPTjW52",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-08T04:34:10Z",
+      "closed": null,
+      "base": "aa302c1d433bea6f6b327007c17059f6d9ffaf0b",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N143, field rules for every field the node record carries, against its criteria and outcome: read the pull request at its head, check each criterion against the diff and the state model page, and close with the verdict.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
