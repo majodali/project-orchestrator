@@ -57186,10 +57186,10 @@
     "P5": 18
   },
   "highlights": {
-    "text": "2026-12-08. One decision waits on you: the fifty-write run on P2-N276 needs your word (assistant session). Done: writes now answer as soon as they commit (service 081b3f7, P2-N276); D423 is a standing rule; pull request 284 awaits your merge (deployment-wait specification, two-day reviews, stored prompts, two ratified terms). D423 closures: 105. Measurement write 22 of 50.",
-    "at": "2026-12-08T16:04:28Z",
+    "text": "2026-12-08. One decision waits on you: the fifty-write run on P2-N276 needs your word (assistant session). Done: writes now answer as soon as they commit (service 081b3f7, P2-N276); D423 is a standing rule; pull request 284 awaits your merge (deployment-wait specification, two-day reviews, stored prompts, two ratified terms). D423 closures: 105. Measurement write 25 of 50.",
+    "at": "2026-12-08T16:05:23Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "4281b35a2ba2cb7b57f98af86f2d6f98042638c6"
+    "sha": "7895a2ce7333bff5541db51557ffa91f1921a7d3"
   },
   "lines": {
     "P1": {
