@@ -11453,17 +11453,79 @@
     {
       "id": "P2-N262",
       "kind": "work",
-      "title": "Service errors logged, listed in the UI and diagnosed by a devops agent",
-      "outcome": "Every service error is logged and listed in the UI, including a request killed at its time limit, and a devops agent diagnoses errors through a read-only service tool over CloudWatch and the stack, holding no AWS credentials.",
-      "stage": "identified",
+      "title": "Diagnosis of a service error from its own log",
+      "outcome": "Every error the service catches or is killed by is in its own log, on an errors page in the UI, and diagnosable by a devops agent through one read-only service tool, with no AWS credential in any session.",
+      "stage": "planned",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "(E1) Every `catch` in a production path that today swallows a failure or writes free text to the console writes one error line instead, the eleven `console.error` calls among them; the pull request lists each call site changed and each one left, with why."
+        },
+        {
+          "id": "2",
+          "text": "(E1) An error line is one JSON object carrying the request identifier, the project, the tool or route, the step, the class, the message and the milliseconds spent — P2-N258 criterion 7's shape, which a test asserts."
+        },
+        {
+          "id": "3",
+          "text": "(E1) Each service error appends one `service-error` journal line through `appendJournalLine` — the time, the project, the tool or route, the node or task where known, the class, a bounded message, the request identifier — and writes `orchestration/state.json` not at all. A test covers one whose append fails: the caller's answer is unchanged, the failure logged. On the unhandled-error path (`recordUnhandledError`) the log line and journal line are written before the improvement entry, whose own failure changes neither the caller's answer nor the record; P5-N113's entry itself is unchanged."
+        },
+        {
+          "id": "4",
+          "text": "(E1) `GET /view/<owner>/<repo>/errors` lists those lines newest first, each with its time, its place as a link where one exists, its class, its message and its request identifier, behind the view cookie and refused without it; the landing page carries the count of the last 24 hours, linking to it. An unreadable journal leaves the page rendering and saying so."
+        },
+        {
+          "id": "5",
+          "text": "(E2) The execution role gains exactly `logs:FilterLogEvents` on the function's own log group ARN, in `template.yaml`. The pull request cites IAM's actions table for it, names D544's answer that admits it, and states that no `ops/iam` document and no boundary change was needed, with the deploy-role statement that makes that so."
+        },
+        {
+          "id": "6",
+          "text": "(E2) The errors page, as it renders, filters the function's own log group for `Status: timeout` and `Task timed out` over the last 24 hours, listing each as an error naming the request identifier, the duration, the memory used and the log stream, bounded by the request's remaining time; absent the permission, refused the read or out of budget, it says so and still renders, and tests cover all three."
+        },
+        {
+          "id": "7",
+          "text": "(E2) One real killed request, or one provoked on the preview deployment, is shown on the deployed errors page, its output recorded whichever way it falls (RU-019)."
+        },
+        {
+          "id": "8",
+          "text": "(E3) One read-only tool answers, for the deployment's own project only: the newest log lines matching one pattern from the fixed set the specification names, and the service's own stack status, last failed events and live and preprod alias versions. It takes no free-form query and no resource name from the caller, writes nothing, and refuses anything outside that set naming why; a test covers each refusal. Its statements are exactly §4's table, each scoped to the service's own stack, function or log group and cited to IAM's actions table."
+        },
+        {
+          "id": "9",
+          "text": "(E3) The answer is capped in lines, characters and milliseconds, the caps named in the specification, so one diagnosis cannot exhaust a request's budget; and nothing it answers, no error line and nothing the errors page shows carries a secret value, a token, file content or the account number. Tests cover each cap, and a crafted log batch holding all four shows each withheld or masked."
+        },
+        {
+          "id": "10",
+          "text": "(E3) A recorded diagnosis: a devops session is given one real error from the errors page and names, from the tool alone, what failed, where and when, with the tool's answers quoted, whichever way it falls (RU-019)."
+        },
+        {
+          "id": "11",
+          "text": "(E4) `.claude/agents/devops.md` is a role page saying what the agent may read, that it holds no AWS credential and writes nothing to AWS, that a recommendation is an improvement entry or an ask and a stack change an ordinary node, and which role its sessions take tasks under (ask 3); `node plugin/scripts/sync_agents.ts --check` passes."
+        },
+        {
+          "id": "12",
+          "text": "(E4) `docs/open-risks.md` carries an entry, at the next free number, for the new standing power — the function reads its own log group and stack — with the bounds that hold it (§4's statements and resources, no write, no account-wide read) and what widening it would take."
+        },
+        {
+          "id": "13",
+          "text": "(E4) `docs/vocabulary.md` carries a row for each term ask 4 ratifies; `docs/process/how-we-work.md` gains at most two sentences saying that a service error is logged, listed in the UI and diagnosed through a read-only tool, within the page's bound; `package.json` pins the service at E3's merge commit or later."
+        },
+        {
+          "id": "14",
+          "text": "(E2) The monthly cost of what this node adds is measured and recorded against the stack's measured $0.64 (`docs/runbook.md`): the error lines' ingestion and storage, the never-expiring retention's standing share and the log reads — whichever way it falls (RU-019) — with a reading of whether a retention period is worth the owner's console action."
+        },
+        {
+          "id": "15",
+          "text": "(every child) No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each named in the pull request. The checks pass: in the service, build, tests, typecheck, lint, format, `sam validate --lint` and the route check; here, `npm run check`, `npm test`, `npm run lint`, `npm run format` and `npm run render` with no diff. No pull request changes a file the service owns."
+        }
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p2-n262-service-errors.md",
         "spec": null
       },
       "done": null,
@@ -37637,7 +37699,7 @@
       "id": "T1062",
       "node": "P2-N262",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsTb3zqFndVsUTn2D5",
@@ -37646,13 +37708,19 @@
         "out": null
       },
       "opened": "2026-12-08T01:12:50Z",
-      "closed": null,
+      "closed": "2026-12-08T01:38:33Z",
       "base": "fa5a0fae1619f339afd0cd4ad0429fe3bc488507",
       "ref": null,
-      "pr": null,
-      "summary": "Plan step on P2-N262: title, outcome, a plan document with a criteria list for logging every service error, listing them in the UI, and a read-only devops diagnosis tool over CloudWatch and the stack.",
+      "pr": "majodali/project-orchestrator#266",
+      "summary": "Planned P2-N262: an error line in the function's log, a service-error journal line with no state write, an errors page, the killed request read from the function's own log group by one scoped action, and one read-only tool over that log and the stack. Four children, 15 criteria, four asks, two findings.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan for diagnosing a service error",
+          "path": "docs/plans/p2-n262-service-errors.md"
+        }
+      ]
     },
     {
       "id": "T1063",
@@ -48380,6 +48448,67 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T1059 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D656",
+      "node": "P2-N262",
+      "question": "D544 (2026-12-05) says the service's function never holds AWS power for an operation, and its rejected option B was granting the function read-only describe rights; this node's note, your words of 2026-12-08, asks for reads of its own log group and stack under the service's own role. Which stands?",
+      "options": [
+        "Amend D544 so it governs changes to AWS, admitting named, read-only, resource-scoped reads of the service's own log group, stack and function from the function itself",
+        "Keep D544 whole: every read runs in an Actions job under the existing ops-read-project-orchestrator-service role and the agent reads the job summary (a workflow run per diagnosis, and no timeout sweep on the errors page)",
+        "Keep D544 whole and keep the owner pasting log lines, as D648 did"
+      ],
+      "default": "Amend D544 so it governs changes to AWS, admitting named, read-only, resource-scoped reads of the service's own log group, stack and function from the function itself",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1062 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D657",
+      "node": "P2-N262",
+      "question": "How wide is the devops agent's read? Your words asked for broad read-only access to the AWS account; the node's note narrows it to the service's own logs and stack, wider being a grant you decide (D204).",
+      "options": [
+        "The service's own log group, stack and function only, as the plan's section 4 lists, asking again when a diagnosis is blocked for want of more",
+        "The account-wide read-only grant, as the original words asked"
+      ],
+      "default": "The service's own log group, stack and function only, as the plan's section 4 lists, asking again when a diagnosis is blocked for want of more",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1062 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D658",
+      "node": "P2-N262",
+      "question": "Is the devops agent a fifth role? The service authenticates a bearer token, not a role: mcpServer.ts gates no tool on a role and task_open takes the role as an argument, so \"used by the operations role\" cannot be a boundary.",
+      "options": [
+        "A role page only: its sessions take tasks as implementer, and the read-only tool is open to any bearer-token holder",
+        "Add devops to the role argument of task_next and task_open and to how-we-work's The roles, so the plan can offer it a step"
+      ],
+      "default": "A role page only: its sessions take tasks as implementer, and the read-only tool is open to any bearer-token holder",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1062 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D659",
+      "node": "P2-N262",
+      "question": "Ratify or strike the four terms the plan introduces: a service error (a failure the service catches or is killed by while answering a request, never a refusal), an error line (the one JSON log line written for it), the errors page (/view/<owner>/<repo>/errors), the devops agent (the role page whose sessions diagnose through the read-only tool).",
+      "options": [
+        "Ratify all four",
+        "Ratify some and strike the rest, naming which"
+      ],
+      "default": "Ratify all four",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1062 at close.",
       "standing": false,
       "source": null
     }

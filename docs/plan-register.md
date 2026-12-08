@@ -322,7 +322,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N235 [done] A stack's last failure in plain words — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N236 [specified] Risk and vocabulary entries for operations on AWS — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N237 [identified] The rest of the hand-set configuration in source control — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
-    - P2-N262 [identified] Service errors logged, listed in the UI and diagnosed by a devops agent
+    - P2-N262 [planned] Diagnosis of a service error from its own log — plan: plans/p2-n262-service-errors.md
   - P2-N251 [identified] Preview stacks made on demand, one for each verification
   - P2-N252 [verifying] Fires that start no session: cause fixed and shown in the UI
   - P2-N254 [broken-down] A rework in its own pull request — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
