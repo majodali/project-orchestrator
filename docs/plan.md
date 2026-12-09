@@ -45,7 +45,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [planned]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A rework in its own pull request (P2-N254) [verifying]
 - Checks runs that finish in time and spend few GitHub calls (P2-N289) [majodali/project-orchestrator-service] [executing]
@@ -53,7 +52,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [planned] — T1210
 
 ## In progress, children carry the work
 

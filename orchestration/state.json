@@ -47649,6 +47649,27 @@
           "text": "The runbook records $0.00/month as an expectation; a month's cost cannot exist before the domain is live."
         }
       ]
+    },
+    {
+      "id": "T1210",
+      "node": "P5-N128",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqvC9CgfZ919DCVCGP",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-09T00:15:51Z",
+      "closed": null,
+      "base": "a9c8ab2eb4d2ee3ed97a63b8590c24fe13aff34c",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P5-N128: take the plan's sixteen criteria to the depth the work needs, in a specification document; deliver next, fence, tools, acceptance check and any estimate change; ask the owner what the plan step left open.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
