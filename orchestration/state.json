@@ -59043,9 +59043,11 @@
         "The owner takes the measured hour themselves and reports the numbers for this node to close"
       ],
       "default": "Ratify the same waiver: the verification judges the code, the tests and each criterion's named method, and the attached assistant makes the live measurements after the deploy and records them on the node, with no follow-up task",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1188 at close.",
+      "chosen": "Ratify the same waiver: the verification judges the code, the tests and each criterion's named method, and the attached assistant makes the live measurements after the deploy and records them on the node, with no follow-up task",
+      "decided": "2026-12-09",
+      "rationale": "Closed by the attached assistant under D423 (standing, made standing with no cap by the owner on 2026-12-08), closure 106. A repeat of D668, D699 and D702: criteria that need the fix deployed are waived for the verification, and the attached assistant makes the live measurements after the deploy and records them on the node. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null,
       "parked": true
