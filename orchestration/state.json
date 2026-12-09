@@ -59285,9 +59285,11 @@
         "C: the tool commits the report to the node repository at a fixed path, read with one contents call. The simplest read, at the price of a commit per tool run on the default branch, racing the merges the service makes there"
       ],
       "default": "A: one workflow artifact, named tool-report, holding report.json, listed and downloaded at the verify close",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1208 at close.",
+      "chosen": "A: one workflow artifact, named tool-report, holding report.json, listed and downloaded at the verify close. The report stays out of everything else the service judges a pull request by and needs no new permission; the cost is the zip the download answers, read with node:zlib and no new dependency",
+      "decided": "2026-12-09",
+      "rationale": "Closed by the attached assistant under D423 (standing, made standing with no cap by the owner on 2026-12-08), closure 110. Its recommendation is the default, the one the plan's sixteen criteria are written for. A later decision can move the report to a check run. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
