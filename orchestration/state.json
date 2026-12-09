@@ -61760,6 +61760,16 @@
         "node": "P5-N128"
       },
       "text": "task_next with repository majodali/project-orchestrator answered P5-N128, whose own repository is majodali/project-orchestrator-service."
+    },
+    {
+      "id": "IE-224",
+      "at": "2026-12-09T00:26:11Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P5-N128"
+      },
+      "text": "task_close for T1210 on P5-N128 (specify) refused at 2026-12-09T00:26:10Z: majodali/project-orchestrator#309 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
     }
   ],
   "flows": {
