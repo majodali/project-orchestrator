@@ -4965,72 +4965,68 @@
       "kind": "work",
       "title": "A test's result on each criterion",
       "outcome": "A criterion may name the automated test that implements it, and the criteria table shows that test's last result and run time, read from the verification tool run's report.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
         {
           "id": "1",
-          "text": "`criteria` gains an optional `test` on each entry, 1 to 200 characters, scoped as `criteria` is; absent reads as absent, no state file is migrated, and `check` gains no invariant for it."
+          "text": "`criterionSchema` gains `test`: optional, 1 to 200 characters, scoped as `criteria` is with no change to `scopeOf`; absent reads as absent, no state file is migrated, and `check` gains no invariant for it."
         },
         {
           "id": "2",
-          "text": "A `plan` or `specify` close, `node_add` and `node_update` each write it, with a test for each, and `plan_read`, `task_open` and `task_next` answer it within the node's own record."
+          "text": "A `plan` or `specify` close's `criteria`, `node_add` and `node_update` each take `test`, and `plan_read`, `task_open` and `task_next` answer it within the node's own record. A 200-character name is accepted and a 201-character one refused, naming the bound. A test for each of the three writes and each of the three reads."
         },
         {
           "id": "3",
-          "text": "At a `verify` close the service reads the report of each effective `atVerify` tool run: one listing of that run's artifacts and one download of the artifact named `tool-report`, through the App's `Actions: Read and write` (D152) and no new permission, with no checkout and no project command run."
+          "text": "At a `verify` close on a check node whose parent's `criteria` names at least one `test`, the service reads the report of each effective `atVerify` tool run whose verdict it read at this close: one artifact listing and one download of the artifact named `tool-report`, through the App's `Actions: Read and write` (D152) and no new permission, with no checkout and no project command run. The run's id is read from the run's URL as Three corrections (1) fixes it, and the `passed` outcome carries that URL from both the live read and the reused journal line."
         },
         {
           "id": "4",
-          "text": "The report is read only as The carrier fixes it — `toolRun`, `ranAt`, `tests` of `name`, `result` and optional `ranAt` — and one whose `toolRun` is not that run's identifier is rejected and reported, never read."
+          "text": "The report is read only as The report fixes it — `toolRun`, `ranAt`, and `tests` of `name`, `result` and optional `ranAt` — validated whole by one schema; and one whose `toolRun` is not that run's identifier is rejected and reported, never read."
         },
         {
           "id": "5",
-          "text": "An artifact over 1 MiB, a `report.json` over 4 MiB inflated, a body of another shape, a missing artifact and a refused GitHub call are each recorded as the report unread with the reason, naming what was required and what was found (RU-013), and refuse nothing."
+          "text": "Each of the eight readings The bounds names is recorded as the report unread with the reason, naming what was required and what was found (RU-013), and refuses nothing and holds nothing."
         },
         {
           "id": "6",
-          "text": "The close records `testResults` as What the close records states it — at most 20 entries, one per criterion at most, each with the criterion's id, the test, the result, the run time and the run's URL — written only by a `verify` close and refused on any other step, naming the step; and each `toolRuns` entry carries `report`, `read`, `unread` or `none`, with the reason on `unread`."
+          "text": "`testResults` is a field of a task as What the close records states it, written only by `task_close` on a `verify` step and refused on any other step, naming the step; and each `toolRuns` entry carries `report`, `read` with the count, `unread` with the reason, or `none`."
         },
         {
           "id": "7",
-          "text": "A criterion naming a test the report does not carry is recorded `not-found` with no time; a node whose criteria name no test records no `testResults`; a node with no effective `atVerify` tool takes the claim and the close exactly as today with no GitHub call. A test for each of the three."
+          "text": "Where two read reports carry one test's name, the entry with the later run time answers, ties going to the earlier `toolRuns` entry, and `runUrl` is that run's. A test no read report carries is `not-found` with no time and no URL; where no report was read at all, no `testResults` is recorded and the reason stands on `toolRuns`; a node whose criteria name no test records no `testResults` and makes no artifact call; and a node with no effective `atVerify` tool takes the claim and the close exactly as today, with no GitHub call. A test for each of the five."
         },
         {
           "id": "8",
-          "text": "No close is refused and no node held for a test's result: a `closed` verify close whose criterion's test is `failed` is accepted and its verdict recorded unchanged (RU-019, D610), with a test."
+          "text": "No close is refused and no node held for a test's result: a `closed` verify close carrying `met` on every criterion, while one criterion's test is `failed`, is accepted and its verdicts recorded unchanged (RU-019, D610), with a test."
         },
         {
           "id": "9",
-          "text": "The Status column shows, on a row whose criterion names a test with a recorded result, that result and the time it ran, beside the verdict where there is one, from the last verify task on the node's check child only; the whole-node judgement, the verify summary and `data-criteria-source`'s values are unchanged."
+          "text": "The Status column shows, on a row whose criterion names a test with a recorded result, that result and the time it ran, beside the verdict where there is one, from the last verify task on the node's check child only; the whole-node judgement, the verify summary and `data-criteria-source`'s values are unchanged, and a table read from a note shows no result."
         },
         {
           "id": "10",
-          "text": "Such a row carries `data-criterion-test-result`; any other row renders exactly as it does today; and the panel of a node with twenty criteria, each naming a test and carrying a 560-character text, a verdict and a result, reads at a phone's width with no horizontal scrolling of the page."
+          "text": "Such a row carries `data-criterion-test-result`; any other row renders exactly as it does today; and the panel of a node with twenty criteria, each naming a test and carrying a 560-character text, a verdict and a result, reads at a phone's width (360x640) with no horizontal scrolling of the page."
         },
         {
           "id": "11",
-          "text": "Tests cover the field's bounds (a 200-character name, a 201-character one refused), every read in criteria 4, 5 and 7, the close in criterion 6 and its refusal on another step, and the column with a result, with a verdict only, and with neither."
+          "text": "Tests cover the bounds of criterion 2, both calls and the run-id read of criterion 3, the rejection and the shape of criterion 4, each of the eight reasons of criterion 5, the close and its refusal on another step of criterion 6, each case of criterion 7, the accepted failed test of criterion 8, and the column with a result, with a verdict only, and with neither."
         },
         {
           "id": "12",
-          "text": "A browser check under `src/view/preview/`, picked up by `npm run view:browser-checks`, shows a row carrying a test's result (D131, P5-N031)."
+          "text": "A browser check under `src/view/preview/`, named so that `findChecks`' rule picks it up with no change to `runBrowserChecks.ts` and none to `.github/workflows/checks.yml`, shows a row carrying a test's result under `npm run view:browser-checks` (D131, P5-N031)."
         },
         {
           "id": "13",
-          "text": "The service's `package.json` gains no dependency: the artifact's one zip entry is read with `node:zlib`, with its own tests."
+          "text": "The service's `package.json` gains no dependency: the artifact's `report.json` entry is read from the zip with `node:zlib` alone, with its own tests over a stored entry, a deflated entry, a zip with no such entry, a truncated zip and an entry over the inflated bound."
         },
         {
           "id": "14",
-          "text": "The field, the report's shape, the bounds and the column are in docs/process/state-model.md and docs/process/task-loop.md, contradict no test, and docs/vocabulary.md carries a row for each term ask 3 ratifies."
+          "text": "Nothing of a report reaches a node's record in `orchestration/state.json`, and the read is proven against a faked GitHub, as every other GitHub seam in that repository is; the pull request records that no workflow of the service repository produces a report, so nothing real was read (P6-N007, criterion 14)."
         },
         {
           "id": "15",
-          "text": "Nothing of a report reaches a node's record, the three rendered documents are unchanged in form (invariant 9), `plan-state check` passes, and the pull request records that no workflow of this repository produces a report, so the read is proven against a faked GitHub (P6-N007, criterion 14)."
-        },
-        {
-          "id": "16",
           "text": "No assertion in an existing test is removed or weakened (D451, RU-014), and the checks pass: `npm test`, the typecheck, `npm run lint`, `npm run format` and `npm run view:browser-checks`."
         }
       ],
@@ -5049,11 +5045,11 @@
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p5-n128-test-result-on-a-criterion.md",
-        "spec": null
+        "spec": "docs/specs/p5-n128-test-result-on-a-criterion.md"
       },
       "done": null,
       "note": "Child C of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Entered identified, not specified: where a per-test result comes from is D624, parked and open on P5-N092, its default the service reading a per-test report from the node's tool run at P6-N007's atVerify point. Nothing here pre-empts it, and this node's own plan step writes its criteria once it is answered. Waits for P5-N126, whose criteria field an entry's test name would sit in, and for P6-N007, the tool points, which is planned and unbuilt. The service runs no project command and holds no checkout (P6-N006, P6-N007): this child reads a report, it does not produce one. No fence and no acceptance check, for child A's reasons (D429, D532).",
-      "estimateMinutes": 240
+      "estimateMinutes": 420
     },
     {
       "id": "P5-N129",
@@ -47654,7 +47650,7 @@
       "id": "T1210",
       "node": "P5-N128",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqvC9CgfZ919DCVCGP",
@@ -47663,13 +47659,19 @@
         "out": null
       },
       "opened": "2026-12-09T00:15:51Z",
-      "closed": null,
+      "closed": "2026-12-09T00:28:07Z",
       "base": "a9c8ab2eb4d2ee3ed97a63b8590c24fe13aff34c",
       "ref": null,
-      "pr": null,
-      "summary": "Specify P5-N128: take the plan's sixteen criteria to the depth the work needs, in a specification document; deliver next, fence, tools, acceptance check and any estimate change; ask the owner what the plan step left open.",
+      "pr": "majodali/project-orchestrator#309",
+      "summary": "Specified P5-N128: fifteen criteria for D726's artifact and D727's atVerify-only, with the report's schema, the two GitHub calls, the eight unread reasons, testResults and the Status column. Three corrections: the run id comes from the run's URL; which of five reports answers a criterion; the process pages leave the node, as one ask.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The specification of a test's result on each criterion",
+          "path": "docs/specs/p5-n128-test-result-on-a-criterion.md"
+        }
+      ]
     }
   ],
   "decisions": [
@@ -59349,6 +59351,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D729",
+      "node": "P5-N128",
+      "question": "Where are the process pages documented for this line? The plan's criterion 14 put `test`, `testResults`, the report's shape and the column in docs/process/state-model.md, docs/process/task-loop.md and docs/vocabulary.md, all in majodali/project-orchestrator, while P5-N128's work is in majodali/project-orchestrator-service, and a node writes to one repository (the implementer's page, One repository). The criterion has left the node. The gap is wider than this node: P5-N127's `verdicts` and `verdictsAbsent` are documented in neither page. Not parked — it stops no step of P5-N128, whose execute step may start at once under any answer.",
+      "options": [
+        "A. One new child of P5-N092 in majodali/project-orchestrator, after P5-N128, documenting all four fields (criteria, verdicts, test, testResults), the report's shape and the column, with the vocabulary rows D728 ratifies. P6-N060 is the same shape under P6-N007. It adds a fifth child to a parent whose specification names four, which is why it is yours and not mine.",
+        "B. Keep the documentation on P5-N128 and let the execute session open a second pull request in the coordinating repository. Contradicts the implementer's page, One repository.",
+        "C. Make P5-N128 interior, with one service child and one coordinating-repository child: the same pages, at the price of a higher review and two verifications for one pull request of code and one of documentation."
+      ],
+      "default": "A. One new child of P5-N092 in majodali/project-orchestrator, after P5-N128, documenting all four fields, the report's shape and the column, with the rows D728 ratifies.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1210 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -61770,6 +61788,26 @@
         "node": "P5-N128"
       },
       "text": "task_close for T1210 on P5-N128 (specify) refused at 2026-12-09T00:26:10Z: majodali/project-orchestrator#309 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
+    },
+    {
+      "id": "IE-225",
+      "at": "2026-12-09T00:28:07Z",
+      "source": "session",
+      "by": "session_015Vm2MqvC9CgfZ919DCVCGP",
+      "place": {
+        "node": "P5-N128"
+      },
+      "text": "A plan close wrote criterion 14 naming three coordinating-repository files for a node whose repository is the service; the specify step had to move it out."
+    },
+    {
+      "id": "IE-226",
+      "at": "2026-12-09T00:28:07Z",
+      "source": "session",
+      "by": "session_015Vm2MqvC9CgfZ919DCVCGP",
+      "place": {
+        "node": "P5-N128"
+      },
+      "text": "Specifying work in another repository needs its source: this session cloned majodali/project-orchestrator-service by hand, which no role page or hook sets up."
     }
   ],
   "flows": {

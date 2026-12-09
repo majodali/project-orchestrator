@@ -27,6 +27,7 @@ Open decisions:
 - D724 on UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service]: The specification's §6 says this node's new power ("a merged pull request can write records in the owner's hosted zone") is "R20's own power (a merged pull request can rewrite the deploy roles) bounded the same way, so it joins R20." Reading docs/open-risks.md in majodali/project-orchestrator (and its docs/archive/open-risks-retired.md) directly, the actual R20 there is "A shallow clone answers a wrong merge base" — a different risk entirely — and no entry under any id describes "a merged pull request can rewrite the deploy roles." Does this node's new write power need its own new risk entry (or folding into whichever entry does cover the deploy-role-rewrite risk), and who adds it, given this node's own repository grant is project-orchestrator-service alone (RU-002) and this file lives in the coordinating repository? Default: Add a short entry to majodali/project-orchestrator's docs/open-risks.md naming this node's Route 53/ACM write power, bounded by the condition keys in ops/iam/deploy-role.policy.json, done by a session with write access to that repository — not by this node's own execute step.
 - D725 on Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service]: P2-N290's eight source-measurable criteria are met (T1209); criteria 1, 4, 6, 7, 10 and 14 need the domain live. D715's default — the verify step waits until the domain is live — cannot be reached from where the node stands: the live domain needs your steps 3 and 4, your step 2 is the merge of majodali/project-orchestrator-service#241, and under the task loop that merge happens only when this verification closes `closed`, which those six criteria forbid. Separately, both policy documents still carry the literal REPLACE-WITH-THE-OWNERS-HOSTED-ZONE-ID (D723), so an Ops apply run today would apply Route 53 statements matching no hosted zone. How should this verification end? Default: Substitute the real hosted zone id in both policy documents (D723), merge #241 under the owner-approves rule, then do steps 1, 3 and 4; the re-offered verify step measures the six against the live domain
 - D728 on A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service]: Ratify or strike the two terms this plan introduces: criterion test (the automated test a criterion names as its implementation, held as that criterion's test), and tool report (the per-test report one tool run carries, read at the point D624 names and judged by nobody). Parked: they stop no step. Ratified, criterion 14 gives each a vocabulary row. Default: Ratify both, and this node's documents and the vocabulary use them
+- D729 on A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service]: Where are the process pages documented for this line? The plan's criterion 14 put `test`, `testResults`, the report's shape and the column in docs/process/state-model.md, docs/process/task-loop.md and docs/vocabulary.md, all in majodali/project-orchestrator, while P5-N128's work is in majodali/project-orchestrator-service, and a node writes to one repository (the implementer's page, One repository). The criterion has left the node. The gap is wider than this node: P5-N127's `verdicts` and `verdictsAbsent` are documented in neither page. Not parked — it stops no step of P5-N128, whose execute step may start at once under any answer. Default: A. One new child of P5-N092 in majodali/project-orchestrator, after P5-N128, documenting all four fields, the report's shape and the column, with the rows D728 ratifies.
 
 Gated nodes:
 
@@ -45,6 +46,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A rework in its own pull request (P2-N254) [verifying]
 - Checks runs that finish in time and spend few GitHub calls (P2-N289) [majodali/project-orchestrator-service] [executing]
@@ -52,7 +54,7 @@ Gated nodes:
 
 ## In flight
 
-- A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [planned] — T1210
+None.
 
 ## In progress, children carry the work
 
@@ -1153,9 +1155,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A verify close records met, not met or not assessed on each criterion, and the table shows the last verification's verdict on each row.
     after P5-N126 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
     Note: Child B of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the eight items under Criteria of child B in that document. The verdicts field is its The verdict and the column its The status column; neither is reopened. Waits for P5-N126, whose criteria field the verdicts are keyed to. The whole-node judgement, verifyJudgementOf, is unchanged. D625, parked and open on P5-N092, ratifies or strikes the terms criterion verdict and criterion status; its default is to ratify both, and this child's words follow whatever it says. No fence and no acceptance check, for child A's reasons (D429, D532).
-  - **A test's result on each criterion** (P5-N128, planned) [majodali/project-orchestrator-service]
+  - **A test's result on each criterion** (P5-N128, specified) [majodali/project-orchestrator-service]
     A criterion may name the automated test that implements it, and the criteria table shows that test's last result and run time, read from the verification tool run's report.
-    after P5-N126, P6-N007 · [plan](plans/p5-n128-test-result-on-a-criterion.md) · 1 open decision
+    after P5-N126, P6-N007 · [plan](plans/p5-n128-test-result-on-a-criterion.md), [spec](specs/p5-n128-test-result-on-a-criterion.md) · 2 open decisions
     Note: Child C of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Entered identified, not specified: where a per-test result comes from is D624, parked and open on P5-N092, its default the service reading a per-test report from the node's tool run at P6-N007's atVerify point. Nothing here pre-empts it, and this node's own plan step writes its criteria once it is answered. Waits for P5-N126, whose criteria field an entry's test name would sit in, and for P6-N007, the tool points, which is planned and unbuilt. The service runs no project command and holds no checkout (P6-N006, P6-N007): this child reads a report, it does not produce one. No fence and no acceptance check, for child A's reasons (D429, D532).
   - **The live nodes' criteria read from their documents** (P5-N129, done 2026-12-08)
     Every live node past identified whose criteria sit in a document carries them in the field, or is named as skipped with the reason.
