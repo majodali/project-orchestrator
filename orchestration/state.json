@@ -59303,9 +59303,11 @@
         "C: atVerify and afterMerge, so the table can show a result measured on the default branch after the merge, read lazily as the merge watch's verdict is"
       ],
       "default": "A: atVerify only, as D624 says",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1208 at close.",
+      "chosen": "A: atVerify only, as D624 says",
+      "decided": "2026-12-09",
+      "rationale": "Closed by the attached assistant under D423 (standing, made standing with no cap by the owner on 2026-12-08), closure 111. A repeat of D624, which the owner answered: the report is read at atVerify. The other points are additive and a later decision can add them. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null,
       "parked": true
