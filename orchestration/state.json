@@ -59062,9 +59062,11 @@
         "C. A follow-up node audits the 18 and also settles whether a per-child-marked list belongs in the field, which T1057 and T1190 answered differently."
       ],
       "default": "A. No follow-up: the journal carries each list's source, and the next task on a node checks its own list.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1192 at close.",
+      "chosen": "A. No follow-up: the journal's node_update note carries each list's source document, and the next task on a node checks its own list.",
+      "decided": "2026-12-09",
+      "rationale": "Closed by the attached assistant under D423 (standing, made standing with no cap by the owner on 2026-12-08), closure 108. Its recommendation is the default and adds no node: the journal carries each list's source, and the next task on a node checks its own list. A later decision can ask for the audit. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null
     },
