@@ -59113,9 +59113,11 @@
         "Add a third and fourth placeholder, <DOMAIN_NAME> and <HOSTED_ZONE_ID>, rendered by ops-apply.sh from the same repository variables deploy.yml reads"
       ],
       "default": "Write both as literals in the policy document, neither being a secret",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1195 at close.",
+      "chosen": "Write both as literals in the policy document, neither being a secret",
+      "decided": "2026-12-09",
+      "rationale": "Closed by the attached assistant under D423 (standing, made standing with no cap by the owner on 2026-12-08), closure 109. Its recommendation is the default: the domain name and the hosted zone id are not secrets, and the plan job prints the rendered document either way. A later pull request can add placeholders. It is none of D423's excluded kinds.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. Agreed on all points, let's try it.",
       "standing": false,
       "source": null,
       "parked": true
