@@ -6,13 +6,11 @@ the one page on it.
 
 ## The plan and its one writer
 
-A project's plan is one file, `orchestration/state.json`: nodes, tasks
-and decisions, written only by the service, one commit per change on
-`main`. It also writes the journal (`orchestration/journal.jsonl`, or,
-once the monthly bound ships, `orchestration/journal/`), `docs/plan.md`,
-`docs/plan-register.md` and `docs/backlog.md` — renderings of the state
-file, never hand-edited: a pull request changing one fails the checks.
-Git is the only source of truth.
+A project's plan is one file, `orchestration/state.json`: nodes, tasks and
+decisions, written only by the service, one commit per change on `main`. It
+also writes the journal, `docs/plan.md`, `docs/plan-register.md` and
+`docs/backlog.md` — renderings of the state file, never hand-edited: a pull
+request changing one fails the checks. Git is the only source of truth.
 
 A node is a piece of work: a title, a one-sentence outcome, a stage, the
 nodes it waits for, the documents that plan it, a fence, a merge
@@ -181,9 +179,11 @@ unless a scheduled task fired it or the orchestrator started it with a
 brief — one of the three ways a task is taken, never way A, B or C
 (CLAUDE.md, Delegated tasks):
 
-- **Run by the service**, the default: it fires a session for the
-  offered step (P2-N046), claimed with `task_next` unasked, the fire
-  being the owner's own instruction.
+- **Run by the service**, the default: it fires a session for the offered
+  step (P2-N046), claimed with `task_next` unasked, the fire being the
+  owner's own instruction. The stored prompt holds the role, the standing
+  instruction to claim unasked and the one-task bound; the role's page
+  holds everything else; a process change edits the page, never the prompt.
 - **Worked by the attached assistant**: it opens the task itself and
   does the step, when it already holds context a fresh session would pay
   for again, or speed matters more than cost.
@@ -211,18 +211,18 @@ owner's own words as `ownerInstruction`.
   changes a file the service owns (the Node version CLAUDE.md states
   is checked by the tools run by hand, not by either hook).
 
-A cloud session's start hook compares the service package actually
-installed against the pin, from the two lockfiles alone with no network
-call, reinstalls on a mismatch, and otherwise names both commits on
-screen (P2-N228). The Checks workflow checks this repository's plan
-with the commit the deployed service's own `/health` reports, installed
-outside the checked tree, falls back to the pin naming why when it
-cannot, and reports without failing when the pin lags the service's own
-`main`; the session start hook reports that same drift on screen, so it
-is never mistaken for a plan fault (P2-N229). A call to a retired
-service address is refused naming the current one, and the session
-start hook says on screen when its own update of `main` changed the
-address, so a session is never left calling one that moved (P2-N230).
+A cloud session's start hook checks the service package pin against
+what is installed, the deployed service's commit against the plan's
+expectation, and a retired service address, reporting each drift or
+refusal on screen rather than mistaking it for a plan fault (P2-N228,
+P2-N229, P2-N230).
+
+## A refused call
+
+A permission check that refuses a call to the service is reported
+word for word, not retried and not worked around. One that refuses an
+ordinary command, such as a search, is met by another ordinary
+command that reads the same thing, the refusal noted in the report.
 
 ## The owner's decisions
 

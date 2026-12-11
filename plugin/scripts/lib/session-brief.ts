@@ -95,9 +95,9 @@ export function briefInstructions(state: State, fresh: boolean): string {
   }
   return [
     shown,
-    "In your first reply, name the task on offer you would take, with its step, and ask whether to take it. Do not call task_open until the person says yes.",
+    "In your first reply, name the task on offer you would take, with its step, and ask whether to take it, unless one of the two exceptions below applies. Do not call task_open until the person says yes.",
     "If their first message asks for something else, do that instead.",
-    "No session starts another session's task. The one exception is the orchestrator role, the owner's fallback: a brief from it that names a node, a step and the session that delegates is a delegation, by the owner's standing instruction, and when this session opens with one it claims that task with task_open without asking, and does that node and step and nothing else (CLAUDE.md, Delegated tasks).",
+    "No session starts another session's task, and there are two exceptions. A session a scheduled task fired claims the task task_next answers with firedFor matching this session's own identifier, with task_open and without asking: the fire is the owner's own instruction (P2-N113). And a brief from the orchestrator role, the owner's fallback, that names a node, a step and the session that delegates is a delegation by the owner's standing instruction: a session opening with one claims that task with task_open without asking, and does that node and step and nothing else (CLAUDE.md, Delegated tasks).",
   ].join("\n");
 }
 
