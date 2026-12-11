@@ -45,13 +45,15 @@ identifier.
    its `owner/repo#number` and the head commit to branch from.
 4. Do the work on a new branch from `main`, named for the task
    (such as `t153-p4-n038-one-branch`). Never use a branch another
-   pull request used: only a step offered again stays on its pull
-   request. A rework branches instead from the head `rework` names,
-   onto this new branch, so its diff carries the superseded pull
-   request's commits; name that pull request and what failed in the
-   new pull request's description. An `execute` step offered again
-   after a `needs-judgment` close takes the same rule. Commit, push
-   and open a pull request, its base still the default branch.
+   pull request used. A rework branches instead from the head
+   `rework` names, onto this new branch, so its diff carries the
+   superseded pull request's commits; name that pull request and what
+   failed in the new pull request's description. An `execute` step
+   offered again after a `needs-judgment` close takes the same rule
+   (D617): a pull request of its own, branched from the head the
+   answer names — only a step offered again on another kind of step
+   stays on its pull request. Commit, push and open a pull request,
+   its base still the default branch.
    Never merge it: the service merges it when the verification
    closes. Commit to it only while your task is open: the service
    refuses to merge a pull request with commits made after its task
@@ -147,8 +149,9 @@ hold only the node's own merge, not this step (docs/process/runs.md).
   cannot be met without the owner. Do not pick a reading and press
   on, and do not close `closed` with it unmet. Close `needs-judgment`
   with the question in `asks` and your recommendation as its default:
-  the question gates the node, and `execute` is offered again on the
-  same pull request once the owner answers.
+  the question gates the node, and `execute` is offered again once
+  the owner answers — as a rework, branched from the head the
+  answer names (D617), not on the same pull request.
 - An existing test would have to change: its expected output, its
   setup, a deletion or a weakening. A failing test is a signal. Find
   the root cause before you touch the test file. Change it only when

@@ -38,9 +38,20 @@ ran end to end.
    failed verification on P5-N093 (check node P5-N136, task T1036),
    continuing #238 (superseded; branched from its head, 3ac5e089c7)."
 4. **The superseded pull request and its close.** Two further tasks
-   continued on #262 without a new branch — T1065 (D645's record) and
-   T1084 (confirming the round still met all twenty criteria after a
-   main merge) — the re-offered-step rule, not a second rework. At
+   continued on #262 without a new branch — T1065 (D645's record),
+   `execute` offered again after T1043 itself closed `needs-judgment`
+   on a scope change, and T1084 (confirming the round still met all
+   twenty criteria after a main merge), `execute` offered again after
+   T1065's own `needs-judgment` close for the same reason. Both are
+   exactly the case D617 later names — an `execute` step offered again
+   after a `needs-judgment` close — and both continued the existing
+   pull request instead of branching anew from a recorded head: at the
+   time, the deployed service built the `rework` answer's head only
+   for a failed verification (`stage: "verifying"` with a blocked
+   check node), not for a plain `needs-judgment` close, so neither
+   session had a head to branch from. This is the gap T1176 names
+   under *What remains*, below, not a second instance of the rule this
+   record otherwise demonstrates. At
    **T1084**'s `closed` close, 2026-12-08T02:36:24Z, the service set
    the earlier execute task's (**T1034**, the one that closed `#238`)
    `supersededBy` to `majodali/project-orchestrator#262` in that same
@@ -82,7 +93,7 @@ ran end to end.
    2026-12-08T04:09:28Z, branched from #262's head
    (`3f37945f4aba01799cc7dddc88dd8f4151564b0e`), merged main keeping
    both `docs/vocabulary.md` sections, pushed branch
-   `t1111-p5-n093-merge-main` and opened pull request #277, closing
+   `t1111-p5-n093-merge-vocab-conflict` and opened pull request #277, closing
    with a recorded push and no refusal. The service set T1084's
    `supersededBy` to #277 and closed #262 unmerged. Verifying it,
    task **T1119** (`blocked`, closed 2026-12-08T04:29:03Z) found
@@ -165,6 +176,24 @@ showing it zero commits behind main):
 > work-node title read in tree order against the plan's six tests
 > ([plan](../plans/p5-n093-whole-tree-titles.md), *What a round judges
 > against*), done nodes included, at commit `6e02cc38e`.
+
+## What remains
+
+D698 (P2-N279) answered that D617 — an `execute` step offered again
+after a `needs-judgment` close takes the rework rule, the same as a
+failed verification — is not discharged by this record alone: T1065
+and T1084, above, are exactly that case, and both continued the
+existing pull request rather than branching anew, because the
+deployed service (commit `081b3f7d8`) builds the `rework` answer's
+head only at `stage: "verifying"` with a blocked check node
+(`stateTools.ts:2786`, `loop.ts:291`); a `needs-judgment` close leaves
+the node's stage where it was (`loop.ts:1709`), so the answer carries
+no head for a session to branch from. This round's pages (*the task
+loop*, *implementer.md*) now state the rule uniformly; the service
+code that would give a session a head to act on it, for this one
+case, does not yet exist. That is a change to
+`majodali/project-orchestrator-service`, outside this node's own
+repository and fence, and this task asks the owner whether to open it.
 
 ## Terms introduced
 
