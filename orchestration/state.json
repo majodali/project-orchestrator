@@ -65187,6 +65187,16 @@
         "node": "P5-N155"
       },
       "text": "A plan task cannot set its own node's fence: the write counts as scope and would close the task needs-judgment, so the node offers execute unfenced."
+    },
+    {
+      "id": "IE-255",
+      "at": "2026-12-14T18:09:07Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P6-N077"
+      },
+      "text": "Bare fire: P6-N077 execute fired 2026-12-14T06:38:41Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
     }
   ],
   "flows": {
