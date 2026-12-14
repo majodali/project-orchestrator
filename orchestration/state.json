@@ -5040,7 +5040,7 @@
       "kind": "work",
       "title": "A test's result on each criterion",
       "outcome": "A criterion may name the automated test that implements it, and the criteria table shows that test's last result and run time, read from the verification tool run's report.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -5125,6 +5125,25 @@
       "done": null,
       "note": "Child C of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Entered identified, not specified: where a per-test result comes from is D624, parked and open on P5-N092, its default the service reading a per-test report from the node's tool run at P6-N007's atVerify point. Nothing here pre-empts it, and this node's own plan step writes its criteria once it is answered. Waits for P5-N126, whose criteria field an entry's test name would sit in, and for P6-N007, the tool points, which is planned and unbuilt. The service runs no project command and holds no checkout (P6-N006, P6-N007): this child reads a report, it does not produce one. No fence and no acceptance check, for child A's reasons (D429, D532).",
       "estimateMinutes": 420
+    },
+    {
+      "id": "P5-N168",
+      "kind": "check",
+      "title": "Verification of A test's result on each criterion",
+      "outcome": "P5-N128 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N128",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n128-test-result-on-a-criterion.md",
+        "spec": "docs/specs/p5-n128-test-result-on-a-criterion.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N129",
@@ -49406,7 +49425,7 @@
       "id": "T1232",
       "node": "P5-N128",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Ms1mXgjKkv9NQZhkeQ",
@@ -49415,11 +49434,11 @@
         "out": null
       },
       "opened": "2026-12-14T07:06:32Z",
-      "closed": null,
+      "closed": "2026-12-14T07:56:20Z",
       "base": "c5212fc6c395dde8774a6b5c2cb40983cecfc697",
-      "ref": null,
-      "pr": null,
-      "summary": "Add optional per-criterion `test` field, read the per-test report from the node's atVerify tool-report artifact at verify close, record `testResults`, and show the test's result/time in the Status column.",
+      "ref": "7a44f075c692743e1853e7919e92741e3fe965a8",
+      "pr": "majodali/project-orchestrator-service#246",
+      "summary": "Added criterion.test, read the per-test report from each atVerify tool run's tool-report artifact at verify close, recorded testResults, and showed the result in the Status column. Zip read with node:zlib, no new dependency. New browser check. PR majodali/project-orchestrator-service#246, all CI checks green.",
       "notes": null,
       "taken": "service"
     },
@@ -64715,6 +64734,16 @@
       "cause": "main-moved",
       "causeReason": "A write refused because main kept moving under it.",
       "node": "P5-N162"
+    },
+    {
+      "id": "IE-249",
+      "at": "2026-12-14T07:56:20Z",
+      "source": "session",
+      "by": "session_015Vm2Ms1mXgjKkv9NQZhkeQ",
+      "place": {
+        "node": "P5-N128"
+      },
+      "text": "npm run view:browser-checks hangs under tsx in this cloud sandbox, even a pre-existing unmodified check; the same script passed in this PR's own CI run."
     }
   ],
   "flows": {
