@@ -17017,21 +17017,94 @@
       "id": "P2-N300",
       "kind": "work",
       "title": "Decisions closed under a standing decision, citing it",
-      "outcome": "The attached assistant closes a decision under a standing decision by naming that decision, and the service records it without the owner's words from another day.",
-      "stage": "identified",
+      "outcome": "A session closes a decision by citing the standing decision that allows it, with no owner's words from another day, and the closed decision records that citation and the session.",
+      "stage": "planned",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "decision_close takes approvedBy, a decision identifier, and authorize (src/stateTools.ts) gains a fourth path: a close carrying it is accepted with neither task nor ownerInstruction, and its journal note says the close rested on it, as the mayClose path's note does. Tests cover an accepted close and the note."
+        },
+        {
+          "id": "2",
+          "text": "approvedBy is refused, naming the identifier and which test failed, with nothing committed, when it names no decision, names one still open, names one that is not standing: true, or names one carrying replacedBy. Four tests, one per refusal, the wording following src/model/fences.ts's own approvedBy refusals."
+        },
+        {
+          "id": "3",
+          "text": "The citable set, per ask A1: approvedBy naming a decision outside it is refused, naming the identifier and the set. Tests cover a decision in the set, one outside it, and a settings file that replaces the set."
+        },
+        {
+          "id": "4",
+          "text": "approvedBy and ownerInstruction in the same call are refused, naming both: one close carries one authority, as the mayClose path already refuses an ownerInstruction beside it. Test covers it."
+        },
+        {
+          "id": "5",
+          "text": "A close carrying approvedBy is refused unless chosen is character-identical to the decision's own default, naming both, each cut at a stated bound. Tests cover identical and differing. Per ask A4, D423's second limb - a repeat of a question the owner already answered - is not available through this path."
+        },
+        {
+          "id": "6",
+          "text": "A close carrying approvedBy and standing: true is refused, naming it. Test covers it."
+        },
+        {
+          "id": "7",
+          "text": "The closed decision records approvedBy, the cited identifier, and answeredBy, the closing session, and its ownerWords is null. The field is written only by decision_close and never after, a closed decision being never edited (docs/process/state-model.md). Test reads all three off the closed record."
+        },
+        {
+          "id": "8",
+          "text": "src/model/schema.ts carries the field optional and nullable, so every state file written before it validates unchanged, and npm run check in majodali/project-orchestrator passes over a state file carrying it. Tests cover a decision of the old shape and one of the new."
+        },
+        {
+          "id": "9",
+          "text": "The pause, per ask A2: while any decision carrying approvedBy has been replaced by a decision the owner closed, every close carrying approvedBy is refused, naming the reversed decision, its replacement and how the owner resumes; standingCloses.resumedAfter naming that replacement lifts it. Tests cover unpaused, paused and refused, and resumed."
+        },
+        {
+          "id": "10",
+          "text": "A parked decision, per ask A3: closable under approvedBy on the same terms as any other, with the deferred finish closeDecision runs for a node's last parked decision unchanged. Test covers a parked decision closed this way and asserts the node's move, as test/decisionCloseMayClose.test.ts asserts it today."
+        },
+        {
+          "id": "11",
+          "text": "The tool's description states the exclusions the service does not check - a new term, a changed test condition, a new dependency, repository, grant, credential or setting, spending, an action only the owner can take, and that a later decision or merge must be able to undo the close - and says the citing session attests to them. The tool-list test that names each tool (P2-N280) still passes."
+        },
+        {
+          "id": "12",
+          "text": "The journal's state-written line for such a close names the cited decision, so closures under each standing decision can be counted from the journal alone, as src/fire/ledger.ts already counts decision_close lines. Test parses the line."
+        },
+        {
+          "id": "13",
+          "text": "The node page (src/view/nodePage.ts) shows, on a decision closed this way, who answered and the decision it was closed under, as a link to that decision, in a span marked data-approved-by, and shows no owner's words. A preview check covers it, as the landing decision check covers today's fields."
+        },
+        {
+          "id": "14",
+          "text": "In majodali/project-orchestrator, as this node's second execute task after the service change deploys: docs/process/task-loop.md and docs/process/state-model.md state the fourth authority and the field; the role pages under .claude/agents/ say when a session cites rather than asks, with sync_agents.ts --check clean; docs/vocabulary.md gains no row, approvedBy being a term the project already carries (D430); and package.json's project-orchestrator-service pin moves from 081b3f7d to the deployed commit."
+        },
+        {
+          "id": "15",
+          "text": "No assertion in an existing test is removed or weakened; an expectation the new behaviour forces may be updated, each one named in the pull request. npm run build, npm test, npm run lint and npm run format pass in majodali/project-orchestrator-service; npm run check passes in majodali/project-orchestrator."
+        },
+        {
+          "id": "16",
+          "text": "Recorded whichever way it falls (RU-019): at verification, the number of closes carrying approvedBy in the journal since the deploy, by cited decision, and how many of them the owner has since replaced, read by the reviewer and recorded on this node's note. A count of zero is the result, not a failed criterion."
+        }
+      ],
+      "complexity": {
+        "level": 4,
+        "basis": "estimate",
+        "at": "2026-12-14T18:27:24Z",
+        "by": "T1244"
+      },
       "after": [],
       "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p2-n300-standing-decision-closes.md",
         "spec": null
       },
       "added": "2026-12-14T18:17:11Z",
       "done": null,
-      "note": "Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended, add the deploy-fix node.\"). Standing D423 lets the attached assistant close some decisions unasked. The only way to make that write today is to pass ownerInstruction with the owner's words from the day the trial began. On 2026-12-14 the session's permission check refused that, rightly: those words were not said about the decision being closed. The assistant has brought every decision to the owner since.\n\nCriteria for the plan step to refine:\n1. decision_close accepts a reference to a standing decision in place of ownerInstruction, only where that decision is closed, standing, and names who may use it.\n2. The closed decision records the standing decision it was closed under and the session, and shows both in the UI; it carries no ownerWords.\n3. The exclusions D423 lists are stated in the tool's description; the service enforces those it can check (a new term, a parked ask excluded or not, as the plan decides).\n4. A reversal by the owner pauses the rule (the 2026-12-08 addition): the plan says how the service knows.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format pass."
+      "note": "Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended, add the deploy-fix node.\"). Standing D423 lets the attached assistant close some decisions unasked. The only way to make that write today is to pass ownerInstruction with the owner's words from the day the trial began. On 2026-12-14 the session's permission check refused that, rightly: those words were not said about the decision being closed. The assistant has brought every decision to the owner since.\n\nCriteria for the plan step to refine:\n1. decision_close accepts a reference to a standing decision in place of ownerInstruction, only where that decision is closed, standing, and names who may use it.\n2. The closed decision records the standing decision it was closed under and the session, and shows both in the UI; it carries no ownerWords.\n3. The exclusions D423 lists are stated in the tool's description; the service enforces those it can check (a new term, a parked ask excluded or not, as the plan decides).\n4. A reversal by the owner pauses the rule (the 2026-12-08 addition): the plan says how the service knows.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format pass.",
+      "estimateMinutes": 120
     }
   ],
   "tasks": [
@@ -50297,7 +50370,7 @@
       "id": "T1244",
       "node": "P2-N300",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mu1eeUmPVn26kN7izw",
@@ -50306,13 +50379,19 @@
         "out": null
       },
       "opened": "2026-12-14T18:18:05Z",
-      "closed": null,
+      "closed": "2026-12-14T18:27:24Z",
       "base": "b547f2eec9cc31a0fb474c251a1c019d5ffde931",
       "ref": null,
-      "pr": null,
-      "summary": "Plan P2-N300: let decision_close cite a standing decision in place of ownerInstruction, so the attached assistant can close decisions under D423/D704 without quoting the owner's words from another day.",
+      "pr": "majodali/project-orchestrator#320",
+      "summary": "Planned a fourth authority on decision_close: approvedBy, a closed standing decision cited in place of the owner's words, following D428's shape for fence_add. Sixteen criteria, the pause on a reversal read from replacement, and the two-repository split. Four asks: the citable set, the pause mechanism, parked decisions, D423's repeat-answer limb.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan: a fourth authority on decision_close",
+          "path": "docs/plans/p2-n300-standing-decision-closes.md"
+        }
+      ]
     },
     {
       "id": "T1245",
@@ -62430,6 +62509,68 @@
       "rationale": "Asked by T1243 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D749",
+      "node": "P2-N300",
+      "question": "A1. Which standing decisions may be cited as approvedBy on a decision_close? The narrow set needs no owner edit to work and can be widened later; the wide set is exactly what fence_add's own approvedBy accepts (D428).",
+      "options": [
+        "The service's own default set, D423 and D704, which standingCloses.citable in orchestration/orchestrator.json replaces when present",
+        "Any closed, standing, unreplaced decision, as fence_add accepts (D428)",
+        "An owner-set list only: the path stays inert until orchestration/orchestrator.json names a decision"
+      ],
+      "default": "The service's own default set, D423 and D704, which standingCloses.citable in orchestration/orchestrator.json replaces when present",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1244 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D750",
+      "node": "P2-N300",
+      "question": "A2. How does the service know you have reversed a closure, so D704's pause applies? The readable signal is replacement: a decision closed under approvedBy whose replacement you closed yourself.",
+      "options": [
+        "Fail closed on that signal: every approvedBy close is refused, naming the reversed decision and its replacement, until standingCloses.resumedAfter names that replacement",
+        "A paused flag in orchestration/orchestrator.json only, with plan-state check warning when it sees a reversal and the flag is false",
+        "No service mechanism: the pause stays the assistant's discipline, as today"
+      ],
+      "default": "Fail closed on that signal: every approvedBy close is refused, naming the reversed decision and its replacement, until standingCloses.resumedAfter names that replacement",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1244 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D751",
+      "node": "P2-N300",
+      "question": "A3. Is a parked decision closable under approvedBy? A parked decision stops no step and blocks only its node's merge, so closing one is undone by a later decision or a revert, which is D423's own test.",
+      "options": [
+        "Yes, on the same terms as any other decision",
+        "No: a parked decision is excluded and comes to you"
+      ],
+      "default": "Yes, on the same terms as any other decision",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1244 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D752",
+      "node": "P2-N300",
+      "question": "A4. D423's second limb lets the assistant close a repeat of a question you already answered, with that answer, which need not be the decision's default. Does v1 enforce chosen identical to default and leave that limb with you?",
+      "options": [
+        "Yes: v1 enforces chosen identical to default; a repeat closes under ownerInstruction quoting the earlier decision, or comes to you",
+        "No: the close may cite that earlier decision as approvedBy, and the service checks chosen against its chosen rather than against the default"
+      ],
+      "default": "Yes: v1 enforces chosen identical to default; a repeat closes under ownerInstruction quoting the earlier decision, or comes to you",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1244 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -65890,6 +66031,16 @@
         "node": "P2-N292"
       },
       "text": "P2-N292 has now fired four verify rounds since 2026-12-08 on the same six unmeasurable criteria; a node whose criteria need a live deployment should be held, not re-offered on a timer."
+    },
+    {
+      "id": "IE-270",
+      "at": "2026-12-14T18:27:24Z",
+      "source": "session",
+      "by": "session_015Vm2Mu1eeUmPVn26kN7izw",
+      "place": {
+        "node": "P2-N300"
+      },
+      "text": "task_close answered Internal Server Error (500) with nothing committed; a resend with the same idempotencyKey then returned the real refusal, checks still running."
     }
   ],
   "flows": {

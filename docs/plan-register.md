@@ -364,4 +364,4 @@ Dependencies are in the state file, not in sibling order.
     - P2-N282 [identified] One task per role proved on the short prompt — plan: plans/p2-n265-scheduled-task-prompts.md · spec: specs/p2-n265-scheduled-task-prompts.md
   - P2-N276 [done] A write answered as soon as it commits — plan: plans/p2-n276-checks-outside-the-request.md · spec: specs/p2-n276-checks-outside-the-request.md
   - P2-N280 [done] Tool list test that names each tool
-  - P2-N300 [identified] Decisions closed under a standing decision, citing it
+  - P2-N300 [planned] Decisions closed under a standing decision, citing it — plan: plans/p2-n300-standing-decision-closes.md
