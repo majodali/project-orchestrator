@@ -52580,7 +52580,12 @@
       "pr": null,
       "summary": "Specify the log reads that return what the log holds: the window walked newest-first in paged slices, an answer that says whether it covered its window, the service's own JSON lines shaped from the embedded envelope, and a github-calls pattern.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "lastUpdate": {
+        "at": "2026-12-14T23:58:52Z",
+        "note": "The specification is written and pushed as majodali/project-orchestrator#334; the close is waiting on that pull request's Tests and state check, which have been in progress for about five minutes.",
+        "etaAt": "2026-12-15T00:13:52Z"
+      }
     },
     {
       "id": "T1275",
