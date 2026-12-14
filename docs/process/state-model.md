@@ -549,3 +549,6 @@ serves when one exists.
 18. `improvements` past 200 open entries is a warning, never an error,
     naming the count (above, *Improvements*): a full list never
     wedges the file, and no entry is refused for want of room.
+19. A criterion's `id` is unique within its node's `criteria`. A
+    repeated id is a violation naming the node. The check, not the
+    schema, enforces it, so the finding can name the node.
