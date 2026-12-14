@@ -62962,9 +62962,11 @@
         "No: the close may cite that earlier decision as approvedBy, and the service checks chosen against its chosen rather than against the default"
       ],
       "default": "Yes: v1 enforces chosen identical to default; a repeat closes under ownerInstruction quoting the earlier decision, or comes to you",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1244 at close.",
+      "chosen": "Yes: v1 enforces chosen identical to default; a repeat closes under ownerInstruction quoting the earlier decision, or comes to you",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14 (D743-D755 all approved as recommended): the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D743-D755 all approved as recommended.",
       "standing": false,
       "source": null
     },
