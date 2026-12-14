@@ -16417,7 +16417,10 @@
       "parent": "P2-N294",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1269: Verification failed. Criterion 5 not met: above the threshold the node panel now makes one extra orchestrator.json read (4 reads before this node, 5 at the head), measured at both commits. Criterion 16 not met: PR #253 records no call measurement and #251's figures no longer match the head. The other sixteen are met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -52168,7 +52171,7 @@
       "id": "T1269",
       "node": "P2-N305",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Muk44eMWbiXmEAPmom",
@@ -52177,13 +52180,135 @@
         "out": null
       },
       "opened": "2026-12-14T23:06:51Z",
-      "closed": null,
+      "closed": "2026-12-14T23:17:34Z",
       "base": "ba3a904a1e793ede2f2e65d763edf6f0b5b8c405",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N294, UI answering from its last reading when GitHub calls run low, against its criteria, with attention to criteria 5 and 10 which the previous round found not met.",
+      "summary": "Verification failed. Criterion 5 not met: above the threshold the node panel now makes one extra orchestrator.json read (4 reads before this node, 5 at the head), measured at both commits. Criterion 16 not met: PR #253 records no call measurement and #251's figures no longer match the head. The other sixteen are met.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5: above the threshold /view/:owner/:repo/api/node/:id reads orchestration/orchestrator.json twice (5 reads) where before this node it read it once (4 reads)."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 16: the verified pull request #253 carries no call measurement, and #251's figures no longer describe the head's node page above the threshold."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test asserts the node panel's above-threshold call log; the rework's new criterion-5 test covers the node page only, which is where round 1's regression was."
+        },
+        {
+          "kind": "cost",
+          "text": "The same extra settings read hits the cold below-threshold panel: 6 calls at the head against 5 before this node. One branch fixes both."
+        },
+        {
+          "kind": "process",
+          "text": "PR #253's Measurement section records build, test, lint and format results, not the per-page call counts specification section 5 directs."
+        },
+        {
+          "kind": "documentation",
+          "text": "Specification section 5 opens 'Criterion 15 measures'; the measurement is criterion 16 and 15 is the log line. Carried from round 1, uncorrected."
+        },
+        {
+          "kind": "defect",
+          "text": "mergeKeptReading refreshes takenAt on every partial merge at the same SHA, so the age line can read fresher than the oldest field the reading holds. Carried from round 1."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "VIEW_LOW_ALLOWANCE_SHARE 0.25 beside LOW_ALLOWANCE_SHARE 0.1, read through isGithubAllowanceLow; tests at 0.26 and 0.24."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "Measured: second request below the threshold adds 0 calls on tree, node page, panel and api/tree."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "checksOf folded into the reading; pullRequestPanelInfoCached answers refs from it; both tests pass."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "PageCommit.readingTakenAt renders data-reading-taken-at beside the allowance line; test asserts both."
+        },
+        {
+          "id": "5",
+          "verdict": "not-met",
+          "text": "Node panel above the threshold: 5 reads at the head vs 4 at 8b85e0b, an extra orchestration/orchestrator.json. Node page restored to 6 round trips."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "KeptReading doc comment states the router's closure, own copies of texts, lambda.ts module load; template.yaml untouched."
+        },
+        {
+          "id": "7",
+          "verdict": "met",
+          "text": "Cold below threshold: tree 5 and node page 6 calls, same as 8b85e0b, then kept for the next request."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "No takenAt maximum in the kept branch; test moves the clock two hours and the page still answers from it."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "mergeKeptReading rebuilds the record whenever patch.sha differs; test moves main A to B and asserts the whole replacement."
+        },
+        {
+          "id": "10",
+          "verdict": "met",
+          "text": "New test polls at a moved main and asserts the following page is still SHA_A with no new call; versionResponse writes neither map."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "versionResponse answers kept.sha below the threshold with no resolveRef; the marker's unexpected read is unchanged."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "No POST route reaches liveOrKeptRead, pullRequestPanelInfoCached or keptReadings; the write test's read log grows."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "liveOrKeptRead's explicit-ref branch is the pre-node code and never touches keptReadings; the settings branch now keys off fromReading."
+        },
+        {
+          "id": "14",
+          "verdict": "met",
+          "text": "LOW_ALLOWANCE_SHARE still 0.1, postCommitChecks.ts and HELD_STATE out of the diff; asserted directly."
+        },
+        {
+          "id": "15",
+          "verdict": "met",
+          "text": "markAnsweredFromReading sets the flag; logGithubCalls emits answeredFromReading on every line, false then true in the test."
+        },
+        {
+          "id": "16",
+          "verdict": "not-met",
+          "text": "PR #253's Measurement section records build and test results only. #251's counts are superseded and no longer match the head's node page."
+        },
+        {
+          "id": "17",
+          "verdict": "met",
+          "text": "Eight files, all src/ and test/; git diff --name-only over .github ops template.yaml docs orchestration returns nothing."
+        },
+        {
+          "id": "18",
+          "verdict": "met",
+          "text": "Net against 8b85e0b, viewActionLatency differs by a comment alone; test/support/view.ts additive. Build, 2414 tests, lint, format pass; CI green."
+        }
+      ]
     },
     {
       "id": "T1270",
@@ -68388,6 +68513,16 @@
         "node": "P2-N307"
       },
       "text": "task_close for T1270 on P2-N307 (plan) refused at 2026-12-14T23:17:17Z: majodali/project-orchestrator#330 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
+    },
+    {
+      "id": "IE-301",
+      "at": "2026-12-14T23:17:34Z",
+      "source": "session",
+      "by": "session_015Vm2Muk44eMWbiXmEAPmom",
+      "place": {
+        "node": "P2-N305"
+      },
+      "text": "gh api and api.github.com are refused for majodali/project-orchestrator-service in a reviewer session (HTTP 403); the diff, branches and tree were read from a read-only clone instead."
     }
   ],
   "flows": {
