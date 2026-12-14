@@ -59036,9 +59036,11 @@
         "Decide once #284 is merged and the text is confirmed, not now"
       ],
       "default": "Decide once #284 is merged and the text is confirmed, not now",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1180 at close.",
+      "chosen": "Widen criterion 7 and the triager page to cover the missing lines",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14, to the attached assistant's report of 2026-12-09: criterion 7 and the triager's page are widened. project-orchestrator pull request 284 is merged, so the text is confirmed.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended.",
       "standing": false,
       "source": null
     },
