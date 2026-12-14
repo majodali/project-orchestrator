@@ -252,6 +252,17 @@ the last one, it is accepted and changes nothing
   claim landed, so carry on with the work; if it shows your close
   recorded, you are done. Stop for an unreachable service only when
   `plan_read` fails too.
+- Before `task_close`, check what it refuses, so the first call
+  lands. The summary is at most 60 words. `findings`, `verdicts`,
+  `acceptance`, `toolRuns` and `report` belong to a `verify` close
+  only. A `showcase` needs `pr` or `branch`, and each entry's path
+  must exist in that pull request at its head. A parked ask needs a
+  `closed` close. A refusal that says "nothing was committed" means
+  exactly that: correct the call and send it once more.
+- A `closed` verify close needs a verdict of `met` on every criterion
+  and, where the node has an acceptance check, its record. A `blocked`
+  one needs at least one `not-met` verdict. Every verify close needs
+  `report`, the round's full text, at most 60,000 characters.
 - A call refused because the address called is retired names the
   current address (`/mcp/<owner>/<repo>`): stop, report that address
   to the person, and do not retry the call (P2-N230).
