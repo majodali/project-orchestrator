@@ -5250,10 +5250,74 @@
       "id": "P5-N155",
       "kind": "work",
       "title": "Criteria, verdicts and test results in the process pages",
-      "outcome": "The process pages and the vocabulary describe a node's criteria, a verify close's verdicts, a criterion's test and its test results as the service holds and shows them.",
-      "stage": "identified",
+      "outcome": "The process pages, the role pages and the vocabulary describe a node's criteria, a verify close's verdicts, a criterion's test and its test results as the deployed service holds and shows them, and the service pin carries that service.",
+      "stage": "planned",
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "docs/process/state-model.md's field rules describe a criterion entry's `test`: optional, 1 to 200 characters, bounded and scoped as `criteria` is, absent reading as absent with no state file migrated, written at the `plan` and `specify` closes and by `node_add` and `node_update`, answered within the node's own record by `plan_read`, `task_open` and `task_next`, and counting as the node's scope as `criteria` does; and the page says `check` gains no invariant for it."
+        },
+        {
+          "id": "2",
+          "text": "docs/process/task-loop.md carries one section on what a `verify` close records per criterion: `verdicts`, written only by a `verify` step and refused on any other, naming the step; each entry an id of the verified node's own criteria, a verdict of met, not met or not assessed, and optional text; an unknown or repeated id refused naming the id and the node; a `closed` close owing met on every criterion and a `blocked` close at least one not met; `verdictsAbsent` set by a `blocked` or `needs-judgment` close carrying none; and a node whose criteria are absent or empty taking every verify close exactly as before."
+        },
+        {
+          "id": "3",
+          "text": "The same page describes `testResults`: a field of the task, written only by `task_close` on a `verify` step and refused on any other, naming the step; one entry per test a criterion names, carrying its result, the time it ran and its run URL; `not-found`, with no time and no URL, where no read report carries that name; the later run time answering where two read reports carry one name, ties going to the earlier `toolRuns` entry; and no `testResults` recorded where no report was read, the reason standing on `toolRuns` instead."
+        },
+        {
+          "id": "4",
+          "text": "The page's The tool run paragraph says each `toolRuns` entry of a `verify` close carries `report`: `read` with the count, `unread` with the reason, or `none`."
+        },
+        {
+          "id": "5",
+          "text": "One of the two pages carries the tool report's shape and how it is read: `toolRun`, `ranAt`, and `tests` of `name`, `result` and an optional `ranAt`, validated whole by one schema; a report whose `toolRun` is not that run's identifier rejected and reported, never read; read at the verification point alone (D727) from one artifact listing and one download of the artifact named `tool-report`, under the App's existing Actions: Read and write (D152) with no new permission, no checkout and no project command; each reading that cannot be made recorded as the report unread with the reason, naming what was required and what was found (RU-013), refusing nothing and holding nothing; and nothing of a report reaching a node's record in orchestration/state.json."
+        },
+        {
+          "id": "6",
+          "text": "The pages say a test's result refuses no close and holds no node: a `closed` verify close carrying met on a criterion whose test is failed is accepted and its verdicts recorded unchanged (D610, RU-019)."
+        },
+        {
+          "id": "7",
+          "text": "docs/process/task-loop.md describes the criteria table's Status column: the last verification's verdict on that row, from the last `verify` task on the node's check child alone, linked to that task, and nothing where there is none; and, where the row's criterion names a test with a recorded result, that result and the time it ran beside the verdict. A table read from a note shows no result."
+        },
+        {
+          "id": "8",
+          "text": "docs/vocabulary.md gains four rows with their sources: criterion test and tool report, worded as P5-N128's plan and specification word them, citing D728 (2026-12-14); and criterion verdict and criterion status, citing D625 (2026-12-07), which ratified both and which no row has carried since."
+        },
+        {
+          "id": "9",
+          "text": "docs/process/how-we-work.md's Documents bullet no longer says a node's criteria are a list in its plan document: it says they are a field of the node's own record, at most 20 entries, and what the plan document carries instead (P5-N126, D582)."
+        },
+        {
+          "id": "10",
+          "text": ".claude/agents/planner.md says a `plan` or `specify` close delivers the criteria as the node's field and that an entry may name the automated test that implements it; .claude/agents/reviewer.md says the close records one verdict per criterion — met, not met or not assessed — and that a criterion's test result is a reading to judge against the criteria, never a failed close by itself (D610, RU-019). `node plugin/scripts/sync_agents.ts --check` reports the plugin's copies current."
+        },
+        {
+          "id": "11",
+          "text": "The `project-orchestrator-service` pin in package.json and package-lock.json is bumped to a commit of that repository's default branch carrying P5-N126's, P5-N127's and P5-N128's merged pull requests, majodali/project-orchestrator-service#237 and #247 among them, and the pull request names that commit and the deployed commit as it found them."
+        },
+        {
+          "id": "12",
+          "text": "Every statement the pull request adds or changes is read from the service's own source at that pinned commit, and the pull request names, for each of the four fields, the file and the symbol it was read from. A statement the source does not bear is dropped or corrected and the pull request says which, whichever way the reading falls (RU-019)."
+        },
+        {
+          "id": "13",
+          "text": "The checks pass: `npm run check`, `npm test`, `npm run lint` and `npm run format`. Nothing is rendered or edited by hand in the three rendered documents whatever `npm run check` reports; a difference it reports in them after the bump is recorded verbatim in the pull request."
+        },
+        {
+          "id": "14",
+          "text": "No page says the service runs a project command, holds a checkout, judges a test result or reruns a tool run, and each sentence added names the field, the refusal, the point or the column it describes."
+        }
+      ],
+      "complexity": {
+        "level": 2,
+        "basis": "estimate",
+        "at": "2026-12-14T08:53:53Z",
+        "by": "T1237"
+      },
       "after": [
         "P5-N128"
       ],
@@ -5261,12 +5325,13 @@
       "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p5-n155-criteria-in-the-process-pages.md",
         "spec": null
       },
       "added": "2026-12-14T07:05:38Z",
       "done": null,
-      "note": "Added at the owner's instruction, 2026-12-14 (\"D729 agreed as recommended\"). P5-N128's criterion 14 put its documentation in this repository while its work is in the service, and a node writes to one repository. P5-N127's verdicts and verdictsAbsent are documented in neither page. A fifth child of P5-N092, whose specification names four.\n\nCriteria for the plan step to refine:\n1. docs/process/state-model.md documents the four fields (criteria, verdicts and verdictsAbsent, test, testResults) as the deployed service holds them.\n2. docs/process/task-loop.md says when each is written, with the report's shape and the UI's column.\n3. docs/vocabulary.md gains rows for criterion test and tool report, ratified as D728 on 2026-12-14, with the plan of P5-N128's wording.\n4. Each statement is checked against the service at the pin, and the pull request names the commit.\n5. npm test, npm run check and the format check pass."
+      "note": "Added at the owner's instruction, 2026-12-14 (\"D729 agreed as recommended\"). P5-N128's criterion 14 put its documentation in this repository while its work is in the service, and a node writes to one repository. P5-N127's verdicts and verdictsAbsent are documented in neither page. A fifth child of P5-N092, whose specification names four.\n\nCriteria for the plan step to refine:\n1. docs/process/state-model.md documents the four fields (criteria, verdicts and verdictsAbsent, test, testResults) as the deployed service holds them.\n2. docs/process/task-loop.md says when each is written, with the report's shape and the UI's column.\n3. docs/vocabulary.md gains rows for criterion test and tool report, ratified as D728 on 2026-12-14, with the plan of P5-N128's wording.\n4. Each statement is checked against the service at the pin, and the pull request names the commit.\n5. npm test, npm run check and the format check pass.",
+      "estimateMinutes": 180
     },
     {
       "id": "P5-N093",
@@ -49820,7 +49885,7 @@
       "id": "T1237",
       "node": "P5-N155",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mu7tgnDJyLm8auzS3o",
@@ -49829,13 +49894,20 @@
         "out": null
       },
       "opened": "2026-12-14T08:44:33Z",
-      "closed": null,
+      "closed": "2026-12-14T08:53:53Z",
       "base": "ec8334e0236cfb669c675507bd873c27f02a158b",
       "ref": null,
-      "pr": null,
-      "summary": "Plan P5-N155: refine the criteria for documenting a node's criteria, a verify close's verdicts, a criterion's test and its test results in the process pages and the vocabulary, and deliver title, outcome and a plan document.",
+      "pr": "majodali/project-orchestrator#317",
+      "summary": "Planned P5-N155 in its own document: fourteen criteria for the test field, verdicts, testResults and report, the tool report's shape, the Status column, four vocabulary rows (D728, D625), the stale criteria sentence in how we work, one sentence each in two role pages, and the service pin bumped to carry P5-N126 to P5-N128.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan: criteria, verdicts and test results in the process pages",
+          "path": "docs/plans/p5-n155-criteria-in-the-process-pages.md",
+          "report": true
+        }
+      ]
     }
   ],
   "decisions": [
@@ -65049,6 +65121,36 @@
         "node": "P5-N168"
       },
       "text": "This container holds Playwright Chromium build 1243 while the service pins playwright ^1.65.2, which wants 1255; a browser check needs PLAYWRIGHT_BROWSERS_PATH symlinks before it will run here."
+    },
+    {
+      "id": "IE-252",
+      "at": "2026-12-14T08:53:53Z",
+      "source": "session",
+      "by": "session_015Vm2Mu7tgnDJyLm8auzS3o",
+      "place": {
+        "node": "P5-N155"
+      },
+      "text": "P5-N126's criteria field left docs/process/how-we-work.md, Documents, saying criteria are a list in the plan document; stale since D582."
+    },
+    {
+      "id": "IE-253",
+      "at": "2026-12-14T08:53:53Z",
+      "source": "session",
+      "by": "session_015Vm2Mu7tgnDJyLm8auzS3o",
+      "place": {
+        "node": "P5-N155"
+      },
+      "text": "D625 ratified criterion verdict and criterion status on 2026-12-07; neither reached docs/vocabulary.md until this node planned the rows."
+    },
+    {
+      "id": "IE-254",
+      "at": "2026-12-14T08:53:53Z",
+      "source": "session",
+      "by": "session_015Vm2Mu7tgnDJyLm8auzS3o",
+      "place": {
+        "node": "P5-N155"
+      },
+      "text": "A plan task cannot set its own node's fence: the write counts as scope and would close the task needs-judgment, so the node offers execute unfenced."
     }
   ],
   "flows": {
