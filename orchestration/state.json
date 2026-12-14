@@ -16325,7 +16325,10 @@
       "after": [
         "P2-N256"
       ],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "T1215: Scope changed during T1215: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Rework of PR #294 (superseded): gave the service implementer's clone-read-only paragraph a disposition (already on implementer.md, One repository), and widened the triager page, its criterion 7 (D708) and the accounting file for the eight missing triager lines. [cut]"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -47996,7 +47999,7 @@
       "id": "T1215",
       "node": "P2-N281",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2MttTJhD7RhEKmrP3bY",
@@ -48005,13 +48008,23 @@
         "out": null
       },
       "opened": "2026-12-14T06:24:41Z",
-      "closed": null,
+      "closed": "2026-12-14T06:35:49Z",
       "base": "ccf0d38997061cc2d1db52dd9dd323c73f3e3f0d",
       "ref": null,
-      "pr": null,
-      "summary": "Rework of PR #294: give the service implementer's \"clone read-only\" paragraph a disposition and add table rows for the eight missing triager lines, per T1184's failure and D708.",
+      "pr": "majodali/project-orchestrator#311",
+      "summary": "Scope changed during T1215: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Rework of PR #294 (superseded): gave the service implementer's clone-read-only paragraph a disposition (already on implementer.md, One repository), and widened the triager page, its criterion 7 (D708) and the accounting file for the eight missing triager lines. [cut]",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The accounting file, now covering the clone-read-only paragraph and the eight triager lines",
+          "path": "docs/specs/p2-n265-prompt-accounting.md"
+        },
+        {
+          "title": "The widened triager page",
+          "path": ".claude/agents/triager.md"
+        }
+      ]
     },
     {
       "id": "T1216",
