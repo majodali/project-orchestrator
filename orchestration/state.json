@@ -63384,9 +63384,11 @@
         "Take D715's option B after all: close P2-N290 now with criteria 1, 4, 6, 7, 10 and 14 recorded not assessed, and measure them in a follow-up node once the domain is live"
       ],
       "default": "Hold P2-N292 until the domain is live, lifting the hold after P2-N299 deploys and steps 1, 3 and 4 are done; unanswered, every fire returns the same six criteria unmeasured at the cost of a session",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1243 at close.",
+      "chosen": "Hold P2-N292 until the domain is live, lifting the hold after P2-N299 deploys and steps 1, 3 and 4 are done; unanswered, every fire returns the same six criteria unmeasured at the cost of a session",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14 (All decisions approved as recommended): the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. All decisions approved as recommended",
       "standing": false,
       "source": null
     },
