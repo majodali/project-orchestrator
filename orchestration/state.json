@@ -14789,21 +14789,78 @@
       "id": "P2-N295",
       "kind": "work",
       "title": "A rework head after a needs-judgment close",
-      "outcome": "An execute step offered again after a needs-judgment close answers the head to branch from, as it does after a failed verification.",
-      "stage": "identified",
+      "outcome": "An execute step offered again after a needs-judgment close is answered the pull request to continue on and the commit to branch from, and its close records that pull request superseded, as a rework's close does.",
+      "stage": "planned",
       "parent": "P2-N254",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "`task_next` and `task_open` on an `execute` step, for a node whose most recent `execute` task in a repository recorded a pull request and did not close `closed`, and whose pull request is not already superseded, answer `rework` carrying that pull request's `owner/repo#number` and the commit to branch from, one entry per repository, with a note telling the session to branch from that commit onto a branch named for its own task, base the default branch, and name the earlier pull request in the new one's description."
+        },
+        {
+          "id": "2",
+          "text": "The commit answered is the earlier task's recorded `ref` where it has one; where it has none, the pull request's head read through the GitHub App at the claim. A read the App refuses answers `null`, the note says the head was not readable, and the claim itself succeeds."
+        },
+        {
+          "id": "3",
+          "text": "`rework.checkNode` and `rework.failed` are `null` in this case, and the note is the one worded for it, not the failed-verification note."
+        },
+        {
+          "id": "4",
+          "text": "A first `execute` step on a node with no earlier `execute` task that recorded a pull request answers `rework: null`. A test names this."
+        },
+        {
+          "id": "5",
+          "text": "An `execute` step on a node whose stage is `verifying` with a failed check node answers today's fields and today's note, unchanged, and this node's reading does not run for it. A test names this."
+        },
+        {
+          "id": "6",
+          "text": "At an `execute` close that records a pull request, when the node already carries a different, unmerged, not-yet-superseded pull request in the same repository from an earlier `execute` task that did not close `closed`, the service records that earlier task's `supersededBy` in the close's own commit, posts one comment on that pull request naming the new one and the node, and closes it unmerged, the comment first, as the rework path does. A GitHub refusal does not fail the close: the record stands, the answer names what was refused, and the journal carries it."
+        },
+        {
+          "id": "7",
+          "text": "The node's merge set is unchanged by this node: no pull request is added to it or removed from it, and a verification closing `closed`, the owner's accept in the view and `node_update` to `done` each merge what they merge today."
+        },
+        {
+          "id": "8",
+          "text": "`plan-state check` accepts a state file whose `execute` task closed `needs-judgment`, `blocked` or `stale` carries `supersededBy`, in the service and in CI, and the renderings are unchanged by it (invariant 9)."
+        },
+        {
+          "id": "9",
+          "text": "The claim's answer stays inside the claim envelope's budget (P2-N081): the fields this node adds are leaned and reduced in the stated order, and the claimed node's own record is never reduced."
+        },
+        {
+          "id": "10",
+          "text": "The service's own instruction text, the paragraph at `src/stateTools.ts:305` that tells a connecting session what a rework is, states the re-offered case in the same place, so a session that reads only the service's instructions knows the rule."
+        },
+        {
+          "id": "11",
+          "text": "No assertion in an existing test is removed or weakened. An expectation this behaviour forces may be updated, and each one is named in the pull request with what it now asserts (the owner's criterion 4, and D603 for the same question on the parent)."
+        },
+        {
+          "id": "12",
+          "text": "`npm run build`, `npm test`, `npm run lint` and `npm run format` pass on the pull request in `majodali/project-orchestrator-service`."
+        }
+      ],
+      "complexity": {
+        "level": 3,
+        "basis": "estimate",
+        "at": "2026-12-14T06:40:19Z",
+        "by": "T1218"
+      },
       "after": [],
       "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p2-n295-rework-head-after-needs-judgment.md",
         "spec": null
       },
       "added": "2026-12-14T06:26:00Z",
       "done": null,
-      "note": "Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended.\", answering D706). D617's rule is stated on every page, but the service builds the rework answer's head only for a failed verification (stateTools.ts:2786, loop.ts:291, loop.ts:1709 at the time of T1176). T1065 and T1084 on P5-N093 are the live evidence.\n\nCriteria for the plan step to refine:\n1. task_open on an execute step offered again after a needs-judgment close answers the head of the node's open pull request, as the rework answer does.\n2. A first execute step and a step offered after a failed verification are unchanged.\n3. P2-N254 is verified again after this node.\n4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass."
+      "note": "Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended.\", answering D706). D617's rule is stated on every page, but the service builds the rework answer's head only for a failed verification (stateTools.ts:2786, loop.ts:291, loop.ts:1709 at the time of T1176). T1065 and T1084 on P5-N093 are the live evidence.\n\nCriteria for the plan step to refine:\n1. task_open on an execute step offered again after a needs-judgment close answers the head of the node's open pull request, as the rework answer does.\n2. A first execute step and a step offered after a failed verification are unchanged.\n3. P2-N254 is verified again after this node.\n4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.",
+      "estimateMinutes": 120
     },
     {
       "id": "P2-N279",
@@ -48219,7 +48276,7 @@
       "id": "T1218",
       "node": "P2-N295",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsgcPMioprZ2Pd7SL2",
@@ -48228,13 +48285,19 @@
         "out": null
       },
       "opened": "2026-12-14T06:26:47Z",
-      "closed": null,
+      "closed": "2026-12-14T06:40:19Z",
       "base": "f2dff7392ac679ce16fec56de1cd7aa7926afbba",
-      "ref": null,
-      "pr": null,
-      "summary": "Plan the rework head for an execute step re-offered after a needs-judgment close: refine the node's criteria, write the plan document, and set title, outcome and estimate.",
+      "ref": "7fa848c06fd60ebfceced2e5a61a101cd565663f",
+      "pr": "majodali/project-orchestrator#313",
+      "summary": "Planned: the same rework field answers an execute step re-offered after a round that did not close closed, carrying the pull request and the commit to branch from, and that round's pull request is superseded at the next close. Twelve criteria, the deployed code named at ed9fbcf. P2-N279 now waits for this node.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan: a rework head after a needs-judgment close",
+          "path": "docs/plans/p2-n295-rework-head-after-needs-judgment.md"
+        }
+      ]
     },
     {
       "id": "T1219",
@@ -62664,6 +62727,16 @@
         "node": "P2-N295"
       },
       "text": "task_close for T1218 on P2-N295 (plan) refused at 2026-12-14T06:39:41Z: majodali/project-orchestrator#313 cannot be merged: GitHub refused the merge (HTTP 405): {\"message\":\"Base branch was modified. Review and try the merge again.\",\"documen"
+    },
+    {
+      "id": "IE-236",
+      "at": "2026-12-14T06:40:19Z",
+      "source": "session",
+      "by": "session_015Vm2MsgcPMioprZ2Pd7SL2",
+      "place": {
+        "node": "P2-N295"
+      },
+      "text": "task_close was refused twice on #313: once for checks still queued, once for HTTP 405 \"Base branch was modified\" as main moved under the merge. Both needed a hand retry."
     }
   ],
   "flows": {
