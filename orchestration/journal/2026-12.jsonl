@@ -6054,3 +6054,4 @@
 {"ts":"2026-12-14T07:56:20Z","event":"step-offered","node":"P5-N168","step":"verify"}
 {"ts":"2026-12-14T07:56:30Z","event":"fired","node":"P5-N168","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2Ms1mXgjKkv9NQZhkeQ"}
 {"ts":"2026-12-14T07:56:30Z","event":"fired-session","node":"P5-N168","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","sessionId":"cse_015Vm2Mtv33ygGVgGZV2DUkJ","sessionUrl":"https://claude.ai/code/cse_015Vm2Mtv33ygGVgGZV2DUkJ"}
+{"ts":"2026-12-14T07:57:07Z","event":"state-written","task":"T1234","node":"P5-N168","stage":null,"role":null,"model":null,"session":"session_015Vm2Mtv33ygGVgGZV2DUkJ","ref":"ecb94ce71af50baf485a1fd78612f8651979b891","note":"task_open T1234 on P5-N168, verify: Verify P5-N128, a test's result on each criterion, against its criteria and outcome: the test and testResults fields, the per-test report read from the node's tool run at atVerify, and the column in the view."}

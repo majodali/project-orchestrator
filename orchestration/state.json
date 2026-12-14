@@ -49551,6 +49551,27 @@
           "text": "The runbook records an expected $0.00/month with reasoning, but the criterion defers the measured figure to after the owner's steps; no billing period has run with the domain live."
         }
       ]
+    },
+    {
+      "id": "T1234",
+      "node": "P5-N168",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mtv33ygGVgGZV2DUkJ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T07:57:07Z",
+      "closed": null,
+      "base": "ecb94ce71af50baf485a1fd78612f8651979b891",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N128, a test's result on each criterion, against its criteria and outcome: the test and testResults fields, the per-test report read from the node's tool run at atVerify, and the column in the view.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
