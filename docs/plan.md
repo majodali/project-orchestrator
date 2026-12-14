@@ -59,11 +59,10 @@ Gated nodes:
 
 - Criteria, verdicts and test results in the process pages (P5-N155) [planned]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- Deploy restored: the log-read permission without a circular dependency (P2-N299) [majodali/project-orchestrator-service] [identified]
 
 ## In flight
 
-None.
+- Deploy restored: the log-read permission without a circular dependency (P2-N299) [majodali/project-orchestrator-service] [identified] — T1238
 
 ## In progress, children carry the work
 
