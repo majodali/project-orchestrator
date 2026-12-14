@@ -5135,10 +5135,7 @@
       "parent": "P5-N128",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1234: Thirteen of fifteen criteria met, proven at PR #246's head. Criterion 5: a refused GitHub call's recorded reason names no status — ToolRunError keeps status off its message, so 500 and 403 read alike. Criterion 14: the pull request records nowhere that no service workflow produces a report, so nothing real was read."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -49443,7 +49440,8 @@
       "pr": "majodali/project-orchestrator-service#246",
       "summary": "Added criterion.test, read the per-test report from each atVerify tool run's tool-report artifact at verify close, recorded testResults, and showed the result in the Status column. Zip read with node:zlib, no new dependency. New browser check. PR majodali/project-orchestrator-service#246, all CI checks green.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#247"
     },
     {
       "id": "T1233",
@@ -49682,7 +49680,7 @@
       "id": "T1235",
       "node": "P5-N128",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrzUPs79yDFx938dCq",
@@ -49691,11 +49689,11 @@
         "out": null
       },
       "opened": "2026-12-14T08:18:20Z",
-      "closed": null,
+      "closed": "2026-12-14T08:32:57Z",
       "base": "65ccfcea435045a9a73181f0ff55b6d0bdb4d8fe",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of T1234: fix criterion 5 (refused GitHub call's reason must name the status) and criterion 14 (PR must record that no service workflow produces a report, so nothing real was read).",
+      "ref": "04986ce9a9900abad6cf67791c5c0e78c5c7a585",
+      "pr": "majodali/project-orchestrator-service#247",
+      "summary": "Reworked T1234's two unmet criteria: a refused GitHub call's reason now names its HTTP status (describe() special-cases ToolRunError, as other seams already do), and the pull request records plainly that no workflow in this repository produces a tool-report artifact, so only the faked reader was exercised.",
       "notes": null,
       "taken": "service"
     }
