@@ -6141,3 +6141,4 @@
 {"ts":"2026-12-14T18:15:30Z","event":"fired","node":"P2-N292","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
 {"ts":"2026-12-14T18:15:30Z","event":"fired-session","node":"P2-N292","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","sessionId":"cse_015Vm2MsarMuKm64ZmQ9eLYT","sessionUrl":"https://claude.ai/code/cse_015Vm2MsarMuKm64ZmQ9eLYT"}
 {"ts":"2026-12-14T18:15:48Z","event":"merge-watch-failed","repository":"majodali/project-orchestrator-service","sha":"7223026899da459ff2d88a990fff2c1f57b900d8"}
+{"ts":"2026-12-14T18:16:01Z","event":"merge-refused","node":"P2-N299","task":"T1238","session":"session_015Vm2MsGGvDTnGhn9kRPSmG","ref":"majodali/project-orchestrator#318","mergeable":true,"mergeableState":"unstable","mergeCall":null,"reason":"its checks are failing or still running","rules":null}
