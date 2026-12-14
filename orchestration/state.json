@@ -47693,6 +47693,27 @@
       "summary": "Verify P6-N068 \"Blind review with no route to the worker's account\" against its specification's questions, including the third child D709 ordered for plan_read's openDecisions/openTasks and run_read's parkedDecisions.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1212",
+      "node": "P2-N292",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuUFnoVW3LCqKnzJTx",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T06:23:43Z",
+      "closed": null,
+      "base": "8944fb0605306b9c1ed7646177a35aeab16cd636",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N290 (UI served under the owner's domain) against its fourteen criteria, including the six that need the live domain now that D725 is answered.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
