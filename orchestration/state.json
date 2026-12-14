@@ -67925,6 +67925,16 @@
         "node": "P2-N294"
       },
       "text": "The sam CLI is not installed in this cloud session, so `sam validate --lint` could not be run for this PR; noted in the PR body instead of skipped silently."
+    },
+    {
+      "id": "IE-297",
+      "at": "2026-12-14T22:53:14Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N293"
+      },
+      "text": "task_close for T1263 on P2-N293 (execute) refused at 2026-12-14T22:53:13Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1263: summary has 89 words; at most 60"
     }
   ],
   "flows": {
