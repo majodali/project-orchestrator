@@ -17227,7 +17227,7 @@
       "kind": "work",
       "title": "Decisions closed under a standing decision, citing it",
       "outcome": "A session closes a decision by citing the standing decision that allows it, with no owner's words from another day, and the closed decision records that citation and the session.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N001",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -17322,6 +17322,25 @@
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended, add the deploy-fix node.\"). Standing D423 lets the attached assistant close some decisions unasked. The only way to make that write today is to pass ownerInstruction with the owner's words from the day the trial began. On 2026-12-14 the session's permission check refused that, rightly: those words were not said about the decision being closed. The assistant has brought every decision to the owner since.\n\nCriteria for the plan step to refine:\n1. decision_close accepts a reference to a standing decision in place of ownerInstruction, only where that decision is closed, standing, and names who may use it.\n2. The closed decision records the standing decision it was closed under and the session, and shows both in the UI; it carries no ownerWords.\n3. The exclusions D423 lists are stated in the tool's description; the service enforces those it can check (a new term, a parked ask excluded or not, as the plan decides).\n4. A reversal by the owner pauses the rule (the 2026-12-08 addition): the plan says how the service knows.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format pass.",
       "estimateMinutes": 180
+    },
+    {
+      "id": "P2-N304",
+      "kind": "check",
+      "title": "Verification of Decisions closed under a standing decision, citing it",
+      "outcome": "P2-N300 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N300",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n300-standing-decision-closes.md",
+        "spec": "docs/specs/p2-n300-standing-decision-closes.md"
+      },
+      "done": null,
+      "note": null
     }
   ],
   "tasks": [
@@ -51120,7 +51139,7 @@
       "id": "T1255",
       "node": "P2-N300",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqRyGAcmaRXBp1HjuK",
@@ -51129,11 +51148,11 @@
         "out": null
       },
       "opened": "2026-12-14T21:49:07Z",
-      "closed": null,
+      "closed": "2026-12-14T22:13:55Z",
       "base": "484a1afbd96e764f1b5cf32b13e847212b423729",
-      "ref": null,
-      "pr": null,
-      "summary": "Add decision_close's fourth authority path: approvedBy citing a standing decision, per D749-D752, with refusals, pause logic, journal note, and node-page rendering.",
+      "ref": "15aa8c6f0489eccaa68e8c32e4d4e9fd97077ca5",
+      "pr": "majodali/project-orchestrator-service#249",
+      "summary": "Added decision_close's fourth authority, approvedBy: cites a closed, standing, unreplaced decision instead of task/ownerInstruction, chosen matching its own default. New settings reader, schema field, journal note, node-page span, tool description, pause handling, one-GitHub-call guarantee. Criteria 1-13, 15, 17, 18 met; 14 is the second execute task; 16 is the reviewer's.",
       "notes": null,
       "taken": "service"
     },
@@ -67220,6 +67239,16 @@
         "node": "P2-N294"
       },
       "text": "task_open refused repository majodali/project-orchestrator-service for P2-N294's specify step, though the node's record names it; a planning step is claimed from the coordinating repository."
+    },
+    {
+      "id": "IE-288",
+      "at": "2026-12-14T22:13:55Z",
+      "source": "session",
+      "by": "session_015Vm2MqRyGAcmaRXBp1HjuK",
+      "place": {
+        "node": "P2-N300"
+      },
+      "text": "This sandbox's local playwright npm package doesn't match the pre-installed /opt/pw-browsers build; a preview check needs a temp executablePath override to run here, reverted before commit."
     }
   ],
   "flows": {

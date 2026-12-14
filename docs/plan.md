@@ -48,7 +48,6 @@ Gated nodes:
 - Verification of Diagnosis of a service error from its own log (P2-N303) [majodali/project-orchestrator-service] [specified] — T1260
 - Offered steps fired without waiting for the next write (P2-N293) [majodali/project-orchestrator-service] [planned] — T1259
 - UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [executing] — T1258
-- Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [executing] — T1255
 
 ## In progress, children carry the work
 
@@ -69,6 +68,7 @@ Gated nodes:
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying]
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying]
 - Scheduled task prompts reduced to a few lines (P2-N265) [broken-down]
+- Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
 
@@ -741,7 +741,7 @@ Documents: [plan](plans/orchestration-service.md).
 - **Tool list test that names each tool** (P2-N280, done 2026-12-08) [majodali/project-orchestrator-service]
   test/loopFixes.test.ts asserts the server's tools by name, so two pull requests that each add a tool conflict at merge and main's checks never fail on a stale count.
   Note: Added at the owner's instruction, 2026-12-08, under D529: two recorded faults share one cause. The service's main checks failed at 110584f (D641, expected 28 tools, found 29) and at f1818b7 (D681, expected 33, found 35), each time because pull requests that each added a tool merged one after another and the test's hard-coded count went stale on main. Criteria: 1. The assertion in test/loopFixes.test.ts ("what a session is told") compares tools/list against a sorted list of tool names written in the test, one name per line, and no longer asserts a bare count. 2. The pull request shows that two branches each adding a different tool to that list conflict in git, or says why they do not and what else stops a stale list reaching main. 3. This is the one existing assertion changed, named here by the owner's agreement; no other assertion in an existing test is removed or weakened. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
-- **Decisions closed under a standing decision, citing it** (P2-N300, executing) [majodali/project-orchestrator-service]
+- **Decisions closed under a standing decision, citing it** (P2-N300, verifying) [majodali/project-orchestrator-service]
   A session closes a decision by citing the standing decision that allows it, with no owner's words from another day, and the closed decision records that citation and the session.
   [plan](plans/p2-n300-standing-decision-closes.md), [spec](specs/p2-n300-standing-decision-closes.md)
   Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended, add the deploy-fix node."). Standing D423 lets the attached assistant close some decisions unasked. The only way to make that write today is to pass ownerInstruction with the owner's words from the day the trial began. On 2026-12-14 the session's permission check refused that, rightly: those words were not said about the decision being closed. The assistant has brought every decision to the owner since. Criteria for the plan step to refine: 1. decision_close accepts a reference to a standing decision in place of ownerInstruction, only where that decision is closed, standing, and names who may use it. 2. The closed decision records the standing decision it was closed under and the session, and shows both in the UI; it carries no ownerWords. 3. The exclusions D423 lists are stated in the tool's description; the service enforces those it can check (a new term, a parked ask excluded or not, as the plan decides). 4. A reversal by the owner pauses the rule (the 2026-12-08 addition): the plan says how the service knows. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format pass.
