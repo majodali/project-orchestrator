@@ -14790,7 +14790,7 @@
       "kind": "work",
       "title": "A rework head after a needs-judgment close",
       "outcome": "An execute step offered again after a needs-judgment close is answered the pull request to continue on and the commit to branch from, and its close records that pull request superseded, as a rework's close does.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N254",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -48750,6 +48750,27 @@
       "ref": null,
       "pr": null,
       "summary": "Rework after T1225's failed verification: confirm Question 1 (bare plan_read's openDecisions/openTasks and run_read's parkedDecisions withholding) still depends on P6-N076's execution in the service repo, out of this repo's scope.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1228",
+      "node": "P2-N295",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtvFCXBn6vqQwFrYor",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T06:53:00Z",
+      "closed": null,
+      "base": "1e7686f748d2ed265176f6b71c92bc04bb37b2af",
+      "ref": null,
+      "pr": null,
+      "summary": "Answer `rework` for an execute step re-offered after a needs-judgment/blocked/stale close, with the pull request's head to branch from, and supersede that round's PR at the next execute close that records a PR.",
       "notes": null,
       "taken": "service"
     }

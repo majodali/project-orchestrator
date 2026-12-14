@@ -326,7 +326,7 @@ Dependencies are in the state file, not in sibling order.
   - P2-N254 [verifying] A rework in its own pull request — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
     - P2-N255 [done] The superseded pull request in the service — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
     - P2-N256 [done] The rework rule on the pages — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
-    - P2-N295 [specified] A rework head after a needs-judgment close — plan: plans/p2-n295-rework-head-after-needs-judgment.md · spec: specs/p2-n295-rework-head-after-needs-judgment.md
+    - P2-N295 [executing] A rework head after a needs-judgment close — plan: plans/p2-n295-rework-head-after-needs-judgment.md · spec: specs/p2-n295-rework-head-after-needs-judgment.md
   - P2-N258 [done] A write that answers an error only when nothing was committed
   - P2-N223 [broken-down] Operations on AWS from source control, with guardrails — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N232 [done] The deploy roles' policies in source control — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-iam-in-source-control.md
