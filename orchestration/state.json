@@ -16394,7 +16394,10 @@
       "parent": "P2-N294",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1266: Verification failed. Criterion 5 not met: on the live path the node page and panel reuse the one settings read at every allowance, so above the threshold their call log changed (viewActionLatency 6 to 5 round trips). Criterion 10 not met: no test asserts a version poll leaves the kept reading unchanged. The other sixteen are met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -51830,7 +51833,7 @@
       "id": "T1266",
       "node": "P2-N305",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsDwXGCTc1sTGSMFbG",
@@ -51839,13 +51842,139 @@
         "out": null
       },
       "opened": "2026-12-14T22:44:52Z",
-      "closed": null,
+      "closed": "2026-12-14T22:55:42Z",
       "base": "8c23e6f892c7daa93ebb8e16d764d1b6b11031bf",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N294, UI answering from its last reading when GitHub calls run low, against its criteria and outcome.",
+      "summary": "Verification failed. Criterion 5 not met: on the live path the node page and panel reuse the one settings read at every allowance, so above the threshold their call log changed (viewActionLatency 6 to 5 round trips). Criterion 10 not met: no test asserts a version poll leaves the kept reading unchanged. The other sixteen are met.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5: the live node page and panel reuse the one settings read at every allowance, so the above-threshold call log changed (viewActionLatency 6 to 5 round trips)."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 10: no test asserts the kept reading is unchanged by a version poll. The code clause holds; the named test clause does not."
+        },
+        {
+          "kind": "test-gap",
+          "text": "The criterion-5 test checks only the index page's resolve===1 and read>0. It never checks the node page, where the above-threshold call log actually changed."
+        },
+        {
+          "kind": "process",
+          "text": "PR #251's description was edited after T1258 closed and after this claim, adding a sentence claiming an independent re-run 'at review time'. Not this reviewer's; no verdict rests on it."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 16's counts were taken from the fake reader's own call log, not the github-calls lines' per-family counts that specification section 5 directs. Same quantity, coarser families."
+        },
+        {
+          "kind": "cost",
+          "text": "Below the threshold a node panel still calls describe() for any node whose refs the reading does not hold, so moving between nodes at a low allowance still costs calls. By design (criterion 7)."
+        },
+        {
+          "kind": "defect",
+          "text": "mergeKeptReading refreshes takenAt on every partial merge at the same SHA, so the age line can read fresher than the oldest field the reading holds. Inside criterion 9's wording."
+        },
+        {
+          "kind": "documentation",
+          "text": "Specification section 5 opens 'Criterion 15 measures'; the measurement is criterion 16 and 15 is the log line. A numbering slip in a merged document."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "VIEW_LOW_ALLOWANCE_SHARE=0.25 beside LOW_ALLOWANCE_SHARE, read via isGithubAllowanceLow; test primes 0.26 false, 0.24 true."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "liveOrKeptRead answers ref, SHA, state, settings and both journal months from the reading; test: call total unchanged on the second page."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "checksOf folded in via checksRead; pullRequestPanelInfoCached; test: checks.calls stays [SHA_A], describeCalls stays 1."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "PageCommit.readingTakenAt renders data-reading-taken-at right after the allowance line; test asserts both."
+        },
+        {
+          "id": "5",
+          "verdict": "not-met",
+          "text": "Node page/panel branch on live, not fromReading, so above the threshold one settings read is gone: viewActionLatency 6 to 5 round trips."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "KeptReading doc comment states the router closure, keyed by project, own text copies, warm-container lifetime; template.yaml untouched."
+        },
+        {
+          "id": "7",
+          "verdict": "met",
+          "text": "Cold branch falls through to readPageFiles/checksOf/readSettingsText then mergeKeptReading; first request of the criteria 2/7 test."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "No maximum age in the kept branch; test moves the clock two hours and asserts '2 hours old' on a served page."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "mergeKeptReading rebuilds on a changed SHA; test proves SHA_A's summary is dropped, not mixed into SHA_B."
+        },
+        {
+          "id": "10",
+          "verdict": "not-met",
+          "text": "Code clause holds (three mergeKeptReading sites, none in versionResponse) but no test asserts the reading is unchanged by a poll."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "versionResponse answers kept.sha with no resolveRef, marker read unchanged; test asserts the SHA and the flat resolve count."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "No app.post calls liveOrKeptRead or pullRequestPanelInfoCached; test: readCalls grows on a below-threshold decision close."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "The explicit-ref branch is the pre-node code and never touches keptReadings; test asserts one new resolve and no age line."
+        },
+        {
+          "id": "14",
+          "verdict": "met",
+          "text": "LOW_ALLOWANCE_SHARE still 0.1 and asserted; postCommitChecks.ts and HELD_STATE not in the diff."
+        },
+        {
+          "id": "15",
+          "verdict": "met",
+          "text": "markAnsweredFromReading sets the flag under the githubCalls guard; logGithubCalls emits it; test asserts false then true."
+        },
+        {
+          "id": "16",
+          "verdict": "met",
+          "text": "Recorded: 23 calls above, 5 below, per page over 10 requests, with method and conclusion (RU-019). Instrument differs from spec section 5."
+        },
+        {
+          "id": "17",
+          "verdict": "met",
+          "text": "Eight files, all src/ and test/; diff over .github, ops, template.yaml, docs and orchestration is empty."
+        },
+        {
+          "id": "18",
+          "verdict": "met",
+          "text": "support/view.ts additive; viewActionLatency's one expectation updated, still exact, named in the PR; all seven checks green."
+        }
+      ]
     },
     {
       "id": "T1267",
@@ -67978,6 +68107,16 @@
         "node": "P2-N293"
       },
       "text": "task_close for T1263 on P2-N293 (execute) refused at 2026-12-14T22:53:13Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1263: summary has 89 words; at most 60"
+    },
+    {
+      "id": "IE-298",
+      "at": "2026-12-14T22:55:42Z",
+      "source": "session",
+      "by": "session_015Vm2MsDwXGCTc1sTGSMFbG",
+      "place": {
+        "node": "P2-N305"
+      },
+      "text": "gh api and curl of api.github.com for majodali/project-orchestrator-service were refused (403); the PR body past the claim's 24 KB cut had to be read from the PR page itself."
     }
   ],
   "flows": {

@@ -41,13 +41,13 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [verifying]
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying] — T1264
 - Verification of Offered steps fired without waiting for the next write (P2-N306) [majodali/project-orchestrator-service] [specified] — T1267
-- Verification of UI answering from its last reading when GitHub calls run low (P2-N305) [majodali/project-orchestrator-service] [specified] — T1266
 
 ## In progress, children carry the work
 
@@ -67,7 +67,6 @@ Gated nodes:
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying]
 - Offered steps fired without waiting for the next write (P2-N293) [majodali/project-orchestrator-service] [verifying]
-- UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [verifying]
 - Scheduled task prompts reduced to a few lines (P2-N265) [broken-down]
 
 ## Waiting on a dependency
@@ -89,6 +88,7 @@ Gated nodes:
 - Blind review with no route to the worker's account (P6-N068) [verifying] — T1227: No work in majodali/project-orchestrator remains for criterion 1 (and criterion 9): both trace to src/stateTools.ts in majodali/project-orchestrator-service, owned by child P6-N076 (stage planned, nextStep execute, out of this repository's scope per the One Repository rule). D734 on P6-N073 already asks the owner how P6-N073 should wait for P6-N076; nothing new to add. Confirmed no other criterion regressed.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of Diagnosis of a service error from its own log (P2-N303) [majodali/project-orchestrator-service] [specified] — T1260: Higher review of P2-N262: criteria 7 and 10 not met. No killed request, real or provoked, is recorded on a deployed errors page, and no diagnosis from the tool on a real error is recorded. The other thirteen are met; build and 2400 tests pass at 8b85e0b. Deploy green, so the preview route is open.
+- Verification of UI answering from its last reading when GitHub calls run low (P2-N305) [majodali/project-orchestrator-service] [specified] — T1266: Verification failed. Criterion 5 not met: on the live path the node page and panel reuse the one settings read at every allowance, so above the threshold their call log changed (viewActionLatency 6 to 5 round trips). Criterion 10 not met: no test asserts a version poll leaves the kept reading unchanged. The other sixteen are met.
 - Verification of Decisions closed under a standing decision, citing it (P2-N304) [majodali/project-orchestrator-service] [specified] — T1261: Criterion 14 is not met: the second execute task in majodali/project-orchestrator — the process pages, the role pages with sync_agents --check clean, and the service pin — is not done. Criteria 1-13 and 15-18 are met on #249 at 15aa8c6; all seven checks green. Criterion 16: zero citing closes, zero reversed.
 
 ## Paused by a hold or a park above
@@ -700,7 +700,7 @@ Documents: [plan](plans/orchestration-service.md).
     Below a quarter of the GitHub allowance the UI answers the plan and pull-request check state from its last reading, with that reading's age shown.
     after P2-N289 · [plan](plans/p2-n294-view-last-reading.md), [spec](specs/p2-n294-view-last-reading.md)
     Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended.", answering D721). P2-N289's criterion 11, left out of its pull request as a caching subsystem of its own. Criteria for the plan step to refine: 1. Below a quarter of the allowance, the UI answers the plan and the pull-request check state from its last reading and shows that reading's age. 2. Above it, behaviour is unchanged. 3. The threshold and where the reading is kept are stated; no new AWS resource unless the owner agrees. 4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
-    - check: **Verification of UI answering from its last reading when GitHub calls run low** (P2-N305, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of UI answering from its last reading when GitHub calls run low** (P2-N305, specified, blocked: T1266: Verification failed. Criterion 5 not met: on the live path the node page and panel reuse the one settings read at every allowance, so above the threshold their call log changed (viewActionLatency 6 to 5 round trips). Criterion 10 not met: no test asserts a version poll leaves the kept reading unchanged. The other sixteen are met.) [majodali/project-orchestrator-service]
       P2-N294 is verified against its outcome.
       [plan](plans/p2-n294-view-last-reading.md), [spec](specs/p2-n294-view-last-reading.md)
 - **Preview stacks made on demand, one for each verification** (P2-N251, identified) [majodali/project-orchestrator-service]
