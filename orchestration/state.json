@@ -68378,6 +68378,16 @@
         "node": "P2-N294"
       },
       "text": "task_close for T1268 on P2-N294 (execute) refused at 2026-12-14T23:05:17Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1268: summary has 75 words; at most 60"
+    },
+    {
+      "id": "IE-300",
+      "at": "2026-12-14T23:17:18Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N307"
+      },
+      "text": "task_close for T1270 on P2-N307 (plan) refused at 2026-12-14T23:17:17Z: majodali/project-orchestrator#330 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
     }
   ],
   "flows": {
