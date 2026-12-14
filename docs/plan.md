@@ -33,7 +33,6 @@ Gated nodes:
 - Workflow runs awaiting the owner's approval shown in the UI (P5-N096) [majodali/project-orchestrator-service]: held for: parked decision(s) D730 open on P5-N096
 - Verification of Workflow runs awaiting the owner's approval shown in the UI (P5-N154) [majodali/project-orchestrator-service]: held for: parked decision(s) D730 open on P5-N096
 - Repeat cause: session-permission-refusal (P5-N156): start needs the owner's approval
-- Repeat cause: close-rule-learned-by-refusal (P5-N159): start needs the owner's approval
 - Repeat cause: merge-conflict-at-close (P5-N160): start needs the owner's approval
 - Repeat cause: stale-or-quiet-task (P5-N161): start needs the owner's approval
 - Repeat cause: main-moved (P5-N162): start needs the owner's approval
@@ -1301,9 +1300,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   - **Repeat cause: session-permission-refusal** (P5-N156, identified)
     A session's own permission check or GitHub access refused a step.
     Note: Proposed by the triager (improvement_group) from 12 entries under cause "session-permission-refusal": A session's own permission check or GitHub access refused a step. (entries: IE-1, IE-8, IE-16, IE-23, IE-123, IE-135, IE-157, IE-174, IE-175, IE-211, IE-213, IE-239).
-  - **Repeat cause: close-rule-learned-by-refusal** (P5-N159, identified)
-    A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.
-    Note: Proposed by the triager (improvement_group) from 22 entries under cause "close-rule-learned-by-refusal": A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts. (entries: IE-28, IE-49, IE-63, IE-75, IE-84, IE-85, IE-95, IE-97, IE-110, IE-122, IE-131, IE-163, IE-171, IE-197, IE-198, IE-201, IE-204, IE-206, IE-214, IE-215, IE-232, IE-242).
   - **Repeat cause: merge-conflict-at-close** (P5-N160, identified)
     A pull request that no longer merged with main at close or verification.
     Note: Proposed by the triager (improvement_group) from 20 entries under cause "merge-conflict-at-close": A pull request that no longer merged with main at close or verification. (entries: IE-31, IE-37, IE-77, IE-102, IE-103, IE-104, IE-125, IE-134, IE-137, IE-138, IE-152, IE-172, IE-190, IE-196, IE-208, IE-222, IE-224, IE-231, IE-235, IE-240).

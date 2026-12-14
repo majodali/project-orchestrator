@@ -326,7 +326,6 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Criteria, verdicts and test results in the process pages** (P5-N155) — When: not dated. Status: planned, ready, starts automatically. Pointer: [plan](plans/p5-n155-criteria-in-the-process-pages.md).
 - [ ] **Workflow runs awaiting the owner's approval shown in the UI** (P5-N096) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, waiting on the owner. Pointer: [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md).
 - [ ] **Repeat cause: session-permission-refusal** (P5-N156) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
-- [ ] **Repeat cause: close-rule-learned-by-refusal** (P5-N159) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Repeat cause: merge-conflict-at-close** (P5-N160) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Repeat cause: stale-or-quiet-task** (P5-N161) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Repeat cause: main-moved** (P5-N162) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.

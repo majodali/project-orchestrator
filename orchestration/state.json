@@ -6627,26 +6627,6 @@
       "note": "Proposed by the triager (improvement_group) from 12 entries under cause \"session-permission-refusal\": A session's own permission check or GitHub access refused a step. (entries: IE-1, IE-8, IE-16, IE-23, IE-123, IE-135, IE-157, IE-174, IE-175, IE-211, IE-213, IE-239)."
     },
     {
-      "id": "P5-N159",
-      "kind": "work",
-      "title": "Repeat cause: close-rule-learned-by-refusal",
-      "outcome": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
-      "stage": "identified",
-      "parent": "P5-N101",
-      "repository": "majodali/project-orchestrator",
-      "after": [],
-      "hold": null,
-      "start": "approve",
-      "nextStep": "execute",
-      "docs": {
-        "plan": null,
-        "spec": null
-      },
-      "added": "2026-12-14T07:52:50Z",
-      "done": null,
-      "note": "Proposed by the triager (improvement_group) from 22 entries under cause \"close-rule-learned-by-refusal\": A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts. (entries: IE-28, IE-49, IE-63, IE-75, IE-84, IE-85, IE-95, IE-97, IE-110, IE-122, IE-131, IE-163, IE-171, IE-197, IE-198, IE-201, IE-204, IE-206, IE-214, IE-215, IE-232, IE-242)."
-    },
-    {
       "id": "P5-N160",
       "kind": "work",
       "title": "Repeat cause: merge-conflict-at-close",
@@ -62005,7 +61985,7 @@
     "D": 579,
     "P4": 72,
     "P3": 21,
-    "P5": 158,
+    "P5": 159,
     "P6": 77
   },
   "highlights": {
