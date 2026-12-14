@@ -62892,9 +62892,11 @@
         "The run is recorded in this check node's review round instead, and criterion 10 is met by the reviewer's own reading of the run"
       ],
       "default": "A rework execute round on P2-N290 writes the record after the Ops apply run; the next verify round reads it there",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1243 at close.",
+      "chosen": "A rework execute round on P2-N290 writes the record after the Ops apply run; the next verify round reads it there",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14 (D743-D755 all approved as recommended): the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D743-D755 all approved as recommended.",
       "standing": false,
       "source": null
     },
