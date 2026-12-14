@@ -331,7 +331,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N230 [done] A retired address that says where to go — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
     - P2-N231 [done] The three copies named on the one page — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
   - P2-N252 [done] Fires that start no session: cause fixed and shown in the UI
-  - P2-N254 [verifying] A rework in its own pull request — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
+  - P2-N254 [done] A rework in its own pull request — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
     - P2-N255 [done] The superseded pull request in the service — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
     - P2-N256 [done] The rework rule on the pages — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
     - P2-N295 [done] A rework head after a needs-judgment close — plan: plans/p2-n295-rework-head-after-needs-judgment.md · spec: specs/p2-n295-rework-head-after-needs-judgment.md
