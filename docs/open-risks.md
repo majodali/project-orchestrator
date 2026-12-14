@@ -563,6 +563,22 @@ links a class in the archived
   recorded process fault (D529); no node. A second occurrence after
   P2-N276's deploy gets one. Recorded 2026-12-08.
 
+- <a id="r26"></a>**R26 — A merged pull request can write records in
+  the owner's hosted zone.** Node P2-N290 gives the service's deploy
+  role `route53:ChangeResourceRecordSets` on the hosted zone of
+  `collab-build.net` and the ACM actions a certificate needs, so that
+  a deploy can serve the UI at `orchestrator.collab-build.net`. A
+  change merged to `ops/iam/deploy-role.policy.json` or to the
+  template could then write DNS records there. *Mitigation*: the
+  statement is bound by condition keys to the one record name and its
+  validation names and to the `A` and `CNAME` types; the permissions
+  boundary names the same actions and only the owner can change it;
+  a pull request that changes `ops/` is merged by the owner (D509) and
+  applied only on the owner's approval of the Ops apply run.
+  *Status*: open; accepted with the node. The specification of
+  P2-N290 said this "joins R20", but R20 is the shallow-clone risk, so
+  it is recorded here (D724). Recorded 2026-12-14.
+
 Unexpected interplay is by nature not enumerable in advance: the
 pilot (plan chunk 5) treats every failure it hits as a candidate
 entry here, and the semantic-audit questions in
