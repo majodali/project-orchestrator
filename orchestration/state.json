@@ -16470,7 +16470,10 @@
       "parent": "P2-N294",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1275: Verification failed. Criterion 16 not met: PR #254 records the index page (41/5) and the node panel (51/6), but not the node page, which criterion 16 and specification section 5 both name; its figures (61 above, 7 below) appear nowhere in the pull request. The other seventeen are met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -52583,7 +52586,7 @@
       "id": "T1275",
       "node": "P2-N305",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtAM1Cn8K1ecguU1HD",
@@ -52592,13 +52595,139 @@
         "out": null
       },
       "opened": "2026-12-14T23:46:38Z",
-      "closed": null,
+      "closed": "2026-12-14T23:56:59Z",
       "base": "fa3ee6234bbf80fed3756a7e3730d07899ad8435",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N294 against its eighteen criteria: the UI answering from its last reading when GitHub calls run low. Third round, after T1266 and T1269 failed on criteria 5, 10 and 16.",
+      "summary": "Verification failed. Criterion 16 not met: PR #254 records the index page (41/5) and the node panel (51/6), but not the node page, which criterion 16 and specification section 5 both name; its figures (61 above, 7 below) appear nowhere in the pull request. The other seventeen are met.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 16: PR #254 measures the index page and the node panel. Criterion 16 and spec section 5 name the index page and the node page (/view/<owner>/<repo>/node/<id>), a different route."
+        },
+        {
+          "kind": "process",
+          "text": "The fix is one edit to the record, not to the code: the node page costs 61 calls above the threshold and 7 below, over 10 requests, by #254's own stated method, which I reproduced."
+        },
+        {
+          "kind": "process",
+          "text": "#254's recorded figures all reproduce exactly at its head: index 41 above / 5 below, node panel 51 above / 51 at 8b85e0b / 6 below. The record is accurate as far as it goes."
+        },
+        {
+          "kind": "defect",
+          "text": "mergeKeptReading still sets base.takenAt on every partial merge at an unchanged SHA, so the age line can read fresher than the oldest field the reading holds. Carried from rounds 1 and 2."
+        },
+        {
+          "kind": "documentation",
+          "text": "Spec section 5 opens 'Criterion 15 measures'; the measurement is criterion 16 and 15 is the log line. Carried from rounds 1 and 2, still uncorrected in the merged document."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Spec section 5 directs per-family counts off the github-calls line, but no instrumentedFetch runs under FakeRepository, so those are zero. No round used the named instrument."
+        },
+        {
+          "kind": "cost",
+          "text": "Below the threshold a panel still calls describe() for any node whose refs the reading does not hold, so moving between nodes at a low allowance still costs calls. By design (criterion 7)."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test asserts the node page's above-threshold call log. Criterion 5 held here only because I measured it at both commits; the suite would not catch its regressing again."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "VIEW_LOW_ALLOWANCE_SHARE 0.25 beside LOW_ALLOWANCE_SHARE 0.1 in defaultFetcher.ts, stated there, read via isGithubAllowanceLow in belowViewThreshold(); test 0.26 false, 0.24 true."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "Measured: 10 below-threshold index requests cost 1 resolve + 4 reads in all (state.json, orchestrator.json, both journal months), so requests 2-10 made no call."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "checksOf folded in via checksRead, pullRequestPanelInfoCached by ref; test holds checks.calls at [SHA_A] and describeCalls at 1 across a below-threshold tree page and panel."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "PageCommit.readingTakenAt renders data-reading-taken-at and 'Answered from a reading taken', placed immediately after the allowance line in pageHeader; test asserts both."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "Measured at 8b85e0b and the head, same scenario: index 41/41, node page 61/61, panel 51/51 above the threshold, and each route's read-path sequence identical. No age line above."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "KeptReading's comment names the router's closure beside cache and versionCache, per project, own text copies against eviction, and the warm-container lifetime. template.yaml untouched."
+        },
+        {
+          "id": "7",
+          "verdict": "met",
+          "text": "Measured: the cold first request below the threshold costs exactly the pre-node figure (index 5, node page 7, panel 4), then the reading answers the rest."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "No maximum age in the kept branch; test moves the clock two hours and the served page still answers from the reading, showing '2 hours old'."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "mergeKeptReading rebuilds the record whenever patch.sha differs; test proves SHA_A's 'passing' is not mixed into SHA_B's 'failing', with no third check call."
+        },
+        {
+          "id": "10",
+          "verdict": "met",
+          "text": "versionResponse writes neither keptReadings nor versionCache; new test moves main behind the poll, polls, and asserts the poll and the next page are still SHA_A with no new call."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "Below the threshold versionResponse answers kept.sha with no resolveRef; the marker's unexpected read is computed as before; test asserts the SHA and a flat resolve count."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "Every liveOrKeptRead, keptReadings, panelSettings* and pullRequestPanelInfoCached site maps to an app.get route; no POST reaches them. The write test's read log grows."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "liveOrKeptRead's explicit-ref branch is the pre-node code and never touches keptReadings; test asserts one new resolve and no data-reading-taken-at."
+        },
+        {
+          "id": "14",
+          "verdict": "met",
+          "text": "postCommitChecks.ts and HELD_STATE are absent from the diff; the criterion-1 test asserts LOW_ALLOWANCE_SHARE is still 0.1."
+        },
+        {
+          "id": "15",
+          "verdict": "met",
+          "text": "markAnsweredFromReading sets the flag under the same githubCalls guard recordGithubCall uses; logGithubCalls emits answeredFromReading on every line; test asserts false then true."
+        },
+        {
+          "id": "16",
+          "verdict": "not-met",
+          "text": "PR #254 records the index page (41/5) and the node panel (51/6). The node page, named by criterion 16 and spec section 5, is recorded nowhere; I measured 61 above, 7 below."
+        },
+        {
+          "id": "17",
+          "verdict": "met",
+          "text": "Eight files, all src/ and test/; git diff --name-only main...pr254 over .github, ops, template.yaml, docs and orchestration returns nothing."
+        },
+        {
+          "id": "18",
+          "verdict": "met",
+          "text": "Only deletion in an existing test is one comment line; viewActionLatency's expectation unchanged net against main. Build, 2417 tests, lint, format pass; seven CI checks green."
+        }
+      ]
     },
     {
       "id": "T1276",
@@ -68957,6 +69086,26 @@
         "node": "P2-N262"
       },
       "text": "T1264 on P2-N262 (execute) closed stale at 2026-12-14T23:45:15Z: past its deadline 2026-12-14T23:28:25Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-14T22:28:25Z (a state write)."
+    },
+    {
+      "id": "IE-306",
+      "at": "2026-12-14T23:56:59Z",
+      "source": "session",
+      "by": "session_015Vm2MtAM1Cn8K1ecguU1HD",
+      "place": {
+        "node": "P2-N305"
+      },
+      "text": "task_open answered Internal Server Error, then 'main moved ... try again', then Internal Server Error again. The claim had landed as T1275 on the second call; only plan_read revealed it."
+    },
+    {
+      "id": "IE-307",
+      "at": "2026-12-14T23:56:59Z",
+      "source": "session",
+      "by": "session_015Vm2MtAM1Cn8K1ecguU1HD",
+      "place": {
+        "node": "P2-N305"
+      },
+      "text": "gh api and api.github.com are both refused for majodali/project-orchestrator-service, so a pull request's full description is readable only through the service's envelope, which truncates it."
     }
   ],
   "flows": {
