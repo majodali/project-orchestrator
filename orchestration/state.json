@@ -15316,7 +15316,7 @@
       "kind": "work",
       "title": "A read-only tool for the service's own log and stack",
       "outcome": "One read-only service tool, service_ops_read, answers fixed questions about the service's own log and stack within named caps, writing nothing and leaving no AWS credential in any session.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N262",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -48200,6 +48200,27 @@
       "ref": null,
       "pr": null,
       "summary": "Rework P6-N068 per T1211: route plan_read (no node) and run_read's parkedDecisions through the withholding helper (workerAccount.ts), and get D709's third child onto the plan.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1222",
+      "node": "P2-N268",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MraHra6SWWFXPDdak3",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T06:34:52Z",
+      "closed": null,
+      "base": "14e935c74fb2c1d41d13edb4f042924e00fef0d8",
+      "ref": null,
+      "pr": null,
+      "summary": "Add service_ops_read: read-only tool over the service's own CloudWatch log and stack status, within named caps",
       "notes": null,
       "taken": "service"
     }
