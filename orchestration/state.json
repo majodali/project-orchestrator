@@ -59104,9 +59104,11 @@
         "Leave P2-N267 in `verifying` until a real killed request appears on the deployed errors page, which needs #239 merged by hand or on your instruction first"
       ],
       "default": "Your instruction that D689's deferral satisfies criterion 3: the next verify round closes P2-N267 `closed` citing it, and the real occurrence is recorded on the node's note after the deploy, as D689 says",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1199 at close.",
+      "chosen": "Your instruction that D689's deferral satisfies criterion 3: the next verify round closes P2-N267 `closed` citing it, and the real occurrence is recorded on the node's note after the deploy, as D689 says",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14, to the attached assistant's report of 2026-12-09: D689's deferral satisfies criterion 3.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended.",
       "standing": false,
       "source": null
     },
