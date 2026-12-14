@@ -289,6 +289,57 @@ and `plan_read` answer it within the node's own record, which
 P2-N081's bound answers whole, never reducing it, so a reviewer is
 given what to run.
 
+### The verify close's per-criterion record
+
+`task_close` on a `verify` step carries `verdicts` (docs/specs/
+p5-n092-criterion-status.md, The verdict): 0 to 20 entries, the same
+bound the verified node's own `criteria` carries, each an `id` of the
+verified node's own `criteria`, a `verdict` of `met`, `not-met` or
+`not-assessed`, and optional text. Written only by a `verify` step;
+refused on any other, naming the step. An unknown id, or one repeated,
+is refused, naming the id and the node, whether or not the node
+carries criteria at all. On a node whose `criteria` is present and
+non-empty, a `closed` close owes `met` on every criterion and a
+`blocked` close at least one `not-met`; a node whose `criteria` is
+absent or empty takes every verify close exactly as before.
+`verdictsAbsent` is set true on a `blocked` or `needs-judgment` close,
+on such a node, that carries no `verdicts` — the absence noted rather
+than missed, as `acceptanceAbsent` is for the acceptance record.
+Neither `verdicts` nor a criterion's test result (below) passes or
+fails the verification itself, as `findings` does not: the reviewer's
+own verdict and criteria decide the close.
+
+`task_close` also carries `testResults` (docs/specs/
+p5-n128-test-result-on-a-criterion.md, What the close records): a
+field of the task, written only by `task_close` on a `verify` step and
+refused on any other, naming the step. One entry per test a criterion
+of the verified node names, at most 20, each carrying the criterion's
+`id`, the `test` name that criterion named at the time (so a later
+edit of the criteria stays visible), its `result` — `passed`, `failed`,
+`skipped` or `not-found` — and, absent only on `not-found`, the time it
+ran and its run's URL. A criterion naming a test that no read report
+carries is recorded `not-found`, with no time and no URL. Where two
+read reports carry one test's name, the entry with the later run time
+answers, ties going to the earlier `toolRuns` entry (below), and its
+`runUrl` is that run's. No `testResults` is recorded where no report
+was read at all, the reason standing on `toolRuns` instead; a node
+whose criteria name no test records none either, and makes no artifact
+call; and a node with no effective `atVerify` tool takes the claim and
+the close exactly as today, with no GitHub call.
+
+A test's result refuses no close and holds no node: a `closed` verify
+close carrying `met` on a criterion whose test is `failed` is accepted
+and its verdicts recorded unchanged (D610, RU-019).
+
+The criteria table's Status column, on a node's own page, shows each
+row the last verification's verdict on that id — from the last
+`verify` task on the node's check child alone, linked to that task —
+and nothing where there is none; and, where the row's criterion names
+a test with a recorded result, that result and the time it ran beside
+the verdict, from the same task. A table read from a note, rather than
+the node's `criteria` field, shows no result: a note item names no
+test.
+
 The service itself runs no acceptance check and holds no checkout:
 the command is the reviewer's to run, in the reviewer's own session,
 under that session's own limits, and the service judges the result
@@ -332,7 +383,11 @@ passing for want of an answer (RU-013).
    and names it in the answer, on every status: a failure refuses no
    close, the reviewer judging it against the node's criteria,
    whichever way it falls (D610, RU-019), as the service judges no
-   acceptance check.
+   acceptance check. This is also the point, and the only one (D727),
+   at which the service reads a tool run's per-test report (below,
+   The tool run): where the verified node's criteria name at least one
+   `test`, each run whose verdict was read here is read for its
+   report too.
 3. **After the merge.** At each of the four merges the service makes
    — `node_update` to `done`, a `verify` close, a `decision_close`
    that finishes a node, and the owner's accept in the view — it
@@ -373,6 +428,33 @@ The opening line is written even when the close or
 claim that started the tool is itself then refused (D612), so a
 second attempt on the same subject commit finds it and starts nothing
 twice — departing from the habit that a refused call commits nothing.
+
+Each `toolRuns` entry of a `verify` close also carries `report`
+(docs/specs/p5-n128-test-result-on-a-criterion.md, What the close
+records): `read`, with the count of tests the report carried;
+`unread`, with the reason; or `none`, when no report was sought — the
+run had no verdict at this close, or the verified node's criteria name
+no test at all, so no artifact call was made.
+
+**The tool report.** The per-test report a tool run carries, read only
+at the verification point (D727), from one artifact listing and one
+download of the artifact named `tool-report`, under the App's existing
+`Actions: Read and write` (D152) — no new permission, no checkout and
+no project command. Validated whole by one schema: `toolRun`, the
+identifier the dispatch passed in `tool`; `ranAt`; and `tests`, each of
+a `name`, a `result` (`passed`, `failed` or `skipped`) and an optional
+`ranAt` of its own, which stands for that test where it has one and
+the report's own otherwise. A report whose `toolRun` is not that run's
+own identifier is stale or foreign: it is rejected and reported, never
+read. Each reading that cannot be made — an oversized artifact, an
+oversized or unparseable `report.json`, a missing or expired artifact,
+a run with no usable URL, a refused GitHub call, among others — is
+recorded as the report unread, with the reason naming what was
+required and what was found (RU-013), refusing nothing and holding
+nothing. Nothing of a report reaches a node's record in
+`orchestration/state.json`: it is read into the task's own
+`testResults` (above, The verify close's per-criterion record) and
+`toolRuns.report`, and no further.
 
 ### The blind review claim
 

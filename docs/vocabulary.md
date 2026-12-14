@@ -427,3 +427,25 @@ what P6-N007's children A1 to A4 built.
 | Term | Meaning | Ratified in |
 |---|---|---|
 | <a id="def-tool-run"></a>tool run | One start of a custom tool at a tool point and the verdict the service later read for it. The `tool-run`/`tool-run-closed` line pair is the journal's alone, at all three points, for good; separately, a `verify` close also records its verdicts on its own task, as that task's `toolRuns` field in the state file, where they stay once the task is closed. | [the plan of P6-N007](plans/p6-n007-tool-points-on-a-node.md), Terms introduced; D611 |
+
+## Ratified 2026-12-07, the criterion verdict and criterion status
+
+Introduced by [the plan of P5-N092](plans/p5-n092-criterion-status.md),
+What this plan asks the owner, ask 3; ratified by the owner as
+**D625**, 2026-12-07, both with the plan's wording.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-criterion-verdict"></a>criterion verdict | A reviewer's judgement on one criterion at a verify close, met, not met or not assessed, recorded on the verify task. | [the plan of P5-N092](plans/p5-n092-criterion-status.md), What this plan asks the owner; D625 |
+| <a id="def-criterion-status"></a>criterion status | What the table's status column shows for one row: the criterion verdict, or the last result of the test that implements the criterion. | [the plan of P5-N092](plans/p5-n092-criterion-status.md), What this plan asks the owner; D625 |
+
+## Ratified 2026-12-14, the criterion test and tool report
+
+Introduced by [the plan of P5-N128](plans/p5-n128-test-result-on-a-criterion.md),
+What this plan asks the owner, ask 3; ratified by the owner as
+**D728**, 2026-12-14, both with the plan's wording.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-criterion-test"></a>criterion test | The automated test a criterion names as its implementation, held as that criterion's `test`. | [the plan of P5-N128](plans/p5-n128-test-result-on-a-criterion.md), What this plan asks the owner; D728 |
+| <a id="def-tool-report"></a>tool report | The per-test report one tool run carries, read at the point D624 names and judged by nobody. | [the plan of P5-N128](plans/p5-n128-test-result-on-a-criterion.md), What this plan asks the owner; D728 |

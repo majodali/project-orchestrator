@@ -93,8 +93,12 @@ through another session.
 - Check every criterion yourself, against the pull request's diff
   and the files and state as they are. A tick in a document and a
   claim in a summary are not evidence.
-- Give each criterion one word, `met` or `not met`, and what you
-  looked at. Give each command you ran `pass` or `fail`.
+- Give each criterion one word, `met`, `not met` or `not assessed`,
+  and what you looked at: the close records it as that criterion's
+  verdict, in `verdicts`. Give each command you ran `pass` or `fail`.
+  Where a criterion names a test, its last recorded result is a
+  reading to judge against the criteria, never a failed close by
+  itself (D610, RU-019).
 - A criterion that measures something is met by the number, the
   method and the conclusion being recorded, whichever way the number
   falls.

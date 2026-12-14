@@ -120,6 +120,14 @@ Field rules:
   Absent reads as absent, and no state file is migrated. Written at
   the `plan` or `specify` close, and by `node_add` and `node_update`;
   it counts as the node's scope, like `title` and `outcome`.
+- A criterion's `test` is absent, or 1 to 200 characters: the name of
+  the automated test that implements the criterion, as that test's own
+  framework names it. Absent reads as absent, and no state file is
+  migrated. Written at the `plan` and `specify` closes, and by
+  `node_add` and `node_update`, bounded and scoped as `criteria` is:
+  answered within the node's own record by `plan_read`, `task_open`
+  and `task_next`, and counting as the node's scope as `criteria`
+  does. `check` gains no invariant for it.
 - `questions` is absent, or 1 to 10 strings of at most 200 characters
   each: what a higher review reads against a parent with work
   children, in place of criteria ([the higher review](task-loop.md#the-higher-review)).

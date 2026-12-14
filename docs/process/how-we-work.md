@@ -320,9 +320,11 @@ fix, or accepts the commit isn't live — rerunning by default (P2-N080).
 
 ## Documents
 
-- A node's criteria are a list of at most 20 items in its plan document;
-  no node needs one for its own sake, and a new hand-written document is
-  at most 300 lines, moving with the work.
+- A node's criteria are a field of the node's own record, at most 20
+  entries (P5-N126, D582); the plan document carries the node's design
+  and its reasoning instead. No node needs a plan document for its own
+  sake, and a new hand-written document is at most 300 lines, moving
+  with the work.
 - A document that no longer describes what we do moves to
   `docs/archive/`, opening with a status line that says why and what
   replaced it. Archived files are records: nothing loads them.
