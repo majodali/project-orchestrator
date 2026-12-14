@@ -6472,3 +6472,4 @@
 {"ts":"2026-12-14T23:09:00Z","event":"state-written","task":null,"node":"P2-N309","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"6645a9ca3a55f20634c7eaf75c0101e7f4fbdec5","note":"node_add P2-N309 under P2-N223: The bare address redirecting to the UI [no task; the owner's instruction: \"1. Worked 2. Yes it should redirect. 3. All three approved as recommended. 4. Merged\"]"}
 {"ts":"2026-12-14T23:09:00Z","event":"step-offered","node":"P2-N309","step":"plan"}
 {"ts":"2026-12-14T23:09:01Z","event":"fired","node":"P2-N308","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
+{"ts":"2026-12-14T23:09:01Z","event":"fired-session","node":"P2-N308","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2Muioeav7jEWVRDggh8","sessionUrl":"https://claude.ai/code/cse_015Vm2Muioeav7jEWVRDggh8"}
