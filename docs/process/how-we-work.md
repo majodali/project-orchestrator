@@ -61,7 +61,9 @@ The status says what happens next:
 
 - `closed`: every criterion is met; never close `closed` otherwise.
 - `needs-judgment` with asks: the owner answers first; once answered,
-  the node offers the step again, on the same pull request.
+  the node offers the step again, on the same pull request. An
+  `execute` step is the exception (D617): it is offered again as a
+  rework, on a pull request of its own.
 - `blocked`: something outside the session stops the work; the node is
   held for the owner, or gated by the asks when there are any.
 
