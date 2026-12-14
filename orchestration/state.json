@@ -59054,9 +59054,11 @@
         "Close P6-N068 now and add a node on P6-N001's line, after it, that closes both reads before P6-N012 turns the setting on"
       ],
       "default": "Close both reads under this node: a third child under P6-N068 routing plan_read's openDecisions and openTasks and run_read's parkedDecisions through the same helper, then verify P6-N068 again",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1179 at close.",
+      "chosen": "Close both reads under this node: a third child under P6-N068 routing plan_read's openDecisions and openTasks and run_read's parkedDecisions through the same helper, then verify P6-N068 again",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14, to the attached assistant's report of 2026-12-09: a third child under P6-N068 closes both reads; the attached assistant adds it.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended.",
       "standing": false,
       "source": null
     },
