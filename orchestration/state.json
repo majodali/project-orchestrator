@@ -63543,9 +63543,11 @@
         "Hold this node until P2-N195 is done and build the plan half on the held state"
       ],
       "default": "Build the in-memory reading now, independent of the cutover: the pull-request check state needs a reading of its own either way, because the held state never holds check runs",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1252 at close.",
+      "chosen": "Build the in-memory reading now, independent of the cutover: the pull-request check state needs a reading of its own either way, because the held state never holds check runs",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14 (All decisions approved as recommended): the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. All decisions approved as recommended",
       "standing": false,
       "source": null,
       "parked": true
