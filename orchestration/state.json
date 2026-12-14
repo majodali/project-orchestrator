@@ -51990,7 +51990,7 @@
       "id": "T1264",
       "node": "P2-N262",
       "step": "execute",
-      "status": "open",
+      "status": "stale",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqBT9RFhxF58BpgZd6",
@@ -51999,13 +51999,14 @@
         "out": null
       },
       "opened": "2026-12-14T22:28:24Z",
-      "closed": null,
+      "closed": "2026-12-14T23:45:15Z",
       "base": "07b40f9b8f4389b77102adfbb0ca1517586b2a5d",
       "ref": null,
       "pr": null,
       "summary": "Rework: fix service_ops_read's envelope parser, which withholds every real service log line because it never strips the Lambda runtime's own text-log prefix, then capture live diagnosis/killed-request evidence for criteria 7 and 10.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "staleDeadline": "2026-12-14T23:28:25Z"
     },
     {
       "id": "T1265",
@@ -68851,6 +68852,16 @@
         "node": "P2-N294"
       },
       "text": "task_close for T1273 on P2-N294 (execute) refused at 2026-12-14T23:43:51Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1273: summary has 74 words; at most 60"
+    },
+    {
+      "id": "IE-305",
+      "at": "2026-12-14T23:45:15Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N262"
+      },
+      "text": "T1264 on P2-N262 (execute) closed stale at 2026-12-14T23:45:15Z: past its deadline 2026-12-14T23:28:25Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-14T22:28:25Z (a state write)."
     }
   ],
   "flows": {

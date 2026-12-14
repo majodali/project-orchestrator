@@ -50,6 +50,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying]
 - Log reads that return what the log holds (P2-N308) [majodali/project-orchestrator-service] [planned]
 - Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service] [planned]
 - The bare address redirecting to the UI (P2-N309) [majodali/project-orchestrator-service] [planned]
@@ -57,7 +58,7 @@ Gated nodes:
 
 ## In flight
 
-- Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying] — T1264
+None.
 
 ## In progress, children carry the work
 
