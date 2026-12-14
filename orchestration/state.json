@@ -49850,6 +49850,27 @@
       "summary": "Specify P5-N155: settle the criteria for documenting a criterion's test, a verify close's verdicts, testResults and the tool report in the process, role and vocabulary pages at the depth the execute step needs, then name next, fence and tools.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1240",
+      "node": "P2-N296",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mry1b2udJ5xCYRZ8hm",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T18:12:30Z",
+      "closed": null,
+      "base": "1f7f09939921a6119a07a927148bc7747d54b315",
+      "ref": null,
+      "pr": null,
+      "summary": "Round 3 verification of P2-N289 against its twenty criteria, now that D739 (strike c11) and D740 (extend the live-measurement waiver to c10's second half) are decided.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
