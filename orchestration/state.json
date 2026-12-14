@@ -49677,6 +49677,27 @@
           "text": "No assertion removed or weakened; the eight updated expectations are tightened. tsc, eslint, prettier, vitest 2320 passed, 36 browser checks passed."
         }
       ]
+    },
+    {
+      "id": "T1235",
+      "node": "P5-N128",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrzUPs79yDFx938dCq",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T08:18:20Z",
+      "closed": null,
+      "base": "65ccfcea435045a9a73181f0ff55b6d0bdb4d8fe",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of T1234: fix criterion 5 (refused GitHub call's reason must name the status) and criterion 14 (PR must record that no service workflow produces a report, so nothing real was read).",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
