@@ -58,7 +58,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- Verification of Deploy restored: the log-read permission without a circular dependency (P2-N301) [majodali/project-orchestrator-service] [specified] — T1250
 
 ## In progress, children carry the work
 
@@ -692,6 +692,9 @@ Documents: [plan](plans/orchestration-service.md).
       The service deploys again: the function's role can read the function's own log group without the template naming the function in the role's own policy.
       [plan](plans/p2-n299-deploy-circular-dependency.md), [spec](specs/p2-n299-deploy-circular-dependency.md)
       Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended, add the deploy-fix node."). The Deploy runs for service commits ea4fcb3 (06:31 UTC) and 4edd420 (08:43 UTC) failed at the changeset: "Circular dependency between resources: [... McpFunction, McpFunctionRole ...]". The cause is P2-N267's statement ReadFunctionLogs in template.yaml, whose Resource names ${McpFunction} inside the function's own role. Production still serves ed9fbcf, of 2026-12-08; everything merged since is not live. Criteria for the plan step to refine: 1. The changeset is created and the Deploy run passes; /health answers the new commit. 2. The function can still call logs:FilterLogEvents on its own log group and nothing wider (for example a separate AWS::IAM::Policy attached to the role, or a log group name that does not reference the function). 3. sam validate --lint or a test catches a circular dependency of this kind before merge, or the pull request says why it cannot. 4. If the deploy role or the boundary needs a new statement, the pull request says so and the owner applies it (D509). 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the route check pass.
+      - check: **Verification of Deploy restored: the log-read permission without a circular dependency** (P2-N301, specified) [majodali/project-orchestrator-service]
+        P2-N299 is verified against its outcome.
+        [plan](plans/p2-n299-deploy-circular-dependency.md), [spec](specs/p2-n299-deploy-circular-dependency.md)
   - **Checks runs that finish in time and spend few GitHub calls** (P2-N289, verifying) [majodali/project-orchestrator-service]
     The service's checks runs finish inside their invocation, and its writes and checks spend few enough GitHub calls that the App's hourly allowance is never spent, with the cost of one write measured and shown.
     [plan](plans/p2-n289-github-calls-per-write.md), [spec](specs/p2-n289-github-calls-per-write.md) · 2 open decisions
