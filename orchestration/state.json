@@ -49903,6 +49903,27 @@
       "summary": "Verify P2-N268, a read-only tool for the service's own log and stack, against its criteria, round two after D741 answered criterion 4's question.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1243",
+      "node": "P2-N292",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsarMuKm64ZmQ9eLYT",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T18:16:30Z",
+      "closed": null,
+      "base": "aec92441267a68129456be23a84ca5539129b28b",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N290 \"UI served under the owner's domain\" against its fourteen criteria, now that D742's owner steps are done: measure criteria 1, 4, 6, 7, 10 and 14 against the live domain.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
