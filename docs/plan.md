@@ -40,13 +40,13 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying] — T1264
 - Offered steps fired without waiting for the next write (P2-N293) [majodali/project-orchestrator-service] [executing] — T1263
 - UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [executing] — T1258
-- Verification of Decisions closed under a standing decision, citing it (P2-N304) [majodali/project-orchestrator-service] [specified] — T1261
 
 ## In progress, children carry the work
 
@@ -66,7 +66,6 @@ Gated nodes:
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying]
 - Scheduled task prompts reduced to a few lines (P2-N265) [broken-down]
-- Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying]
 
 ## Waiting on a dependency
 
@@ -87,6 +86,7 @@ Gated nodes:
 - Blind review with no route to the worker's account (P6-N068) [verifying] — T1227: No work in majodali/project-orchestrator remains for criterion 1 (and criterion 9): both trace to src/stateTools.ts in majodali/project-orchestrator-service, owned by child P6-N076 (stage planned, nextStep execute, out of this repository's scope per the One Repository rule). D734 on P6-N073 already asks the owner how P6-N073 should wait for P6-N076; nothing new to add. Confirmed no other criterion regressed.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of Diagnosis of a service error from its own log (P2-N303) [majodali/project-orchestrator-service] [specified] — T1260: Higher review of P2-N262: criteria 7 and 10 not met. No killed request, real or provoked, is recorded on a deployed errors page, and no diagnosis from the tool on a real error is recorded. The other thirteen are met; build and 2400 tests pass at 8b85e0b. Deploy green, so the preview route is open.
+- Verification of Decisions closed under a standing decision, citing it (P2-N304) [majodali/project-orchestrator-service] [specified] — T1261: Criterion 14 is not met: the second execute task in majodali/project-orchestrator — the process pages, the role pages with sync_agents --check clean, and the service pin — is not done. Criteria 1-13 and 15-18 are met on #249 at 15aa8c6; all seven checks green. Criterion 16: zero citing closes, zero reversed.
 
 ## Paused by a hold or a park above
 
@@ -744,7 +744,7 @@ Documents: [plan](plans/orchestration-service.md).
   A session closes a decision by citing the standing decision that allows it, with no owner's words from another day, and the closed decision records that citation and the session.
   [plan](plans/p2-n300-standing-decision-closes.md), [spec](specs/p2-n300-standing-decision-closes.md)
   Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended, add the deploy-fix node."). Standing D423 lets the attached assistant close some decisions unasked. The only way to make that write today is to pass ownerInstruction with the owner's words from the day the trial began. On 2026-12-14 the session's permission check refused that, rightly: those words were not said about the decision being closed. The assistant has brought every decision to the owner since. Criteria for the plan step to refine: 1. decision_close accepts a reference to a standing decision in place of ownerInstruction, only where that decision is closed, standing, and names who may use it. 2. The closed decision records the standing decision it was closed under and the session, and shows both in the UI; it carries no ownerWords. 3. The exclusions D423 lists are stated in the tool's description; the service enforces those it can check (a new term, a parked ask excluded or not, as the plan decides). 4. A reversal by the owner pauses the rule (the 2026-12-08 addition): the plan says how the service knows. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format pass.
-  - check: **Verification of Decisions closed under a standing decision, citing it** (P2-N304, specified) [majodali/project-orchestrator-service]
+  - check: **Verification of Decisions closed under a standing decision, citing it** (P2-N304, specified, blocked: T1261: Criterion 14 is not met: the second execute task in majodali/project-orchestrator — the process pages, the role pages with sync_agents --check clean, and the service pin — is not done. Criteria 1-13 and 15-18 are met on #249 at 15aa8c6; all seven checks green. Criterion 16: zero citing closes, zero reversed.) [majodali/project-orchestrator-service]
     P2-N300 is verified against its outcome.
     [plan](plans/p2-n300-standing-decision-closes.md), [spec](specs/p2-n300-standing-decision-closes.md)
 
