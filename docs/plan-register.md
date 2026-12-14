@@ -118,7 +118,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N128 [done] A test's result on each criterion — plan: plans/p5-n128-test-result-on-a-criterion.md · spec: specs/p5-n128-test-result-on-a-criterion.md
     - P5-N129 [done] The live nodes' criteria read from their documents — plan: plans/p5-n092-criterion-status.md · spec: specs/p5-n092-criterion-status.md
     - P5-N134 [executing] [gated: T1174: Scope changed during T1174: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: criteria_from_notes ran once (2e12cae): 80 nodes written, 0 already had the field, 0 skipped. Before (2026-12-07): 77/468. After: 80/480 — the +3 nodes/+12 items are P5-N134, P2-N258 (both added 12-07) and P2-N280 (added 12-08), all after the [cut]] The criteria in notes moved into the field on the live plan
-    - P5-N155 [executing] Criteria, verdicts and test results in the process pages — plan: plans/p5-n155-criteria-in-the-process-pages.md
+    - P5-N155 [done] Criteria, verdicts and test results in the process pages — plan: plans/p5-n155-criteria-in-the-process-pages.md
   - P5-N093 [done] Recurring review of all node titles — plan: plans/p5-n093-whole-tree-titles.md · spec: specs/p5-n093-whole-tree-titles.md
   - P5-N096 [done] Workflow runs awaiting the owner's approval shown in the UI — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
     - P5-N107 [done] Deployments waiting for your approval, listed on the plan page — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
@@ -331,7 +331,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N230 [done] A retired address that says where to go — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
     - P2-N231 [done] The three copies named on the one page — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
   - P2-N252 [done] Fires that start no session: cause fixed and shown in the UI
-  - P2-N254 [verifying] A rework in its own pull request — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
+  - P2-N254 [done] A rework in its own pull request — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
     - P2-N255 [done] The superseded pull request in the service — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
     - P2-N256 [done] The rework rule on the pages — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
     - P2-N295 [done] A rework head after a needs-judgment close — plan: plans/p2-n295-rework-head-after-needs-judgment.md · spec: specs/p2-n295-rework-head-after-needs-judgment.md
@@ -348,8 +348,8 @@ Dependencies are in the state file, not in sibling order.
       - P2-N267 [done] A request killed at its limit on the errors page — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
       - P2-N268 [done] A read-only tool for the service's own log and stack — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
       - P2-N269 [executing] Role page for the agent that diagnoses service errors — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
-      - P2-N299 [planned] Deploy restored: the log-read permission without a circular dependency — plan: plans/p2-n299-deploy-circular-dependency.md
-    - P2-N289 [verifying] Checks runs that finish in time and spend few GitHub calls — plan: plans/p2-n289-github-calls-per-write.md · spec: specs/p2-n289-github-calls-per-write.md
+      - P2-N299 [done] Deploy restored: the log-read permission without a circular dependency — plan: plans/p2-n299-deploy-circular-dependency.md · spec: specs/p2-n299-deploy-circular-dependency.md
+    - P2-N289 [done] Checks runs that finish in time and spend few GitHub calls — plan: plans/p2-n289-github-calls-per-write.md · spec: specs/p2-n289-github-calls-per-write.md
     - P2-N290 [verifying] UI served under the owner's domain — plan: plans/p2-n290-owner-domain.md · spec: specs/p2-n290-owner-domain.md
     - P2-N293 [identified] Offered steps fired without waiting for the next write
     - P2-N294 [identified] UI answering from its last reading when GitHub calls run low
@@ -364,4 +364,4 @@ Dependencies are in the state file, not in sibling order.
     - P2-N282 [identified] One task per role proved on the short prompt — plan: plans/p2-n265-scheduled-task-prompts.md · spec: specs/p2-n265-scheduled-task-prompts.md
   - P2-N276 [done] A write answered as soon as it commits — plan: plans/p2-n276-checks-outside-the-request.md · spec: specs/p2-n276-checks-outside-the-request.md
   - P2-N280 [done] Tool list test that names each tool
-  - P2-N300 [identified] Decisions closed under a standing decision, citing it
+  - P2-N300 [planned] Decisions closed under a standing decision, citing it — plan: plans/p2-n300-standing-decision-closes.md

@@ -537,16 +537,27 @@ links a class in the archived
   2026-12-07). The rule is stated in [the task
   loop](process/task-loop.md#the-check-node), [the merge
   rule](process/merging.md) and the implementer's and reviewer's pages
-  (node P2-N256). *Status*: closed. The mechanism is fixed and
-  deployed and the pages state it; the one piece that was still open —
-  P2-N256's own criterion of a recorded round showing a rework taken
-  end to end with no permission refusal — is now met: a live round ran
-  on node P5-N093 (T1036's failed verification, T1043's rework on pull
-  request #262, branched from superseded pull request #238's head,
-  #238 closed unmerged, the round's own file present at the eventual
-  merge commit `880e82b7`), recorded in full in
+  (node P2-N256). *Status*: open. The mechanism is fixed and deployed
+  for a failed verification, and P2-N256's own criterion of a recorded
+  round showing a rework taken end to end with no permission refusal
+  is met: a live round ran on node P5-N093 (T1036's failed
+  verification, T1043's rework on pull request #262, branched from
+  superseded pull request #238's head, #238 closed unmerged, the
+  round's own file present at the eventual merge commit `880e82b7`),
+  recorded in full in
   [docs/plans/p2-n254-rework-record.md](plans/p2-n254-rework-record.md).
-  Recorded 2026-12-08.
+  That same record's T1065 and T1084 showed the piece D617 later added
+  — an `execute` step offered again after a plain `needs-judgment`
+  close takes the same rule — is not yet mechanised: the deployed
+  service builds the `rework` answer's head only for a failed
+  verification, not for that close, so both tasks continued the open
+  pull request instead of branching anew. The pages now state D617's
+  rule without contradiction (node P2-N254's rework, T1219), reconciled
+  on every page named in T1176's round 2 report. Giving a re-offered
+  session a head to act on it is a
+  `majodali/project-orchestrator-service` change: D706 (2026-12-14)
+  answered to open it, and child node P2-N295 now carries it.
+  Recorded 2026-12-08, updated 2026-12-14.
 
 - <a id="r25"></a>**R25 — A merge the journal does not record.**
   The service merges a node's pull request inside the `task_close`
