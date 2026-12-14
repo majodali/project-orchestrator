@@ -327,7 +327,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **The UI's reads served without a read of GitHub** (P5-N022) [majodali/project-orchestrator-service] — When: after P2-N025. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **A status shown on each criterion** (P5-N092) [majodali/project-orchestrator-service] — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md).
 - [ ] **The criteria in notes moved into the field on the live plan** (P5-N134) — When: not dated. Status: executing, waiting on the owner. Pointer: `orchestration/state.json`.
-- [ ] **Criteria, verdicts and test results in the process pages** (P5-N155) — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p5-n155-criteria-in-the-process-pages.md).
+- [ ] **Criteria, verdicts and test results in the process pages** (P5-N155) — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p5-n155-criteria-in-the-process-pages.md).
 - [ ] **Repeat cause: session-permission-refusal** (P5-N156) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Repeat cause: main-moved** (P5-N162) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Repeat cause: cross-repository-claim** (P5-N163) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.

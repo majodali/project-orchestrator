@@ -40,13 +40,13 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Criteria, verdicts and test results in the process pages (P5-N155) [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Role page for the agent that diagnoses service errors (P2-N269) [specified]
 - Deploy restored: the log-read permission without a circular dependency (P2-N299) [majodali/project-orchestrator-service] [planned]
 
 ## In flight
 
+- Criteria, verdicts and test results in the process pages (P5-N155) [executing] — T1245
 - Verification of A rework in its own pull request (P2-N279) [specified] — T1241
 - Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service] [specified] — T1243
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [identified] — T1244
@@ -1191,7 +1191,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The deployed service's criteria_from_notes has run over the live plan, and every node whose note held a criteria list carries it in its criteria field.
     after P5-N126
     Note: Added at the owner's instruction, 2026-12-07 (D633, raised by the reviewer of P5-N126 in its verification and answered A). P5-N126 builds the criteria field and the tool that fills it from notes; only the deployed service may write the plan, so the run itself falls after that node's merge and deploy, and its specification gave it to no step. Criteria: 1. criteria_from_notes is run once on the live project by the deployed service, under this node's task. 2. The count after the run is recorded beside the count before it (77 nodes and 468 items were counted on 2026-12-07, with 234 work nodes answering none), and any difference is explained node by node. 3. No note loses text: a note's criteria list stays in the note unless the tool's specification says it moves. 4. npm run check passes on main after the run. No file changes; a plan that fits this note needs no file (D137). P5-N129 backfills the nodes whose criteria sit in documents (D623).
-  - **Criteria, verdicts and test results in the process pages** (P5-N155, specified)
+  - **Criteria, verdicts and test results in the process pages** (P5-N155, executing)
     The process pages, the role pages and the vocabulary describe a node's criteria, a verify close's verdicts, a criterion's test and its test results as the deployed service holds and shows them, and the service pin carries that service.
     after P5-N128 · [plan](plans/p5-n155-criteria-in-the-process-pages.md)
     Note: Added at the owner's instruction, 2026-12-14 ("D729 agreed as recommended"). P5-N128's criterion 14 put its documentation in this repository while its work is in the service, and a node writes to one repository. P5-N127's verdicts and verdictsAbsent are documented in neither page. A fifth child of P5-N092, whose specification names four. Criteria for the plan step to refine: 1. docs/process/state-model.md documents the four fields (criteria, verdicts and verdictsAbsent, test, testResults) as the deployed service holds them. 2. docs/process/task-loop.md says when each is written, with the report's shape and the UI's column. 3. docs/vocabulary.md gains rows for criterion test and tool report, ratified as D728 on 2026-12-14, with the plan of P5-N128's wording. 4. Each statement is checked against the service at the pin, and the pull request names the commit. 5. npm test, npm run check and the format check pass.
