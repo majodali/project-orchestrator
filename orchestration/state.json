@@ -15987,7 +15987,10 @@
       "parent": "P2-N289",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: parked decision(s) D745 open on P2-N289"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -49948,7 +49951,7 @@
       "id": "T1240",
       "node": "P2-N296",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mry1b2udJ5xCYRZ8hm",
@@ -49957,13 +49960,132 @@
         "out": null
       },
       "opened": "2026-12-14T18:12:30Z",
-      "closed": null,
+      "closed": "2026-12-14T18:23:24Z",
       "base": "1f7f09939921a6119a07a927148bc7747d54b315",
       "ref": null,
       "pr": null,
-      "summary": "Round 3 verification of P2-N289 against its twenty criteria, now that D739 (strike c11) and D740 (extend the live-measurement waiver to c10's second half) are decided.",
+      "summary": "Round 3: all nineteen criteria met. D739 struck c11; D740 waived c10's second half beside D710/D718's six. 2269 tests pass at head 3311842 and the pull request's seven checks are green. Noted: #243 was merged at 18:11:49Z, before this round opened, and its post-merge deploy failed (D744).",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "PR #243 was merged at 2026-12-14T18:11:49Z and merge-watch recorded at 18:12:06Z by session_015Vm2MuBeQZve9M2xraAqcj, before this round opened at 18:12:30Z: the merge preceded the verdict."
+        },
+        {
+          "kind": "process",
+          "text": "The post-merge deploy of 7223026 failed (D744, open: \"Deploy, smoke test, promote\"), so the fix is not live and the seven waived live measurements cannot be taken until a deploy succeeds."
+        },
+        {
+          "kind": "process",
+          "text": "CHECKS_RUN_MARGIN_MS 13000 is the pre-cut worst case against a 29 s Timeout, so a run reserves nearly half its invocation. Repeat of round 2's finding; the post-cut measurement should tighten it."
+        },
+        {
+          "kind": "process",
+          "text": "c8 says a run always runs its own sha's checks, but a drain leaving less than the margin returns before them, as c17 and spec §2 prescribe. Repeat of round 2: the two criteria want reconciling."
+        },
+        {
+          "kind": "process",
+          "text": "PR #240's description is cut mid-sentence in the service's read exactly where it names its c16 test changes, and gh api is refused for that repository here; the test changes were judged from the diff."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "c1",
+          "verdict": "met",
+          "text": "Ten families on the request scope, 304s and thrown calls apart; a github-calls line per request and per checks run. App-JWT uncounted, stated. Tests: 200, 304, call outside any scope."
+        },
+        {
+          "id": "c2",
+          "verdict": "met",
+          "text": "Met under D710/D718's waiver: the counter the table is read from and spec §5's method are in place; the twenty-write table is taken after the deploy by the attached assistant."
+        },
+        {
+          "id": "c3",
+          "verdict": "met",
+          "text": "Met under D710/D718: `place` on every github-calls line is what the hour groups by; §5 names the git log remainder for the commits that append no line."
+        },
+        {
+          "id": "c4",
+          "verdict": "met",
+          "text": "fetchPathAtSha asks the raw media type first, one call at any size, with Accept-Encoding: identity. Base64 branch removed, which D720 accepts. viewLargeFiles asserts the single call at each band."
+        },
+        {
+          "id": "c5",
+          "verdict": "met",
+          "text": "treeSha carried on ResolvedCommit from the same commits/{ref} answer. gitWriter.test.ts 143 asserts three calls, 156 the GitConflictError from the PATCH, 81 the unchanged five without it."
+        },
+        {
+          "id": "c6",
+          "verdict": "met",
+          "text": "appendJournalLines commits several lines in one commit, in order (appendJournalLinesAndCaching 50); a run's resumed lines batched. Line text unchanged. fired/fired-session split stays, per D719."
+        },
+        {
+          "id": "c7",
+          "verdict": "met",
+          "text": "StateStore calls primeContentAtSha for state.json and the journal after each commit (store.ts 647, 909, 914, 1161, 1166, 1297); registerFetcher.test.ts 343 asserts a primed sha costs no fetch."
+        },
+        {
+          "id": "c8",
+          "verdict": "met",
+          "text": "backlogFloor = initialBudget/2 read from checkBudgetMs(), rest left pending oldest-first; fifth receive skips the drain in processOne. checksConsumer covers both. Wording edge recorded as a finding."
+        },
+        {
+          "id": "c9",
+          "verdict": "met",
+          "text": "resumePending returns early under isGithubAllowanceLow(), recording a backlog-drain skip; PendingCheckSkip gains \"backlog-drain\". checksConsumer covers the skip and its journalled line."
+        },
+        {
+          "id": "c10",
+          "verdict": "met",
+          "text": "First half holds: pendingDeferredChecks filters, and an empty pending list or no resolved entry commits nothing. Second half met under D740/D738's extension of the D710/D718 waiver."
+        },
+        {
+          "id": "c12",
+          "verdict": "met",
+          "text": "Met under D710/D718: the before-and-after mean and the 330-commit projection are measured after the deploy; the counter and §5's method are in place."
+        },
+        {
+          "id": "c13",
+          "verdict": "met",
+          "text": "Met under D710/D718: the measured hour and its lowest reading are taken after the deploy, by §5's named method."
+        },
+        {
+          "id": "c14",
+          "verdict": "met",
+          "text": "pageHeader emits the allowance and reset time from three sites in routes.ts; /health, MCP identity and the refusal message unchanged. viewPages.test.ts covers the line and the null case."
+        },
+        {
+          "id": "c15",
+          "verdict": "met",
+          "text": "Nineteen files, every one under src/ or test/: no AWS resource, no ops/ document, no .github/ workflow, template.yaml untouched, no file the orchestration service writes."
+        },
+        {
+          "id": "c16",
+          "verdict": "met",
+          "text": "2269 passed, 4 pre-existing skips, exit 0 in a clone at 3311842; the PR's seven checks green. Only the two base64 tests D720 accepts were removed; other changes forced by the one-call read."
+        },
+        {
+          "id": "c17",
+          "verdict": "met",
+          "text": "Margin 2000 to 13000, the figure and its 2026-12-08 window stated in consumer.ts; resumePending commits only above zero budget, else returns false and processOne reports the batch item failure."
+        },
+        {
+          "id": "c18",
+          "verdict": "met",
+          "text": "Met under D710/D718: the Status: timeout count for the measured hour is read after the deploy, beside the owner's 22 from 2026-12-08."
+        },
+        {
+          "id": "c19",
+          "verdict": "met",
+          "text": "The fifth receive skips the drain, freeing the invocation, and the margin covers a commit; checksConsumer 270 runs a fifth receive with no time left and asserts both lines written."
+        },
+        {
+          "id": "c20",
+          "verdict": "met",
+          "text": "Met under D710/D718: the commit-to-first-check median and worst case are read over c13's hour after the deploy, by §5's method."
+        }
+      ]
     },
     {
       "id": "T1241",
@@ -62088,6 +62210,22 @@
       "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D745",
+      "node": "P2-N289",
+      "question": "Tighten CHECKS_RUN_MARGIN_MS from 13,000 ms once a post-deploy commit duration is measured? The figure is the pre-cut worst case (12 s rounded up plus 1 s) against a 29 s function Timeout, so a checks run now reserves nearly half its invocation for a commit the node's own cuts should have made much shorter.",
+      "options": [
+        "Tighten it once the post-deploy figure is recorded, in a node of its own",
+        "Leave 13,000 ms as it stands"
+      ],
+      "default": "Leave 13,000 ms until the post-deploy measurements under D710 are recorded, then tighten it in a node of its own.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1240 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
@@ -65488,6 +65626,26 @@
         "node": "P2-N297"
       },
       "text": "task_open for P2-N297 answered \"Error POSTing to endpoint: Internal Server Error\" though the claim committed: plan_read showed T1242 open under this session."
+    },
+    {
+      "id": "IE-264",
+      "at": "2026-12-14T18:23:24Z",
+      "source": "session",
+      "by": "session_015Vm2Mry1b2udJ5xCYRZ8hm",
+      "place": {
+        "node": "P2-N296"
+      },
+      "text": "gh api is refused (403, session scope) for majodali/project-orchestrator-service, so a pull request's body could not be read directly; the read-only clone served the diff and the tests."
+    },
+    {
+      "id": "IE-265",
+      "at": "2026-12-14T18:23:24Z",
+      "source": "session",
+      "by": "session_015Vm2Mry1b2udJ5xCYRZ8hm",
+      "place": {
+        "node": "P2-N296"
+      },
+      "text": "The claim's and plan_read's copy of PR #240's description is cut mid-sentence at its c16 test-change list, the one part a reviewer needs from it."
     }
   ],
   "flows": {
