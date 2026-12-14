@@ -66654,6 +66654,16 @@
         "node": "P2-N301"
       },
       "text": "Criterion 3 names the run's step log or the owner; preview run logs need sign-in, so UPDATE_COMPLETE was read with service_ops_read against the deployed preview."
+    },
+    {
+      "id": "IE-278",
+      "at": "2026-12-14T21:43:13Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N294"
+      },
+      "text": "task_close for T1252 on P2-N294 (plan) refused at 2026-12-14T21:43:11Z: majodali/project-orchestrator#325 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
     }
   ],
   "flows": {
