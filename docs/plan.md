@@ -40,10 +40,10 @@ Gated nodes:
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
 - A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- A rework head after a needs-judgment close (P2-N295) [majodali/project-orchestrator-service] [planned]
 
 ## In flight
 
+- A rework head after a needs-judgment close (P2-N295) [majodali/project-orchestrator-service] [planned] — T1224
 - A read-only tool for the service's own log and stack (P2-N268) [majodali/project-orchestrator-service] [executing] — T1222
 - Verification of Checks runs that finish in time and spend few GitHub calls (P2-N296) [majodali/project-orchestrator-service] [specified] — T1220
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying] — T1223
