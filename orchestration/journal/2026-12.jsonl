@@ -6030,3 +6030,4 @@
 {"ts":"2026-12-14T07:14:10Z","event":"step-offered","node":"P2-N292","step":"verify"}
 {"ts":"2026-12-14T07:14:21Z","event":"state-written","task":"T1223","node":"P2-N290","stage":null,"role":null,"model":null,"session":"cost hook, session 405550d5-9f53-5b10-aa1e-384da9740be0","ref":"048e2160aad57eb14c12923c47e67ed37ae42579","note":"task_cost T1223: 160 in, 35788 out, 11205589 cache read, 142351 cache write, claude-sonnet-5 (transcript)"}
 {"ts":"2026-12-14T07:14:20Z","event":"fired","node":"P2-N292","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MtEn9YDXjJ6rmcBbZ6"}
+{"ts":"2026-12-14T07:14:20Z","event":"fired-session","node":"P2-N292","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","sessionId":"cse_015Vm2Mt4X18T1JAP7pyebuM","sessionUrl":"https://claude.ai/code/cse_015Vm2Mt4X18T1JAP7pyebuM"}
