@@ -15016,7 +15016,7 @@
       "kind": "work",
       "title": "A rework head after a needs-judgment close",
       "outcome": "An execute step offered again after a needs-judgment close is answered the pull request to continue on and the commit to branch from, and its close records that pull request superseded, as a rework's close does.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N254",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -15088,7 +15088,7 @@
         "spec": "docs/specs/p2-n295-rework-head-after-needs-judgment.md"
       },
       "added": "2026-12-14T06:26:00Z",
-      "done": null,
+      "done": "2026-12-14",
       "note": "Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended.\", answering D706). D617's rule is stated on every page, but the service builds the rework answer's head only for a failed verification (stateTools.ts:2786, loop.ts:291, loop.ts:1709 at the time of T1176). T1065 and T1084 on P5-N093 are the live evidence.\n\nCriteria for the plan step to refine:\n1. task_open on an execute step offered again after a needs-judgment close answers the head of the node's open pull request, as the rework answer does.\n2. A first execute step and a step offered after a failed verification are unchanged.\n3. P2-N254 is verified again after this node.\n4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.",
       "estimateMinutes": 180
     },
@@ -15097,21 +15097,18 @@
       "kind": "check",
       "title": "Verification of A rework head after a needs-judgment close",
       "outcome": "P2-N295 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N295",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "gated",
-        "reason": "held for: parked decision(s) D735, D736 open on P2-N295"
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n295-rework-head-after-needs-judgment.md",
         "spec": "docs/specs/p2-n295-rework-head-after-needs-judgment.md"
       },
-      "done": null,
+      "done": "2026-12-14",
       "note": null
     },
     {
@@ -61720,9 +61717,11 @@
         "Strike it and keep the behaviour unnamed"
       ],
       "default": "Ratify it as defined",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1224 at close.",
+      "chosen": "Ratify it as defined",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14: as recommended, the default. The term round to continue is ratified as defined.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended, add the deploy-fix node.",
       "standing": false,
       "source": null,
       "parked": true
