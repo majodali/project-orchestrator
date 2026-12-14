@@ -36,6 +36,7 @@ Gated nodes:
 - Repeat cause: bare-fire (P5-N158): start needs the owner's approval
 - Repeat cause: close-rule-learned-by-refusal (P5-N159): start needs the owner's approval
 - Repeat cause: merge-conflict-at-close (P5-N160): start needs the owner's approval
+- Repeat cause: stale-or-quiet-task (P5-N161): start needs the owner's approval
 - Title round due (P5-N135): start needs the owner's approval
 - Article 8 amendment proposal (P3-N012): Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.
 - This project's nodes in the outcome-and-edge form (P3-N008): owner review of the plan
@@ -1304,6 +1305,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   - **Repeat cause: merge-conflict-at-close** (P5-N160, identified)
     A pull request that no longer merged with main at close or verification.
     Note: Proposed by the triager (improvement_group) from 20 entries under cause "merge-conflict-at-close": A pull request that no longer merged with main at close or verification. (entries: IE-31, IE-37, IE-77, IE-102, IE-103, IE-104, IE-125, IE-134, IE-137, IE-138, IE-152, IE-172, IE-190, IE-196, IE-208, IE-222, IE-224, IE-231, IE-235, IE-240).
+  - **Repeat cause: stale-or-quiet-task** (P5-N161, identified)
+    A task that went quiet or was closed stale.
+    Note: Proposed by the triager (improvement_group) from 12 entries under cause "stale-or-quiet-task": A task that went quiet or was closed stale. (entries: IE-42, IE-74, IE-117, IE-176, IE-177, IE-178, IE-179, IE-187, IE-193, IE-194, IE-203, IE-244).
 - **Title round due** (P5-N135, identified)
   A new title round reads the whole tree again, due by node count or time since the last round.
   Note: Due when either holds: 100 nodes added since the 2026-12-06 round, or 30 days since that date (2026-12-06, so by 2027-01-05). The 2026-12-06 round's highest node identifier in each plan line: P1-N017, P2-N253, P3-N032, P4-N079, P5-N101, P6-N047. Entered at the applying task's close (T1034), per docs/specs/p5-n093-whole-tree-titles.md, *The next round*.

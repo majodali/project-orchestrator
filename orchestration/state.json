@@ -6623,6 +6623,26 @@
       "note": "Proposed by the triager (improvement_group) from 20 entries under cause \"merge-conflict-at-close\": A pull request that no longer merged with main at close or verification. (entries: IE-31, IE-37, IE-77, IE-102, IE-103, IE-104, IE-125, IE-134, IE-137, IE-138, IE-152, IE-172, IE-190, IE-196, IE-208, IE-222, IE-224, IE-231, IE-235, IE-240)."
     },
     {
+      "id": "P5-N161",
+      "kind": "work",
+      "title": "Repeat cause: stale-or-quiet-task",
+      "outcome": "A task that went quiet or was closed stale.",
+      "stage": "identified",
+      "parent": "P5-N101",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-14T07:53:07Z",
+      "done": null,
+      "note": "Proposed by the triager (improvement_group) from 12 entries under cause \"stale-or-quiet-task\": A task that went quiet or was closed stale. (entries: IE-42, IE-74, IE-117, IE-176, IE-177, IE-178, IE-179, IE-187, IE-193, IE-194, IE-203, IE-244)."
+    },
+    {
       "id": "P5-N135",
       "kind": "work",
       "title": "Title round due",
@@ -62022,7 +62042,10 @@
       "place": {
         "node": "P5-N120"
       },
-      "text": "test/loopFixes.test.ts's tools/list count (28) was already stale on main before this task, failing npm test; fixed in this PR as an unrelated one-line correction."
+      "text": "test/loopFixes.test.ts's tools/list count (28) was already stale on main before this task, failing npm test; fixed in this PR as an unrelated one-line correction.",
+      "cause": "stale-or-quiet-task",
+      "causeReason": "A task that went quiet or was closed stale.",
+      "node": "P5-N161"
     },
     {
       "id": "IE-43",
@@ -62420,7 +62443,10 @@
       "place": {
         "node": "P2-N252"
       },
-      "text": "A needs-judgment task's PR branch goes stale while its asks wait on the owner; the step-offered-again session must rebase before continuing (twice this run)."
+      "text": "A needs-judgment task's PR branch goes stale while its asks wait on the owner; the step-offered-again session must rebase before continuing (twice this run).",
+      "cause": "stale-or-quiet-task",
+      "causeReason": "A task that went quiet or was closed stale.",
+      "node": "P5-N161"
     },
     {
       "id": "IE-75",
@@ -62934,7 +62960,10 @@
       "place": {
         "node": "P5-N136"
       },
-      "text": "Three verify rounds on P5-N136 have failed on mergeability, not the work. docs/vocabulary.md is appended to by many nodes; every rework merge is stale within minutes."
+      "text": "Three verify rounds on P5-N136 have failed on mergeability, not the work. docs/vocabulary.md is appended to by many nodes; every rework merge is stale within minutes.",
+      "cause": "stale-or-quiet-task",
+      "causeReason": "A task that went quiet or was closed stale.",
+      "node": "P5-N161"
     },
     {
       "id": "IE-118",
@@ -63635,7 +63664,10 @@
       "place": {
         "node": "P5-N129"
       },
-      "text": "T1057 on P5-N129 (execute) closed stale at 2026-12-08T15:43:58Z: past its deadline 2026-12-08T02:32:23Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T01:32:23Z (a state write)."
+      "text": "T1057 on P5-N129 (execute) closed stale at 2026-12-08T15:43:58Z: past its deadline 2026-12-08T02:32:23Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T01:32:23Z (a state write).",
+      "cause": "stale-or-quiet-task",
+      "causeReason": "A task that went quiet or was closed stale.",
+      "node": "P5-N161"
     },
     {
       "id": "IE-177",
@@ -63645,7 +63677,10 @@
       "place": {
         "node": "P5-N134"
       },
-      "text": "T1058 on P5-N134 (execute) closed stale at 2026-12-08T15:43:58Z: past its deadline 2026-12-08T01:58:17Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T00:58:17Z (task_open)."
+      "text": "T1058 on P5-N134 (execute) closed stale at 2026-12-08T15:43:58Z: past its deadline 2026-12-08T01:58:17Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T00:58:17Z (task_open).",
+      "cause": "stale-or-quiet-task",
+      "causeReason": "A task that went quiet or was closed stale.",
+      "node": "P5-N161"
     },
     {
       "id": "IE-178",
@@ -63655,7 +63690,10 @@
       "place": {
         "node": "P5-N127"
       },
-      "text": "T1086 on P5-N127 (execute) closed stale at 2026-12-08T15:43:58Z: past its deadline 2026-12-08T03:51:38Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T02:51:38Z (a state write)."
+      "text": "T1086 on P5-N127 (execute) closed stale at 2026-12-08T15:43:58Z: past its deadline 2026-12-08T03:51:38Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T02:51:38Z (a state write).",
+      "cause": "stale-or-quiet-task",
+      "causeReason": "A task that went quiet or was closed stale.",
+      "node": "P5-N161"
     },
     {
       "id": "IE-179",
@@ -63665,7 +63703,10 @@
       "place": {
         "node": "P6-N065"
       },
-      "text": "T1089 on P6-N065 (verify) closed stale at 2026-12-08T15:43:58Z: past its deadline 2026-12-08T03:57:19Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T02:57:19Z (task_open)."
+      "text": "T1089 on P6-N065 (verify) closed stale at 2026-12-08T15:43:58Z: past its deadline 2026-12-08T03:57:19Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T02:57:19Z (task_open).",
+      "cause": "stale-or-quiet-task",
+      "causeReason": "A task that went quiet or was closed stale.",
+      "node": "P5-N161"
     },
     {
       "id": "IE-180",
@@ -63745,7 +63786,10 @@
       "place": {
         "node": "P5-N108"
       },
-      "text": "T1178 on P5-N108 (execute) closed stale at 2026-12-08T16:51:42Z: past its deadline 2026-12-08T16:48:48Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T15:48:48Z (task_open)."
+      "text": "T1178 on P5-N108 (execute) closed stale at 2026-12-08T16:51:42Z: past its deadline 2026-12-08T16:48:48Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T15:48:48Z (task_open).",
+      "cause": "stale-or-quiet-task",
+      "causeReason": "A task that went quiet or was closed stale.",
+      "node": "P5-N161"
     },
     {
       "id": "IE-188",
@@ -63811,7 +63855,10 @@
       "place": {
         "node": "P5-N129"
       },
-      "text": "T1173 on P5-N129 (execute) closed stale at 2026-12-08T17:07:18Z: past its deadline 2026-12-08T16:56:47Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T15:56:47Z (a state write)."
+      "text": "T1173 on P5-N129 (execute) closed stale at 2026-12-08T17:07:18Z: past its deadline 2026-12-08T16:56:47Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T15:56:47Z (a state write).",
+      "cause": "stale-or-quiet-task",
+      "causeReason": "A task that went quiet or was closed stale.",
+      "node": "P5-N161"
     },
     {
       "id": "IE-194",
@@ -63821,7 +63868,10 @@
       "place": {
         "node": "P6-N060"
       },
-      "text": "T1181 on P6-N060 (execute) closed stale at 2026-12-08T17:07:18Z: past its deadline 2026-12-08T16:58:58Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T15:58:58Z (task_open)."
+      "text": "T1181 on P6-N060 (execute) closed stale at 2026-12-08T17:07:18Z: past its deadline 2026-12-08T16:58:58Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T15:58:58Z (task_open).",
+      "cause": "stale-or-quiet-task",
+      "causeReason": "A task that went quiet or was closed stale.",
+      "node": "P5-N161"
     },
     {
       "id": "IE-195",
@@ -63926,7 +63976,10 @@
       "place": {
         "node": "P2-N267"
       },
-      "text": "T1183 on P2-N267 (execute) closed stale at 2026-12-08T22:17:24Z: past its deadline 2026-12-08T17:32:49Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T16:32:49Z (task_open)."
+      "text": "T1183 on P2-N267 (execute) closed stale at 2026-12-08T22:17:24Z: past its deadline 2026-12-08T17:32:49Z, a 60-minute window from the default estimate of 30 minutes × 2, last activity 2026-12-08T16:32:49Z (task_open).",
+      "cause": "stale-or-quiet-task",
+      "causeReason": "A task that went quiet or was closed stale.",
+      "node": "P5-N161"
     },
     {
       "id": "IE-204",
@@ -64402,7 +64455,10 @@
       "place": {
         "node": "P2-N268"
       },
-      "text": "mcpServer.ts's exported TOOL_NAMES const was already stale before this task, missing ~18 of the service's registered tools; unused elsewhere, left as found."
+      "text": "mcpServer.ts's exported TOOL_NAMES const was already stale before this task, missing ~18 of the service's registered tools; unused elsewhere, left as found.",
+      "cause": "stale-or-quiet-task",
+      "causeReason": "A task that went quiet or was closed stale.",
+      "node": "P5-N161"
     },
     {
       "id": "IE-245",
