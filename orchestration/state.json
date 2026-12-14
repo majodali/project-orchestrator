@@ -15956,21 +15956,74 @@
       "id": "P2-N308",
       "kind": "work",
       "title": "Log reads that return what the log holds",
-      "outcome": "service_ops_read answers each of its named reads with the lines the log holds: timeouts over 24 hours, one request's lines by id, the report lines, and error lines in a recognised shape.",
-      "stage": "identified",
+      "outcome": "service_ops_read answers its named reads with the lines the log holds — timeouts, one request's lines by id, reports, errors and github-calls — and says when a search did not cover its window.",
+      "stage": "planned",
       "parent": "P2-N262",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "C1",
+          "text": "The cause of each of the four reads the node's note records is named in the pull request, against the service's source at 8b85e0b: the three the single unpaged, ascending FilterLogEvents call explains, and the fourth with the raw message of one matched service-error line quoted as the log holds it, read before the parser is changed."
+        },
+        {
+          "id": "C2",
+          "text": "A log or request answer says whether its search covered its whole window: complete, and when false the part of the window searched and why it stopped (out-of-budget or limit-reached). An answer with complete true and no events means the log holds nothing matching in that window. Tests cover both."
+        },
+        {
+          "id": "C3",
+          "text": "Events already found are answered when the search stops early, never discarded; ok false stays for no-permission and refused alone. A test drives a budget that runs out mid-window and asserts the events survive with complete false."
+        },
+        {
+          "id": "C4",
+          "text": "A log read consumes its window newest slice first and pages each slice by nextToken. A test drives a client answering an empty page with a nextToken and asserts the read continues; another asserts the slice order."
+        },
+        {
+          "id": "C5",
+          "text": "request answers a killed request's own lines, its write-step and service-error lines included, and takes an optional window of 1h, 6h or 24h, default 24h, refusing any other by name. Tests cover the step lines and the refusal."
+        },
+        {
+          "id": "C6",
+          "text": "The service's own JSON lines are shaped from the object inside the log message, whatever the runtime puts around it, kept only when event is an admitted name and only for the envelope's own keys. Tests drive the shape the deployed log holds, a bare object and the runtime's own record; an unrecognised line is still answered withheld (unrecognised shape)."
+        },
+        {
+          "id": "C7",
+          "text": "The errors read shows the service's own error lines. What stays withheld is listed in the pull request with why, so nothing is withheld without a stated reason."
+        },
+        {
+          "id": "C8",
+          "text": "A sixth named pattern, github-calls, answers a window's lines with their place, their non-zero families and notBilled, inside the specification's 200-character event cap without raising it; the pull request shows one window's lines grouped by place, so P2-N289's specification section 5 method can be followed."
+        },
+        {
+          "id": "C9",
+          "text": "Each of the four reads is made again after the change — against the preprod Function URL while the pull request is open, or the deployed service once it is live — and recorded with its answer quoted, whichever way it falls (RU-019)."
+        },
+        {
+          "id": "C10",
+          "text": "No IAM statement is added or widened, no new subject, pattern source, resource name or write is admitted, and the specification's section 8 caps keep their numbers. The pull request states this and names for the owner any change it turns out to need."
+        },
+        {
+          "id": "C11",
+          "text": "No assertion in an existing test is removed or weakened; an expectation this behaviour forces may be updated, each named in the pull request. The service's checks pass: build, tests, typecheck, lint, format, sam validate --lint and the route check. The pull request changes no file the orchestration service writes (orchestration/, docs/plan.md, docs/plan-register.md, docs/backlog.md) and nothing outside the node's fence."
+        }
+      ],
+      "complexity": {
+        "level": 3,
+        "basis": "estimate",
+        "at": "2026-12-14T23:24:17Z",
+        "by": "T1271"
+      },
       "after": [],
       "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p2-n308-log-reads.md",
         "spec": null
       },
       "added": "2026-12-14T23:08:52Z",
       "done": null,
-      "note": "Added at the owner's instruction, 2026-12-14 (\"1. Worked 2. Yes it should redirect. 3. All three approved as recommended. 4. Merged\"). Four reads failed for the attached assistant on 2026-12-14 against service commit 8b85e0b:\n- log, timeouts, window 24h, limit 200 answered no events at 22:06 UTC; the same read with window 1h answered thirteen at 22:30.\n- request answered no events for 19f04b51-0a01-4497-b79b-9a113103ae26, a392f227-8589-4c56-a4ac-f012f937e508, a87e399e-833c-4e32-977c-ebbf780b7a1c and 8fdea6dd-9cbe-4fc6-a721-03e21b94c460, each named by a timeout report minutes earlier.\n- log, reports, window 1h, limit 5 answered ok false, reason out-of-budget.\n- log, errors, window 1h answered fifteen events, every text \"withheld (unrecognised shape)\".\n\nCriteria for the plan step to refine:\n1. The cause of each of the four is named.\n2. A read that could not finish says so (not ok true with no events), so an empty answer means the log holds nothing.\n3. request answers a killed request's own lines, its step lines included.\n4. The errors read shows the service's own error lines; what stays withheld is stated with the reason.\n5. A session can read the github-calls lines of a window, by a named pattern, so P2-N289's method (its specification, section 5) can be followed.\n6. No widening beyond the deployment's own log group and stack; any IAM change is named for the owner.\n7. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass."
+      "note": "Added at the owner's instruction, 2026-12-14 (\"1. Worked 2. Yes it should redirect. 3. All three approved as recommended. 4. Merged\"). Four reads failed for the attached assistant on 2026-12-14 against service commit 8b85e0b:\n- log, timeouts, window 24h, limit 200 answered no events at 22:06 UTC; the same read with window 1h answered thirteen at 22:30.\n- request answered no events for 19f04b51-0a01-4497-b79b-9a113103ae26, a392f227-8589-4c56-a4ac-f012f937e508, a87e399e-833c-4e32-977c-ebbf780b7a1c and 8fdea6dd-9cbe-4fc6-a721-03e21b94c460, each named by a timeout report minutes earlier.\n- log, reports, window 1h, limit 5 answered ok false, reason out-of-budget.\n- log, errors, window 1h answered fifteen events, every text \"withheld (unrecognised shape)\".\n\nCriteria for the plan step to refine:\n1. The cause of each of the four is named.\n2. A read that could not finish says so (not ok true with no events), so an empty answer means the log holds nothing.\n3. request answers a killed request's own lines, its step lines included.\n4. The errors read shows the service's own error lines; what stays withheld is stated with the reason.\n5. A session can read the github-calls lines of a window, by a named pattern, so P2-N289's method (its specification, section 5) can be followed.\n6. No widening beyond the deployment's own log group and stack; any IAM change is named for the owner.\n7. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.",
+      "estimateMinutes": 180
     },
     {
       "id": "P2-N289",
@@ -52377,7 +52430,7 @@
       "id": "T1271",
       "node": "P2-N308",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2Muioeav7jEWVRDggh8",
@@ -52386,13 +52439,19 @@
         "out": null
       },
       "opened": "2026-12-14T23:10:26Z",
-      "closed": null,
+      "closed": "2026-12-14T23:24:17Z",
       "base": "8b36dd9bb5ae94b64bc3681dab63172c58af290b",
-      "ref": null,
-      "pr": null,
-      "summary": "Plan the log reads that return what the log holds: name the cause of each of the four failed reads, and set the node's outcome, criteria and plan document.",
+      "ref": "b1641e80f148d9877c26f528b37a7f3a8467a935",
+      "pr": "majodali/project-orchestrator#332",
+      "summary": "Named the cause of each of the four reads: one unpaged, ascending FilterLogEvents call whose nextToken is discarded explains three; JSON.parse over the whole log message explains the fourth. The plan sets out the window walked backwards in slices, an answer that says whether it is complete, and a github-calls pattern.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan: log reads that return what the log holds",
+          "path": "docs/plans/p2-n308-log-reads.md"
+        }
+      ]
     },
     {
       "id": "T1272",
@@ -64803,6 +64862,71 @@
       "rationale": "Asked by T1265 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D766",
+      "node": "P2-N308",
+      "question": "The specification's section 8 caps AWS calls at 3,000 ms. Walking a window in slices makes several FilterLogEvents calls in one answer. Does that cap stay, read as the total for one answer's calls?",
+      "options": [
+        "Keep 3,000 ms as the total for one answer's AWS calls, answering complete false when it runs out",
+        "Raise service_ops_read's own cap to 10,000 ms, the gateway's 29 s leaving the room",
+        "Keep 3,000 ms for the errors page's render and allow 10,000 ms for service_ops_read alone"
+      ],
+      "default": "Keep 3,000 ms as the total for one answer's AWS calls, answering complete false when it runs out",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1271 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D767",
+      "node": "P2-N308",
+      "question": "readKilledRequests, the errors page's own read, has the same single-call defect. Does this node fix it too, or does it get its own node once this change is proven?",
+      "options": [
+        "Leave it to its own node once this change is proven",
+        "Give it the same window walk in this node"
+      ],
+      "default": "Leave it to its own node once this change is proven",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1271 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D768",
+      "node": "P2-N308",
+      "question": "The fourth read's cause has two readings the source does not settle, and the tool withholds the raw line that would settle it. Do you paste one raw service-error line from the CloudWatch console?",
+      "options": [
+        "You paste one raw service-error line from the console",
+        "The fix tolerates all three shapes and the pull request names which the deployed log holds, read back once it is live"
+      ],
+      "default": "The fix tolerates all three shapes and the pull request names which the deployed log holds, read back once it is live",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1271 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D769",
+      "node": "P2-N308",
+      "question": "Ratify or strike the three terms the plan introduces: an incomplete read, a window slice, the embedded envelope (section 10 of the plan gives each one sentence).",
+      "options": [
+        "Ratify all three",
+        "Strike one or more, naming which"
+      ],
+      "default": "Ratify all three",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1271 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
@@ -68602,6 +68726,16 @@
         "node": "P2-N309"
       },
       "text": "A criterion needing a live reading of production cannot be met in-round: the execute pull request merges only when its verification closes, so the deploy runs after the node is done."
+    },
+    {
+      "id": "IE-303",
+      "at": "2026-12-14T23:24:17Z",
+      "source": "session",
+      "by": "session_015Vm2Muioeav7jEWVRDggh8",
+      "place": {
+        "node": "P2-N308"
+      },
+      "text": "task_open refused the plan claim naming the node's own repository field value (…-service): a planning step claims the coordinating repository instead, which the refusal does not say."
     }
   ],
   "flows": {
