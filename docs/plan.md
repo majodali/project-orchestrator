@@ -97,6 +97,7 @@ Gated nodes:
 
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned] — under Blind review with no route to the worker's account (P6-N068)
 - Verification of Blind review with no route to the worker's account (P6-N073) [specified] — under Blind review with no route to the worker's account (P6-N068)
+- Blind review: the two further reads in the process pages (P6-N078) [identified] — under Blind review with no route to the worker's account (P6-N068)
 - Verification of The stored prompts' rules on the role pages (P2-N288) [specified] — under The stored prompts' rules on the role pages (P2-N281)
 
 ## The plan
@@ -1484,6 +1485,10 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   - check: **Verification of Blind review with no route to the worker's account** (P6-N073, specified, blocked: T1225: Question 1 still not met at service main ea4fcb3: bare plan_read's openDecisions/openTasks (stateTools.ts:1618) and run_read's parkedDecisions (:6332) reach no withholding helper. D709's remedy P6-N076 is planned, never executed; T1221 mistook its plan pull request #312 for the fix. Questions 2-6 met.)
     P6-N068 is verified against its outcome.
     after P6-N076 · [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
+  - **Blind review: the two further reads in the process pages** (P6-N078, identified)
+    The process pages count and describe the five reads a blind reviewer's withholding covers, and the service pin includes P6-N076.
+    after P6-N076
+    Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended, add the deploy-fix node.", answering D732). P6-N076 writes only to the service repository, so the pages' count of the reads, the boundary paragraph and the service pin have no node. Fence p6-n006-pages-and-copies. Criteria for the plan step to refine: 1. docs/process/task-loop.md and the reviewer's page name the five reads as P6-N076 built them. 2. The service pin is moved to a commit that contains P6-N076. 3. Generated copies are synced; npm test, npm run check and the format check pass.
 
 ## Decisions taken
 

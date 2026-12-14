@@ -2496,6 +2496,28 @@
       "note": null
     },
     {
+      "id": "P6-N078",
+      "kind": "work",
+      "title": "Blind review: the two further reads in the process pages",
+      "outcome": "The process pages count and describe the five reads a blind reviewer's withholding covers, and the service pin includes P6-N076.",
+      "stage": "identified",
+      "parent": "P6-N068",
+      "repository": "majodali/project-orchestrator",
+      "after": [
+        "P6-N076"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-14T18:16:49Z",
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended, add the deploy-fix node.\", answering D732). P6-N076 writes only to the service repository, so the pages' count of the reads, the boundary paragraph and the service pin have no node. Fence p6-n006-pages-and-copies.\n\nCriteria for the plan step to refine:\n1. docs/process/task-loop.md and the reviewer's page name the five reads as P6-N076 built them.\n2. The service pin is moved to a commit that contains P6-N076.\n3. Generated copies are synced; npm test, npm run check and the format check pass."
+    },
+    {
       "id": "P5-N001",
       "kind": "work",
       "title": "User experience",
