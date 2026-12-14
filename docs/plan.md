@@ -40,13 +40,13 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying] — T1264
 - Offered steps fired without waiting for the next write (P2-N293) [majodali/project-orchestrator-service] [executing] — T1263
 - UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [executing] — T1258
+- Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying] — T1265
 
 ## In progress, children carry the work
 
