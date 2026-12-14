@@ -5135,7 +5135,10 @@
       "parent": "P5-N128",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1234: Thirteen of fifteen criteria met, proven at PR #246's head. Criterion 5: a refused GitHub call's recorded reason names no status — ToolRunError keeps status off its message, so 500 and 403 read alike. Criterion 14: the pull request records nowhere that no service workflow produces a report, so nothing real was read."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -49556,7 +49559,7 @@
       "id": "T1234",
       "node": "P5-N168",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mtv33ygGVgGZV2DUkJ",
@@ -49565,13 +49568,112 @@
         "out": null
       },
       "opened": "2026-12-14T07:57:07Z",
-      "closed": null,
+      "closed": "2026-12-14T08:16:54Z",
       "base": "ecb94ce71af50baf485a1fd78612f8651979b891",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N128, a test's result on each criterion, against its criteria and outcome: the test and testResults fields, the per-test report read from the node's tool run at atVerify, and the column in the view.",
+      "summary": "Thirteen of fifteen criteria met, proven at PR #246's head. Criterion 5: a refused GitHub call's recorded reason names no status — ToolRunError keeps status off its message, so 500 and 403 read alike. Criterion 14: the pull request records nowhere that no service workflow produces a report, so nothing real was read.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 5: a refused GitHub call records no status. readToolReport uses err.message, and ToolRunError keeps status in a field, so 500 and 403 read alike."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 14: neither PR #246's body nor its commit records that no workflow of the service repository produces a report, so nothing real was read."
+        },
+        {
+          "kind": "documentation",
+          "text": "PR #246 and the commit call criterion 14 \"the process pages, out of this repository\": that is the plan's criterion 14, which D729 moved out; the node's own 14 is the faked-GitHub one."
+        },
+        {
+          "kind": "test-gap",
+          "text": "test/toolReport.test.ts reason 8 passes only because the fake puts \"500 server error\" in the error message; the real client never does, so the test cannot catch the gap above."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test asserts the positive call counts of criterion 3 (one listing, one download per run); only the zero-call case asserts listArtifactCalls and downloadCalls."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "criterionSchema gains test, optional 1-200; scopeOf (loop.ts:952) already serialises criteria; no check invariant added."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "test/criterionTest.test.ts: 200 accepted, 201 refused naming the bound; node_add, node_update, plan/specify close; plan_read, task_open, task_next."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "One listing plus one download per run read (stateTools.ts reportFor); runIdFromUrl from the run URL; passed outcome carries runUrl from the live read and from outcomeFromClose."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "toolReportSchema validates toolRun, ranAt and tests whole; a foreign toolRun answers unread, never read (report.ts)."
+        },
+        {
+          "id": "5",
+          "verdict": "not-met",
+          "text": "The refused-call reason names no status: ToolRunError holds status off its message, so a 500 and a 403 record the same text. Demonstrated against the real client."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "testResults on the task, refused on any other step naming it (loop.ts:1456); every toolRuns entry carries report read/unread/none."
+        },
+        {
+          "id": "7",
+          "verdict": "met",
+          "text": "Later run time wins, ties to the earlier entry, not-found with no time or URL, no report read records none, no test named makes no call; no atVerify tool unchanged (toolRunAtVerify.test.ts:222,389)."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "test/toolRunTestResults.test.ts: a closed close with every verdict met and a failed test is accepted, verdicts unchanged."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "criteriaPart passes latestVerify.testResults beside verdicts; a note-sourced table is passed undefined; judgement, summary and data-criteria-source untouched."
+        },
+        {
+          "id": "10",
+          "verdict": "met",
+          "text": "data-criterion-test-result present, other rows unchanged; I ran a variant giving all twenty criteria the 560-character text: scrollWidth 360 = clientWidth 360 at 360x640."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "Each named case has a test; the eight reasons are covered, though reason 8's test asserts only the fake's own message."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "criterionTestResultCheck.ts picked up by findChecks with no change to runBrowserChecks.ts or checks.yml; I ran it: 4 of 4 pass."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "package.json and package-lock.json untouched; zip read with node:zlib; test/toolRunZip.test.ts covers all five cases."
+        },
+        {
+          "id": "14",
+          "verdict": "not-met",
+          "text": "Nothing of a report reaches a node's record and the read is faked, but neither the pull request nor the commit records that no service workflow produces a report, so nothing real was read."
+        },
+        {
+          "id": "15",
+          "verdict": "met",
+          "text": "No assertion removed or weakened; the eight updated expectations are tightened. tsc, eslint, prettier, vitest 2320 passed, 36 browser checks passed."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -64765,6 +64867,16 @@
         "node": "P5-N128"
       },
       "text": "npm run view:browser-checks hangs under tsx in this cloud sandbox, even a pre-existing unmodified check; the same script passed in this PR's own CI run."
+    },
+    {
+      "id": "IE-250",
+      "at": "2026-12-14T08:16:54Z",
+      "source": "session",
+      "by": "session_015Vm2Mtv33ygGVgGZV2DUkJ",
+      "place": {
+        "node": "P5-N168"
+      },
+      "text": "npm run view:browser-checks cannot run as shipped in a cloud session: playwright 1.65.2 wants chromium 1255, the container has 1243. A PLAYWRIGHT_BROWSERS_PATH shim ran all 36."
     }
   ],
   "flows": {

@@ -58,11 +58,12 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [verifying]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 
 ## In flight
 
-- Verification of A test's result on each criterion (P5-N168) [majodali/project-orchestrator-service] [specified] — T1234
+None.
 
 ## In progress, children carry the work
 
@@ -70,7 +71,6 @@ Gated nodes:
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
-- A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [verifying]
 - Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -109,6 +109,7 @@ Gated nodes:
 ## Blocked
 
 - Blind review with no route to the worker's account (P6-N068) [verifying] — T1227: No work in majodali/project-orchestrator remains for criterion 1 (and criterion 9): both trace to src/stateTools.ts in majodali/project-orchestrator-service, owned by child P6-N076 (stage planned, nextStep execute, out of this repository's scope per the One Repository rule). D734 on P6-N073 already asks the owner how P6-N073 should wait for P6-N076; nothing new to add. Confirmed no other criterion regressed.
+- Verification of A test's result on each criterion (P5-N168) [majodali/project-orchestrator-service] [specified] — T1234: Thirteen of fifteen criteria met, proven at PR #246's head. Criterion 5: a refused GitHub call's recorded reason names no status — ToolRunError keeps status off its message, so 500 and 403 read alike. Criterion 14: the pull request records nowhere that no service workflow produces a report, so nothing real was read.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## Paused by a hold or a park above
@@ -1187,7 +1188,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A criterion may name the automated test that implements it, and the criteria table shows that test's last result and run time, read from the verification tool run's report.
     after P5-N126, P6-N007 · [plan](plans/p5-n128-test-result-on-a-criterion.md), [spec](specs/p5-n128-test-result-on-a-criterion.md)
     Note: Child C of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Entered identified, not specified: where a per-test result comes from is D624, parked and open on P5-N092, its default the service reading a per-test report from the node's tool run at P6-N007's atVerify point. Nothing here pre-empts it, and this node's own plan step writes its criteria once it is answered. Waits for P5-N126, whose criteria field an entry's test name would sit in, and for P6-N007, the tool points, which is planned and unbuilt. The service runs no project command and holds no checkout (P6-N006, P6-N007): this child reads a report, it does not produce one. No fence and no acceptance check, for child A's reasons (D429, D532).
-    - check: **Verification of A test's result on each criterion** (P5-N168, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of A test's result on each criterion** (P5-N168, specified, blocked: T1234: Thirteen of fifteen criteria met, proven at PR #246's head. Criterion 5: a refused GitHub call's recorded reason names no status — ToolRunError keeps status off its message, so 500 and 403 read alike. Criterion 14: the pull request records nowhere that no service workflow produces a report, so nothing real was read.) [majodali/project-orchestrator-service]
       P5-N128 is verified against its outcome.
       [plan](plans/p5-n128-test-result-on-a-criterion.md), [spec](specs/p5-n128-test-result-on-a-criterion.md)
   - **The live nodes' criteria read from their documents** (P5-N129, done 2026-12-08)
