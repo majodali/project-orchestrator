@@ -16488,20 +16488,69 @@
       "kind": "work",
       "title": "Requests that finish under the time limit and commits under eight GitHub calls",
       "outcome": "No request or checks run is killed at the 29-second limit under load, and a commit on main costs at most 7.5 GitHub calls on average, both measured live.",
-      "stage": "identified",
+      "stage": "planned",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "c1",
+          "text": "Each of the seven killed invocations the node's note names (21:57:04, 21:59:11, 22:19:22, 22:21:00, 22:27:51, 22:28:12, 22:29:12 UTC, 2026-12-14) is named as a request or a checks run with its step log; for each one not named, the pull request records which read was attempted and what it answered."
+        },
+        {
+          "id": "c2",
+          "text": "Why peak memory reaches 1,022 of 1,024 MB is named from the source, and whether it causes the kills is answered by the recorded correlation between maxMemoryUsedMb and durationMs over every killed invocation in a measured window, whichever way it falls (RU-019), beside the thirteen readings in the plan's section 1."
+        },
+        {
+          "id": "c3",
+          "text": "contentBySha and conditional are bounded by bytes as well as by entry count, with the ceiling and its basis stated in the module, and evict least-recently-used rather than clearing the whole map. Tests cover an entry above the ceiling, the eviction order, and a read that falls through an evicted entry and still answers the right content."
+        },
+        {
+          "id": "c4",
+          "text": "A commit's calls are tabulated from the github-calls write-step lines by place and family over at least one hour under load, and each family contributing more than one call a commit on average is named with its share of the gap from 17 to 7.5."
+        },
+        {
+          "id": "c5",
+          "text": "Each family criterion c4 names is either cut, with the cut named and its call count re-measured, or kept with the reason recorded. No cut is made to a family the table does not name."
+        },
+        {
+          "id": "c6",
+          "text": "A measured hour under load after the change records, by a named method and whichever way each falls (RU-019): the count of invocations reporting Status: timeout, the mean billed calls a commit with the projection for a 330-commit hour, the lowest x-ratelimit-remaining reading, and the highest maxMemoryUsedMb beside the 1,022 of 1,024 read on 2026-12-14. The node's targets are no kills and a mean at or under 7.5; a number that misses is recorded, said plainly at the close and raised as an ask."
+        },
+        {
+          "id": "c7",
+          "text": "CHECKS_RUN_MARGIN_MS is re-derived from the measured commit durations of criterion c6, with the figure and its window stated in src/checks/consumer.ts, or kept at 13,000 ms with the reason recorded (D745, parked on P2-N289, asked exactly this)."
+        },
+        {
+          "id": "c8",
+          "text": "The pull request adds no AWS resource, no ops/ document and no .github/ workflow, changes neither the function's Timeout nor the queue's VisibilityTimeout, and changes MemorySize only if the owner's answer to the second ask says to."
+        },
+        {
+          "id": "c9",
+          "text": "The pull request changes no file the orchestration service writes (orchestration/, docs/plan.md, docs/plan-register.md, docs/backlog.md)."
+        },
+        {
+          "id": "c10",
+          "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. The service's own checks pass: build, tests, typecheck, lint, format, sam validate --lint and the route check."
+        }
+      ],
+      "complexity": {
+        "level": 4,
+        "basis": "estimate",
+        "at": "2026-12-14T23:32:23Z",
+        "by": "T1270"
+      },
       "after": [],
       "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p2-n307-requests-under-the-limit.md",
         "spec": null
       },
       "added": "2026-12-14T23:08:25Z",
       "done": null,
-      "note": "Added at the owner's instruction, 2026-12-14 (\"1. Worked 2. Yes it should redirect. 3. All three approved as recommended. 4. Merged\"). P2-N289's two missed targets. Live measurements, 2026-12-14, service commit 8b85e0b (deployed 21:53:50 UTC), taken by the attached assistant. Fifty node_update writes on P2-N276's note (each 3,290 characters) and the restore, 22:18:52 to 22:29:08 UTC, while T1259, T1260, T1262, T1263, T1264 and a fire of trig_01BU5iiU2c7K1XTyquEbJLMG wrote: 51 of 51 committed in 58 attempts; none answered an error after committing; 2 refused \"main moved\"; 5 answered Internal Server Error with nothing committed (four under 4 s, one at 29.2 s). Commit time: median 7.9 s, longest 25.5 s. Status: timeout (service_ops_read, timeouts, 1h): 7 after the deploy, at 21:57:04, 21:59:11, 22:19:22, 22:21:00, 22:27:51, 22:28:12, 22:29:12, with memory up to 1,022 of 1,024 MB (requests 19f04b51, a task_open at step idempotency-record, 1,010 MB; 8fdea6dd, 1,022 MB). GitHub calls: /health read 4,142 at 22:18:45 and 2,978 at 22:29:20 over 68 commits on main, about 17 a commit, against 27 before and a target of 7.5; a 330-commit hour projects to about 5,600. Read from /health, not from github-calls lines, which no session could read. Criteria c12's target and c18 are missed and raised to the owner, who approved a follow-up node.\n\nCriteria for the plan step to refine:\n1. Each of the seven killed invocations is named as a request or a checks run with its step log, or the plan says what evidence is missing.\n2. Why memory reaches the 1,024 MB limit is named, and whether it causes the kills.\n3. The calls one commit costs are tabulated from github-calls lines by place and family, and the families that make up the gap from 17 to 7.5 are named and cut.\n4. A measured hour under load after the change: no Status: timeout, mean calls a commit recorded whichever way it falls (RU-019), the allowance never zero.\n5. No new AWS resource and no change to the function's Timeout unless the owner agrees.\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass."
+      "note": "Added at the owner's instruction, 2026-12-14 (\"1. Worked 2. Yes it should redirect. 3. All three approved as recommended. 4. Merged\"). P2-N289's two missed targets. Live measurements, 2026-12-14, service commit 8b85e0b (deployed 21:53:50 UTC), taken by the attached assistant. Fifty node_update writes on P2-N276's note (each 3,290 characters) and the restore, 22:18:52 to 22:29:08 UTC, while T1259, T1260, T1262, T1263, T1264 and a fire of trig_01BU5iiU2c7K1XTyquEbJLMG wrote: 51 of 51 committed in 58 attempts; none answered an error after committing; 2 refused \"main moved\"; 5 answered Internal Server Error with nothing committed (four under 4 s, one at 29.2 s). Commit time: median 7.9 s, longest 25.5 s. Status: timeout (service_ops_read, timeouts, 1h): 7 after the deploy, at 21:57:04, 21:59:11, 22:19:22, 22:21:00, 22:27:51, 22:28:12, 22:29:12, with memory up to 1,022 of 1,024 MB (requests 19f04b51, a task_open at step idempotency-record, 1,010 MB; 8fdea6dd, 1,022 MB). GitHub calls: /health read 4,142 at 22:18:45 and 2,978 at 22:29:20 over 68 commits on main, about 17 a commit, against 27 before and a target of 7.5; a 330-commit hour projects to about 5,600. Read from /health, not from github-calls lines, which no session could read. Criteria c12's target and c18 are missed and raised to the owner, who approved a follow-up node.\n\nCriteria for the plan step to refine:\n1. Each of the seven killed invocations is named as a request or a checks run with its step log, or the plan says what evidence is missing.\n2. Why memory reaches the 1,024 MB limit is named, and whether it causes the kills.\n3. The calls one commit costs are tabulated from github-calls lines by place and family, and the families that make up the gap from 17 to 7.5 are named and cut.\n4. A measured hour under load after the change: no Status: timeout, mean calls a commit recorded whichever way it falls (RU-019), the allowance never zero.\n5. No new AWS resource and no change to the function's Timeout unless the owner agrees.\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.",
+      "estimateMinutes": 300
     },
     {
       "id": "P2-N309",
@@ -52409,7 +52458,7 @@
       "id": "T1270",
       "node": "P2-N307",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsF5EK9YbUGXqahvjV",
@@ -52418,13 +52467,19 @@
         "out": null
       },
       "opened": "2026-12-14T23:09:49Z",
-      "closed": null,
+      "closed": "2026-12-14T23:32:23Z",
       "base": "c1e94dcb286eb8192a5688f1b2b0555c9fb4ad34",
       "ref": null,
-      "pr": null,
-      "summary": "Plan P2-N307: account for the seven killed invocations and the memory ceiling, tabulate a commit's GitHub calls by place and family, name the cuts that bring the mean under 7.5, and set the measured-hour criteria.",
+      "pr": "majodali/project-orchestrator#330",
+      "summary": "Planned: the node's own measurement is unreadable — every github-calls line is withheld as an unrecognised shape, and a log read answers a partial page as complete. Named the unbounded-by-bytes content caches holding a 4 MB state file and a 6.9 MB journal, and the repeated multi-month journal reads. Ten criteria; three asks.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan: requests under the time limit and commits under eight GitHub calls",
+          "path": "docs/plans/p2-n307-requests-under-the-limit.md"
+        }
+      ]
     },
     {
       "id": "T1271",
@@ -64924,6 +64979,55 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T1271 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D770",
+      "node": "P2-N307",
+      "question": "Does P2-N307 wait on P2-N308? Criteria c1 and c4 cannot be met while every github-calls line is withheld as an unrecognised shape and a log window answers a partial page as complete (plan section 2).",
+      "options": [
+        "Add the dependency: P2-N307 waits for P2-N308",
+        "P2-N307 fixes the write-step shape allowlist itself and P2-N308 keeps the pagination",
+        "The owner reads the log and puts the numbers on the node"
+      ],
+      "default": "Add the dependency: P2-N307 waits for P2-N308",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1270 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D771",
+      "node": "P2-N307",
+      "question": "Memory: bound the two content caches by bytes only, or also raise the function's MemorySize above 1,024 MB? Raising it is spending, which D204 reserves to the owner.",
+      "options": [
+        "Bound the caches by bytes and leave MemorySize at 1,024",
+        "Bound the caches and raise MemorySize to 2,048",
+        "Raise MemorySize only"
+      ],
+      "default": "Bound the caches by bytes and leave MemorySize at 1,024, then raise it in a node of its own only if the measured hour still peaks at the ceiling",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1270 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D772",
+      "node": "P2-N307",
+      "question": "If the mean billed calls a commit still misses 7.5 after the cuts, as on P2-N289, does this node close on the record (RU-019) or stay open for a second round?",
+      "options": [
+        "Close on the record and raise the remaining gap as its own ask",
+        "Keep the node open for a second round of cuts",
+        "Lower the target"
+      ],
+      "default": "Close on the record and raise the remaining gap as its own ask",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1270 at close.",
       "standing": false,
       "source": null,
       "parked": true

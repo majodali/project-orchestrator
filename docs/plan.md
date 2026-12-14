@@ -19,6 +19,9 @@ Open decisions:
 - D767 on Log reads that return what the log holds (P2-N308) [majodali/project-orchestrator-service]: readKilledRequests, the errors page's own read, has the same single-call defect. Does this node fix it too, or does it get its own node once this change is proven? Default: Leave it to its own node once this change is proven
 - D768 on Log reads that return what the log holds (P2-N308) [majodali/project-orchestrator-service]: The fourth read's cause has two readings the source does not settle, and the tool withholds the raw line that would settle it. Do you paste one raw service-error line from the CloudWatch console? Default: The fix tolerates all three shapes and the pull request names which the deployed log holds, read back once it is live
 - D769 on Log reads that return what the log holds (P2-N308) [majodali/project-orchestrator-service]: Ratify or strike the three terms the plan introduces: an incomplete read, a window slice, the embedded envelope (section 10 of the plan gives each one sentence). Default: Ratify all three
+- D770 on Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service]: Does P2-N307 wait on P2-N308? Criteria c1 and c4 cannot be met while every github-calls line is withheld as an unrecognised shape and a log window answers a partial page as complete (plan section 2). Default: Add the dependency: P2-N307 waits for P2-N308
+- D771 on Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service]: Memory: bound the two content caches by bytes only, or also raise the function's MemorySize above 1,024 MB? Raising it is spending, which D204 reserves to the owner. Default: Bound the caches by bytes and leave MemorySize at 1,024, then raise it in a node of its own only if the measured hour still peaks at the ceiling
+- D772 on Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service]: If the mean billed calls a commit still misses 7.5 after the cuts, as on P2-N289, does this node close on the record (RU-019) or stay open for a second round? Default: Close on the record and raise the remaining gap as its own ask
 
 Gated nodes:
 
@@ -48,6 +51,7 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Log reads that return what the log holds (P2-N308) [majodali/project-orchestrator-service] [planned]
+- Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service] [planned]
 - The bare address redirecting to the UI (P2-N309) [majodali/project-orchestrator-service] [planned]
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying]
 
@@ -55,7 +59,6 @@ Gated nodes:
 
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying] — T1264
 - UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [verifying] — T1273
-- Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service] [identified] — T1270
 
 ## In progress, children carry the work
 
@@ -714,8 +717,9 @@ Documents: [plan](plans/orchestration-service.md).
     - check: **Verification of UI answering from its last reading when GitHub calls run low** (P2-N305, specified, blocked: T1269: Verification failed. Criterion 5 not met: above the threshold the node panel now makes one extra orchestrator.json read (4 reads before this node, 5 at the head), measured at both commits. Criterion 16 not met: PR #253 records no call measurement and #251's figures no longer match the head. The other sixteen are met.) [majodali/project-orchestrator-service]
       P2-N294 is verified against its outcome.
       [plan](plans/p2-n294-view-last-reading.md), [spec](specs/p2-n294-view-last-reading.md)
-  - **Requests that finish under the time limit and commits under eight GitHub calls** (P2-N307, identified) [majodali/project-orchestrator-service]
+  - **Requests that finish under the time limit and commits under eight GitHub calls** (P2-N307, planned) [majodali/project-orchestrator-service]
     No request or checks run is killed at the 29-second limit under load, and a commit on main costs at most 7.5 GitHub calls on average, both measured live.
+    [plan](plans/p2-n307-requests-under-the-limit.md) · 3 open decisions
     Note: Added at the owner's instruction, 2026-12-14 ("1. Worked 2. Yes it should redirect. 3. All three approved as recommended. 4. Merged"). P2-N289's two missed targets. Live measurements, 2026-12-14, service commit 8b85e0b (deployed 21:53:50 UTC), taken by the attached assistant. Fifty node_update writes on P2-N276's note (each 3,290 characters) and the restore, 22:18:52 to 22:29:08 UTC, while T1259, T1260, T1262, T1263, T1264 and a fire of trig_01BU5iiU2c7K1XTyquEbJLMG wrote: 51 of 51 committed in 58 attempts; none answered an error after committing; 2 refused "main moved"; 5 answered Internal Server Error with nothing committed (four under 4 s, one at 29.2 s). Commit time: median 7.9 s, longest 25.5 s. Status: timeout (service_ops_read, timeouts, 1h): 7 after the deploy, at 21:57:04, 21:59:11, 22:19:22, 22:21:00, 22:27:51, 22:28:12, 22:29:12, with memory up to 1,022 of 1,024 MB (requests 19f04b51, a task_open at step idempotency-record, 1,010 MB; 8fdea6dd, 1,022 MB). GitHub calls: /health read 4,142 at 22:18:45 and 2,978 at 22:29:20 over 68 commits on main, about 17 a commit, against 27 before and a target of 7.5; a 330-commit hour projects to about 5,600. Read from /health, not from github-calls lines, which no session could read. Criteria c12's target and c18 are missed and raised to the owner, who approved a follow-up node. Criteria for the plan step to refine: 1. Each of the seven killed invocations is named as a request or a checks run with its step log, or the plan says what evidence is missing. 2. Why memory reaches the 1,024 MB limit is named, and whether it causes the kills. 3. The calls one commit costs are tabulated from github-calls lines by place and family, and the families that make up the gap from 17 to 7.5 are named and cut. 4. A measured hour under load after the change: no Status: timeout, mean calls a commit recorded whichever way it falls (RU-019), the allowance never zero. 5. No new AWS resource and no change to the function's Timeout unless the owner agrees. 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
   - **The bare address redirecting to the UI** (P2-N309, planned) [majodali/project-orchestrator-service]
     A request for / answers a 302 whose Location is /view, at the owner's domain and at the execute-api address alike, because one route key serves both and the redirect names no host.
