@@ -16267,7 +16267,7 @@
       "kind": "work",
       "title": "UI answering from its last reading when GitHub calls run low",
       "outcome": "Below a quarter of the GitHub allowance the UI answers the plan and pull-request check state from its last reading, with that reading's age shown.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -16365,6 +16365,25 @@
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended.\", answering D721). P2-N289's criterion 11, left out of its pull request as a caching subsystem of its own.\n\nCriteria for the plan step to refine:\n1. Below a quarter of the allowance, the UI answers the plan and the pull-request check state from its last reading and shows that reading's age.\n2. Above it, behaviour is unchanged.\n3. The threshold and where the reading is kept are stated; no new AWS resource unless the owner agrees.\n4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.",
       "estimateMinutes": 240
+    },
+    {
+      "id": "P2-N305",
+      "kind": "check",
+      "title": "Verification of UI answering from its last reading when GitHub calls run low",
+      "outcome": "P2-N294 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N294",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n294-view-last-reading.md",
+        "spec": "docs/specs/p2-n294-view-last-reading.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N251",
@@ -51274,7 +51293,7 @@
       "id": "T1258",
       "node": "P2-N294",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuERr1FvpV1vps1Qgq",
@@ -51283,11 +51302,11 @@
         "out": null
       },
       "opened": "2026-12-14T22:09:11Z",
-      "closed": null,
+      "closed": "2026-12-14T22:43:37Z",
       "base": "17c3b7004064d6113481e90bc25a11f42c5effc2",
-      "ref": null,
-      "pr": null,
-      "summary": "Below a quarter of the GitHub allowance, answer the view's plan/PR-check state from a kept last reading, with its age shown.",
+      "ref": "151a285cf859230cb7a52ef7a3469d9047aaa4eb",
+      "pr": "majodali/project-orchestrator-service#251",
+      "summary": "Below a quarter of the GitHub allowance, the tree, node, node-panel and version routes answer from a per-project kept reading instead of a fresh call, with the reading's age shown. The node page also stops re-reading settings twice on the live path. Measured: 23→5 calls per 10 live requests below threshold; full suite passes.",
       "notes": null,
       "taken": "service"
     },
@@ -67872,6 +67891,16 @@
         "node": "P2-N300"
       },
       "text": "Criterion 14 is a second execute task in another repo, but a node names only one `repository`, so task_next can't offer it there unasked."
+    },
+    {
+      "id": "IE-296",
+      "at": "2026-12-14T22:43:37Z",
+      "source": "session",
+      "by": "session_015Vm2MuERr1FvpV1vps1Qgq",
+      "place": {
+        "node": "P2-N294"
+      },
+      "text": "The sam CLI is not installed in this cloud session, so `sam validate --lint` could not be run for this PR; noted in the PR body instead of skipped silently."
     }
   ],
   "flows": {
