@@ -59003,9 +59003,11 @@
         "Something else"
       ],
       "default": "Yes, open a child node under P2-N254 in majodali/project-orchestrator-service for it",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1182 at close.",
+      "chosen": "Yes, open a child node under P2-N254 in majodali/project-orchestrator-service for it",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14, to the attached assistant's report of 2026-12-09: a child node in the service; the attached assistant adds it.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended.",
       "standing": false,
       "source": null
     },
