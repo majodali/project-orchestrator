@@ -62,7 +62,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- Verification of A test's result on each criterion (P5-N168) [majodali/project-orchestrator-service] [specified] — T1236
 
 ## In progress, children carry the work
 
@@ -1187,6 +1187,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A criterion may name the automated test that implements it, and the criteria table shows that test's last result and run time, read from the verification tool run's report.
     after P5-N126, P6-N007 · [plan](plans/p5-n128-test-result-on-a-criterion.md), [spec](specs/p5-n128-test-result-on-a-criterion.md)
     Note: Child C of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Entered identified, not specified: where a per-test result comes from is D624, parked and open on P5-N092, its default the service reading a per-test report from the node's tool run at P6-N007's atVerify point. Nothing here pre-empts it, and this node's own plan step writes its criteria once it is answered. Waits for P5-N126, whose criteria field an entry's test name would sit in, and for P6-N007, the tool points, which is planned and unbuilt. The service runs no project command and holds no checkout (P6-N006, P6-N007): this child reads a report, it does not produce one. No fence and no acceptance check, for child A's reasons (D429, D532).
+    - check: **Verification of A test's result on each criterion** (P5-N168, specified) [majodali/project-orchestrator-service]
+      P5-N128 is verified against its outcome.
+      [plan](plans/p5-n128-test-result-on-a-criterion.md), [spec](specs/p5-n128-test-result-on-a-criterion.md)
   - **The live nodes' criteria read from their documents** (P5-N129, done 2026-12-08)
     Every live node past identified whose criteria sit in a document carries them in the field, or is named as skipped with the reason.
     after P5-N126 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)

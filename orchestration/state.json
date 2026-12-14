@@ -49699,6 +49699,27 @@
       "summary": "Reworked T1234's two unmet criteria: a refused GitHub call's reason now names its HTTP status (describe() special-cases ToolRunError, as other seams already do), and the pull request records plainly that no workflow in this repository produces a tool-report artifact, so only the faked reader was exercised.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1236",
+      "node": "P5-N168",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mr7CBT48GCxJeMXnCx",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T08:34:17Z",
+      "closed": null,
+      "base": "01eb6e3c4fb9ff43466027a7b6612979f75ce8d6",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P5-N128 (a test's result on each criterion) against its fifteen criteria at the head of its pull request in majodali/project-orchestrator-service, following the previous round T1234's two unmet criteria.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
