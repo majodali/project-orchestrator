@@ -63581,9 +63581,11 @@
         "No: the node waits for the deploy and the live case before it is verified"
       ],
       "default": "Yes, the same waiver P2-N289 got",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1251 at close.",
+      "chosen": "Yes, the same waiver P2-N289 got",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14 (All decisions approved as recommended): the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. All decisions approved as recommended",
       "standing": false,
       "source": null,
       "parked": true
