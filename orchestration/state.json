@@ -61701,9 +61701,11 @@
         "Something else"
       ],
       "default": "Keep the bounded read: one App call per entry that recorded no `ref`, a refusal answering `null` and saying so in the note",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1224 at close.",
+      "chosen": "Keep the bounded read: one App call per entry that recorded no `ref`, a refusal answering `null` and saying so in the note",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14: as recommended, the default. ",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended, add the deploy-fix node.",
       "standing": false,
       "source": null,
       "parked": true
