@@ -43,6 +43,7 @@ Gated nodes:
 
 - Criteria, verdicts and test results in the process pages (P5-N155) [planned] — T1239
 - Verification of A rework in its own pull request (P2-N279) [specified] — T1241
+- Verification of A read-only tool for the service's own log and stack (P2-N297) [majodali/project-orchestrator-service] [specified] — T1242
 - Deploy restored: the log-read permission without a circular dependency (P2-N299) [majodali/project-orchestrator-service] [identified] — T1238
 - Verification of Checks runs that finish in time and spend few GitHub calls (P2-N296) [majodali/project-orchestrator-service] [specified] — T1240
 
@@ -672,6 +673,9 @@ Documents: [plan](plans/orchestration-service.md).
       One read-only service tool, service_ops_read, answers fixed questions about the service's own log and stack within named caps, writing nothing and leaving no AWS credential in any session.
       after P2-N267 · [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
       Note: The third of P2-N262's four children (the plan's §3 and §4, the specification's §7 to §10): the one tool a diagnosis works through, read-only and bounded, over the service's own log and its own stack and nothing else. No session holds an AWS credential — the function's own execution role makes the call (D148) — and the read is as narrow as D657 settled it. Entered `specified`: its criteria are the parent's 8, 9 and 10, restated here, with the parent's criterion 8 split in two so the permissions table is its own checkable item, and the parent's criterion 15 narrowed to this repository's checks. Two readings a reviewer should know. D674 is parked and open: the `request` subject stands on its default. And the parent's criterion 10 asks for a devops session, while the devops role page is the fourth child, which follows this one; criterion 4 says what the diagnosis is made from instead.
+      - check: **Verification of A read-only tool for the service's own log and stack** (P2-N297, specified) [majodali/project-orchestrator-service]
+        P2-N268 is verified against its outcome.
+        [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
     - **Role page for the agent that diagnoses service errors** (P2-N269, specified)
       A role page says what the diagnosing agent may read, that it holds no AWS credential and which role its sessions take tasks under, with the new power in the risk register and its terms in the vocabulary.
       after P2-N268 · [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
