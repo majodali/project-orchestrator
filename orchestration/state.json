@@ -62910,9 +62910,11 @@
         "An owner-set list only: the path stays inert until orchestration/orchestrator.json names a decision"
       ],
       "default": "The service's own default set, D423 and D704, which standingCloses.citable in orchestration/orchestrator.json replaces when present",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1244 at close.",
+      "chosen": "The service's own default set, D423 and D704, which standingCloses.citable in orchestration/orchestrator.json replaces when present",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14 (D743-D755 all approved as recommended): the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D743-D755 all approved as recommended.",
       "standing": false,
       "source": null
     },
