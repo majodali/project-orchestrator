@@ -66192,6 +66192,16 @@
         "node": "P2-N279"
       },
       "text": "task_close for T1241 on P2-N279 (verify) refused at 2026-12-14T18:30:39Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
+    },
+    {
+      "id": "IE-272",
+      "at": "2026-12-14T18:34:16Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N299"
+      },
+      "text": "task_close for T1247 on P2-N299 (specify) refused at 2026-12-14T18:34:15Z: majodali/project-orchestrator#321 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
     }
   ],
   "flows": {
