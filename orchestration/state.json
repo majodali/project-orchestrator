@@ -2408,7 +2408,10 @@
       "parent": "P6-N068",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1211: Question 1 still not met at ed9fbcf: plan_read with no node answers openDecisions and openTasks whole, and run_read with node answers parkedDecisions' question and chosen, neither reaching the withholding helper. Questions 2-6 met. D709's third child is not on the plan. Rework: route both through workerAccount.ts."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -47780,7 +47783,7 @@
       "id": "T1211",
       "node": "P6-N073",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mun7aaHi6bkbuauc4R",
@@ -47789,13 +47792,40 @@
         "out": null
       },
       "opened": "2026-12-14T06:23:28Z",
-      "closed": null,
+      "closed": "2026-12-14T06:30:58Z",
       "base": "877583a8bb96ad76a1cf4e6a608132175a4fc771",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N068 \"Blind review with no route to the worker's account\" against its specification's questions, including the third child D709 ordered for plan_read's openDecisions/openTasks and run_read's parkedDecisions.",
+      "summary": "Question 1 still not met at ed9fbcf: plan_read with no node answers openDecisions and openTasks whole, and run_read with node answers parkedDecisions' question and chosen, neither reaching the withholding helper. Questions 2-6 met. D709's third child is not on the plan. Rework: route both through workerAccount.ts.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Q1 unmet at ed9fbcf: bare plan_read answers openDecisions and openTasks as whole records (stateTools.ts:1618-1619); that branch reads no session and no setting."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Q1 unmet: run_read with node answers parkedDecisions {id, question, chosen} for every parked decision, no session and no setting check (stateTools.ts:6332-6337). D626 on P6-N050 was that shape."
+        },
+        {
+          "kind": "process",
+          "text": "D709 ordered a third child under P6-N068; the plan carries only P6-N069, P6-N070 and this check node, and no task is open for one."
+        },
+        {
+          "kind": "defect",
+          "text": "Withholding is wired per call site (claimEnvelope.ts:140, stateTools.ts:1556, 1684, 2813), so a new answer carrying a decision or task record leaks by default; no test asserts the set of sites."
+        },
+        {
+          "kind": "documentation",
+          "text": "task-loop.md's 'What this node does not close' names only the two routes outside the service, not bare plan_read and run_read; the third child should carry that sentence."
+        },
+        {
+          "kind": "documentation",
+          "text": "task-loop.md says withholdWorkerAccount is 'false ... in this project's own file', but orchestration/orchestrator.json carries no review key at all; absent reads as the default."
+        }
+      ],
+      "verdictsAbsent": true
     },
     {
       "id": "T1212",
@@ -62121,6 +62151,26 @@
         "node": "P2-N289"
       },
       "text": "D717/D721 defer c11 and the re-fire criterion to follow-up child nodes the attached assistant was to add; neither existed at this re-fire, leaving c11 unresolved on P2-N289."
+    },
+    {
+      "id": "IE-228",
+      "at": "2026-12-14T06:30:58Z",
+      "source": "session",
+      "by": "session_015Vm2Mun7aaHi6bkbuauc4R",
+      "place": {
+        "node": "P6-N073"
+      },
+      "text": "A failed higher review makes an interior node offer execute (loop.ts:320-321), though D709's remedy is a third child, a break down: the role the rework offers does not match the work it names."
+    },
+    {
+      "id": "IE-229",
+      "at": "2026-12-14T06:30:58Z",
+      "source": "session",
+      "by": "session_015Vm2Mun7aaHi6bkbuauc4R",
+      "place": {
+        "node": "P6-N073"
+      },
+      "text": "The project's finding-kind set is in no project file; a reviewer must read DEFAULT_FINDING_KINDS in the service's src/measure/settings.ts to learn which kinds a close will accept."
     }
   ],
   "flows": {

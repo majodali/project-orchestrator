@@ -30,13 +30,13 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- Blind review with no route to the worker's account (P6-N068) [verifying]
 - A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A rework in its own pull request (P2-N254) [verifying]
 
 ## In flight
 
-- Verification of Blind review with no route to the worker's account (P6-N073) [specified] — T1211
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [identified] — T1217
 - Verification of Workflow runs awaiting the owner's approval shown in the UI (P5-N154) [majodali/project-orchestrator-service] [specified] — T1214
 - A rework head after a needs-judgment close (P2-N295) [majodali/project-orchestrator-service] [identified] — T1218
@@ -47,7 +47,6 @@ Gated nodes:
 ## In progress, children carry the work
 
 - Requirements for adoption by Allegro (P6-N001) [broken-down]
-- Blind review with no route to the worker's account (P6-N068) [verifying]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
@@ -88,6 +87,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of Blind review with no route to the worker's account (P6-N073) [specified] — T1211: Question 1 still not met at ed9fbcf: plan_read with no node answers openDecisions and openTasks whole, and run_read with node answers parkedDecisions' question and chosen, neither reaching the withholding helper. Questions 2-6 met. D709's third child is not on the plan. Rework: route both through workerAccount.ts.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of A rework in its own pull request (P2-N279) [specified] — T1176: Blocked. D698 answered that D617 is not discharged: the re-offered execute step takes the rework rule under this node. Unmet: implementer.md lines 47 and 140, task-loop.md line 203 and the rework record still say a re-offered step stays on its pull request, and the deployed service answers it no head. The outcome's four limbs are met.
 - Verification of The stored prompts' rules on the role pages (P2-N288) [specified] — T1184: Criterion 3 not met. Against the five prompts' real text (docs/plans/p2-n265-stored-prompts.md, D701): the service implementer's "clone majodali/project-orchestrator read-only" paragraph has no disposition, and eight triager lines (service_identity, payload-as-data, the "Fire: too many bare attempts" closing, highlights_set, report form, never-call, never-edit/push/merge, no-resend) have no table row. Thirteen other criteria met.
@@ -1444,7 +1444,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's task loop, how-we-work page, vocabulary and reviewer page carry the blind read, the worker-raised decision, the window and the two routes the service does not close, and the service pin carries child A.
     after P6-N069 · [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
     Note: Child B of P6-N068 (its specification, The children as field values). Criteria: the ten of Criteria of child B, the pages, in docs/specs/p6-n068-no-route-to-the-worker.md, carried on this node. Waits for P6-N069 (RU-018, a real dependency): it describes what P6-N069 enforces, and criterion 7's service pin must carry that commit. Fence p6-n006-pages-and-copies, the existing derived fence that reaches plugin/agents/, so the generated copy of the reviewer's page is synced in the same pull request (D580, D665); no new fence is added. No acceptance check (D532). D692 and D693 are parked on the parent; criteria 2 and 4 follow their defaults and are met by whichever way each answer falls.
-  - check: **Verification of Blind review with no route to the worker's account** (P6-N073, specified)
+  - check: **Verification of Blind review with no route to the worker's account** (P6-N073, specified, blocked: T1211: Question 1 still not met at ed9fbcf: plan_read with no node answers openDecisions and openTasks whole, and run_read with node answers parkedDecisions' question and chosen, neither reaching the withholding helper. Questions 2-6 met. D709's third child is not on the plan. Rework: route both through workerAccount.ts.)
     P6-N068 is verified against its outcome.
     [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
   - **Blind review: no worker-raised decision in plan_read or run_read** (P6-N076, identified) [majodali/project-orchestrator-service]
