@@ -51257,6 +51257,27 @@
       "summary": "Below a quarter of the GitHub allowance, answer the view's plan/PR-check state from a kept last reading, with its age shown.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1259",
+      "node": "P2-N293",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsxCkRtpybLibPhwVB",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T22:10:14Z",
+      "closed": null,
+      "base": "d72455c3fa55ebb5397e7d5309685f9d954c2671",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P2-N293: refine the eleven criteria from the plan step to the depth the execute step needs, set the fence, next step and acceptance check, and deliver the specification.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
