@@ -6683,6 +6683,26 @@
       "note": "Proposed by the triager (improvement_group) from 4 entries under cause \"cross-repository-claim\": Work or reading in a second repository the session could not reach or claim. (entries: IE-4, IE-14, IE-88, IE-105)."
     },
     {
+      "id": "P5-N164",
+      "kind": "work",
+      "title": "Repeat cause: tool-count-test",
+      "outcome": "A test that hardcodes the number of tools, failing main or colliding between branches (P2-N280).",
+      "stage": "identified",
+      "parent": "P5-N101",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-14T07:53:36Z",
+      "done": null,
+      "note": "Proposed by the triager (improvement_group) from 4 entries under cause \"tool-count-test\": A test that hardcodes the number of tools, failing main or colliding between branches (P2-N280). (entries: IE-29, IE-46, IE-47, IE-111)."
+    },
+    {
       "id": "P5-N135",
       "kind": "work",
       "title": "Title round due",
@@ -61928,7 +61948,10 @@
       "place": {
         "node": "P2-N233"
       },
-      "text": "test/loopFixes.test.ts:1468 hardcodes tools/list length 28; PR #190 (P5-N099, line_set) made the real count 29, failing Test on main itself since that merge (commit 110584f)."
+      "text": "test/loopFixes.test.ts:1468 hardcodes tools/list length 28; PR #190 (P5-N099, line_set) made the real count 29, failing Test on main itself since that merge (commit 110584f).",
+      "cause": "tool-count-test",
+      "causeReason": "A test that hardcodes the number of tools, failing main or colliding between branches (P2-N280).",
+      "node": "P5-N164"
     },
     {
       "id": "IE-30",
@@ -62140,7 +62163,10 @@
       "place": {
         "node": "P6-N061"
       },
-      "text": "P6-N056's round-1 verification failed on drift it did not cause: #190 added a 29th tool without updating loopFixes.test.ts, leaving main red and costing this node a rework round."
+      "text": "P6-N056's round-1 verification failed on drift it did not cause: #190 added a 29th tool without updating loopFixes.test.ts, leaving main red and costing this node a rework round.",
+      "cause": "tool-count-test",
+      "causeReason": "A test that hardcodes the number of tools, failing main or colliding between branches (P2-N280).",
+      "node": "P5-N164"
     },
     {
       "id": "IE-47",
@@ -62150,7 +62176,10 @@
       "place": {
         "node": "P6-N061"
       },
-      "text": "Two live branches fix the same loopFixes.test.ts tool-count assertion to different numbers (29 on t1040, 30 on t1041), with nothing coordinating them."
+      "text": "Two live branches fix the same loopFixes.test.ts tool-count assertion to different numbers (29 on t1040, 30 on t1041), with nothing coordinating them.",
+      "cause": "tool-count-test",
+      "causeReason": "A test that hardcodes the number of tools, failing main or colliding between branches (P2-N280).",
+      "node": "P5-N164"
     },
     {
       "id": "IE-48",
@@ -62949,7 +62978,10 @@
       "place": {
         "node": "P5-N118"
       },
-      "text": "loopFixes.test.ts asserted 33 tools / 4 review criteria; main already had 35 tools before this PR, both counts unmaintained by prior PRs."
+      "text": "loopFixes.test.ts asserted 33 tools / 4 review criteria; main already had 35 tools before this PR, both counts unmaintained by prior PRs.",
+      "cause": "tool-count-test",
+      "causeReason": "A test that hardcodes the number of tools, failing main or colliding between branches (P2-N280).",
+      "node": "P5-N164"
     },
     {
       "id": "IE-112",

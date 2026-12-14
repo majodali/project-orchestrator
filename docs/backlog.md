@@ -333,6 +333,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Repeat cause: stale-or-quiet-task** (P5-N161) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Repeat cause: main-moved** (P5-N162) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Repeat cause: cross-repository-claim** (P5-N163) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
+- [ ] **Repeat cause: tool-count-test** (P5-N164) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Title round due** (P5-N135) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Improved project model: outcomes, evidence and dependencies** (P3-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/comprehension-and-continuous-implementation.md), [spec](specs/p3-n001-comprehension-and-continuous-implementation.md).
 - [ ] **Common risk catalogue** (P3-N003) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p3-n003-common-risk-catalogue.md), [spec](specs/p3-n003-common-risk-catalogue.md).

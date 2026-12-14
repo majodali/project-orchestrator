@@ -39,6 +39,7 @@ Gated nodes:
 - Repeat cause: stale-or-quiet-task (P5-N161): start needs the owner's approval
 - Repeat cause: main-moved (P5-N162): start needs the owner's approval
 - Repeat cause: cross-repository-claim (P5-N163): start needs the owner's approval
+- Repeat cause: tool-count-test (P5-N164): start needs the owner's approval
 - Title round due (P5-N135): start needs the owner's approval
 - Article 8 amendment proposal (P3-N012): Waits until the owner has carried P4-N026's upstream batch, so one batch is in flight at a time (D214, 2026-11-30). The owner lifts this hold when that batch is carried; it cannot be an `after` entry, because P4-N026 is done.
 - This project's nodes in the outcome-and-edge form (P3-N008): owner review of the plan
@@ -1316,6 +1317,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   - **Repeat cause: cross-repository-claim** (P5-N163, identified)
     Work or reading in a second repository the session could not reach or claim.
     Note: Proposed by the triager (improvement_group) from 4 entries under cause "cross-repository-claim": Work or reading in a second repository the session could not reach or claim. (entries: IE-4, IE-14, IE-88, IE-105).
+  - **Repeat cause: tool-count-test** (P5-N164, identified)
+    A test that hardcodes the number of tools, failing main or colliding between branches (P2-N280).
+    Note: Proposed by the triager (improvement_group) from 4 entries under cause "tool-count-test": A test that hardcodes the number of tools, failing main or colliding between branches (P2-N280). (entries: IE-29, IE-46, IE-47, IE-111).
 - **Title round due** (P5-N135, identified)
   A new title round reads the whole tree again, due by node count or time since the last round.
   Note: Due when either holds: 100 nodes added since the 2026-12-06 round, or 30 days since that date (2026-12-06, so by 2027-01-05). The 2026-12-06 round's highest node identifier in each plan line: P1-N017, P2-N253, P3-N032, P4-N079, P5-N101, P6-N047. Entered at the applying task's close (T1034), per docs/specs/p5-n093-whole-tree-titles.md, *The next round*.
