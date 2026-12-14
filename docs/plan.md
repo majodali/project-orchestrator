@@ -43,13 +43,12 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Role page for the agent that diagnoses service errors (P2-N269) [executing]
-- Offered steps fired without waiting for the next write (P2-N293) [majodali/project-orchestrator-service] [identified]
 - UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [identified]
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [planned]
 
 ## In flight
 
-None.
+- Offered steps fired without waiting for the next write (P2-N293) [majodali/project-orchestrator-service] [identified] — T1251
 
 ## In progress, children carry the work
 

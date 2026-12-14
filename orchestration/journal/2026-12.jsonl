@@ -6249,3 +6249,4 @@
 {"ts":"2026-12-14T21:36:50Z","event":"step-offered","node":"P2-N300","step":"specify"}
 {"ts":"2026-12-14T21:36:59Z","event":"fired","node":"P2-N300","step":"specify","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
 {"ts":"2026-12-14T21:36:59Z","event":"fired-session","node":"P2-N300","step":"specify","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2MtL3QDQduQ6N19UMe5","sessionUrl":"https://claude.ai/code/cse_015Vm2MtL3QDQduQ6N19UMe5"}
+{"ts":"2026-12-14T21:37:14Z","event":"state-written","task":"T1251","node":"P2-N293","stage":null,"role":null,"model":null,"session":"session_015Vm2MqabSDKbZ8vbHdzUcZ","ref":"fbd4c07cb74722c76b101485b527cb9df41efa8c","note":"task_open T1251 on P2-N293, plan: Plan P2-N293: name the cause of the 2026-12-08 standstill from the journal and logs, and design a fire check that re-runs an offered step within a stated time with no new write."}
