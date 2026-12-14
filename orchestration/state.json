@@ -61992,10 +61992,10 @@
     "P6": 77
   },
   "highlights": {
-    "text": "2026-12-08. Three asks wait on you in the assistant session: merge pull request 284, the fifty-write run on P2-N276, and the service’s GitHub allowance, which ran out at 16:05 UTC. Done: writes now answer as soon as they commit (service 081b3f7, P2-N276); D423 is a standing rule; D423 closures: 105.",
-    "at": "2026-12-08T16:35:09Z",
+    "text": "2026-12-14. Waiting on you in the assistant session: thirteen decisions (D730 to D742), six duplicate \"Repeat cause\" nodes to remove, pull request 316 to merge, and your four steps for orchestrator.collab-build.net against service pull request 242. Plan: 554 done, 12 in flight. The assistant checks every two hours for offered steps that were not fired.",
+    "at": "2026-12-14T10:51:25Z",
     "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "ddb195d578be21fe35a9852d27528436b8eee39c"
+    "sha": "5167d6684cb87828b2bc0d6f41cf08142d82aadd"
   },
   "lines": {
     "P1": {
