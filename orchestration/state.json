@@ -16470,10 +16470,7 @@
       "parent": "P2-N294",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1269: Verification failed. Criterion 5 not met: above the threshold the node panel now makes one extra orchestrator.json read (4 reads before this node, 5 at the head), measured at both commits. Criterion 16 not met: PR #253 records no call measurement and #251's figures no longer match the head. The other sixteen are met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -52306,7 +52303,8 @@
       "pr": "majodali/project-orchestrator-service#253",
       "summary": "Rework fixing T1266's two unmet criteria: settings-text reuse now keys off read.fromReading, not requestedRef, restoring the above-threshold call count to 6 round trips (criterion 5); added a test asserting a version poll never refreshes the kept reading (criterion 10), and closed the criterion-5 test gap. Full suite, build, lint, format, sam validate and browser checks all green.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#254"
     },
     {
       "id": "T1269",
@@ -52539,7 +52537,7 @@
       "id": "T1273",
       "node": "P2-N294",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mu1opigUhsCCbjk3U5",
@@ -52548,11 +52546,11 @@
         "out": null
       },
       "opened": "2026-12-14T23:18:54Z",
-      "closed": null,
+      "closed": "2026-12-14T23:44:15Z",
       "base": "1090bf56ea4f736db46ffbfeec5f41063025185d",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix the node-panel's extra orchestrator.json read above threshold (criterion 5) and record PR #253's call measurement, reconciling with #251's stale figures (criterion 16).",
+      "ref": "5bd22f16b76d1660d51fb4adb3681cc2de48136d",
+      "pr": "majodali/project-orchestrator-service#254",
+      "summary": "Rework fixing T1269's two unmet criteria: the panel's primary read no longer fetches settings it would discard above the threshold (criterion 5 restored: 51 calls/10 requests, matching the pre-node baseline); its fallback warms the kept reading from its own fetched text, so a panel visited alone still benefits below threshold. Criterion 16 remeasured and recorded in the pull request.",
       "notes": null,
       "taken": "service"
     }
