@@ -50182,7 +50182,7 @@
       "id": "T1243",
       "node": "P2-N292",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsarMuKm64ZmQ9eLYT",
@@ -50191,13 +50191,107 @@
         "out": null
       },
       "opened": "2026-12-14T18:16:30Z",
-      "closed": null,
+      "closed": "2026-12-14T18:26:06Z",
       "base": "aec92441267a68129456be23a84ca5539129b28b",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N290 \"UI served under the owner's domain\" against its fourteen criteria, now that D742's owner steps are done: measure criteria 1, 4, 6, 7, 10 and 14 against the live domain.",
+      "summary": "Eight criteria met in source at the merged #242 (da5766c). Six (1, 4, 6, 7, 10, 14) still unmeasurable: Deploy has been red since ea4fcb3 (circular dependency, P2-N299), production serves ed9fbcf of 2026-12-08, so the merge is not live and orchestrator.collab-build.net is NXDOMAIN. Asked how P2-N292 should wait.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "Deploy has been red since ea4fcb3: production serves ed9fbcf of 2026-12-08 (session start hook's /health read), so P2-N290's merge da5766c is not live and the domain cannot be created (P2-N299)."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criteria 1, 4, 6, 7, 10 and 14 are unmeasurable for the third round running: orchestrator.collab-build.net is NXDOMAIN and no deploy carries the four resources."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 10 wants the Ops apply run recorded in docs/ops-apply-first-run.md's form; the file names no P2-N290 run and both execute tasks are closed, so no open task can write it."
+        },
+        {
+          "kind": "process",
+          "text": "D742's step 2 is done (da5766c on main). Steps 1, 3 and 4 cannot be confirmed from here: the Actions API is refused through this session's proxy, so no run or repository variable is readable."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 7 ends in a sign-in and a write through the view at the new address, which the reviewer's page sends to an attached assistant session; no verify round can close it alone."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "not-assessed",
+          "text": "orchestrator.collab-build.net is NXDOMAIN (getaddrinfo -2) while collab-build.net answers NODATA (-5), so DNS works and the record is absent. No request made to production."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "template.yaml 824-832: DomainName !Ref DomainName identical to the one DomainValidationOptions entry, ValidationMethod DNS, HostedZoneId !Ref HostedZoneId, no SubjectAlternativeNames key."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "Four resources, each Condition: HasDomain; mapping DependsOn HttpApiApiGatewayDefaultStage; the comment at 807 names P2-N290 and the owner's instruction; no \"plan decision 9\" left; SAM lint green."
+        },
+        {
+          "id": "4",
+          "verdict": "not-assessed",
+          "text": "preview.yml names neither variable (grep: no match), but no deploy has run since the merge: production serves ed9fbcf, four merges behind, and I hold no AWS credentials to list stack resources."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "Both parameters Default: \"\"; deploy.sh omits each override when empty on HELD_STATE's pattern; deploy.yml deploy-job env lines 72-73 read vars.SERVICE_*; grep src/ names one pre-existing fixture line."
+        },
+        {
+          "id": "6",
+          "verdict": "not-assessed",
+          "text": "DisableExecuteApiEndpoint appears only in comments, never set; no .mcp.json, prompt or webhook touched; plan §5 lists the moves. The $ENDPOINT answers with the domain live cannot be taken."
+        },
+        {
+          "id": "7",
+          "verdict": "not-assessed",
+          "text": "Source half met: no Domain on the cookie, routes.ts compares Origin with new URL(c.req.url).host, CSP connect-src is 'self' plus defaultMarkerOrigin(). Sign-in at the new address not exercisable."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "The four statements match the specification's §2 statement for statement, Z04175281CT9DYM7Y5IRL substituted; the preview document carries the three denials; COVERED_RESOURCE_TYPES gains four rows."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "jq -c . | wc -c = 7,328 of 10,240, measured here; the boundary's four statements compare byte-identical to the deploy role's by JSON equality; runbook O11(h) is the owner's paste step."
+        },
+        {
+          "id": "10",
+          "verdict": "not-assessed",
+          "text": "docs/ops-apply-first-run.md names no P2-N290 run or Sid; its last commit (49d70a7) predates this node. No Ops apply run exists to read, and no open task could write the record."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "Runbook: removal clears both variables and names the four deletions in dependency order; the console Cancel-update step with its reason; \"Which address to use\" (line 600) names the new address."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "test/deployScriptOwnerDomain.test.ts, in deployScriptHeldState's form; I ran it with the coverage test in a read-only clone: 2 files, 23 tests passed."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "git show bd10866 -- test/ removes no line; the one existing test gains 17; seven service checks green on #242; state check green on #304 and #306; no service-owned file changed."
+        },
+        {
+          "id": "14",
+          "verdict": "not-assessed",
+          "text": "The runbook records an expected $0.00/month with its reasoning; no billing period can have run with the domain live, the domain not existing."
+        }
+      ]
     },
     {
       "id": "T1244",
@@ -62305,6 +62399,37 @@
       "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D747",
+      "node": "P2-N292",
+      "question": "Deploy has been red since service commit ea4fcb3: the runs for ea4fcb3 and 4edd420 failed at the changeset with a circular dependency between McpFunction and McpFunctionRole (node P2-N299, planned today), and production still serves ed9fbcf of 2026-12-08. P2-N290's own merge (#242, da5766c) is therefore not live, and setting SERVICE_DOMAIN_NAME and SERVICE_HOSTED_ZONE_ID cannot create the certificate, the domain, the mapping or the alias record until that fix deploys. This is the third round that could not measure criteria 1, 4, 6, 7, 10 and 14. How should this verification wait?",
+      "options": [
+        "Hold P2-N292 until the domain is live: lift the hold once P2-N299's fix is deployed and steps 1, 3 and 4 of the plan's §4 are done, so no further verify round fires meanwhile",
+        "Record P2-N299 as a dependency of P2-N292, so the verify step re-offers by itself once the deploy fix is done and the owner's steps follow",
+        "Take D715's option B after all: close P2-N290 now with criteria 1, 4, 6, 7, 10 and 14 recorded not assessed, and measure them in a follow-up node once the domain is live"
+      ],
+      "default": "Hold P2-N292 until the domain is live, lifting the hold after P2-N299 deploys and steps 1, 3 and 4 are done; unanswered, every fire returns the same six criteria unmeasured at the cost of a session",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1243 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D748",
+      "node": "P2-N292",
+      "question": "Criterion 10 asks that the four statements reach AWS through Ops apply, with the run id, the plan diff naming the new Sids and your approval recorded in docs/ops-apply-first-run.md's form. That file carries no P2-N290 run (its last commit, 49d70a7, predates this node), and both of P2-N290's execute tasks are closed, so no open task can write the record. Who writes it once the Ops apply run happens?",
+      "options": [
+        "A rework execute round on P2-N290 appends the record to docs/ops-apply-first-run.md after the run, and the next verify round reads it there",
+        "The run is recorded in this check node's review round instead, and criterion 10 is met by the reviewer's own reading of the run"
+      ],
+      "default": "A rework execute round on P2-N290 writes the record after the Ops apply run; the next verify round reads it there",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1243 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -65735,6 +65860,36 @@
         "node": "P2-N300"
       },
       "text": "task_close for T1244 on P2-N300 (plan) refused at 2026-12-14T18:24:57Z: majodali/project-orchestrator#320 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
+    },
+    {
+      "id": "IE-267",
+      "at": "2026-12-14T18:26:06Z",
+      "source": "session",
+      "by": "session_015Vm2MsarMuKm64ZmQ9eLYT",
+      "place": {
+        "node": "P2-N292"
+      },
+      "text": "gh api .../actions/runs and .../actions/variables are refused through this session's proxy, so a reviewer cannot read Deploy runs or repository variables."
+    },
+    {
+      "id": "IE-268",
+      "at": "2026-12-14T18:26:06Z",
+      "source": "session",
+      "by": "session_015Vm2MsarMuKm64ZmQ9eLYT",
+      "place": {
+        "node": "P2-N292"
+      },
+      "text": "gh has no GitHub access to majodali/project-orchestrator-service in this session; a read-only clone over HTTPS worked, so only the API paths are lost."
+    },
+    {
+      "id": "IE-269",
+      "at": "2026-12-14T18:26:06Z",
+      "source": "session",
+      "by": "session_015Vm2MsarMuKm64ZmQ9eLYT",
+      "place": {
+        "node": "P2-N292"
+      },
+      "text": "P2-N292 has now fired four verify rounds since 2026-12-08 on the same six unmeasurable criteria; a node whose criteria need a live deployment should be held, not re-offered on a timer."
     }
   ],
   "flows": {
