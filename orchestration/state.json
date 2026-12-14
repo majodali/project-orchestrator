@@ -50874,6 +50874,27 @@
       "summary": "Plan P2-N294: the UI answering the plan and pull-request check state from its last reading when the GitHub allowance runs low, with the reading's age shown. Deliver title, outcome, criteria, estimate and a plan document.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1253",
+      "node": "P2-N300",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtL3QDQduQ6N19UMe5",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T21:38:28Z",
+      "closed": null,
+      "base": "d83a8bd395db4730866f3940bf73a699f0f75ef8",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P2-N300: settle the criteria at execute depth for closing a decision by citing a standing decision, name the fence, the next step and the tools.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
