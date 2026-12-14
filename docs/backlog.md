@@ -110,6 +110,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **A test's result on each criterion** (P5-N128) [majodali/project-orchestrator-service] — When: 2026-12-14. Status: done. Pointer: [plan](plans/p5-n128-test-result-on-a-criterion.md), [spec](specs/p5-n128-test-result-on-a-criterion.md).
 - [x] **The live nodes' criteria read from their documents** (P5-N129) — When: 2026-12-08. Status: done. Pointer: [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md).
 - [x] **Recurring review of all node titles** (P5-N093) — When: 2026-12-08. Status: done. Pointer: [plan](plans/p5-n093-whole-tree-titles.md), [spec](specs/p5-n093-whole-tree-titles.md).
+- [x] **Workflow runs awaiting the owner's approval shown in the UI** (P5-N096) [majodali/project-orchestrator-service] — When: 2026-12-14. Status: done. Pointer: [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md).
 - [x] **Deployments waiting for your approval, listed on the plan page** (P5-N107) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md).
 - [x] **A waiting deployment in your queue and marked on its node** (P5-N108) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md).
 - [x] **The deployment wait's row in the vocabulary** (P5-N109) — When: 2026-12-07. Status: done. Pointer: [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md).
@@ -324,7 +325,6 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **A status shown on each criterion** (P5-N092) [majodali/project-orchestrator-service] — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md).
 - [ ] **The criteria in notes moved into the field on the live plan** (P5-N134) — When: not dated. Status: executing, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Criteria, verdicts and test results in the process pages** (P5-N155) — When: not dated. Status: planned, in flight. Pointer: [plan](plans/p5-n155-criteria-in-the-process-pages.md).
-- [ ] **Workflow runs awaiting the owner's approval shown in the UI** (P5-N096) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, waiting on the owner. Pointer: [plan](plans/p5-n096-deployment-wait.md), [spec](specs/p5-n096-deployment-wait.md).
 - [ ] **Repeat cause: session-permission-refusal** (P5-N156) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Repeat cause: main-moved** (P5-N162) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Repeat cause: cross-repository-claim** (P5-N163) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
