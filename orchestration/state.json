@@ -59186,9 +59186,11 @@
         "Reopen this node's execute step for a second round that adds criterion 10 to this same pull request"
       ],
       "default": "Split criterion 10 into its own child node, specified on its own, so this pull request's pass is verified against the other nineteen criteria without waiting on a design this execute step did not do",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1197 at close.",
+      "chosen": "Split criterion 10 into its own child node",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14, to the attached assistant's report of 2026-12-09: criterion 10 becomes its own child node; the attached assistant adds it.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended.",
       "standing": false,
       "source": null
     },
