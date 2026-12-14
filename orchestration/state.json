@@ -6723,6 +6723,26 @@
       "note": "Proposed by the triager (improvement_group) from 5 entries under cause \"fence-not-applied\": A fence a node needed was missing or too narrow. (entries: IE-35, IE-80, IE-112, IE-139, IE-140)."
     },
     {
+      "id": "P5-N166",
+      "kind": "work",
+      "title": "Repeat cause: answer-over-output-cap",
+      "outcome": "A tool answer too long for a session to read whole.",
+      "stage": "identified",
+      "parent": "P5-N101",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-14T07:53:55Z",
+      "done": null,
+      "note": "Proposed by the triager (improvement_group) from 5 entries under cause \"answer-over-output-cap\": A tool answer too long for a session to read whole. (entries: IE-50, IE-54, IE-78, IE-119, IE-216)."
+    },
+    {
       "id": "P5-N135",
       "kind": "work",
       "title": "Title round due",
@@ -62238,7 +62258,10 @@
       "place": {
         "node": "P5-N093"
       },
-      "text": "task_close's asks items carry no summary field, so a decision it opens (D594) falls back to the question cut at 200 chars mid-word, failing specs that require a short plain summary."
+      "text": "task_close's asks items carry no summary field, so a decision it opens (D594) falls back to the question cut at 200 chars mid-word, failing specs that require a short plain summary.",
+      "cause": "answer-over-output-cap",
+      "causeReason": "A tool answer too long for a session to read whole.",
+      "node": "P5-N166"
     },
     {
       "id": "IE-51",
@@ -62287,7 +62310,10 @@
       "place": {
         "node": "P5-N137"
       },
-      "text": "plan_read with no arguments answers about 64,700 characters, over this session's tool-output cap; the fence registry was only readable from the saved result file."
+      "text": "plan_read with no arguments answers about 64,700 characters, over this session's tool-output cap; the fence registry was only readable from the saved result file.",
+      "cause": "answer-over-output-cap",
+      "causeReason": "A tool answer too long for a session to read whole.",
+      "node": "P5-N166"
     },
     {
       "id": "IE-55",
@@ -62593,7 +62619,10 @@
       "place": {
         "tool": "measures_read"
       },
-      "text": "measures_read's answer runs past 60,000 characters: costPerNodeDone lists every node and every no-cost task in all five windows. Reading one measure costs a session a large part of its context, so sessions will avoid the measures."
+      "text": "measures_read's answer runs past 60,000 characters: costPerNodeDone lists every node and every no-cost task in all five windows. Reading one measure costs a session a large part of its context, so sessions will avoid the measures.",
+      "cause": "answer-over-output-cap",
+      "causeReason": "A tool answer too long for a session to read whole.",
+      "node": "P5-N166"
     },
     {
       "id": "IE-79",
@@ -63105,7 +63134,10 @@
       "place": {
         "node": "P2-N275"
       },
-      "text": "The claim's envelope cut PR #221's description mid-list, and criteria 1 and 5 turn on what it lists, so the repository had to be attached to read the description from the GitHub API."
+      "text": "The claim's envelope cut PR #221's description mid-list, and criteria 1 and 5 turn on what it lists, so the repository had to be attached to read the description from the GitHub API.",
+      "cause": "answer-over-output-cap",
+      "causeReason": "A tool answer too long for a session to read whole.",
+      "node": "P5-N166"
     },
     {
       "id": "IE-120",
@@ -64279,7 +64311,10 @@
       "place": {
         "node": "P2-N290"
       },
-      "text": "plan_read with no arguments answered 84,128 characters, over the reply cap, so the fence registry had to be read from a spilled file with jq."
+      "text": "plan_read with no arguments answered 84,128 characters, over the reply cap, so the fence registry had to be read from a spilled file with jq.",
+      "cause": "answer-over-output-cap",
+      "causeReason": "A tool answer too long for a session to read whole.",
+      "node": "P5-N166"
     },
     {
       "id": "IE-217",
