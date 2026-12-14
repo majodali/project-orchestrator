@@ -66765,6 +66765,16 @@
         "node": "P2-N294"
       },
       "text": "task_open for P2-N294 answered \"Error POSTing to endpoint: Internal Server Error\" although the claim had landed: plan_read showed T1252 open under this session."
+    },
+    {
+      "id": "IE-280",
+      "at": "2026-12-14T21:45:51Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N300"
+      },
+      "text": "task_close for T1253 on P2-N300 (specify) refused at 2026-12-14T21:45:50Z: majodali/project-orchestrator#326 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
     }
   ],
   "flows": {
