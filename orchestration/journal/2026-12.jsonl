@@ -6111,3 +6111,4 @@
 {"ts":"2026-12-14T18:11:35Z","event":"state-written","task":null,"node":"P2-N296","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"8d2c0c046aa7e965822e1730379b899ddd0aaa3f","note":"decision_close D740: Extend the waiver to c10's second half, recorded on the node after the deploy with the other six, and close D738 the same way [no task; the owner's instruction: \"All asks agreed as recommended, add the deploy-fix node.\"]"}
 {"ts":"2026-12-14T18:11:35Z","event":"step-offered","node":"P2-N296","step":"verify"}
 {"ts":"2026-12-14T18:11:45Z","event":"fired","node":"P2-N296","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
+{"ts":"2026-12-14T18:11:45Z","event":"fired-session","node":"P2-N296","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","sessionId":"cse_015Vm2Mry1b2udJ5xCYRZ8hm","sessionUrl":"https://claude.ai/code/cse_015Vm2Mry1b2udJ5xCYRZ8hm"}
