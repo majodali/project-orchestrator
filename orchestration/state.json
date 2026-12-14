@@ -61838,9 +61838,11 @@
         "No: re-verify now and close the node with those six recorded not-assessed, which is D715's option B, leaving the domain unbuilt until a later node"
       ],
       "default": "Yes: the same four steps D725 settled, against #242 in place of #241, in D713's order; the re-offered verify step then measures the six against the live domain. Nothing moves until this is answered.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1233 at close.",
+      "chosen": "Yes: paste the new boundary version, merge #242 by hand under the owner-approves rule, approve the Ops apply run, then set SERVICE_DOMAIN_NAME=orchestrator.collab-build.net and SERVICE_HOSTED_ZONE_ID=Z04175281CT9DYM7Y5IRL; the re-offered verify step then measures criteria 1, 4, 6, 7, 10 and 14 against the live domain",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14: as recommended, the default. The owner is working through the four steps against service pull request 242.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended, add the deploy-fix node.",
       "standing": false,
       "source": null
     },
