@@ -16,6 +16,7 @@ Open decisions:
 - D731 on Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service]: run_read's `session` means "whose runs to answer" in its session-alone form and is unused with `node`. Read it there as the caller's own for the withholding, add a second input key, or withhold with no session read at all? Default: Read run_read's existing session as the caller's own in the node form, its description saying both readings
 - D732 on Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service]: P6-N076 writes only to the service repository, so the pages' count of the reads, the boundary paragraph's two rendered files (docs/plan.md, docs/plan-register.md) and the service pin have nowhere to go. Add a fourth child under P6-N068? Default: Add a fourth child in majodali/project-orchestrator, after P6-N076, with the fence p6-n006-pages-and-copies
 - D733 on Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service]: P6-N068's eighteen criteria name three surfaces. Leave them unchanged, with P6-N076's ten standing beside them at the same check node, or amend its criteria 9 and 12 to name five reads? Default: Leave P6-N068's eighteen unchanged; the check node reads both lists
+- D734 on Verification of Blind review with no route to the worker's account (P6-N073): P6-N068's verification fails on work that belongs to P6-N076, in majodali/project-orchestrator-service, which is planned but not executed. A blocked close offers P6-N068 execute again, and that round can only repeat T1221, which found nothing it could do in majodali/project-orchestrator and closed closed on a misread. How should the node wait for its third child? Default: Hold P6-N073 until P6-N076 is done - set P6-N073's after to P6-N076 so verify is offered only once the remedy has landed
 
 Gated nodes:
 
@@ -37,13 +38,13 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- Blind review with no route to the worker's account (P6-N068) [verifying]
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
 - A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 
 ## In flight
 
-- Verification of Blind review with no route to the worker's account (P6-N073) [specified] — T1225
 - A rework head after a needs-judgment close (P2-N295) [majodali/project-orchestrator-service] [planned] — T1224
 - A read-only tool for the service's own log and stack (P2-N268) [majodali/project-orchestrator-service] [executing] — T1222
 - Checks runs that finish in time and spend few GitHub calls (P2-N289) [majodali/project-orchestrator-service] [verifying] — T1226
@@ -52,7 +53,6 @@ Gated nodes:
 ## In progress, children carry the work
 
 - Requirements for adoption by Allegro (P6-N001) [broken-down]
-- Blind review with no route to the worker's account (P6-N068) [verifying]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
@@ -89,6 +89,7 @@ Gated nodes:
 
 ## Blocked
 
+- Verification of Blind review with no route to the worker's account (P6-N073) [specified] — T1225: Question 1 still not met at service main ea4fcb3: bare plan_read's openDecisions/openTasks (stateTools.ts:1618) and run_read's parkedDecisions (:6332) reach no withholding helper. D709's remedy P6-N076 is planned, never executed; T1221 mistook its plan pull request #312 for the fix. Questions 2-6 met.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of Checks runs that finish in time and spend few GitHub calls (P2-N296) [majodali/project-orchestrator-service] [specified] — T1220: Three criteria unmet. c14: no view page shows GitHub's allowance left and no test covers one (/health and the MCP identity do). c11: the view's low-allowance cached answer is absent — D721 sends it to a follow-up node, so strike it here. c10: the backlog size at the hour's start and end is unrecorded.
 - Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service] [specified] — T1212: Criterion 8 not met: both ops/iam/deploy-role.policy.json and operations-boundary.policy.json still carry REPLACE-WITH-THE-OWNERS-HOSTED-ZONE-ID in the two Route 53 Resource ARNs; D723 gives Z04175281CT9DYM7Y5IRL and assigns the substitution to the re-offered execute step. #241 unmerged at bd10866, the domain does not resolve, so 1, 4, 6, 7, 10, 14 are not assessed. Seven met.
@@ -1447,9 +1448,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's task loop, how-we-work page, vocabulary and reviewer page carry the blind read, the worker-raised decision, the window and the two routes the service does not close, and the service pin carries child A.
     after P6-N069 · [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
     Note: Child B of P6-N068 (its specification, The children as field values). Criteria: the ten of Criteria of child B, the pages, in docs/specs/p6-n068-no-route-to-the-worker.md, carried on this node. Waits for P6-N069 (RU-018, a real dependency): it describes what P6-N069 enforces, and criterion 7's service pin must carry that commit. Fence p6-n006-pages-and-copies, the existing derived fence that reaches plugin/agents/, so the generated copy of the reviewer's page is synced in the same pull request (D580, D665); no new fence is added. No acceptance check (D532). D692 and D693 are parked on the parent; criteria 2 and 4 follow their defaults and are met by whichever way each answer falls.
-  - check: **Verification of Blind review with no route to the worker's account** (P6-N073, specified)
+  - check: **Verification of Blind review with no route to the worker's account** (P6-N073, specified, blocked: T1225: Question 1 still not met at service main ea4fcb3: bare plan_read's openDecisions/openTasks (stateTools.ts:1618) and run_read's parkedDecisions (:6332) reach no withholding helper. D709's remedy P6-N076 is planned, never executed; T1221 mistook its plan pull request #312 for the fix. Questions 2-6 met.)
     P6-N068 is verified against its outcome.
-    [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
+    [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md) · 1 open decision
   - **Blind review: no worker-raised decision in plan_read or run_read** (P6-N076, planned) [majodali/project-orchestrator-service]
     While review.withholdWorkerAccount is on, a blind reviewer reading plan_read with no node or run_read with a node gets no worker-raised decision's text and no open execute task's account, both withheld by the same helper as the claim.
     [plan](plans/p6-n076-the-two-remaining-reads.md) · 3 open decisions

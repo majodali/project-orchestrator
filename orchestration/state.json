@@ -2408,7 +2408,10 @@
       "parent": "P6-N068",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1225: Question 1 still not met at service main ea4fcb3: bare plan_read's openDecisions/openTasks (stateTools.ts:1618) and run_read's parkedDecisions (:6332) reach no withholding helper. D709's remedy P6-N076 is planned, never executed; T1221 mistook its plan pull request #312 for the fix. Questions 2-6 met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -48561,7 +48564,7 @@
       "id": "T1225",
       "node": "P6-N073",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtoLEbdHCB6KZxzkC6",
@@ -48570,13 +48573,127 @@
         "out": null
       },
       "opened": "2026-12-14T06:42:05Z",
-      "closed": null,
+      "closed": "2026-12-14T06:49:44Z",
       "base": "5df9eb0f17d81b80866c12b168c34e472e5593df",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N068, Blind review with no route to the worker's account, against its outcome and the six questions on the check node, at the newest pull request per repository. Higher review.",
+      "summary": "Question 1 still not met at service main ea4fcb3: bare plan_read's openDecisions/openTasks (stateTools.ts:1618) and run_read's parkedDecisions (:6332) reach no withholding helper. D709's remedy P6-N076 is planned, never executed; T1221 mistook its plan pull request #312 for the fix. Questions 2-6 met.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Bare plan_read answers openDecisions and openTasks as raw records (src/stateTools.ts:1618-1619): a blind reviewer gets a worker-raised decision's text and an open execute task's account in full."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "run_read with node answers each parked decision's id, question and chosen with no session test and no withholding (src/stateTools.ts:6332-6338)."
+        },
+        {
+          "kind": "process",
+          "text": "T1221 closed closed on the ground that D709's remedy had landed as pull request #312. #312 is P6-N076's plan step and changes only two plan documents in the state repository; no service code moved."
+        },
+        {
+          "kind": "process",
+          "text": "P6-N076, the remedy D709 chose, is stage planned with only its plan task T1217; D731 and D732 are open and unparked on it. The third child's work has not started."
+        },
+        {
+          "kind": "documentation",
+          "text": "task-loop.md says withholdWorkerAccount is false 'in this project's own file'; orchestration/orchestrator.json carries no review section. It reads false by default, so behaviour matches."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "No new key in review; parseReviewSettings defaults (src/review/settings.ts:31,69). Off-path tests: withholdingVerifyClaim.test.ts:159,459; blindRead.test.ts:179,317."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "classifyDecisions reads rationale against state.tasks then the journal. Tests: workerAccount.test.ts:37 (rationale), :50 (journal line alone), :69 and :83 (not worker-raised)."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "Fail closed on an unreadable origin, reason named. Tests: workerAccount.test.ts:95, :107; blindRead.test.ts:278."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "withholdDecisionRecord marks the six fields and keeps the five, present or not (workerAccount.test.ts:137,165); the claim's shape at withholdingVerifyClaim.test.ts:475."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "Non-worker-raised decisions kept whole beside a withheld one: withholdingVerifyClaim.test.ts:475, blindRead.test.ts:196."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "Both take session: sessionField (src/stateTools.ts:1485 plan_read, :1644 open_decisions), described exactly as the write tools describe it (:522)."
+        },
+        {
+          "id": "7",
+          "verdict": "met",
+          "text": "verificationWindow plus blindRead per node. Tests: workerAccount.test.ts:236,243,250,255,322,329; blindRead.test.ts:196,225 (higher review reading a done child),251."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "No session, setting on: withholds and names why (D691's default). Tests: workerAccount.test.ts:314; blindRead.test.ts:240."
+        },
+        {
+          "id": "9",
+          "verdict": "not-met",
+          "text": "Bare plan_read's openTasks answers an open execute task's summary, notes and showcase in full (stateTools.ts:1619); only the node form withholds. D733 asks whether the words scope to three reads."
+        },
+        {
+          "id": "10",
+          "verdict": "met",
+          "text": "withholdExecuteTaskAccount touches execute tasks only (workerAccount.test.ts:184,198); the kept keys shown at blindRead.test.ts:196."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "Outside every window the node answers in full with the setting on. Tests: workerAccount.test.ts:250,255,307; blindRead.test.ts:265."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "open_decisions bare and with node withhold under the same rule, keeping id, node, nodeTitle, task, session. Tests: blindRead.test.ts:329 (bare), :366 (node)."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "One helper, three call sites (stateTools.ts:1579, :1713, claimEnvelope.ts:140); identical reduction asserted at blindRead.test.ts:409 and :448."
+        },
+        {
+          "id": "14",
+          "verdict": "met",
+          "text": "src/view/routes.ts and src/triager/ read the store directly, named in T1152's pull request #229; read-back test at blindRead.test.ts:490."
+        },
+        {
+          "id": "15",
+          "verdict": "met",
+          "text": "orchestration/orchestrator.json at main carries no review section, which reads false (src/review/settings.ts:31,69). See finding 5: the page says the key is in the file."
+        },
+        {
+          "id": "16",
+          "verdict": "met",
+          "text": "task-loop.md 'The blind review claim' carries the term, the two reads, the window and D692's two routes; how-we-work.md:96 names both reads; vocabulary.md:399-400 has a row each."
+        },
+        {
+          "id": "17",
+          "verdict": "met",
+          "text": "reviewer.md carries both sentences (pass your own session on plan_read and open_decisions; a withheld field is not read another way); sync_agents.ts --check: in sync (4 agents)."
+        },
+        {
+          "id": "18",
+          "verdict": "met",
+          "text": "Pull requests 285, 288, 289, 293 touch no service-owned file; checks success; distinct task-named branches. Assertions audited at the children's own check nodes P6-N071, P6-N072."
+        }
+      ]
     },
     {
       "id": "T1226",
@@ -60390,6 +60507,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D734",
+      "node": "P6-N073",
+      "question": "P6-N068's verification fails on work that belongs to P6-N076, in majodali/project-orchestrator-service, which is planned but not executed. A blocked close offers P6-N068 execute again, and that round can only repeat T1221, which found nothing it could do in majodali/project-orchestrator and closed closed on a misread. How should the node wait for its third child?",
+      "options": [
+        "Hold P6-N073 until P6-N076 is done - set P6-N073's after to P6-N076 so verify is offered only once the remedy has landed",
+        "Leave the loop as it is: P6-N068 offers execute again, and each rework round closes closed until P6-N076 lands",
+        "Remove P6-N073 and let the service add a fresh check node once P6-N076 is done"
+      ],
+      "default": "Hold P6-N073 until P6-N076 is done - set P6-N073's after to P6-N076 so verify is offered only once the remedy has landed",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1225 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
