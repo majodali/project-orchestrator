@@ -63035,9 +63035,11 @@
         "Strike criterion 4's pin bump from this node."
       ],
       "default": "Widen the fence p2-n262-devops-page to admit package-lock.json alongside package.json.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1246 at close.",
+      "chosen": "Widen the fence p2-n262-devops-page to admit package-lock.json alongside package.json.",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14 (D743-D755 all approved as recommended): the fence is widened.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D743-D755 all approved as recommended.",
       "standing": false,
       "source": null
     }
