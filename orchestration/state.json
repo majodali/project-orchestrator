@@ -61647,9 +61647,11 @@
         "Close P6-N068 with the pages stale and open a node on P6-N001's line"
       ],
       "default": "Add a fourth child in majodali/project-orchestrator, after P6-N076, with the fence p6-n006-pages-and-copies",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1217 at close.",
+      "chosen": "Add a fourth child in majodali/project-orchestrator, after P6-N076, with the fence p6-n006-pages-and-copies",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14: as recommended, the default. The attached assistant adds the fourth child.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended, add the deploy-fix node.",
       "standing": false,
       "source": null
     },
