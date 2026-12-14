@@ -52620,6 +52620,27 @@
       "summary": "Specify the bare address redirect: confirm or refine the plan's seven criteria, set the fence, tools and acceptance check, and name the next step.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1277",
+      "node": "P2-N262",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MsRiSJ4zThcGXXWKxS",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T23:47:22Z",
+      "closed": null,
+      "base": "54fc2bee0300a682b6e903141e3b67bae6e474a5",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: capture live evidence for criteria 7 (killed request on deployed errors page) and criteria 10 (real diagnosis via service_ops_read), per T1260's failed higher review.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
