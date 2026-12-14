@@ -58,12 +58,11 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Criteria, verdicts and test results in the process pages (P5-N155) [identified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 
 ## In flight
 
-None.
+- Criteria, verdicts and test results in the process pages (P5-N155) [identified] — T1237
 
 ## In progress, children carry the work
 
