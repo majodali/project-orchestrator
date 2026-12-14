@@ -120,6 +120,15 @@ in the view, and the next run of the script shows it.
 cannot be reached. Tell the owner and stop. Do not retry, and do not
 read or change the state file by another way.
 
+**Refusals and tools.** The service's tools are named
+`mcp__project-orchestrator__*`. Where this session's harness defers
+them, load their schemas with `ToolSearch` (`select:<name>,<name>`)
+before the first call: a deferred tool called without its schema
+fails. A refused call is governed by docs/process/how-we-work.md, A
+refused call: a refusal of a service call is reported word for word
+and never worked around; a refusal of an ordinary command is met by
+another ordinary command that reads the same thing.
+
 **A mailbox wake.** You register this project's mailbox with your
 first `watch_set` or `watch_list`. Woken by a comment there, call
 `watch_list` with your own session identifier and act on what it

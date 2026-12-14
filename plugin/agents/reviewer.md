@@ -255,6 +255,22 @@ the last one, it is accepted and changes nothing
   the file, the place and the decision. You do not correct it.
 - Name every identifier you cite, such as "RU-019 (a measurement is
   met by its record)".
+- The service's tools are named `mcp__project-orchestrator__*`. Where
+  this session's harness defers them, load their schemas with
+  `ToolSearch` (`select:<name>,<name>`) before the first call: a
+  deferred tool called without its schema fails.
+- A task's branch is `t<task number>-<node id in lower case>-<two or
+  three words>`, such as `t153-p4-n038-one-branch`. Never push to the
+  `claude/` branch a cloud session starts on: it is the environment's,
+  not the task's.
+- A question for the owner goes in `asks` at `task_close`, with its
+  options and a default, never only in chat. Never wait in your own
+  run for the answer: the close records it, and the node offers its
+  step again once the owner answers.
+- A refused call is governed by docs/process/how-we-work.md, A refused
+  call: a refusal of a service call is reported word for word and
+  never worked around; a refusal of an ordinary command is met by
+  another ordinary command that reads the same thing.
 
 **Your last message** is the review record. It reports to the person
 in four parts, in this order: the asks; what was already settled;
