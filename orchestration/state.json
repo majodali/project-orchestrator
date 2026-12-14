@@ -6643,6 +6643,26 @@
       "note": "Proposed by the triager (improvement_group) from 12 entries under cause \"stale-or-quiet-task\": A task that went quiet or was closed stale. (entries: IE-42, IE-74, IE-117, IE-176, IE-177, IE-178, IE-179, IE-187, IE-193, IE-194, IE-203, IE-244)."
     },
     {
+      "id": "P5-N162",
+      "kind": "work",
+      "title": "Repeat cause: main-moved",
+      "outcome": "A write refused because main kept moving under it.",
+      "stage": "identified",
+      "parent": "P5-N101",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-14T07:53:17Z",
+      "done": null,
+      "note": "Proposed by the triager (improvement_group) from 10 entries under cause \"main-moved\": A write refused because main kept moving under it. (entries: IE-96, IE-98, IE-151, IE-180, IE-188, IE-192, IE-199, IE-205, IE-236, IE-248)."
+    },
+    {
       "id": "P5-N135",
       "kind": "work",
       "title": "Title round due",
@@ -62714,7 +62734,10 @@
       "place": {
         "node": "P5-N139"
       },
-      "text": "task_close for T1102 on P5-N139 (verify) refused at 2026-12-08T03:52:44Z: refused: main moved from 7bc025953b9d62b1021d22a08799fc11c9341bb9 since it was read; 3 attempts over 16522ms, the branch kept moving. Nothing was committed; try again"
+      "text": "task_close for T1102 on P5-N139 (verify) refused at 2026-12-08T03:52:44Z: refused: main moved from 7bc025953b9d62b1021d22a08799fc11c9341bb9 since it was read; 3 attempts over 16522ms, the branch kept moving. Nothing was committed; try again",
+      "cause": "main-moved",
+      "causeReason": "A write refused because main kept moving under it.",
+      "node": "P5-N162"
     },
     {
       "id": "IE-97",
@@ -62737,7 +62760,10 @@
       "place": {
         "node": "P5-N144"
       },
-      "text": "task_close for T1103 on P5-N144 (verify) refused at 2026-12-08T03:54:44Z: refused: main moved from 6b99a7e043db05ed1d4a8c536796a53d0fa5789d since it was read; 3 attempts over 15474ms, the branch kept moving. Nothing was committed; try again"
+      "text": "task_close for T1103 on P5-N144 (verify) refused at 2026-12-08T03:54:44Z: refused: main moved from 6b99a7e043db05ed1d4a8c536796a53d0fa5789d since it was read; 3 attempts over 15474ms, the branch kept moving. Nothing was committed; try again",
+      "cause": "main-moved",
+      "causeReason": "A write refused because main kept moving under it.",
+      "node": "P5-N162"
     },
     {
       "id": "IE-99",
@@ -63360,7 +63386,10 @@
       "place": {
         "node": "P2-N265"
       },
-      "text": "task_close for T1144 on P2-N265 (specify) refused at 2026-12-08T05:53:43Z: refused: main moved from 06c6e13a167c659327ff9c84c8155096f21827b4 since it was read; 3 attempts over 14893ms, the branch kept moving. Nothing was committed; try agai"
+      "text": "task_close for T1144 on P2-N265 (specify) refused at 2026-12-08T05:53:43Z: refused: main moved from 06c6e13a167c659327ff9c84c8155096f21827b4 since it was read; 3 attempts over 14893ms, the branch kept moving. Nothing was committed; try agai",
+      "cause": "main-moved",
+      "causeReason": "A write refused because main kept moving under it.",
+      "node": "P5-N162"
     },
     {
       "id": "IE-152",
@@ -63716,7 +63745,10 @@
       "place": {
         "node": "P2-N287"
       },
-      "text": "task_next's first call was refused: main moved since it was read, 2 attempts over 15974ms. A retry succeeded. A session reading it as final would stop with no task."
+      "text": "task_next's first call was refused: main moved since it was read, 2 attempts over 15974ms. A retry succeeded. A session reading it as final would stop with no task.",
+      "cause": "main-moved",
+      "causeReason": "A write refused because main kept moving under it.",
+      "node": "P5-N162"
     },
     {
       "id": "IE-181",
@@ -63799,7 +63831,10 @@
       "place": {
         "node": "P2-N288"
       },
-      "text": "task_open was refused once: \"main moved from d9e5d60 since it was read; 3 attempts over 23495ms, the branch kept moving. Nothing was committed; try again.\" The second call, new key, committed."
+      "text": "task_open was refused once: \"main moved from d9e5d60 since it was read; 3 attempts over 23495ms, the branch kept moving. Nothing was committed; try again.\" The second call, new key, committed.",
+      "cause": "main-moved",
+      "causeReason": "A write refused because main kept moving under it.",
+      "node": "P5-N162"
     },
     {
       "id": "IE-189",
@@ -63845,7 +63880,10 @@
       "place": {
         "node": "P2-N289"
       },
-      "text": "task_next refused twice with \"main moved ... 2 attempts over ~15s, the branch kept moving\"; the third call answered."
+      "text": "task_next refused twice with \"main moved ... 2 attempts over ~15s, the branch kept moving\"; the third call answered.",
+      "cause": "main-moved",
+      "causeReason": "A write refused because main kept moving under it.",
+      "node": "P5-N162"
     },
     {
       "id": "IE-193",
@@ -63930,7 +63968,10 @@
       "place": {
         "node": "P2-N289"
       },
-      "text": "task_open refused twice: main moved from the read sha, 2 attempts over 14936 ms. A resend with the same idempotencyKey landed."
+      "text": "task_open refused twice: main moved from the read sha, 2 attempts over 14936 ms. A resend with the same idempotencyKey landed.",
+      "cause": "main-moved",
+      "causeReason": "A write refused because main kept moving under it.",
+      "node": "P5-N162"
     },
     {
       "id": "IE-200",
@@ -64002,7 +64043,10 @@
       "place": {
         "node": "P5-N153"
       },
-      "text": "task_next refused once: \"main moved from 6908691d since it was read; 3 attempts over 22095ms, the branch kept moving.\" The service's own fire commits were moving main. A retry succeeded."
+      "text": "task_next refused once: \"main moved from 6908691d since it was read; 3 attempts over 22095ms, the branch kept moving.\" The service's own fire commits were moving main. A retry succeeded.",
+      "cause": "main-moved",
+      "causeReason": "A write refused because main kept moving under it.",
+      "node": "P5-N162"
     },
     {
       "id": "IE-206",
@@ -64360,7 +64404,10 @@
       "place": {
         "node": "P2-N295"
       },
-      "text": "task_close was refused twice on #313: once for checks still queued, once for HTTP 405 \"Base branch was modified\" as main moved under the merge. Both needed a hand retry."
+      "text": "task_close was refused twice on #313: once for checks still queued, once for HTTP 405 \"Base branch was modified\" as main moved under the merge. Both needed a hand retry.",
+      "cause": "main-moved",
+      "causeReason": "A write refused because main kept moving under it.",
+      "node": "P5-N162"
     },
     {
       "id": "IE-237",
@@ -64498,7 +64545,10 @@
       "place": {
         "node": "P2-N297"
       },
-      "text": "task_open for P2-N297 was refused once: \"main moved from a9423db since it was read; 3 attempts over 19771ms, the branch kept moving.\" A resend with the same idempotency key landed."
+      "text": "task_open for P2-N297 was refused once: \"main moved from a9423db since it was read; 3 attempts over 19771ms, the branch kept moving.\" A resend with the same idempotency key landed.",
+      "cause": "main-moved",
+      "causeReason": "A write refused because main kept moving under it.",
+      "node": "P5-N162"
     }
   ],
   "flows": {
