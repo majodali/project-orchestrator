@@ -16397,10 +16397,7 @@
       "parent": "P2-N294",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1266: Verification failed. Criterion 5 not met: on the live path the node page and panel reuse the one settings read at every allowance, so above the threshold their call log changed (viewActionLatency 6 to 5 round trips). Criterion 10 not met: no test asserts a version poll leaves the kept reading unchanged. The other sixteen are met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -51336,7 +51333,8 @@
       "pr": "majodali/project-orchestrator-service#251",
       "summary": "Below a quarter of the GitHub allowance, the tree, node, node-panel and version routes answer from a per-project kept reading instead of a fresh call, with the reading's age shown. The node page also stops re-reading settings twice on the live path. Measured: 23→5 calls per 10 live requests below threshold; full suite passes.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#253"
     },
     {
       "id": "T1259",
@@ -52086,7 +52084,7 @@
       "id": "T1268",
       "node": "P2-N294",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mqj8e5WuGA3XkHCGaD",
@@ -52095,11 +52093,11 @@
         "out": null
       },
       "opened": "2026-12-14T22:56:46Z",
-      "closed": null,
+      "closed": "2026-12-14T23:05:38Z",
       "base": "92202bd9e34e8c3b46f3316903ca511fb295ecf8",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: fix criterion 5 (settings read now costs an extra round-trip above threshold) and criterion 10 (missing test that a version poll leaves the kept reading unchanged).",
+      "ref": "03a7961098c31de0c98e1c4434485964e56ad4b0",
+      "pr": "majodali/project-orchestrator-service#253",
+      "summary": "Rework fixing T1266's two unmet criteria: settings-text reuse now keys off read.fromReading, not requestedRef, restoring the above-threshold call count to 6 round trips (criterion 5); added a test asserting a version poll never refreshes the kept reading (criterion 10), and closed the criterion-5 test gap. Full suite, build, lint, format, sam validate and browser checks all green.",
       "notes": null,
       "taken": "service"
     }
