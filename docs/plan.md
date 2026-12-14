@@ -41,13 +41,13 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- Role page for the agent that diagnoses service errors (P2-N269) [specified]
 - Deploy restored: the log-read permission without a circular dependency (P2-N299) [majodali/project-orchestrator-service] [planned]
 
 ## In flight
 
 - Criteria, verdicts and test results in the process pages (P5-N155) [executing] — T1245
 - Verification of A rework in its own pull request (P2-N279) [specified] — T1241
+- Role page for the agent that diagnoses service errors (P2-N269) [executing] — T1246
 - Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service] [specified] — T1243
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [identified] — T1244
 
@@ -675,7 +675,7 @@ Documents: [plan](plans/orchestration-service.md).
       One read-only service tool, service_ops_read, answers fixed questions about the service's own log and stack within named caps, writing nothing and leaving no AWS credential in any session.
       after P2-N267 · [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
       Note: The third of P2-N262's four children (the plan's §3 and §4, the specification's §7 to §10): the one tool a diagnosis works through, read-only and bounded, over the service's own log and its own stack and nothing else. No session holds an AWS credential — the function's own execution role makes the call (D148) — and the read is as narrow as D657 settled it. Entered `specified`: its criteria are the parent's 8, 9 and 10, restated here, with the parent's criterion 8 split in two so the permissions table is its own checkable item, and the parent's criterion 15 narrowed to this repository's checks. Two readings a reviewer should know. D674 is parked and open: the `request` subject stands on its default. And the parent's criterion 10 asks for a devops session, while the devops role page is the fourth child, which follows this one; criterion 4 says what the diagnosis is made from instead.
-    - **Role page for the agent that diagnoses service errors** (P2-N269, specified)
+    - **Role page for the agent that diagnoses service errors** (P2-N269, executing)
       A role page says what the diagnosing agent may read, that it holds no AWS credential and which role its sessions take tasks under, with the new power in the risk register and its terms in the vocabulary.
       after P2-N268 · [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
       Note: The fourth of P2-N262's four children, and the only one in this repository (the plan's §3, the specification's §11, D657 and D658): the role page the diagnosing sessions follow, the risk entry for the new standing power, the vocabulary rows and the service pin. Entered `specified`: its criteria are the parent's 11, 12 and 13, restated here, with 13 split so the vocabulary rows and the how-we-work paragraph are each checkable, D675 named in place of "this step's own ask", and the parent's criterion 15 narrowed to this repository's checks. `npm run render` is read as leaving no diff beyond the pin drift P2-N229 covers: a drift between the pin and the deployed service is not this task's doing. Its fence is `p2-n262-devops-page`, derived off `orchestrator-repo` under T1100: `p2-n223-process-pages` does not admit `.claude/agents/`, which this child must write (the specification's §11). It carries an acceptance check, the generator's own `--check` mode, which lives outside that fence. `after` names P2-N268, the read-only tool, because criterion 4 pins the service at that node's merge commit.
