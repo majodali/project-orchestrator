@@ -63563,9 +63563,11 @@
         "The triager's hourly session calls a new tool instead: nothing on the queue, about an hour's delay, and an edit to the triager's stored prompt, which is yours (D238)"
       ],
       "default": "The heartbeat on the existing queue, a fifteen-minute interval",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1251 at close.",
+      "chosen": "The heartbeat on the existing queue, a fifteen-minute interval",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14 (All decisions approved as recommended): the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. All decisions approved as recommended",
       "standing": false,
       "source": null,
       "parked": true
