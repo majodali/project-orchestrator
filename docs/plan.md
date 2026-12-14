@@ -40,7 +40,6 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- Blind review with no route to the worker's account (P6-N068) [verifying]
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
 - A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
@@ -48,6 +47,7 @@ Gated nodes:
 
 ## In flight
 
+- Blind review with no route to the worker's account (P6-N068) [verifying] — T1227
 - A read-only tool for the service's own log and stack (P2-N268) [majodali/project-orchestrator-service] [executing] — T1222
 - Checks runs that finish in time and spend few GitHub calls (P2-N289) [majodali/project-orchestrator-service] [verifying] — T1226
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying] — T1223
