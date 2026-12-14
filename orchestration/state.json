@@ -49849,6 +49849,27 @@
       "summary": "Plan the deploy fix: restore the function's own-log-group read without the circular dependency between McpFunction and McpFunctionRole, and refine the note's five criteria.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1239",
+      "node": "P5-N155",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrVKx3NoZ5exirgF63",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T18:10:55Z",
+      "closed": null,
+      "base": "cd6b651bee63b61d557c0b69483a06b9ab66a59a",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P5-N155: settle the criteria for documenting a criterion's test, a verify close's verdicts, testResults and the tool report in the process, role and vocabulary pages at the depth the execute step needs, then name next, fence and tools.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
