@@ -6112,3 +6112,4 @@
 {"ts":"2026-12-14T18:11:35Z","event":"step-offered","node":"P2-N296","step":"verify"}
 {"ts":"2026-12-14T18:11:45Z","event":"fired","node":"P2-N296","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
 {"ts":"2026-12-14T18:11:45Z","event":"fired-session","node":"P2-N296","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","sessionId":"cse_015Vm2Mry1b2udJ5xCYRZ8hm","sessionUrl":"https://claude.ai/code/cse_015Vm2Mry1b2udJ5xCYRZ8hm"}
+{"ts":"2026-12-14T18:12:02Z","event":"state-written","task":null,"node":"P2-N289","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"ad924ee72d652485dabd6adb4a42f85c3c2ccc2d","note":"decision_close D738: Yes, extend the D710/D718 waiver to cover c10's second half. [no task; the owner's instruction: \"All asks agreed as recommended, add the deploy-fix node.\"]"}
