@@ -95,8 +95,8 @@ Gated nodes:
 
 ## Paused by a hold or a park above
 
-- Verification of Blind review with no route to the worker's account (P6-N073) [specified] — under Blind review with no route to the worker's account (P6-N068)
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned] — under Blind review with no route to the worker's account (P6-N068)
+- Verification of Blind review with no route to the worker's account (P6-N073) [specified] — under Blind review with no route to the worker's account (P6-N068)
 - Verification of The stored prompts' rules on the role pages (P2-N288) [specified] — under The stored prompts' rules on the role pages (P2-N281)
 
 ## The plan
@@ -1477,13 +1477,13 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's task loop, how-we-work page, vocabulary and reviewer page carry the blind read, the worker-raised decision, the window and the two routes the service does not close, and the service pin carries child A.
     after P6-N069 · [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
     Note: Child B of P6-N068 (its specification, The children as field values). Criteria: the ten of Criteria of child B, the pages, in docs/specs/p6-n068-no-route-to-the-worker.md, carried on this node. Waits for P6-N069 (RU-018, a real dependency): it describes what P6-N069 enforces, and criterion 7's service pin must carry that commit. Fence p6-n006-pages-and-copies, the existing derived fence that reaches plugin/agents/, so the generated copy of the reviewer's page is synced in the same pull request (D580, D665); no new fence is added. No acceptance check (D532). D692 and D693 are parked on the parent; criteria 2 and 4 follow their defaults and are met by whichever way each answer falls.
-  - check: **Verification of Blind review with no route to the worker's account** (P6-N073, specified, blocked: T1225: Question 1 still not met at service main ea4fcb3: bare plan_read's openDecisions/openTasks (stateTools.ts:1618) and run_read's parkedDecisions (:6332) reach no withholding helper. D709's remedy P6-N076 is planned, never executed; T1221 mistook its plan pull request #312 for the fix. Questions 2-6 met.)
-    P6-N068 is verified against its outcome.
-    [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
   - **Blind review: no worker-raised decision in plan_read or run_read** (P6-N076, planned) [majodali/project-orchestrator-service]
     While review.withholdWorkerAccount is on, a blind reviewer reading plan_read with no node or run_read with a node gets no worker-raised decision's text and no open execute task's account, both withheld by the same helper as the claim.
     [plan](plans/p6-n076-the-two-remaining-reads.md)
     Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended.", answering D709). T1179's probe against pin aca439e found two reads the plan of P6-N068 never surveyed: plan_read with no node (its openDecisions block reaches no withholding helper) and run_read with node (its parkedDecisions block needs no session). Criteria for the plan step to refine: 1. plan_read's openDecisions and openTasks and run_read's parkedDecisions go through the same withholding helper as the blind read, with tests for each. 2. With the setting off, each read is unchanged. 3. P6-N068 is verified again after this node. 4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
+  - check: **Verification of Blind review with no route to the worker's account** (P6-N073, specified, blocked: T1225: Question 1 still not met at service main ea4fcb3: bare plan_read's openDecisions/openTasks (stateTools.ts:1618) and run_read's parkedDecisions (:6332) reach no withholding helper. D709's remedy P6-N076 is planned, never executed; T1221 mistook its plan pull request #312 for the fix. Questions 2-6 met.)
+    P6-N068 is verified against its outcome.
+    after P6-N076 · [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
 
 ## Decisions taken
 

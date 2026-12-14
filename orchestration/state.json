@@ -2403,28 +2403,6 @@
       "note": null
     },
     {
-      "id": "P6-N073",
-      "kind": "check",
-      "title": "Verification of Blind review with no route to the worker's account",
-      "outcome": "P6-N068 is verified against its outcome.",
-      "stage": "specified",
-      "parent": "P6-N068",
-      "repository": "majodali/project-orchestrator",
-      "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1225: Question 1 still not met at service main ea4fcb3: bare plan_read's openDecisions/openTasks (stateTools.ts:1618) and run_read's parkedDecisions (:6332) reach no withholding helper. D709's remedy P6-N076 is planned, never executed; T1221 mistook its plan pull request #312 for the fix. Questions 2-6 met."
-      },
-      "start": "auto",
-      "nextStep": "execute",
-      "docs": {
-        "plan": "docs/plans/p6-n068-no-route-to-the-worker.md",
-        "spec": "docs/specs/p6-n068-no-route-to-the-worker.md"
-      },
-      "done": null,
-      "note": null
-    },
-    {
       "id": "P6-N076",
       "kind": "work",
       "title": "Blind review: no worker-raised decision in plan_read or run_read",
@@ -2492,6 +2470,30 @@
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended.\", answering D709). T1179's probe against pin aca439e found two reads the plan of P6-N068 never surveyed: plan_read with no node (its openDecisions block reaches no withholding helper) and run_read with node (its parkedDecisions block needs no session).\n\nCriteria for the plan step to refine:\n1. plan_read's openDecisions and openTasks and run_read's parkedDecisions go through the same withholding helper as the blind read, with tests for each.\n2. With the setting off, each read is unchanged.\n3. P6-N068 is verified again after this node.\n4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.",
       "estimateMinutes": 120
+    },
+    {
+      "id": "P6-N073",
+      "kind": "check",
+      "title": "Verification of Blind review with no route to the worker's account",
+      "outcome": "P6-N068 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N068",
+      "repository": "majodali/project-orchestrator",
+      "after": [
+        "P6-N076"
+      ],
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1225: Question 1 still not met at service main ea4fcb3: bare plan_read's openDecisions/openTasks (stateTools.ts:1618) and run_read's parkedDecisions (:6332) reach no withholding helper. D709's remedy P6-N076 is planned, never executed; T1221 mistook its plan pull request #312 for the fix. Questions 2-6 met."
+      },
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n068-no-route-to-the-worker.md",
+        "spec": "docs/specs/p6-n068-no-route-to-the-worker.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N001",
