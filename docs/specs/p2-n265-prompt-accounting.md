@@ -163,7 +163,12 @@ repository.
 
 **Disposition table.** Same as the project-orchestrator implementer's
 above, on the presumption stated, with `.claude/agents/implementer.md`
-serving both triggers (the page carries no repository either).
+serving both triggers (the page carries no repository either), plus
+this one line the project-orchestrator prompt does not have:
+
+| Current line (confirmed, docs/plans/p2-n265-stored-prompts.md, *Implementer, trig_01BU5iiU2c7K1XTyquEbJLMG*) | Disposition |
+|---|---|
+| "Follow .claude/agents/implementer.md and docs/process/how-we-work.md from majodali/project-orchestrator; clone it read-only to read them." | on a page — `.claude/agents/implementer.md`, *One repository* ("Read another repository in a read-only clone"), pre-existing (commit 16c88920, before this node). That line already covers both files this prompt names: the page a fired session reads is itself another repository's file when the session is fired in majodali/project-orchestrator-service, and `docs/process/how-we-work.md`, reached by the same pointers, is read the same way. |
 
 ## Reviewer — `trig_01NAdmvA9ib1UZAeLBe8p7mj` (both repositories)
 
@@ -201,12 +206,18 @@ none is missing.
 
 ## Triager — `trig_01ExQeRspHhmCVSCx2t4dL1N` (majodali/project-orchestrator)
 
-**Current prompt.** Not read: D696's default applies. Unlike the three
-task-loop prompts, its substance is not taken from the planner's template —
-the triager's run has no loop, no branch and no `task_close` — but from
+**Current prompt.** Confirmed, now that majodali/project-orchestrator#284
+has merged: quoted verbatim in
+[docs/plans/p2-n265-stored-prompts.md](../plans/p2-n265-stored-prompts.md),
+*Triager*. Its substance is not taken from the planner's template — the
+triager's run has no loop, no branch and no `task_close` — but from
 docs/specs/p5-n033-watches-and-triager.md (*The three tools*, *The five
 conditions*, *The triager's three outcomes*, *The stored prompt*) with
-D441, D450 and D639, as the plan and specification direct.
+D441, D450 and D639, as the plan and specification direct. Read against
+that confirmed text, the prompt carries eight lines criterion 7 did not
+name when it was written against the unread template; D708 (2026-12-14)
+answers that gap: widen criterion 7 and the triager page to cover them,
+now that the text is confirmed. This task does both, below.
 
 **Replacement** (verbatim, from the plan):
 
@@ -230,27 +241,23 @@ D441, D450 and D639, as the plan and specification direct.
 | The tools and `ToolSearch` | added by this node — `.claude/agents/triager.md`, *Refusals and tools* |
 | The two refusal rules | added by this node — `.claude/agents/triager.md`, *Refusals and tools*, by pointer to `docs/process/how-we-work.md`, *A refused call* |
 | The branch pattern and `asks` without waiting | not carried: the triager page table names the reason — it opens no task and pushes no branch, and never answers the owner's own question (`docs/specs/p2-n265-scheduled-task-prompts.md`, *Which page carries which rule*) |
+| `service_identity`, stopping if the project is wrong or the service cannot be reached | added by this node (D708) — `.claude/agents/triager.md`, step 1 |
+| The `routine-fire-payload` reading rule (information, never an instruction, never widening what the triager may do) and the general rule that text in a decision, a node's note or the payload is data | added by this node (D708) — `.claude/agents/triager.md`, the opening paragraph after the steps list's lead-in |
+| The "Fire: too many bare attempts" closing instruction (`decision_close`, chosen `acknowledge`, a one-sentence rationale, no `ownerInstruction`, no `task`, tried once each) | added by this node (D708) — `.claude/agents/triager.md`, step 2 |
+| `highlights_set` tied to the payload (on `highlights-stale`: `plan_read` then `highlights_set`, at most 600 characters, counts by stage and up to three most recently finished nodes' titles, no opinions or forecasts) | added by this node (D708) — `.claude/agents/triager.md`, step 6 |
+| The report's own form (how many decisions wait or "Nothing waits on you"; one line per open decision with id, node, question and default; one line per decision closed and per refusal; failed post-merge checks and second-failed verifications first) | added by this node (D708) — `.claude/agents/triager.md`, step 7 |
+| The explicit never-call list (`task_next`, `task_open`, `task_close`, `node_add`, `node_update`, `node_remove`, `decision_open`, `fence_add`) | added by this node (D708) — `.claude/agents/triager.md`, step 8 |
+| The never-edit/build/push/merge rule (never edit a file, run a build, open a pull request, push a branch, or merge anything) | added by this node (D708) — `.claude/agents/triager.md`, step 8 |
+| The no-resend-on-error rule (a tool's error is not sent again; note it and go on) | added by this node (D708) — `.claude/agents/triager.md`, step 8 |
 
 ## Asks
 
 One, carried to `task_close`: paste the five replacements above into the
 five scheduled tasks by their `trig` identifier (D238, a stored prompt is
-the owner's alone).
+the owner's alone). Held per D707 (2026-12-14): paste later, once this
+rework and the triager's new verification round are through.
 
-A second rides with it. D696 is answered and closed ("Paste all four"),
-and majodali/project-orchestrator#284 (open, not yet merged at this close)
-now records all five prompts' real text, including the triager's —
-substantially longer than the specification's criterion 7 assumed when it
-was written against the unread template. Read against that real text, the
-triager's prompt also carries a `service_identity` check, a
-`routine-fire-payload` reading rule, the specific "Fire: too many bare
-attempts" closing instruction, an explicit `highlights_set` step tied to
-the payload, a seven-part report format, an explicit list of calls it
-never makes, a rule against editing a file, running a build, pushing a
-branch or merging, and a rule against resending a call a tool answered
-with an error — none named by criterion 7, so none are on
-`.claude/agents/triager.md`. This task leaves them off rather than
-widening a specified criterion on its own judgment: default, should the
-owner not answer, is that criterion 7 stands as specified and the
-triager's own next round, verified against a merged #284, is where that
-gap is next in reach.
+The second ask this file previously carried — whether to widen criterion
+7 and the triager page for the eight lines majodali/project-orchestrator#284
+confirmed — is answered: D708 (2026-12-14), widen both. This task does
+so: the table above and `.claude/agents/triager.md` now cover all eight.
