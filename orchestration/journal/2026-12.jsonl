@@ -6086,3 +6086,4 @@
 {"ts":"2026-12-14T18:08:11Z","event":"state-written","task":null,"node":"P2-N299","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"c66c7d0d5336b93500f0cb255594e5b3ef468949","note":"node_add P2-N299 under P2-N262: Deploy restored: the log-read permission without a circular dependency [no task; the owner's instruction: \"All asks agreed as recommended, add the deploy-fix node.\"]"}
 {"ts":"2026-12-14T18:08:11Z","event":"step-offered","node":"P2-N299","step":"plan"}
 {"ts":"2026-12-14T18:08:21Z","event":"fired","node":"P5-N155","step":"specify","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
+{"ts":"2026-12-14T18:08:21Z","event":"fired-session","node":"P5-N155","step":"specify","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2MrVKx3NoZ5exirgF63","sessionUrl":"https://claude.ai/code/cse_015Vm2MrVKx3NoZ5exirgF63"}
