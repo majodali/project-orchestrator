@@ -6667,26 +6667,6 @@
       "note": "Proposed by the triager (improvement_group) from 4 entries under cause \"cross-repository-claim\": Work or reading in a second repository the session could not reach or claim. (entries: IE-4, IE-14, IE-88, IE-105)."
     },
     {
-      "id": "P5-N164",
-      "kind": "work",
-      "title": "Repeat cause: tool-count-test",
-      "outcome": "A test that hardcodes the number of tools, failing main or colliding between branches (P2-N280).",
-      "stage": "identified",
-      "parent": "P5-N101",
-      "repository": "majodali/project-orchestrator",
-      "after": [],
-      "hold": null,
-      "start": "approve",
-      "nextStep": "execute",
-      "docs": {
-        "plan": null,
-        "spec": null
-      },
-      "added": "2026-12-14T07:53:36Z",
-      "done": null,
-      "note": "Proposed by the triager (improvement_group) from 4 entries under cause \"tool-count-test\": A test that hardcodes the number of tools, failing main or colliding between branches (P2-N280). (entries: IE-29, IE-46, IE-47, IE-111)."
-    },
-    {
       "id": "P5-N165",
       "kind": "work",
       "title": "Repeat cause: fence-not-applied",
@@ -61966,7 +61946,7 @@
     "D": 579,
     "P4": 72,
     "P3": 21,
-    "P5": 161,
+    "P5": 164,
     "P6": 77
   },
   "highlights": {

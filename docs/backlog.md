@@ -328,7 +328,6 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Repeat cause: session-permission-refusal** (P5-N156) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Repeat cause: main-moved** (P5-N162) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Repeat cause: cross-repository-claim** (P5-N163) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
-- [ ] **Repeat cause: tool-count-test** (P5-N164) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Repeat cause: fence-not-applied** (P5-N165) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Repeat cause: answer-over-output-cap** (P5-N166) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Repeat cause: checks-workflow-not-started** (P5-N167) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.

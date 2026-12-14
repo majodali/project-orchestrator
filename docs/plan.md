@@ -35,7 +35,6 @@ Gated nodes:
 - Repeat cause: session-permission-refusal (P5-N156): start needs the owner's approval
 - Repeat cause: main-moved (P5-N162): start needs the owner's approval
 - Repeat cause: cross-repository-claim (P5-N163): start needs the owner's approval
-- Repeat cause: tool-count-test (P5-N164): start needs the owner's approval
 - Repeat cause: fence-not-applied (P5-N165): start needs the owner's approval
 - Repeat cause: answer-over-output-cap (P5-N166): start needs the owner's approval
 - Repeat cause: checks-workflow-not-started (P5-N167): start needs the owner's approval
@@ -1304,9 +1303,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   - **Repeat cause: cross-repository-claim** (P5-N163, identified)
     Work or reading in a second repository the session could not reach or claim.
     Note: Proposed by the triager (improvement_group) from 4 entries under cause "cross-repository-claim": Work or reading in a second repository the session could not reach or claim. (entries: IE-4, IE-14, IE-88, IE-105).
-  - **Repeat cause: tool-count-test** (P5-N164, identified)
-    A test that hardcodes the number of tools, failing main or colliding between branches (P2-N280).
-    Note: Proposed by the triager (improvement_group) from 4 entries under cause "tool-count-test": A test that hardcodes the number of tools, failing main or colliding between branches (P2-N280). (entries: IE-29, IE-46, IE-47, IE-111).
   - **Repeat cause: fence-not-applied** (P5-N165, identified)
     A fence a node needed was missing or too narrow.
     Note: Proposed by the triager (improvement_group) from 5 entries under cause "fence-not-applied": A fence a node needed was missing or too narrow. (entries: IE-35, IE-80, IE-112, IE-139, IE-140).
