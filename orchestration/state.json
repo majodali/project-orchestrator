@@ -67031,6 +67031,16 @@
         "node": "P2-N293"
       },
       "text": "A checks run killed before any check leaves no journal line at all, so a missed fire check is invisible in the journal."
+    },
+    {
+      "id": "IE-286",
+      "at": "2026-12-14T21:56:15Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N294"
+      },
+      "text": "task_close for T1256 on P2-N294 (specify) refused at 2026-12-14T21:56:14Z: majodali/project-orchestrator#328 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
     }
   ],
   "flows": {
