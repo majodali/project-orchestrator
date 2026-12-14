@@ -61657,9 +61657,11 @@
         "Remove P6-N073 and let the service add a fresh check node once P6-N076 is done"
       ],
       "default": "Hold P6-N073 until P6-N076 is done - set P6-N073's after to P6-N076 so verify is offered only once the remedy has landed",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1225 at close.",
+      "chosen": "Hold P6-N073 until P6-N076 is done - set P6-N073's after to P6-N076 so verify is offered only once the remedy has landed",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14: as recommended, the default. P6-N073 waits for P6-N076.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended, add the deploy-fix node.",
       "standing": false,
       "source": null
     },
