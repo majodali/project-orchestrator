@@ -59358,9 +59358,11 @@
         "C: leave both: the plan is a historical record of what was ratified, and the vocabulary row is the current definition"
       ],
       "default": "A: a follow-up node amends the plan's Terms introduced and the vocabulary's provenance sentence, with D611 re-ratified on the corrected wording",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1207 at close.",
+      "chosen": "B: amend both now as a plain documentation correction, with D611 left as the record of what was ratified on 2026-12-07",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14, to the attached assistant's report of 2026-12-09: option B, a documentation correction with no node; the attached assistant makes it in a pull request the owner merges.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended.",
       "standing": false,
       "source": null
     },
