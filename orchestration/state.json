@@ -60560,9 +60560,11 @@
         "C. Make P5-N128 interior, with one service child and one coordinating-repository child: the same pages, at the price of a higher review and two verifications for one pull request of code and one of documentation."
       ],
       "default": "A. One new child of P5-N092 in majodali/project-orchestrator, after P5-N128, documenting all four fields, the report's shape and the column, with the rows D728 ratifies.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1210 at close.",
+      "chosen": "A. One new child of P5-N092 in majodali/project-orchestrator, after P5-N128, documenting all four fields (criteria, verdicts, test, testResults), the report's shape and the column, with the vocabulary rows D728 ratifies. P6-N060 is the same shape under P6-N007. It adds a fifth child to a parent whose specification names four, which is why it is yours and not mine.",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14: as recommended, the default. The attached assistant adds the child.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D729 agreed as recommended",
       "standing": false,
       "source": null
     },
