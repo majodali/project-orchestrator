@@ -5884,3 +5884,4 @@
 {"ts":"2026-12-14T06:25:27Z","event":"state-written","task":null,"node":"P6-N076","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"ea5255ee5effa604131408ea876b979e96a7c256","note":"node_add P6-N076 under P6-N068: Blind review: no worker-raised decision in plan_read or run_read [no task; the owner's instruction: \"All asks agreed as recommended.\"]"}
 {"ts":"2026-12-14T06:25:27Z","event":"step-offered","node":"P6-N076","step":"plan"}
 {"ts":"2026-12-14T06:25:37Z","event":"fired","node":"P6-N076","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
+{"ts":"2026-12-14T06:25:37Z","event":"fired-session","node":"P6-N076","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2MudSwuxmaKkxKuRqfv","sessionUrl":"https://claude.ai/code/cse_015Vm2MudSwuxmaKkxKuRqfv"}
