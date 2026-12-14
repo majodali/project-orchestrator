@@ -62826,9 +62826,11 @@
         "accept that the commit is not live"
       ],
       "default": "rerun the failed run",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Opened by the service's merge watch check (P2-N080, criterion 9).",
+      "chosen": "add a node for the fix: the node exists, P2-N299, done 2026-12-14; no rerun, the commit goes live on the next Deploy that succeeds",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14 (D743-D755 all approved as recommended): the circular dependency has its node, P2-N299; no second node is added.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D743-D755 all approved as recommended.",
       "standing": false,
       "source": null
     },
