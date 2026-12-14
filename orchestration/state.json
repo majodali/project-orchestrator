@@ -6563,6 +6563,26 @@
       "note": "Proposed by the triager (improvement_group) from 73 entries under cause \"lost-answer-or-killed-request\": A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289). (entries: IE-2, IE-5, IE-6, IE-10, IE-12, IE-13, IE-15, IE-17, IE-22, IE-24, IE-25, IE-26, IE-27, IE-30, IE-32, IE-33, IE-36, IE-39, IE-43, IE-45, IE-51, IE-53, IE-57, IE-58, IE-61, IE-62, IE-64, IE-65, IE-66, IE-67, IE-71, IE-73, IE-76, IE-81, IE-82, IE-83, IE-86, IE-87, IE-99, IE-100, IE-106, IE-108, IE-113, IE-115, IE-116, IE-118, IE-120, IE-126, IE-129, IE-141, IE-142, IE-145, IE-146, IE-148, IE-149, IE-153, IE-156, IE-159, IE-160, IE-161, IE-162, IE-165, IE-166, IE-168, IE-170, IE-191, IE-209, IE-210, IE-230, IE-233, IE-234, IE-238, IE-241)."
     },
     {
+      "id": "P5-N158",
+      "kind": "work",
+      "title": "Repeat cause: bare-fire",
+      "outcome": "A fire whose session opened no task.",
+      "stage": "identified",
+      "parent": "P5-N101",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-14T07:52:38Z",
+      "done": null,
+      "note": "Proposed by the triager (improvement_group) from 25 entries under cause \"bare-fire\": A fire whose session opened no task. (entries: IE-18, IE-19, IE-20, IE-21, IE-38, IE-40, IE-41, IE-44, IE-48, IE-52, IE-55, IE-56, IE-59, IE-60, IE-68, IE-70, IE-72, IE-89, IE-90, IE-91, IE-92, IE-94, IE-136, IE-169, IE-202)."
+    },
+    {
       "id": "P5-N135",
       "kind": "work",
       "title": "Title round due",
@@ -61659,7 +61679,10 @@
       "place": {
         "node": "P5-N010"
       },
-      "text": "Bare fire: P5-N010 execute fired 2026-12-01T23:57:58Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+      "text": "Bare fire: P5-N010 execute fired 2026-12-01T23:57:58Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-19",
@@ -61669,7 +61692,10 @@
       "place": {
         "node": "P2-N129"
       },
-      "text": "Bare fire: P2-N129 execute fired 2026-12-01T23:58:54Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+      "text": "Bare fire: P2-N129 execute fired 2026-12-01T23:58:54Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-20",
@@ -61679,7 +61705,10 @@
       "place": {
         "node": "P5-N010"
       },
-      "text": "Bare fire: P5-N010 execute fired 2026-12-02T00:46:06Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+      "text": "Bare fire: P5-N010 execute fired 2026-12-02T00:46:06Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-21",
@@ -61689,7 +61718,10 @@
       "place": {
         "node": "P2-N144"
       },
-      "text": "Bare fire: P2-N144 verify fired 2026-12-02T01:35:14Z (task trig_01NAdmvA9ib1UZAeLBe8p7mj) started a session that opened no task."
+      "text": "Bare fire: P2-N144 verify fired 2026-12-02T01:35:14Z (task trig_01NAdmvA9ib1UZAeLBe8p7mj) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-22",
@@ -61889,7 +61921,10 @@
       "place": {
         "node": "P2-N145"
       },
-      "text": "Bare fire: P2-N145 execute fired 2026-12-02T01:38:28Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+      "text": "Bare fire: P2-N145 execute fired 2026-12-02T01:38:28Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-39",
@@ -61912,7 +61947,10 @@
       "place": {
         "node": "P2-N147"
       },
-      "text": "Bare fire: P2-N147 execute fired 2026-12-02T01:39:33Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+      "text": "Bare fire: P2-N147 execute fired 2026-12-02T01:39:33Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-41",
@@ -61922,7 +61960,10 @@
       "place": {
         "node": "P2-N147"
       },
-      "text": "Bare fire: P2-N147 execute fired 2026-12-02T01:39:39Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+      "text": "Bare fire: P2-N147 execute fired 2026-12-02T01:39:39Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-42",
@@ -61955,7 +61996,10 @@
       "place": {
         "node": "P2-N119"
       },
-      "text": "Bare fire: P2-N119 execute fired 2026-12-02T01:41:18Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+      "text": "Bare fire: P2-N119 execute fired 2026-12-02T01:41:18Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-45",
@@ -61998,7 +62042,10 @@
       "place": {
         "node": "P5-N036"
       },
-      "text": "Bare fire: P5-N036 execute fired 2026-12-02T03:06:32Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+      "text": "Bare fire: P5-N036 execute fired 2026-12-02T03:06:32Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-49",
@@ -62041,7 +62088,10 @@
       "place": {
         "node": "P5-N044"
       },
-      "text": "Bare fire: P5-N044 execute fired 2026-12-02T21:36:04Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+      "text": "Bare fire: P5-N044 execute fired 2026-12-02T21:36:04Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-53",
@@ -62074,7 +62124,10 @@
       "place": {
         "node": "P2-N129"
       },
-      "text": "Bare fire: P2-N129 execute fired 2026-12-02T23:12:07Z (task trig_01C5J6Q2eQGVpW3bkL4ffDdx) started a session that opened no task."
+      "text": "Bare fire: P2-N129 execute fired 2026-12-02T23:12:07Z (task trig_01C5J6Q2eQGVpW3bkL4ffDdx) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-56",
@@ -62084,7 +62137,10 @@
       "place": {
         "node": "P5-N044"
       },
-      "text": "Bare fire: P5-N044 execute fired 2026-12-02T23:28:53Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+      "text": "Bare fire: P5-N044 execute fired 2026-12-02T23:28:53Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-57",
@@ -62120,7 +62176,10 @@
       "place": {
         "node": "P5-N055"
       },
-      "text": "Bare fire: P5-N055 verify fired 2026-12-03T21:52:24Z (task trig_01NAdmvA9ib1UZAeLBe8p7mj) started a session that opened no task."
+      "text": "Bare fire: P5-N055 verify fired 2026-12-03T21:52:24Z (task trig_01NAdmvA9ib1UZAeLBe8p7mj) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-60",
@@ -62130,7 +62189,10 @@
       "place": {
         "node": "P5-N068"
       },
-      "text": "Bare fire: P5-N068 execute fired 2026-12-04T05:35:27Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+      "text": "Bare fire: P5-N068 execute fired 2026-12-04T05:35:27Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-61",
@@ -62228,7 +62290,10 @@
       "place": {
         "tool": "task_open"
       },
-      "text": "Tighter stale checks (owner, 2026-12-08): the planner estimates a node's time; the service closes a task with no activity after double it; long tasks send updates and a new ETA. Four tasks sat open with no session."
+      "text": "Tighter stale checks (owner, 2026-12-08): the planner estimates a node's time; the service closes a task with no activity after double it; long tasks send updates and a new ETA. Four tasks sat open with no session.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-69",
@@ -62248,7 +62313,10 @@
       "place": {
         "node": "P6-N021"
       },
-      "text": "Bare fire: P6-N021 execute fired 2026-12-04T21:26:18Z (task trig_01C5J6Q2eQGVpW3bkL4ffDdx) started a session that opened no task."
+      "text": "Bare fire: P6-N021 execute fired 2026-12-04T21:26:18Z (task trig_01C5J6Q2eQGVpW3bkL4ffDdx) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-71",
@@ -62271,7 +62339,10 @@
       "place": {
         "node": "P5-N094"
       },
-      "text": "Bare fire: P5-N094 verify fired 2026-12-06T21:05:18Z (task trig_01NAdmvA9ib1UZAeLBe8p7mj) started a session that opened no task."
+      "text": "Bare fire: P5-N094 verify fired 2026-12-06T21:05:18Z (task trig_01NAdmvA9ib1UZAeLBe8p7mj) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-73",
@@ -62462,7 +62533,10 @@
       "place": {
         "node": "P6-N045"
       },
-      "text": "Bare fire: P6-N045 execute fired 2026-12-06T22:44:39Z (task trig_01C5J6Q2eQGVpW3bkL4ffDdx) started a session that opened no task."
+      "text": "Bare fire: P6-N045 execute fired 2026-12-06T22:44:39Z (task trig_01C5J6Q2eQGVpW3bkL4ffDdx) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-90",
@@ -62472,7 +62546,10 @@
       "place": {
         "node": "P5-N093"
       },
-      "text": "Bare fire: P5-N093 specify fired 2026-12-06T22:47:11Z (task trig_01EL3D7C5ZaAcmCnvGVUAoxd) started a session that opened no task."
+      "text": "Bare fire: P5-N093 specify fired 2026-12-06T22:47:11Z (task trig_01EL3D7C5ZaAcmCnvGVUAoxd) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-91",
@@ -62482,7 +62559,10 @@
       "place": {
         "node": "P5-N113"
       },
-      "text": "Bare fire: P5-N113 execute fired 2026-12-07T04:27:56Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+      "text": "Bare fire: P5-N113 execute fired 2026-12-07T04:27:56Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-92",
@@ -62492,7 +62572,10 @@
       "place": {
         "node": "P5-N114"
       },
-      "text": "Bare fire: P5-N114 execute fired 2026-12-07T08:48:53Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+      "text": "Bare fire: P5-N114 execute fired 2026-12-07T08:48:53Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-93",
@@ -62512,7 +62595,10 @@
       "place": {
         "node": "P2-N258"
       },
-      "text": "Bare fire: P2-N258 execute fired 2026-12-07T20:38:00Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+      "text": "Bare fire: P2-N258 execute fired 2026-12-07T20:38:00Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-95",
@@ -62971,7 +63057,10 @@
       "place": {
         "node": "P2-N265"
       },
-      "text": "npm run check on a clean checkout warns \"state.json is not in the canonical format; rewrite it with plan-state render --write\", which no session may do."
+      "text": "npm run check on a clean checkout warns \"state.json is not in the canonical format; rewrite it with plan-state render --write\", which no session may do.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-137",
@@ -63349,7 +63438,10 @@
       "place": {
         "node": "P5-N121"
       },
-      "text": "Bare fire: P5-N121 specify fired 2026-12-08T02:26:30Z (task trig_01EL3D7C5ZaAcmCnvGVUAoxd) started a session that opened no task."
+      "text": "Bare fire: P5-N121 specify fired 2026-12-08T02:26:30Z (task trig_01EL3D7C5ZaAcmCnvGVUAoxd) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-170",
@@ -63691,7 +63783,10 @@
       "place": {
         "node": "P5-N127"
       },
-      "text": "Bare fire: P5-N127 execute fired 2026-12-08T15:44:54Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+      "text": "Bare fire: P5-N127 execute fired 2026-12-08T15:44:54Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task.",
+      "cause": "bare-fire",
+      "causeReason": "A fire whose session opened no task.",
+      "node": "P5-N158"
     },
     {
       "id": "IE-203",
