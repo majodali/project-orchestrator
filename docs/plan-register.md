@@ -143,7 +143,6 @@ Dependencies are in the state file, not in sibling order.
       - P5-N142 [done] Lead time by complexity level and by value level — plan: plans/p5-n121-lead-time-correlation.md · spec: specs/p5-n121-lead-time-correlation.md
       - P5-N143 [done] Field rules for every field the node record carries — plan: plans/p5-n121-lead-time-correlation.md · spec: specs/p5-n121-lead-time-correlation.md
     - P5-N156 [identified] Repeat cause: session-permission-refusal
-    - P5-N160 [identified] Repeat cause: merge-conflict-at-close
     - P5-N161 [identified] Repeat cause: stale-or-quiet-task
     - P5-N162 [identified] Repeat cause: main-moved
     - P5-N163 [identified] Repeat cause: cross-repository-claim
