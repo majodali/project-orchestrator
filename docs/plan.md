@@ -33,7 +33,6 @@ Gated nodes:
 - Workflow runs awaiting the owner's approval shown in the UI (P5-N096) [majodali/project-orchestrator-service]: held for: parked decision(s) D730 open on P5-N096
 - Verification of Workflow runs awaiting the owner's approval shown in the UI (P5-N154) [majodali/project-orchestrator-service]: held for: parked decision(s) D730 open on P5-N096
 - Repeat cause: session-permission-refusal (P5-N156): start needs the owner's approval
-- Repeat cause: bare-fire (P5-N158): start needs the owner's approval
 - Repeat cause: close-rule-learned-by-refusal (P5-N159): start needs the owner's approval
 - Repeat cause: merge-conflict-at-close (P5-N160): start needs the owner's approval
 - Repeat cause: stale-or-quiet-task (P5-N161): start needs the owner's approval
@@ -1303,9 +1302,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   - **Repeat cause: session-permission-refusal** (P5-N156, identified)
     A session's own permission check or GitHub access refused a step.
     Note: Proposed by the triager (improvement_group) from 12 entries under cause "session-permission-refusal": A session's own permission check or GitHub access refused a step. (entries: IE-1, IE-8, IE-16, IE-23, IE-123, IE-135, IE-157, IE-174, IE-175, IE-211, IE-213, IE-239).
-  - **Repeat cause: bare-fire** (P5-N158, identified)
-    A fire whose session opened no task.
-    Note: Proposed by the triager (improvement_group) from 25 entries under cause "bare-fire": A fire whose session opened no task. (entries: IE-18, IE-19, IE-20, IE-21, IE-38, IE-40, IE-41, IE-44, IE-48, IE-52, IE-55, IE-56, IE-59, IE-60, IE-68, IE-70, IE-72, IE-89, IE-90, IE-91, IE-92, IE-94, IE-136, IE-169, IE-202).
   - **Repeat cause: close-rule-learned-by-refusal** (P5-N159, identified)
     A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.
     Note: Proposed by the triager (improvement_group) from 22 entries under cause "close-rule-learned-by-refusal": A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts. (entries: IE-28, IE-49, IE-63, IE-75, IE-84, IE-85, IE-95, IE-97, IE-110, IE-122, IE-131, IE-163, IE-171, IE-197, IE-198, IE-201, IE-204, IE-206, IE-214, IE-215, IE-232, IE-242).

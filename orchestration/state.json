@@ -6627,26 +6627,6 @@
       "note": "Proposed by the triager (improvement_group) from 12 entries under cause \"session-permission-refusal\": A session's own permission check or GitHub access refused a step. (entries: IE-1, IE-8, IE-16, IE-23, IE-123, IE-135, IE-157, IE-174, IE-175, IE-211, IE-213, IE-239)."
     },
     {
-      "id": "P5-N158",
-      "kind": "work",
-      "title": "Repeat cause: bare-fire",
-      "outcome": "A fire whose session opened no task.",
-      "stage": "identified",
-      "parent": "P5-N101",
-      "repository": "majodali/project-orchestrator",
-      "after": [],
-      "hold": null,
-      "start": "approve",
-      "nextStep": "execute",
-      "docs": {
-        "plan": null,
-        "spec": null
-      },
-      "added": "2026-12-14T07:52:38Z",
-      "done": null,
-      "note": "Proposed by the triager (improvement_group) from 25 entries under cause \"bare-fire\": A fire whose session opened no task. (entries: IE-18, IE-19, IE-20, IE-21, IE-38, IE-40, IE-41, IE-44, IE-48, IE-52, IE-55, IE-56, IE-59, IE-60, IE-68, IE-70, IE-72, IE-89, IE-90, IE-91, IE-92, IE-94, IE-136, IE-169, IE-202)."
-    },
-    {
       "id": "P5-N159",
       "kind": "work",
       "title": "Repeat cause: close-rule-learned-by-refusal",
@@ -62004,7 +61984,7 @@
     "D": 579,
     "P4": 72,
     "P3": 21,
-    "P5": 157,
+    "P5": 158,
     "P6": 77
   },
   "highlights": {
