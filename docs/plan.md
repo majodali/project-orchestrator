@@ -41,7 +41,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- Verification of Blind review with no route to the worker's account (P6-N073) [specified] — T1211
 
 ## In progress, children carry the work
 
@@ -1420,6 +1420,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's task loop, how-we-work page, vocabulary and reviewer page carry the blind read, the worker-raised decision, the window and the two routes the service does not close, and the service pin carries child A.
     after P6-N069 · [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
     Note: Child B of P6-N068 (its specification, The children as field values). Criteria: the ten of Criteria of child B, the pages, in docs/specs/p6-n068-no-route-to-the-worker.md, carried on this node. Waits for P6-N069 (RU-018, a real dependency): it describes what P6-N069 enforces, and criterion 7's service pin must carry that commit. Fence p6-n006-pages-and-copies, the existing derived fence that reaches plugin/agents/, so the generated copy of the reviewer's page is synced in the same pull request (D580, D665); no new fence is added. No acceptance check (D532). D692 and D693 are parked on the parent; criteria 2 and 4 follow their defaults and are met by whichever way each answer falls.
+  - check: **Verification of Blind review with no route to the worker's account** (P6-N073, specified)
+    P6-N068 is verified against its outcome.
+    [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
 
 ## Decisions taken
 
