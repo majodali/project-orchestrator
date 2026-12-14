@@ -65667,6 +65667,16 @@
         "node": "P2-N296"
       },
       "text": "The claim's and plan_read's copy of PR #240's description is cut mid-sentence at its c16 test-change list, the one part a reviewer needs from it."
+    },
+    {
+      "id": "IE-266",
+      "at": "2026-12-14T18:24:58Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N300"
+      },
+      "text": "task_close for T1244 on P2-N300 (plan) refused at 2026-12-14T18:24:57Z: majodali/project-orchestrator#320 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
     }
   ],
   "flows": {
