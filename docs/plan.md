@@ -37,10 +37,10 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
+- Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying] — T1264
 - Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service] [specified] — T1262
 - Offered steps fired without waiting for the next write (P2-N293) [majodali/project-orchestrator-service] [executing] — T1263
 - UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [executing] — T1258
