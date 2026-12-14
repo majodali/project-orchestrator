@@ -6543,6 +6543,26 @@
       "note": "Proposed by the triager (improvement_group) from 12 entries under cause \"session-permission-refusal\": A session's own permission check or GitHub access refused a step. (entries: IE-1, IE-8, IE-16, IE-23, IE-123, IE-135, IE-157, IE-174, IE-175, IE-211, IE-213, IE-239)."
     },
     {
+      "id": "P5-N157",
+      "kind": "work",
+      "title": "Repeat cause: lost-answer-or-killed-request",
+      "outcome": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "stage": "identified",
+      "parent": "P5-N101",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-14T07:52:30Z",
+      "done": null,
+      "note": "Proposed by the triager (improvement_group) from 73 entries under cause \"lost-answer-or-killed-request\": A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289). (entries: IE-2, IE-5, IE-6, IE-10, IE-12, IE-13, IE-15, IE-17, IE-22, IE-24, IE-25, IE-26, IE-27, IE-30, IE-32, IE-33, IE-36, IE-39, IE-43, IE-45, IE-51, IE-53, IE-57, IE-58, IE-61, IE-62, IE-64, IE-65, IE-66, IE-67, IE-71, IE-73, IE-76, IE-81, IE-82, IE-83, IE-86, IE-87, IE-99, IE-100, IE-106, IE-108, IE-113, IE-115, IE-116, IE-118, IE-120, IE-126, IE-129, IE-141, IE-142, IE-145, IE-146, IE-148, IE-149, IE-153, IE-156, IE-159, IE-160, IE-161, IE-162, IE-165, IE-166, IE-168, IE-170, IE-191, IE-209, IE-210, IE-230, IE-233, IE-234, IE-238, IE-241)."
+    },
+    {
       "id": "P5-N135",
       "kind": "work",
       "title": "Title round due",
@@ -61449,7 +61469,10 @@
       "place": {
         "node": "P5-N092"
       },
-      "text": "task_open answered \"Internal Server Error\"; the same call resent with the same idempotencyKey answered T992 and committed. The documented resend worked, but the first answer was lost."
+      "text": "task_open answered \"Internal Server Error\"; the same call resent with the same idempotencyKey answered T992 and committed. The documented resend worked, but the first answer was lost.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-3",
@@ -61479,7 +61502,10 @@
       "place": {
         "tool": "task_open"
       },
-      "text": "T1000: task_open and task_close each answered \"Internal Server Error\" after committing. The idempotency resend did not replay either: task_open answered \"offers no step\", task_close \"task is closed, not open\"."
+      "text": "T1000: task_open and task_close each answered \"Internal Server Error\" after committing. The idempotency resend did not replay either: task_open answered \"offers no step\", task_close \"task is closed, not open\".",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-6",
@@ -61489,7 +61515,10 @@
       "place": {
         "node": "P5-N092"
       },
-      "text": "3 of this task's 5 plan writes answered Internal Server Error or a main-moved refusal; every node was entered once. R21's sixth occurrence, recorded in docs/open-risks.md."
+      "text": "3 of this task's 5 plan writes answered Internal Server Error or a main-moved refusal; every node was entered once. R21's sixth occurrence, recorded in docs/open-risks.md.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-7",
@@ -61532,7 +61561,10 @@
       "place": {
         "node": "P5-N126"
       },
-      "text": "task_open on P5-N126 answered HTTP 500 but had committed; a retry with the same args (no idempotencyKey match) refused as already open. Worth an idempotency default or a clearer 500 body."
+      "text": "task_open on P5-N126 answered HTTP 500 but had committed; a retry with the same args (no idempotencyKey match) refused as already open. Worth an idempotency default or a clearer 500 body.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-11",
@@ -61552,7 +61584,10 @@
       "place": {
         "node": "P5-N099"
       },
-      "text": "task_open and task_close for T1007 each returned HTTP 500 though the first write landed; had to plan_read to confirm before retrying."
+      "text": "task_open and task_close for T1007 each returned HTTP 500 though the first write landed; had to plan_read to confirm before retrying.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-13",
@@ -61562,7 +61597,10 @@
       "place": {
         "node": "P5-N132"
       },
-      "text": "task_open for P5-N132 answered Internal Server Error yet committed T1009; the resend with the same idempotencyKey answered 'offers no step', not the first call's result (R21/R23, D619)."
+      "text": "task_open for P5-N132 answered Internal Server Error yet committed T1009; the resend with the same idempotencyKey answered 'offers no step', not the first call's result (R21/R23, D619).",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-14",
@@ -61582,7 +61620,10 @@
       "place": {
         "node": "P5-N114"
       },
-      "text": "task_close for T1003 on P5-N114 (execute) refused at 2026-12-07T06:13:26Z: task T1003 is closed, not open"
+      "text": "task_close for T1003 on P5-N114 (execute) refused at 2026-12-07T06:13:26Z: task T1003 is closed, not open",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-16",
@@ -61605,7 +61646,10 @@
       "place": {
         "node": "P2-N247"
       },
-      "text": "task_close for T1017 on P2-N247 (verify) refused at 2026-12-07T06:31:19Z: task T1017 is blocked, not open"
+      "text": "task_close for T1017 on P2-N247 (verify) refused at 2026-12-07T06:31:19Z: task T1017 is blocked, not open",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-18",
@@ -61655,7 +61699,10 @@
       "place": {
         "node": "P2-N257"
       },
-      "text": "task_open answered Internal Server Error but had committed T1020; the same idempotencyKey did not replay it, answering \"offers no step: task T1020 is open on it\"."
+      "text": "task_open answered Internal Server Error but had committed T1020; the same idempotencyKey did not replay it, answering \"offers no step: task T1020 is open on it\".",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-23",
@@ -61678,7 +61725,10 @@
       "place": {
         "node": "P6-N007"
       },
-      "text": "task_next with repository majodali/project-orchestrator answered Internal Server Error; the same call without the repository filter answered normally. The node resolves to the service repository."
+      "text": "task_next with repository majodali/project-orchestrator answered Internal Server Error; the same call without the repository filter answered normally. The node resolves to the service repository.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-25",
@@ -61688,7 +61738,10 @@
       "place": {
         "node": "P6-N007"
       },
-      "text": "task_open answered Internal Server Error; the resend with the same idempotencyKey committed and opened T1021. Two of the session's first three service calls 500'd on the first attempt."
+      "text": "task_open answered Internal Server Error; the resend with the same idempotencyKey committed and opened T1021. Two of the session's first three service calls 500'd on the first attempt.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-26",
@@ -61698,7 +61751,10 @@
       "place": {
         "node": "P6-N007"
       },
-      "text": "task_close for T1021 on P6-N007 (specify) refused at 2026-12-07T09:09:45Z: task T1021 is closed, not open"
+      "text": "task_close for T1021 on P6-N007 (specify) refused at 2026-12-07T09:09:45Z: task T1021 is closed, not open",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-27",
@@ -61708,7 +61764,10 @@
       "place": {
         "node": "P2-N247"
       },
-      "text": "task_close for T1028 on P2-N247 (verify) refused at 2026-12-07T19:06:36Z: task T1028 is closed, not open"
+      "text": "task_close for T1028 on P2-N247 (verify) refused at 2026-12-07T19:06:36Z: task T1028 is closed, not open",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-28",
@@ -61738,7 +61797,10 @@
       "place": {
         "node": "P2-N233"
       },
-      "text": "task_open(P2-N233, execute, idempotencyKey p2n233-execute-claim-1) first answered Internal Server Error; the resend with the same key showed it had committed (T1030). Matches P2-N258."
+      "text": "task_open(P2-N233, execute, idempotencyKey p2n233-execute-claim-1) first answered Internal Server Error; the resend with the same key showed it had committed (T1030). Matches P2-N258.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-31",
@@ -61758,7 +61820,10 @@
       "place": {
         "node": "P6-N007"
       },
-      "text": "node_add answered \"Internal Server Error\" on four of five calls after committing the node; each was verified by reading main. The idempotency key held: no duplicate."
+      "text": "node_add answered \"Internal Server Error\" on four of five calls after committing the node; each was verified by reading main. The idempotency key held: no duplicate.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-33",
@@ -61768,7 +61833,10 @@
       "place": {
         "node": "P6-N007"
       },
-      "text": "task_close merged PR #259 at 19:11:24 and wrote no task record; the same-key resend answered Internal Server Error and committed nothing. Worse than IE-5: the merge landed, the close did not."
+      "text": "task_close merged PR #259 at 19:11:24 and wrote no task record; the same-key resend answered Internal Server Error and committed nothing. Worse than IE-5: the merge landed, the close did not.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-34",
@@ -61798,7 +61866,10 @@
       "place": {
         "node": "P5-N130"
       },
-      "text": "task_open answered Internal Server Error on 3 of 4 calls before committing; one answered the clean refusal main moved since it was read."
+      "text": "task_open answered Internal Server Error on 3 of 4 calls before committing; one answered the clean refusal main moved since it was read.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-37",
@@ -61828,7 +61899,10 @@
       "place": {
         "node": "P5-N126"
       },
-      "text": "task_close for T1031 on P5-N126 (execute) refused at 2026-12-07T20:50:17Z: task T1031 is closed, not open"
+      "text": "task_close for T1031 on P5-N126 (execute) refused at 2026-12-07T20:50:17Z: task T1031 is closed, not open",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-40",
@@ -61868,7 +61942,10 @@
       "place": {
         "node": "P5-N120"
       },
-      "text": "The first task_open call for this node answered \"Internal Server Error\" but had actually committed and opened T1039; a same-key retry would have been safer than a fresh one."
+      "text": "The first task_open call for this node answered \"Internal Server Error\" but had actually committed and opened T1039; a same-key retry would have been safer than a fresh one.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-44",
@@ -61888,7 +61965,10 @@
       "place": {
         "node": "P6-N061"
       },
-      "text": "task_open answered Internal Server Error; the resend with the same idempotencyKey answered T1042 at 51ad36e, so one task exists. The first call's own answer was lost."
+      "text": "task_open answered Internal Server Error; the resend with the same idempotencyKey answered T1042 at 51ad36e, so one task exists. The first call's own answer was lost.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-46",
@@ -61948,7 +62028,10 @@
       "place": {
         "node": "P5-N130"
       },
-      "text": "task_close for T1044 on P5-N130 (verify) refused at 2026-12-07T22:12:18Z: refused: the idempotency key \"p5n130-t1044-close-20261207\" was already used for task_close with different arguments. Nothing was committed."
+      "text": "task_close for T1044 on P5-N130 (verify) refused at 2026-12-07T22:12:18Z: refused: the idempotency key \"p5n130-t1044-close-20261207\" was already used for task_close with different arguments. Nothing was committed.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-52",
@@ -61968,7 +62051,10 @@
       "place": {
         "node": "P5-N137"
       },
-      "text": "task_open answered Internal Server Error but had committed T1047; the resend with the same idempotencyKey was refused (\"P5-N137 offers no step\"), not answered from the first call."
+      "text": "task_open answered Internal Server Error but had committed T1047; the resend with the same idempotencyKey was refused (\"P5-N137 offers no step\"), not answered from the first call.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-54",
@@ -62008,7 +62094,10 @@
       "place": {
         "node": "P5-N133"
       },
-      "text": "task_open answered Internal Server Error but had committed T1048; the resend with the same idempotencyKey answered 'offers no step', not the first call's result (R21, D619)."
+      "text": "task_open answered Internal Server Error but had committed T1048; the resend with the same idempotencyKey answered 'offers no step', not the first call's result (R21, D619).",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-58",
@@ -62018,7 +62107,10 @@
       "place": {
         "node": "P5-N133"
       },
-      "text": "plan_read answered ECONNRESET once on the check node; the repeat of the same call succeeded."
+      "text": "plan_read answered ECONNRESET once on the check node; the repeat of the same call succeeded.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-59",
@@ -62048,7 +62140,10 @@
       "place": {
         "node": "P2-N258"
       },
-      "text": "T1049's own task_open answered Internal Server Error though it had committed (confirmed by a re-read): a live instance of this node's own fault."
+      "text": "T1049's own task_open answered Internal Server Error though it had committed (confirmed by a re-read): a live instance of this node's own fault.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-62",
@@ -62058,7 +62153,10 @@
       "place": {
         "node": "P6-N062"
       },
-      "text": "task_close for T1051 on P6-N062 (verify) refused at 2026-12-07T22:44:20Z: task T1051 is closed, not open"
+      "text": "task_close for T1051 on P6-N062 (verify) refused at 2026-12-07T22:44:20Z: task T1051 is closed, not open",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-63",
@@ -62078,7 +62176,10 @@
       "place": {
         "node": "P5-N130"
       },
-      "text": "task_close for T1052 on P5-N130 (verify) refused at 2026-12-07T22:51:48Z: task T1052 is closed, not open"
+      "text": "task_close for T1052 on P5-N130 (verify) refused at 2026-12-07T22:51:48Z: task T1052 is closed, not open",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-65",
@@ -62088,7 +62189,10 @@
       "place": {
         "node": "P6-N058"
       },
-      "text": "task_close for T1053 on P6-N058 (execute) refused at 2026-12-07T23:53:04Z: task T1053 is closed, not open"
+      "text": "task_close for T1053 on P6-N058 (execute) refused at 2026-12-07T23:53:04Z: task T1053 is closed, not open",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-66",
@@ -62098,7 +62202,10 @@
       "place": {
         "node": "P6-N063"
       },
-      "text": "task_open on P6-N063 returned HTTP 500 twice while committing T1054; the idempotency resend answered 500 too. The claim had in fact committed, found only by a later plan_read."
+      "text": "task_open on P6-N063 returned HTTP 500 twice while committing T1054; the idempotency resend answered 500 too. The claim had in fact committed, found only by a later plan_read.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-67",
@@ -62108,7 +62215,10 @@
       "place": {
         "node": "P6-N063"
       },
-      "text": "task_close for T1054 on P6-N063 (verify) refused at 2026-12-08T00:24:16Z: task T1054 is closed, not open"
+      "text": "task_close for T1054 on P6-N063 (verify) refused at 2026-12-08T00:24:16Z: task T1054 is closed, not open",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-68",
@@ -62148,7 +62258,10 @@
       "place": {
         "node": "P5-N114"
       },
-      "text": "task_close for T1064 on P5-N114 (execute) refused at 2026-12-08T01:28:50Z: task T1064 is closed, not open"
+      "text": "task_close for T1064 on P5-N114 (execute) refused at 2026-12-08T01:28:50Z: task T1064 is closed, not open",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-72",
@@ -62168,7 +62281,10 @@
       "place": {
         "node": "P2-N261"
       },
-      "text": "task_open for T1066 answered {\"message\":\"Internal Server Error\"} after committing the claim; plan_read showed the task open (P2-N258's subject)."
+      "text": "task_open for T1066 answered {\"message\":\"Internal Server Error\"} after committing the claim; plan_read showed the task open (P2-N258's subject).",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-74",
@@ -62198,7 +62314,10 @@
       "place": {
         "node": "P2-N264"
       },
-      "text": "task_open for T1078 on P2-N264 answered {\"message\":\"Internal Server Error\"} after committing the claim at 02:11:33Z; no \"Unhandled error:\" symptom was recorded (P2-N258's subject)."
+      "text": "task_open for T1078 on P2-N264 answered {\"message\":\"Internal Server Error\"} after committing the claim at 02:11:33Z; no \"Unhandled error:\" symptom was recorded (P2-N258's subject).",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-77",
@@ -62248,7 +62367,10 @@
       "place": {
         "node": "P5-N121"
       },
-      "text": "task_open for T1085 answered \"Internal Server Error\" though the claim had committed; plan_read showed the task open (R23, the write that errors)."
+      "text": "task_open for T1085 answered \"Internal Server Error\" though the claim had committed; plan_read showed the task open (R23, the write that errors).",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-82",
@@ -62258,7 +62380,10 @@
       "place": {
         "node": "P5-N136"
       },
-      "text": "task_open and task_close answered Internal Server Error on P5-N136's verify tasks (T1036, T1087). Each session had to read the plan to learn whether its write had landed."
+      "text": "task_open and task_close answered Internal Server Error on P5-N136's verify tasks (T1036, T1087). Each session had to read the plan to learn whether its write had landed.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-83",
@@ -62268,7 +62393,10 @@
       "place": {
         "node": "P5-N121"
       },
-      "text": "task_open and all three node_add calls answered Internal Server Error after committing; plan_read showed each had landed (R23, D619)."
+      "text": "task_open and all three node_add calls answered Internal Server Error after committing; plan_read showed each had landed (R23, D619).",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-84",
@@ -62298,7 +62426,10 @@
       "place": {
         "node": "P2-N262"
       },
-      "text": "task_open for T1095 answered {\"message\":\"Internal Server Error\"} and had in fact committed; plan_read showed the task open. R23 / P2-N258, the fault this node's E1 exists to make readable."
+      "text": "task_open for T1095 answered {\"message\":\"Internal Server Error\"} and had in fact committed; plan_read showed the task open. R23 / P2-N258, the fault this node's E1 exists to make readable.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-87",
@@ -62308,7 +62439,10 @@
       "place": {
         "node": "P2-N262"
       },
-      "text": "task_close answered Internal Server Error three times; the third had merged PR #273 to main and written no state at all, so the side effect landed and the record did not."
+      "text": "task_close answered Internal Server Error three times; the third had merged PR #273 to main and written no state at all, so the side effect landed and the record did not.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-88",
@@ -62428,7 +62562,10 @@
       "place": {
         "node": "P5-N139"
       },
-      "text": "task_open for T1102 answered {\"message\":\"Internal Server Error\"} though it had committed the claim; plan_read showed the task open (R21 again)."
+      "text": "task_open for T1102 answered {\"message\":\"Internal Server Error\"} though it had committed the claim; plan_read showed the task open (R21 again).",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-100",
@@ -62438,7 +62575,10 @@
       "place": {
         "node": "P5-N139"
       },
-      "text": "This close's first attempt answered ECONNRESET after merging PR #215 but wrote no task record; the resend was refused for main moving (3 attempts, 16.5s)."
+      "text": "This close's first attempt answered ECONNRESET after merging PR #215 but wrote no task record; the resend was refused for main moving (3 attempts, 16.5s).",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-101",
@@ -62498,7 +62638,10 @@
       "place": {
         "node": "P2-N262"
       },
-      "text": "Two node_add calls answered \"Internal Server Error\" having committed. The first (P2-N266) landed; the resend with the same idempotencyKey answered the first write, so no duplicate."
+      "text": "Two node_add calls answered \"Internal Server Error\" having committed. The first (P2-N266) landed; the resend with the same idempotencyKey answered the first write, so no duplicate.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-107",
@@ -62518,7 +62661,10 @@
       "place": {
         "node": "P2-N261"
       },
-      "text": "task_open for T1105 answered {\"message\":\"Internal Server Error\"} at 03:48:55Z after the claim had committed; plan_read showed T1105 open. P2-N258's subject, and this node's own case again."
+      "text": "task_open for T1105 answered {\"message\":\"Internal Server Error\"} at 03:48:55Z after the claim had committed; plan_read showed T1105 open. P2-N258's subject, and this node's own case again.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-109",
@@ -62568,7 +62714,10 @@
       "place": {
         "node": "P2-N261"
       },
-      "text": "task_open for T1113 and three of four node_add calls answered {\"message\":\"Internal Server Error\"} after committing; each had landed. P2-N258's subject, seen four more times on 2026-12-08."
+      "text": "task_open for T1113 and three of four node_add calls answered {\"message\":\"Internal Server Error\"} after committing; each had landed. P2-N258's subject, seen four more times on 2026-12-08.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-114",
@@ -62588,7 +62737,10 @@
       "place": {
         "node": "P2-N270"
       },
-      "text": "task_close for T1116 on P2-N270 (execute) refused at 2026-12-08T04:20:47Z: refused: main moved from 47b044cb2c6277504100896ebe54e01a2fbb16b7 since it was read; 3 attempts over 16273ms, the branch kept moving. Nothing was committed; try agai"
+      "text": "task_close for T1116 on P2-N270 (execute) refused at 2026-12-08T04:20:47Z: refused: main moved from 47b044cb2c6277504100896ebe54e01a2fbb16b7 since it was read; 3 attempts over 16273ms, the branch kept moving. Nothing was committed; try agai",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-116",
@@ -62598,7 +62750,10 @@
       "place": {
         "node": "P5-N146"
       },
-      "text": "task_open for T1118 answered \"Internal Server Error\" but had committed the claim; plan_read showed it open. A further occurrence of R21/R23, whose cause D619 gave a node."
+      "text": "task_open for T1118 answered \"Internal Server Error\" but had committed the claim; plan_read showed it open. A further occurrence of R21/R23, whose cause D619 gave a node.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-117",
@@ -62618,7 +62773,10 @@
       "place": {
         "node": "P5-N136"
       },
-      "text": "task_open returned Internal Server Error after committing, for the fourth task on this node (T1036, T1087, T1106, T1119). The write lands; the answer is lost."
+      "text": "task_open returned Internal Server Error after committing, for the fourth task on this node (T1036, T1087, T1106, T1119). The write lands; the answer is lost.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-119",
@@ -62638,7 +62796,10 @@
       "place": {
         "node": "P5-N136"
       },
-      "text": "task_open of T1127 answered {\"message\":\"Internal Server Error\"} after committing; plan_read showed T1127 open under this session. T1036, T1087, T1106 and T1119 each saw the same."
+      "text": "task_open of T1127 answered {\"message\":\"Internal Server Error\"} after committing; plan_read showed T1127 open under this session. T1036, T1087, T1106 and T1119 each saw the same.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-121",
@@ -62701,7 +62862,10 @@
       "place": {
         "node": "P5-N147"
       },
-      "text": "task_open for T1133 answered Internal Server Error although the claim had committed; plan_read showed the task open and the work went on (R21's shape)."
+      "text": "task_open for T1133 answered Internal Server Error although the claim had committed; plan_read showed the task open and the work went on (R21's shape).",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-127",
@@ -62731,7 +62895,10 @@
       "place": {
         "node": "P5-N149"
       },
-      "text": "task_open for P5-N149 answered \"Internal Server Error\"; plan_read then showed T1134 open under this session, so the claim had committed (the write-that-errors risk, R23 per D620)."
+      "text": "task_open for P5-N149 answered \"Internal Server Error\"; plan_read then showed T1134 open under this session, so the claim had committed (the write-that-errors risk, R23 per D620).",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-130",
@@ -62854,7 +63021,10 @@
       "place": {
         "node": "P2-N276"
       },
-      "text": "task_open for T1136 answered Internal Server Error at 05:16Z; plan_read showed the claim had landed. The fault P2-N276 fixes, seen again in this task."
+      "text": "task_open for T1136 answered Internal Server Error at 05:16Z; plan_read showed the claim had landed. The fault P2-N276 fixes, seen again in this task.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-142",
@@ -62864,7 +63034,10 @@
       "place": {
         "node": "P6-N068"
       },
-      "text": "task_open of P6-N068 specify answered Internal Server Error though the claim had committed (T1140); the session read the plan to learn it landed."
+      "text": "task_open of P6-N068 specify answered Internal Server Error though the claim had committed (T1140); the session read the plan to learn it landed.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-143",
@@ -62894,7 +63067,10 @@
       "place": {
         "node": "P5-N151"
       },
-      "text": "R21 again: task_open for T1141 answered Internal Server Error having committed; plan_read showed the claim landed."
+      "text": "R21 again: task_open for T1141 answered Internal Server Error having committed; plan_read showed the claim landed.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-146",
@@ -62904,7 +63080,10 @@
       "place": {
         "node": "P2-N278"
       },
-      "text": "task_open answered \"Internal Server Error\" although the claim committed: plan_read showed T1142 open under this session. The claim's envelope was lost with the error."
+      "text": "task_open answered \"Internal Server Error\" although the claim committed: plan_read showed T1142 open under this session. The claim's envelope was lost with the error.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-147",
@@ -62924,7 +63103,10 @@
       "place": {
         "node": "P6-N068"
       },
-      "text": "task_open of T1143 answered Internal Server Error although the claim had committed; plan_read showed the task open under this session."
+      "text": "task_open of T1143 answered Internal Server Error although the claim had committed; plan_read showed the task open under this session.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-149",
@@ -62934,7 +63116,10 @@
       "place": {
         "node": "P6-N068"
       },
-      "text": "node_add of child B: two refusals for main moving, then an Internal Server Error, although the add committed as P6-N070."
+      "text": "node_add of child B: two refusals for main moving, then an Internal Server Error, although the add committed as P6-N070.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-150",
@@ -62974,7 +63159,10 @@
       "place": {
         "node": "P2-N265"
       },
-      "text": "task_open, fence_add and task_close each answered \"Internal Server Error\"; plan_read showed the first two had landed and the close had not. The cause P2-N276 removes."
+      "text": "task_open, fence_add and task_close each answered \"Internal Server Error\"; plan_read showed the first two had landed and the close had not. The cause P2-N276 removes.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-154",
@@ -63004,7 +63192,10 @@
       "place": {
         "node": "P6-N071"
       },
-      "text": "task_open answered \"Internal Server Error\" though the claim landed (T1149); only plan_read showed it."
+      "text": "task_open answered \"Internal Server Error\" though the claim landed (T1149); only plan_read showed it.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-157",
@@ -63037,7 +63228,10 @@
       "place": {
         "node": "P6-N071"
       },
-      "text": "task_open answered \"Error POSTing to endpoint: Internal Server Error\" while committing the claim; plan_read showed T1153 open, so the claim had landed and its envelope was lost."
+      "text": "task_open answered \"Error POSTing to endpoint: Internal Server Error\" while committing the claim; plan_read showed T1153 open, so the claim had landed and its envelope was lost.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-160",
@@ -63047,7 +63241,10 @@
       "place": {
         "node": "P2-N265"
       },
-      "text": "Four writes (task_open, two node_add, one node_update) answered Internal Server Error although each committed; the idempotent resend gave the first result."
+      "text": "Four writes (task_open, two node_add, one node_update) answered Internal Server Error although each committed; the idempotent resend gave the first result.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-161",
@@ -63057,7 +63254,10 @@
       "place": {
         "node": "P2-N265"
       },
-      "text": "task_close for T1155 on P2-N265 (break down) refused at 2026-12-08T07:58:38Z: task T1155 is closed, not open"
+      "text": "task_close for T1155 on P2-N265 (break down) refused at 2026-12-08T07:58:38Z: task T1155 is closed, not open",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-162",
@@ -63067,7 +63267,10 @@
       "place": {
         "node": "P2-N283"
       },
-      "text": "task_open for P2-N283 answered \"Internal Server Error\" although the claim had committed (T1162 open, found by plan_read). Cost an extra read to disambiguate."
+      "text": "task_open for P2-N283 answered \"Internal Server Error\" although the claim had committed (T1162 open, found by plan_read). Cost an extra read to disambiguate.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-163",
@@ -63097,7 +63300,10 @@
       "place": {
         "node": "P6-N072"
       },
-      "text": "task_open answered \"Internal Server Error\" after committing the claim: plan_read showed T1160 open, so the claim landed and only its envelope (warnings) was lost."
+      "text": "task_open answered \"Internal Server Error\" after committing the claim: plan_read showed T1160 open, so the claim landed and only its envelope (warnings) was lost.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-166",
@@ -63107,7 +63313,10 @@
       "place": {
         "node": "P2-N277"
       },
-      "text": "task_open for P2-N277/verify answered \"Internal Server Error\" although the claim committed (T1161); plan_read showed it open, per the role page."
+      "text": "task_open for P2-N277/verify answered \"Internal Server Error\" although the claim committed (T1161); plan_read showed it open, per the role page.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-167",
@@ -63127,7 +63336,10 @@
       "place": {
         "node": "P2-N284"
       },
-      "text": "task_open answered Internal Server Error although the claim committed (T1163 open under this session); plan_read was needed to tell a lost answer from a failed write."
+      "text": "task_open answered Internal Server Error although the claim committed (T1163 open under this session); plan_read was needed to tell a lost answer from a failed write.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-169",
@@ -63147,7 +63359,10 @@
       "place": {
         "node": "P2-N277"
       },
-      "text": "task_open answered \"Error POSTing to endpoint: Internal Server Error\" while the claim had in fact committed: plan_read showed T1165 open under this session. The error was after the commit."
+      "text": "task_open answered \"Error POSTing to endpoint: Internal Server Error\" while the claim had in fact committed: plan_read showed T1165 open under this session. The error was after the commit.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-171",
@@ -63363,7 +63578,10 @@
       "place": {
         "node": "P2-N289"
       },
-      "text": "task_open answered HTTP 500 Internal Server Error although the claim had committed; plan_read showed T1185 open under this session."
+      "text": "task_open answered HTTP 500 Internal Server Error although the claim had committed; plan_read showed T1185 open under this session.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-192",
@@ -63543,7 +63761,10 @@
       "place": {
         "node": "P2-N290"
       },
-      "text": "task_open answered 500 Internal Server Error though the claim had committed; plan_read showed T1195 open, as the role page's own remedy says."
+      "text": "task_open answered 500 Internal Server Error though the claim had committed; plan_read showed T1195 open, as the role page's own remedy says.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-210",
@@ -63553,7 +63774,10 @@
       "place": {
         "node": "P5-N154"
       },
-      "text": "task_open on P5-N154 answered \"Internal Server Error\" though the claim had committed (T1200): the claim's envelope was lost and had to be rebuilt from task_next and plan_read."
+      "text": "task_open on P5-N154 answered \"Internal Server Error\" though the claim had committed (T1200): the claim's envelope was lost and had to be rebuilt from task_next and plan_read.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-211",
@@ -63759,7 +63983,10 @@
       "place": {
         "node": "P2-N292"
       },
-      "text": "task_open was refused twice for \"main moved ... the branch kept moving\", then answered Internal Server Error while in fact committing the claim; plan_read showed T1212 open."
+      "text": "task_open was refused twice for \"main moved ... the branch kept moving\", then answered Internal Server Error while in fact committing the claim; plan_read showed T1212 open.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-231",
@@ -63789,7 +64016,10 @@
       "place": {
         "node": "P5-N154"
       },
-      "text": "task_open for T1214 answered \"Internal Server Error\" though the claim committed; plan_read showed the task open under this session, so the work went on."
+      "text": "task_open for T1214 answered \"Internal Server Error\" though the claim committed; plan_read showed the task open under this session, so the work went on.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-234",
@@ -63799,7 +64029,10 @@
       "place": {
         "node": "P5-N154"
       },
-      "text": "Both deployment-wait browser checks need PLAYWRIGHT_BROWSERS_PATH pointed at a chromium-1255 symlink to this image's chromium-1243; without it the check hangs until killed."
+      "text": "Both deployment-wait browser checks need PLAYWRIGHT_BROWSERS_PATH pointed at a chromium-1255 symlink to this image's chromium-1243; without it the check hangs until killed.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-235",
@@ -63839,7 +64072,10 @@
       "place": {
         "node": "P2-N296"
       },
-      "text": "task_open answered Internal Server Error; plan_read showed no task open, and a resend with the same idempotencyKey then claimed T1220."
+      "text": "task_open answered Internal Server Error; plan_read showed no task open, and a resend with the same idempotencyKey then claimed T1220.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-239",
@@ -63872,7 +64108,10 @@
       "place": {
         "node": "P2-N295"
       },
-      "text": "task_open on P2-N295 answered \"Internal Server Error\" with nothing committed; plan_read showed no claim, and the same call with the same idempotencyKey then succeeded as T1224."
+      "text": "task_open on P2-N295 answered \"Internal Server Error\" with nothing committed; plan_read showed no claim, and the same call with the same idempotencyKey then succeeded as T1224.",
+      "cause": "lost-answer-or-killed-request",
+      "causeReason": "A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).",
+      "node": "P5-N157"
     },
     {
       "id": "IE-242",
