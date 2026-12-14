@@ -47,6 +47,7 @@ Gated nodes:
 
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying] — T1264
 - Offered steps fired without waiting for the next write (P2-N293) [majodali/project-orchestrator-service] [executing] — T1263
+- Verification of UI answering from its last reading when GitHub calls run low (P2-N305) [majodali/project-orchestrator-service] [specified] — T1266
 
 ## In progress, children carry the work
 
@@ -695,6 +696,9 @@ Documents: [plan](plans/orchestration-service.md).
     Below a quarter of the GitHub allowance the UI answers the plan and pull-request check state from its last reading, with that reading's age shown.
     after P2-N289 · [plan](plans/p2-n294-view-last-reading.md), [spec](specs/p2-n294-view-last-reading.md)
     Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended.", answering D721). P2-N289's criterion 11, left out of its pull request as a caching subsystem of its own. Criteria for the plan step to refine: 1. Below a quarter of the allowance, the UI answers the plan and the pull-request check state from its last reading and shows that reading's age. 2. Above it, behaviour is unchanged. 3. The threshold and where the reading is kept are stated; no new AWS resource unless the owner agrees. 4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
+    - check: **Verification of UI answering from its last reading when GitHub calls run low** (P2-N305, specified) [majodali/project-orchestrator-service]
+      P2-N294 is verified against its outcome.
+      [plan](plans/p2-n294-view-last-reading.md), [spec](specs/p2-n294-view-last-reading.md)
 - **Preview stacks made on demand, one for each verification** (P2-N251, identified) [majodali/project-orchestrator-service]
   A verification that needs a preview gets a stack of its own, made when asked for and deleted when the verification is done, several at once, with no reservation to wait for.
   after P2-N233

@@ -51803,6 +51803,27 @@
       "summary": "PR #249 (15aa8c6f) already meets criteria 1-13, 15, 17, 18; nothing to change in this repository. Criterion 14 needs a second execute task entirely in majodali/project-orchestrator (docs, role pages, pin bump), after PR #249 merges and deploys. A session scoped to project-orchestrator-service cannot do that work or deploy.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1266",
+      "node": "P2-N305",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsDwXGCTc1sTGSMFbG",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T22:44:52Z",
+      "closed": null,
+      "base": "8c23e6f892c7daa93ebb8e16d764d1b6b11031bf",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N294, UI answering from its last reading when GitHub calls run low, against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
