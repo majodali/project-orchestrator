@@ -13,6 +13,9 @@ Open decisions:
 - D715 on UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service]: Criteria 1, 4, 6, 7, 10 and 14 can only be measured after your three steps (the boundary version, the Ops apply approval, the two repository variables). Does the verification wait for them? Default: The check node's verify step waits until the domain is live
 - D729 on A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service]: Where are the process pages documented for this line? The plan's criterion 14 put `test`, `testResults`, the report's shape and the column in docs/process/state-model.md, docs/process/task-loop.md and docs/vocabulary.md, all in majodali/project-orchestrator, while P5-N128's work is in majodali/project-orchestrator-service, and a node writes to one repository (the implementer's page, One repository). The criterion has left the node. The gap is wider than this node: P5-N127's `verdicts` and `verdictsAbsent` are documented in neither page. Not parked — it stops no step of P5-N128, whose execute step may start at once under any answer. Default: A. One new child of P5-N092 in majodali/project-orchestrator, after P5-N128, documenting all four fields, the report's shape and the column, with the rows D728 ratifies.
 - D730 on Workflow runs awaiting the owner's approval shown in the UI (P5-N096) [majodali/project-orchestrator-service]: D716's amendment to P5-N096's outcome has not landed: state.json still carries the pre-D716 sentence, and this close marks the node done. Carry the amendment on the done node, or leave the outcome as it stands with D716 as the record of what governs? Default: Carry the amendment: the attached assistant sets P5-N096's outcome to what shipped under D716, on the done node
+- D731 on Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service]: run_read's `session` means "whose runs to answer" in its session-alone form and is unused with `node`. Read it there as the caller's own for the withholding, add a second input key, or withhold with no session read at all? Default: Read run_read's existing session as the caller's own in the node form, its description saying both readings
+- D732 on Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service]: P6-N076 writes only to the service repository, so the pages' count of the reads, the boundary paragraph's two rendered files (docs/plan.md, docs/plan-register.md) and the service pin have nowhere to go. Add a fourth child under P6-N068? Default: Add a fourth child in majodali/project-orchestrator, after P6-N076, with the fence p6-n006-pages-and-copies
+- D733 on Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service]: P6-N068's eighteen criteria name three surfaces. Leave them unchanged, with P6-N076's ten standing beside them at the same check node, or amend its criteria 9 and 12 to name five reads? Default: Leave P6-N068's eighteen unchanged; the check node reads both lists
 
 Gated nodes:
 
@@ -34,13 +37,13 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
 - A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 
 ## In flight
 
 - Blind review with no route to the worker's account (P6-N068) [verifying] — T1221
-- Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [identified] — T1217
 - A rework in its own pull request (P2-N254) [verifying] — T1219
 - A rework head after a needs-judgment close (P2-N295) [majodali/project-orchestrator-service] [identified] — T1218
 - A read-only tool for the service's own log and stack (P2-N268) [majodali/project-orchestrator-service] [executing] — T1222
@@ -1450,8 +1453,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   - check: **Verification of Blind review with no route to the worker's account** (P6-N073, specified, blocked: T1211: Question 1 still not met at ed9fbcf: plan_read with no node answers openDecisions and openTasks whole, and run_read with node answers parkedDecisions' question and chosen, neither reaching the withholding helper. Questions 2-6 met. D709's third child is not on the plan. Rework: route both through workerAccount.ts.)
     P6-N068 is verified against its outcome.
     [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
-  - **Blind review: no worker-raised decision in plan_read or run_read** (P6-N076, identified) [majodali/project-orchestrator-service]
-    While review.withholdWorkerAccount is on, plan_read with no node and run_read with a node give a blind reviewer no worker-raised decision's text.
+  - **Blind review: no worker-raised decision in plan_read or run_read** (P6-N076, planned) [majodali/project-orchestrator-service]
+    While review.withholdWorkerAccount is on, a blind reviewer reading plan_read with no node or run_read with a node gets no worker-raised decision's text and no open execute task's account, both withheld by the same helper as the claim.
+    [plan](plans/p6-n076-the-two-remaining-reads.md) · 3 open decisions
     Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended.", answering D709). T1179's probe against pin aca439e found two reads the plan of P6-N068 never surveyed: plan_read with no node (its openDecisions block reaches no withholding helper) and run_read with node (its parkedDecisions block needs no session). Criteria for the plan step to refine: 1. plan_read's openDecisions and openTasks and run_read's parkedDecisions go through the same withholding helper as the blind read, with tests for each. 2. With the setting off, each read is unchanged. 3. P6-N068 is verified again after this node. 4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
 
 ## Decisions taken
