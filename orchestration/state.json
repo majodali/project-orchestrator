@@ -52103,6 +52103,27 @@
       "summary": "Rework fixing T1266's two unmet criteria: settings-text reuse now keys off read.fromReading, not requestedRef, restoring the above-threshold call count to 6 round trips (criterion 5); added a test asserting a version poll never refreshes the kept reading (criterion 10), and closed the criterion-5 test gap. Full suite, build, lint, format, sam validate and browser checks all green.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1269",
+      "node": "P2-N305",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Muk44eMWbiXmEAPmom",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T23:06:51Z",
+      "closed": null,
+      "base": "ba3a904a1e793ede2f2e65d763edf6f0b5b8c405",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N294, UI answering from its last reading when GitHub calls run low, against its criteria, with attention to criteria 5 and 10 which the previous round found not met.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
