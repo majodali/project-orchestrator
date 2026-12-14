@@ -47,7 +47,6 @@ Gated nodes:
 
 ## In flight
 
-- A rework head after a needs-judgment close (P2-N295) [majodali/project-orchestrator-service] [executing] — T1228
 - Verification of Checks runs that finish in time and spend few GitHub calls (P2-N296) [majodali/project-orchestrator-service] [specified] — T1229
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying] — T1223
 
@@ -67,6 +66,7 @@ Gated nodes:
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Plan state held in the service's store and mirrored to git (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - A rework in its own pull request (P2-N254) [verifying]
+- A rework head after a needs-judgment close (P2-N295) [majodali/project-orchestrator-service] [verifying]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [broken-down]
 - A read-only tool for the service's own log and stack (P2-N268) [majodali/project-orchestrator-service] [verifying]
@@ -620,7 +620,7 @@ Documents: [plan](plans/orchestration-service.md).
     The task loop, the merging page and the implementer's and reviewer's pages state the rework rule and the superseded pull request, and a recorded round shows one rework taken end to end with no permission refusal.
     after P2-N255 · [plan](plans/p2-n254-rework-pull-request.md), [spec](specs/p2-n254-rework-pull-request.md)
     Note: Child 2 of P2-N254, entered by T988 from docs/specs/p2-n254-rework-pull-request.md (The children). Criteria: the ten items under this child in docs/plans/p2-n254-rework-pull-request.md, restating the specification's criteria 1, 2, 3, 4, 10 (the sentence), 13, 14, 15, 16 and 17. After P2-N255, so this repository never documents behaviour that is not deployed, and so the recorded round exercises the deployed behaviour. No acceptance check: the evidence is the recorded round, not a command. D617 is parked and open on whether the re-offered execute step takes the same rule; if it is answered "the same rule, under this node" before this child's execute step, that sentence belongs on these same pages in the same pull request, and the criteria below do not presuppose it.
-  - **A rework head after a needs-judgment close** (P2-N295, executing) [majodali/project-orchestrator-service]
+  - **A rework head after a needs-judgment close** (P2-N295, verifying) [majodali/project-orchestrator-service]
     An execute step offered again after a needs-judgment close is answered the pull request to continue on and the commit to branch from, and its close records that pull request superseded, as a rework's close does.
     [plan](plans/p2-n295-rework-head-after-needs-judgment.md), [spec](specs/p2-n295-rework-head-after-needs-judgment.md) · 2 open decisions
     Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended.", answering D706). D617's rule is stated on every page, but the service builds the rework answer's head only for a failed verification (stateTools.ts:2786, loop.ts:291, loop.ts:1709 at the time of T1176). T1065 and T1084 on P5-N093 are the live evidence. Criteria for the plan step to refine: 1. task_open on an execute step offered again after a needs-judgment close answers the head of the node's open pull request, as the rework answer does. 2. A first execute step and a step offered after a failed verification are unchanged. 3. P2-N254 is verified again after this node. 4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
