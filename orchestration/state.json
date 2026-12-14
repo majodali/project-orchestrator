@@ -6583,6 +6583,26 @@
       "note": "Proposed by the triager (improvement_group) from 25 entries under cause \"bare-fire\": A fire whose session opened no task. (entries: IE-18, IE-19, IE-20, IE-21, IE-38, IE-40, IE-41, IE-44, IE-48, IE-52, IE-55, IE-56, IE-59, IE-60, IE-68, IE-70, IE-72, IE-89, IE-90, IE-91, IE-92, IE-94, IE-136, IE-169, IE-202)."
     },
     {
+      "id": "P5-N159",
+      "kind": "work",
+      "title": "Repeat cause: close-rule-learned-by-refusal",
+      "outcome": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "stage": "identified",
+      "parent": "P5-N101",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-14T07:52:50Z",
+      "done": null,
+      "note": "Proposed by the triager (improvement_group) from 22 entries under cause \"close-rule-learned-by-refusal\": A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts. (entries: IE-28, IE-49, IE-63, IE-75, IE-84, IE-85, IE-95, IE-97, IE-110, IE-122, IE-131, IE-163, IE-171, IE-197, IE-198, IE-201, IE-204, IE-206, IE-214, IE-215, IE-232, IE-242)."
+    },
+    {
       "id": "P5-N135",
       "kind": "work",
       "title": "Title round due",
@@ -61809,7 +61829,10 @@
       "place": {
         "node": "P5-N130"
       },
-      "text": "task_close for T1029 on P5-N130 (verify) refused at 2026-12-07T19:06:53Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
+      "text": "task_close for T1029 on P5-N130 (verify) refused at 2026-12-07T19:06:53Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed.",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-29",
@@ -62055,7 +62078,10 @@
       "place": {
         "node": "P5-N093"
       },
-      "text": "task_close for T1043 on P5-N093 (execute) refused at 2026-12-07T22:06:50Z: refused: a parked ask needs a closed close, not needs-judgment. Nothing was committed."
+      "text": "task_close for T1043 on P5-N093 (execute) refused at 2026-12-07T22:06:50Z: refused: a parked ask needs a closed close, not needs-judgment. Nothing was committed.",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-50",
@@ -62228,7 +62254,10 @@
       "place": {
         "node": "P5-N130"
       },
-      "text": "task_close for T1052 on P5-N130 (verify) refused at 2026-12-07T22:49:01Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
+      "text": "task_close for T1052 on P5-N130 (verify) refused at 2026-12-07T22:49:01Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed.",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-64",
@@ -62375,7 +62404,10 @@
       "place": {
         "node": "P5-N107"
       },
-      "text": "task_close for T1059 on P5-N107 (execute) refused at 2026-12-08T01:37:10Z: task T1059 is needs-judgment, not open"
+      "text": "task_close for T1059 on P5-N107 (execute) refused at 2026-12-08T01:37:10Z: task T1059 is needs-judgment, not open",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-76",
@@ -62477,7 +62509,10 @@
       "place": {
         "node": "P2-N263"
       },
-      "text": "task_close for T1097 on P2-N263 (verify) refused at 2026-12-08T03:31:43Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
+      "text": "task_close for T1097 on P2-N263 (verify) refused at 2026-12-08T03:31:43Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed.",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-85",
@@ -62487,7 +62522,10 @@
       "place": {
         "node": "P2-N263"
       },
-      "text": "task_close for T1097 on P2-N263 (verify) refused at 2026-12-08T03:33:08Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
+      "text": "task_close for T1097 on P2-N263 (verify) refused at 2026-12-08T03:33:08Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed.",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-86",
@@ -62608,7 +62646,10 @@
       "place": {
         "node": "P5-N138"
       },
-      "text": "task_close for T1096 on P5-N138 (verify) refused at 2026-12-08T03:50:12Z: refused: showcase entry \"report\" is not in majodali/project-orchestrator-service#217's tree at its head (74b0b0e). Nothing was committed."
+      "text": "task_close for T1096 on P5-N138 (verify) refused at 2026-12-08T03:50:12Z: refused: showcase entry \"report\" is not in majodali/project-orchestrator-service#217's tree at its head (74b0b0e). Nothing was committed.",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-96",
@@ -62628,7 +62669,10 @@
       "place": {
         "node": "P5-N138"
       },
-      "text": "task_close for T1096 on P5-N138 (verify) refused at 2026-12-08T03:53:10Z: refused: showcase entry \"report\" is not in majodali/project-orchestrator-service#217's tree at its head (74b0b0e). Nothing was committed."
+      "text": "task_close for T1096 on P5-N138 (verify) refused at 2026-12-08T03:53:10Z: refused: showcase entry \"report\" is not in majodali/project-orchestrator-service#217's tree at its head (74b0b0e). Nothing was committed.",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-98",
@@ -62770,7 +62814,10 @@
       "place": {
         "node": "P5-N145"
       },
-      "text": "task_close for T1112 on P5-N145 (verify) refused at 2026-12-08T04:16:33Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
+      "text": "task_close for T1112 on P5-N145 (verify) refused at 2026-12-08T04:16:33Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed.",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-111",
@@ -62905,7 +62952,10 @@
       "place": {
         "node": "P5-N148"
       },
-      "text": "task_close for T1128 on P5-N148 (verify) refused at 2026-12-08T04:50:52Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
+      "text": "task_close for T1128 on P5-N148 (verify) refused at 2026-12-08T04:50:52Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed.",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-123",
@@ -63004,7 +63054,10 @@
       "place": {
         "node": "P6-N068"
       },
-      "text": "T995's finding named only the execute summary on plan_read; the same answer also carries showcase titles and whole decision records, so the node's note understates the route."
+      "text": "T995's finding named only the execute summary on plan_read; the same answer also carries showcase titles and whole decision records, so the node's note understates the route.",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-132",
@@ -63369,7 +63422,10 @@
       "place": {
         "node": "P2-N276"
       },
-      "text": "task_close for T1159 on P2-N276 (execute) refused at 2026-12-08T08:09:28Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1159: summary has 61 words; at most 60"
+      "text": "task_close for T1159 on P2-N276 (execute) refused at 2026-12-08T08:09:28Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1159: summary has 61 words; at most 60",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-164",
@@ -63464,7 +63520,10 @@
       "place": {
         "node": "P2-N276"
       },
-      "text": "task_close for T1166 on P2-N276 (execute) refused at 2026-12-08T09:26:18Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1166: summary has 61 words; at most 60"
+      "text": "task_close for T1166 on P2-N276 (execute) refused at 2026-12-08T09:26:18Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1166: summary has 61 words; at most 60",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-172",
@@ -63733,7 +63792,10 @@
       "place": {
         "node": "P6-N060"
       },
-      "text": "task_close for T1189 on P6-N060 (execute) refused at 2026-12-08T17:18:48Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1189: summary has 69 words; at most 60"
+      "text": "task_close for T1189 on P6-N060 (execute) refused at 2026-12-08T17:18:48Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1189: summary has 69 words; at most 60",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-198",
@@ -63743,7 +63805,10 @@
       "place": {
         "node": "P5-N129"
       },
-      "text": "task_close for T1190 on P5-N129 (execute) refused at 2026-12-08T17:19:15Z: refused: findings are only for a verify close, not execute. Nothing was committed."
+      "text": "task_close for T1190 on P5-N129 (execute) refused at 2026-12-08T17:19:15Z: refused: findings are only for a verify close, not execute. Nothing was committed.",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-199",
@@ -63773,7 +63838,10 @@
       "place": {
         "node": "P5-N108"
       },
-      "text": "task_close for T1187 on P5-N108 (execute) refused at 2026-12-08T17:23:27Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1187: summary has 66 words; at most 60"
+      "text": "task_close for T1187 on P5-N108 (execute) refused at 2026-12-08T17:23:27Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1187: summary has 66 words; at most 60",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-202",
@@ -63806,7 +63874,10 @@
       "place": {
         "node": "P5-N153"
       },
-      "text": "task_close for T1192 on P5-N153 (verify) refused at 2026-12-08T22:28:35Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
+      "text": "task_close for T1192 on P5-N153 (verify) refused at 2026-12-08T22:28:35Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed.",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-205",
@@ -63826,7 +63897,10 @@
       "place": {
         "node": "P6-N074"
       },
-      "text": "task_close for T1198 on P6-N074 (verify) refused at 2026-12-08T22:34:38Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
+      "text": "task_close for T1198 on P6-N074 (verify) refused at 2026-12-08T22:34:38Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed.",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-207",
@@ -63918,7 +63992,10 @@
       "place": {
         "node": "P6-N007"
       },
-      "text": "task_close for T1203 on P6-N007 (execute) refused at 2026-12-08T23:01:21Z: refused: verdicts is only for a verify close, not execute. Nothing was committed."
+      "text": "task_close for T1203 on P6-N007 (execute) refused at 2026-12-08T23:01:21Z: refused: verdicts is only for a verify close, not execute. Nothing was committed.",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-215",
@@ -63928,7 +64005,10 @@
       "place": {
         "node": "P6-N007"
       },
-      "text": "task_close for T1203 on P6-N007 (execute) refused at 2026-12-08T23:01:45Z: refused: report is only for a verify close, not execute. Nothing was committed."
+      "text": "task_close for T1203 on P6-N007 (execute) refused at 2026-12-08T23:01:45Z: refused: report is only for a verify close, not execute. Nothing was committed.",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-216",
@@ -64101,7 +64181,10 @@
       "place": {
         "node": "P5-N154"
       },
-      "text": "task_close for T1214 on P5-N154 (verify) refused at 2026-12-14T06:36:14Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
+      "text": "task_close for T1214 on P5-N154 (verify) refused at 2026-12-14T06:36:14Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed.",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-233",
@@ -64216,7 +64299,10 @@
       "place": {
         "node": "P2-N289"
       },
-      "text": "task_close for T1226 on P2-N289 (execute) refused at 2026-12-14T06:56:42Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1226: summary has 67 words; at most 60"
+      "text": "task_close for T1226 on P2-N289 (execute) refused at 2026-12-14T06:56:42Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1226: summary has 67 words; at most 60",
+      "cause": "close-rule-learned-by-refusal",
+      "causeReason": "A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts.",
+      "node": "P5-N159"
     },
     {
       "id": "IE-243",
