@@ -314,7 +314,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Allegro's plan state in its own repository** (P6-N004) — When: after P6-N002. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Allegro's first budgeted run** (P6-N012) [majodali/allegro-plan] — When: after P6-N004. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Allegro's migration to the orchestrator's model** (P6-N013) [majodali/allegro] — When: after P6-N012. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
-- [ ] **Blind review with no route to the worker's account** (P6-N068) — When: not dated. Status: verifying, ready, starts automatically. Pointer: [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md).
+- [ ] **Blind review with no route to the worker's account** (P6-N068) — When: not dated. Status: verifying, in flight. Pointer: [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md).
 - [ ] **Blind review: no worker-raised decision in plan_read or run_read** (P6-N076) [majodali/project-orchestrator-service] — When: not dated. Status: identified, in flight. Pointer: `orchestration/state.json`.
 - [ ] **User experience** (P5-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **Analysis of the UI's layout, comprehensibility and workflows** (P5-N003) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p5-n003-view-faults.md), [spec](specs/p5-n003-view-target-form.md).
