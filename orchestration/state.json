@@ -60330,9 +60330,11 @@
         "The reviewer verifies the rest at once and records those six as not assessed, re-verifying after your steps"
       ],
       "default": "The check node's verify step waits until the domain is live",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1195 at close.",
+      "chosen": "The check node's verify step waits until the domain is live, as P2-N233's verification waits",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14: the default. D725 settles the same point.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "close D715 with its default",
       "standing": false,
       "source": null,
       "parked": true
