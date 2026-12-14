@@ -59183,9 +59183,11 @@
         "Leave both texts as they are: this report is the record of the divergence, and the next verify round closes closed"
       ],
       "default": "Amend P5-N096's outcome to describe what shipped — the plan page and the node's own page carry the run link, the queue row links the matched node — the attached assistant carrying it on your words, after which verify is re-offered and closes",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1200 at close.",
+      "chosen": "Amend P5-N096's outcome to describe what shipped — the plan page and the node's own page carry the run link, the queue row links the matched node — the attached assistant carrying it on your words, after which verify is re-offered and closes",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14, to the attached assistant's report of 2026-12-09: the outcome is amended to what shipped.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended.",
       "standing": false,
       "source": null
     },
