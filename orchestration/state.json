@@ -62945,9 +62945,11 @@
         "No: a parked decision is excluded and comes to you"
       ],
       "default": "Yes, on the same terms as any other decision",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1244 at close.",
+      "chosen": "Yes, on the same terms as any other decision",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14 (D743-D755 all approved as recommended): the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D743-D755 all approved as recommended.",
       "standing": false,
       "source": null
     },
