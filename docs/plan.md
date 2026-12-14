@@ -43,10 +43,10 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Offered steps fired without waiting for the next write (P2-N293) [majodali/project-orchestrator-service] [planned]
-- UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
+- UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [executing] — T1258
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [executing] — T1255
 
 ## In progress, children carry the work
@@ -687,7 +687,7 @@ Documents: [plan](plans/orchestration-service.md).
     An offered step is fired within a stated time even when no write follows it, so a fire check lost to a killed or failed checks run cannot leave work standing.
     after P2-N289 · [plan](plans/p2-n293-offered-steps-re-fired.md) · 3 open decisions
     Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended.", answering D717). P2-N289's criterion 10, split out. On 2026-12-08 four steps offered between 17:20 and 17:30 UTC were not fired and the journal has no line from 17:30:01 to 22:15:44; the next write started six sessions (the record is on P2-N289's note). P2-N289's specification found that a killed checks run reports no batch failure and that the ledger line of the fifth delivery can be lost; nobody has matched that to the four steps. Criteria for the plan step to refine: 1. The cause of the standstill of 2026-12-08 is named from the journal and the function's log, or the plan says what evidence is missing. 2. A fire check that did not run is run again without a new write, within a time the plan states. No new AWS resource unless the plan shows an existing one cannot carry it and the owner agrees (P2-N289's criterion 15). 3. Why the hourly triager left no journal line in those hours is stated. 4. One case is shown: a step offered, its checks run failed, the step fired within the stated time with no write between. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
-  - **UI answering from its last reading when GitHub calls run low** (P2-N294, specified) [majodali/project-orchestrator-service]
+  - **UI answering from its last reading when GitHub calls run low** (P2-N294, executing) [majodali/project-orchestrator-service]
     Below a quarter of the GitHub allowance the UI answers the plan and pull-request check state from its last reading, with that reading's age shown.
     after P2-N289 · [plan](plans/p2-n294-view-last-reading.md), [spec](specs/p2-n294-view-last-reading.md) · 2 open decisions
     Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended.", answering D721). P2-N289's criterion 11, left out of its pull request as a caching subsystem of its own. Criteria for the plan step to refine: 1. Below a quarter of the allowance, the UI answers the plan and the pull-request check state from its last reading and shows that reading's age. 2. Above it, behaviour is unchanged. 3. The threshold and where the reading is kept are stated; no new AWS resource unless the owner agrees. 4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
