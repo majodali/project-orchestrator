@@ -1,6 +1,8 @@
 # Log reads that return what the log holds (P2-N308)
 
-Status: planned (T1271, 2026-12-14). Child of [diagnosis of a service error
+Status: specified (T1274, 2026-12-14), taken to depth in [the node's
+specification](../specs/p2-n308-log-reads.md); planned by T1271 the same
+day. Child of [diagnosis of a service error
 from its own log](p2-n262-service-errors.md), added at the owner's
 instruction on 2026-12-14, after four of `service_ops_read`'s named reads
 answered the attached assistant with nothing the log holds. Reader: the
