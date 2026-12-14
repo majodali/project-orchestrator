@@ -11,6 +11,7 @@ its stage and its outcome. The state file holds the rest.
 Open decisions:
 
 - D747 on Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service]: Deploy has been red since service commit ea4fcb3: the runs for ea4fcb3 and 4edd420 failed at the changeset with a circular dependency between McpFunction and McpFunctionRole (node P2-N299, planned today), and production still serves ed9fbcf of 2026-12-08. P2-N290's own merge (#242, da5766c) is therefore not live, and setting SERVICE_DOMAIN_NAME and SERVICE_HOSTED_ZONE_ID cannot create the certificate, the domain, the mapping or the alias record until that fix deploys. This is the third round that could not measure criteria 1, 4, 6, 7, 10 and 14. How should this verification wait? Default: Hold P2-N292 until the domain is live, lifting the hold after P2-N299 deploys and steps 1, 3 and 4 are done; unanswered, every fire returns the same six criteria unmeasured at the cost of a session
+- D756 on UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service]: P2-N195, the held-state cutover, is verifying and its merge is the owner's. With HELD_STATE=on the plan half of this node could read the held state instead of a reading kept in the warm container's memory. Build the in-memory reading now, or hold this node until P2-N195 is done? Default: Build the in-memory reading now, independent of the cutover: the pull-request check state needs a reading of its own either way, because the held state never holds check runs
 
 Gated nodes:
 
@@ -37,12 +38,12 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [planned]
 
 ## In flight
 
 - Role page for the agent that diagnoses service errors (P2-N269) [executing] — T1254
 - Offered steps fired without waiting for the next write (P2-N293) [majodali/project-orchestrator-service] [identified] — T1251
-- UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [identified] — T1252
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [planned] — T1253
 
 ## In progress, children carry the work
@@ -683,9 +684,9 @@ Documents: [plan](plans/orchestration-service.md).
     An offered step is fired within a stated time even when no write follows it, so a fire check lost to a killed or failed checks run cannot leave work standing.
     after P2-N289
     Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended.", answering D717). P2-N289's criterion 10, split out. On 2026-12-08 four steps offered between 17:20 and 17:30 UTC were not fired and the journal has no line from 17:30:01 to 22:15:44; the next write started six sessions (the record is on P2-N289's note). P2-N289's specification found that a killed checks run reports no batch failure and that the ledger line of the fifth delivery can be lost; nobody has matched that to the four steps. Criteria for the plan step to refine: 1. The cause of the standstill of 2026-12-08 is named from the journal and the function's log, or the plan says what evidence is missing. 2. A fire check that did not run is run again without a new write, within a time the plan states. No new AWS resource unless the plan shows an existing one cannot carry it and the owner agrees (P2-N289's criterion 15). 3. Why the hourly triager left no journal line in those hours is stated. 4. One case is shown: a step offered, its checks run failed, the step fired within the stated time with no write between. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
-  - **UI answering from its last reading when GitHub calls run low** (P2-N294, identified) [majodali/project-orchestrator-service]
+  - **UI answering from its last reading when GitHub calls run low** (P2-N294, planned) [majodali/project-orchestrator-service]
     Below a quarter of the GitHub allowance the UI answers the plan and pull-request check state from its last reading, with that reading's age shown.
-    after P2-N289
+    after P2-N289 · [plan](plans/p2-n294-view-last-reading.md) · 1 open decision
     Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended.", answering D721). P2-N289's criterion 11, left out of its pull request as a caching subsystem of its own. Criteria for the plan step to refine: 1. Below a quarter of the allowance, the UI answers the plan and the pull-request check state from its last reading and shows that reading's age. 2. Above it, behaviour is unchanged. 3. The threshold and where the reading is kept are stated; no new AWS resource unless the owner agrees. 4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
 - **Preview stacks made on demand, one for each verification** (P2-N251, identified) [majodali/project-orchestrator-service]
   A verification that needs a preview gets a stack of its own, made when asked for and deleted when the verification is done, several at once, with no reservation to wait for.
