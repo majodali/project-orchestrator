@@ -6307,3 +6307,4 @@
 {"ts":"2026-12-14T22:07:53Z","event":"fired","node":"P2-N293","step":"specify","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
 {"ts":"2026-12-14T22:07:53Z","event":"fired-session","node":"P2-N293","step":"specify","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2MsxCkRtpybLibPhwVB","sessionUrl":"https://claude.ai/code/cse_015Vm2MsxCkRtpybLibPhwVB"}
 {"ts":"2026-12-14T22:08:24Z","event":"fired","node":"P2-N294","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
+{"ts":"2026-12-14T22:08:36Z","event":"service-error","requestId":"e06eda1d-117e-5588-b4d5-b9877b9076cd","project":"majodali/project-orchestrator","place":"checks-run","step":"merge-watch-check","class":"Pv","message":"main moved from d226c7ca8397da6f562af1a3705d45e902d29e5e since it was read; 1 attempts over 4596ms, the branch kept moving. Nothing was committed; try again.","ms":0}
