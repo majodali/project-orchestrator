@@ -5297,7 +5297,7 @@
       "id": "P5-N096",
       "kind": "work",
       "title": "Workflow runs awaiting the owner's approval shown in the UI",
-      "outcome": "A workflow run held by an environment's required reviewer is named on the plan page, in the owner's queue and on its commit's node, each with a link to the run's page on GitHub, where the owner approves it.",
+      "outcome": "A workflow run held by a required reviewer is named on the plan page and on its commit's node, each linking to the run on GitHub, and in the owner's queue by a row that opens that node.",
       "stage": "verifying",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
