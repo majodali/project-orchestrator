@@ -50555,12 +50555,15 @@
       "step": "execute",
       "status": "needs-judgment",
       "role": "implementer",
-      "model": null,
+      "model": "claude-sonnet-5",
       "session": "session_015Vm2MqdXHgo4Ue3APeXixH",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 132,
+        "out": 43419,
+        "cacheRead": 12195107,
+        "cacheWrite": 199569
       },
+      "costSource": "transcript",
       "opened": "2026-12-14T18:25:06Z",
       "closed": "2026-12-14T18:39:38Z",
       "base": "448114cd774c07675533fc6b8bfb517e693d2b04",
