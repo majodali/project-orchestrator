@@ -439,6 +439,24 @@ What this plan asks the owner, ask 3; ratified by the owner as
 | <a id="def-criterion-verdict"></a>criterion verdict | A reviewer's judgement on one criterion at a verify close, met, not met or not assessed, recorded on the verify task. | [the plan of P5-N092](plans/p5-n092-criterion-status.md), What this plan asks the owner; D625 |
 | <a id="def-criterion-status"></a>criterion status | What the table's status column shows for one row: the criterion verdict, or the last result of the test that implements the criterion. | [the plan of P5-N092](plans/p5-n092-criterion-status.md), What this plan asks the owner; D625 |
 
+## Ratified 2026-12-08, the diagnosis of a service error
+
+Introduced by [the plan of P2-N262](plans/p2-n262-service-errors.md)
+and [its specification](specs/p2-n262-service-errors.md), T1100 on
+node P2-N262. The plan's four terms were ratified by the owner as
+**D659**, 2026-12-08, all four; the specification's three were
+ratified as **D675**, 2026-12-08, all three.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-service-error"></a>a service error | A failure the service catches, or is killed by, while answering a request; never a refusal, which is an answer in words the plan does not allow. | [the plan of P2-N262](plans/p2-n262-service-errors.md), Terms introduced; D659 |
+| <a id="def-error-line"></a>an error line | The one JSON log line written for a service error. | [the plan of P2-N262](plans/p2-n262-service-errors.md), Terms introduced; D659 |
+| <a id="def-errors-page"></a>the errors page | `/view/<owner>/<repo>/errors`, the UI's list of a project's service errors, newest first. | [the plan of P2-N262](plans/p2-n262-service-errors.md), Terms introduced; D659 |
+| <a id="def-devops-agent"></a>the devops agent | The role page whose sessions diagnose service errors through the read-only tool, holding no AWS credential. | [the plan of P2-N262](plans/p2-n262-service-errors.md), Terms introduced; D659, defined in `.claude/agents/devops.md` |
+| <a id="def-log-envelope"></a>the log envelope | The single set of keys that both the write-step line and the error line carry, so one query selects both. | [the specification of P2-N262](specs/p2-n262-service-errors.md#2-the-log-line-one-envelope-two-events), Terms introduced; D675 |
+| <a id="def-allowlist-of-shapes"></a>the allowlist of shapes | The rule that only the service's own JSON lines and the platform's own `START`, `END`, `REPORT` and `Task timed out` lines are ever shown; anything else is withheld. | [the specification of P2-N262](specs/p2-n262-service-errors.md#9-what-is-never-shown), Terms introduced; D675 |
+| <a id="def-request-scope"></a>the request scope | The per-request identifier and project, set once by the app and read by the log helper. | [the specification of P2-N262](specs/p2-n262-service-errors.md#3-where-the-identifier-comes-from), Terms introduced; D675 |
+
 ## Ratified 2026-12-14, the criterion test and tool report
 
 Introduced by [the plan of P5-N128](plans/p5-n128-test-result-on-a-criterion.md),

@@ -224,6 +224,11 @@ service address is refused naming the current one, and the session
 start hook says on screen when its own update of `main` changed the
 address, so a session is never left calling one that moved (P2-N230).
 
+A service error is logged as one line and listed on the deployed
+service's own errors page; a session diagnoses one through a
+read-only tool that holds no AWS credential, never by calling AWS
+itself (docs/open-risks.md, R27; `.claude/agents/devops.md`).
+
 ## The owner's decisions
 
 A question for the owner is an open decision on a node, with options and
