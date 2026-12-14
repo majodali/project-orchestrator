@@ -61664,9 +61664,11 @@
         "Amend P6-N068's criteria 9 and 12 to name five reads"
       ],
       "default": "Leave P6-N068's eighteen unchanged; the check node reads both lists",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1217 at close.",
+      "chosen": "Leave P6-N068's eighteen unchanged; the check node reads both lists",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14: as recommended, the default. ",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended, add the deploy-fix node.",
       "standing": false,
       "source": null,
       "parked": true
