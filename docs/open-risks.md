@@ -579,6 +579,32 @@ links a class in the archived
   P2-N290 said this "joins R20", but R20 is the shallow-clone risk, so
   it is recorded here (D724). Recorded 2026-12-14.
 
+- <a id="r27"></a>**R27 — The service's own execution role now reads its
+  own log group, stack, function and aliases.** Node P2-N262's third
+  child (majodali/project-orchestrator-service#244, merged
+  `b90ee1625d1f33ba33820da391eedffe16e33faf`) gave the function's
+  execution role five actions, each scoped to the service's own
+  resource and nothing else: `logs:FilterLogEvents` on its own log
+  group ARN; `cloudformation:DescribeStacks` and
+  `cloudformation:DescribeStackEvents` on its own stack ARN
+  (`AWS::StackId`); and `lambda:GetFunctionConfiguration` and
+  `lambda:GetAlias` on its own function and its `live` and `preprod`
+  aliases, named individually rather than by a wildcard qualifier.
+  *Bounds*: nothing account-wide, no data-plane read, no write
+  anywhere (D657); the one caller-supplied value the read-only tool,
+  `service_ops_read`, takes — its `request` subject — is validated to
+  a UUID pattern before use, and the tool's answer is capped and
+  masked ([the specification of
+  P2-N262](specs/p2-n262-service-errors.md), §8 and §9). *What
+  widening would take*: the log group stays undeclared, with AWS's
+  never-expire default; setting a retention period would need new
+  `logs:` statements on the deploy role **and** in the operations
+  boundary, which the ops role may not version by itself, so the owner
+  would set it by hand ([the plan of
+  P2-N262](plans/p2-n262-service-errors.md), §4, "The design"
+  section 3). *Status*: open, accepted with the node; recorded
+  2026-12-14.
+
 Unexpected interplay is by nature not enumerable in advance: the
 pilot (plan chunk 5) treats every failure it hits as a candidate
 entry here, and the semantic-audit questions in
