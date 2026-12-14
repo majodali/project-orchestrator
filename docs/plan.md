@@ -32,7 +32,6 @@ Gated nodes:
 
 - A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
@@ -43,6 +42,7 @@ Gated nodes:
 - A rework head after a needs-judgment close (P2-N295) [majodali/project-orchestrator-service] [identified] — T1218
 - A read-only tool for the service's own log and stack (P2-N268) [majodali/project-orchestrator-service] [executing] — T1222
 - Verification of Checks runs that finish in time and spend few GitHub calls (P2-N296) [majodali/project-orchestrator-service] [specified] — T1220
+- UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying] — T1223
 - The stored prompts' rules on the role pages (P2-N281) [verifying] — T1215
 
 ## In progress, children carry the work
