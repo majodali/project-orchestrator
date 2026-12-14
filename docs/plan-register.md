@@ -62,6 +62,7 @@ Dependencies are in the state file, not in sibling order.
     - P6-N069 [done] The withheld worker account in the service's three reads — plan: plans/p6-n068-no-route-to-the-worker.md · spec: specs/p6-n068-no-route-to-the-worker.md
     - P6-N070 [done] The blind read in the process pages — plan: plans/p6-n068-no-route-to-the-worker.md · spec: specs/p6-n068-no-route-to-the-worker.md
     - P6-N076 [planned] Blind review: no worker-raised decision in plan_read or run_read — plan: plans/p6-n076-the-two-remaining-reads.md
+    - P6-N077 [specified] The withheld worker account in plan_read's bare read and run_read — plan: plans/p6-n068-no-route-to-the-worker.md · spec: specs/p6-n068-no-route-to-the-worker.md
 - P5-N001 [broken-down] User experience
   - P5-N002 [done] A responsive view: changes shown within seconds and actions acknowledged at once
   - P5-N003 [broken-down] Analysis of the UI's layout, comprehensibility and workflows — plan: plans/p5-n003-view-faults.md · spec: specs/p5-n003-view-target-form.md

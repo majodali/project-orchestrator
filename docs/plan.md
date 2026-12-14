@@ -38,6 +38,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
+- The withheld worker account in plan_read's bare read and run_read (P6-N077) [majodali/project-orchestrator-service] [specified]
 - A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 
@@ -1457,6 +1458,10 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     While review.withholdWorkerAccount is on, a blind reviewer reading plan_read with no node or run_read with a node gets no worker-raised decision's text and no open execute task's account, both withheld by the same helper as the claim.
     [plan](plans/p6-n076-the-two-remaining-reads.md) · 3 open decisions
     Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended.", answering D709). T1179's probe against pin aca439e found two reads the plan of P6-N068 never surveyed: plan_read with no node (its openDecisions block reaches no withholding helper) and run_read with node (its parkedDecisions block needs no session). Criteria for the plan step to refine: 1. plan_read's openDecisions and openTasks and run_read's parkedDecisions go through the same withholding helper as the blind read, with tests for each. 2. With the setting off, each read is unchanged. 3. P6-N068 is verified again after this node. 4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
+  - **The withheld worker account in plan_read's bare read and run_read** (P6-N077, specified) [majodali/project-orchestrator-service]
+    While the blind review setting is on, plan_read with no node and run_read's parkedDecisions route through the same withholding helper as the other three surfaces, so no service read answers a reviewer the worker's account; unchanged with the setting off.
+    [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
+    Note: Child C, added at T1221 per D709 (2026-12-14), the owner's answer to T1179's finding that T1211 confirmed still live: plan_read's bare openDecisions/openTasks and run_read's parkedDecisions reach none of workerAccount.ts's four call sites. Raised as a fault on P6-N068's higher review, not a question gating this node (T1211, orchestration/reviews/P6-N068/2-T1211.md). No fence: as child A, the registry holds none for majodali/project-orchestrator-service and a root fence there is the owner's (D609). No acceptance check (D532). No assertion in an existing test is removed or weakened; an expectation this behaviour forces may be updated, each one named in the pull request.
 
 ## Decisions taken
 
