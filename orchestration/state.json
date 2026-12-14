@@ -48777,6 +48777,27 @@
       "summary": "Answer `rework` for an execute step re-offered after a needs-judgment/blocked/stale close, with the pull request's head to branch from, and supersede that round's PR at the next execute close that records a PR.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1229",
+      "node": "P2-N296",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuWG68ohPDnLiSHmqz",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T06:58:00Z",
+      "closed": null,
+      "base": "d8f65db78126dba8071177bb016485174c0d0ecd",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N289 (Checks runs that finish in time and spend few GitHub calls) against its twenty criteria, round two after T1220 closed blocked on c10, c11 and c14.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
