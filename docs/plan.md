@@ -33,7 +33,6 @@ Gated nodes:
 - Workflow runs awaiting the owner's approval shown in the UI (P5-N096) [majodali/project-orchestrator-service]: held for: parked decision(s) D730 open on P5-N096
 - Verification of Workflow runs awaiting the owner's approval shown in the UI (P5-N154) [majodali/project-orchestrator-service]: held for: parked decision(s) D730 open on P5-N096
 - Repeat cause: session-permission-refusal (P5-N156): start needs the owner's approval
-- Repeat cause: lost-answer-or-killed-request (P5-N157): start needs the owner's approval
 - Repeat cause: bare-fire (P5-N158): start needs the owner's approval
 - Repeat cause: close-rule-learned-by-refusal (P5-N159): start needs the owner's approval
 - Repeat cause: merge-conflict-at-close (P5-N160): start needs the owner's approval
@@ -1304,9 +1303,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   - **Repeat cause: session-permission-refusal** (P5-N156, identified)
     A session's own permission check or GitHub access refused a step.
     Note: Proposed by the triager (improvement_group) from 12 entries under cause "session-permission-refusal": A session's own permission check or GitHub access refused a step. (entries: IE-1, IE-8, IE-16, IE-23, IE-123, IE-135, IE-157, IE-174, IE-175, IE-211, IE-213, IE-239).
-  - **Repeat cause: lost-answer-or-killed-request** (P5-N157, identified)
-    A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289).
-    Note: Proposed by the triager (improvement_group) from 73 entries under cause "lost-answer-or-killed-request": A write that answered an error or was killed at the limit (P2-N258, P2-N276, P2-N289). (entries: IE-2, IE-5, IE-6, IE-10, IE-12, IE-13, IE-15, IE-17, IE-22, IE-24, IE-25, IE-26, IE-27, IE-30, IE-32, IE-33, IE-36, IE-39, IE-43, IE-45, IE-51, IE-53, IE-57, IE-58, IE-61, IE-62, IE-64, IE-65, IE-66, IE-67, IE-71, IE-73, IE-76, IE-81, IE-82, IE-83, IE-86, IE-87, IE-99, IE-100, IE-106, IE-108, IE-113, IE-115, IE-116, IE-118, IE-120, IE-126, IE-129, IE-141, IE-142, IE-145, IE-146, IE-148, IE-149, IE-153, IE-156, IE-159, IE-160, IE-161, IE-162, IE-165, IE-166, IE-168, IE-170, IE-191, IE-209, IE-210, IE-230, IE-233, IE-234, IE-238, IE-241).
   - **Repeat cause: bare-fire** (P5-N158, identified)
     A fire whose session opened no task.
     Note: Proposed by the triager (improvement_group) from 25 entries under cause "bare-fire": A fire whose session opened no task. (entries: IE-18, IE-19, IE-20, IE-21, IE-38, IE-40, IE-41, IE-44, IE-48, IE-52, IE-55, IE-56, IE-59, IE-60, IE-68, IE-70, IE-72, IE-89, IE-90, IE-91, IE-92, IE-94, IE-136, IE-169, IE-202).
