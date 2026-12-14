@@ -349,7 +349,7 @@ Dependencies are in the state file, not in sibling order.
       - P2-N268 [done] A read-only tool for the service's own log and stack — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
       - P2-N269 [executing] Role page for the agent that diagnoses service errors — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
       - P2-N299 [done] Deploy restored: the log-read permission without a circular dependency — plan: plans/p2-n299-deploy-circular-dependency.md · spec: specs/p2-n299-deploy-circular-dependency.md
-    - P2-N289 [verifying] Checks runs that finish in time and spend few GitHub calls — plan: plans/p2-n289-github-calls-per-write.md · spec: specs/p2-n289-github-calls-per-write.md
+    - P2-N289 [done] Checks runs that finish in time and spend few GitHub calls — plan: plans/p2-n289-github-calls-per-write.md · spec: specs/p2-n289-github-calls-per-write.md
     - P2-N290 [verifying] UI served under the owner's domain — plan: plans/p2-n290-owner-domain.md · spec: specs/p2-n290-owner-domain.md
     - P2-N293 [identified] Offered steps fired without waiting for the next write
     - P2-N294 [identified] UI answering from its last reading when GitHub calls run low
