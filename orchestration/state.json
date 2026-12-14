@@ -15147,7 +15147,10 @@
       "after": [
         "P2-N295"
       ],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: parked decision(s) D753 open on P2-N254"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -50164,7 +50167,7 @@
       "id": "T1241",
       "node": "P2-N279",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqdfycoXk1UBjFFang",
@@ -50173,13 +50176,122 @@
         "out": null
       },
       "opened": "2026-12-14T18:14:44Z",
-      "closed": null,
+      "closed": "2026-12-14T18:32:21Z",
       "base": "ca4f93bfc22412b4c1105919da35c88cae68928e",
       "ref": null,
       "pr": null,
-      "summary": "Higher review of P2-N254, a rework in its own pull request: verify the node against its outcome and the D698 reconciliation of the re-offered execute step's rule.",
+      "summary": "Closed. All seventeen criteria met and the outcome's four limbs re-verified live. #314 reconciles the four sentences T1176 found; P2-N295 carries the service side and is done. One parked ask: docs/process/how-we-work.md line 64 still puts a re-offered execute step on the same pull request, against D617.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "docs/process/how-we-work.md:64 \"the node offers the step again, on the same pull request\" contradicts D617 for an execute step. The one sentence of its kind left on a process page; see the ask."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/open-risks.md R24 says the gap \"is not yet mechanised\" and that P2-N295 \"now carries it\"; P2-N295 is done and #245 merged at 05b15cb, so the sentence is already stale."
+        },
+        {
+          "kind": "process",
+          "text": "#298 stays open: T1182 closed needs-judgment, which criterion 7's filter excludes, so nothing superseded it. It is outside the merge set too, so closing it by hand strands nothing."
+        },
+        {
+          "kind": "process",
+          "text": "The service deployed at this session's start, ed9fbcf, predates #245 (05b15cb), so P2-N295's re-offered-step head is merged but not yet deployed. Nothing in P2-N254's criteria needs it."
+        },
+        {
+          "kind": "process",
+          "text": "gh api refused majodali/project-orchestrator-service (HTTP 403, outside this session's GitHub scope). The service was read from a read-only clone at ed9fbcf and origin/main instead."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "task-loop.md:57-70 states the rework rule and D617's extension; :538 corrects Pull requests and done to the merge set."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "implementer.md:44-56 and :148-153; the retired sentence now reads \"only a plan or specify step offered again stays on its pull request\"."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "reviewer.md:116-124: superseded pull requests, newest per repository verified and merged, used-branch rule kept with the rework exception."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "node plugin/scripts/sync_agents.ts --check printed \"in sync (4 agents).\", exit 0, at #314's head."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "stateTools.ts:2823-2831 at deployed ed9fbcf: each entry carries ref and head, expectedHeads(...).get(ref)?.sha ?? null."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "schema.ts:595 optional owner/repo#number; the one write is loop.ts:1489-1490 in closeTask. All 26 tasks carrying it are execute and closed."
+        },
+        {
+          "id": "7",
+          "verdict": "met",
+          "text": "taskToSupersede (loop.ts:2115-2158) filters closed, execute, same repo, pr differs, no supersededBy; written in the close's own commit."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "stateTools.ts: comment then close in one try, catch records supersedeGithubError; merged or unreadable candidate left alone. Live on #305."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "mergeSetOf = pullRequestsOf less superseded (loop.ts:2100), read at stateTools.ts:2227, :4346, :4834, :6115, loop.ts:2202, routes.ts:2470."
+        },
+        {
+          "id": "10",
+          "verdict": "met",
+          "text": "merge_rule_check reads mergeSetOf (stateTools.ts:4834); merging.md:64-70 states the exception beside the holding sentence."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "npm run check at #314's head: 0 violations over a state with 26 supersededBy fields; no invariant 9 finding. CI \"Tests, state check\" success."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "P2-N257's record (T1020, criterion 8) names #192's \"Changed tests (D603)\" section; mergeRule.test.ts and loopFixes.test.ts carry the assertions."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "docs/plans/p2-n254-rework-record.md records the P5-N093 round end to end and says it was live, not staged. Branch-name error corrected."
+        },
+        {
+          "id": "14",
+          "verdict": "met",
+          "text": "Names session session_015Vm2MrJpvnQAWcQBCvyCmH, its push and pull request with no refusal, from each close and the journal, saying so plainly."
+        },
+        {
+          "id": "15",
+          "verdict": "met",
+          "text": "git show 880e82b7:docs/title-rounds/2026-12-06.md returns round one's file at the merge commit, run in this round."
+        },
+        {
+          "id": "16",
+          "verdict": "met",
+          "text": "At #314's head: check 0 violations, test 319 passed, lint and format clean. Child 1's runs on P2-N257."
+        },
+        {
+          "id": "17",
+          "verdict": "met",
+          "text": "docs/open-risks.md R24 names T933's two refusals with status open; see the finding on its stale sentence."
+        }
+      ]
     },
     {
       "id": "T1242",
@@ -62574,6 +62686,23 @@
       "rationale": "Asked by T1244 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D753",
+      "node": "P2-N254",
+      "question": "docs/process/how-we-work.md line 64 still says that once the owner answers a needs-judgment close \"the node offers the step again, on the same pull request\" - the sentence D617 retired for an execute step, and the last one of its kind on a process page. No criterion of P2-N254 names that page, and the same page's line 51 already says a re-offered step keeps its own branch, so this round closes `closed` rather than failing on it. The fix is one line, inside this node's own fence. Where does it go?",
+      "options": [
+        "A new node under P2-N001 fixes docs/process/how-we-work.md line 64, as D706 placed the service gap in P2-N295",
+        "Leave it: R24 stays open and records it, and the next page round picks it up",
+        "Reopen P2-N254 for one more rework round covering that line"
+      ],
+      "default": "A new node under P2-N001 fixes docs/process/how-we-work.md line 64, as D706 placed the service gap in P2-N295",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1241 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
