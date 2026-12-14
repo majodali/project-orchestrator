@@ -68223,6 +68223,16 @@
         "node": "P2-N305"
       },
       "text": "gh api and curl of api.github.com for majodali/project-orchestrator-service were refused (403); the PR body past the claim's 24 KB cut had to be read from the PR page itself."
+    },
+    {
+      "id": "IE-299",
+      "at": "2026-12-14T23:05:18Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N294"
+      },
+      "text": "task_close for T1268 on P2-N294 (execute) refused at 2026-12-14T23:05:17Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1268: summary has 75 words; at most 60"
     }
   ],
   "flows": {
