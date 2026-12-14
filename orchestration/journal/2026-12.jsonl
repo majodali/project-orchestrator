@@ -6272,3 +6272,4 @@
 {"ts":"2026-12-14T21:46:50Z","event":"step-offered","node":"P2-N300","step":"execute"}
 {"ts":"2026-12-14T21:46:50Z","event":"step-offered","node":"P2-N300","step":"break down"}
 {"event":"merge-watch","ts":"2026-12-14T21:46:57Z","repository":"majodali/project-orchestrator","sha":"47508b5d38c5522862bfff04dc1de0ab2aaf4c69","pr":"majodali/project-orchestrator#326","node":"P2-N300","task":"T1253","session":"session_015Vm2MtL3QDQduQ6N19UMe5"}
+{"ts":"2026-12-14T21:47:44Z","event":"state-written","task":null,"node":null,"stage":null,"role":null,"model":null,"session":"session_015Vm2MtL3QDQduQ6N19UMe5","ref":"99f2808d9187ac69cef6a912eac9857adc308279","note":"improvement_add IE-283: task_close for T1253 answered \"Error POSTing to endpoint: Internal Server Error\" after committing: plan_read showed the close recorded and PR #326 merged. An error that is not a failed write, and the answer named no cause."}

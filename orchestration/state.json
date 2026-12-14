@@ -66809,6 +66809,16 @@
         "node": "P2-N300"
       },
       "text": "A planner specifying a node whose work is in the service repository had to add that repository for a read clone; the session's GitHub scope covers only the coordinating repository."
+    },
+    {
+      "id": "IE-283",
+      "at": "2026-12-14T21:47:44Z",
+      "source": "session",
+      "by": "session_015Vm2MtL3QDQduQ6N19UMe5",
+      "place": {
+        "tool": "task_close"
+      },
+      "text": "task_close for T1253 answered \"Error POSTing to endpoint: Internal Server Error\" after committing: plan_read showed the close recorded and PR #326 merged. An error that is not a failed write, and the answer named no cause."
     }
   ],
   "flows": {
