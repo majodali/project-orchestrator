@@ -15834,7 +15834,7 @@
       "kind": "work",
       "title": "Deploy restored: the log-read permission without a circular dependency",
       "outcome": "The service deploys again: the function's role can read the function's own log group without the template naming the function in the role's own policy.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N262",
       "repository": "majodali/project-orchestrator-service",
       "fence": "p2-n299-template-tests-docs",
@@ -15891,7 +15891,7 @@
         "spec": "docs/specs/p2-n299-deploy-circular-dependency.md"
       },
       "added": "2026-12-14T18:08:11Z",
-      "done": null,
+      "done": "2026-12-14",
       "note": "Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended, add the deploy-fix node.\"). The Deploy runs for service commits ea4fcb3 (06:31 UTC) and 4edd420 (08:43 UTC) failed at the changeset: \"Circular dependency between resources: [... McpFunction, McpFunctionRole ...]\". The cause is P2-N267's statement ReadFunctionLogs in template.yaml, whose Resource names ${McpFunction} inside the function's own role. Production still serves ed9fbcf, of 2026-12-08; everything merged since is not live.\n\nCriteria for the plan step to refine:\n1. The changeset is created and the Deploy run passes; /health answers the new commit.\n2. The function can still call logs:FilterLogEvents on its own log group and nothing wider (for example a separate AWS::IAM::Policy attached to the role, or a log group name that does not reference the function).\n3. sam validate --lint or a test catches a circular dependency of this kind before merge, or the pull request says why it cannot.\n4. If the deploy role or the boundary needs a new statement, the pull request says so and the owner applies it (D509).\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the route check pass.",
       "estimateMinutes": 90
     },
@@ -15900,7 +15900,7 @@
       "kind": "check",
       "title": "Verification of Deploy restored: the log-read permission without a circular dependency",
       "outcome": "P2-N299 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N299",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -15911,7 +15911,7 @@
         "plan": "docs/plans/p2-n299-deploy-circular-dependency.md",
         "spec": "docs/specs/p2-n299-deploy-circular-dependency.md"
       },
-      "done": null,
+      "done": "2026-12-14",
       "note": null
     },
     {
@@ -50761,7 +50761,7 @@
       "id": "T1250",
       "node": "P2-N301",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mtqxjd2Mog8thj5caZ",
@@ -50770,13 +50770,74 @@
         "out": null
       },
       "opened": "2026-12-14T18:52:20Z",
-      "closed": null,
+      "closed": "2026-12-14T19:00:53Z",
       "base": "f8d40e007f54684f75334d860f40a0e3a31b65b0",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N299, Deploy restored: the log-read permission without a circular dependency, against its criteria and outcome.",
+      "ref": "3cc0a5ed3e3ad3706a363baaf955fd20a3921230",
+      "pr": "majodali/project-orchestrator-service#248",
+      "summary": "Verified on preview run #203 (49365625724): the merge ref deployed, stack UPDATE_COMPLETE, and the moved log-read permission answered ok from the deployed function. All nine criteria met; the new template check fails on the pre-fix template, as I ran it. The fix also moved P2-N268's ReadOwnFunctionAndAliases, needed for the cycle to clear.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "Plan and specification name only ReadFunctionLogs as the cause; P2-N268's ReadOwnFunctionAndAliases (b90ee16, PR #244) has the same shape and had to move too."
+        },
+        {
+          "kind": "test-gap",
+          "text": "sam validate --lint calls the pre-fix template valid. The only pre-merge guard is the new one-shape template check, blind to a cycle through a third resource, as its docstring says."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/plans and docs/specs for P2-N299 still describe the fix as moving one statement; the merged change moves two. Neither was updated in the pull request."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "c1",
+          "verdict": "met",
+          "text": "ReadFunctionLogs gone from McpFunction.Properties.Policies; same action and same single own-log-group ARN in McpFunctionLogReadPolicy. Diff read at 3cc0a5e."
+        },
+        {
+          "id": "c2",
+          "verdict": "met",
+          "text": "preview.yml run #203 (49365625724), dispatched by preview_reserve 18:53:02Z, conclusion success, 3m 1s; preview serves merge commit 2733d76. No circular-dependency error."
+        },
+        {
+          "id": "c3",
+          "verdict": "met",
+          "text": "service_ops_read subject stack on the deployed preview: UPDATE_COMPLETE, lastUpdatedTime 18:54:30.489Z, failedEvents empty. Run step logs need sign-in, so read from the stack itself."
+        },
+        {
+          "id": "c4",
+          "verdict": "met",
+          "text": "service_ops_read subject log pattern timeouts (same FilterLogEvents filter killedRequests.ts uses) on the preview at 2733d76: ok true, events empty. A denied read would answer no-permission."
+        },
+        {
+          "id": "c5",
+          "verdict": "met",
+          "text": "PR states no new statement needed; IamExecutionRoleManagement grants Put/Delete/GetRolePolicy on role/project-orchestrator-service-*. ops/iam drift passes; preview wrote both policies."
+        },
+        {
+          "id": "c6",
+          "verdict": "met",
+          "text": "I ran the new check myself: passes on the PR template, fails on b90ee16's template with its own message. Recorded in the PR."
+        },
+        {
+          "id": "c7",
+          "verdict": "met",
+          "text": "PR records sam validate --lint (SAM CLI 1.175.0) on the pre-fix template: valid, no mention of the cycle. Read from the public PR page."
+        },
+        {
+          "id": "c8",
+          "verdict": "met",
+          "text": "Only added lines in existing tests (one COVERED_RESOURCE_TYPES entry). I ran build, npm test (2400 passed, 4 skipped) and ops/iam --check; CI green on all seven checks."
+        },
+        {
+          "id": "c9",
+          "verdict": "met",
+          "text": "PR names deploy.yml's smoke and promote steps gating the live alias, the post-merge check reporting a failed run as a decision (P2-N129), and GET /health's commit field."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -66471,6 +66532,26 @@
         "node": "P2-N299"
       },
       "text": "Plan/spec named only ReadFunctionLogs as the cycle's cause; P2-N268's ReadOwnFunctionAndAliases (merged later, same list) also names McpFunction and independently recreates the cycle."
+    },
+    {
+      "id": "IE-276",
+      "at": "2026-12-14T19:00:53Z",
+      "source": "session",
+      "by": "session_015Vm2Mtqxjd2Mog8thj5caZ",
+      "place": {
+        "node": "P2-N301"
+      },
+      "text": "PR #248's description is cut mid-criterion-6 in task_open and plan_read, and gh api on the service repo answers 403; criteria 7-9 records came from the public PR page."
+    },
+    {
+      "id": "IE-277",
+      "at": "2026-12-14T19:00:53Z",
+      "source": "session",
+      "by": "session_015Vm2Mtqxjd2Mog8thj5caZ",
+      "place": {
+        "node": "P2-N301"
+      },
+      "text": "Criterion 3 names the run's step log or the owner; preview run logs need sign-in, so UPDATE_COMPLETE was read with service_ops_read against the deployed preview."
     }
   ],
   "flows": {
