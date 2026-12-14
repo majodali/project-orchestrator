@@ -51999,6 +51999,27 @@
       "summary": "Verify P2-N293, Offered steps fired without waiting for the next write, against its criteria and outcome: the fifteen-minute heartbeat tick on the existing queue, the fire path it exercises, and the tests and records the spec names.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1268",
+      "node": "P2-N294",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mqj8e5WuGA3XkHCGaD",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T22:56:46Z",
+      "closed": null,
+      "base": "92202bd9e34e8c3b46f3316903ca511fb295ecf8",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework: fix criterion 5 (settings read now costs an extra round-trip above threshold) and criterion 10 (missing test that a version poll leaves the kept reading unchanged).",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

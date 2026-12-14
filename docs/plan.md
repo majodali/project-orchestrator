@@ -41,13 +41,13 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [verifying]
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying] — T1264
 - Verification of Offered steps fired without waiting for the next write (P2-N306) [majodali/project-orchestrator-service] [specified] — T1267
+- UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [verifying] — T1268
 
 ## In progress, children carry the work
 
