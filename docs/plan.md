@@ -43,7 +43,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- The bare address redirecting to the UI (P2-N309) [majodali/project-orchestrator-service] [identified]
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
@@ -52,6 +51,7 @@ Gated nodes:
 - Log reads that return what the log holds (P2-N308) [majodali/project-orchestrator-service] [identified] — T1271
 - Verification of UI answering from its last reading when GitHub calls run low (P2-N305) [majodali/project-orchestrator-service] [specified] — T1269
 - Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service] [identified] — T1270
+- The bare address redirecting to the UI (P2-N309) [majodali/project-orchestrator-service] [identified] — T1272
 
 ## In progress, children carry the work
 
