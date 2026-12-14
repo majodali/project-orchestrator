@@ -37,10 +37,10 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- Role page for the agent that diagnoses service errors (P2-N269) [executing]
 
 ## In flight
 
+- Role page for the agent that diagnoses service errors (P2-N269) [executing] — T1254
 - Offered steps fired without waiting for the next write (P2-N293) [majodali/project-orchestrator-service] [identified] — T1251
 - UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [identified] — T1252
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [planned] — T1253
