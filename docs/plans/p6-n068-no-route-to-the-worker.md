@@ -141,17 +141,17 @@ neither child waits for the owner (D204). The specify step T1140
 delivered `next: "break down"` and the six questions this node's
 higher review reads, and neither it nor the break down waited on ask
 4: each child names its own repository in the `node_add` that enters
-it. No third child: the rule is one helper read by three call sites,
-and cutting it further would split that helper from the surfaces that
-prove it.
+it. T1179's round found two more reads; a third child closes them (D709).
 
 ## The children
 
-Two, entered `specified` by the break down step T1143, neither needing
-a plan step of its own. This document is each child's `docs.plan` and
-[the specification](../specs/p6-n068-no-route-to-the-worker.md) its
-`docs.spec`; each child's criteria sit on the node as well, and
-neither carries an acceptance check (D532).
+A and B from the break down step T1143, entered `specified` and needing
+no plan step of their own, with this document as their `docs.plan`,
+[the specification](../specs/p6-n068-no-route-to-the-worker.md) their
+`docs.spec` and their criteria on the node as well; and C, P6-N076,
+which the owner added on 2026-12-14 out of D709 and whose own plan is
+[p6-n076-the-two-remaining-reads.md](p6-n076-the-two-remaining-reads.md).
+None of the three carries an acceptance check (D532).
 
 | | A, P6-N069 | B, P6-N070 |
 |---|---|---|
