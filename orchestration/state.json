@@ -61629,9 +61629,11 @@
         "Add a second input key for the caller's own session"
       ],
       "default": "Read run_read's existing session as the caller's own in the node form, its description saying both readings",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1217 at close.",
+      "chosen": "Read run_read's existing session as the caller's own in the node form, its description saying both readings",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14: as recommended, the default. ",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended, add the deploy-fix node.",
       "standing": false,
       "source": null
     },
