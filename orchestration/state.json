@@ -61800,9 +61800,11 @@
         "Move criterion 4 to P2-N262's fourth child, P2-N269 (the devops role page), which follows this node and is where a devops session exists to make the diagnosis"
       ],
       "default": "Follow D689: the diagnosis waits for a real error after this pull request merges and deploys and is recorded on P2-N268's note when observed; verification then closes on criteria 1, 2, 3 and 5, which are met",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1231 at close.",
+      "chosen": "Follow D689: the diagnosis waits for a real error after this pull request merges and deploys and is recorded on P2-N268's note when observed; verification then closes on criteria 1, 2, 3 and 5, which are met",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14: as recommended, the default. ",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended, add the deploy-fix node.",
       "standing": false,
       "source": null
     },
