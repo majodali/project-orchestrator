@@ -15630,7 +15630,10 @@
       "parent": "P2-N290",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1212: Criterion 8 not met: both ops/iam/deploy-role.policy.json and operations-boundary.policy.json still carry REPLACE-WITH-THE-OWNERS-HOSTED-ZONE-ID in the two Route 53 Resource ARNs; D723 gives Z04175281CT9DYM7Y5IRL and assigns the substitution to the re-offered execute step. #241 unmerged at bd10866, the domain does not resolve, so 1, 4, 6, 7, 10, 14 are not assessed. Seven met."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -47834,7 +47837,7 @@
       "id": "T1212",
       "node": "P2-N292",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuUFnoVW3LCqKnzJTx",
@@ -47843,13 +47846,107 @@
         "out": null
       },
       "opened": "2026-12-14T06:23:43Z",
-      "closed": null,
+      "closed": "2026-12-14T06:33:56Z",
       "base": "8944fb0605306b9c1ed7646177a35aeab16cd636",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N290 (UI served under the owner's domain) against its fourteen criteria, including the six that need the live domain now that D725 is answered.",
+      "summary": "Criterion 8 not met: both ops/iam/deploy-role.policy.json and operations-boundary.policy.json still carry REPLACE-WITH-THE-OWNERS-HOSTED-ZONE-ID in the two Route 53 Resource ARNs; D723 gives Z04175281CT9DYM7Y5IRL and assigns the substitution to the re-offered execute step. #241 unmerged at bd10866, the domain does not resolve, so 1, 4, 6, 7, 10, 14 are not assessed. Seven met.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Both policy documents still carry REPLACE-WITH-THE-OWNERS-HOSTED-ZONE-ID; #241's head bd10866 is unchanged since T1206, so D723's id was never substituted. Both Route 53 statements match no zone."
+        },
+        {
+          "kind": "process",
+          "text": "D725's order needs the owner's hand merge of #241 and steps 1, 3 and 4 between this rework and the next verify round; without them that round repeats this one on criteria 1, 4, 6, 7, 10 and 14."
+        },
+        {
+          "kind": "process",
+          "text": "D715 is still open and parked on P2-N290 (chosen null). A parked decision fails no verification but holds the check node gated until it closes, so it will gate the merge even on a passing round."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/open-risks.md R20 is \"A shallow clone answers a wrong merge base\"; no entry names this node's Route 53/ACM write power. D724 assigns that entry to the attached assistant, not to this node."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 3 asks confirmation against sam build's transformed template; #241 records sam validate --lint. No sam here, so I leaned on the green lint check and the specification's translator reading."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "not-assessed",
+          "text": "The domain does not resolve (gethostbyname: name not known; github.com resolves, so DNS works here) and #241 is unmerged. No request made to production."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "ServiceCertificate: DomainName !Ref DomainName identical in the one DomainValidationOptions entry, ValidationMethod DNS, HostedZoneId !Ref HostedZoneId, no SubjectAlternativeNames."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "Four resources each Condition: HasDomain; plan-decision-9 comment replaced naming P2-N290; DependsOn: HttpApiApiGatewayDefaultStage; SAM validate --lint green at bd10866."
+        },
+        {
+          "id": "4",
+          "verdict": "not-assessed",
+          "text": "preview.yml is absent from the diff and passes neither variable, but the post-merge preview run's stack resources do not exist: #241 is unmerged."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "Both default empty; deploy.sh omits each override on HELD_STATE's pattern; deploy.yml env reads vars.SERVICE_DOMAIN_NAME and SERVICE_HOSTED_ZONE_ID; my grep of src/ names one old fixture line."
+        },
+        {
+          "id": "6",
+          "verdict": "not-assessed",
+          "text": "DisableExecuteApiEndpoint appears only in comments, never set, and no .mcp.json, task prompt or webhook is touched; the $ENDPOINT answers with the domain live cannot be taken."
+        },
+        {
+          "id": "7",
+          "verdict": "not-assessed",
+          "text": "Cookie carries no Domain, routes.ts compares new URL(c.req.url).host with Origin, CSP adds only defaultMarkerOrigin(); the sign-in and write at the new address cannot be exercised."
+        },
+        {
+          "id": "8",
+          "verdict": "not-met",
+          "text": "Both Route 53 statements' Resource is hostedzone/REPLACE-WITH-THE-OWNERS-HOSTED-ZONE-ID in both documents; D723 fixes it as Z04175281CT9DYM7Y5IRL. Sections 2 and 3 otherwise exact."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "jq -c | wc -c = 7362 of 10,240, measured here; the boundary's four statements byte-identical to the deploy role's; runbook O11(h) is the owner's paste step."
+        },
+        {
+          "id": "10",
+          "verdict": "not-assessed",
+          "text": "docs/ops-apply-first-run.md is absent from the diff and names none of the four new Sids: no Ops apply run, plan diff or approval exists yet."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "Runbook: removal clears both variables, naming the four deletions in order; the console Cancel update step with its reason; \"Which address to use\" names the new address."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "test/deployScriptOwnerDomain.test.ts, in deployScriptHeldState's form; I ran it with the coverage test in a clone: 2 files, 23 tests passed."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "Only existing-test change is 17 added lines, no deletion; 7 service checks green at bd10866; #304 and #306 each add one document; no pull request touches a service-owned file."
+        },
+        {
+          "id": "14",
+          "verdict": "not-assessed",
+          "text": "The runbook records $0.00/month as an expectation to confirm after a full billing period; no month's cost can exist before the domain is live."
+        }
+      ]
     },
     {
       "id": "T1213",
@@ -62301,6 +62398,16 @@
         "node": "P6-N073"
       },
       "text": "The project's finding-kind set is in no project file; a reviewer must read DEFAULT_FINDING_KINDS in the service's src/measure/settings.ts to learn which kinds a close will accept."
+    },
+    {
+      "id": "IE-230",
+      "at": "2026-12-14T06:33:56Z",
+      "source": "session",
+      "by": "session_015Vm2MuUFnoVW3LCqKnzJTx",
+      "place": {
+        "node": "P2-N292"
+      },
+      "text": "task_open was refused twice for \"main moved ... the branch kept moving\", then answered Internal Server Error while in fact committing the claim; plan_read showed T1212 open."
     }
   ],
   "flows": {

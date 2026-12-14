@@ -33,6 +33,7 @@ Gated nodes:
 - A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A read-only tool for the service's own log and stack (P2-N268) [majodali/project-orchestrator-service] [specified]
+- UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
@@ -42,7 +43,6 @@ Gated nodes:
 - A rework in its own pull request (P2-N254) [verifying] — T1219
 - A rework head after a needs-judgment close (P2-N295) [majodali/project-orchestrator-service] [identified] — T1218
 - Verification of Checks runs that finish in time and spend few GitHub calls (P2-N296) [majodali/project-orchestrator-service] [specified] — T1220
-- Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service] [specified] — T1212
 - The stored prompts' rules on the role pages (P2-N281) [verifying] — T1215
 
 ## In progress, children carry the work
@@ -64,7 +64,6 @@ Gated nodes:
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [broken-down]
 - Checks runs that finish in time and spend few GitHub calls (P2-N289) [majodali/project-orchestrator-service] [verifying]
-- UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying]
 - Scheduled task prompts reduced to a few lines (P2-N265) [broken-down]
 
 ## Waiting on a dependency
@@ -89,6 +88,7 @@ Gated nodes:
 - Verification of Blind review with no route to the worker's account (P6-N073) [specified] — T1211: Question 1 still not met at ed9fbcf: plan_read with no node answers openDecisions and openTasks whole, and run_read with node answers parkedDecisions' question and chosen, neither reaching the withholding helper. Questions 2-6 met. D709's third child is not on the plan. Rework: route both through workerAccount.ts.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of A rework in its own pull request (P2-N279) [specified] — T1176: Blocked. D698 answered that D617 is not discharged: the re-offered execute step takes the rework rule under this node. Unmet: implementer.md lines 47 and 140, task-loop.md line 203 and the rework record still say a re-offered step stays on its pull request, and the deployed service answers it no head. The outcome's four limbs are met.
+- Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service] [specified] — T1212: Criterion 8 not met: both ops/iam/deploy-role.policy.json and operations-boundary.policy.json still carry REPLACE-WITH-THE-OWNERS-HOSTED-ZONE-ID in the two Route 53 Resource ARNs; D723 gives Z04175281CT9DYM7Y5IRL and assigns the substitution to the re-offered execute step. #241 unmerged at bd10866, the domain does not resolve, so 1, 4, 6, 7, 10, 14 are not assessed. Seven met.
 - Verification of The stored prompts' rules on the role pages (P2-N288) [specified] — T1184: Criterion 3 not met. Against the five prompts' real text (docs/plans/p2-n265-stored-prompts.md, D701): the service implementer's "clone majodali/project-orchestrator read-only" paragraph has no disposition, and eight triager lines (service_identity, payload-as-data, the "Fire: too many bare attempts" closing, highlights_set, report form, never-call, never-edit/push/merge, no-resend) have no table row. Thirteen other criteria met.
 
 ## The plan
@@ -680,7 +680,7 @@ Documents: [plan](plans/orchestration-service.md).
     The UI, the health check and the MCP endpoint answer at orchestrator.collab-build.net with a valid certificate, declared in the template, with the old address still working.
     [plan](plans/p2-n290-owner-domain.md), [spec](specs/p2-n290-owner-domain.md) · 1 open decision
     Note: Added at the owner's instruction, 2026-12-08 ("The domain will be orchestrator.collab-build.net. Let me know how to apply the IAM changes."). The owner has collab-build.net registered in Route 53 with a hosted zone. The UI is served by the HTTP API at /view; the direction agreed is an API Gateway custom domain declared in template.yaml (SAM's Domain property: the domain name, the API mapping and the alias record), with an ACM certificate in the API's region validated through the hosted zone. No CloudFront, and a subdomain, not the apex. The deploy role needs new statements (ACM, API Gateway domain names, records in that one hosted zone). They go in ops/iam/deploy-role.policy.json and its page; the owner merges that pull request and approves the Ops apply run's apply job in the operations environment (docs/runbook.md, O11). The plan step checks whether the operations boundary allows them; a change to a bootstrap document is the owner's own console sitting. Criteria for the plan step to refine: 1. https://orchestrator.collab-build.net/view serves the UI with a valid certificate, and /health and /mcp answer there too. 2. The domain name and the hosted zone id arrive as deploy parameters, not literals in src/; neither is a secret. The preview stack is unaffected or gets its own name, as the plan decides. 3. The execute-api address keeps working: the .mcp.json enlistment, the scheduled tasks and the GitHub App's webhook need no change on the day. Moving each to the new name is listed, not done. 4. The plan names anything in the UI or its sign-in tied to the host name, and the work handles it. 5. The deploy role's new statements are the least that works, scoped to the one hosted zone and the one domain name, and applied through Ops apply. 6. The runbook says how to remove the domain again. 7. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the route check pass. A pull request that changes ops/ or .github/ is merged by the owner (D509). The owner, 2026-12-14: "`collab-build.net` hosted zone id is Z04175281CT9DYM7Y5IRL". It is not a secret. It replaces REPLACE-WITH-THE-OWNERS-HOSTED-ZONE-ID in ops/iam/deploy-role.policy.json and ops/iam/operations-boundary.policy.json on service pull request 241 (D723, D725), and is the hosted zone repository variable. The owner then pastes the boundary version (D713), merges pull request 241, approves Ops apply and sets the two variables; the verify step measures criteria 1, 4, 6, 7, 10 and 14 against the live domain.
-    - check: **Verification of UI served under the owner's domain** (P2-N292, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of UI served under the owner's domain** (P2-N292, specified, blocked: T1212: Criterion 8 not met: both ops/iam/deploy-role.policy.json and operations-boundary.policy.json still carry REPLACE-WITH-THE-OWNERS-HOSTED-ZONE-ID in the two Route 53 Resource ARNs; D723 gives Z04175281CT9DYM7Y5IRL and assigns the substitution to the re-offered execute step. #241 unmerged at bd10866, the domain does not resolve, so 1, 4, 6, 7, 10, 14 are not assessed. Seven met.) [majodali/project-orchestrator-service]
       P2-N290 is verified against its outcome.
       [plan](plans/p2-n290-owner-domain.md), [spec](specs/p2-n290-owner-domain.md)
   - **Offered steps fired without waiting for the next write** (P2-N293, identified) [majodali/project-orchestrator-service]
