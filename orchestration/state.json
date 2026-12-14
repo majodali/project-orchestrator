@@ -66044,6 +66044,16 @@
         "node": "P2-N300"
       },
       "text": "task_close answered Internal Server Error (500) with nothing committed; a resend with the same idempotencyKey then returned the real refusal, checks still running."
+    },
+    {
+      "id": "IE-271",
+      "at": "2026-12-14T18:30:40Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N279"
+      },
+      "text": "task_close for T1241 on P2-N279 (verify) refused at 2026-12-14T18:30:39Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
     }
   ],
   "flows": {
