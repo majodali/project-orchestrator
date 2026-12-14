@@ -58,7 +58,6 @@ Gated nodes:
 
 ## In flight
 
-- Verification of Criteria, verdicts and test results in the process pages (P5-N169) [specified] — T1248
 - Deploy restored: the log-read permission without a circular dependency (P2-N299) [majodali/project-orchestrator-service] [executing] — T1249
 
 ## In progress, children carry the work
@@ -67,7 +66,6 @@ Gated nodes:
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
-- Criteria, verdicts and test results in the process pages (P5-N155) [verifying]
 - Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -1199,13 +1197,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The deployed service's criteria_from_notes has run over the live plan, and every node whose note held a criteria list carries it in its criteria field.
     after P5-N126
     Note: Added at the owner's instruction, 2026-12-07 (D633, raised by the reviewer of P5-N126 in its verification and answered A). P5-N126 builds the criteria field and the tool that fills it from notes; only the deployed service may write the plan, so the run itself falls after that node's merge and deploy, and its specification gave it to no step. Criteria: 1. criteria_from_notes is run once on the live project by the deployed service, under this node's task. 2. The count after the run is recorded beside the count before it (77 nodes and 468 items were counted on 2026-12-07, with 234 work nodes answering none), and any difference is explained node by node. 3. No note loses text: a note's criteria list stays in the note unless the tool's specification says it moves. 4. npm run check passes on main after the run. No file changes; a plan that fits this note needs no file (D137). P5-N129 backfills the nodes whose criteria sit in documents (D623).
-  - **Criteria, verdicts and test results in the process pages** (P5-N155, verifying)
+  - **Criteria, verdicts and test results in the process pages** (P5-N155, done 2026-12-14)
     The process pages, the role pages and the vocabulary describe a node's criteria, a verify close's verdicts, a criterion's test and its test results as the deployed service holds and shows them, and the service pin carries that service.
     after P5-N128 · [plan](plans/p5-n155-criteria-in-the-process-pages.md) · 1 open decision
     Note: Added at the owner's instruction, 2026-12-14 ("D729 agreed as recommended"). P5-N128's criterion 14 put its documentation in this repository while its work is in the service, and a node writes to one repository. P5-N127's verdicts and verdictsAbsent are documented in neither page. A fifth child of P5-N092, whose specification names four. Criteria for the plan step to refine: 1. docs/process/state-model.md documents the four fields (criteria, verdicts and verdictsAbsent, test, testResults) as the deployed service holds them. 2. docs/process/task-loop.md says when each is written, with the report's shape and the UI's column. 3. docs/vocabulary.md gains rows for criterion test and tool report, ratified as D728 on 2026-12-14, with the plan of P5-N128's wording. 4. Each statement is checked against the service at the pin, and the pull request names the commit. 5. npm test, npm run check and the format check pass.
-    - check: **Verification of Criteria, verdicts and test results in the process pages** (P5-N169, specified)
-      P5-N155 is verified against its outcome.
-      [plan](plans/p5-n155-criteria-in-the-process-pages.md)
 - **Recurring review of all node titles** (P5-N093, done 2026-12-08)
   The titles, read down the whole tree, give the owner a picture they can navigate by; the renames that achieve it are the owner's to approve, and the process says when the tree is read again.
   [plan](plans/p5-n093-whole-tree-titles.md), [spec](specs/p5-n093-whole-tree-titles.md)
