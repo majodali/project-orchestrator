@@ -33,7 +33,6 @@ Gated nodes:
 - Workflow runs awaiting the owner's approval shown in the UI (P5-N096) [majodali/project-orchestrator-service]: held for: parked decision(s) D730 open on P5-N096
 - Verification of Workflow runs awaiting the owner's approval shown in the UI (P5-N154) [majodali/project-orchestrator-service]: held for: parked decision(s) D730 open on P5-N096
 - Repeat cause: session-permission-refusal (P5-N156): start needs the owner's approval
-- Repeat cause: stale-or-quiet-task (P5-N161): start needs the owner's approval
 - Repeat cause: main-moved (P5-N162): start needs the owner's approval
 - Repeat cause: cross-repository-claim (P5-N163): start needs the owner's approval
 - Repeat cause: tool-count-test (P5-N164): start needs the owner's approval
@@ -1299,9 +1298,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   - **Repeat cause: session-permission-refusal** (P5-N156, identified)
     A session's own permission check or GitHub access refused a step.
     Note: Proposed by the triager (improvement_group) from 12 entries under cause "session-permission-refusal": A session's own permission check or GitHub access refused a step. (entries: IE-1, IE-8, IE-16, IE-23, IE-123, IE-135, IE-157, IE-174, IE-175, IE-211, IE-213, IE-239).
-  - **Repeat cause: stale-or-quiet-task** (P5-N161, identified)
-    A task that went quiet or was closed stale.
-    Note: Proposed by the triager (improvement_group) from 12 entries under cause "stale-or-quiet-task": A task that went quiet or was closed stale. (entries: IE-42, IE-74, IE-117, IE-176, IE-177, IE-178, IE-179, IE-187, IE-193, IE-194, IE-203, IE-244).
   - **Repeat cause: main-moved** (P5-N162, identified)
     A write refused because main kept moving under it.
     Note: Proposed by the triager (improvement_group) from 10 entries under cause "main-moved": A write refused because main kept moving under it. (entries: IE-96, IE-98, IE-151, IE-180, IE-188, IE-192, IE-199, IE-205, IE-236, IE-248).

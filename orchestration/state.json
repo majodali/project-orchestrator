@@ -6627,26 +6627,6 @@
       "note": "Proposed by the triager (improvement_group) from 12 entries under cause \"session-permission-refusal\": A session's own permission check or GitHub access refused a step. (entries: IE-1, IE-8, IE-16, IE-23, IE-123, IE-135, IE-157, IE-174, IE-175, IE-211, IE-213, IE-239)."
     },
     {
-      "id": "P5-N161",
-      "kind": "work",
-      "title": "Repeat cause: stale-or-quiet-task",
-      "outcome": "A task that went quiet or was closed stale.",
-      "stage": "identified",
-      "parent": "P5-N101",
-      "repository": "majodali/project-orchestrator",
-      "after": [],
-      "hold": null,
-      "start": "approve",
-      "nextStep": "execute",
-      "docs": {
-        "plan": null,
-        "spec": null
-      },
-      "added": "2026-12-14T07:53:07Z",
-      "done": null,
-      "note": "Proposed by the triager (improvement_group) from 12 entries under cause \"stale-or-quiet-task\": A task that went quiet or was closed stale. (entries: IE-42, IE-74, IE-117, IE-176, IE-177, IE-178, IE-179, IE-187, IE-193, IE-194, IE-203, IE-244)."
-    },
-    {
       "id": "P5-N162",
       "kind": "work",
       "title": "Repeat cause: main-moved",
@@ -61965,7 +61945,7 @@
     "D": 579,
     "P4": 72,
     "P3": 21,
-    "P5": 160,
+    "P5": 161,
     "P6": 77
   },
   "highlights": {
