@@ -15808,10 +15808,7 @@
       "parent": "P2-N290",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1212: Criterion 8 not met: both ops/iam/deploy-role.policy.json and operations-boundary.policy.json still carry REPLACE-WITH-THE-OWNERS-HOSTED-ZONE-ID in the two Route 53 Resource ARNs; D723 gives Z04175281CT9DYM7Y5IRL and assigns the substitution to the re-offered execute step. #241 unmerged at bd10866, the domain does not resolve, so 1, 4, 6, 7, 10, 14 are not assessed. Seven met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -47671,7 +47668,8 @@
       "pr": "majodali/project-orchestrator-service#241",
       "summary": "Added the owner's domain (orchestrator.collab-build.net) as four HasDomain-gated resources in template.yaml; plumbed DomainName/HostedZoneId through deploy.sh and deploy.yml; widened the deploy-role, boundary, and preview IAM documents plus their tests; documented setup, removal, and the boundary-paste step. PR #241, CI green, mergeable. Hosted-zone-id literal left flagged (see asks).",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#242"
     },
     {
       "id": "T1207",
@@ -48590,7 +48588,7 @@
       "id": "T1223",
       "node": "P2-N290",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtEn9YDXjJ6rmcBbZ6",
@@ -48599,11 +48597,11 @@
         "out": null
       },
       "opened": "2026-12-14T06:35:08Z",
-      "closed": null,
+      "closed": "2026-12-14T07:14:10Z",
       "base": "38a9ddbe97112289b254da8cafad61b444f47c0b",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: substitute the real Route 53 hosted zone id (D723: Z04175281CT9DYM7Y5IRL) for the placeholder in the two IAM policy documents, per the failed verification's criterion 8.",
+      "ref": "19741b7dfd87e6784920a0f712081a72be0acafc",
+      "pr": "majodali/project-orchestrator-service#242",
+      "summary": "Rework: substituted D723's real Route 53 hosted zone id (Z04175281CT9DYM7Y5IRL) for the placeholder in both IAM policy documents, resynced their embedded doc copies, and updated the now-stale \"unfilled\" prose. Closes criterion 8. Merged latest main to resolve a runbook conflict with a concurrently-merged node. All CI checks green, PR clean/mergeable.",
       "notes": null,
       "taken": "service"
     },
@@ -63676,6 +63674,16 @@
         "node": "P2-N296"
       },
       "text": "T1226 raised its two asks parked, so they gate nothing: verify was re-offered at once and could only repeat round 1's two unmet criteria on work no rework can change."
+    },
+    {
+      "id": "IE-247",
+      "at": "2026-12-14T07:14:10Z",
+      "source": "session",
+      "by": "session_015Vm2MtEn9YDXjJ6rmcBbZ6",
+      "place": {
+        "node": "P2-N290"
+      },
+      "text": "PR #242's first head commit got a queued check-suite, 0 runs, stuck 30+ min; a later push unstuck it at once."
     }
   ],
   "flows": {
