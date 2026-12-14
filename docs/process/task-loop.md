@@ -199,8 +199,11 @@ document from `plan`, the specification from `specify`. Then:
   verification's asks go on the node it verified. `closed` means every
   criterion is met; a session never closes `closed` otherwise.
 - `needs-judgment` or `blocked`, with asks: no hold; the decisions gate
-  the node at its stage, offering the step again once answered, on the
-  same pull request — how a task needing the owner hands over.
+  the node at its stage, offering the step again once answered — on
+  the same pull request, how a task needing the owner hands over,
+  except an `execute` step: it takes the rework rule above instead
+  (D617), a pull request of its own, branched from the head the
+  answer names.
 - `needs-judgment` or `blocked`, no ask: the node is held `gated` or
   `blocked` with the summary as reason, and the owner lifts the hold.
 - A verification closed `blocked` has failed, with or without asks: the
