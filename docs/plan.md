@@ -8,6 +8,10 @@ its stage and its outcome. The state file holds the rest.
 
 ## Waiting on the owner
 
+Open decisions:
+
+- D761 on Offered steps fired without waiting for the next write (P2-N293) [majodali/project-orchestrator-service]: Should a tick run the other three post-commit checks too (the merge watch, the pull-request watches, the triager), or the fire check only? The 2026-12-08 standstill lost all four, but only the fire check has no other periodic path: the triager's hourly session already calls merge_rule_check. Default: The fire check only, as criterion 2 says; widen it in a node of its own if a standstill of another check is ever seen
+
 Gated nodes:
 
 - Allegro's plan state in its own repository (P6-N004): start needs the owner's approval
@@ -34,11 +38,11 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying]
+- Offered steps fired without waiting for the next write (P2-N293) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
 - Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service] [specified] — T1262
-- Offered steps fired without waiting for the next write (P2-N293) [majodali/project-orchestrator-service] [planned] — T1259
 - UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [executing] — T1258
 - Verification of Decisions closed under a standing decision, citing it (P2-N304) [majodali/project-orchestrator-service] [specified] — T1261
 
@@ -683,9 +687,9 @@ Documents: [plan](plans/orchestration-service.md).
     - check: **Verification of UI served under the owner's domain** (P2-N292, specified) [majodali/project-orchestrator-service]
       P2-N290 is verified against its outcome.
       [plan](plans/p2-n290-owner-domain.md), [spec](specs/p2-n290-owner-domain.md)
-  - **Offered steps fired without waiting for the next write** (P2-N293, planned) [majodali/project-orchestrator-service]
+  - **Offered steps fired without waiting for the next write** (P2-N293, specified) [majodali/project-orchestrator-service]
     An offered step is fired within a stated time even when no write follows it, so a fire check lost to a killed or failed checks run cannot leave work standing.
-    after P2-N289 · [plan](plans/p2-n293-offered-steps-re-fired.md)
+    after P2-N289 · [plan](plans/p2-n293-offered-steps-re-fired.md), [spec](specs/p2-n293-offered-steps-re-fired.md) · 1 open decision
     Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended.", answering D717). P2-N289's criterion 10, split out. On 2026-12-08 four steps offered between 17:20 and 17:30 UTC were not fired and the journal has no line from 17:30:01 to 22:15:44; the next write started six sessions (the record is on P2-N289's note). P2-N289's specification found that a killed checks run reports no batch failure and that the ledger line of the fifth delivery can be lost; nobody has matched that to the four steps. Criteria for the plan step to refine: 1. The cause of the standstill of 2026-12-08 is named from the journal and the function's log, or the plan says what evidence is missing. 2. A fire check that did not run is run again without a new write, within a time the plan states. No new AWS resource unless the plan shows an existing one cannot carry it and the owner agrees (P2-N289's criterion 15). 3. Why the hourly triager left no journal line in those hours is stated. 4. One case is shown: a step offered, its checks run failed, the step fired within the stated time with no write between. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
   - **UI answering from its last reading when GitHub calls run low** (P2-N294, executing) [majodali/project-orchestrator-service]
     Below a quarter of the GitHub allowance the UI answers the plan and pull-request check state from its last reading, with that reading's age shown.

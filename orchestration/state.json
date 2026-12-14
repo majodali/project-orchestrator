@@ -16187,9 +16187,10 @@
       "kind": "work",
       "title": "Offered steps fired without waiting for the next write",
       "outcome": "An offered step is fired within a stated time even when no write follows it, so a fire check lost to a killed or failed checks run cannot leave work standing.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
+      "fence": "service-repo",
       "criteria": [
         {
           "id": "c1",
@@ -16197,31 +16198,31 @@
         },
         {
           "id": "c2",
-          "text": "A fire check runs with no new write: a heartbeat message on HeldStateMirrorQueue, routed by src/lambda.ts as its own third branch, whose tick calls the same runFireCheck the checks run and the view call. No AWS resource is added, no .github workflow, and no change to the function's Timeout, the queue's VisibilityTimeout or its RedrivePolicy."
+          "text": "A fire check runs with no new write: a kind: \"heartbeat\" message on HeldStateMirrorQueue, sent through the CHECKS_QUEUE_URL the checks queue already reads and in its own message group heartbeat#<owner>/<repo>, routed by src/lambda.ts as its own third branch tested ahead of the checks and mirror branches, whose tick calls the same runFireCheck the checks run and the view call, behind the same low-allowance guard and flush order. No AWS resource is added, no .github workflow, no ops/ document, and no change to template.yaml at all — so none to the function's Timeout, the queue's VisibilityTimeout or its RedrivePolicy (specification §1, §2, §7)."
         },
         {
           "id": "c3",
-          "text": "The interval is one named constant, HEARTBEAT_INTERVAL_SECONDS, set to 900, and the pull request states the bound it gives: a step offered by a write whose checks never ran is fired within sixteen minutes of that write, with no write between."
+          "text": "The interval is one named constant, HEARTBEAT_INTERVAL_SECONDS, set to 900, and the pull request states the bound it gives: a step offered by a write whose checks never ran is fired within sixteen minutes of that write — one interval plus one invocation — with no write between."
         },
         {
           "id": "c4",
-          "text": "The heartbeat never reaches the dead-letter queue: a tick at receive count 4 or more replaces the message instead of sleeping on it. A test covers the replacement and asserts the message is not left for a fifth receive."
+          "text": "The heartbeat never reaches the dead-letter queue: a tick at receive count 4 or more (HEARTBEAT_REPLACE_AT_RECEIVE, against the queue's maxReceiveCount of 5) sends a replacement with a fresh deduplication id and reports no failure, so this message is deleted rather than slept on; a replacement whose send fails falls back to sleeping instead of being deleted, so a failed send never ends the chain. Tests cover the replacement, the failed-send fallback, and that the message is not left for a fifth receive."
         },
         {
           "id": "c5",
-          "text": "A heartbeat lost for any reason is replaced: each tick records its time in the version-marker store, and a write whose last recorded tick is older than two intervals sends one. A test covers both the fresh-tick case, which sends nothing, and the stale case, which sends. The pull request states which S3 prefix the record uses and whether that needs a new statement on the function's role; if one is needed it is named for the owner and not applied by the session (D509)."
+          "text": "A heartbeat lost for any reason is replaced: each tick records its time at version/<owner>/<repo>.heartbeat.json in the version-marker bucket, written before the fire check runs, and a write whose last recorded tick is older than two intervals sends one. Tests cover the fresh-tick case, which sends nothing, the stale case, which sends, and the absent-record case, which sends. The pull request states that the key is inside the version/* resource the function's role already holds s3:GetObject and s3:PutObject for (template.yaml, ReadWriteVersionMarker), so no new statement on either role is needed and none is added; D509's owner action does not arise."
         },
         {
           "id": "c6",
-          "text": "Below LOW_ALLOWANCE_SHARE a tick makes no GitHub call: it records the skip the way the fire and triager checks already do (src/fire/checkSkip.ts) and sleeps. A test covers it."
+          "text": "Below LOW_ALLOWANCE_SHARE a tick makes no GitHub call: it records the skip the way the fire and triager checks already do (recordSkippedCheck, src/fire/checkSkip.ts), does not flush the pending skips, and sleeps. A test covers it and asserts no GitHub call. The pull request names every reader of a check-skipped line's check field against the value the tick records."
         },
         {
           "id": "c7",
-          "text": "The GitHub calls one tick spends with nothing to fire are counted by P2-N289's own per-request counter and recorded in the pull request whichever way the number falls (RU-019), with the calls a day of ticking would spend stated against the allowance."
+          "text": "The GitHub calls one tick spends with nothing to fire are counted by P2-N289's own per-request counter, the tick running inside a request scope whose place is heartbeat, and recorded in the pull request whichever way the number falls (RU-019), with the calls a day of ticking would spend stated against the App's hourly allowance."
         },
         {
           "id": "c8",
-          "text": "The journal says, for each step a tick fires, how long it had been offered, so this class of standstill is countable afterwards."
+          "text": "The fired line carries offeredForSeconds, the whole seconds from the last step-offered line for that node and step in the journal at head to the fire, for at least every fire a tick makes, and omits the field when the journal at head carries no matching line; src/fire/ledger.ts's parse still accepts a fired line without it. A test covers the figure and the omission."
         },
         {
           "id": "c9",
@@ -16233,6 +16234,10 @@
         },
         {
           "id": "c11",
+          "text": "A tick's own failures never end the heartbeat: an unparseable body, or one missing owner or repo, is logged and deleted rather than retried; a fire check that throws is recorded with recordServiceError and the tick still sleeps. Tests cover both."
+        },
+        {
+          "id": "c12",
           "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run build, npm test, npm run lint, npm run format, sam validate --lint and the route check pass."
         }
       ],
@@ -16250,7 +16255,7 @@
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n293-offered-steps-re-fired.md",
-        "spec": null
+        "spec": "docs/specs/p2-n293-offered-steps-re-fired.md"
       },
       "added": "2026-12-14T06:25:12Z",
       "done": null,
@@ -51287,7 +51292,7 @@
       "id": "T1259",
       "node": "P2-N293",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsxCkRtpybLibPhwVB",
@@ -51296,13 +51301,19 @@
         "out": null
       },
       "opened": "2026-12-14T22:10:14Z",
-      "closed": null,
+      "closed": "2026-12-14T22:20:50Z",
       "base": "d72455c3fa55ebb5397e7d5309685f9d954c2671",
       "ref": null,
-      "pr": null,
-      "summary": "Specify P2-N293: refine the eleven criteria from the plan step to the depth the execute step needs, set the fence, next step and acceptance check, and deliver the specification.",
+      "pr": "majodali/project-orchestrator#329",
+      "summary": "Specified P2-N293. The finding: the heartbeat needs no template.yaml change and no new role statement — CHECKS_QUEUE_URL names the queue, its SQS actions are granted, and the tick record sits inside the version/* prefix, so D509's owner action is not needed. Resolved the message, the routing, one tick, the re-seed and the offered-for figure. Twelve criteria.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The specification: offered steps fired without waiting for the next write",
+          "path": "docs/specs/p2-n293-offered-steps-re-fired.md"
+        }
+      ]
     },
     {
       "id": "T1260",
@@ -63761,6 +63772,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D761",
+      "node": "P2-N293",
+      "question": "Should a tick run the other three post-commit checks too (the merge watch, the pull-request watches, the triager), or the fire check only? The 2026-12-08 standstill lost all four, but only the fire check has no other periodic path: the triager's hourly session already calls merge_rule_check.",
+      "options": [
+        "The fire check only, as criterion 2 says",
+        "All four checks a write runs, so no check has a write-only path"
+      ],
+      "default": "The fire check only, as criterion 2 says; widen it in a node of its own if a standstill of another check is ever seen",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1259 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
@@ -67450,6 +67477,16 @@
         "node": "P2-N293"
       },
       "text": "task_close for T1259 on P2-N293 (specify) refused at 2026-12-14T22:20:00Z: majodali/project-orchestrator#329 cannot be merged: GitHub refused the merge (HTTP 405): {\"message\":\"Base branch was modified. Review and try the merge again.\",\"docu"
+    },
+    {
+      "id": "IE-292",
+      "at": "2026-12-14T22:20:50Z",
+      "source": "session",
+      "by": "session_015Vm2MsxCkRtpybLibPhwVB",
+      "place": {
+        "node": "P2-N293"
+      },
+      "text": "A planner specifying a node whose repository is another had to clone that repository separately: this session's GitHub scope covers only the coordinating repository."
     }
   ],
   "flows": {
