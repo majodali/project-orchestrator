@@ -6523,6 +6523,26 @@
       "note": null
     },
     {
+      "id": "P5-N156",
+      "kind": "work",
+      "title": "Repeat cause: session-permission-refusal",
+      "outcome": "A session's own permission check or GitHub access refused a step.",
+      "stage": "identified",
+      "parent": "P5-N101",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-14T07:52:20Z",
+      "done": null,
+      "note": "Proposed by the triager (improvement_group) from 12 entries under cause \"session-permission-refusal\": A session's own permission check or GitHub access refused a step. (entries: IE-1, IE-8, IE-16, IE-23, IE-123, IE-135, IE-157, IE-174, IE-175, IE-211, IE-213, IE-239)."
+    },
+    {
       "id": "P5-N135",
       "kind": "work",
       "title": "Title round due",
@@ -61416,7 +61436,10 @@
       "place": {
         "node": "P6-N054"
       },
-      "text": "gh api to majodali/project-orchestrator-service is refused for a reviewer session (403, GitHub access not enabled); pull-request metadata had to come from the claim and a git clone."
+      "text": "gh api to majodali/project-orchestrator-service is refused for a reviewer session (403, GitHub access not enabled); pull-request metadata had to come from the claim and a git clone.",
+      "cause": "session-permission-refusal",
+      "causeReason": "A session's own permission check or GitHub access refused a step.",
+      "node": "P5-N156"
     },
     {
       "id": "IE-2",
@@ -61486,7 +61509,10 @@
       "place": {
         "node": "P2-N233"
       },
-      "text": "gh api workflow_dispatch (preview.yml) was refused by this session's own permission classifier as 'Destructive or Unwanted Actions', blocking criterion 11's confirmation."
+      "text": "gh api workflow_dispatch (preview.yml) was refused by this session's own permission classifier as 'Destructive or Unwanted Actions', blocking criterion 11's confirmation.",
+      "cause": "session-permission-refusal",
+      "causeReason": "A session's own permission check or GitHub access refused a step.",
+      "node": "P5-N156"
     },
     {
       "id": "IE-9",
@@ -61566,7 +61592,10 @@
       "place": {
         "node": "P5-N099"
       },
-      "text": "Auto-mode classifier refused the force-push needed to amend 198a648's own commit message (the review's \"ideally\" part); only the PR description could be corrected."
+      "text": "Auto-mode classifier refused the force-push needed to amend 198a648's own commit message (the review's \"ideally\" part); only the PR description could be corrected.",
+      "cause": "session-permission-refusal",
+      "causeReason": "A session's own permission check or GitHub access refused a step.",
+      "node": "P5-N156"
     },
     {
       "id": "IE-17",
@@ -61636,7 +61665,10 @@
       "place": {
         "node": "P2-N257"
       },
-      "text": "gh api and curl to the service repository are refused in a reviewer session fired for a node in it; add_repo grants anonymous git reads only, no API."
+      "text": "gh api and curl to the service repository are refused in a reviewer session fired for a node in it; add_repo grants anonymous git reads only, no API.",
+      "cause": "session-permission-refusal",
+      "causeReason": "A session's own permission check or GitHub access refused a step.",
+      "node": "P5-N156"
     },
     {
       "id": "IE-24",
@@ -62636,7 +62668,10 @@
       "place": {
         "node": "P5-N148"
       },
-      "text": "gh api is refused for majodali/project-orchestrator-service, so a reviewer reads it from a clone and cannot enumerate its pull requests to prove a branch was used by no other one."
+      "text": "gh api is refused for majodali/project-orchestrator-service, so a reviewer reads it from a clone and cannot enumerate its pull requests to prove a branch was used by no other one.",
+      "cause": "session-permission-refusal",
+      "causeReason": "A session's own permission check or GitHub access refused a step.",
+      "node": "P5-N156"
     },
     {
       "id": "IE-124",
@@ -62756,7 +62791,10 @@
       "place": {
         "node": "P2-N265"
       },
-      "text": "A read of majodali/project-orchestrator-service (gh api contents) was refused 403 for this fired session, though RU-016 puts that repository permanently in scope."
+      "text": "A read of majodali/project-orchestrator-service (gh api contents) was refused 403 for this fired session, though RU-016 puts that repository permanently in scope.",
+      "cause": "session-permission-refusal",
+      "causeReason": "A session's own permission check or GitHub access refused a step.",
+      "node": "P5-N156"
     },
     {
       "id": "IE-136",
@@ -62976,7 +63014,10 @@
       "place": {
         "node": "P6-N071"
       },
-      "text": "gh api is refused for majodali/project-orchestrator-service, so a reviewer cannot read a pull request's comments there, only the description plan_read carries."
+      "text": "gh api is refused for majodali/project-orchestrator-service, so a reviewer cannot read a pull request's comments there, only the description plan_read carries.",
+      "cause": "session-permission-refusal",
+      "causeReason": "A session's own permission check or GitHub access refused a step.",
+      "node": "P5-N156"
     },
     {
       "id": "IE-158",
@@ -63146,7 +63187,10 @@
       "place": {
         "node": "P2-N284"
       },
-      "text": "gh api is refused for majodali/project-orchestrator-service in this session; branch names and commit dates had to be read from a read-only clone instead."
+      "text": "gh api is refused for majodali/project-orchestrator-service in this session; branch names and commit dates had to be read from a read-only clone instead.",
+      "cause": "session-permission-refusal",
+      "causeReason": "A session's own permission check or GitHub access refused a step.",
+      "node": "P5-N156"
     },
     {
       "id": "IE-175",
@@ -63156,7 +63200,10 @@
       "place": {
         "node": "P2-N286"
       },
-      "text": "gh api to the service repository is refused in a reviewer's fired session, and the claim carries no branch name, so the branch rule needed a clone and git ls-remote."
+      "text": "gh api to the service repository is refused in a reviewer's fired session, and the claim carries no branch name, so the branch rule needed a clone and git ls-remote.",
+      "cause": "session-permission-refusal",
+      "causeReason": "A session's own permission check or GitHub access refused a step.",
+      "node": "P5-N156"
     },
     {
       "id": "IE-176",
@@ -63516,7 +63563,10 @@
       "place": {
         "node": "P5-N154"
       },
-      "text": "gh api is refused for majodali/project-orchestrator-service, outside this session's GitHub scope, so pull-request metadata came from plan_read and the code from an anonymous read-only clone."
+      "text": "gh api is refused for majodali/project-orchestrator-service, outside this session's GitHub scope, so pull-request metadata came from plan_read and the code from an anonymous read-only clone.",
+      "cause": "session-permission-refusal",
+      "causeReason": "A session's own permission check or GitHub access refused a step.",
+      "node": "P5-N156"
     },
     {
       "id": "IE-212",
@@ -63536,7 +63586,10 @@
       "place": {
         "node": "P6-N075"
       },
-      "text": "gh api on majodali/project-orchestrator-service is refused for this session's GitHub scope; the service's tests and pull requests had to be read from an anonymous clone instead."
+      "text": "gh api on majodali/project-orchestrator-service is refused for this session's GitHub scope; the service's tests and pull requests had to be read from an anonymous clone instead.",
+      "cause": "session-permission-refusal",
+      "causeReason": "A session's own permission check or GitHub access refused a step.",
+      "node": "P5-N156"
     },
     {
       "id": "IE-214",
@@ -63796,7 +63849,10 @@
       "place": {
         "node": "P2-N296"
       },
-      "text": "A reviewer session has no GitHub API or web read of majodali/project-orchestrator-service: gh api and github.com both answer 403, so a truncated PR description cannot be read in full."
+      "text": "A reviewer session has no GitHub API or web read of majodali/project-orchestrator-service: gh api and github.com both answer 403, so a truncated PR description cannot be read in full.",
+      "cause": "session-permission-refusal",
+      "causeReason": "A session's own permission check or GitHub access refused a step.",
+      "node": "P5-N156"
     },
     {
       "id": "IE-240",
