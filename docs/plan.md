@@ -48,6 +48,7 @@ Gated nodes:
 - Verification of Diagnosis of a service error from its own log (P2-N303) [majodali/project-orchestrator-service] [specified] — T1260
 - Offered steps fired without waiting for the next write (P2-N293) [majodali/project-orchestrator-service] [planned] — T1259
 - UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [executing] — T1258
+- Verification of Decisions closed under a standing decision, citing it (P2-N304) [majodali/project-orchestrator-service] [specified] — T1261
 
 ## In progress, children carry the work
 
@@ -745,6 +746,9 @@ Documents: [plan](plans/orchestration-service.md).
   A session closes a decision by citing the standing decision that allows it, with no owner's words from another day, and the closed decision records that citation and the session.
   [plan](plans/p2-n300-standing-decision-closes.md), [spec](specs/p2-n300-standing-decision-closes.md)
   Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended, add the deploy-fix node."). Standing D423 lets the attached assistant close some decisions unasked. The only way to make that write today is to pass ownerInstruction with the owner's words from the day the trial began. On 2026-12-14 the session's permission check refused that, rightly: those words were not said about the decision being closed. The assistant has brought every decision to the owner since. Criteria for the plan step to refine: 1. decision_close accepts a reference to a standing decision in place of ownerInstruction, only where that decision is closed, standing, and names who may use it. 2. The closed decision records the standing decision it was closed under and the session, and shows both in the UI; it carries no ownerWords. 3. The exclusions D423 lists are stated in the tool's description; the service enforces those it can check (a new term, a parked ask excluded or not, as the plan decides). 4. A reversal by the owner pauses the rule (the 2026-12-08 addition): the plan says how the service knows. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format pass.
+  - check: **Verification of Decisions closed under a standing decision, citing it** (P2-N304, specified) [majodali/project-orchestrator-service]
+    P2-N300 is verified against its outcome.
+    [plan](plans/p2-n300-standing-decision-closes.md), [spec](specs/p2-n300-standing-decision-closes.md)
 
 ### Improved project model: outcomes, evidence and dependencies (P3)
 
