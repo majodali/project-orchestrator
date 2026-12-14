@@ -51846,6 +51846,27 @@
       "summary": "Verify P2-N294, UI answering from its last reading when GitHub calls run low, against its criteria and outcome.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1267",
+      "node": "P2-N306",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsiRXKfCaU6nABDmEv",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T22:55:04Z",
+      "closed": null,
+      "base": "7a598520193463aecaeebf2e9dd8e878b7cea45e",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N293, Offered steps fired without waiting for the next write, against its criteria and outcome: the fifteen-minute heartbeat tick on the existing queue, the fire path it exercises, and the tests and records the spec names.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
