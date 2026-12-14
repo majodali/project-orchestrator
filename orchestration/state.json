@@ -2491,40 +2491,6 @@
       "estimateMinutes": 120
     },
     {
-      "id": "P6-N077",
-      "kind": "work",
-      "title": "The withheld worker account in plan_read's bare read and run_read",
-      "outcome": "While the blind review setting is on, plan_read with no node and run_read's parkedDecisions route through the same withholding helper as the other three surfaces, so no service read answers a reviewer the worker's account; unchanged with the setting off.",
-      "stage": "specified",
-      "parent": "P6-N068",
-      "repository": "majodali/project-orchestrator-service",
-      "criteria": [
-        {
-          "id": "1",
-          "text": "plan_read with no node routes openDecisions and openTasks through the withholding helper (src/model/workerAccount.ts): an open worker-raised decision's question, options, default, chosen, rationale and ownerWords are marked withheld, and an open execute task's summary, showcase and notes are marked withheld, when the caller's session holds a blind read's window (child A's criterion 7); unchanged outside that window or with the setting off. A test shows it."
-        },
-        {
-          "id": "2",
-          "text": "run_read with node routes parkedDecisions' question and chosen through the same helper, withheld under the same rule as a worker-raised decision (child A's criteria 2-4); unchanged otherwise. A test shows D626's shape as run_read answers it."
-        },
-        {
-          "id": "3",
-          "text": "No assertion in an existing test is removed or weakened; an expectation this behaviour forces is updated and named in the pull request (the node's note). The service's build, tests, lint and format pass, and the pull request changes no file of a project's state."
-        }
-      ],
-      "after": [],
-      "hold": null,
-      "start": "auto",
-      "nextStep": "execute",
-      "docs": {
-        "plan": "docs/plans/p6-n068-no-route-to-the-worker.md",
-        "spec": "docs/specs/p6-n068-no-route-to-the-worker.md"
-      },
-      "added": "2026-12-14T06:38:32Z",
-      "done": null,
-      "note": "Child C, added at T1221 per D709 (2026-12-14), the owner's answer to T1179's finding that T1211 confirmed still live: plan_read's bare openDecisions/openTasks and run_read's parkedDecisions reach none of workerAccount.ts's four call sites. Raised as a fault on P6-N068's higher review, not a question gating this node (T1211, orchestration/reviews/P6-N068/2-T1211.md). No fence: as child A, the registry holds none for majodali/project-orchestrator-service and a root fence there is the owner's (D609). No acceptance check (D532).\n\nNo assertion in an existing test is removed or weakened; an expectation this behaviour forces may be updated, each one named in the pull request."
-    },
-    {
       "id": "P5-N001",
       "kind": "work",
       "title": "User experience",
@@ -60313,7 +60279,8 @@
     "D": 579,
     "P4": 72,
     "P3": 21,
-    "P5": 18
+    "P5": 18,
+    "P6": 77
   },
   "highlights": {
     "text": "2026-12-08. Three asks wait on you in the assistant session: merge pull request 284, the fifty-write run on P2-N276, and the service’s GitHub allowance, which ran out at 16:05 UTC. Done: writes now answer as soon as they commit (service 081b3f7, P2-N276); D423 is a standing rule; D423 closures: 105.",
