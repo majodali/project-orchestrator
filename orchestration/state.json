@@ -14873,10 +14873,7 @@
       "after": [
         "P2-N295"
       ],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1176: Blocked. D698 answered that D617 is not discharged: the re-offered execute step takes the rework rule under this node. Unmet: implementer.md lines 47 and 140, task-loop.md line 203 and the rework record still say a re-offered step stays on its pull request, and the deployed service answers it no head. The outcome's four limbs are met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -48303,7 +48300,7 @@
       "id": "T1219",
       "node": "P2-N254",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuLEqMupg4B3hDj1BS",
@@ -48312,11 +48309,11 @@
         "out": null
       },
       "opened": "2026-12-14T06:31:33Z",
-      "closed": null,
+      "closed": "2026-12-14T06:40:35Z",
       "base": "1749193cde451e45466225885d9fa0638c1a4296",
-      "ref": null,
-      "pr": null,
-      "summary": "Continue the rework of D617's reconciliation (PR #298, stale against main): merge main to restore P6-N007's Tool points text, fix open-risks.md's R24 status to name child P2-N295, and verify the four flagged contradictions are resolved.",
+      "ref": "70a52a65266d819a7df09987dbd1d76839d4e78b",
+      "pr": "majodali/project-orchestrator#314",
+      "summary": "Continued #298 (T1182's fix of the 4 flagged contradictions) merged with current main, restoring P6-N007's Tool points text and R25 that #298's stale branch had dropped from the diff. Updated the rework record and R24 to name P2-N295 (D706's child) in place of the stale \"not yet asked for.\" Checks green.",
       "notes": null,
       "taken": "service"
     },
