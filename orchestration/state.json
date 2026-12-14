@@ -47903,6 +47903,27 @@
       "summary": "Plan step on P6-N076: refine the note's four criteria into a criteria list and outcome in the plan document, covering plan_read with no node and run_read with a node under review.withholdWorkerAccount.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1218",
+      "node": "P2-N295",
+      "step": "plan",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsgcPMioprZ2Pd7SL2",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T06:26:47Z",
+      "closed": null,
+      "base": "f2dff7392ac679ce16fec56de1cd7aa7926afbba",
+      "ref": null,
+      "pr": null,
+      "summary": "Plan the rework head for an execute step re-offered after a needs-judgment close: refine the node's criteria, write the plan document, and set title, outcome and estimate.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

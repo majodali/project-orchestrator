@@ -33,13 +33,13 @@ Gated nodes:
 - A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A rework in its own pull request (P2-N254) [verifying]
-- A rework head after a needs-judgment close (P2-N295) [majodali/project-orchestrator-service] [identified]
 
 ## In flight
 
 - Verification of Blind review with no route to the worker's account (P6-N073) [specified] — T1211
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [identified] — T1217
 - Verification of Workflow runs awaiting the owner's approval shown in the UI (P5-N154) [majodali/project-orchestrator-service] [specified] — T1214
+- A rework head after a needs-judgment close (P2-N295) [majodali/project-orchestrator-service] [identified] — T1218
 - Verification of A request killed at its limit on the errors page (P2-N291) [majodali/project-orchestrator-service] [specified] — T1216
 - Checks runs that finish in time and spend few GitHub calls (P2-N289) [majodali/project-orchestrator-service] [executing] — T1213
 - Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service] [specified] — T1212
