@@ -158,10 +158,11 @@ test that implements it; the table shows that test's last result and
 when it ran. This needs three things the project does not have: a
 test's name inside a criterion, a machine-readable report of per-test
 results, and a point at which the service reads it. The last two are
-P6-N007's tool points, planned and unbuilt. It is entered `identified`
-because its source is **D624**, parked and open on this node: its own
-plan step writes its criteria once that is answered. The larger part,
-as the node's note said.
+P6-N007's tool points, done 2026-12-08. It was entered `identified`
+because its source is **D624**, then parked and open on this node: its
+own plan step, T1208, wrote its criteria once that was answered, in
+[its own plan](p5-n128-test-result-on-a-criterion.md). The larger
+part, as the node's note said.
 
 **Child D — the live nodes' criteria read from their documents**
 (P5-N129, `specified`, `after` A). D623's backfill: every live work

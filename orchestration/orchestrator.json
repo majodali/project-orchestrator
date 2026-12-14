@@ -69,6 +69,8 @@
     "mayClose": []
   },
   "improve": {
-    "causeParent": "P5-N101"
+    "causeParent": "P5-N101",
+    "reviewParent": "P5-N101",
+    "reviewIntervalDays": 2
   }
 }

@@ -132,6 +132,21 @@ Field rules:
   that same node is refused outright, naming the task: the questions
   are no more the worker's or the reviewer's to edit than the oracle
   is.
+- `tools` is absent, or an object of three points — `beforeClose`,
+  `atVerify`, `afterMerge` — each absent or a list of 0 to 5 workflow
+  file names, 1 to 100 characters matching `^[A-Za-z0-9._-]+\.ya?ml$`,
+  carrying no path separator (below, Tools). Absent, and an absent
+  point, read as unnamed; a point given empty takes no project
+  default. Written at the `specify` close, by `node_add` and
+  `node_update`; it counts as the node's scope, like `fence` and
+  `acceptanceCheck`. `node_update` of it naming an open `execute` or
+  `verify` task on that same node is refused outright, naming the
+  task, as `fence`'s is. **No invariant**: whether a named workflow
+  exists in the repository, declares `workflow_dispatch`, or runs on
+  a fork's head branch is a GitHub read, which `check` never makes —
+  a node naming a workflow that does not exist passes `check`, and a
+  missing workflow instead refuses whichever close or claim needed to
+  start it (RU-013).
 - `nextStep` is `execute` (the default) or `break down`: which step a
   node at `specified` offers, to the implementer or to the planner.
   `task_close` on a `plan` or `specify` step sets it with `next`; a
@@ -337,6 +352,28 @@ beside `maxReworkRounds` and `checkAfterMinutes`, false by default,
 refuses — at the write, not as an invariant of the file — a `specify`
 close at status `closed`, and a `node_add` at stage `specified`, that
 leaves the node without a fence.
+
+## Tools
+
+A node's `tools` names, at each of the three tool points in its life —
+before an execute close, at verification, after the merge — the
+custom tools the service starts there and whose pass or fail it reads
+([the vocabulary](../vocabulary.md), *custom tool*, *tool point*).
+[The task loop](task-loop.md#the-tool-points) has the three points and
+what each does with a failure.
+
+**The project default** is a `tools` section of
+`orchestration/orchestrator.json`, the same three keys, read as the
+`fire`, `watch`, `triager` and `measure` sections are: absent,
+malformed or wrongly typed reads as no default for any point, and
+throws nothing.
+
+**The effective list** at a point is the node's own list for that
+point when the node gives it, else the project's section for it, else
+empty, point by point — one function, `effectiveTools`, every seam
+that starts a tool calling it rather than reading either field
+itself, as the effective merge rule's function is called for
+`mergeRule`.
 
 ## Lines
 

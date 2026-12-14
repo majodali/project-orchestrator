@@ -16,17 +16,22 @@ Git is the only source of truth.
 
 A node is a piece of work: a title, a one-sentence outcome, a stage, the
 nodes it waits for, the documents that plan it, a fence, a merge
-rule, and an acceptance check. A fence has a name in the project's
-registry and may serve several nodes; a merge rule of `on-green`
-(most nodes) lets a passing verification finish the node itself. An
-acceptance check, where a node carries one, is paths plus a command,
-provably disjoint from the fence, that a `closed` verify close must
-run and record ([the state model](state-model.md), Field rules and
-The disjointness rule). Under `owner-approves` the
-`verify` close finishes the node the same way when its pull requests
-are already merged and no parked decision is open, and otherwise
-leaves it for the owner's accept, a noticed hand merge or the owner's
-instruction instead ([the merge rule](merging.md)).
+rule, an acceptance check, and its custom tools at three points in its
+life. A fence has a name in the project's registry and may serve
+several nodes; a merge rule of `on-green` (most nodes) lets a passing
+verification finish the node itself. An acceptance check, where a node
+carries one, is paths plus a command, provably disjoint from the
+fence, that a `closed` verify close must run and record ([the state
+model](state-model.md), Field rules and The disjointness rule). Under
+`owner-approves` the `verify` close finishes the node the same way
+when its pull requests are already merged and no parked decision is
+open, and otherwise leaves it for the owner's accept, a noticed hand
+merge or the owner's instruction instead ([the merge
+rule](merging.md)). A node's tools are workflows in its own repository
+that the service starts before an execute close, at verification and
+after the merge, reading each one's pass or fail, with a project
+default filling any point the node leaves unnamed and no tool ever
+refusing or undoing a merge ([the task loop](task-loop.md#the-tool-points)).
 [The state model](state-model.md) gives the fields and the
 invariants.
 
