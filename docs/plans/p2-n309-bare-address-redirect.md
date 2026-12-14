@@ -50,7 +50,7 @@ criteria.
   and sets none, exactly as `/health` needs none.
 - **One route key serves both hosts.** The production `ApiMapping` carries
   no `ApiMappingKey` and maps `DomainName` at the root of the same
-  `HttpApi` (`template.yaml`, `ServiceApiMapping`; P2-N290), and
+  `HttpApi` (`template.yaml`, `ServiceDomainApiMapping`; P2-N290), and
   `DisableExecuteApiEndpoint` is not set, so the execute-api address keeps
   answering. A path answers alike at both, and a `Location` that names no
   host keeps the reader on the host they arrived at.
@@ -130,6 +130,15 @@ redirect, the node offers `execute` again and nothing was lost.
 - **No IAM, no new resource type, no new dependency.**
 
 ## Verification criteria
+
+Superseded by [the specification](../specs/p2-n309-bare-address-redirect.md)
+(T1276, 2026-12-14), which carries the node's current criteria list: it
+keeps this design unchanged and adds the three pieces of work this list
+did not name (the endpoint check's fake `curl` answering by method
+rather than path, the renumbering of the script's own check lines, and
+reading the raw `Location` header rather than curl's `%{redirect_url}`),
+and it says which step takes each of the two readings. The list below is
+kept as the plan step's own record.
 
 1. `template.yaml` declares one new route resource with
    `RouteKey: "GET /"`, `ApiId: !Ref HttpApi` and the same
