@@ -47976,6 +47976,27 @@
       "summary": "Plan the rework head for an execute step re-offered after a needs-judgment close: refine the node's criteria, write the plan document, and set title, outcome and estimate.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1219",
+      "node": "P2-N254",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuLEqMupg4B3hDj1BS",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T06:31:33Z",
+      "closed": null,
+      "base": "1749193cde451e45466225885d9fa0638c1a4296",
+      "ref": null,
+      "pr": null,
+      "summary": "Continue the rework of D617's reconciliation (PR #298, stale against main): merge main to restore P6-N007's Tool points text, fix open-risks.md's R24 status to name child P2-N295, and verify the four flagged contradictions are resolved.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
