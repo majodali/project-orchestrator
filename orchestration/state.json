@@ -63618,9 +63618,11 @@
         "Leave the version poll live: the page keeps announcing a commit it will not show, and replaces itself every POLL_MS while the allowance is low"
       ],
       "default": "Keep criterion 11 as specified: the page freezes at the kept reading and shows its age",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1256 at close.",
+      "chosen": "Keep criterion 11 as specified: the page freezes at the kept reading and shows its age",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14 (All decisions approved as recommended): the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. All decisions approved as recommended",
       "standing": false,
       "source": null,
       "parked": true
