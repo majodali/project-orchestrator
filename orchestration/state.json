@@ -2199,7 +2199,10 @@
         "Can the owner and the triager still read every withheld word?"
       ],
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1227: No work in majodali/project-orchestrator remains for criterion 1 (and criterion 9): both trace to src/stateTools.ts in majodali/project-orchestrator-service, owned by child P6-N076 (stage planned, nextStep execute, out of this repository's scope per the One Repository rule). D734 on P6-N073 already asks the owner how P6-N073 should wait for P6-N076; nothing new to add. Confirmed no other criterion regressed."
+      },
       "start": "auto",
       "nextStep": "break down",
       "docs": {
@@ -48736,7 +48739,7 @@
       "id": "T1227",
       "node": "P6-N068",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqRdSDG7jWiTzD1Mpe",
@@ -48745,11 +48748,11 @@
         "out": null
       },
       "opened": "2026-12-14T06:52:41Z",
-      "closed": null,
+      "closed": "2026-12-14T06:53:35Z",
       "base": "7c337f01eb3fdd4dfa9be49796fa48e3d282d0b5",
       "ref": null,
       "pr": null,
-      "summary": "Rework after T1225's failed verification: confirm Question 1 (bare plan_read's openDecisions/openTasks and run_read's parkedDecisions withholding) still depends on P6-N076's execution in the service repo, out of this repo's scope.",
+      "summary": "No work in majodali/project-orchestrator remains for criterion 1 (and criterion 9): both trace to src/stateTools.ts in majodali/project-orchestrator-service, owned by child P6-N076 (stage planned, nextStep execute, out of this repository's scope per the One Repository rule). D734 on P6-N073 already asks the owner how P6-N073 should wait for P6-N076; nothing new to add. Confirmed no other criterion regressed.",
       "notes": null,
       "taken": "service"
     },
