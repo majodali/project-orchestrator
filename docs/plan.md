@@ -30,6 +30,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [identified]
 - A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - A rework in its own pull request (P2-N254) [verifying]
@@ -1442,6 +1443,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   - check: **Verification of Blind review with no route to the worker's account** (P6-N073, specified)
     P6-N068 is verified against its outcome.
     [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
+  - **Blind review: no worker-raised decision in plan_read or run_read** (P6-N076, identified) [majodali/project-orchestrator-service]
+    While review.withholdWorkerAccount is on, plan_read with no node and run_read with a node give a blind reviewer no worker-raised decision's text.
+    Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended.", answering D709). T1179's probe against pin aca439e found two reads the plan of P6-N068 never surveyed: plan_read with no node (its openDecisions block reaches no withholding helper) and run_read with node (its parkedDecisions block needs no session). Criteria for the plan step to refine: 1. plan_read's openDecisions and openTasks and run_read's parkedDecisions go through the same withholding helper as the blind read, with tests for each. 2. With the setting off, each read is unchanged. 3. P6-N068 is verified again after this node. 4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
 
 ## Decisions taken
 

@@ -2419,6 +2419,26 @@
       "note": null
     },
     {
+      "id": "P6-N076",
+      "kind": "work",
+      "title": "Blind review: no worker-raised decision in plan_read or run_read",
+      "outcome": "While review.withholdWorkerAccount is on, plan_read with no node and run_read with a node give a blind reviewer no worker-raised decision's text.",
+      "stage": "identified",
+      "parent": "P6-N068",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-14T06:25:27Z",
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended.\", answering D709). T1179's probe against pin aca439e found two reads the plan of P6-N068 never surveyed: plan_read with no node (its openDecisions block reaches no withholding helper) and run_read with node (its parkedDecisions block needs no session).\n\nCriteria for the plan step to refine:\n1. plan_read's openDecisions and openTasks and run_read's parkedDecisions go through the same withholding helper as the blind read, with tests for each.\n2. With the setting off, each read is unchanged.\n3. P6-N068 is verified again after this node.\n4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass."
+    },
+    {
       "id": "P5-N001",
       "kind": "work",
       "title": "User experience",
