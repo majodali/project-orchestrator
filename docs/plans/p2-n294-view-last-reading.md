@@ -1,6 +1,13 @@
 # UI answering from its last reading when GitHub calls run low (P2-N294)
 
-Status: planned (T1252, 2026-12-14). Child of [Operations on AWS from
+Status: specified (T1256, 2026-12-14; planned by T1252 the same day).
+The node's criteria are now [the
+specification](../specs/p2-n294-view-last-reading.md)'s eighteen, which
+supersede the fifteen below: the specification keeps all fifteen and adds
+three the source named — the settings read that bypasses the view's only
+cache, the version poll that would reload the page every three seconds
+against a newer SHA, and the reading's vessel (the router's closure, not a
+module singleton). Child of [Operations on AWS from
 source control, with guardrails](p2-n223-aws-operations.md), added at the
 owner's instruction on 2026-12-14 (D721, which moved criterion 11 of
 [P2-N289](p2-n289-github-calls-per-write.md) to a node of its own). The
