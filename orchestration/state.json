@@ -62654,6 +62654,16 @@
         "node": "P5-N154"
       },
       "text": "Both deployment-wait browser checks need PLAYWRIGHT_BROWSERS_PATH pointed at a chromium-1255 symlink to this image's chromium-1243; without it the check hangs until killed."
+    },
+    {
+      "id": "IE-235",
+      "at": "2026-12-14T06:39:43Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N295"
+      },
+      "text": "task_close for T1218 on P2-N295 (plan) refused at 2026-12-14T06:39:41Z: majodali/project-orchestrator#313 cannot be merged: GitHub refused the merge (HTTP 405): {\"message\":\"Base branch was modified. Review and try the merge again.\",\"documen"
     }
   ],
   "flows": {
