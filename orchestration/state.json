@@ -63213,6 +63213,16 @@
         "node": "P2-N295"
       },
       "text": "task_open on P2-N295 answered \"Internal Server Error\" with nothing committed; plan_read showed no claim, and the same call with the same idempotencyKey then succeeded as T1224."
+    },
+    {
+      "id": "IE-242",
+      "at": "2026-12-14T06:56:42Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N289"
+      },
+      "text": "task_close for T1226 on P2-N289 (execute) refused at 2026-12-14T06:56:42Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1226: summary has 67 words; at most 60"
     }
   ],
   "flows": {
