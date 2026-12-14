@@ -80,6 +80,7 @@ Gated nodes:
 - The rest of the hand-set configuration in source control (P2-N237) [majodali/project-orchestrator-service] [identified] — after First IAM change applied from source control with containment proven (P2-N233) [majodali/project-orchestrator-service]
 - A read-only tool for the service's own log and stack (P2-N268) [majodali/project-orchestrator-service] [specified] — after A request killed at its limit on the errors page (P2-N267) [majodali/project-orchestrator-service]
 - Role page for the agent that diagnoses service errors (P2-N269) [specified] — after A read-only tool for the service's own log and stack (P2-N268) [majodali/project-orchestrator-service]
+- Offered steps fired without waiting for the next write (P2-N293) [majodali/project-orchestrator-service] [identified] — after Checks runs that finish in time and spend few GitHub calls (P2-N289) [majodali/project-orchestrator-service]
 - Preview stacks made on demand, one for each verification (P2-N251) [majodali/project-orchestrator-service] [identified] — after First IAM change applied from source control with containment proven (P2-N233) [majodali/project-orchestrator-service]
 
 ## Blocked
@@ -677,6 +678,10 @@ Documents: [plan](plans/orchestration-service.md).
     - check: **Verification of UI served under the owner's domain** (P2-N292, specified) [majodali/project-orchestrator-service]
       P2-N290 is verified against its outcome.
       [plan](plans/p2-n290-owner-domain.md), [spec](specs/p2-n290-owner-domain.md)
+  - **Offered steps fired without waiting for the next write** (P2-N293, identified) [majodali/project-orchestrator-service]
+    An offered step is fired within a stated time even when no write follows it, so a fire check lost to a killed or failed checks run cannot leave work standing.
+    after P2-N289
+    Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended.", answering D717). P2-N289's criterion 10, split out. On 2026-12-08 four steps offered between 17:20 and 17:30 UTC were not fired and the journal has no line from 17:30:01 to 22:15:44; the next write started six sessions (the record is on P2-N289's note). P2-N289's specification found that a killed checks run reports no batch failure and that the ledger line of the fifth delivery can be lost; nobody has matched that to the four steps. Criteria for the plan step to refine: 1. The cause of the standstill of 2026-12-08 is named from the journal and the function's log, or the plan says what evidence is missing. 2. A fire check that did not run is run again without a new write, within a time the plan states. No new AWS resource unless the plan shows an existing one cannot carry it and the owner agrees (P2-N289's criterion 15). 3. Why the hourly triager left no journal line in those hours is stated. 4. One case is shown: a step offered, its checks run failed, the step fired within the stated time with no write between. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
 - **Preview stacks made on demand, one for each verification** (P2-N251, identified) [majodali/project-orchestrator-service]
   A verification that needs a preview gets a stack of its own, made when asked for and deleted when the verification is done, several at once, with no reservation to wait for.
   after P2-N233
