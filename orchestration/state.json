@@ -50553,7 +50553,7 @@
       "id": "T1246",
       "node": "P2-N269",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqdXHgo4Ue3APeXixH",
@@ -50562,11 +50562,11 @@
         "out": null
       },
       "opened": "2026-12-14T18:25:06Z",
-      "closed": null,
+      "closed": "2026-12-14T18:39:38Z",
       "base": "448114cd774c07675533fc6b8bfb517e693d2b04",
       "ref": null,
-      "pr": null,
-      "summary": "Write .claude/agents/devops.md role page (read-only AWS, no credentials, implementer role), add risk register entry, vocabulary rows for D659/D675 terms, how-we-work sentences, bump service pin to P2-N268's merge commit or later.",
+      "pr": "majodali/project-orchestrator#323",
+      "summary": "Added devops.md role page, R27 risk entry, D659/D675 vocabulary rows, and how-we-work sentences. Could not bump package.json's service pin (criterion 4): fence p2-n262-devops-page admits package.json but not package-lock.json, and npm ci fails without a matching lockfile.",
       "notes": null,
       "taken": "service"
     },
@@ -62785,6 +62785,22 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T1245 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D755",
+      "node": "P2-N269",
+      "question": "Criterion 4 asks package.json to pin the service at P2-N268's merge commit (b90ee1625d1f33ba33820da391eedffe16e33faf) or later. Bumping it requires regenerating package-lock.json too (npm ci fails EUSAGE on a stale lock, confirmed), but this node's fence, p2-n262-devops-page, admits package.json and not package-lock.json. Widen the fence to admit package-lock.json so a continuing task can land the bump on this same pull request?",
+      "options": [
+        "Widen the fence p2-n262-devops-page to admit package-lock.json alongside package.json.",
+        "Leave the fence as is and give the pin bump a separate node with a wider fence.",
+        "Strike criterion 4's pin bump from this node."
+      ],
+      "default": "Widen the fence p2-n262-devops-page to admit package-lock.json alongside package.json.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1246 at close.",
       "standing": false,
       "source": null
     }

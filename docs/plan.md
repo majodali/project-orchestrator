@@ -22,6 +22,7 @@ Open decisions:
 - D752 on Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service]: A4. D423's second limb lets the assistant close a repeat of a question you already answered, with that answer, which need not be the decision's default. Does v1 enforce chosen identical to default and leave that limb with you? Default: Yes: v1 enforces chosen identical to default; a repeat closes under ownerInstruction quoting the earlier decision, or comes to you
 - D753 on A rework in its own pull request (P2-N254): docs/process/how-we-work.md line 64 still says that once the owner answers a needs-judgment close "the node offers the step again, on the same pull request" - the sentence D617 retired for an execute step, and the last one of its kind on a process page. No criterion of P2-N254 names that page, and the same page's line 51 already says a re-offered step keeps its own branch, so this round closes `closed` rather than failing on it. The fix is one line, inside this node's own fence. Where does it go? Default: A new node under P2-N001 fixes docs/process/how-we-work.md line 64, as D706 placed the service gap in P2-N295
 - D754 on Criteria, verdicts and test results in the process pages (P5-N155): docs/process/state-model.md's invariants list runs 1 to 18, but the service's schema.ts already enforces a 19th — invariant 19, a criterion's id unique within its node, raised as a finding (not a refusal) rather than a schema rule, so a finding can name the node. This node's own criteria don't ask for it, so it's left undocumented here rather than widening the fence unasked. Should a node be added to document it? Default: Add a node to document invariant 19 in state-model.md's invariants list
+- D755 on Role page for the agent that diagnoses service errors (P2-N269): Criterion 4 asks package.json to pin the service at P2-N268's merge commit (b90ee1625d1f33ba33820da391eedffe16e33faf) or later. Bumping it requires regenerating package-lock.json too (npm ci fails EUSAGE on a stale lock, confirmed), but this node's fence, p2-n262-devops-page, admits package.json and not package-lock.json. Widen the fence to admit package-lock.json so a continuing task can land the bump on this same pull request? Default: Widen the fence p2-n262-devops-page to admit package-lock.json alongside package.json.
 
 Gated nodes:
 
@@ -52,12 +53,12 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- Role page for the agent that diagnoses service errors (P2-N269) [executing]
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [planned]
 
 ## In flight
 
 - Verification of Criteria, verdicts and test results in the process pages (P5-N169) [specified] — T1248
-- Role page for the agent that diagnoses service errors (P2-N269) [executing] — T1246
 - Deploy restored: the log-read permission without a circular dependency (P2-N299) [majodali/project-orchestrator-service] [executing] — T1249
 
 ## In progress, children carry the work
@@ -686,7 +687,7 @@ Documents: [plan](plans/orchestration-service.md).
       Note: The third of P2-N262's four children (the plan's §3 and §4, the specification's §7 to §10): the one tool a diagnosis works through, read-only and bounded, over the service's own log and its own stack and nothing else. No session holds an AWS credential — the function's own execution role makes the call (D148) — and the read is as narrow as D657 settled it. Entered `specified`: its criteria are the parent's 8, 9 and 10, restated here, with the parent's criterion 8 split in two so the permissions table is its own checkable item, and the parent's criterion 15 narrowed to this repository's checks. Two readings a reviewer should know. D674 is parked and open: the `request` subject stands on its default. And the parent's criterion 10 asks for a devops session, while the devops role page is the fourth child, which follows this one; criterion 4 says what the diagnosis is made from instead.
     - **Role page for the agent that diagnoses service errors** (P2-N269, executing)
       A role page says what the diagnosing agent may read, that it holds no AWS credential and which role its sessions take tasks under, with the new power in the risk register and its terms in the vocabulary.
-      after P2-N268 · [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
+      after P2-N268 · [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md) · 1 open decision
       Note: The fourth of P2-N262's four children, and the only one in this repository (the plan's §3, the specification's §11, D657 and D658): the role page the diagnosing sessions follow, the risk entry for the new standing power, the vocabulary rows and the service pin. Entered `specified`: its criteria are the parent's 11, 12 and 13, restated here, with 13 split so the vocabulary rows and the how-we-work paragraph are each checkable, D675 named in place of "this step's own ask", and the parent's criterion 15 narrowed to this repository's checks. `npm run render` is read as leaving no diff beyond the pin drift P2-N229 covers: a drift between the pin and the deployed service is not this task's doing. Its fence is `p2-n262-devops-page`, derived off `orchestrator-repo` under T1100: `p2-n223-process-pages` does not admit `.claude/agents/`, which this child must write (the specification's §11). It carries an acceptance check, the generator's own `--check` mode, which lives outside that fence. `after` names P2-N268, the read-only tool, because criterion 4 pins the service at that node's merge commit.
     - **Deploy restored: the log-read permission without a circular dependency** (P2-N299, executing) [majodali/project-orchestrator-service]
       The service deploys again: the function's role can read the function's own log group without the template naming the function in the role's own policy.
