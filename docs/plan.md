@@ -35,6 +35,8 @@ Gated nodes:
 - Cutover: reads answered from the held state (P2-N195) [majodali/project-orchestrator-service]: held for: the merge rule owner-approves on P2-N195
 - Verification of The answer from the held state, and the cutover (P2-N247) [majodali/project-orchestrator-service]: held for: the merge rule owner-approves on P2-N195
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
+- A rework head after a needs-judgment close (P2-N295) [majodali/project-orchestrator-service]: held for: parked decision(s) D735, D736 open on P2-N295
+- Verification of A rework head after a needs-judgment close (P2-N298) [majodali/project-orchestrator-service]: held for: parked decision(s) D735, D736 open on P2-N295
 - First IAM change applied from source control with containment proven (P2-N233) [majodali/project-orchestrator-service]: held for: parked decision(s) D650 open on P2-N233; the merge rule owner-approves on P2-N233
 - Verification of First IAM change applied from source control with containment proven (P2-N260) [majodali/project-orchestrator-service]: held for: parked decision(s) D650 open on P2-N233; the merge rule owner-approves on P2-N233
 - The stored prompts' rules on the role pages (P2-N281): T1215: Scope changed during T1215: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Rework of PR #294 (superseded): gave the service implementer's clone-read-only paragraph a disposition (already on implementer.md, One repository), and widened the triager page, its criterion 7 (D708) and the accounting file for the eight missing triager lines. [cut]
@@ -47,7 +49,6 @@ Gated nodes:
 ## In flight
 
 - A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [executing] — T1232
-- Verification of A rework head after a needs-judgment close (P2-N298) [majodali/project-orchestrator-service] [specified] — T1230
 - Verification of A read-only tool for the service's own log and stack (P2-N297) [majodali/project-orchestrator-service] [specified] — T1231
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying] — T1223
 
@@ -67,7 +68,6 @@ Gated nodes:
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Plan state held in the service's store and mirrored to git (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - A rework in its own pull request (P2-N254) [verifying]
-- A rework head after a needs-judgment close (P2-N295) [majodali/project-orchestrator-service] [verifying]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [broken-down]
 - A read-only tool for the service's own log and stack (P2-N268) [majodali/project-orchestrator-service] [verifying]
@@ -626,7 +626,7 @@ Documents: [plan](plans/orchestration-service.md).
     An execute step offered again after a needs-judgment close is answered the pull request to continue on and the commit to branch from, and its close records that pull request superseded, as a rework's close does.
     [plan](plans/p2-n295-rework-head-after-needs-judgment.md), [spec](specs/p2-n295-rework-head-after-needs-judgment.md) · 2 open decisions
     Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended.", answering D706). D617's rule is stated on every page, but the service builds the rework answer's head only for a failed verification (stateTools.ts:2786, loop.ts:291, loop.ts:1709 at the time of T1176). T1065 and T1084 on P5-N093 are the live evidence. Criteria for the plan step to refine: 1. task_open on an execute step offered again after a needs-judgment close answers the head of the node's open pull request, as the rework answer does. 2. A first execute step and a step offered after a failed verification are unchanged. 3. P2-N254 is verified again after this node. 4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
-    - check: **Verification of A rework head after a needs-judgment close** (P2-N298, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of A rework head after a needs-judgment close** (P2-N298, specified, gated: held for: parked decision(s) D735, D736 open on P2-N295) [majodali/project-orchestrator-service]
       P2-N295 is verified against its outcome.
       [plan](plans/p2-n295-rework-head-after-needs-judgment.md), [spec](specs/p2-n295-rework-head-after-needs-judgment.md)
 - **A write that answers an error only when nothing was committed** (P2-N258, done 2026-12-08) [majodali/project-orchestrator-service]
