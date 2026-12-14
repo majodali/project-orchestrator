@@ -68840,6 +68840,16 @@
         "node": "P2-N308"
       },
       "text": "task_open refused the plan claim naming the node's own repository field value (…-service): a planning step claims the coordinating repository instead, which the refusal does not say."
+    },
+    {
+      "id": "IE-304",
+      "at": "2026-12-14T23:43:51Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N294"
+      },
+      "text": "task_close for T1273 on P2-N294 (execute) refused at 2026-12-14T23:43:51Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1273: summary has 74 words; at most 60"
     }
   ],
   "flows": {
