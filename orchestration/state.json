@@ -6703,6 +6703,26 @@
       "note": "Proposed by the triager (improvement_group) from 4 entries under cause \"tool-count-test\": A test that hardcodes the number of tools, failing main or colliding between branches (P2-N280). (entries: IE-29, IE-46, IE-47, IE-111)."
     },
     {
+      "id": "P5-N165",
+      "kind": "work",
+      "title": "Repeat cause: fence-not-applied",
+      "outcome": "A fence a node needed was missing or too narrow.",
+      "stage": "identified",
+      "parent": "P5-N101",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-14T07:53:45Z",
+      "done": null,
+      "note": "Proposed by the triager (improvement_group) from 5 entries under cause \"fence-not-applied\": A fence a node needed was missing or too narrow. (entries: IE-35, IE-80, IE-112, IE-139, IE-140)."
+    },
+    {
       "id": "P5-N135",
       "kind": "work",
       "title": "Title round due",
@@ -62023,7 +62043,10 @@
       "place": {
         "node": "P6-N007"
       },
-      "text": "The specified fence p6-n007-pages could not admit the plugin/agents/ writes child B's own criteria 12 and 14 oblige: D580's position on P6-N045, reached a second time."
+      "text": "The specified fence p6-n007-pages could not admit the plugin/agents/ writes child B's own criteria 12 and 14 oblige: D580's position on P6-N045, reached a second time.",
+      "cause": "fence-not-applied",
+      "causeReason": "A fence a node needed was missing or too narrow.",
+      "node": "P5-N165"
     },
     {
       "id": "IE-36",
@@ -62590,7 +62613,10 @@
       "place": {
         "node": "P5-N117"
       },
-      "text": "D609's root fence over this service repo is answered but not yet applied: P5-N116 and P5-N117 both entered execute with no fence although their own note said one should land first."
+      "text": "D609's root fence over this service repo is answered but not yet applied: P5-N116 and P5-N117 both entered execute with no fence although their own note said one should land first.",
+      "cause": "fence-not-applied",
+      "causeReason": "A fence a node needed was missing or too narrow.",
+      "node": "P5-N165"
     },
     {
       "id": "IE-81",
@@ -62991,7 +63017,10 @@
       "place": {
         "node": "P5-N118"
       },
-      "text": "D609's root fence (service-repo) and D666's follow-up are still unapplied to P5-N116/P5-N117/P5-N118; not the implementer's to set, so this PR proceeds unfenced like its siblings."
+      "text": "D609's root fence (service-repo) and D666's follow-up are still unapplied to P5-N116/P5-N117/P5-N118; not the implementer's to set, so this PR proceeds unfenced like its siblings.",
+      "cause": "fence-not-applied",
+      "causeReason": "A fence a node needed was missing or too narrow.",
+      "node": "P5-N165"
     },
     {
       "id": "IE-113",
@@ -63312,7 +63341,10 @@
       "place": {
         "node": "P2-N276"
       },
-      "text": "A service node fenced to service-repo can carry no acceptance check: every oracle path is inside that fence, and the specify step cannot author one in the service repository."
+      "text": "A service node fenced to service-repo can carry no acceptance check: every oracle path is inside that fence, and the specify step cannot author one in the service repository.",
+      "cause": "fence-not-applied",
+      "causeReason": "A fence a node needed was missing or too narrow.",
+      "node": "P5-N165"
     },
     {
       "id": "IE-140",
@@ -63322,7 +63354,10 @@
       "place": {
         "node": "P2-N276"
       },
-      "text": ".claude/agents/planner.md tells the planner to add a derived fence with fence_add, but its own frontmatter tools list omits fence_add, so a planner subagent cannot."
+      "text": ".claude/agents/planner.md tells the planner to add a derived fence with fence_add, but its own frontmatter tools list omits fence_add, so a planner subagent cannot.",
+      "cause": "fence-not-applied",
+      "causeReason": "A fence a node needed was missing or too narrow.",
+      "node": "P5-N165"
     },
     {
       "id": "IE-141",
