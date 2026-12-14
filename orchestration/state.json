@@ -69106,6 +69106,16 @@
         "node": "P2-N305"
       },
       "text": "gh api and api.github.com are both refused for majodali/project-orchestrator-service, so a pull request's full description is readable only through the service's envelope, which truncates it."
+    },
+    {
+      "id": "IE-308",
+      "at": "2026-12-14T23:57:37Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N308"
+      },
+      "text": "task_close for T1274 on P2-N308 (specify) refused at 2026-12-14T23:57:35Z: majodali/project-orchestrator#334 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
     }
   ],
   "flows": {
