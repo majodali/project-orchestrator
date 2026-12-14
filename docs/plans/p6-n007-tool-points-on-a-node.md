@@ -274,8 +274,12 @@ asks of its own.
 ## Terms introduced
 
 - **tool run**: one start of a custom tool at a tool point and the
-  verdict the service later read for it, recorded as a journal line and
-  never in the state file.
+  verdict the service later read for it. The `tool-run` and
+  `tool-run-closed` lines are the journal's alone; a `verify` close also
+  records its verdicts on its own task, as that task's `toolRuns` field
+  in the state file. Corrected 2026-12-14 (D722): the wording D611
+  ratified on 2026-12-07 ended "recorded as a journal line and never in
+  the state file", which the service as built contradicts.
 
 No other term is new: **custom tool** and **tool point** have rows,
 ratified 2026-12-03; **merge watch**, **the grace**, **the verdict

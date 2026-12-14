@@ -416,8 +416,11 @@ T1077 on node P5-N121, and ratified by the owner as **D664**,
 
 Introduced by [the plan of P6-N007](plans/p6-n007-tool-points-on-a-node.md),
 T1021 on node P6-N007, and ratified by the owner as **D611**,
-2026-12-07, with that document's wording, the row added by [P6-N007's
+2026-12-07, the row added by [P6-N007's
 child B](specs/p6-n007-tool-points-in-the-pages.md), criterion 11.
+The row's wording is the corrected one (D722, 2026-12-14): D611
+ratified "recorded as a journal line and never in the state file", and
+a `verify` close in fact records its verdicts on its task.
 *custom tool* and *tool point*, above, are unchanged and still match
 what P6-N007's children A1 to A4 built.
 
