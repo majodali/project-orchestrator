@@ -67440,6 +67440,16 @@
         "node": "P2-N303"
       },
       "text": "task_open was refused twice with \"main moved ... the branch kept moving; nothing was committed\" before the third attempt landed, over about 34 seconds (cf. P5-N162)."
+    },
+    {
+      "id": "IE-291",
+      "at": "2026-12-14T22:20:00Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N293"
+      },
+      "text": "task_close for T1259 on P2-N293 (specify) refused at 2026-12-14T22:20:00Z: majodali/project-orchestrator#329 cannot be merged: GitHub refused the merge (HTTP 405): {\"message\":\"Base branch was modified. Review and try the merge again.\",\"docu"
     }
   ],
   "flows": {
