@@ -43,6 +43,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of Blind review with no route to the worker's account (P6-N073) [specified] — T1225
 - A rework head after a needs-judgment close (P2-N295) [majodali/project-orchestrator-service] [planned] — T1224
 - A read-only tool for the service's own log and stack (P2-N268) [majodali/project-orchestrator-service] [executing] — T1222
 - Verification of Checks runs that finish in time and spend few GitHub calls (P2-N296) [majodali/project-orchestrator-service] [specified] — T1220
@@ -1446,6 +1447,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's task loop, how-we-work page, vocabulary and reviewer page carry the blind read, the worker-raised decision, the window and the two routes the service does not close, and the service pin carries child A.
     after P6-N069 · [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
     Note: Child B of P6-N068 (its specification, The children as field values). Criteria: the ten of Criteria of child B, the pages, in docs/specs/p6-n068-no-route-to-the-worker.md, carried on this node. Waits for P6-N069 (RU-018, a real dependency): it describes what P6-N069 enforces, and criterion 7's service pin must carry that commit. Fence p6-n006-pages-and-copies, the existing derived fence that reaches plugin/agents/, so the generated copy of the reviewer's page is synced in the same pull request (D580, D665); no new fence is added. No acceptance check (D532). D692 and D693 are parked on the parent; criteria 2 and 4 follow their defaults and are met by whichever way each answer falls.
+  - check: **Verification of Blind review with no route to the worker's account** (P6-N073, specified)
+    P6-N068 is verified against its outcome.
+    [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
   - **Blind review: no worker-raised decision in plan_read or run_read** (P6-N076, planned) [majodali/project-orchestrator-service]
     While review.withholdWorkerAccount is on, a blind reviewer reading plan_read with no node or run_read with a node gets no worker-raised decision's text and no open execute task's account, both withheld by the same helper as the claim.
     [plan](plans/p6-n076-the-two-remaining-reads.md) · 3 open decisions
