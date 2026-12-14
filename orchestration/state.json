@@ -5275,7 +5275,7 @@
       "kind": "work",
       "title": "Criteria, verdicts and test results in the process pages",
       "outcome": "The process pages, the role pages and the vocabulary describe a node's criteria, a verify close's verdicts, a criterion's test and its test results as the deployed service holds and shows them, and the service pin carries that service.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
@@ -5357,6 +5357,25 @@
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-14 (\"D729 agreed as recommended\"). P5-N128's criterion 14 put its documentation in this repository while its work is in the service, and a node writes to one repository. P5-N127's verdicts and verdictsAbsent are documented in neither page. A fifth child of P5-N092, whose specification names four.\n\nCriteria for the plan step to refine:\n1. docs/process/state-model.md documents the four fields (criteria, verdicts and verdictsAbsent, test, testResults) as the deployed service holds them.\n2. docs/process/task-loop.md says when each is written, with the report's shape and the UI's column.\n3. docs/vocabulary.md gains rows for criterion test and tool report, ratified as D728 on 2026-12-14, with the plan of P5-N128's wording.\n4. Each statement is checked against the service at the pin, and the pull request names the commit.\n5. npm test, npm run check and the format check pass.",
       "estimateMinutes": 180
+    },
+    {
+      "id": "P5-N169",
+      "kind": "check",
+      "title": "Verification of Criteria, verdicts and test results in the process pages",
+      "outcome": "P5-N155 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N155",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n155-criteria-in-the-process-pages.md",
+        "spec": null
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P5-N093",
@@ -50513,7 +50532,7 @@
       "id": "T1245",
       "node": "P5-N155",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqZUxDF3TgenhRLw9p",
@@ -50522,11 +50541,11 @@
         "out": null
       },
       "opened": "2026-12-14T18:24:33Z",
-      "closed": null,
+      "closed": "2026-12-14T18:36:58Z",
       "base": "980d47d0a7fcf0272122827cc9793102eecd0a56",
-      "ref": null,
-      "pr": null,
-      "summary": "Execute P5-N155: document criteria.test, verdicts/verdictsAbsent, testResults and tool report in state-model.md and task-loop.md, add vocabulary rows, update how-we-work.md and the planner/reviewer role pages, bump the service pin.",
+      "ref": "efe15864d94d63beb0ac54b626c1ffb24f2a4c3a",
+      "pr": "majodali/project-orchestrator#322",
+      "summary": "Documented criteria.test, verdicts/verdictsAbsent, testResults and the tool report in state-model.md and task-loop.md (new section plus tool-points/tool-run additions); added 4 vocabulary rows (D625, D728); fixed how-we-work.md's stale criteria bullet; updated planner.md/reviewer.md, synced plugin/agents/; bumped the service pin to b90ee16 (carries #237, #247). All read against the service's source. PR #322, CI green.",
       "notes": null,
       "taken": "service"
     },
@@ -62710,6 +62729,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D754",
+      "node": "P5-N155",
+      "question": "docs/process/state-model.md's invariants list runs 1 to 18, but the service's schema.ts already enforces a 19th — invariant 19, a criterion's id unique within its node, raised as a finding (not a refusal) rather than a schema rule, so a finding can name the node. This node's own criteria don't ask for it, so it's left undocumented here rather than widening the fence unasked. Should a node be added to document it?",
+      "options": [
+        "Add a node to document invariant 19 in state-model.md's invariants list",
+        "Leave it for the next node that touches that list",
+        "Not worth a node"
+      ],
+      "default": "Add a node to document invariant 19 in state-model.md's invariants list",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1245 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
