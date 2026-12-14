@@ -6015,3 +6015,4 @@
 {"ts":"2026-12-14T07:05:31Z","event":"step-offered","node":"P5-N128","step":"break down"}
 {"ts":"2026-12-14T07:05:38Z","event":"state-written","task":null,"node":"P5-N155","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"77d8439d0f9e6c5d45925d7937f2fff059b51f2e","note":"node_add P5-N155 under P5-N092: Criteria, verdicts and test results in the process pages [no task; the owner's instruction: \"D729 agreed as recommended\"]"}
 {"ts":"2026-12-14T07:05:39Z","event":"fired","node":"P5-N128","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
+{"ts":"2026-12-14T07:05:39Z","event":"fired-session","node":"P5-N128","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","sessionId":"cse_015Vm2Ms1mXgjKkv9NQZhkeQ","sessionUrl":"https://claude.ai/code/cse_015Vm2Ms1mXgjKkv9NQZhkeQ"}
