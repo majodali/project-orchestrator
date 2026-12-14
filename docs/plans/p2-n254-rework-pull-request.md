@@ -124,8 +124,10 @@ to change its mind.
 
 ## The children this breaks into
 
-Two, one per repository, because one task writes to one repository
-(`.claude/agents/implementer.md`, One repository). The service
+Two at the break down step, one per repository, because one task
+writes to one repository (`.claude/agents/implementer.md`, One
+repository); a third, P2-N295, was added later, at the owner's
+instruction of 2026-12-14 answering D706. The service
 repository is in this project's approved scope already (RU-016; D204,
 writing to the service repository is no reason to wait for the owner).
 Both were entered `specified` by the break down step T988, because
@@ -250,6 +252,24 @@ of either child. If it is answered "the same rule, under this node"
 before P2-N256's execute step, that sentence belongs on these same
 pages in the same pull request; the ten criteria above do not
 presuppose it.
+
+### P2-N295 — A rework head after a needs-judgment close
+
+Repository `majodali/project-orchestrator-service`. No fence, for the
+same reason P2-N255 carries none. Added 2026-12-14 at the owner's
+instruction answering D706, after T1182 found that D617's rule is
+stated on every page and the service implements it only for a failed
+verification.
+
+*Outcome*: an `execute` step offered again after a `needs-judgment`
+close is answered the pull request to continue on and the commit to
+branch from, and its close records that pull request superseded, as a
+rework's close does.
+
+Its twelve criteria and the code it changes are in [its own
+plan](p2-n295-rework-head-after-needs-judgment.md), a separate document
+because this one is already 258 lines against the planner's 300-line
+bound. P2-N279, the verification of this node, waits for P2-N295.
 
 ## Terms introduced
 
