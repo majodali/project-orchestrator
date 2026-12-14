@@ -14734,28 +14734,6 @@
       "note": null
     },
     {
-      "id": "P2-N279",
-      "kind": "check",
-      "title": "Verification of A rework in its own pull request",
-      "outcome": "P2-N254 is verified against its outcome.",
-      "stage": "specified",
-      "parent": "P2-N254",
-      "repository": "majodali/project-orchestrator",
-      "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1176: Blocked. D698 answered that D617 is not discharged: the re-offered execute step takes the rework rule under this node. Unmet: implementer.md lines 47 and 140, task-loop.md line 203 and the rework record still say a re-offered step stays on its pull request, and the deployed service answers it no head. The outcome's four limbs are met."
-      },
-      "start": "auto",
-      "nextStep": "execute",
-      "docs": {
-        "plan": "docs/plans/p2-n254-rework-pull-request.md",
-        "spec": "docs/specs/p2-n254-rework-pull-request.md"
-      },
-      "done": null,
-      "note": null
-    },
-    {
       "id": "P2-N295",
       "kind": "work",
       "title": "A rework head after a needs-judgment close",
@@ -14774,6 +14752,30 @@
       "added": "2026-12-14T06:26:00Z",
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended.\", answering D706). D617's rule is stated on every page, but the service builds the rework answer's head only for a failed verification (stateTools.ts:2786, loop.ts:291, loop.ts:1709 at the time of T1176). T1065 and T1084 on P5-N093 are the live evidence.\n\nCriteria for the plan step to refine:\n1. task_open on an execute step offered again after a needs-judgment close answers the head of the node's open pull request, as the rework answer does.\n2. A first execute step and a step offered after a failed verification are unchanged.\n3. P2-N254 is verified again after this node.\n4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass."
+    },
+    {
+      "id": "P2-N279",
+      "kind": "check",
+      "title": "Verification of A rework in its own pull request",
+      "outcome": "P2-N254 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N254",
+      "repository": "majodali/project-orchestrator",
+      "after": [
+        "P2-N295"
+      ],
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1176: Blocked. D698 answered that D617 is not discharged: the re-offered execute step takes the rework rule under this node. Unmet: implementer.md lines 47 and 140, task-loop.md line 203 and the rework record still say a re-offered step stays on its pull request, and the deployed service answers it no head. The outcome's four limbs are met."
+      },
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n254-rework-pull-request.md",
+        "spec": "docs/specs/p2-n254-rework-pull-request.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N258",
