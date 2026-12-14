@@ -51764,12 +51764,15 @@
       "step": "execute",
       "status": "blocked",
       "role": "implementer",
-      "model": null,
+      "model": "claude-sonnet-5",
       "session": "session_015Vm2MsqaPeybQf7WyX8WEe",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 22,
+        "out": 21619,
+        "cacheRead": 915674,
+        "cacheWrite": 90680
       },
+      "costSource": "transcript",
       "opened": "2026-12-14T22:34:30Z",
       "closed": "2026-12-14T22:35:15Z",
       "base": "98a1a5fae46990edf6464efd90040baa53a113bd",
