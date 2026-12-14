@@ -35,6 +35,8 @@ Gated nodes:
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
 - First IAM change applied from source control with containment proven (P2-N233) [majodali/project-orchestrator-service]: held for: parked decision(s) D650 open on P2-N233; the merge rule owner-approves on P2-N233
 - Verification of First IAM change applied from source control with containment proven (P2-N260) [majodali/project-orchestrator-service]: held for: parked decision(s) D650 open on P2-N233; the merge rule owner-approves on P2-N233
+- Offered steps fired without waiting for the next write (P2-N293) [majodali/project-orchestrator-service]: held for: parked decision(s) D761 open on P2-N293
+- Verification of Offered steps fired without waiting for the next write (P2-N306) [majodali/project-orchestrator-service]: held for: parked decision(s) D761 open on P2-N293
 - The stored prompts' rules on the role pages (P2-N281): T1215: Scope changed during T1215: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Rework of PR #294 (superseded): gave the service implementer's clone-read-only paragraph a disposition (already on implementer.md, One repository), and widened the triager page, its criterion 7 (D708) and the accounting file for the eight missing triager lines. [cut]
 - One task per role proved on the short prompt (P2-N282): start needs the owner's approval
 
@@ -46,7 +48,6 @@ Gated nodes:
 ## In flight
 
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying] — T1264
-- Verification of Offered steps fired without waiting for the next write (P2-N306) [majodali/project-orchestrator-service] [specified] — T1267
 - UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [verifying] — T1268
 
 ## In progress, children carry the work
@@ -66,7 +67,6 @@ Gated nodes:
 - Plan state held in the service's store and mirrored to git (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying]
-- Offered steps fired without waiting for the next write (P2-N293) [majodali/project-orchestrator-service] [verifying]
 - Scheduled task prompts reduced to a few lines (P2-N265) [broken-down]
 
 ## Waiting on a dependency
@@ -693,7 +693,7 @@ Documents: [plan](plans/orchestration-service.md).
     An offered step is fired within a stated time even when no write follows it, so a fire check lost to a killed or failed checks run cannot leave work standing.
     after P2-N289 · [plan](plans/p2-n293-offered-steps-re-fired.md), [spec](specs/p2-n293-offered-steps-re-fired.md) · 1 open decision
     Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended.", answering D717). P2-N289's criterion 10, split out. On 2026-12-08 four steps offered between 17:20 and 17:30 UTC were not fired and the journal has no line from 17:30:01 to 22:15:44; the next write started six sessions (the record is on P2-N289's note). P2-N289's specification found that a killed checks run reports no batch failure and that the ledger line of the fifth delivery can be lost; nobody has matched that to the four steps. Criteria for the plan step to refine: 1. The cause of the standstill of 2026-12-08 is named from the journal and the function's log, or the plan says what evidence is missing. 2. A fire check that did not run is run again without a new write, within a time the plan states. No new AWS resource unless the plan shows an existing one cannot carry it and the owner agrees (P2-N289's criterion 15). 3. Why the hourly triager left no journal line in those hours is stated. 4. One case is shown: a step offered, its checks run failed, the step fired within the stated time with no write between. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
-    - check: **Verification of Offered steps fired without waiting for the next write** (P2-N306, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of Offered steps fired without waiting for the next write** (P2-N306, specified, gated: held for: parked decision(s) D761 open on P2-N293) [majodali/project-orchestrator-service]
       P2-N293 is verified against its outcome.
       [plan](plans/p2-n293-offered-steps-re-fired.md), [spec](specs/p2-n293-offered-steps-re-fired.md)
   - **UI answering from its last reading when GitHub calls run low** (P2-N294, verifying) [majodali/project-orchestrator-service]
