@@ -16259,21 +16259,22 @@
       "kind": "work",
       "title": "UI answering from its last reading when GitHub calls run low",
       "outcome": "Below a quarter of the GitHub allowance the UI answers the plan and pull-request check state from its last reading, with that reading's age shown.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
+      "fence": "service-repo",
       "criteria": [
         {
           "id": "1",
-          "text": "A named constant, read in the module and stated in the plan, gives the share of the allowance below which the view answers from its last reading: a quarter, above LOW_ALLOWANCE_SHARE's tenth. Tests cover a reading just above the threshold and one just below."
+          "text": "A named constant in src/planRegister/defaultFetcher.ts, beside LOW_ALLOWANCE_SHARE and stated in that module, gives the share of the allowance below which the view answers from its last reading: a quarter, above LOW_ALLOWANCE_SHARE's tenth, read through isGithubAllowanceLow(...). Tests cover a reading just above the threshold and one just below."
         },
         {
           "id": "2",
-          "text": "Below the threshold a live page makes no GitHub call for the plan: the resolved ref, the SHA and the state text come from the kept reading. A test asserts no fetch for such a page."
+          "text": "Below the threshold a live page makes no GitHub call at all: the resolved ref, the SHA, and every file text the page reads - orchestration/state.json, orchestration/orchestrator.json and both journal months - come from the kept reading, including the settings read that bypasses ShaPathCache today (spec section 1). A test asserts an empty read log and no ref resolution for such a page."
         },
         {
           "id": "3",
-          "text": "Below the threshold a live page makes no GitHub call for the pull-request check state: the header's check summary and a node page's pull-request panel both come from the kept reading. Tests cover both."
+          "text": "Below the threshold a live page makes no GitHub call for the pull-request check state: the header's check summary (checksOf) and a node page's pull-request panel (pullRequestPanelInfo) both come from the kept reading. Tests cover both."
         },
         {
           "id": "4",
@@ -16281,11 +16282,11 @@
         },
         {
           "id": "5",
-          "text": "At or above the threshold nothing changes: the same calls in the same order and no age line. A test asserts the call count and the absent line above the threshold."
+          "text": "At or above the threshold nothing changes: the same calls in the same order and no age line. A test asserts the call log and the absent line above the threshold."
         },
         {
           "id": "6",
-          "text": "Where the reading is kept is stated in the module: the warm container's memory, one singleton beside the rate-limit tracker, per project. The pull request adds no AWS resource."
+          "text": "Where the reading is kept is stated in the module: the router's own closure in registerViewRoutes, beside ShaPathCache and versionCache, keyed by project, holding its own copies of the texts so a ShaPathCache eviction cannot empty it. The module states that its lifetime is the warm container's because src/lambda.ts builds the app once at module load. The pull request adds no AWS resource."
         },
         {
           "id": "7",
@@ -16297,30 +16298,42 @@
         },
         {
           "id": "9",
-          "text": "Every page answered from a live read replaces the kept reading, so it is never older than the last live page. A test covers the replacement."
+          "text": "Every page answered from a live read replaces the kept reading whole - ref, SHA, time, texts, check summary and pull-request details together - so it is never older than the last live page and never names a SHA whose content it does not hold. A test covers the replacement."
         },
         {
           "id": "10",
-          "text": "A write the view makes still reads the live state and is never answered or decided from a kept reading. A test covers an action below the threshold making its own read."
+          "text": "The version poll never writes to the kept reading: only a full live page read does. A test asserts the reading is unchanged by a poll."
         },
         {
           "id": "11",
-          "text": "A page asked for at an explicit ref is unchanged by this node: it answers from the SHA-keyed cache or reads as today, never from the kept reading. A test covers a page at a named ref below the threshold."
+          "text": "Below the threshold /view/<owner>/<repo>/version answers the kept reading's SHA with no GitHub call, so a page answered from the reading does not replace itself every POLL_MS against a newer live SHA (applySha, spec section 3). Its marker read is unchanged. A test covers the answered SHA and the absent call."
         },
         {
           "id": "12",
-          "text": "A view request answered from the kept reading says so on its own github-calls line (src/model/requestScope.ts), so the two kinds of request can be told apart in the log without reading the page."
+          "text": "A write the view makes still reads the live state and is never answered or decided from a kept reading. A test covers an action below the threshold making its own read."
         },
         {
           "id": "13",
-          "text": "The calls one live index page and one live node page cost are recorded, above the threshold and below, over at least ten requests of each, measured with P2-N289's own counter (its criterion 1's github-calls line, place the view's own route) and recorded in the pull request whichever way the numbers fall (RU-019), with the method named."
+          "text": "A page asked for at an explicit ref is unchanged by this node: it answers from the SHA-keyed cache or reads as today, never from the kept reading. A test covers a page at a named ref below the threshold."
         },
         {
           "id": "14",
-          "text": "The pull request adds no AWS resource, no ops/ document and no .github/ workflow, and changes no file the orchestration service writes (orchestration/, docs/plan.md, docs/plan-register.md, docs/backlog.md)."
+          "text": "LOW_ALLOWANCE_SHARE and the three checks that sit on it are unchanged, and so is HELD_STATE and its store. A test asserts the checks' own threshold still reads the tenth."
         },
         {
           "id": "15",
+          "text": "A view request answered from the kept reading says so on its own github-calls line (src/model/requestScope.ts), so the two kinds of request can be told apart in the log without reading the page."
+        },
+        {
+          "id": "16",
+          "text": "The calls one live index page and one live node page cost are recorded, above the threshold and below, over at least ten requests of each, by the method of spec section 5, and recorded in the pull request whichever way the numbers fall (RU-019), with the method named."
+        },
+        {
+          "id": "17",
+          "text": "The pull request adds no AWS resource, no ops/ document and no .github/ workflow, and changes no file the orchestration service writes (orchestration/, docs/plan.md, docs/plan-register.md, docs/backlog.md)."
+        },
+        {
+          "id": "18",
           "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. The service's own checks pass: build, tests, typecheck, lint, format, sam validate --lint and the route check."
         }
       ],
@@ -16338,12 +16351,12 @@
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n294-view-last-reading.md",
-        "spec": null
+        "spec": "docs/specs/p2-n294-view-last-reading.md"
       },
       "added": "2026-12-14T06:25:20Z",
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended.\", answering D721). P2-N289's criterion 11, left out of its pull request as a caching subsystem of its own.\n\nCriteria for the plan step to refine:\n1. Below a quarter of the allowance, the UI answers the plan and the pull-request check state from its last reading and shows that reading's age.\n2. Above it, behaviour is unchanged.\n3. The threshold and where the reading is kept are stated; no new AWS resource unless the owner agrees.\n4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.",
-      "estimateMinutes": 180
+      "estimateMinutes": 240
     },
     {
       "id": "P2-N251",
@@ -51128,7 +51141,7 @@
       "id": "T1256",
       "node": "P2-N294",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtAmJvGrvpVyjuh8Dk",
@@ -51137,13 +51150,19 @@
         "out": null
       },
       "opened": "2026-12-14T21:49:30Z",
-      "closed": null,
+      "closed": "2026-12-14T21:58:56Z",
       "base": "43b502b5043508a7ca5a45133c6b676a3d77419d",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify P2-N294: refine the plan's fifteen criteria to the depth the work needs, name the fence, the next step and the estimate, and deliver the specification.",
+      "ref": "9ddf908f7c6685bd95138628b200bd051e685a19",
+      "pr": "majodali/project-orchestrator#328",
+      "summary": "Specified from the service's source at 8b85e0b. Eighteen criteria, superseding the plan's fifteen: the settings read that bypasses ShaPathCache, the version poll that would reload the page every three seconds, and the reading kept in the router's closure rather than a module singleton. Fence service-repo, next execute, 240 minutes, no acceptance check.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The specification: the UI answering from its last reading",
+          "path": "docs/specs/p2-n294-view-last-reading.md"
+        }
+      ]
     },
     {
       "id": "T1257",
@@ -63473,6 +63492,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D760",
+      "node": "P2-N294",
+      "question": "Below a quarter of the allowance the specification has the version poll answer from the kept reading too (criterion 11), so the page does not replace itself every three seconds against a newer live SHA. The cost: an open page then stops noticing new commits until the allowance recovers, showing its age instead. Keep that trade?",
+      "options": [
+        "Keep criterion 11 as specified: the page freezes at the kept reading and shows its age",
+        "Leave the version poll live: the page keeps announcing a commit it will not show, and replaces itself every POLL_MS while the allowance is low"
+      ],
+      "default": "Keep criterion 11 as specified: the page freezes at the kept reading and shows its age",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1256 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
@@ -67112,6 +67147,16 @@
         "node": "P2-N294"
       },
       "text": "task_close for T1256 on P2-N294 (specify) refused at 2026-12-14T21:56:14Z: majodali/project-orchestrator#328 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
+    },
+    {
+      "id": "IE-287",
+      "at": "2026-12-14T21:58:56Z",
+      "source": "session",
+      "by": "session_015Vm2MtAmJvGrvpVyjuh8Dk",
+      "place": {
+        "node": "P2-N294"
+      },
+      "text": "task_open refused repository majodali/project-orchestrator-service for P2-N294's specify step, though the node's record names it; a planning step is claimed from the coordinating repository."
     }
   ],
   "flows": {
