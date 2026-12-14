@@ -15939,7 +15939,10 @@
       "parent": "P2-N262",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1260: Higher review of P2-N262: criteria 7 and 10 not met. No killed request, real or provoked, is recorded on a deployed errors page, and no diagnosis from the tool on a real error is recorded. The other thirteen are met; build and 2400 tests pass at 8b85e0b. Deploy green, so the preview route is open."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -51305,7 +51308,7 @@
       "id": "T1260",
       "node": "P2-N303",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtUcbJjrQ3bZ3fAiHx",
@@ -51314,13 +51317,124 @@
         "out": null
       },
       "opened": "2026-12-14T22:10:28Z",
-      "closed": null,
+      "closed": "2026-12-14T22:19:36Z",
       "base": "d930c4e505364f491a4923b0166a1ed1b060f0bd",
       "ref": null,
       "pr": null,
-      "summary": "Higher review of P2-N262, diagnosis of a service error from its own log: verify its outcome and the nine questions against the work in majodali/project-orchestrator-service.",
+      "summary": "Higher review of P2-N262: criteria 7 and 10 not met. No killed request, real or provoked, is recorded on a deployed errors page, and no diagnosis from the tool on a real error is recorded. The other thirteen are met; build and 2400 tests pass at 8b85e0b. Deploy green, so the preview route is open.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 7: no killed request, real or provoked, shown on a deployed errors page. D689 and D712 deferred it to a real production occurrence; nothing records one."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 10: no recorded diagnosis from service_ops_read on a real error. D741 deferred it to after merge and deploy; nothing on P2-N268's note."
+        },
+        {
+          "kind": "process",
+          "text": "The live-observation obligation has been deferred three times (D689, D712, D741) with no node or task holding it, as P2-N268's round-2 reviewer flagged. This round is the first to fail on it."
+        },
+        {
+          "kind": "defect",
+          "text": "14 service-error sites log without journalling, so those errors never reach the errors page: 11 at round 1, grown by postCommitChecks.ts x5, checks/queue.ts and checks/consumer.ts."
+        },
+        {
+          "kind": "defect",
+          "text": "src/webhook/route.ts's deployment_review catch still writes free text on console.error at service main; outside the named 42, listed in no pull request, unpicked since round 1."
+        },
+        {
+          "kind": "documentation",
+          "text": ".claude/agents/devops.md says the errors page lists every error line and journal line. It lists journal lines and platform timeouts only, so the 14 log-only errors are not on it."
+        },
+        {
+          "kind": "defect",
+          "text": "A window outside the three is refused only under subject log; with stack or request it is accepted and ignored. Carried unchanged from P2-N268 rounds 1 and 2."
+        },
+        {
+          "kind": "cost",
+          "text": "The cost record quotes AWS's us-east-1 published rates for a us-west-2 deployment and no Cost Explorer figure, each named rather than assumed (RU-019)."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "All 42 console.error sites converted; none remains at service main 8b85e0b. Per-file census matches specification §12."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "serviceErrorEnvelope in src/model/writeLog.ts builds the §2 keys by name; test/writeLog.test.ts asserts the shape and drops extras."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "appendBareJournalLine commits only orchestration/journal/<YYYY-MM>.jsonl; append failure logged, never raised. Coverage gap recorded as a finding."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "Route at src/view/routes.ts:3368, after app.use(\"*\", cookieGuard):1389; ViewProjectErrorsRoute in template.yaml; test/viewErrors.test.ts covers order, links, unreadable journal."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "logs:FilterLogEvents alone, on the function's own log group ARN, in McpFunctionLogReadPolicy. No ops/iam document changed."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "src/model/killedRequests.ts filters the timeouts pattern under remainingBudgetMs; no-permission, refused and out-of-budget all handled and tested."
+        },
+        {
+          "id": "7",
+          "verdict": "not-met",
+          "text": "No killed request, real or provoked, has been shown on a deployed errors page. P2-N299's preview read of the same pattern answered zero events; that is not the page and not a killed request."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "src/model/opsRead.ts holds §7's three subjects, five patterns, three windows; twelve refusal tests cover §7's seven cases; statements are §10's table exactly."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "Caps 200/200/40,000/3,000ms/24h in opsRead.ts with a test each; test/opsRead.test.ts:423 shows a secret value, a token, file content and the account number each withheld or masked."
+        },
+        {
+          "id": "10",
+          "verdict": "not-met",
+          "text": "No recorded diagnosis exists. Nothing on P2-N268's note, nothing in any pull request. D741 deferred it and no node or task carries the obligation."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": ".claude/agents/devops.md carries the read, the no-credential statement and the implementer role (D658); node plugin/scripts/sync_agents.ts --check: in sync (5 agents), exit 0."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "docs/open-risks.md R27 names the five actions, their resources and the bounds (nothing account-wide, no write)."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "docs/vocabulary.md carries all seven rows (D659's four, D675's three); how-we-work.md:227 has the two sentences; package.json pins b90ee162, P2-N268's merge commit."
+        },
+        {
+          "id": "14",
+          "verdict": "met",
+          "text": "docs/runbook.md records the measurement against $0.64 with method and sources, concluding a retention period is not worth the owner's action (RU-019)."
+        },
+        {
+          "id": "15",
+          "verdict": "met",
+          "text": "Re-ran in my clone at 8b85e0b: npm run build passes, npm test 192 files, 2400 passed, 4 skipped. No service-owned file in any pull request."
+        }
+      ]
     },
     {
       "id": "T1261",
@@ -67316,6 +67430,16 @@
         "node": "P2-N293"
       },
       "text": "task_close for T1259 on P2-N293 (specify) refused at 2026-12-14T22:17:41Z: majodali/project-orchestrator#329 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
+    },
+    {
+      "id": "IE-290",
+      "at": "2026-12-14T22:19:36Z",
+      "source": "session",
+      "by": "session_015Vm2MtUcbJjrQ3bZ3fAiHx",
+      "place": {
+        "node": "P2-N303"
+      },
+      "text": "task_open was refused twice with \"main moved ... the branch kept moving; nothing was committed\" before the third attempt landed, over about 34 seconds (cf. P5-N162)."
     }
   ],
   "flows": {
