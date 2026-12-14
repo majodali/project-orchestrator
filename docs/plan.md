@@ -57,6 +57,7 @@ Gated nodes:
 
 ## In flight
 
+- Verification of Criteria, verdicts and test results in the process pages (P5-N169) [specified] — T1248
 - Role page for the agent that diagnoses service errors (P2-N269) [executing] — T1246
 
 ## In progress, children carry the work
@@ -1201,6 +1202,9 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The process pages, the role pages and the vocabulary describe a node's criteria, a verify close's verdicts, a criterion's test and its test results as the deployed service holds and shows them, and the service pin carries that service.
     after P5-N128 · [plan](plans/p5-n155-criteria-in-the-process-pages.md) · 1 open decision
     Note: Added at the owner's instruction, 2026-12-14 ("D729 agreed as recommended"). P5-N128's criterion 14 put its documentation in this repository while its work is in the service, and a node writes to one repository. P5-N127's verdicts and verdictsAbsent are documented in neither page. A fifth child of P5-N092, whose specification names four. Criteria for the plan step to refine: 1. docs/process/state-model.md documents the four fields (criteria, verdicts and verdictsAbsent, test, testResults) as the deployed service holds them. 2. docs/process/task-loop.md says when each is written, with the report's shape and the UI's column. 3. docs/vocabulary.md gains rows for criterion test and tool report, ratified as D728 on 2026-12-14, with the plan of P5-N128's wording. 4. Each statement is checked against the service at the pin, and the pull request names the commit. 5. npm test, npm run check and the format check pass.
+    - check: **Verification of Criteria, verdicts and test results in the process pages** (P5-N169, specified)
+      P5-N155 is verified against its outcome.
+      [plan](plans/p5-n155-criteria-in-the-process-pages.md)
 - **Recurring review of all node titles** (P5-N093, done 2026-12-08)
   The titles, read down the whole tree, give the owner a picture they can navigate by; the renames that achieve it are the owner's to approve, and the process says when the tree is read again.
   [plan](plans/p5-n093-whole-tree-titles.md), [spec](specs/p5-n093-whole-tree-titles.md)
