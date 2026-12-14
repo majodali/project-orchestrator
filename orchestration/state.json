@@ -59457,9 +59457,11 @@
         "Strike both, the plan then saying \"the test a criterion names\" and \"the per-test report of a tool run\""
       ],
       "default": "Ratify both, and this node's documents and the vocabulary use them",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1208 at close.",
+      "chosen": "Ratify both, and this node's documents and the vocabulary use them",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14, to the attached assistant's report of 2026-12-09: both terms ratified, criterion test and tool report.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended.",
       "standing": false,
       "source": null,
       "parked": true
