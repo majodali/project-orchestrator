@@ -62713,6 +62713,15 @@
       ],
       "derivesFrom": null,
       "note": "A root fence: orchestrator-repo's own patterns plus the literal path orchestration/orchestrator.json, for a node that must write the settings file. The files the service owns stay excluded. Approved by D682."
+    },
+    "p2-n299-template-tests-docs": {
+      "derivesFrom": "service-repo",
+      "select": [
+        "template.yaml",
+        "test/",
+        "docs/"
+      ],
+      "note": "P2-N299's fence, derived from service-repo: the deploy fix moves one IAM statement in template.yaml and adds one check under test/, with docs/ left in for an operational note. src/, scripts/, README.md, package.json and package-lock.json stay outside, because the permission's reader (src/model/killedRequests.ts) and the deploy path (scripts/deploy.sh) are unchanged by the fix."
     }
   },
   "highWater": {
