@@ -51141,12 +51141,15 @@
       "step": "execute",
       "status": "closed",
       "role": "implementer",
-      "model": null,
+      "model": "claude-sonnet-5",
       "session": "session_015Vm2MqRyGAcmaRXBp1HjuK",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 356,
+        "out": 106518,
+        "cacheRead": 42024508,
+        "cacheWrite": 307473
       },
+      "costSource": "transcript",
       "opened": "2026-12-14T21:49:07Z",
       "closed": "2026-12-14T22:13:55Z",
       "base": "484a1afbd96e764f1b5cf32b13e847212b423729",
