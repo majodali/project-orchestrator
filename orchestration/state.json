@@ -62962,6 +62962,16 @@
         "node": "P2-N296"
       },
       "text": "A reviewer session has no GitHub API or web read of majodali/project-orchestrator-service: gh api and github.com both answer 403, so a truncated PR description cannot be read in full."
+    },
+    {
+      "id": "IE-240",
+      "at": "2026-12-14T06:49:33Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N295"
+      },
+      "text": "task_close for T1224 on P2-N295 (specify) refused at 2026-12-14T06:49:27Z: majodali/project-orchestrator#315 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
     }
   ],
   "flows": {
