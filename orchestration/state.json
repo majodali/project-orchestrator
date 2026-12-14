@@ -49187,7 +49187,7 @@
       "id": "T1233",
       "node": "P2-N292",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mt4X18T1JAP7pyebuM",
@@ -49196,13 +49196,99 @@
         "out": null
       },
       "opened": "2026-12-14T07:15:02Z",
-      "closed": null,
+      "closed": "2026-12-14T07:22:55Z",
       "base": "ae0e6fe2be54dd4804b9b45fde5333fe9571a3c1",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N290 \"UI served under the owner's domain\" against its fourteen criteria, including the six that need the live domain, per D715 and D725.",
+      "summary": "Eight criteria met in source at #242 (head 19741b7, seven checks green): D723's zone id is substituted, closing criterion 8. Six (1, 4, 6, 7, 10, 14) stay unmeasurable — orchestrator.collab-build.net does not resolve and #242 is unmerged. D725 named #241, now closed unmerged. Asked which pull request the owner's steps run against.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criteria 1, 4, 6, 7, 10 and 14 are unmeasurable: orchestrator.collab-build.net does not resolve and #242 is unmerged, so no deploy has declared the four resources."
+        },
+        {
+          "kind": "process",
+          "text": "D725 tells the owner to merge #241 by hand, but #241 is closed unmerged and superseded by #242. The instruction's target has moved; no decision records the move."
+        },
+        {
+          "kind": "documentation",
+          "text": "#241's body records deploy-role.policy.json's minified length as 7,362; at #242's head it is 7,328, the hosted zone id being shorter than the placeholder it replaced."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "not-assessed",
+          "text": "orchestrator.collab-build.net does not resolve: getaddrinfo gives NXDOMAIN, while collab-build.net gives NODATA, so DNS works and the subdomain is absent."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "ServiceCertificate: DomainName identical to the one DomainValidationOptions entry, ValidationMethod DNS, HostedZoneId !Ref HostedZoneId, no SubjectAlternativeNames key in the file."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "Four resources declared, each Condition: HasDomain; mapping DependsOn HttpApiApiGatewayDefaultStage; the \"plan decision 9\" comment replaced by one naming P2-N290; SAM lint green."
+        },
+        {
+          "id": "4",
+          "verdict": "not-assessed",
+          "text": "preview.yml untouched and names neither variable (that half holds), but the post-merge preview run's stack resources cannot be read: #242 is unmerged and I hold no AWS credentials."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "Both parameters default \"\"; deploy.sh omits each override when empty, on HELD_STATE's pattern; deploy.yml reads both vars; grep src/ names only a pre-existing fixture line."
+        },
+        {
+          "id": "6",
+          "verdict": "not-assessed",
+          "text": "DisableExecuteApiEndpoint set nowhere and no .mcp.json, prompt or webhook changed, but $ENDPOINT cannot be compared with the domain live, the domain not existing."
+        },
+        {
+          "id": "7",
+          "verdict": "not-assessed",
+          "text": "Source half checked myself: no Domain on the cookie, guard uses new URL(c.req.url).host, CSP adds only the marker origin. The sign-in and write at the new address cannot be exercised."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "Exactly the specification's four statements, its condition keys and operators, Z04175281CT9DYM7Y5IRL substituted; preview doc carries the three denials; COVERED_RESOURCE_TYPES gains the four rows."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "jq -c . | wc -c = 7,328, under 10,240 (recorded as 7,362 at #241's head). The boundary's four statements are byte-identical; the runbook adds step h beside O11."
+        },
+        {
+          "id": "10",
+          "verdict": "not-assessed",
+          "text": "docs/ops-apply-first-run.md untouched on #242 and names no P2-N290 run: Ops apply follows the owner's merge and approval, neither of which has happened."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "Runbook adds removal (clear both variables, run Deploy), the console-cancel caveat citing the absent cloudformation:CancelUpdateStack, and \"Which address to use\" names the new address."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "test/deployScriptOwnerDomain.test.ts asserts the four resources carry Condition: HasDomain and that deploy.sh omits both overrides unset or empty and passes them when set."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "No removed or weakened line under test/; seven service checks green on #242; #304 and #306 touch only their own document; no service-owned file changed."
+        },
+        {
+          "id": "14",
+          "verdict": "not-assessed",
+          "text": "The runbook records an expected $0.00/month with reasoning, but the criterion defers the measured figure to after the owner's steps; no billing period has run with the domain live."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -61119,6 +61205,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T1231 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D742",
+      "node": "P2-N292",
+      "question": "D725 had the owner merge majodali/project-orchestrator-service#241 by hand under the owner-approves rule, then (D713's order) paste the new boundary version, approve Ops apply and set the two repository variables. #241 is now closed unmerged, superseded by #242 (head 19741b7, seven checks green, mergeable clean), which carries the same work plus D723's real hosted zone id. Do those four steps now run against #242?",
+      "options": [
+        "Yes: paste the new boundary version, merge #242 by hand under the owner-approves rule, approve the Ops apply run, then set SERVICE_DOMAIN_NAME=orchestrator.collab-build.net and SERVICE_HOSTED_ZONE_ID=Z04175281CT9DYM7Y5IRL; the re-offered verify step then measures criteria 1, 4, 6, 7, 10 and 14 against the live domain",
+        "No: re-verify now and close the node with those six recorded not-assessed, which is D715's option B, leaving the domain unbuilt until a later node"
+      ],
+      "default": "Yes: the same four steps D725 settled, against #242 in place of #241, in D713's order; the re-offered verify step then measures the six against the live domain. Nothing moves until this is answered.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1233 at close.",
       "standing": false,
       "source": null
     }
