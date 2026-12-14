@@ -1,6 +1,7 @@
 # Decisions closed under a standing decision, citing it (P2-N300)
 
-Status: planned (T1244, 2026-12-14). Child of [the Orchestrator
+Status: specified (T1253, 2026-12-14; planned by T1244 the same day).
+Child of [the Orchestrator
 Service](orchestration-service.md), added at the owner's instruction on
 2026-12-14 ("All asks agreed as recommended, add the deploy-fix node."). Reader:
 the session that specifies and executes this node, and the owner at its gate.
@@ -188,16 +189,29 @@ by itself (D204).
     reviewer and recorded on this node's note. A count of zero is the result,
     not a failed criterion.
 
-## What the specify step settles
+## What the specify step settled
+
+All four, in [the specification](../specs/p2-n300-standing-decision-closes.md),
+which T1253 wrote and whose criteria replace the sixteen below:
 
 - Where the citable set and `standingCloses` live in the settings reader, and
   what the service does when the settings file is absent or the section is
-  malformed.
+  malformed — a new `src/model/standingCloses.ts`; the defaults on an absent
+  file or section; refused, naming the key, on a malformed one (§1).
 - Whether the pause is computed on every citing close or cached with the rest
-  of the post-commit checks, given the answer-time budget P2-N276 bounded.
+  of the post-commit checks, given the answer-time budget P2-N276 bounded — in
+  the request, at no extra GitHub read, since a deferred check cannot refuse a
+  write (§2).
 - The exact refusal wording for each of criterion 2's four cases, and the
-  bound at which criterion 5 cuts the two strings.
-- Which of the two execute tasks carries criterion 8's `npm run check`.
+  bound at which criterion 5 cuts the two strings — the messages word for
+  word, their order, and 200 characters with an ellipsis, reusing
+  `DECISION_SUMMARY_MAX_CHARS` (§3).
+- Which of the two execute tasks carries criterion 8's `npm run check` — the
+  second, in majodali/project-orchestrator, after the pin moves (§4).
+
+It also closes a gap these criteria do not cover: a decision whose own
+`default` is null can never be closed this way, and is refused naming it
+(§3), and it records why this node carries no fence (§6).
 
 ## Asks
 
