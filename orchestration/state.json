@@ -15640,10 +15640,7 @@
       "parent": "P2-N289",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1220: Three criteria unmet. c14: no view page shows GitHub's allowance left and no test covers one (/health and the MCP identity do). c11: the view's low-allowance cached answer is absent — D721 sends it to a follow-up node, so strike it here. c10: the backlog size at the hour's start and end is unrecorded."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -48088,7 +48085,8 @@
       "pr": "majodali/project-orchestrator-service#240",
       "summary": "PR #240 needs no new changes: the five prior needs-judgment asks are now answered — D719 confirms criterion 6's fired/fired-session split stays two commits, D720 accepts criterion 4's base64-removal reading, D710/D718 ratify the live-measurement waiver (c2,c3,c12,c13,c18,c20), D721 defers c11 to a follow-up node. Verified build, 2266 tests, lint, format still pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#243"
     },
     {
       "id": "T1214",
@@ -48718,7 +48716,7 @@
       "id": "T1226",
       "node": "P2-N289",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuKZAUbTxnnjoZhR69",
@@ -48727,11 +48725,11 @@
         "out": null
       },
       "opened": "2026-12-14T06:44:07Z",
-      "closed": null,
+      "closed": "2026-12-14T06:57:10Z",
       "base": "cd53dc2de2984f5b6fd3eac7b8bdc307c47ffae4",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of the failed verification: fix c14 (view/health shows GitHub allowance, with test) and c10 (record pending backlog size at the measured hour's start and end); c11 is struck per D721.",
+      "ref": "3311842404e0710fa0e760a11da60b8aaf2c9302",
+      "pr": "majodali/project-orchestrator-service#243",
+      "summary": "Rework: criterion 14 now shows GitHub's allowance in the view's page header, beside /health and the MCP identity answer. Also fixed two flagged defects: a compressed-answer false positive in fetchPathAtSha, and a thrown call left uncounted in wrapFetchWithRateLimit. c11 and c10's second half are bookkeeping, raised as asks. Build, 2272 tests, lint, format, SAM validate --lint and Browser checks pass.",
       "notes": null,
       "taken": "service"
     },
@@ -60618,6 +60616,32 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T1224 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D737",
+      "node": "P2-N289",
+      "question": "Strike c11 from P2-N289's criteria list? D721 already decided its work (the view's low-allowance cached answer) moves to a follow-up node, so nothing on this node can satisfy it as worded, and the next verification will fail it again unless the criterion itself is removed.",
+      "options": [],
+      "default": "Strike c11 from the criteria list; the follow-up node D721 names carries it instead.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1226 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D738",
+      "node": "P2-N289",
+      "question": "Should c10's second half (recording the pending backlog's size at the start and end of c13's measured hour) join D710/D718's live-measurement waiver, measured by the attached assistant after the deploy like c2, c3, c12, c13, c18 and c20 — since D710/D718 did not name c10?",
+      "options": [],
+      "default": "Yes, extend the D710/D718 waiver to cover c10's second half.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1226 at close.",
       "standing": false,
       "source": null,
       "parked": true
