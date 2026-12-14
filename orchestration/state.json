@@ -2408,10 +2408,7 @@
       "parent": "P6-N068",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1211: Question 1 still not met at ed9fbcf: plan_read with no node answers openDecisions and openTasks whole, and run_read with node answers parkedDecisions' question and chosen, neither reaching the withholding helper. Questions 2-6 met. D709's third child is not on the plan. Rework: route both through workerAccount.ts."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -48342,7 +48339,7 @@
       "id": "T1221",
       "node": "P6-N068",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mr6G8ZzXwC1naFqb9L",
@@ -48351,11 +48348,11 @@
         "out": null
       },
       "opened": "2026-12-14T06:33:02Z",
-      "closed": null,
+      "closed": "2026-12-14T06:41:06Z",
       "base": "741cf156552c4a082da71df4395676a6fafb9067",
       "ref": null,
       "pr": null,
-      "summary": "Rework P6-N068 per T1211: route plan_read (no node) and run_read's parkedDecisions through the withholding helper (workerAccount.ts), and get D709's third child onto the plan.",
+      "summary": "D709's remedy (a third child routing plan_read's bare openDecisions/openTasks and run_read's parkedDecisions through workerAccount.ts) had already landed as P6-N076 (T1217, PR #312, merged) before this task opened. Removed a duplicate child (P6-N077) this task mistakenly added on the race; no other change needed.",
       "notes": null,
       "taken": "service"
     },
@@ -62734,6 +62731,16 @@
         "node": "P2-N295"
       },
       "text": "task_close was refused twice on #313: once for checks still queued, once for HTTP 405 \"Base branch was modified\" as main moved under the merge. Both needed a hand retry."
+    },
+    {
+      "id": "IE-237",
+      "at": "2026-12-14T06:41:06Z",
+      "source": "session",
+      "by": "session_015Vm2Mr6G8ZzXwC1naFqb9L",
+      "place": {
+        "node": "P6-N068"
+      },
+      "text": "task_open's rework data didn't surface that a planner session (T1217) was concurrently adding/planning the same D709 remedy as a child; I duplicated it and had to remove it."
     }
   ],
   "flows": {

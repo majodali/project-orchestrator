@@ -44,7 +44,6 @@ Gated nodes:
 
 ## In flight
 
-- Blind review with no route to the worker's account (P6-N068) [verifying] — T1221
 - A read-only tool for the service's own log and stack (P2-N268) [majodali/project-orchestrator-service] [executing] — T1222
 - Verification of Checks runs that finish in time and spend few GitHub calls (P2-N296) [majodali/project-orchestrator-service] [specified] — T1220
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying] — T1223
@@ -52,6 +51,7 @@ Gated nodes:
 ## In progress, children carry the work
 
 - Requirements for adoption by Allegro (P6-N001) [broken-down]
+- Blind review with no route to the worker's account (P6-N068) [verifying]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
@@ -89,7 +89,6 @@ Gated nodes:
 
 ## Blocked
 
-- Verification of Blind review with no route to the worker's account (P6-N073) [specified] — T1211: Question 1 still not met at ed9fbcf: plan_read with no node answers openDecisions and openTasks whole, and run_read with node answers parkedDecisions' question and chosen, neither reaching the withholding helper. Questions 2-6 met. D709's third child is not on the plan. Rework: route both through workerAccount.ts.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service] [specified] — T1212: Criterion 8 not met: both ops/iam/deploy-role.policy.json and operations-boundary.policy.json still carry REPLACE-WITH-THE-OWNERS-HOSTED-ZONE-ID in the two Route 53 Resource ARNs; D723 gives Z04175281CT9DYM7Y5IRL and assigns the substitution to the re-offered execute step. #241 unmerged at bd10866, the domain does not resolve, so 1, 4, 6, 7, 10, 14 are not assessed. Seven met.
 
@@ -1447,9 +1446,6 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     This repository's task loop, how-we-work page, vocabulary and reviewer page carry the blind read, the worker-raised decision, the window and the two routes the service does not close, and the service pin carries child A.
     after P6-N069 · [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
     Note: Child B of P6-N068 (its specification, The children as field values). Criteria: the ten of Criteria of child B, the pages, in docs/specs/p6-n068-no-route-to-the-worker.md, carried on this node. Waits for P6-N069 (RU-018, a real dependency): it describes what P6-N069 enforces, and criterion 7's service pin must carry that commit. Fence p6-n006-pages-and-copies, the existing derived fence that reaches plugin/agents/, so the generated copy of the reviewer's page is synced in the same pull request (D580, D665); no new fence is added. No acceptance check (D532). D692 and D693 are parked on the parent; criteria 2 and 4 follow their defaults and are met by whichever way each answer falls.
-  - check: **Verification of Blind review with no route to the worker's account** (P6-N073, specified, blocked: T1211: Question 1 still not met at ed9fbcf: plan_read with no node answers openDecisions and openTasks whole, and run_read with node answers parkedDecisions' question and chosen, neither reaching the withholding helper. Questions 2-6 met. D709's third child is not on the plan. Rework: route both through workerAccount.ts.)
-    P6-N068 is verified against its outcome.
-    [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
   - **Blind review: no worker-raised decision in plan_read or run_read** (P6-N076, planned) [majodali/project-orchestrator-service]
     While review.withholdWorkerAccount is on, a blind reviewer reading plan_read with no node or run_read with a node gets no worker-raised decision's text and no open execute task's account, both withheld by the same helper as the claim.
     [plan](plans/p6-n076-the-two-remaining-reads.md) · 3 open decisions
