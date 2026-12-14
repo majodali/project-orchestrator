@@ -52557,6 +52557,27 @@
       "summary": "Rework fixing T1269's two unmet criteria: the panel's primary read no longer fetches settings it would discard above the threshold (criterion 5 restored: 51 calls/10 requests, matching the pre-node baseline); its fallback warms the kept reading from its own fetched text, so a panel visited alone still benefits below threshold. Criterion 16 remeasured and recorded in the pull request.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1274",
+      "node": "P2-N308",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtUtxobR1cQy8fixdb",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T23:46:17Z",
+      "closed": null,
+      "base": "bbcd611a23f3f04fa3c472094ecb83beed8f9474",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify the log reads that return what the log holds: the window walked newest-first in paged slices, an answer that says whether it covered its window, the service's own JSON lines shaped from the embedded envelope, and a github-calls pattern.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
