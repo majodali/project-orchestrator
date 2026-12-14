@@ -6743,6 +6743,26 @@
       "note": "Proposed by the triager (improvement_group) from 5 entries under cause \"answer-over-output-cap\": A tool answer too long for a session to read whole. (entries: IE-50, IE-54, IE-78, IE-119, IE-216)."
     },
     {
+      "id": "P5-N167",
+      "kind": "work",
+      "title": "Repeat cause: checks-workflow-not-started",
+      "outcome": "A pull request whose Checks workflow did not start.",
+      "stage": "identified",
+      "parent": "P5-N101",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-14T07:54:04Z",
+      "done": null,
+      "note": "Proposed by the triager (improvement_group) from 4 entries under cause \"checks-workflow-not-started\": A pull request whose Checks workflow did not start. (entries: IE-93, IE-124, IE-127, IE-128)."
+    },
+    {
       "id": "P5-N135",
       "kind": "work",
       "title": "Title round due",
@@ -62811,7 +62831,10 @@
       "place": {
         "node": "P5-N141"
       },
-      "text": "PR #218's pull_request-triggered Checks workflow never started a run after 10+ minutes of waiting; verified build/test/lint/format locally instead."
+      "text": "PR #218's pull_request-triggered Checks workflow never started a run after 10+ minutes of waiting; verified build/test/lint/format locally instead.",
+      "cause": "checks-workflow-not-started",
+      "causeReason": "A pull request whose Checks workflow did not start.",
+      "node": "P5-N167"
     },
     {
       "id": "IE-94",
@@ -63196,7 +63219,10 @@
       "place": {
         "node": "P2-N271"
       },
-      "text": "GitHub Actions' Checks workflow (pull_request trigger) never ran for PR #224: 0 check-runs, only a queued 'claude' app check-suite. Local build/test/lint/format all passed."
+      "text": "GitHub Actions' Checks workflow (pull_request trigger) never ran for PR #224: 0 check-runs, only a queued 'claude' app check-suite. Local build/test/lint/format all passed.",
+      "cause": "checks-workflow-not-started",
+      "causeReason": "A pull request whose Checks workflow did not start.",
+      "node": "P5-N167"
     },
     {
       "id": "IE-125",
@@ -63232,7 +63258,10 @@
       "place": {
         "task": "T1123"
       },
-      "text": "PR #222's Checks workflow did not trigger for ~40 min after opening (0 runs, only the Claude app's check-suite queued); ran promptly after a second push. Cause unconfirmed."
+      "text": "PR #222's Checks workflow did not trigger for ~40 min after opening (0 runs, only the Claude app's check-suite queued); ran promptly after a second push. Cause unconfirmed.",
+      "cause": "checks-workflow-not-started",
+      "causeReason": "A pull request whose Checks workflow did not start.",
+      "node": "P5-N167"
     },
     {
       "id": "IE-128",
@@ -63242,7 +63271,10 @@
       "place": {
         "task": "T1123"
       },
-      "text": "PR #222's Checks workflow did not trigger for ~40 min after opening (0 runs, only the Claude app's check-suite queued); ran promptly after a second push. Cause unconfirmed."
+      "text": "PR #222's Checks workflow did not trigger for ~40 min after opening (0 runs, only the Claude app's check-suite queued); ran promptly after a second push. Cause unconfirmed.",
+      "cause": "checks-workflow-not-started",
+      "causeReason": "A pull request whose Checks workflow did not start.",
+      "node": "P5-N167"
     },
     {
       "id": "IE-129",
