@@ -62928,9 +62928,11 @@
         "No service mechanism: the pause stays the assistant's discipline, as today"
       ],
       "default": "Fail closed on that signal: every approvedBy close is refused, naming the reversed decision and its replacement, until standingCloses.resumedAfter names that replacement",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1244 at close.",
+      "chosen": "Fail closed on that signal: every approvedBy close is refused, naming the reversed decision and its replacement, until standingCloses.resumedAfter names that replacement",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14 (D743-D755 all approved as recommended): the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "D743-D755 all approved as recommended.",
       "standing": false,
       "source": null
     },
