@@ -6663,6 +6663,26 @@
       "note": "Proposed by the triager (improvement_group) from 10 entries under cause \"main-moved\": A write refused because main kept moving under it. (entries: IE-96, IE-98, IE-151, IE-180, IE-188, IE-192, IE-199, IE-205, IE-236, IE-248)."
     },
     {
+      "id": "P5-N163",
+      "kind": "work",
+      "title": "Repeat cause: cross-repository-claim",
+      "outcome": "Work or reading in a second repository the session could not reach or claim.",
+      "stage": "identified",
+      "parent": "P5-N101",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-14T07:53:28Z",
+      "done": null,
+      "note": "Proposed by the triager (improvement_group) from 4 entries under cause \"cross-repository-claim\": Work or reading in a second repository the session could not reach or claim. (entries: IE-4, IE-14, IE-88, IE-105)."
+    },
+    {
       "id": "P5-N135",
       "kind": "work",
       "title": "Title round due",
@@ -61592,7 +61612,10 @@
       "place": {
         "node": "P5-N122"
       },
-      "text": "The reviewer role carries no service_identity tool, so checking a recorded deployed-commit answer needs a borrowed tool and a read-only clone of the service repository."
+      "text": "The reviewer role carries no service_identity tool, so checking a recorded deployed-commit answer needs a borrowed tool and a read-only clone of the service repository.",
+      "cause": "cross-repository-claim",
+      "causeReason": "Work or reading in a second repository the session could not reach or claim.",
+      "node": "P5-N163"
     },
     {
       "id": "IE-5",
@@ -61710,7 +61733,10 @@
       "place": {
         "node": "P5-N132"
       },
-      "text": "A reviewer cannot read the verified pull request with gh: the service repository is outside this session's GitHub scope, so every service-side review needs add_repo and an anonymous clone."
+      "text": "A reviewer cannot read the verified pull request with gh: the service repository is outside this session's GitHub scope, so every service-side review needs add_repo and an anonymous clone.",
+      "cause": "cross-repository-claim",
+      "causeReason": "Work or reading in a second repository the session could not reach or claim.",
+      "node": "P5-N163"
     },
     {
       "id": "IE-15",
@@ -62636,7 +62662,10 @@
       "place": {
         "node": "P2-N262"
       },
-      "text": "task_next for majodali/project-orchestrator offered P2-N262, whose node repository is the service; task_open naming the service repository was refused, naming the coordinating one. The two disagree."
+      "text": "task_next for majodali/project-orchestrator offered P2-N262, whose node repository is the service; task_open naming the service repository was refused, naming the coordinating one. The two disagree.",
+      "cause": "cross-repository-claim",
+      "causeReason": "Work or reading in a second repository the session could not reach or claim.",
+      "node": "P5-N163"
     },
     {
       "id": "IE-89",
@@ -62848,7 +62877,10 @@
       "place": {
         "node": "P2-N262"
       },
-      "text": "task_next answered P2-N262 with repository majodali/project-orchestrator-service, but task_open with that repository was refused: \"P2-N262 belongs to majodali/project-orchestrator\"."
+      "text": "task_next answered P2-N262 with repository majodali/project-orchestrator-service, but task_open with that repository was refused: \"P2-N262 belongs to majodali/project-orchestrator\".",
+      "cause": "cross-repository-claim",
+      "causeReason": "Work or reading in a second repository the session could not reach or claim.",
+      "node": "P5-N163"
     },
     {
       "id": "IE-106",

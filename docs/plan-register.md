@@ -149,6 +149,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N160 [identified] Repeat cause: merge-conflict-at-close
     - P5-N161 [identified] Repeat cause: stale-or-quiet-task
     - P5-N162 [identified] Repeat cause: main-moved
+    - P5-N163 [identified] Repeat cause: cross-repository-claim
   - P5-N135 [identified] Title round due
 - P3-N001 [broken-down] Improved project model: outcomes, evidence and dependencies — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
   - P3-N003 [broken-down] Common risk catalogue — plan: plans/p3-n003-common-risk-catalogue.md · spec: specs/p3-n003-common-risk-catalogue.md
