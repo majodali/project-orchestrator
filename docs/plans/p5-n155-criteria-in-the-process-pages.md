@@ -1,6 +1,7 @@
 # Criteria, verdicts and test results in the process pages (P5-N155)
 
-Status: planned (T1237, 2026-12-14). Child E of
+Status: specified (T1239, 2026-12-14); planned (T1237, same day).
+Child E of
 [P5-N092](p5-n092-criterion-status.md), after
 [P5-N128](p5-n128-test-result-on-a-criterion.md). Reader: the session
 that executes this node and the reviewer of its check node. Assumes the
@@ -140,16 +141,39 @@ write access and no new repository is asked of the owner (D204).
 - It does not document the other two tool points for the report:
   D727 fixed the report as read at verification alone, and the pages
   say that, not more.
-- It proposes no fence of its own. The node carries none today, as its
-  three siblings carry none (D429, D532). The fence whose resolved
-  include is exactly this node's work already exists:
-  `p6-n006-pages-and-copies` (`docs/`, `.claude/`, `plugin/agents/`,
-  `package.json`, `package-lock.json`, less the three rendered files),
-  the fence P6-N060 used for the same shape of work. Setting it is one
-  `node_update`, which this plan task cannot make — a fence counts as
-  the node's scope, so the write would close this task as a changed
-  scope. Whoever sets it does so before the execute step claims, or
-  the node runs unfenced as its siblings did.
+- It proposes no fence of its own. `p6-n006-pages-and-copies` —
+  `docs/`, `.claude/`, `plugin/agents/`, `package.json`,
+  `package-lock.json`, less the three rendered files — is already in
+  the registry, is the fence P6-N060 used for the same shape of work,
+  and its resolved include is exactly this node's work. The specify
+  close sets it; nothing is widened and nothing is added.
+
+## Specification (T1239, 2026-12-14)
+
+The plan's criteria stand at the depth the work needs, so this node
+gets no specification document of its own. This section records what
+the specify step settled; the list below is the list its close
+delivers.
+
+- **The fence**: `p6-n006-pages-and-copies`, set at this close. It is
+  a derived fence already in the registry, narrower than
+  `orchestrator-repo` by construction, so it needs no approval (the
+  planner's page, *Fences*).
+- **Two criteria tightened**: 5 names `docs/process/task-loop.md`
+  rather than "one of the two pages", following *Where each statement
+  goes*; 8 says under which headings the four vocabulary rows go and
+  which document words each term. Nothing else changed, and the ids
+  stay the plan's, so a verdict keys to the same row.
+- **No acceptance check.** Every path this node writes lies inside the
+  fence, and an acceptance check's paths must be provably disjoint
+  from it ([the state model](../process/state-model.md), *The
+  disjointness rule*), so an oracle would have to be new code outside
+  `docs/`, `.claude/`, `plugin/agents/` and the two manifests — work
+  this node does not do. Criterion 13's checks stand in its place.
+- **The tool points** are left unnamed: the project's defaults fill
+  all three.
+- **Next: `execute`.** The node has no work children, so it carries no
+  questions.
 
 ## Criteria
 
@@ -182,8 +206,8 @@ write access and no new repository is asked of the owner (D204).
 4. The page's *The tool run* paragraph says each `toolRuns` entry of a
    `verify` close carries `report`: `read` with the count, `unread`
    with the reason, or `none`.
-5. One of the two pages carries the tool report's shape and how it is
-   read: `toolRun`, `ranAt`, and `tests` of `name`, `result` and an
+5. `docs/process/task-loop.md`, at *The tool points* and *The tool
+   run*, carries the tool report's shape and how it is read: `toolRun`, `ranAt`, and `tests` of `name`, `result` and an
    optional `ranAt`, validated whole by one schema; a report whose
    `toolRun` is not that run's identifier rejected and reported, never
    read; read at the verification point alone (D727) from one artifact
@@ -204,11 +228,17 @@ write access and no new repository is asked of the owner (D204).
    and nothing where there is none; and, where the row's criterion
    names a test with a recorded result, that result and the time it ran
    beside the verdict. A table read from a note shows no result.
-8. `docs/vocabulary.md` gains four rows with their sources: **criterion
-   test** and **tool report**, worded as P5-N128's plan and
-   specification word them, citing D728 (2026-12-14); and **criterion
-   verdict** and **criterion status**, citing D625 (2026-12-07), which
-   ratified both and which no row has carried since.
+8. `docs/vocabulary.md` gains four rows, under two dated headings in
+   the page's own `## Ratified <date>, <topic>` form and folded into no
+   existing section: **criterion test** and **tool report** under a
+   2026-12-14 heading, citing D728 and worded as [P5-N128's
+   plan](p5-n128-test-result-on-a-criterion.md), *Terms introduced*,
+   words them; **criterion verdict** and **criterion status** under a
+   2026-12-07 heading of their own, citing D625, which ratified both
+   and which no row has carried since, and worded as [the parent's
+   plan](p5-n092-criterion-status.md), *Terms introduced*, words them.
+   Each row carries its anchor, its meaning and its source in the
+   *Ratified in* column, as the page's rows do.
 9. `docs/process/how-we-work.md`'s *Documents* bullet no longer says a
    node's criteria are a list in its plan document: it says they are a
    field of the node's own record, at most 20 entries, and what the
