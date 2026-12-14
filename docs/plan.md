@@ -38,7 +38,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [identified]
 
 ## In flight
 
@@ -48,6 +47,7 @@ Gated nodes:
 - Deploy restored: the log-read permission without a circular dependency (P2-N299) [majodali/project-orchestrator-service] [identified] — T1238
 - Verification of Checks runs that finish in time and spend few GitHub calls (P2-N296) [majodali/project-orchestrator-service] [specified] — T1240
 - Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service] [specified] — T1243
+- Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [identified] — T1244
 
 ## In progress, children carry the work
 
