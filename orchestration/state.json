@@ -6603,6 +6603,26 @@
       "note": "Proposed by the triager (improvement_group) from 22 entries under cause \"close-rule-learned-by-refusal\": A close refused for a rule the session did not know: word limit, verify-only field, showcase, verdicts. (entries: IE-28, IE-49, IE-63, IE-75, IE-84, IE-85, IE-95, IE-97, IE-110, IE-122, IE-131, IE-163, IE-171, IE-197, IE-198, IE-201, IE-204, IE-206, IE-214, IE-215, IE-232, IE-242)."
     },
     {
+      "id": "P5-N160",
+      "kind": "work",
+      "title": "Repeat cause: merge-conflict-at-close",
+      "outcome": "A pull request that no longer merged with main at close or verification.",
+      "stage": "identified",
+      "parent": "P5-N101",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-14T07:52:59Z",
+      "done": null,
+      "note": "Proposed by the triager (improvement_group) from 20 entries under cause \"merge-conflict-at-close\": A pull request that no longer merged with main at close or verification. (entries: IE-31, IE-37, IE-77, IE-102, IE-103, IE-104, IE-125, IE-134, IE-137, IE-138, IE-152, IE-172, IE-190, IE-196, IE-208, IE-222, IE-224, IE-231, IE-235, IE-240)."
+    },
+    {
       "id": "P5-N135",
       "kind": "work",
       "title": "Title round due",
@@ -61865,7 +61885,10 @@
       "place": {
         "node": "P5-N130"
       },
-      "text": "task_close for T1029 on P5-N130 (verify) refused at 2026-12-07T19:12:13Z: majodali/project-orchestrator-service#188 cannot be merged: it conflicts with its base branch. GitHub's own answer: mergeable false, mergeable_state dirty. Nothing wa"
+      "text": "task_close for T1029 on P5-N130 (verify) refused at 2026-12-07T19:12:13Z: majodali/project-orchestrator-service#188 cannot be merged: it conflicts with its base branch. GitHub's own answer: mergeable false, mergeable_state dirty. Nothing wa",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-32",
@@ -61934,7 +61957,10 @@
       "place": {
         "node": "P5-N130"
       },
-      "text": "task_close answered Internal Server Error twice on the same closed close that later answered the documented unmergeable-PR refusal, so the reason was hidden for two calls."
+      "text": "task_close answered Internal Server Error twice on the same closed close that later answered the documented unmergeable-PR refusal, so the reason was hidden for two calls.",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-38",
@@ -62430,7 +62456,10 @@
       "place": {
         "node": "P5-N121"
       },
-      "text": "T1077: task_close answered Internal Server Error four times. Attempts 1-2 committed nothing (PR #268's checks still running, mergeable unknown); attempt 3 merged the PR at 02:21:35 and committed no state; attempt 4 committed at 02:22:46."
+      "text": "T1077: task_close answered Internal Server Error four times. Attempts 1-2 committed nothing (PR #268's checks still running, mergeable unknown); attempt 3 merged the PR at 02:21:35 and committed no state; attempt 4 committed at 02:22:46.",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-78",
@@ -62728,7 +62757,10 @@
       "place": {
         "node": "P5-N144"
       },
-      "text": "task_close for T1103 on P5-N144 (verify) refused at 2026-12-08T03:56:07Z: majodali/project-orchestrator-service#218 cannot be merged: it conflicts with its base branch. GitHub's own answer: mergeable false, mergeable_state dirty. Nothing wa"
+      "text": "task_close for T1103 on P5-N144 (verify) refused at 2026-12-08T03:56:07Z: majodali/project-orchestrator-service#218 cannot be merged: it conflicts with its base branch. GitHub's own answer: mergeable false, mergeable_state dirty. Nothing wa",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-103",
@@ -62738,7 +62770,10 @@
       "place": {
         "node": "P2-N262"
       },
-      "text": "task_close for T1100 on P2-N262 (break down) refused at 2026-12-08T03:59:06Z: majodali/project-orchestrator#274 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothin"
+      "text": "task_close for T1100 on P2-N262 (break down) refused at 2026-12-08T03:59:06Z: majodali/project-orchestrator#274 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothin",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-104",
@@ -62748,7 +62783,10 @@
       "place": {
         "node": "P2-N261"
       },
-      "text": "task_close for T1105 on P2-N261 (specify) refused at 2026-12-08T04:01:43Z: majodali/project-orchestrator#275 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
+      "text": "task_close for T1105 on P2-N261 (specify) refused at 2026-12-08T04:01:43Z: majodali/project-orchestrator#275 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-105",
@@ -62988,7 +63026,10 @@
       "place": {
         "node": "P2-N276"
       },
-      "text": "task_close for T1131 on P2-N276 (plan) refused at 2026-12-08T05:11:01Z: majodali/project-orchestrator#283 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
+      "text": "task_close for T1131 on P2-N276 (plan) refused at 2026-12-08T05:11:01Z: majodali/project-orchestrator#283 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was ",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-126",
@@ -63087,7 +63128,10 @@
       "place": {
         "node": "P2-N265"
       },
-      "text": "task_close for T1138 on P2-N265 (plan) refused at 2026-12-08T05:31:19Z: majodali/project-orchestrator#286 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
+      "text": "task_close for T1138 on P2-N265 (plan) refused at 2026-12-08T05:31:19Z: majodali/project-orchestrator#286 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was ",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-135",
@@ -63123,7 +63167,10 @@
       "place": {
         "node": "P2-N276"
       },
-      "text": "task_close for T1136 on P2-N276 (specify) refused at 2026-12-08T05:35:50Z: majodali/project-orchestrator#287 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
+      "text": "task_close for T1136 on P2-N276 (specify) refused at 2026-12-08T05:35:50Z: majodali/project-orchestrator#287 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-138",
@@ -63133,7 +63180,10 @@
       "place": {
         "node": "P6-N068"
       },
-      "text": "task_close for T1140 on P6-N068 (specify) refused at 2026-12-08T05:36:08Z: majodali/project-orchestrator#288 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
+      "text": "task_close for T1140 on P6-N068 (specify) refused at 2026-12-08T05:36:08Z: majodali/project-orchestrator#288 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-139",
@@ -63291,7 +63341,10 @@
       "place": {
         "node": "P2-N265"
       },
-      "text": "task_close for T1144 on P2-N265 (specify) refused at 2026-12-08T05:54:38Z: majodali/project-orchestrator#290 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
+      "text": "task_close for T1144 on P2-N265 (specify) refused at 2026-12-08T05:54:38Z: majodali/project-orchestrator#290 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-153",
@@ -63533,7 +63586,10 @@
       "place": {
         "node": "P2-N276"
       },
-      "text": "PR's github-actions check-suite stayed queued ~15min with no run; its mergeable_state was dirty (a real conflict in src/stateTools.ts against main) until merged."
+      "text": "PR's github-actions check-suite stayed queued ~15min with no run; its mergeable_state was dirty (a real conflict in src/stateTools.ts against main) until merged.",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-173",
@@ -63719,7 +63775,10 @@
       "place": {
         "node": "P2-N289"
       },
-      "text": "task_close for T1185 on P2-N289 (plan) refused at 2026-12-08T17:03:22Z: majodali/project-orchestrator#299 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
+      "text": "task_close for T1185 on P2-N289 (plan) refused at 2026-12-08T17:03:22Z: majodali/project-orchestrator#299 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was ",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-191",
@@ -63782,7 +63841,10 @@
       "place": {
         "node": "P2-N289"
       },
-      "text": "task_close for T1188 on P2-N289 (specify) refused at 2026-12-08T17:18:43Z: majodali/project-orchestrator#301 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
+      "text": "task_close for T1188 on P2-N289 (specify) refused at 2026-12-08T17:18:43Z: majodali/project-orchestrator#301 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-197",
@@ -63920,7 +63982,10 @@
       "place": {
         "node": "P2-N290"
       },
-      "text": "task_close for T1195 on P2-N290 (plan) refused at 2026-12-08T22:40:31Z: majodali/project-orchestrator#304 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
+      "text": "task_close for T1195 on P2-N290 (plan) refused at 2026-12-08T22:40:31Z: majodali/project-orchestrator#304 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was ",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-209",
@@ -64078,7 +64143,10 @@
       "place": {
         "node": "P5-N128"
       },
-      "text": "task_close for T1208 on P5-N128 (plan) refused at 2026-12-08T23:54:23Z: majodali/project-orchestrator#308 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
+      "text": "task_close for T1208 on P5-N128 (plan) refused at 2026-12-08T23:54:23Z: majodali/project-orchestrator#308 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was ",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-223",
@@ -64098,7 +64166,10 @@
       "place": {
         "node": "P5-N128"
       },
-      "text": "task_close for T1210 on P5-N128 (specify) refused at 2026-12-09T00:26:10Z: majodali/project-orchestrator#309 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
+      "text": "task_close for T1210 on P5-N128 (specify) refused at 2026-12-09T00:26:10Z: majodali/project-orchestrator#309 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-225",
@@ -64171,7 +64242,10 @@
       "place": {
         "node": "P2-N295"
       },
-      "text": "task_close for T1218 on P2-N295 (plan) refused at 2026-12-14T06:36:01Z: majodali/project-orchestrator#313 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
+      "text": "task_close for T1218 on P2-N295 (plan) refused at 2026-12-14T06:36:01Z: majodali/project-orchestrator#313 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was ",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-232",
@@ -64220,7 +64294,10 @@
       "place": {
         "node": "P2-N295"
       },
-      "text": "task_close for T1218 on P2-N295 (plan) refused at 2026-12-14T06:39:41Z: majodali/project-orchestrator#313 cannot be merged: GitHub refused the merge (HTTP 405): {\"message\":\"Base branch was modified. Review and try the merge again.\",\"documen"
+      "text": "task_close for T1218 on P2-N295 (plan) refused at 2026-12-14T06:39:41Z: majodali/project-orchestrator#313 cannot be merged: GitHub refused the merge (HTTP 405): {\"message\":\"Base branch was modified. Review and try the merge again.\",\"documen",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-236",
@@ -64276,7 +64353,10 @@
       "place": {
         "node": "P2-N295"
       },
-      "text": "task_close for T1224 on P2-N295 (specify) refused at 2026-12-14T06:49:27Z: majodali/project-orchestrator#315 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
+      "text": "task_close for T1224 on P2-N295 (specify) refused at 2026-12-14T06:49:27Z: majodali/project-orchestrator#315 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w",
+      "cause": "merge-conflict-at-close",
+      "causeReason": "A pull request that no longer merged with main at close or verification.",
+      "node": "P5-N160"
     },
     {
       "id": "IE-241",
