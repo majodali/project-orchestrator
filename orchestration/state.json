@@ -59304,9 +59304,11 @@
         "Hold P2-N290 until D713, D714 and D723 are answered, and re-offer verify after your three steps, leaving all six criteria to that round"
       ],
       "default": "Substitute the real hosted zone id in both policy documents (D723), merge #241 under the owner-approves rule, then do steps 1, 3 and 4; the re-offered verify step measures the six against the live domain",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1209 at close.",
+      "chosen": "Substitute the real hosted zone id in ops/iam/deploy-role.policy.json and ops/iam/operations-boundary.policy.json (D723), merge #241 yourself under the owner-approves rule, then do steps 1, 3 and 4; the re-offered verify step measures the six against the live domain",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14, to the attached assistant's report of 2026-12-09: the id is substituted, the owner merges service pull request 241 and does the three steps, and the re-offered verify step measures the live domain.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended.",
       "standing": false,
       "source": null
     },
