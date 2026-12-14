@@ -48842,7 +48842,7 @@
       "id": "T1229",
       "node": "P2-N296",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuWG68ohPDnLiSHmqz",
@@ -48851,13 +48851,137 @@
         "out": null
       },
       "opened": "2026-12-14T06:58:00Z",
-      "closed": null,
+      "closed": "2026-12-14T07:07:34Z",
       "base": "d8f65db78126dba8071177bb016485174c0d0ecd",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N289 (Checks runs that finish in time and spend few GitHub calls) against its twenty criteria, round two after T1220 closed blocked on c10, c11 and c14.",
+      "summary": "Round 2: c14 is now met — the view's page header shows the allowance, with tests — and round 1's two defects are fixed. Eighteen of twenty criteria met. c11 and c10's second half cannot be met by any rework: D721 moved c11's work off this node and c10's record needs the deployed hour. Both need the owner.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "c11 is still on the criteria list while D721 moved its work to a follow-up node: no rework on this node can meet it as worded, so each round fails on it until the criterion is struck."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "c10's second half (the pending backlog's size at the measured hour's start and end) needs the same deployed hour the six waived criteria need, and D710/D718 do not name c10."
+        },
+        {
+          "kind": "process",
+          "text": "c4's fix rests on GitHub honouring Accept-Encoding: identity; not provable here, the proxy intercepts TLS. Settled by the first state read in the log group after deploy."
+        },
+        {
+          "kind": "process",
+          "text": "c8 says a run always runs its own sha's checks, but a drain that leaves less than the margin returns before them, as c17 and spec §2 prescribe. The two criteria want reconciling."
+        },
+        {
+          "kind": "process",
+          "text": "CHECKS_RUN_MARGIN_MS 13000 is the pre-cut worst case against a 29 s Timeout, so a run now reserves nearly half its invocation; the post-cut measurement should tighten it."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "c1",
+          "verdict": "met",
+          "text": "Counter by family on the request scope, 304 apart, github-calls line per request and per checks run; App-JWT uncounted and stated. A thrown call is now counted too."
+        },
+        {
+          "id": "c2",
+          "verdict": "met",
+          "text": "Met under D710/D718's waiver: the counter the table is read from and spec §5's method are in place; the twenty-write table is taken after the deploy."
+        },
+        {
+          "id": "c3",
+          "verdict": "met",
+          "text": "Met under D710/D718: `place` on every github-calls line is what the hour groups by; §5 names the git log remainder for the commits that append no line."
+        },
+        {
+          "id": "c4",
+          "verdict": "met",
+          "text": "fetchPathAtSha asks the raw media type first, one call at any size; base64 branch removed, which D720 accepts. viewLargeFiles asserts one contents call; registerFetcher the headers."
+        },
+        {
+          "id": "c5",
+          "verdict": "met",
+          "text": "treeSha read from the same commits/{ref} answer and threaded into commitFiles: three calls with it, five without; GitConflictError still from the PATCH. gitWriter.test.ts."
+        },
+        {
+          "id": "c6",
+          "verdict": "met",
+          "text": "appendJournalLines commits several lines in one commit, in order; a run's resumed lines batched into one. Each line's text unchanged. fired/fired-session stays split per D719."
+        },
+        {
+          "id": "c7",
+          "verdict": "met",
+          "text": "primeContentAtSha called from StateStore after every commit for state.json and the journal path; registerFetcher asserts a primed sha costs no fetch."
+        },
+        {
+          "id": "c8",
+          "verdict": "met",
+          "text": "Half-budget floor read from checkBudgetMs(), the rest left pending, fifth receive skips the drain. checksConsumer covers both. One wording edge recorded as a finding."
+        },
+        {
+          "id": "c9",
+          "verdict": "met",
+          "text": "resumePending returns early under isGithubAllowanceLow(), recording a backlog-drain skip that commits as a check-skipped line. checksConsumer covers the skip and its line."
+        },
+        {
+          "id": "c10",
+          "verdict": "not-met",
+          "text": "First half holds: no resumed line without an outstanding deferred entry. Second half absent — the pending backlog's size at the measured hour's start and end is unrecorded."
+        },
+        {
+          "id": "c11",
+          "verdict": "not-met",
+          "text": "No low-allowance cached answer for the plan or pull-request check state in src/view, and no test. D721 moved the work to a follow-up node, so no rework here can meet it."
+        },
+        {
+          "id": "c14",
+          "verdict": "met",
+          "text": "pageHeader now emits a GitHub-allowance line at all three PageCommit sites in routes.ts; /health, MCP identity and the reset message unchanged. viewPages.test.ts covers the UI."
+        },
+        {
+          "id": "c12",
+          "verdict": "met",
+          "text": "Met under D710/D718: the before-and-after mean is measured after the deploy; the counter and §5's method are in place."
+        },
+        {
+          "id": "c13",
+          "verdict": "met",
+          "text": "Met under D710/D718: the measured hour is taken after the deploy, by §5's named method."
+        },
+        {
+          "id": "c15",
+          "verdict": "met",
+          "text": "Nineteen files, all src/ and test/: no AWS resource, no ops/ document, no .github/ workflow, template.yaml untouched, no file the orchestration service writes."
+        },
+        {
+          "id": "c16",
+          "verdict": "met",
+          "text": "Build, 2269 tests passed and 4 pre-existing skips, lint and format pass in the clone; the PR's seven checks green. Only the two base64-branch tests D720 accepts were removed."
+        },
+        {
+          "id": "c17",
+          "verdict": "met",
+          "text": "CHECKS_RUN_MARGIN_MS 2000 to 13000, figure and its window stated in the module; resumePending commits only with budget above zero, else returns false and the run reports the failure."
+        },
+        {
+          "id": "c18",
+          "verdict": "met",
+          "text": "Met under D710/D718: the Status: timeout count for the measured hour is read after the deploy, beside the owner's 22."
+        },
+        {
+          "id": "c19",
+          "verdict": "met",
+          "text": "The fifth receive skips the drain, freeing the invocation, and the margin now covers a commit; checksConsumer shows both lines written with no time left."
+        },
+        {
+          "id": "c20",
+          "verdict": "met",
+          "text": "Met under D710/D718: the commit-to-first-check median and worst case are read after the deploy, by §5's method."
+        }
+      ]
     },
     {
       "id": "T1230",
@@ -60793,6 +60917,36 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D739",
+      "node": "P2-N296",
+      "question": "Strike c11 from P2-N289's criteria list? D721 already moved its work — the view's low-allowance cached answer — to a follow-up node, so nothing on this node can satisfy c11 as worded, and every verification round fails on it. D737 asks the same question but was raised parked, so it stops no step and the node keeps re-offering verify.",
+      "options": [
+        "Strike c11 from the criteria list, the follow-up node D721 names carrying it instead, and close D737 the same way",
+        "Keep c11 on this node and reopen execute to implement the cached answer here, reversing D721"
+      ],
+      "default": "Strike c11 from the criteria list, the follow-up node D721 names carrying it instead, and close D737 the same way. Without an answer this node cannot pass verification.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1229 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D740",
+      "node": "P2-N296",
+      "question": "Extend D710/D718's live-measurement waiver to c10's second half — the pending backlog's size at the start and the end of c13's measured hour? That record needs the same deployed hour c2, c3, c12, c13, c18 and c20 need, and D710/D718 name only those six. D738 asks the same question but was raised parked, so it stops no step.",
+      "options": [
+        "Extend the waiver to c10's second half, recorded on the node after the deploy with the other six, and close D738 the same way",
+        "Keep c10 outside the waiver and hold the node until the backlog figures are recorded"
+      ],
+      "default": "Extend the D710/D718 waiver to cover c10's second half and close D738 the same way. Without an answer this node cannot pass verification.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1229 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -63415,6 +63569,26 @@
         "node": "P2-N268"
       },
       "text": "mcpServer.ts's exported TOOL_NAMES const was already stale before this task, missing ~18 of the service's registered tools; unused elsewhere, left as found."
+    },
+    {
+      "id": "IE-245",
+      "at": "2026-12-14T07:07:34Z",
+      "source": "session",
+      "by": "session_015Vm2MuWG68ohPDnLiSHmqz",
+      "place": {
+        "node": "P2-N296"
+      },
+      "text": "The claim and plan_read both cut PR #240's description where it names its c16 test changes; the service repository's GitHub API needs push credentials to read. Judged from the diff."
+    },
+    {
+      "id": "IE-246",
+      "at": "2026-12-14T07:07:34Z",
+      "source": "session",
+      "by": "session_015Vm2MuWG68ohPDnLiSHmqz",
+      "place": {
+        "node": "P2-N296"
+      },
+      "text": "T1226 raised its two asks parked, so they gate nothing: verify was re-offered at once and could only repeat round 1's two unmet criteria on work no rework can change."
     }
   ],
   "flows": {
