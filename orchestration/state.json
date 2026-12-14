@@ -5275,9 +5275,10 @@
       "kind": "work",
       "title": "Criteria, verdicts and test results in the process pages",
       "outcome": "The process pages, the role pages and the vocabulary describe a node's criteria, a verify close's verdicts, a criterion's test and its test results as the deployed service holds and shows them, and the service pin carries that service.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator",
+      "fence": "p6-n006-pages-and-copies",
       "criteria": [
         {
           "id": "1",
@@ -5297,7 +5298,7 @@
         },
         {
           "id": "5",
-          "text": "One of the two pages carries the tool report's shape and how it is read: `toolRun`, `ranAt`, and `tests` of `name`, `result` and an optional `ranAt`, validated whole by one schema; a report whose `toolRun` is not that run's identifier rejected and reported, never read; read at the verification point alone (D727) from one artifact listing and one download of the artifact named `tool-report`, under the App's existing Actions: Read and write (D152) with no new permission, no checkout and no project command; each reading that cannot be made recorded as the report unread with the reason, naming what was required and what was found (RU-013), refusing nothing and holding nothing; and nothing of a report reaching a node's record in orchestration/state.json."
+          "text": "docs/process/task-loop.md, at The tool points and The tool run, carries the tool report's shape and how it is read: `toolRun`, `ranAt`, and `tests` of `name`, `result` and an optional `ranAt`, validated whole by one schema; a report whose `toolRun` is not that run's identifier rejected and reported, never read; read at the verification point alone (D727) from one artifact listing and one download of the artifact named `tool-report`, under the App's existing Actions: Read and write (D152) with no new permission, no checkout and no project command; each reading that cannot be made recorded as the report unread with the reason, naming what was required and what was found (RU-013), refusing nothing and holding nothing; and nothing of a report reaching a node's record in orchestration/state.json."
         },
         {
           "id": "6",
@@ -5309,7 +5310,7 @@
         },
         {
           "id": "8",
-          "text": "docs/vocabulary.md gains four rows with their sources: criterion test and tool report, worded as P5-N128's plan and specification word them, citing D728 (2026-12-14); and criterion verdict and criterion status, citing D625 (2026-12-07), which ratified both and which no row has carried since."
+          "text": "docs/vocabulary.md gains four rows, under two dated headings in the page's own `## Ratified <date>, <topic>` form and folded into no existing section: criterion test and tool report under a 2026-12-14 heading, citing D728 and worded as P5-N128's plan, Terms introduced, words them; criterion verdict and criterion status under a 2026-12-07 heading of their own, citing D625, which ratified both and which no row has carried since, and worded as P5-N092's plan, Terms introduced, words them. Each row carries its anchor, its meaning and its source in the Ratified in column, as the page's rows do."
         },
         {
           "id": "9",
@@ -49919,7 +49920,7 @@
       "id": "T1239",
       "node": "P5-N155",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrVKx3NoZ5exirgF63",
@@ -49928,13 +49929,20 @@
         "out": null
       },
       "opened": "2026-12-14T18:10:55Z",
-      "closed": null,
+      "closed": "2026-12-14T18:19:56Z",
       "base": "cd6b651bee63b61d557c0b69483a06b9ab66a59a",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify P5-N155: settle the criteria for documenting a criterion's test, a verify close's verdicts, testResults and the tool report in the process, role and vocabulary pages at the depth the execute step needs, then name next, fence and tools.",
+      "ref": "4a6fe702d534c1445e613bb16a8c9f1a88ee6ea6",
+      "pr": "majodali/project-orchestrator#319",
+      "summary": "Specified P5-N155 with no document of its own: the plan's fourteen criteria stand, 5 named to the task loop page and 8 given its headings and wording sources. Fence p6-n006-pages-and-copies set, no acceptance check (every path is inside the fence), tool points left to the defaults, next execute.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The specification: criteria, verdicts and test results in the process pages",
+          "path": "docs/plans/p5-n155-criteria-in-the-process-pages.md",
+          "report": true
+        }
+      ]
     },
     {
       "id": "T1240",
@@ -65391,6 +65399,26 @@
         "node": "P2-N299"
       },
       "text": "task_open refused once: main moved since it was read, 3 attempts over 19341ms, the branch kept moving. The same call succeeded unchanged on the next try."
+    },
+    {
+      "id": "IE-260",
+      "at": "2026-12-14T18:19:56Z",
+      "source": "session",
+      "by": "session_015Vm2MrVKx3NoZ5exirgF63",
+      "place": {
+        "node": "P5-N155"
+      },
+      "text": "task_open on P5-N155 refused three times: \"main moved ... 3 attempts, the branch kept moving\", while other writers committed every ~7 seconds. The claim took four minutes."
+    },
+    {
+      "id": "IE-261",
+      "at": "2026-12-14T18:19:56Z",
+      "source": "session",
+      "by": "session_015Vm2MrVKx3NoZ5exirgF63",
+      "place": {
+        "node": "P5-N155"
+      },
+      "text": "task_open answered \"Error POSTing to endpoint: Internal Server Error\" after it had committed T1239; only plan_read showed the claim had landed."
     }
   ],
   "flows": {
