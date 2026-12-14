@@ -58,11 +58,12 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- Criteria, verdicts and test results in the process pages (P5-N155) [identified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 
 ## In flight
 
-- Verification of A test's result on each criterion (P5-N168) [majodali/project-orchestrator-service] [specified] — T1236
+None.
 
 ## In progress, children carry the work
 
@@ -70,7 +71,6 @@ Gated nodes:
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
-- A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [verifying]
 - Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -93,7 +93,6 @@ Gated nodes:
 - The pilot's real tasks recorded (P6-N002) [identified] — after methodology-tools' sessions taking tasks from the service (P2-N006)
 - Allegro's migration to the orchestrator's model (P6-N013) [majodali/allegro] [identified] — after Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]
 - The UI's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
-- Criteria, verdicts and test results in the process pages (P5-N155) [identified] — after A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service]
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
 - The order of work read from the edges (P3-N029) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service], This project's nodes in the outcome-and-edge form (P3-N008)
@@ -1183,13 +1182,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A verify close records met, not met or not assessed on each criterion, and the table shows the last verification's verdict on each row.
     after P5-N126 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
     Note: Child B of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the eight items under Criteria of child B in that document. The verdicts field is its The verdict and the column its The status column; neither is reopened. Waits for P5-N126, whose criteria field the verdicts are keyed to. The whole-node judgement, verifyJudgementOf, is unchanged. D625, parked and open on P5-N092, ratifies or strikes the terms criterion verdict and criterion status; its default is to ratify both, and this child's words follow whatever it says. No fence and no acceptance check, for child A's reasons (D429, D532).
-  - **A test's result on each criterion** (P5-N128, verifying) [majodali/project-orchestrator-service]
+  - **A test's result on each criterion** (P5-N128, done 2026-12-14) [majodali/project-orchestrator-service]
     A criterion may name the automated test that implements it, and the criteria table shows that test's last result and run time, read from the verification tool run's report.
     after P5-N126, P6-N007 · [plan](plans/p5-n128-test-result-on-a-criterion.md), [spec](specs/p5-n128-test-result-on-a-criterion.md)
     Note: Child C of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Entered identified, not specified: where a per-test result comes from is D624, parked and open on P5-N092, its default the service reading a per-test report from the node's tool run at P6-N007's atVerify point. Nothing here pre-empts it, and this node's own plan step writes its criteria once it is answered. Waits for P5-N126, whose criteria field an entry's test name would sit in, and for P6-N007, the tool points, which is planned and unbuilt. The service runs no project command and holds no checkout (P6-N006, P6-N007): this child reads a report, it does not produce one. No fence and no acceptance check, for child A's reasons (D429, D532).
-    - check: **Verification of A test's result on each criterion** (P5-N168, specified) [majodali/project-orchestrator-service]
-      P5-N128 is verified against its outcome.
-      [plan](plans/p5-n128-test-result-on-a-criterion.md), [spec](specs/p5-n128-test-result-on-a-criterion.md)
   - **The live nodes' criteria read from their documents** (P5-N129, done 2026-12-08)
     Every live node past identified whose criteria sit in a document carries them in the field, or is named as skipped with the reason.
     after P5-N126 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)

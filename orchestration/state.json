@@ -5040,7 +5040,7 @@
       "kind": "work",
       "title": "A test's result on each criterion",
       "outcome": "A criterion may name the automated test that implements it, and the criteria table shows that test's last result and run time, read from the verification tool run's report.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -5122,7 +5122,7 @@
         "plan": "docs/plans/p5-n128-test-result-on-a-criterion.md",
         "spec": "docs/specs/p5-n128-test-result-on-a-criterion.md"
       },
-      "done": null,
+      "done": "2026-12-14",
       "note": "Child C of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Entered identified, not specified: where a per-test result comes from is D624, parked and open on P5-N092, its default the service reading a per-test report from the node's tool run at P6-N007's atVerify point. Nothing here pre-empts it, and this node's own plan step writes its criteria once it is answered. Waits for P5-N126, whose criteria field an entry's test name would sit in, and for P6-N007, the tool points, which is planned and unbuilt. The service runs no project command and holds no checkout (P6-N006, P6-N007): this child reads a report, it does not produce one. No fence and no acceptance check, for child A's reasons (D429, D532).",
       "estimateMinutes": 420
     },
@@ -5131,7 +5131,7 @@
       "kind": "check",
       "title": "Verification of A test's result on each criterion",
       "outcome": "P5-N128 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N128",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -5142,7 +5142,7 @@
         "plan": "docs/plans/p5-n128-test-result-on-a-criterion.md",
         "spec": "docs/specs/p5-n128-test-result-on-a-criterion.md"
       },
-      "done": null,
+      "done": "2026-12-14",
       "note": null
     },
     {
@@ -49704,7 +49704,7 @@
       "id": "T1236",
       "node": "P5-N168",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mr7CBT48GCxJeMXnCx",
@@ -49713,13 +49713,108 @@
         "out": null
       },
       "opened": "2026-12-14T08:34:17Z",
-      "closed": null,
+      "closed": "2026-12-14T08:43:35Z",
       "base": "01eb6e3c4fb9ff43466027a7b6612979f75ce8d6",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N128 (a test's result on each criterion) against its fifteen criteria at the head of its pull request in majodali/project-orchestrator-service, following the previous round T1234's two unmet criteria.",
+      "summary": "All fifteen criteria met at majodali/project-orchestrator-service#247's head 04986ce, which supersedes #246. T1234's two failures are fixed: a refused GitHub call's reason now names its HTTP status, and the pull request records that no workflow here produces a tool-report artifact. Tests, typecheck, lint, format and the browser check pass in a clone.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "criterionTestResultCheck.ts's header says it serves a row with neither a verdict nor a result; all twenty of its rows carry a verdict. Row 14 is the verdict-only row."
+        },
+        {
+          "kind": "documentation",
+          "text": "That fixture gives the 560-character text to row 1 only, where criterion 10 reads \"each ... carrying a 560-character text\". It follows criterionStatusCheck.ts, merged that way for P5-N127."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Criterion 7's fifth case (no effective atVerify tool, no GitHub call) rests on toolRunAtVerify.test.ts:372, which pre-dates the branch and cites P6-N007's criterion 7. Covered, but by no new test."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 14's \"nothing of a report reaches a node's record\" holds for the body, but figures derived from it (testResults, toolRuns[].report) do reach state.json, on the task, as the spec says."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "criterionSchema.test optional, max CRITERION_TEST_MAX_CHARS=200; scopeOf and every check module untouched; absent reads absent (criterionTest.test.ts:164)."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "criterionTest.test.ts: 200 accepted (:132), 201 refused (:149); node_add (:183), node_update (:199), plan (:215) and specify (:234) closes; three reads (:254)."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "stateTools.ts atVerify block: one listArtifacts and one downloadArtifactZip per read run, App token path unchanged, no checkout; runIdFromUrl; passed outcome carries runUrl from both sources."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "toolReportSchema parses toolRun, ranAt and tests whole; the toolRun equality check answers unread naming both, never reading it (toolReport.test.ts:264)."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "All eight readings answer unread with required-and-found; describe() names ToolRunError's status and body, proven at 500, 403 and 502 and that two differ (toolReport.test.ts:356, :392)."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "taskSchema.testResults as specified with a superRefine on ranAt/runUrl; closeTask refuses it off a verify step naming the step (loop.ts:1456, test :487); every toolRuns entry carries report."
+        },
+        {
+          "id": "7",
+          "verdict": "met",
+          "text": "Later ranAt wins, earlier toolRuns entry on a tie; not-found carries neither field. Five cases tested: :274, :310, :426, :112, and toolRunAtVerify.test.ts:372 (pre-existing)."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "toolRunTestResults.test.ts:339 accepts a closed close with every verdict met and one test failed, recording both unchanged; readToolReport never throws (RU-019, D610)."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "criteriaSection passes latestVerify?.testResults beside verdicts; judgement, summary and data-criteria-source untouched; the note path passes undefined, asserted in viewNodePanel.test.ts."
+        },
+        {
+          "id": "10",
+          "verdict": "met",
+          "text": "data-criterion-test-result on such a row; verdict-only and empty rows render as before (viewNodePanel.test.ts rows 2, 3); the check I ran reports scrollWidth=360, clientWidth=360 at 360x640."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "Every item on the criterion's list has a named test; the eight readings are numbered 1 to 8 in toolReport.test.ts and the column's three cases sit in one viewNodePanel case."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "criterionTestResultCheck.ts ends in Check.ts, the whole of findChecks' rule; runBrowserChecks.ts and checks.yml untouched; I ran it and all four checks passed."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "package.json and package-lock.json untouched; zip.ts uses node:zlib inflateRawSync alone; toolRunZip.test.ts covers all five named cases and two more."
+        },
+        {
+          "id": "14",
+          "verdict": "met",
+          "text": "FakeToolRun implements ToolReportReader and no test reaches GitHub; #247 records that no workflow here produces a report, which I checked: no workflow mentions tool-report or upload-artifact."
+        },
+        {
+          "id": "15",
+          "verdict": "met",
+          "text": "In the clone at 04986ce: npm test 2322 passed 4 skipped, tsc, eslint, prettier and the browser check all exit 0; eight changed expectations each gained a field, none lost one."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -64923,6 +65018,16 @@
         "node": "P5-N168"
       },
       "text": "npm run view:browser-checks cannot run as shipped in a cloud session: playwright 1.65.2 wants chromium 1255, the container has 1243. A PLAYWRIGHT_BROWSERS_PATH shim ran all 36."
+    },
+    {
+      "id": "IE-251",
+      "at": "2026-12-14T08:43:35Z",
+      "source": "session",
+      "by": "session_015Vm2Mr7CBT48GCxJeMXnCx",
+      "place": {
+        "node": "P5-N168"
+      },
+      "text": "This container holds Playwright Chromium build 1243 while the service pins playwright ^1.65.2, which wants 1255; a browser check needs PLAYWRIGHT_BROWSERS_PATH symlinks before it will run here."
     }
   ],
   "flows": {
