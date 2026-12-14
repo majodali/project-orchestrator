@@ -63600,9 +63600,11 @@
         "A node of its own widens service_ops_read's window"
       ],
       "default": "Accept the plan's journal-bounded account: the fix does not depend on which path applies",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1251 at close.",
+      "chosen": "Accept the plan's journal-bounded account: the fix does not depend on which path applies",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14 (All decisions approved as recommended): the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "2. All decisions approved as recommended",
       "standing": false,
       "source": null,
       "parked": true
