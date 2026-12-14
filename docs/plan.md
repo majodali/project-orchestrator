@@ -42,13 +42,13 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- Deploy restored: the log-read permission without a circular dependency (P2-N299) [majodali/project-orchestrator-service] [planned]
 
 ## In flight
 
 - Criteria, verdicts and test results in the process pages (P5-N155) [executing] — T1245
 - Verification of A rework in its own pull request (P2-N279) [specified] — T1241
 - Role page for the agent that diagnoses service errors (P2-N269) [executing] — T1246
+- Deploy restored: the log-read permission without a circular dependency (P2-N299) [majodali/project-orchestrator-service] [planned] — T1247
 - Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service] [specified] — T1243
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [identified] — T1244
 

@@ -50261,6 +50261,27 @@
       "summary": "Write .claude/agents/devops.md role page (read-only AWS, no credentials, implementer role), add risk register entry, vocabulary rows for D659/D675 terms, how-we-work sentences, bump service pin to P2-N268's merge commit or later.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1247",
+      "node": "P2-N299",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuqHagY27qh7uy4QjC",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T18:25:43Z",
+      "closed": null,
+      "base": "5da1a7a81256952eac26f600c6b0b2cdea74a6dd",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify the deploy fix: confirm or deepen the plan's nine criteria, set the fence, the acceptance check and the next step, so the execute task can move ReadFunctionLogs off the function's inline policies without a circular dependency.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
