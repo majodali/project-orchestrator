@@ -6153,3 +6153,4 @@
 {"ts":"2026-12-14T18:17:11Z","event":"state-written","task":null,"node":"P2-N300","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"904dab117aa80cc3205c2bdd04adc73f9f2b2868","note":"node_add P2-N300 under P2-N001: Decisions closed under a standing decision, citing it [no task; the owner's instruction: \"All asks agreed as recommended, add the deploy-fix node.\"]"}
 {"ts":"2026-12-14T18:17:11Z","event":"step-offered","node":"P2-N300","step":"plan"}
 {"ts":"2026-12-14T18:17:19Z","event":"fired","node":"P2-N300","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
+{"ts":"2026-12-14T18:17:19Z","event":"fired-session","node":"P2-N300","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2Mu1eeUmPVn26kN7izw","sessionUrl":"https://claude.ai/code/cse_015Vm2Mu1eeUmPVn26kN7izw"}
