@@ -61732,9 +61732,11 @@
         "Keep c11 on this node and reopen execute to implement the cached answer here, reversing D721"
       ],
       "default": "Strike c11 from the criteria list, the follow-up node D721 names carrying it instead, and close D737 the same way. Without an answer this node cannot pass verification.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1229 at close.",
+      "chosen": "Strike c11 from the criteria list, the follow-up node D721 names carrying it instead, and close D737 the same way",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14: as recommended, the default. Criterion 11 is struck; P2-N294 carries it.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended, add the deploy-fix node.",
       "standing": false,
       "source": null
     },
