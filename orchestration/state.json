@@ -67275,6 +67275,16 @@
         "node": "P2-N300"
       },
       "text": "This sandbox's local playwright npm package doesn't match the pre-installed /opt/pw-browsers build; a preview check needs a temp executablePath override to run here, reverted before commit."
+    },
+    {
+      "id": "IE-289",
+      "at": "2026-12-14T22:17:41Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N293"
+      },
+      "text": "task_close for T1259 on P2-N293 (specify) refused at 2026-12-14T22:17:41Z: majodali/project-orchestrator#329 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
     }
   ],
   "flows": {
