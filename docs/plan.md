@@ -21,6 +21,7 @@ Open decisions:
 - D738 on Checks runs that finish in time and spend few GitHub calls (P2-N289) [majodali/project-orchestrator-service]: Should c10's second half (recording the pending backlog's size at the start and end of c13's measured hour) join D710/D718's live-measurement waiver, measured by the attached assistant after the deploy like c2, c3, c12, c13, c18 and c20 — since D710/D718 did not name c10? Default: Yes, extend the D710/D718 waiver to cover c10's second half.
 - D739 on Verification of Checks runs that finish in time and spend few GitHub calls (P2-N296) [majodali/project-orchestrator-service]: Strike c11 from P2-N289's criteria list? D721 already moved its work — the view's low-allowance cached answer — to a follow-up node, so nothing on this node can satisfy c11 as worded, and every verification round fails on it. D737 asks the same question but was raised parked, so it stops no step and the node keeps re-offering verify. Default: Strike c11 from the criteria list, the follow-up node D721 names carrying it instead, and close D737 the same way. Without an answer this node cannot pass verification.
 - D740 on Verification of Checks runs that finish in time and spend few GitHub calls (P2-N296) [majodali/project-orchestrator-service]: Extend D710/D718's live-measurement waiver to c10's second half — the pending backlog's size at the start and the end of c13's measured hour? That record needs the same deployed hour c2, c3, c12, c13, c18 and c20 need, and D710/D718 name only those six. D738 asks the same question but was raised parked, so it stops no step. Default: Extend the D710/D718 waiver to cover c10's second half and close D738 the same way. Without an answer this node cannot pass verification.
+- D741 on Verification of A read-only tool for the service's own log and stack (P2-N297) [majodali/project-orchestrator-service]: P2-N268's criterion 4 wants a recorded diagnosis: a session given one real error from the errors page and service_ops_read, naming what failed, where and when, with the tool's answers quoted. PR majodali/project-orchestrator-service#244 records none, and the tool runs nowhere until the pull request merges and deploys — the same wall D689 answered for the sibling P2-N267's criterion 3, where you chose to wait for a real production occurrence over provoking one on the preview. How is criterion 4 satisfied? Default: Follow D689: the diagnosis waits for a real error after this pull request merges and deploys and is recorded on P2-N268's note when observed; verification then closes on criteria 1, 2, 3 and 5, which are met
 
 Gated nodes:
 
@@ -49,7 +50,6 @@ Gated nodes:
 ## In flight
 
 - A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [executing] — T1232
-- Verification of A read-only tool for the service's own log and stack (P2-N297) [majodali/project-orchestrator-service] [specified] — T1231
 - Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service] [specified] — T1233
 
 ## In progress, children carry the work
@@ -679,9 +679,6 @@ Documents: [plan](plans/orchestration-service.md).
       One read-only service tool, service_ops_read, answers fixed questions about the service's own log and stack within named caps, writing nothing and leaving no AWS credential in any session.
       after P2-N267 · [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
       Note: The third of P2-N262's four children (the plan's §3 and §4, the specification's §7 to §10): the one tool a diagnosis works through, read-only and bounded, over the service's own log and its own stack and nothing else. No session holds an AWS credential — the function's own execution role makes the call (D148) — and the read is as narrow as D657 settled it. Entered `specified`: its criteria are the parent's 8, 9 and 10, restated here, with the parent's criterion 8 split in two so the permissions table is its own checkable item, and the parent's criterion 15 narrowed to this repository's checks. Two readings a reviewer should know. D674 is parked and open: the `request` subject stands on its default. And the parent's criterion 10 asks for a devops session, while the devops role page is the fourth child, which follows this one; criterion 4 says what the diagnosis is made from instead.
-      - check: **Verification of A read-only tool for the service's own log and stack** (P2-N297, specified) [majodali/project-orchestrator-service]
-        P2-N268 is verified against its outcome.
-        [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
     - **Role page for the agent that diagnoses service errors** (P2-N269, specified)
       A role page says what the diagnosing agent may read, that it holds no AWS credential and which role its sessions take tasks under, with the new power in the risk register and its terms in the vocabulary.
       after P2-N268 · [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)

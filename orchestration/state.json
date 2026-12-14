@@ -49096,7 +49096,7 @@
       "id": "T1231",
       "node": "P2-N297",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MszdMA3MiNNJmJo9jw",
@@ -49105,13 +49105,62 @@
         "out": null
       },
       "opened": "2026-12-14T07:06:16Z",
-      "closed": null,
+      "closed": "2026-12-14T07:16:07Z",
       "base": "af9dfff0fe864004f5f3403c39aa868fd95acaab",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N268, a read-only tool for the service's own log and stack, against its criteria and outcome; read the work in a read-only clone of the service repository; close with the verdict.",
+      "summary": "Criteria 1, 2, 3 and 5 met: the tool, its seven refusals, §10's exact statements, every §8 cap and §9's masking, with build, tests (2325), lint and format passing in a read-only clone. Criterion 4's recorded diagnosis is absent and needs the deployed tool; the ask puts D689's precedent to the owner.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 4: no recorded diagnosis exists in PR #244, in the node's note or in the task's close; the implementer neither produced it nor raised it as an ask at T1222's close."
+        },
+        {
+          "kind": "defect",
+          "text": "A window outside the three is refused only under subject \"log\"; with \"stack\" or \"request\" it is accepted and ignored, unlike pattern and requestId, refused cross-subject (src/model/opsRead.ts)."
+        },
+        {
+          "kind": "defect",
+          "text": "§8's events cap says the answer says how many were cut; readLogEvents answers the boolean moreAvailable for that overflow, an exact count only for the 40,000-character cut."
+        },
+        {
+          "kind": "defect",
+          "text": "§7's \"newest first\" holds only while every match fits one fetch; beyond the limit the answer is the newest of the oldest matches. Deliberate, documented in the PR and in readLogEvents."
+        },
+        {
+          "kind": "documentation",
+          "text": "src/model/opsRead.ts's LogReadOk comment names fields cutEvents/cutChars; the interface actually carries moreAvailable and cutForAnswerCap."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "service_ops_read registered; three subjects, five named patterns, three windows, no free-form query or resource name; seven refusals, each covered by a test (12 refusal tests)."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "template.yaml adds exactly ReadOwnStackStatus (DescribeStacks/Events on !Ref AWS::StackId) and ReadOwnFunctionAndAliases (function, :live, :preprod), plus STACK_NAME: !Ref AWS::StackName."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "All five caps in code and each with a test; the crafted batch withholds a secret value and file content and masks a token and the account number (shapeLogEvent, maskSecrets)."
+        },
+        {
+          "id": "4",
+          "verdict": "not-met",
+          "text": "No recorded diagnosis in PR #244 or on the node; 'diagnos' appears only in two source comments. The tool runs nowhere until this PR merges and deploys. See the ask (D689's precedent)."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "Only loopFixes.test.ts changed among existing tests, one line, named in the PR; build, test (2325 passed), lint, format pass in my clone; CI green; nothing outside the service-repo fence."
+        }
+      ]
     },
     {
       "id": "T1232",
@@ -61056,6 +61105,22 @@
       "rationale": "Asked by T1229 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D741",
+      "node": "P2-N297",
+      "question": "P2-N268's criterion 4 wants a recorded diagnosis: a session given one real error from the errors page and service_ops_read, naming what failed, where and when, with the tool's answers quoted. PR majodali/project-orchestrator-service#244 records none, and the tool runs nowhere until the pull request merges and deploys — the same wall D689 answered for the sibling P2-N267's criterion 3, where you chose to wait for a real production occurrence over provoking one on the preview. How is criterion 4 satisfied?",
+      "options": [
+        "Follow D689: the diagnosis waits for a real error after this pull request merges and deploys and is recorded on P2-N268's note when observed; verification then closes on criteria 1, 2, 3 and 5, which are met",
+        "Hold the node: a rework dispatches the preview deployment of #244 and records the diagnosis against the preview's own log before this node closes",
+        "Move criterion 4 to P2-N262's fourth child, P2-N269 (the devops role page), which follows this node and is where a devops session exists to make the diagnosis"
+      ],
+      "default": "Follow D689: the diagnosis waits for a real error after this pull request merges and deploys and is recorded on P2-N268's note when observed; verification then closes on criteria 1, 2, 3 and 5, which are met",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1231 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -63708,6 +63773,16 @@
         "node": "P2-N290"
       },
       "text": "PR #242's first head commit got a queued check-suite, 0 runs, stuck 30+ min; a later push unstuck it at once."
+    },
+    {
+      "id": "IE-248",
+      "at": "2026-12-14T07:16:07Z",
+      "source": "session",
+      "by": "session_015Vm2MszdMA3MiNNJmJo9jw",
+      "place": {
+        "node": "P2-N297"
+      },
+      "text": "task_open for P2-N297 was refused once: \"main moved from a9423db since it was read; 3 attempts over 19771ms, the branch kept moving.\" A resend with the same idempotency key landed."
     }
   ],
   "flows": {
