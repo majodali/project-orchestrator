@@ -552,10 +552,12 @@ links a class in the archived
   service builds the `rework` answer's head only for a failed
   verification, not for that close, so both tasks continued the open
   pull request instead of branching anew. The pages now state D617's
-  rule without contradiction (node P2-N254's rework, this task);
-  giving a re-offered session a head to act on it is a
-  `majodali/project-orchestrator-service` change not yet asked for.
-  Recorded 2026-12-08.
+  rule without contradiction (node P2-N254's rework, T1219), reconciled
+  on every page named in T1176's round 2 report. Giving a re-offered
+  session a head to act on it is a
+  `majodali/project-orchestrator-service` change: D706 (2026-12-14)
+  answered to open it, and child node P2-N295 now carries it.
+  Recorded 2026-12-08, updated 2026-12-14.
 
 - <a id="r25"></a>**R25 — A merge the journal does not record.**
   The service merges a node's pull request inside the `task_close`

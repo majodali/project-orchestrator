@@ -50,7 +50,7 @@ identifier.
    failed in the new pull request's description. An `execute` step
    offered again after a `needs-judgment` close takes the same rule
    (D617): a pull request of its own, branched from the head the
-   answer names — only a step offered again on another kind of step
+   answer names — only a `plan` or `specify` step offered again
    stays on its pull request. Commit, push and open a pull request,
    its base still the default branch.
    Never merge it: the service merges it when the verification

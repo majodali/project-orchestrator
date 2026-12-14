@@ -191,9 +191,11 @@ the node's stage where it was (`loop.ts:1709`), so the answer carries
 no head for a session to branch from. This round's pages (*the task
 loop*, *implementer.md*) now state the rule uniformly; the service
 code that would give a session a head to act on it, for this one
-case, does not yet exist. That is a change to
+case, did not yet exist when T1065 and T1084 ran. That is a change to
 `majodali/project-orchestrator-service`, outside this node's own
-repository and fence, and this task asks the owner whether to open it.
+repository and fence: D706 (2026-12-14) answered to open it, and
+**P2-N295** ("A rework head after a needs-judgment close"), a child
+of this node, now carries it.
 
 ## Terms introduced
 
