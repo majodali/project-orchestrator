@@ -15815,9 +15815,10 @@
       "kind": "work",
       "title": "Deploy restored: the log-read permission without a circular dependency",
       "outcome": "The service deploys again: the function's role can read the function's own log group without the template naming the function in the role's own policy.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P2-N262",
       "repository": "majodali/project-orchestrator-service",
+      "fence": "p2-n299-template-tests-docs",
       "criteria": [
         {
           "id": "c1",
@@ -15825,15 +15826,15 @@
         },
         {
           "id": "c2",
-          "text": "The Deploy workflow run for the merge commit creates and executes its changeset with no circular-dependency error, and its deploy, smoke and promote steps all pass. The close names the run."
+          "text": "A preview deploy of this pull request's merge ref — preview.yml, stack project-orchestrator-service-preview — creates and executes its changeset with no circular-dependency error, and its deploy and smoke steps pass. The run is named. If no preview run can be had, the verification records the attempt and the refusal verbatim, and says that the cycle's absence is then proven only by the production Deploy run (RU-019)."
         },
         {
           "id": "c3",
-          "text": "GET /health at the production endpoint answers the merged commit's SHA. The close records the SHA it answered."
+          "text": "The preview stack's status after that run is read and recorded — from the run's own Read stack outputs step, or by the owner — and is an UPDATE_COMPLETE, not a rollback state."
         },
         {
           "id": "c4",
-          "text": "After the promote, the stack's status is read and recorded — by service_ops_read, or by the owner if the read is unavailable — and is an UPDATE_COMPLETE, not a rollback state."
+          "text": "The killed-request read is exercised once against a deployed function carrying the moved statement — the preview deployment's errors page, as P2-N267's criterion 3 did, or production once it is live — and the result is recorded, success or the exact error (RU-019)."
         },
         {
           "id": "c5",
@@ -15849,11 +15850,11 @@
         },
         {
           "id": "c8",
-          "text": "The killed-request read is exercised once against production after the promote — the errors page, or service_ops_read — and the result is recorded, success or the exact error (RU-019)."
+          "text": "No assertion in an existing test is removed or weakened. An expectation a new behaviour forces may be updated, each one named in the pull request. npm run build, npm test, npm run lint, npm run format, sam validate --lint, the route check and the ops/iam/ drift check pass."
         },
         {
           "id": "c9",
-          "text": "No assertion in an existing test is removed or weakened. An expectation a new behaviour forces may be updated, each one named in the pull request. npm run build, npm test, npm run lint, npm run format, sam validate --lint, the route check and the ops/iam/ drift check pass."
+          "text": "The pull request names where the production facts land, as the specification's §2 states them: deploy.yml's own smoke and promote steps gating the live alias on the merge commit; the post-merge check reporting a failed Deploy run as a decision on this node; and GET /health's commit field as the check the owner can run by hand against the merge commit's SHA."
         }
       ],
       "complexity": {
@@ -15868,7 +15869,7 @@
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n299-deploy-circular-dependency.md",
-        "spec": null
+        "spec": "docs/specs/p2-n299-deploy-circular-dependency.md"
       },
       "added": "2026-12-14T18:08:11Z",
       "done": null,
@@ -50554,7 +50555,7 @@
       "id": "T1247",
       "node": "P2-N299",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuqHagY27qh7uy4QjC",
@@ -50563,13 +50564,19 @@
         "out": null
       },
       "opened": "2026-12-14T18:25:43Z",
-      "closed": null,
+      "closed": "2026-12-14T18:36:44Z",
       "base": "5da1a7a81256952eac26f600c6b0b2cdea74a6dd",
       "ref": null,
-      "pr": null,
-      "summary": "Specify the deploy fix: confirm or deepen the plan's nine criteria, set the fence, the acceptance check and the next step, so the execute task can move ReadFunctionLogs off the function's inline policies without a circular dependency.",
+      "pr": "majodali/project-orchestrator#321",
+      "summary": "Specification added: docs/specs/p2-n299-deploy-circular-dependency.md. Four criteria that could only be measured at production, after the merge the verify close itself makes, are re-homed onto the preview deploy of the pull request's merge ref. Fence p2-n299-template-tests-docs set; no acceptance check and no tools, each with its reason; next: execute.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "P2-N299 specification",
+          "path": "docs/specs/p2-n299-deploy-circular-dependency.md"
+        }
+      ]
     }
   ],
   "decisions": [
@@ -66202,6 +66209,26 @@
         "node": "P2-N299"
       },
       "text": "task_close for T1247 on P2-N299 (specify) refused at 2026-12-14T18:34:15Z: majodali/project-orchestrator#321 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
+    },
+    {
+      "id": "IE-273",
+      "at": "2026-12-14T18:36:44Z",
+      "source": "session",
+      "by": "session_015Vm2MuqHagY27qh7uy4QjC",
+      "place": {
+        "node": "P2-N299"
+      },
+      "text": "task_open refused once: \"main moved from f546751 since it was read; 3 attempts over 19874ms, the branch kept moving\". The same call succeeded on the retry."
+    },
+    {
+      "id": "IE-274",
+      "at": "2026-12-14T18:36:44Z",
+      "source": "session",
+      "by": "session_015Vm2MuqHagY27qh7uy4QjC",
+      "place": {
+        "node": "P2-N299"
+      },
+      "text": "gh api on majodali/project-orchestrator-service answered 403: a planner specifying a node whose work is in that repository reads it by anonymous clone only, with no run or pull request history."
     }
   ],
   "flows": {
