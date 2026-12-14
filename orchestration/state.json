@@ -59018,9 +59018,11 @@
         "Paste later, hold this node"
       ],
       "default": "Paste all five now",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1180 at close.",
+      "chosen": "Paste later, hold this node",
+      "decided": "2026-12-14",
+      "rationale": "The owner, 2026-12-14, to the attached assistant's report of 2026-12-09: the paste waits: P2-N288 failed criterion 3 and D708 widens the triager's page first.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "All asks agreed as recommended.",
       "standing": false,
       "source": null
     },
