@@ -5040,7 +5040,7 @@
       "kind": "work",
       "title": "A test's result on each criterion",
       "outcome": "A criterion may name the automated test that implements it, and the criteria table shows that test's last result and run time, read from the verification tool run's report.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -48898,6 +48898,27 @@
       "ref": null,
       "pr": null,
       "summary": "Verify P2-N268, a read-only tool for the service's own log and stack, against its criteria and outcome; read the work in a read-only clone of the service repository; close with the verdict.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1232",
+      "node": "P5-N128",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Ms1mXgjKkv9NQZhkeQ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T07:06:32Z",
+      "closed": null,
+      "base": "c5212fc6c395dde8774a6b5c2cb40983cecfc697",
+      "ref": null,
+      "pr": null,
+      "summary": "Add optional per-criterion `test` field, read the per-test report from the node's atVerify tool-report artifact at verify close, record `testResults`, and show the test's result/time in the Status column.",
       "notes": null,
       "taken": "service"
     }

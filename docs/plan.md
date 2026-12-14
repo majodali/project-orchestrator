@@ -40,11 +40,11 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 
 ## In flight
 
+- A test's result on each criterion (P5-N128) [majodali/project-orchestrator-service] [executing] — T1232
 - Verification of A rework head after a needs-judgment close (P2-N298) [majodali/project-orchestrator-service] [specified] — T1230
 - Verification of A read-only tool for the service's own log and stack (P2-N297) [majodali/project-orchestrator-service] [specified] — T1231
 - Verification of Checks runs that finish in time and spend few GitHub calls (P2-N296) [majodali/project-orchestrator-service] [specified] — T1229
@@ -1178,7 +1178,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     A verify close records met, not met or not assessed on each criterion, and the table shows the last verification's verdict on each row.
     after P5-N126 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
     Note: Child B of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the eight items under Criteria of child B in that document. The verdicts field is its The verdict and the column its The status column; neither is reopened. Waits for P5-N126, whose criteria field the verdicts are keyed to. The whole-node judgement, verifyJudgementOf, is unchanged. D625, parked and open on P5-N092, ratifies or strikes the terms criterion verdict and criterion status; its default is to ratify both, and this child's words follow whatever it says. No fence and no acceptance check, for child A's reasons (D429, D532).
-  - **A test's result on each criterion** (P5-N128, specified) [majodali/project-orchestrator-service]
+  - **A test's result on each criterion** (P5-N128, executing) [majodali/project-orchestrator-service]
     A criterion may name the automated test that implements it, and the criteria table shows that test's last result and run time, read from the verification tool run's report.
     after P5-N126, P6-N007 · [plan](plans/p5-n128-test-result-on-a-criterion.md), [spec](specs/p5-n128-test-result-on-a-criterion.md)
     Note: Child C of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Entered identified, not specified: where a per-test result comes from is D624, parked and open on P5-N092, its default the service reading a per-test report from the node's tool run at P6-N007's atVerify point. Nothing here pre-empts it, and this node's own plan step writes its criteria once it is answered. Waits for P5-N126, whose criteria field an entry's test name would sit in, and for P6-N007, the tool points, which is planned and unbuilt. The service runs no project command and holds no checkout (P6-N006, P6-N007): this child reads a report, it does not produce one. No fence and no acceptance check, for child A's reasons (D429, D532).
