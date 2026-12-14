@@ -47714,6 +47714,27 @@
       "summary": "Verify P2-N290 (UI served under the owner's domain) against its fourteen criteria, including the six that need the live domain now that D725 is answered.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1213",
+      "node": "P2-N289",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuZRqmwuio988aFkzZ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-14T06:23:51Z",
+      "closed": null,
+      "base": "8e8dc8db64b926d45fbc3a5a65c9c472835dd08a",
+      "ref": null,
+      "pr": null,
+      "summary": "Continue PR #240: with D717/D719/D720/D721 resolving the needs-judgment asks and D710/D718 ratifying the live-measurement waiver, verify the PR's current code/tests still stand and re-close.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
