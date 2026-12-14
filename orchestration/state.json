@@ -5467,7 +5467,10 @@
       "parent": "P5-N096",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: parked decision(s) D730 open on P5-N096"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -47978,7 +47981,7 @@
       "id": "T1214",
       "node": "P5-N154",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtjP7BW85qJV4osaZC",
@@ -47987,13 +47990,35 @@
         "out": null
       },
       "opened": "2026-12-14T06:24:05Z",
-      "closed": null,
+      "closed": "2026-12-14T06:37:29Z",
       "base": "0008d2ba175687a6ea38099a454c8a4d019cd29c",
       "ref": null,
       "pr": null,
-      "summary": "Higher review of P5-N096 against its outcome, second round, after D716 amended the outcome to what shipped.",
+      "summary": "Higher review of P5-N096, round 2. D716 amended the outcome to what shipped, so all three surfaces are met: the plan page and the node's own page carry the run link, the queue row links the matched node. Verified at service ed9fbcf; 2252 tests and both browser checks pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "P5-N096's outcome in state.json still reads the pre-D716 text; D716 (2026-12-14) chose to amend it to what shipped and the amendment has not landed."
+        },
+        {
+          "kind": "documentation",
+          "text": "P5-N107's outcome still says the run is \"read on the page's own load\", the poll D601 replaced. D678 chose to correct spec and outcome together; only the spec was corrected. Unchanged since round 1."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/vocabulary.md:334 still defines \"deployment wait\" by reads, not by the deployment_review deliveries D601 chose; D591 ratified that wording before D601."
+        },
+        {
+          "kind": "process",
+          "text": "No deployment-wait line in orchestration/journal.jsonl or journal/2026-12.jsonl: the webhook path has never recorded a real held run; fixtures only (RU-019, a measurement is met by its record)."
+        },
+        {
+          "kind": "process",
+          "text": "fire.repositories for majodali/project-orchestrator-service names no reviewer-higher target, so this higher review fired through the plain reviewer target - task-loop.md's documented fallback."
+        }
+      ]
     },
     {
       "id": "T1215",
@@ -59987,6 +60012,23 @@
       "rationale": "Asked by T1210 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D730",
+      "node": "P5-N096",
+      "question": "D716's amendment to P5-N096's outcome has not landed: state.json still carries the pre-D716 sentence, and this close marks the node done. Carry the amendment on the done node, or leave the outcome as it stands with D716 as the record of what governs?",
+      "options": [
+        "Carry the amendment: the attached assistant sets P5-N096's outcome to what shipped under D716, on the done node",
+        "Leave the outcome as it stands: D716 is the record of what governs, and no done node's text is edited",
+        "Carry it together with P5-N107's outcome, which D678 left outstanding, in one pull request"
+      ],
+      "default": "Carry the amendment: the attached assistant sets P5-N096's outcome to what shipped under D716, on the done node",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1214 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
@@ -62488,6 +62530,26 @@
         "node": "P5-N154"
       },
       "text": "task_close for T1214 on P5-N154 (verify) refused at 2026-12-14T06:36:14Z: refused: a showcase needs a pull request; give `pr` or `branch`. Nothing was committed."
+    },
+    {
+      "id": "IE-233",
+      "at": "2026-12-14T06:37:29Z",
+      "source": "session",
+      "by": "session_015Vm2MtjP7BW85qJV4osaZC",
+      "place": {
+        "node": "P5-N154"
+      },
+      "text": "task_open for T1214 answered \"Internal Server Error\" though the claim committed; plan_read showed the task open under this session, so the work went on."
+    },
+    {
+      "id": "IE-234",
+      "at": "2026-12-14T06:37:29Z",
+      "source": "session",
+      "by": "session_015Vm2MtjP7BW85qJV4osaZC",
+      "place": {
+        "node": "P5-N154"
+      },
+      "text": "Both deployment-wait browser checks need PLAYWRIGHT_BROWSERS_PATH pointed at a chromium-1255 symlink to this image's chromium-1243; without it the check hangs until killed."
     }
   ],
   "flows": {
