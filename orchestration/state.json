@@ -62465,6 +62465,16 @@
         "node": "P2-N292"
       },
       "text": "task_open was refused twice for \"main moved ... the branch kept moving\", then answered Internal Server Error while in fact committing the claim; plan_read showed T1212 open."
+    },
+    {
+      "id": "IE-231",
+      "at": "2026-12-14T06:36:02Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N295"
+      },
+      "text": "task_close for T1218 on P2-N295 (plan) refused at 2026-12-14T06:36:01Z: majodali/project-orchestrator#313 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
     }
   ],
   "flows": {
