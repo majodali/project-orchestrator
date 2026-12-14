@@ -15491,7 +15491,7 @@
       "kind": "work",
       "title": "Diagnosis of a service error from its own log",
       "outcome": "Every error the service catches or is killed by is in its own log, on an errors page in the UI, and diagnosable by a devops agent through one read-only service tool, with no AWS credential in any session.",
-      "stage": "broken-down",
+      "stage": "verifying",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -15779,7 +15779,7 @@
       "kind": "work",
       "title": "Role page for the agent that diagnoses service errors",
       "outcome": "A role page says what the diagnosing agent may read, that it holds no AWS credential and which role its sessions take tasks under, with the new power in the risk register and its terms in the vocabulary.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N262",
       "repository": null,
       "fence": "p2-n262-devops-page",
@@ -15823,7 +15823,7 @@
         "spec": "docs/specs/p2-n262-service-errors.md"
       },
       "added": "2026-12-08T03:49:59Z",
-      "done": null,
+      "done": "2026-12-14",
       "note": "The fourth of P2-N262's four children, and the only one in this repository (the plan's §3, the specification's §11, D657 and D658): the role page the diagnosing sessions follow, the risk entry for the new standing power, the vocabulary rows and the service pin.\n\nEntered `specified`: its criteria are the parent's 11, 12 and 13, restated here, with 13 split so the vocabulary rows and the how-we-work paragraph are each checkable, D675 named in place of \"this step's own ask\", and the parent's criterion 15 narrowed to this repository's checks. `npm run render` is read as leaving no diff beyond the pin drift P2-N229 covers: a drift between the pin and the deployed service is not this task's doing.\n\nIts fence is `p2-n262-devops-page`, derived off `orchestrator-repo` under T1100: `p2-n223-process-pages` does not admit `.claude/agents/`, which this child must write (the specification's §11). It carries an acceptance check, the generator's own `--check` mode, which lives outside that fence.\n\n`after` names P2-N268, the read-only tool, because criterion 4 pins the service at that node's merge commit."
     },
     {
@@ -15831,7 +15831,7 @@
       "kind": "check",
       "title": "Verification of Role page for the agent that diagnoses service errors",
       "outcome": "P2-N269 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N269",
       "repository": null,
       "after": [],
@@ -15842,7 +15842,7 @@
         "plan": "docs/plans/p2-n262-service-errors.md",
         "spec": "docs/specs/p2-n262-service-errors.md"
       },
-      "done": null,
+      "done": "2026-12-14",
       "note": null
     },
     {
@@ -15928,6 +15928,25 @@
         "spec": "docs/specs/p2-n299-deploy-circular-dependency.md"
       },
       "done": "2026-12-14",
+      "note": null
+    },
+    {
+      "id": "P2-N303",
+      "kind": "check",
+      "title": "Verification of Diagnosis of a service error from its own log",
+      "outcome": "P2-N262 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N262",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n262-service-errors.md",
+        "spec": "docs/specs/p2-n262-service-errors.md"
+      },
+      "done": null,
       "note": null
     },
     {
@@ -51130,7 +51149,7 @@
       "id": "T1257",
       "node": "P2-N302",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrP79NDc5sHysXdgPi",
@@ -51139,13 +51158,65 @@
         "out": null
       },
       "opened": "2026-12-14T21:50:01Z",
-      "closed": null,
+      "closed": "2026-12-14T21:56:54Z",
       "base": "3366b3073d86059daf7230872d1d8f9a5bebf60b",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N269, the role page for the agent that diagnoses service errors, against its criteria and outcome.",
+      "ref": "89d22048be8aeac3c40f850aab3d9524354275bf",
+      "pr": "majodali/project-orchestrator#323",
+      "summary": "All five criteria met on majodali/project-orchestrator#323 at 89d2204. The devops role page and its generated copy are in sync, R27 matches the specification's §10, the seven vocabulary rows match D659 and D675, how-we-work gains one sentence, the pin is P2-N268's merge commit, and every check passes.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The devops agent's role page",
+          "path": ".claude/agents/devops.md"
+        },
+        {
+          "title": "R27, the new standing power in the risk register",
+          "path": "docs/open-risks.md"
+        }
+      ],
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "docs/process/how-we-work.md is 336 lines (2,893 words) against D420's 209-line bound and D407's ~1,750 words; it was already 331 on main, so not this node's doing."
+        },
+        {
+          "kind": "documentation",
+          "text": ".claude/agents/devops.md carries no frontmatter, so it is not a loadable subagent - consistent with D658 (a role page, not a fifth role); how-we-work's new sentence points sessions at it."
+        }
+      ],
+      "acceptance": {
+        "command": "node plugin/scripts/sync_agents.ts --check",
+        "exitCode": 0,
+        "output": "sync_agents: in sync (5 agents).\n"
+      },
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "devops.md states the reads, no AWS credential, no write, recommendation and stack-change outputs, and the implementer role (D658); sync_agents.ts --check in sync."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "R27 is the next free number and matches the specification's §10 statements, resources and bounds, with what widening would take."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "Seven rows, four from D659 and three from D675, each matching the plan's and specification's wording."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "One sentence added to how-we-work; package.json pins b90ee162, P2-N268's merge commit. Page's line bound overrun is pre-existing, recorded as a finding."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "No test touched, 0 deletions, five files all inside the fence, no service-owned file; check, test, lint, format and render all pass, CI green."
+        }
+      ]
     }
   ],
   "decisions": [
