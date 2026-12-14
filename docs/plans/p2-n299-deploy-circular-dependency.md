@@ -177,6 +177,11 @@ the stack's status and the read itself (criteria 4 and 7 below).
 
 ## Criteria
 
+Superseded by docs/specs/p2-n299-deploy-circular-dependency.md,
+§6, which keeps criteria 1, 5, 6, 7 and 9 below and re-homes the
+four that could only be measured at production, after the merge
+(T1247). The list below is kept as the plan step left it.
+
 1. `ReadFunctionLogs` no longer appears under
    `McpFunction.Properties.Policies` in template.yaml, and the
    statement it moved to names the same action
