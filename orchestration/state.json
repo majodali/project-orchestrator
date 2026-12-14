@@ -65265,6 +65265,17 @@
         "docs/"
       ],
       "note": "P2-N299's fence, derived from service-repo: the deploy fix moves one IAM statement in template.yaml and adds one check under test/, with docs/ left in for an operational note. src/, scripts/, README.md, package.json and package-lock.json stay outside, because the permission's reader (src/model/killedRequests.ts) and the deploy path (scripts/deploy.sh) are unchanged by the fix."
+    },
+    "p2-n309-root-route": {
+      "derivesFrom": "service-repo",
+      "select": [
+        "template.yaml",
+        "src/httpApp.ts",
+        "test/",
+        "scripts/preview-endpoint-check.sh",
+        "docs/"
+      ],
+      "note": "P2-N309's fence, derived from service-repo (D609's root fence): the bare-address redirect adds one route resource to template.yaml, one app.get(\"/\") in src/httpApp.ts, a new test and an extension of test/previewEndpointCheck.test.ts under test/, and a third check in scripts/preview-endpoint-check.sh. docs/ is left in for an operational note, as P2-N299's fence does. The rest of src/ and scripts/, README.md, package.json and package-lock.json stay outside: no guard, no view route, no deploy script and no dependency changes."
     }
   },
   "highWater": {
