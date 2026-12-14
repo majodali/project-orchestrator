@@ -65269,6 +65269,16 @@
         "node": "P5-N155"
       },
       "text": "task_close for T1239 on P5-N155 (specify) refused at 2026-12-14T18:16:12Z: majodali/project-orchestrator#319 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
+    },
+    {
+      "id": "IE-257",
+      "at": "2026-12-14T18:17:04Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N299"
+      },
+      "text": "task_close for T1238 on P2-N299 (plan) refused at 2026-12-14T18:17:02Z: majodali/project-orchestrator#318 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
     }
   ],
   "flows": {
