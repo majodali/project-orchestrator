@@ -15834,7 +15834,7 @@
       "kind": "work",
       "title": "Deploy restored: the log-read permission without a circular dependency",
       "outcome": "The service deploys again: the function's role can read the function's own log group without the template naming the function in the role's own policy.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N262",
       "repository": "majodali/project-orchestrator-service",
       "fence": "p2-n299-template-tests-docs",
@@ -15894,6 +15894,25 @@
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended, add the deploy-fix node.\"). The Deploy runs for service commits ea4fcb3 (06:31 UTC) and 4edd420 (08:43 UTC) failed at the changeset: \"Circular dependency between resources: [... McpFunction, McpFunctionRole ...]\". The cause is P2-N267's statement ReadFunctionLogs in template.yaml, whose Resource names ${McpFunction} inside the function's own role. Production still serves ed9fbcf, of 2026-12-08; everything merged since is not live.\n\nCriteria for the plan step to refine:\n1. The changeset is created and the Deploy run passes; /health answers the new commit.\n2. The function can still call logs:FilterLogEvents on its own log group and nothing wider (for example a separate AWS::IAM::Policy attached to the role, or a log group name that does not reference the function).\n3. sam validate --lint or a test catches a circular dependency of this kind before merge, or the pull request says why it cannot.\n4. If the deploy role or the boundary needs a new statement, the pull request says so and the owner applies it (D509).\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the route check pass.",
       "estimateMinutes": 90
+    },
+    {
+      "id": "P2-N301",
+      "kind": "check",
+      "title": "Verification of Deploy restored: the log-read permission without a circular dependency",
+      "outcome": "P2-N299 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N299",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n299-deploy-circular-dependency.md",
+        "spec": "docs/specs/p2-n299-deploy-circular-dependency.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N289",
@@ -50715,7 +50734,7 @@
       "id": "T1249",
       "node": "P2-N299",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrUTNSKc9FTSEPby2H",
@@ -50724,13 +50743,19 @@
         "out": null
       },
       "opened": "2026-12-14T18:38:19Z",
-      "closed": null,
+      "closed": "2026-12-14T18:50:47Z",
       "base": "068c47e589bf3ce4accac9615224b38475563884",
-      "ref": null,
-      "pr": null,
-      "summary": "Fix the circular dependency between McpFunction and McpFunctionRole by moving the ReadFunctionLogs statement out of McpFunction.Properties.Policies into a standalone AWS::IAM::Policy on the role, restoring deploys.",
+      "ref": "3cc0a5ed3e3ad3706a363baaf955fd20a3921230",
+      "pr": "majodali/project-orchestrator-service#248",
+      "summary": "Moved McpFunction's self-referencing Policies statements (ReadFunctionLogs, and ReadOwnFunctionAndAliases found needed too) into standalone AWS::IAM::Policy resources on McpFunctionRole, breaking the circular dependency. Added a template check; widened deployRolePermissionCoverage.test.ts's coverage map. Build/test/lint/format/sam-validate/ops-iam pass. Criteria 2-4 (preview/production facts) reserved for verification.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Pull request #248",
+          "path": "template.yaml"
+        }
+      ]
     }
   ],
   "decisions": [
@@ -66415,6 +66440,16 @@
         "node": "P2-N299"
       },
       "text": "gh api on majodali/project-orchestrator-service answered 403: a planner specifying a node whose work is in that repository reads it by anonymous clone only, with no run or pull request history."
+    },
+    {
+      "id": "IE-275",
+      "at": "2026-12-14T18:50:47Z",
+      "source": "session",
+      "by": "session_015Vm2MrUTNSKc9FTSEPby2H",
+      "place": {
+        "node": "P2-N299"
+      },
+      "text": "Plan/spec named only ReadFunctionLogs as the cycle's cause; P2-N268's ReadOwnFunctionAndAliases (merged later, same list) also names McpFunction and independently recreates the cycle."
     }
   ],
   "flows": {
