@@ -6257,3 +6257,4 @@
 {"ts":"2026-12-14T21:37:44Z","event":"step-offered","node":"P2-N269","step":"execute"}
 {"ts":"2026-12-14T21:37:52Z","event":"state-written","task":"T1252","node":"P2-N294","stage":null,"role":null,"model":null,"session":"session_015Vm2MqELmvJdimtdyn4wKa","ref":"0f128a6036a13acb1b95f6620b32a00209bb8bbf","note":"task_open T1252 on P2-N294, plan: Plan P2-N294: the UI answering the plan and pull-request check state from its last reading when the GitHub allowance runs low, with the reading's age shown. Deliver title, outcome, criteria, estimate and a plan document."}
 {"ts":"2026-12-14T21:37:53Z","event":"fired","node":"P2-N269","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
+{"ts":"2026-12-14T21:37:53Z","event":"fired-session","node":"P2-N269","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","sessionId":"cse_015Vm2MqGkdz8ofsUs8z7MkL","sessionUrl":"https://claude.ai/code/cse_015Vm2MqGkdz8ofsUs8z7MkL"}
