@@ -51472,7 +51472,7 @@
       "id": "T1262",
       "node": "P2-N292",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mqa6fbpkLSgtE4EGNj",
@@ -51481,13 +51481,119 @@
         "out": null
       },
       "opened": "2026-12-14T22:19:03Z",
-      "closed": null,
+      "closed": "2026-12-14T22:30:22Z",
       "base": "62556df66dc56a7e316a9ee0dbed187fc7df823d",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N290, UI served under the owner's domain, against its fourteen criteria at the newest pull request per repository, and record whether the six criteria needing the live domain can now be measured.",
+      "summary": "P2-N299's fix is live (production serves 8b85e0b, containing da5766c) and both variables are set: Deploy reached ServiceCertificate and failed twice, 19:02 on acm:RequestCertificate and 21:34 on route53:ChangeResourceRecordSets, each because no permissions boundary allows it. Eight criteria met, six still unmeasurable. Asked about the boundary paste.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "Stack failed events: ServiceCertificate CREATE_FAILED 19:02:30Z on acm:RequestCertificate and 21:34:06Z on route53:ChangeResourceRecordSets, each \"because no permissions boundary allows\" the action."
+        },
+        {
+          "kind": "process",
+          "text": "ACM passed by 21:34 but Route 53 did not, so the boundary version default in the console gained the ACM statements and does not allow route53:ChangeResourceRecordSets."
+        },
+        {
+          "kind": "process",
+          "text": "Two causes I cannot separate: the Route 53 statement absent from the pasted version, or present with a condition the record fails. Check: compare the console's default version with the file."
+        },
+        {
+          "kind": "process",
+          "text": "The variables are set and P2-N299's fix is live (production serves 8b85e0b, containing da5766c), so D747's two lifting conditions are met; only the owner's boundary paste still blocks the domain."
+        },
+        {
+          "kind": "process",
+          "text": "D747 chose to hold P2-N292 until the domain is live, but the node carries hold: null and verify fired again; this is the fourth round reporting the same six criteria unmeasured."
+        },
+        {
+          "kind": "process",
+          "text": "D748 assigns criterion 10's record to a rework execute round, but a needs-judgment close re-offers verify, not execute, so that record is unreachable until a close sends the node back to execute."
+        },
+        {
+          "kind": "documentation",
+          "text": "operations-boundary.policy.json line 203 leaves <REGION> and <ACCOUNT_ID> in AcmCertificateLifecycle; pasted literally they refuse acm:DescribeCertificate while RequestCertificate (Resource *) passes."
+        },
+        {
+          "kind": "process",
+          "text": "The GitHub Actions API is refused through this session's proxy (HTTP 403, \"not permitted through this proxy\"), so neither the repository variables nor any run could be read here."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "not-assessed",
+          "text": "orchestrator.collab-build.net is NXDOMAIN (getaddrinfo -2), collab-build.net NODATA (-5), github.com resolves: DNS works here, the record is absent. No request made to production."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "template.yaml 824-832: DomainName !Ref DomainName matches the one DomainValidationOptions entry, ValidationMethod DNS, HostedZoneId !Ref HostedZoneId; no SubjectAlternativeNames key."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "Four resources, each Condition: HasDomain; mapping DependsOn HttpApiApiGatewayDefaultStage (858); comment at 807 names P2-N290, no \"plan decision 9\" left; SAM lint green at 19741b7."
+        },
+        {
+          "id": "4",
+          "verdict": "not-assessed",
+          "text": "preview.yml names neither variable (grep: no match), but the preview run's stack resources are unreadable: service_ops_read answers the production stack only and I hold no AWS credential."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "Both parameters Default \"\" (242-256); deploy.sh 138-145 omits each override when empty, on HELD_STATE's pattern; deploy.yml 72-73 read vars.SERVICE_*; grep src/ names one pre-existing fixture line."
+        },
+        {
+          "id": "6",
+          "verdict": "not-assessed",
+          "text": "DisableExecuteApiEndpoint set nowhere, no .mcp.json, prompt or webhook touched, execute-api /health answers 200 at 8b85e0b. The with-the-domain-live half cannot be taken: no certificate exists."
+        },
+        {
+          "id": "7",
+          "verdict": "not-assessed",
+          "text": "Source half met: cookie carries no Domain, the guard compares new URL(c.req.url).host, CSP adds only defaultMarkerOrigin(). The sign-in and write at the new address cannot be exercised."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "The four statements match specification section 2 statement for statement, the zone id substituted, no placeholder left; preview doc carries three denials; four COVERED_RESOURCE_TYPES rows."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "jq -c . | wc -c = 7,328 of 10,240, measured here; all four statements compare equal between deploy role and boundary by JSON equality; runbook 2918 is the owner's paste step h beside O11."
+        },
+        {
+          "id": "10",
+          "verdict": "not-assessed",
+          "text": "docs/ops-apply-first-run.md is still at 49d70a7 and names no P2-N290 run or any of the four Sids. Whether the run happened I could not read: the Actions API is refused through this session's proxy."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "Runbook 696-716: removal clears both variables and names the four deletions in dependency order; the console Cancel-update step with its reason; \"Which address to use\" (600) names the new address."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "test/deployScriptOwnerDomain.test.ts in deployScriptHeldState's form; I read all five cases (unset, empty, set, the four conditions). Leaned on CI's green Test check at 19741b7, not run here."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "git diff 05b15cb..da5766c -- test/ removes no line (count 0); the one existing test gains 17; seven service checks green at 19741b7; #304 and #306 green; no service-owned file touched."
+        },
+        {
+          "id": "14",
+          "verdict": "not-assessed",
+          "text": "The runbook records an expected $0.00/month with its reasoning; no billing period can have run with the domain live, no certificate or domain having been created."
+        }
+      ]
     },
     {
       "id": "T1263",
@@ -63830,6 +63936,52 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D762",
+      "node": "P2-N292",
+      "question": "Deploy ran with both repository variables set and ServiceCertificate failed twice inside AWS: 2026-12-14T19:02:30Z on acm:RequestCertificate, and 21:34:06Z on route53:ChangeResourceRecordSets on arn:aws:route53:::hostedzone/Z04175281CT9DYM7Y5IRL, each \"because no permissions boundary allows\" that action (read from the stack's own failed events with service_ops_read). ACM therefore passed by 21:34 and Route 53 did not, so the boundary version now default in the console allows the ACM statements but not route53:ChangeResourceRecordSets. From the message I cannot tell whether Route53ChangeRecordsInTheOneHostedZone is absent from the pasted version or present with a condition the ACM DNS-validation record does not satisfy. How should the boundary be fixed?",
+      "options": [
+        "Compare the boundary's default version in the console with ops/iam/operations-boundary.policy.json, paste a version carrying all four statements exactly as that file gives them (substituting <REGION> and <ACCOUNT_ID> in AcmCertificateLifecycle, line 203), make it the default version, then re-run Deploy",
+        "Paste the boundary with route53:ChangeResourceRecordSets scoped to the one hosted zone but with no condition keys, if those keys are what refuse the validation record, and record the widening against the specification's section 2",
+        "Clear both repository variables for now, leaving the stack on the execute-api address, and return to the domain when the boundary is settled"
+      ],
+      "default": "Compare the console's default boundary version with ops/iam/operations-boundary.policy.json, paste a version carrying all four statements as the file gives them with <REGION> and <ACCOUNT_ID> substituted, make it default, then re-run Deploy",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1262 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D763",
+      "node": "P2-N292",
+      "question": "D747 chose to hold P2-N292 until the domain is live, lifting the hold once P2-N299 deployed and steps 1, 3 and 4 were done. P2-N299's fix is now live and the two variables are set, but the node carries hold: null, so verify fired a fourth time and reported the same six criteria unmeasured at the cost of a session. Should the hold be applied now?",
+      "options": [
+        "Apply the hold to P2-N292 and lift it once orchestrator.collab-build.net resolves, so no further verify round fires until the domain exists",
+        "Leave the node unheld and let verify re-offer each time, accepting a session per round"
+      ],
+      "default": "Apply the hold to P2-N292, lifting it once orchestrator.collab-build.net resolves",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1262 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D764",
+      "node": "P2-N292",
+      "question": "D748 settled that a rework execute round on P2-N290 appends the Ops apply record to docs/ops-apply-first-run.md and the next verify round reads it there (criterion 10). That file is still at 49d70a7 and names no P2-N290 run. A needs-judgment close re-offers verify, not execute, so no rework round can be reached from here. When does that record get written?",
+      "options": [
+        "One rework execute round after the boundary is fixed and Deploy succeeds, writing criterion 10's record then, so the following verify round measures every remaining criterion at once",
+        "A rework execute round now, writing the record for the Ops apply run that already granted the deploy role its four statements, before the domain is live"
+      ],
+      "default": "One rework execute round after the boundary is fixed and Deploy succeeds, writing criterion 10's record then, so the following verify round measures every remaining criterion at once",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1262 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
