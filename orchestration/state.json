@@ -15630,7 +15630,10 @@
       "parent": "P2-N289",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1220: Three criteria unmet. c14: no view page shows GitHub's allowance left and no test covers one (/health and the MCP identity do). c11: the view's low-allowance cached answer is absent — D721 sends it to a follow-up node, so strike it here. c10: the backlog size at the hour's start and end is unrecorded."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -48318,7 +48321,7 @@
       "id": "T1220",
       "node": "P2-N296",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Ms1wTfRkDfVVDehepw",
@@ -48327,13 +48330,145 @@
         "out": null
       },
       "opened": "2026-12-14T06:31:42Z",
-      "closed": null,
+      "closed": "2026-12-14T06:42:50Z",
       "base": "8576cf0a7f391bfa524e305e11d19a492bb95edd",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N289 (Checks runs that finish in time and spend few GitHub calls) against its criteria and outcome, from its pull request in majodali/project-orchestrator-service.",
+      "summary": "Three criteria unmet. c14: no view page shows GitHub's allowance left and no test covers one (/health and the MCP identity do). c11: the view's low-allowance cached answer is absent — D721 sends it to a follow-up node, so strike it here. c10: the backlog size at the hour's start and end is unrecorded.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "c14: no view page shows GitHub's allowance left and no test covers one; /health (httpApp.ts 290) and the MCP identity (mcpServer.ts 141) do. The diff changes no view file."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "c11: the view's low-allowance cached answer is absent from the pull request; D721 sends it to a follow-up node, so the criterion needs striking from this node, not implementing."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "c10's second half: the pending backlog's size at the start and end of the measured hour is unrecorded. It needs the deployed hour, which D710's waiver does not name for c10."
+        },
+        {
+          "kind": "defect",
+          "text": "c4: fetchPathAtSha compares the body's bytes with Content-Length. Node 22 fetch asks for gzip and reports the compressed length, so every read throws FileTooLargeError if GitHub compresses."
+        },
+        {
+          "kind": "defect",
+          "text": "c1: recordGithubCall runs after fetchImpl resolves, so a call that throws is never counted, though the criterion counts every call through instrumentedFetch."
+        },
+        {
+          "kind": "process",
+          "text": "c8: the half-budget floor is read between entries, so one may run past half; and a drain leaving less than the margin returns before the run's own sha, as c17 prescribes and c8's wording does not."
+        },
+        {
+          "kind": "process",
+          "text": "The claim cuts the pull request's description mid-sentence where it names its c16 test changes, and this session reaches neither the repository's API nor its page; the diff was judged instead."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "c1",
+          "verdict": "met",
+          "text": "Counter by family on the request scope, 304 apart, github-calls line per request and per checks run; App-JWT uncounted and stated. Tests: githubRateLimit 227/287/304/321."
+        },
+        {
+          "id": "c2",
+          "verdict": "met",
+          "text": "Met under D710/D718's waiver: the counter the table is read from and spec §5's method are in place; the twenty-write table is taken after the deploy."
+        },
+        {
+          "id": "c3",
+          "verdict": "met",
+          "text": "Met under D710/D718: `place` on every github-calls line is what the hour groups by, and §5 names the git log remainder."
+        },
+        {
+          "id": "c4",
+          "verdict": "met",
+          "text": "fetchPathAtSha sends the raw media type first, one call at any size; base64 branch removed, which D720 accepts. Tests in viewLargeFiles and registerFetcher. See finding 4."
+        },
+        {
+          "id": "c5",
+          "verdict": "met",
+          "text": "treeSha threaded from commits/{ref}; three calls with it, five without; GitConflictError from the PATCH. gitWriter.test.ts 143, 156 and the pre-existing 81."
+        },
+        {
+          "id": "c6",
+          "verdict": "met",
+          "text": "appendJournalLines commits lines in one commit; a run's resumed lines batched, each line's text unchanged. fired/fired-session stays split per D719."
+        },
+        {
+          "id": "c7",
+          "verdict": "met",
+          "text": "primeContentAtSha called from StateStore after each commit for state.json and the journal; registerFetcher 328 asserts no fetch for a primed sha."
+        },
+        {
+          "id": "c8",
+          "verdict": "met",
+          "text": "Half-budget floor from checkBudgetMs(), rest left pending, fifth receive skips the drain. checksConsumer 357 and 405. Edge noted as finding 6."
+        },
+        {
+          "id": "c9",
+          "verdict": "met",
+          "text": "resumePending returns early under isGithubAllowanceLow() recording a backlog-drain skip, committed as a check-skipped line. checksConsumer 431."
+        },
+        {
+          "id": "c10",
+          "verdict": "not-met",
+          "text": "First half holds (no resumed line without an outstanding entry). Second half absent: the pending backlog's size at the measured hour's start and end is unrecorded."
+        },
+        {
+          "id": "c11",
+          "verdict": "not-met",
+          "text": "No low-allowance cached answer for the plan or pull-request check state in src/view, and no test. D721 sends it to a follow-up node, so strike it from this node."
+        },
+        {
+          "id": "c12",
+          "verdict": "met",
+          "text": "Met under D710/D718: the before-and-after mean is the attached assistant's post-deploy measurement; the counter and §5's method are in place."
+        },
+        {
+          "id": "c13",
+          "verdict": "met",
+          "text": "Met under D710/D718: the measured hour is taken after the deploy, by §5's named method."
+        },
+        {
+          "id": "c14",
+          "verdict": "not-met",
+          "text": "/health (httpApp 290) and the MCP identity (mcpServer 141) show the allowance; no view page does, and no test covers a UI that does. The diff changes no view file."
+        },
+        {
+          "id": "c15",
+          "verdict": "met",
+          "text": "Sixteen files, all src/ and test/: no AWS resource, no ops/ document, no .github/ workflow, template.yaml untouched, no file the service writes."
+        },
+        {
+          "id": "c16",
+          "verdict": "met",
+          "text": "Build, 2266 tests, lint, format pass in the clone; SAM lint and route checks green. Two base64-branch tests removed, which D720 accepts; nothing else weakened."
+        },
+        {
+          "id": "c17",
+          "verdict": "met",
+          "text": "CHECKS_RUN_MARGIN_MS 2000 to 13000 with the figure and window stated; resumePending commits only above zero budget, else returns false. checksConsumer 464, 312."
+        },
+        {
+          "id": "c18",
+          "verdict": "met",
+          "text": "Met under D710/D718: the timeout count for the measured hour is read after the deploy, beside the owner's 22."
+        },
+        {
+          "id": "c19",
+          "verdict": "met",
+          "text": "Fifth receive skips the drain and the margin covers a commit; checksConsumer 266 shows both lines written with no time left."
+        },
+        {
+          "id": "c20",
+          "verdict": "met",
+          "text": "Met under D710/D718: the commit-to-first-check median and worst case are read after the deploy, by §5's method."
+        }
+      ]
     },
     {
       "id": "T1221",
@@ -62786,6 +62921,26 @@
         "node": "P6-N068"
       },
       "text": "task_open's rework data didn't surface that a planner session (T1217) was concurrently adding/planning the same D709 remedy as a child; I duplicated it and had to remove it."
+    },
+    {
+      "id": "IE-238",
+      "at": "2026-12-14T06:42:50Z",
+      "source": "session",
+      "by": "session_015Vm2Ms1wTfRkDfVVDehepw",
+      "place": {
+        "node": "P2-N296"
+      },
+      "text": "task_open answered Internal Server Error; plan_read showed no task open, and a resend with the same idempotencyKey then claimed T1220."
+    },
+    {
+      "id": "IE-239",
+      "at": "2026-12-14T06:42:50Z",
+      "source": "session",
+      "by": "session_015Vm2Ms1wTfRkDfVVDehepw",
+      "place": {
+        "node": "P2-N296"
+      },
+      "text": "A reviewer session has no GitHub API or web read of majodali/project-orchestrator-service: gh api and github.com both answer 403, so a truncated PR description cannot be read in full."
     }
   ],
   "flows": {
