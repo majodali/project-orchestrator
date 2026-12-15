@@ -15957,7 +15957,7 @@
       "kind": "work",
       "title": "Log reads that return what the log holds",
       "outcome": "service_ops_read answers its named reads with the lines the log holds — timeouts, one request's lines by id, reports, errors and github-calls — and says when a search did not cover its window.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N262",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -16025,6 +16025,25 @@
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-14 (\"1. Worked 2. Yes it should redirect. 3. All three approved as recommended. 4. Merged\"). Four reads failed for the attached assistant on 2026-12-14 against service commit 8b85e0b:\n- log, timeouts, window 24h, limit 200 answered no events at 22:06 UTC; the same read with window 1h answered thirteen at 22:30.\n- request answered no events for 19f04b51-0a01-4497-b79b-9a113103ae26, a392f227-8589-4c56-a4ac-f012f937e508, a87e399e-833c-4e32-977c-ebbf780b7a1c and 8fdea6dd-9cbe-4fc6-a721-03e21b94c460, each named by a timeout report minutes earlier.\n- log, reports, window 1h, limit 5 answered ok false, reason out-of-budget.\n- log, errors, window 1h answered fifteen events, every text \"withheld (unrecognised shape)\".\n\nCriteria for the plan step to refine:\n1. The cause of each of the four is named.\n2. A read that could not finish says so (not ok true with no events), so an empty answer means the log holds nothing.\n3. request answers a killed request's own lines, its step lines included.\n4. The errors read shows the service's own error lines; what stays withheld is stated with the reason.\n5. A session can read the github-calls lines of a window, by a named pattern, so P2-N289's method (its specification, section 5) can be followed.\n6. No widening beyond the deployment's own log group and stack; any IAM change is named for the owner.\n7. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.",
       "estimateMinutes": 240
+    },
+    {
+      "id": "P2-N311",
+      "kind": "check",
+      "title": "Verification of Log reads that return what the log holds",
+      "outcome": "P2-N308 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N308",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n308-log-reads.md",
+        "spec": "docs/specs/p2-n308-log-reads.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N289",
@@ -52854,7 +52873,7 @@
       "id": "T1279",
       "node": "P2-N308",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2Mt7WMBVwmCfpEPkMM2",
@@ -52863,13 +52882,19 @@
         "out": null
       },
       "opened": "2026-12-15T00:01:41Z",
-      "closed": null,
+      "closed": "2026-12-15T00:28:25Z",
       "base": "5f5c78f7dacaab2fa08d6af2a577c68f54f49d09",
-      "ref": null,
-      "pr": null,
-      "summary": "Fix the four log reads (timeouts, request, reports, errors) per the P2-N308 spec: paged, windowed FilterLogEvents with complete/searched/stoppedBecause, request's own lines, parser fixes, and add the github-calls pattern.",
+      "ref": "a4c21f283f9ce71e1741f3f91310c27d64b10fa9",
+      "pr": "majodali/project-orchestrator-service#258",
+      "summary": "Fixed all four reads: log/request now walk the window in 1h slices via nextToken under one shared budget, answering complete/searched/stoppedBecause instead of a bare out-of-budget failure. tryParseEnvelope finds the envelope inside the message (span + one unwrap). Added github-calls pattern/shape. Re-read live against the preview deployment.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Pull request: the four reads fixed, with live preview evidence",
+          "path": "src/model/opsRead.ts"
+        }
+      ]
     },
     {
       "id": "T1280",
