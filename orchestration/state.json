@@ -69761,6 +69761,16 @@
         "node": "P2-N310"
       },
       "text": "The finding-kind set is in no project file the role page points to; I found the six kinds by grepping docs/vocabulary.md."
+    },
+    {
+      "id": "IE-320",
+      "at": "2026-12-15T00:58:05Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N308"
+      },
+      "text": "task_close for T1284 on P2-N308 (execute) refused at 2026-12-15T00:58:04Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1284: summary has 68 words; at most 60"
     }
   ],
   "flows": {
