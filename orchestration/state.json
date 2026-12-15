@@ -53262,7 +53262,7 @@
       "id": "T1284",
       "node": "P2-N308",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mup4APRnyXgNHfeo1S",
@@ -53271,13 +53271,19 @@
         "out": null
       },
       "opened": "2026-12-15T00:38:21Z",
-      "closed": null,
+      "closed": "2026-12-15T00:58:26Z",
       "base": "6d5b54360ad6c0e196f349bc1e057a277ee349d5",
       "ref": null,
-      "pr": null,
-      "summary": "Rework of P2-N308: quote C1's raw service-error line, list C7's withheld lines, group C8's github-calls window by place, run C9's reads 1 and 4 for real, and name C11's two existing-test changes.",
+      "pr": "majodali/project-orchestrator-service#259",
+      "summary": "Reworked P2-N308 on PR #259 (branched from #258's head). Added a test proving the errors read shapes a real service-error line while withholding an unrecognised one, and named the one withholding reason (C7); grouped a live github-calls window by place (C8); re-ran the four original reads unmodified against preview (C9); named two unnamed test changes (C11). C1 stays unmet.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The new test proving the errors read (C7)",
+          "path": "test/opsRead.test.ts"
+        }
+      ]
     }
   ],
   "decisions": [
@@ -65779,6 +65785,18 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T1277 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D775",
+      "node": "P2-N308",
+      "question": "C1 asks for the raw message of one matched service-error line, quoted as the log holds it. D768 (open, parked, from the plan step) already defaults instead to \"the fix tolerates all three shapes\" — T1279 took that default, and this round confirms it is now the shipped behaviour, which makes the raw quote unreachable through the sanctioned service_ops_read path (no session holds an AWS credential, and the tool withholds exactly the unrecognised line that would settle it; confirmed again this round — zero service-error events on the preview stack over the last 24 hours to quote even if it exposed raw text). Do you paste one raw service-error line from the CloudWatch console now, closing D768 with its first option so a further rework can quote it verbatim and meet C1 as written; or strike C1's raw-quote clause, since D768's own shipped default makes it unmeetable through the only path a session has?",
+      "options": [],
+      "default": "Strike C1's raw-quote clause; D768's own default (tolerate three shapes) stands as sufficient, and C1 is met by the three single-call causes alone",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1284 at close.",
       "standing": false,
       "source": null
     }
