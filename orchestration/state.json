@@ -52789,7 +52789,7 @@
       "id": "T1277",
       "node": "P2-N262",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsRiSJ4zThcGXXWKxS",
@@ -52798,11 +52798,11 @@
         "out": null
       },
       "opened": "2026-12-14T23:47:22Z",
-      "closed": null,
+      "closed": "2026-12-15T00:08:12Z",
       "base": "54fc2bee0300a682b6e903141e3b67bae6e474a5",
       "ref": null,
-      "pr": null,
-      "summary": "Rework: capture live evidence for criteria 7 (killed request on deployed errors page) and criteria 10 (real diagnosis via service_ops_read), per T1260's failed higher review.",
+      "pr": "majodali/project-orchestrator-service#255",
+      "summary": "Fixed and deployed the real blocker for criterion 10: service_ops_read's envelope parser never stripped Lambda's text-log prefix, so it withheld every real log line. Verified live on preview: real write-step lines now parse correctly. 0 service-errors, 0 timeouts in 24h — nothing to diagnose or show without provoking one.",
       "notes": null,
       "taken": "service"
     },
@@ -65344,6 +65344,33 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D773",
+      "node": "P2-N262",
+      "question": "Criteria 7 and 10 of P2-N262 each need a real or provoked occurrence (a killed request shown on the preview's errors page; a real diagnosis through service_ops_read) — and neither occurred naturally on the preview stack in the last 24 hours (service_ops_read's own 'errors' and 'timeouts' patterns both answered zero events, checked right after this rework's fix was deployed there). How should the next rework produce that evidence: wait and record the next natural occurrence, or approve a specific, bounded way to provoke one (e.g. a dedicated test call engineered to run past the function's 29-second timeout) on the preview stack?",
+      "options": [
+        "Wait for a natural occurrence",
+        "Approve a specific provocation method for the next rework"
+      ],
+      "default": "Wait for a natural occurrence; the next rework records it, whichever way it falls (RU-019), as soon as one appears on the preview's errors page or in service_ops_read's own reads.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1277 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D774",
+      "node": "P2-N262",
+      "question": "This session holds no view-token credential, so it could not sign in to render the preview's errors page itself (https://atdn9hupl2.execute-api.us-west-2.amazonaws.com/view/majodali/orchestrator-preview/errors) even though service_ops_read's bearer-token-gated reads worked. Can the owner check that page directly now that the fix is deployed, in case a killed request already shows there that the tool's own 'timeouts' read missed?",
+      "options": [],
+      "default": "Owner checks when convenient; if nothing shows, the same answer as the first ask applies.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1277 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -69254,6 +69281,16 @@
         "node": "P2-N309"
       },
       "text": ".claude/agents/planner.md tells the planner to add a derived fence with fence_add, but its tools: list omits fence_add, so a planner subagent cannot do what the page instructs."
+    },
+    {
+      "id": "IE-313",
+      "at": "2026-12-15T00:08:12Z",
+      "source": "session",
+      "by": "session_015Vm2MsRiSJ4zThcGXXWKxS",
+      "place": {
+        "node": "P2-N262"
+      },
+      "text": "rework.pullRequests named #266/#273/#274 in the coordinating repo (already-merged plan/specify/break-down PRs), not any open execute PR here to branch from."
     }
   ],
   "flows": {
