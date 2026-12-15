@@ -59,7 +59,6 @@ Gated nodes:
 ## In flight
 
 - Log reads that return what the log holds (P2-N308) [majodali/project-orchestrator-service] [executing] — T1279
-- Verification of UI answering from its last reading when GitHub calls run low (P2-N305) [majodali/project-orchestrator-service] [specified] — T1281
 - Verification of The bare address redirecting to the UI (P2-N310) [majodali/project-orchestrator-service] [specified] — T1282
 
 ## In progress, children carry the work
@@ -79,7 +78,6 @@ Gated nodes:
 - Plan state held in the service's store and mirrored to git (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying]
-- UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [verifying]
 - The bare address redirecting to the UI (P2-N309) [majodali/project-orchestrator-service] [verifying]
 - Scheduled task prompts reduced to a few lines (P2-N265) [broken-down]
 
@@ -713,13 +711,10 @@ Documents: [plan](plans/orchestration-service.md).
     - check: **Verification of Offered steps fired without waiting for the next write** (P2-N306, specified, gated: held for: parked decision(s) D761 open on P2-N293) [majodali/project-orchestrator-service]
       P2-N293 is verified against its outcome.
       [plan](plans/p2-n293-offered-steps-re-fired.md), [spec](specs/p2-n293-offered-steps-re-fired.md)
-  - **UI answering from its last reading when GitHub calls run low** (P2-N294, verifying) [majodali/project-orchestrator-service]
+  - **UI answering from its last reading when GitHub calls run low** (P2-N294, done 2026-12-15) [majodali/project-orchestrator-service]
     Below a quarter of the GitHub allowance the UI answers the plan and pull-request check state from its last reading, with that reading's age shown.
     after P2-N289 · [plan](plans/p2-n294-view-last-reading.md), [spec](specs/p2-n294-view-last-reading.md)
     Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended.", answering D721). P2-N289's criterion 11, left out of its pull request as a caching subsystem of its own. Criteria for the plan step to refine: 1. Below a quarter of the allowance, the UI answers the plan and the pull-request check state from its last reading and shows that reading's age. 2. Above it, behaviour is unchanged. 3. The threshold and where the reading is kept are stated; no new AWS resource unless the owner agrees. 4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
-    - check: **Verification of UI answering from its last reading when GitHub calls run low** (P2-N305, specified) [majodali/project-orchestrator-service]
-      P2-N294 is verified against its outcome.
-      [plan](plans/p2-n294-view-last-reading.md), [spec](specs/p2-n294-view-last-reading.md)
   - **Requests that finish under the time limit and commits under eight GitHub calls** (P2-N307, planned) [majodali/project-orchestrator-service]
     No request or checks run is killed at the 29-second limit under load, and a commit on main costs at most 7.5 GitHub calls on average, both measured live.
     [plan](plans/p2-n307-requests-under-the-limit.md) · 3 open decisions

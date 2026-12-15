@@ -16363,7 +16363,7 @@
       "kind": "work",
       "title": "UI answering from its last reading when GitHub calls run low",
       "outcome": "Below a quarter of the GitHub allowance the UI answers the plan and pull-request check state from its last reading, with that reading's age shown.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -16458,7 +16458,7 @@
         "spec": "docs/specs/p2-n294-view-last-reading.md"
       },
       "added": "2026-12-14T06:25:20Z",
-      "done": null,
+      "done": "2026-12-15",
       "note": "Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended.\", answering D721). P2-N289's criterion 11, left out of its pull request as a caching subsystem of its own.\n\nCriteria for the plan step to refine:\n1. Below a quarter of the allowance, the UI answers the plan and the pull-request check state from its last reading and shows that reading's age.\n2. Above it, behaviour is unchanged.\n3. The threshold and where the reading is kept are stated; no new AWS resource unless the owner agrees.\n4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.",
       "estimateMinutes": 240
     },
@@ -16467,7 +16467,7 @@
       "kind": "check",
       "title": "Verification of UI answering from its last reading when GitHub calls run low",
       "outcome": "P2-N294 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N294",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
@@ -16478,7 +16478,7 @@
         "plan": "docs/plans/p2-n294-view-last-reading.md",
         "spec": "docs/specs/p2-n294-view-last-reading.md"
       },
-      "done": null,
+      "done": "2026-12-15",
       "note": null
     },
     {
@@ -52896,7 +52896,7 @@
       "id": "T1281",
       "node": "P2-N305",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mt95qh59Bds75YKfKf",
@@ -52905,13 +52905,131 @@
         "out": null
       },
       "opened": "2026-12-15T00:13:38Z",
-      "closed": null,
+      "closed": "2026-12-15T00:22:46Z",
       "base": "4bf1e36503738db02ca9b8ab749cc43626db9403",
       "ref": null,
-      "pr": null,
-      "summary": "Verify P2-N294 against its eighteen criteria: the UI answering from its last reading when GitHub calls run low. Fourth round, after T1275 failed on criterion 16 (the node page's call measurement missing).",
+      "pr": "majodali/project-orchestrator-service#257",
+      "summary": "All eighteen criteria met at majodali/project-orchestrator-service#257 (head 5bd22f1). Criterion 16's node-page record is now present. Criterion 5 re-measured at main and at the head: index 41/41, node page 61/61, panel 51/51 above the threshold, identical read sequences. Build, lint, format and 2417 tests pass; seven CI checks green.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "#257's figures (23/43/33 above) do not reproduce: my run of its own method gives 41/61/51, as #254 and T1275 had. The +20/+2 differential and node page 7 below do."
+        },
+        {
+          "kind": "test-gap",
+          "text": "No test asserts the index or node page's above-threshold call log. Criterion 5 held because I measured at both commits; the suite would not catch it regressing again."
+        },
+        {
+          "kind": "test-gap",
+          "text": "Spec section 5 directs per-family counts off the github-calls line, but no instrumented fetch runs under FakeRepository, so they read zero. No round used that instrument."
+        },
+        {
+          "kind": "defect",
+          "text": "mergeKeptReading still sets takenAt on every partial merge at an unchanged SHA, so the age line can read fresher than the oldest field held. Carried from rounds 1 to 3."
+        },
+        {
+          "kind": "documentation",
+          "text": "Spec section 5 opens 'Criterion 15 measures'; the measurement is criterion 16 and 15 is the log line. Uncorrected in the merged document through four rounds."
+        },
+        {
+          "kind": "cost",
+          "text": "Below the threshold a panel still calls describe() for any node whose refs the reading does not hold, so moving between nodes at a low allowance costs calls. By design."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "VIEW_LOW_ALLOWANCE_SHARE 0.25 beside LOW_ALLOWANCE_SHARE 0.1 in defaultFetcher.ts, stated there, read via isGithubAllowanceLow; test 0.26 false, 0.24 true."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "liveOrKeptRead answers ref, SHA, state and settings; readJournalTextOf both months. Measured: 10 below-threshold index requests cost 5 calls in all."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "checksOf folded in via checksRead, pullRequestPanelInfoCached by ref; test holds checks.calls at [SHA_A] and describeCalls at 1 over a second tree page and panel."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "PageCommit.readingTakenAt renders data-reading-taken-at and 'Answered from a reading taken', just after the allowance line; test asserts both."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "Measured at 8b85e0b and 5bd22f1: index 41/41, node page 61/61, panel 51/51 over 10 above-threshold requests, read sequences identical. No age line above."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "KeptReading's comment names the router's closure beside cache and versionCache, per project, own text copies, lambda.ts's module-load lifetime. template.yaml untouched."
+        },
+        {
+          "id": "7",
+          "verdict": "met",
+          "text": "The cold branch falls through to readPageFiles/checksOf/readSettingsText then mergeKeptReading; below-threshold totals 5, 7 and 6 equal one pre-node request."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "No maximum age in the kept branch; test moves the clock two hours and the served page still answers from the reading, showing '2 hours old'."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "mergeKeptReading rebuilds the record whenever patch.sha differs; test proves SHA_A's 'passing' is not mixed into SHA_B's 'failing', with no third check call."
+        },
+        {
+          "id": "10",
+          "verdict": "met",
+          "text": "versionResponse writes neither keptReadings nor versionCache; test moves main behind a poll, then asserts poll and next page are still SHA_A with no new call."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "Below the threshold versionResponse answers kept.sha with no resolveRef; the marker's unexpected read runs as before; test asserts the SHA and a flat resolve count."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "No POST route reaches liveOrKeptRead, pullRequestPanelInfoCached or keptReadings; the write test's read log grows past a warmed reading."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "liveOrKeptRead's explicit-ref branch is the pre-node code and never touches keptReadings; test asserts one new resolve and no data-reading-taken-at."
+        },
+        {
+          "id": "14",
+          "verdict": "met",
+          "text": "LOW_ALLOWANCE_SHARE still 0.1, asserted in the criterion-1 test; postCommitChecks.ts, HELD_STATE and its store are absent from the diff."
+        },
+        {
+          "id": "15",
+          "verdict": "met",
+          "text": "markAnsweredFromReading sets the flag under the githubCalls guard; logGithubCalls emits answeredFromReading; test false then true, and I saw the line in my run."
+        },
+        {
+          "id": "16",
+          "verdict": "met",
+          "text": "#257 records index 23/5 and node page 43/7 over 10 requests each, with the method and the +20/+2 conclusion (RU-019). My own run of that method gives 41/5 and 61/7."
+        },
+        {
+          "id": "17",
+          "verdict": "met",
+          "text": "Eight files, all src/ and test/; the diff over .github, ops, template.yaml, docs and orchestration is empty."
+        },
+        {
+          "id": "18",
+          "verdict": "met",
+          "text": "Net against main, the only change in an existing test is a comment in viewActionLatency.test.ts; support/view.ts additive. Build, lint, format, 2417 tests, CI all green."
+        }
+      ]
     },
     {
       "id": "T1282",
@@ -69366,6 +69484,26 @@
         "node": "P2-N294"
       },
       "text": "Criterion 16's measurement is an ad hoc script each round; this round could not reproduce #254's own index/panel baselines, only the below-threshold figures and deltas."
+    },
+    {
+      "id": "IE-315",
+      "at": "2026-12-15T00:22:46Z",
+      "source": "session",
+      "by": "session_015Vm2Mt95qh59Bds75YKfKf",
+      "place": {
+        "node": "P2-N305"
+      },
+      "text": "No measurement script is committed, so each round's criterion-16 figures are fixture-dependent and irreproducible. Three of this node's four rounds turned on criterion 16."
+    },
+    {
+      "id": "IE-316",
+      "at": "2026-12-15T00:22:46Z",
+      "source": "session",
+      "by": "session_015Vm2Mt95qh59Bds75YKfKf",
+      "place": {
+        "node": "P2-N305"
+      },
+      "text": "gh api to the service repository is refused for this session's scope; pull-request text came from the claim's envelope, truncated at its budget, and code from a clone."
     }
   ],
   "flows": {

@@ -353,7 +353,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N289 [done] Checks runs that finish in time and spend few GitHub calls — plan: plans/p2-n289-github-calls-per-write.md · spec: specs/p2-n289-github-calls-per-write.md
     - P2-N290 [verifying] UI served under the owner's domain — plan: plans/p2-n290-owner-domain.md · spec: specs/p2-n290-owner-domain.md
     - P2-N293 [verifying] Offered steps fired without waiting for the next write — plan: plans/p2-n293-offered-steps-re-fired.md · spec: specs/p2-n293-offered-steps-re-fired.md
-    - P2-N294 [verifying] UI answering from its last reading when GitHub calls run low — plan: plans/p2-n294-view-last-reading.md · spec: specs/p2-n294-view-last-reading.md
+    - P2-N294 [done] UI answering from its last reading when GitHub calls run low — plan: plans/p2-n294-view-last-reading.md · spec: specs/p2-n294-view-last-reading.md
     - P2-N307 [planned] Requests that finish under the time limit and commits under eight GitHub calls — plan: plans/p2-n307-requests-under-the-limit.md
     - P2-N309 [verifying] The bare address redirecting to the UI — plan: plans/p2-n309-bare-address-redirect.md · spec: specs/p2-n309-bare-address-redirect.md
   - P2-N251 [identified] Preview stacks made on demand, one for each verification
