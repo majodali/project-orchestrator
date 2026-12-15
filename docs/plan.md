@@ -53,12 +53,13 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying]
+- Log reads that return what the log holds (P2-N308) [majodali/project-orchestrator-service] [verifying]
 - Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service] [planned]
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
-- Verification of Log reads that return what the log holds (P2-N311) [majodali/project-orchestrator-service] [specified] — T1283
+None.
 
 ## In progress, children carry the work
 
@@ -76,7 +77,6 @@ Gated nodes:
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Plan state held in the service's store and mirrored to git (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
-- Log reads that return what the log holds (P2-N308) [majodali/project-orchestrator-service] [verifying]
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying]
 - Scheduled task prompts reduced to a few lines (P2-N265) [broken-down]
 
@@ -99,6 +99,7 @@ Gated nodes:
 - Blind review with no route to the worker's account (P6-N068) [verifying] — T1227: No work in majodali/project-orchestrator remains for criterion 1 (and criterion 9): both trace to src/stateTools.ts in majodali/project-orchestrator-service, owned by child P6-N076 (stage planned, nextStep execute, out of this repository's scope per the One Repository rule). D734 on P6-N073 already asks the owner how P6-N073 should wait for P6-N076; nothing new to add. Confirmed no other criterion regressed.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of Diagnosis of a service error from its own log (P2-N303) [majodali/project-orchestrator-service] [specified] — T1260: Higher review of P2-N262: criteria 7 and 10 not met. No killed request, real or provoked, is recorded on a deployed errors page, and no diagnosis from the tool on a real error is recorded. The other thirteen are met; build and 2400 tests pass at 8b85e0b. Deploy green, so the preview route is open.
+- Verification of Log reads that return what the log holds (P2-N311) [majodali/project-orchestrator-service] [specified] — T1283: Blocked: five criteria not met. The walk, the complete fields, request's window and the parse all hold, with tests and passing checks. Not met: C1's raw service-error line never quoted, C7's withheld list absent, C8's grouped github-calls window absent, C9's reads 1 and 4 substituted, C11's two unnamed existing-test changes.
 - Verification of Decisions closed under a standing decision, citing it (P2-N304) [majodali/project-orchestrator-service] [specified] — T1261: Criterion 14 is not met: the second execute task in majodali/project-orchestrator — the process pages, the role pages with sync_agents --check clean, and the service pin — is not done. Criteria 1-13 and 15-18 are met on #249 at 15aa8c6; all seven checks green. Criterion 16: zero citing closes, zero reversed.
 
 ## Paused by a hold or a park above
@@ -695,7 +696,7 @@ Documents: [plan](plans/orchestration-service.md).
       service_ops_read answers its named reads with the lines the log holds — timeouts, one request's lines by id, reports, errors and github-calls — and says when a search did not cover its window.
       [plan](plans/p2-n308-log-reads.md), [spec](specs/p2-n308-log-reads.md) · 4 open decisions
       Note: Added at the owner's instruction, 2026-12-14 ("1. Worked 2. Yes it should redirect. 3. All three approved as recommended. 4. Merged"). Four reads failed for the attached assistant on 2026-12-14 against service commit 8b85e0b: - log, timeouts, window 24h, limit 200 answered no events at 22:06 UTC; the same read with window 1h answered thirteen at 22:30. - request answered no events for 19f04b51-0a01-4497-b79b-9a113103ae26, a392f227-8589-4c56-a4ac-f012f937e508, a87e399e-833c-4e32-977c-ebbf780b7a1c and 8fdea6dd-9cbe-4fc6-a721-03e21b94c460, each named by a timeout report minutes earlier. - log, reports, window 1h, limit 5 answered ok false, reason out-of-budget. - log, errors, window 1h answered fifteen events, every text "withheld (unrecognised shape)". Criteria for the plan step to refine: 1. The cause of each of the four is named. 2. A read that could not finish says so (not ok true with no events), so an empty answer means the log holds nothing. 3. request answers a killed request's own lines, its step lines included. 4. The errors read shows the service's own error lines; what stays withheld is stated with the reason. 5. A session can read the github-calls lines of a window, by a named pattern, so P2-N289's method (its specification, section 5) can be followed. 6. No widening beyond the deployment's own log group and stack; any IAM change is named for the owner. 7. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
-      - check: **Verification of Log reads that return what the log holds** (P2-N311, specified) [majodali/project-orchestrator-service]
+      - check: **Verification of Log reads that return what the log holds** (P2-N311, specified, blocked: T1283: Blocked: five criteria not met. The walk, the complete fields, request's window and the parse all hold, with tests and passing checks. Not met: C1's raw service-error line never quoted, C7's withheld list absent, C8's grouped github-calls window absent, C9's reads 1 and 4 substituted, C11's two unnamed existing-test changes.) [majodali/project-orchestrator-service]
         P2-N308 is verified against its outcome.
         [plan](plans/p2-n308-log-reads.md), [spec](specs/p2-n308-log-reads.md)
   - **Checks runs that finish in time and spend few GitHub calls** (P2-N289, done 2026-12-14) [majodali/project-orchestrator-service]
