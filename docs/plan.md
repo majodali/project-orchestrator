@@ -59,7 +59,6 @@ Gated nodes:
 ## In flight
 
 - Log reads that return what the log holds (P2-N308) [majodali/project-orchestrator-service] [executing] — T1279
-- Verification of The bare address redirecting to the UI (P2-N310) [majodali/project-orchestrator-service] [specified] — T1282
 
 ## In progress, children carry the work
 
@@ -78,7 +77,6 @@ Gated nodes:
 - Plan state held in the service's store and mirrored to git (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying]
-- The bare address redirecting to the UI (P2-N309) [majodali/project-orchestrator-service] [verifying]
 - Scheduled task prompts reduced to a few lines (P2-N265) [broken-down]
 
 ## Waiting on a dependency
@@ -719,13 +717,10 @@ Documents: [plan](plans/orchestration-service.md).
     No request or checks run is killed at the 29-second limit under load, and a commit on main costs at most 7.5 GitHub calls on average, both measured live.
     [plan](plans/p2-n307-requests-under-the-limit.md) · 3 open decisions
     Note: Added at the owner's instruction, 2026-12-14 ("1. Worked 2. Yes it should redirect. 3. All three approved as recommended. 4. Merged"). P2-N289's two missed targets. Live measurements, 2026-12-14, service commit 8b85e0b (deployed 21:53:50 UTC), taken by the attached assistant. Fifty node_update writes on P2-N276's note (each 3,290 characters) and the restore, 22:18:52 to 22:29:08 UTC, while T1259, T1260, T1262, T1263, T1264 and a fire of trig_01BU5iiU2c7K1XTyquEbJLMG wrote: 51 of 51 committed in 58 attempts; none answered an error after committing; 2 refused "main moved"; 5 answered Internal Server Error with nothing committed (four under 4 s, one at 29.2 s). Commit time: median 7.9 s, longest 25.5 s. Status: timeout (service_ops_read, timeouts, 1h): 7 after the deploy, at 21:57:04, 21:59:11, 22:19:22, 22:21:00, 22:27:51, 22:28:12, 22:29:12, with memory up to 1,022 of 1,024 MB (requests 19f04b51, a task_open at step idempotency-record, 1,010 MB; 8fdea6dd, 1,022 MB). GitHub calls: /health read 4,142 at 22:18:45 and 2,978 at 22:29:20 over 68 commits on main, about 17 a commit, against 27 before and a target of 7.5; a 330-commit hour projects to about 5,600. Read from /health, not from github-calls lines, which no session could read. Criteria c12's target and c18 are missed and raised to the owner, who approved a follow-up node. Criteria for the plan step to refine: 1. Each of the seven killed invocations is named as a request or a checks run with its step log, or the plan says what evidence is missing. 2. Why memory reaches the 1,024 MB limit is named, and whether it causes the kills. 3. The calls one commit costs are tabulated from github-calls lines by place and family, and the families that make up the gap from 17 to 7.5 are named and cut. 4. A measured hour under load after the change: no Status: timeout, mean calls a commit recorded whichever way it falls (RU-019), the allowance never zero. 5. No new AWS resource and no change to the function's Timeout unless the owner agrees. 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
-  - **The bare address redirecting to the UI** (P2-N309, verifying) [majodali/project-orchestrator-service]
+  - **The bare address redirecting to the UI** (P2-N309, done 2026-12-15) [majodali/project-orchestrator-service]
     A request for / answers a 302 whose Location is /view, at the owner's domain and at the execute-api address alike, because one route key serves both and the redirect names no host.
     [plan](plans/p2-n309-bare-address-redirect.md), [spec](specs/p2-n309-bare-address-redirect.md)
     Note: Added at the owner's instruction, 2026-12-14 ("1. Worked 2. Yes it should redirect. 3. All three approved as recommended. 4. Merged"). https://orchestrator.collab-build.net/ answers 404 {"message":"Not Found"}: template.yaml declares no route for /. The owner typed the bare address first. Criteria for the plan step to refine: 1. GET / answers a redirect to /view on both hosts, declared in template.yaml and handled in the app, with a test. 2. No other route changes; /health, /mcp and /view answer as before. 3. The live check after the deploy is recorded: curl of the bare address on the owner's domain shows the redirect. 4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
-    - check: **Verification of The bare address redirecting to the UI** (P2-N310, specified) [majodali/project-orchestrator-service]
-      P2-N309 is verified against its outcome.
-      [plan](plans/p2-n309-bare-address-redirect.md), [spec](specs/p2-n309-bare-address-redirect.md)
 - **Preview stacks made on demand, one for each verification** (P2-N251, identified) [majodali/project-orchestrator-service]
   A verification that needs a preview gets a stack of its own, made when asked for and deleted when the verification is done, several at once, with no reservation to wait for.
   after P2-N233
