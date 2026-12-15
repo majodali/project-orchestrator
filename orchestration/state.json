@@ -16558,7 +16558,7 @@
       "kind": "work",
       "title": "The bare address redirecting to the UI",
       "outcome": "A request for / answers a 302 whose Location is /view, at the owner's domain and at the execute-api address alike, because one route key serves both and the redirect names no host.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
       "fence": "p2-n309-root-route",
@@ -16628,6 +16628,25 @@
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-14 (\"1. Worked 2. Yes it should redirect. 3. All three approved as recommended. 4. Merged\"). https://orchestrator.collab-build.net/ answers 404 {\"message\":\"Not Found\"}: template.yaml declares no route for /. The owner typed the bare address first.\n\nCriteria for the plan step to refine:\n1. GET / answers a redirect to /view on both hosts, declared in template.yaml and handled in the app, with a test.\n2. No other route changes; /health, /mcp and /view answer as before.\n3. The live check after the deploy is recorded: curl of the bare address on the owner's domain shows the redirect.\n4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.",
       "estimateMinutes": 120
+    },
+    {
+      "id": "P2-N310",
+      "kind": "check",
+      "title": "Verification of The bare address redirecting to the UI",
+      "outcome": "P2-N309 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N309",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n309-bare-address-redirect.md",
+        "spec": "docs/specs/p2-n309-bare-address-redirect.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N251",
@@ -52855,7 +52874,7 @@
       "id": "T1280",
       "node": "P2-N309",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqMtTFgYDYs1rBENz9",
@@ -52864,11 +52883,11 @@
         "out": null
       },
       "opened": "2026-12-15T00:02:24Z",
-      "closed": null,
+      "closed": "2026-12-15T00:12:02Z",
       "base": "832d621bb711c6a6190054f5ce26e4797e2ef042",
-      "ref": null,
-      "pr": null,
-      "summary": "Add a root GET / route that 302-redirects to /view, preserving the query string, on both the execute-api and owner-domain hosts, with tests and the preview endpoint check updated.",
+      "ref": "4d2145ff5baaf28e3dd74c2c800d02d35ed8b04b",
+      "pr": "majodali/project-orchestrator-service#256",
+      "summary": "Added RootRedirectRoute (GET /, same target as HealthRoute) to template.yaml and app.get(\"/\") beside /health in src/httpApp.ts, 302 to host-relative /view with query carried over. Renumbered the preview endpoint check to 3 checks reading the raw Location header. New rootRedirect.test.ts; previewEndpointCheck.test.ts's fake curl now answers by path. Build/tests/lint/format/sam-validate all green on PR #256.",
       "notes": null,
       "taken": "service"
     }
