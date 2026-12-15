@@ -53257,6 +53257,27 @@
           "text": "Checks and fence hold, but two existing opsRead tests were changed with neither the plan, the spec nor the PR naming them."
         }
       ]
+    },
+    {
+      "id": "T1284",
+      "node": "P2-N308",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mup4APRnyXgNHfeo1S",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-15T00:38:21Z",
+      "closed": null,
+      "base": "6d5b54360ad6c0e196f349bc1e057a277ee349d5",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of P2-N308: quote C1's raw service-error line, list C7's withheld lines, group C8's github-calls window by place, run C9's reads 1 and 4 for real, and name C11's two existing-test changes.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
