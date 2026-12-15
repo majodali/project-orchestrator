@@ -52891,6 +52891,27 @@
       "summary": "Added RootRedirectRoute (GET /, same target as HealthRoute) to template.yaml and app.get(\"/\") beside /health in src/httpApp.ts, 302 to host-relative /view with query carried over. Renumbered the preview endpoint check to 3 checks reading the raw Location header. New rootRedirect.test.ts; previewEndpointCheck.test.ts's fake curl now answers by path. Build/tests/lint/format/sam-validate all green on PR #256.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1281",
+      "node": "P2-N305",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mt95qh59Bds75YKfKf",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-15T00:13:38Z",
+      "closed": null,
+      "base": "4bf1e36503738db02ca9b8ab749cc43626db9403",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N294 against its eighteen criteria: the UI answering from its last reading when GitHub calls run low. Fourth round, after T1275 failed on criterion 16 (the node page's call measurement missing).",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
