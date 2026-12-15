@@ -16471,10 +16471,7 @@
       "parent": "P2-N294",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1275: Verification failed. Criterion 16 not met: PR #254 records the index page (41/5) and the node panel (51/6), but not the node page, which criterion 16 and specification section 5 both name; its figures (61 above, 7 below) appear nowhere in the pull request. The other seventeen are met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -52596,7 +52593,8 @@
       "pr": "majodali/project-orchestrator-service#254",
       "summary": "Rework fixing T1269's two unmet criteria: the panel's primary read no longer fetches settings it would discard above the threshold (criterion 5 restored: 51 calls/10 requests, matching the pre-node baseline); its fallback warms the kept reading from its own fetched text, so a panel visited alone still benefits below threshold. Criterion 16 remeasured and recorded in the pull request.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#257"
     },
     {
       "id": "T1274",
@@ -52832,7 +52830,7 @@
       "id": "T1278",
       "node": "P2-N294",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtfqHfkpsyrNZ6ngqK",
@@ -52841,11 +52839,11 @@
         "out": null
       },
       "opened": "2026-12-14T23:58:09Z",
-      "closed": null,
+      "closed": "2026-12-15T00:12:11Z",
       "base": "345ef02180c9e0f533713048895eb9a7dc6fab49",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: add the missing node-page measurement for criterion 16 (PR #254 recorded index and node-panel figures but not the node page), measure it per spec section 5, and record it in the new pull request.",
+      "ref": "5bd22f16b76d1660d51fb4adb3681cc2de48136d",
+      "pr": "majodali/project-orchestrator-service#257",
+      "summary": "Rework fixing T1275's only unmet criterion: PR #254 never recorded the node page's own call measurement (it recorded the node panel instead). Added that record to the PR text; no source change. Node page costs +20 calls above threshold and +2 below it versus the index page, from its two uncached settings fallbacks.",
       "notes": null,
       "taken": "service"
     },
@@ -69313,6 +69311,16 @@
         "node": "P2-N262"
       },
       "text": "rework.pullRequests named #266/#273/#274 in the coordinating repo (already-merged plan/specify/break-down PRs), not any open execute PR here to branch from."
+    },
+    {
+      "id": "IE-314",
+      "at": "2026-12-15T00:12:11Z",
+      "source": "session",
+      "by": "session_015Vm2MtfqHfkpsyrNZ6ngqK",
+      "place": {
+        "node": "P2-N294"
+      },
+      "text": "Criterion 16's measurement is an ad hoc script each round; this round could not reproduce #254's own index/panel baselines, only the below-threshold figures and deltas."
     }
   ],
   "flows": {
