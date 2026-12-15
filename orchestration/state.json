@@ -15957,9 +15957,10 @@
       "kind": "work",
       "title": "Log reads that return what the log holds",
       "outcome": "service_ops_read answers its named reads with the lines the log holds — timeouts, one request's lines by id, reports, errors and github-calls — and says when a search did not cover its window.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P2-N262",
       "repository": "majodali/project-orchestrator-service",
+      "fence": "service-repo",
       "criteria": [
         {
           "id": "C1",
@@ -15967,23 +15968,23 @@
         },
         {
           "id": "C2",
-          "text": "A log or request answer says whether its search covered its whole window: complete, and when false the part of the window searched and why it stopped (out-of-budget or limit-reached). An answer with complete true and no events means the log holds nothing matching in that window. Tests cover both."
+          "text": "A log or request answer carries complete, and when it is false the part of the window searched (searched, from and to) and why it stopped (stoppedBecause: out-of-budget or limit-reached), as the specification's section 2 names them. An answer with complete true and no events means the log holds nothing matching in that window. Tests cover both."
         },
         {
           "id": "C3",
-          "text": "Events already found are answered when the search stops early, never discarded; ok false stays for no-permission and refused alone. A test drives a budget that runs out mid-window and asserts the events survive with complete false."
+          "text": "Events already found are answered when the search stops early, never discarded, and a budget spent before any call is made answers the same way; ok false stays for no-permission and refused alone. A test rejects with an AbortError on the second slice and asserts the first slice's events survive with complete false."
         },
         {
           "id": "C4",
-          "text": "A log read consumes its window newest slice first and pages each slice by nextToken. A test drives a client answering an empty page with a nextToken and asserts the read continues; another asserts the slice order."
+          "text": "A log read consumes its window in one-hour slices, newest first, and pages each slice by nextToken, the page size min(limit + 1, 201) (specification section 3). A test drives a client answering an empty page with a nextToken and asserts the read continues; another asserts the slice order; the answer is newest first across the window and inside every slice read to exhaustion."
         },
         {
           "id": "C5",
-          "text": "request answers a killed request's own lines, its write-step and service-error lines included, and takes an optional window of 1h, 6h or 24h, default 24h, refusing any other by name. Tests cover the step lines and the refusal."
+          "text": "request answers a killed request's own lines, its write-step and service-error lines included, and takes an optional window of 1h, 6h or 24h, default 24h, refusing any other by name, while stack keeps today's accepted-and-unused window. Tests cover the step lines and the refusal."
         },
         {
           "id": "C6",
-          "text": "The service's own JSON lines are shaped from the object inside the log message, whatever the runtime puts around it, kept only when event is an admitted name and only for the envelope's own keys. Tests drive the shape the deployed log holds, a bare object and the runtime's own record; an unrecognised line is still answered withheld (unrecognised shape)."
+          "text": "The service's own JSON lines are shaped from the object inside the log message - the whole message, the span from the first { to the last }, then one unwrap of a runtime record's own message, the same unwrap serving the platform parse - kept only when event is an admitted name and only for that event's own keys (specification section 5). Tests drive the shape the deployed log holds, a bare object, the runtime's own record and a wrapped REPORT line; an unrecognised line is still answered withheld (unrecognised shape)."
         },
         {
           "id": "C7",
@@ -15991,11 +15992,11 @@
         },
         {
           "id": "C8",
-          "text": "A sixth named pattern, github-calls, answers a window's lines with their place, their non-zero families and notBilled, inside the specification's 200-character event cap without raising it; the pull request shows one window's lines grouped by place, so P2-N289's specification section 5 method can be followed."
+          "text": "A sixth named pattern, github-calls, answers a window's lines with their place, notBilled and their non-zero families, and not requestId, project or event, inside the specification's 200-character event cap without raising it; the pull request shows one window's lines grouped by place, so P2-N289's specification section 5 method can be followed."
         },
         {
           "id": "C9",
-          "text": "Each of the four reads is made again after the change — against the preprod Function URL while the pull request is open, or the deployed service once it is live — and recorded with its answer quoted, whichever way it falls (RU-019)."
+          "text": "Each of the four reads is made again after the change - against the preprod Function URL while the pull request is open, or the deployed service once it is live - and recorded with its answer quoted, whichever way it falls (RU-019)."
         },
         {
           "id": "C10",
@@ -16003,7 +16004,7 @@
         },
         {
           "id": "C11",
-          "text": "No assertion in an existing test is removed or weakened; an expectation this behaviour forces may be updated, each named in the pull request. The service's checks pass: build, tests, typecheck, lint, format, sam validate --lint and the route check. The pull request changes no file the orchestration service writes (orchestration/, docs/plan.md, docs/plan-register.md, docs/backlog.md) and nothing outside the node's fence."
+          "text": "No assertion in an existing test is removed or weakened; the one expectation this behaviour forces - test/opsRead.test.ts's \"answers out-of-budget when the AWS call does not finish in time\" - and every fake client that changes shape with the LogEventsClient seam are named in the pull request. The service's checks pass: build, tests, typecheck, lint, format, sam validate --lint and the route check. The pull request changes no file the orchestration service writes (orchestration/, docs/plan.md, docs/plan-register.md, docs/backlog.md) and nothing outside the node's fence."
         }
       ],
       "complexity": {
@@ -16018,12 +16019,12 @@
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n308-log-reads.md",
-        "spec": null
+        "spec": "docs/specs/p2-n308-log-reads.md"
       },
       "added": "2026-12-14T23:08:52Z",
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-14 (\"1. Worked 2. Yes it should redirect. 3. All three approved as recommended. 4. Merged\"). Four reads failed for the attached assistant on 2026-12-14 against service commit 8b85e0b:\n- log, timeouts, window 24h, limit 200 answered no events at 22:06 UTC; the same read with window 1h answered thirteen at 22:30.\n- request answered no events for 19f04b51-0a01-4497-b79b-9a113103ae26, a392f227-8589-4c56-a4ac-f012f937e508, a87e399e-833c-4e32-977c-ebbf780b7a1c and 8fdea6dd-9cbe-4fc6-a721-03e21b94c460, each named by a timeout report minutes earlier.\n- log, reports, window 1h, limit 5 answered ok false, reason out-of-budget.\n- log, errors, window 1h answered fifteen events, every text \"withheld (unrecognised shape)\".\n\nCriteria for the plan step to refine:\n1. The cause of each of the four is named.\n2. A read that could not finish says so (not ok true with no events), so an empty answer means the log holds nothing.\n3. request answers a killed request's own lines, its step lines included.\n4. The errors read shows the service's own error lines; what stays withheld is stated with the reason.\n5. A session can read the github-calls lines of a window, by a named pattern, so P2-N289's method (its specification, section 5) can be followed.\n6. No widening beyond the deployment's own log group and stack; any IAM change is named for the owner.\n7. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.",
-      "estimateMinutes": 180
+      "estimateMinutes": 240
     },
     {
       "id": "P2-N289",
@@ -52565,7 +52566,7 @@
       "id": "T1274",
       "node": "P2-N308",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtUtxobR1cQy8fixdb",
@@ -52574,13 +52575,19 @@
         "out": null
       },
       "opened": "2026-12-14T23:46:17Z",
-      "closed": null,
+      "closed": "2026-12-15T00:00:07Z",
       "base": "bbcd611a23f3f04fa3c472094ecb83beed8f9474",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify the log reads that return what the log holds: the window walked newest-first in paged slices, an answer that says whether it covered its window, the service's own JSON lines shaped from the embedded envelope, and a github-calls pattern.",
+      "ref": "28318e7",
+      "pr": "majodali/project-orchestrator#334",
+      "summary": "Specified the log reads: the answer's complete, searched and stoppedBecause fields; one-hour slices consumed newest first and paged by nextToken under one abort clock; request's own window; the parse's three shapes and one unwrap; and the github-calls shaped line at 191 characters inside the 200-character cap. Three findings named.",
       "notes": null,
       "taken": "service",
+      "showcase": [
+        {
+          "title": "The specification",
+          "path": "docs/specs/p2-n308-log-reads.md"
+        }
+      ],
       "lastUpdate": {
         "at": "2026-12-14T23:58:52Z",
         "note": "The specification is written and pushed as majodali/project-orchestrator#334; the close is waiting on that pull request's Tests and state check, which have been in progress for about five minutes.",
@@ -69152,6 +69159,16 @@
         "node": "P2-N309"
       },
       "text": "task_close for T1276 on P2-N309 (specify) refused at 2026-12-14T23:57:49Z: refused: main moved from 8efcf081d80d960dcdcabc85a0614e57039f1307 since it was read; 2 attempts over 16071ms, the branch kept moving. Nothing was committed; try agai"
+    },
+    {
+      "id": "IE-310",
+      "at": "2026-12-15T00:00:07Z",
+      "source": "session",
+      "by": "session_015Vm2MtUtxobR1cQy8fixdb",
+      "place": {
+        "node": "P2-N308"
+      },
+      "text": "The devops page (.claude/agents/devops.md and its generated copy) lists five log patterns and no window for request; P2-N308 adds a sixth and the window but cannot touch that page from its fence."
     }
   ],
   "flows": {
