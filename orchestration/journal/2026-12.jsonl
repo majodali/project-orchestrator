@@ -6544,3 +6544,6 @@
 {"ts":"2026-12-15T00:00:08Z","event":"step-offered","node":"P2-N308","step":"execute"}
 {"ts":"2026-12-15T00:00:08Z","event":"step-offered","node":"P2-N308","step":"break down"}
 {"event":"merge-watch","ts":"2026-12-15T00:00:12Z","repository":"majodali/project-orchestrator","sha":"530228d487d4e968ba6dc0bd5f24931fced85fab","pr":"majodali/project-orchestrator#334","node":"P2-N308","task":"T1274","session":"session_015Vm2MtUtxobR1cQy8fixdb"}
+{"ts":"2026-12-15T00:00:50Z","event":"state-written","task":"T1276","node":"P2-N309","stage":null,"role":null,"model":null,"session":"session_015Vm2Ms7qREYe13JGr2urJf","ref":"af7320f6ee264e0afcf7ea456556c4f7afb8fdd1","note":"task_close T1276 closed (P2-N309 specified): Specified the bare address redirect: eleven criteria superseding the plan's seven. Reading the source at 8b85e0b found the endpoint check's fake curl answers by method not path, its check lines are numbered, and %{redirect_url} cannot prove a host-relative Location. Corrected ServiceApiMapping to ServiceDomainApiMapping. Fence p2-n309-root-route added; no acceptance check."}
+{"ts":"2026-12-15T00:00:50Z","event":"step-offered","node":"P2-N309","step":"execute"}
+{"ts":"2026-12-15T00:00:50Z","event":"step-offered","node":"P2-N309","step":"break down"}
