@@ -50,7 +50,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- Log reads that return what the log holds (P2-N308) [majodali/project-orchestrator-service] [specified]
 - Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service] [planned]
 - The bare address redirecting to the UI (P2-N309) [majodali/project-orchestrator-service] [specified]
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying]
@@ -58,6 +57,7 @@ Gated nodes:
 ## In flight
 
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying] — T1277
+- Log reads that return what the log holds (P2-N308) [majodali/project-orchestrator-service] [executing] — T1279
 - UI answering from its last reading when GitHub calls run low (P2-N294) [majodali/project-orchestrator-service] [verifying] — T1278
 
 ## In progress, children carry the work
@@ -691,7 +691,7 @@ Documents: [plan](plans/orchestration-service.md).
     - check: **Verification of Diagnosis of a service error from its own log** (P2-N303, specified, blocked: T1260: Higher review of P2-N262: criteria 7 and 10 not met. No killed request, real or provoked, is recorded on a deployed errors page, and no diagnosis from the tool on a real error is recorded. The other thirteen are met; build and 2400 tests pass at 8b85e0b. Deploy green, so the preview route is open.) [majodali/project-orchestrator-service]
       P2-N262 is verified against its outcome.
       [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
-    - **Log reads that return what the log holds** (P2-N308, specified) [majodali/project-orchestrator-service]
+    - **Log reads that return what the log holds** (P2-N308, executing) [majodali/project-orchestrator-service]
       service_ops_read answers its named reads with the lines the log holds — timeouts, one request's lines by id, reports, errors and github-calls — and says when a search did not cover its window.
       [plan](plans/p2-n308-log-reads.md), [spec](specs/p2-n308-log-reads.md) · 4 open decisions
       Note: Added at the owner's instruction, 2026-12-14 ("1. Worked 2. Yes it should redirect. 3. All three approved as recommended. 4. Merged"). Four reads failed for the attached assistant on 2026-12-14 against service commit 8b85e0b: - log, timeouts, window 24h, limit 200 answered no events at 22:06 UTC; the same read with window 1h answered thirteen at 22:30. - request answered no events for 19f04b51-0a01-4497-b79b-9a113103ae26, a392f227-8589-4c56-a4ac-f012f937e508, a87e399e-833c-4e32-977c-ebbf780b7a1c and 8fdea6dd-9cbe-4fc6-a721-03e21b94c460, each named by a timeout report minutes earlier. - log, reports, window 1h, limit 5 answered ok false, reason out-of-budget. - log, errors, window 1h answered fifteen events, every text "withheld (unrecognised shape)". Criteria for the plan step to refine: 1. The cause of each of the four is named. 2. A read that could not finish says so (not ok true with no events), so an empty answer means the log holds nothing. 3. request answers a killed request's own lines, its step lines included. 4. The errors read shows the service's own error lines; what stays withheld is stated with the reason. 5. A session can read the github-calls lines of a window, by a named pattern, so P2-N289's method (its specification, section 5) can be followed. 6. No widening beyond the deployment's own log group and stack; any IAM change is named for the owner. 7. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.

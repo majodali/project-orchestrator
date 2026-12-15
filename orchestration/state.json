@@ -15957,7 +15957,7 @@
       "kind": "work",
       "title": "Log reads that return what the log holds",
       "outcome": "service_ops_read answers its named reads with the lines the log holds — timeouts, one request's lines by id, reports, errors and github-calls — and says when a search did not cover its window.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N262",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -52824,6 +52824,27 @@
       "ref": null,
       "pr": null,
       "summary": "Rework: add the missing node-page measurement for criterion 16 (PR #254 recorded index and node-panel figures but not the node page), measure it per spec section 5, and record it in the new pull request.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1279",
+      "node": "P2-N308",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2Mt7WMBVwmCfpEPkMM2",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-15T00:01:41Z",
+      "closed": null,
+      "base": "5f5c78f7dacaab2fa08d6af2a577c68f54f49d09",
+      "ref": null,
+      "pr": null,
+      "summary": "Fix the four log reads (timeouts, request, reports, errors) per the P2-N308 spec: paged, windowed FilterLogEvents with complete/searched/stoppedBecause, request's own lines, parser fixes, and add the github-calls pattern.",
       "notes": null,
       "taken": "service"
     }
