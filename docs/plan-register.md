@@ -355,7 +355,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N293 [verifying] Offered steps fired without waiting for the next write — plan: plans/p2-n293-offered-steps-re-fired.md · spec: specs/p2-n293-offered-steps-re-fired.md
     - P2-N294 [verifying] UI answering from its last reading when GitHub calls run low — plan: plans/p2-n294-view-last-reading.md · spec: specs/p2-n294-view-last-reading.md
     - P2-N307 [planned] Requests that finish under the time limit and commits under eight GitHub calls — plan: plans/p2-n307-requests-under-the-limit.md
-    - P2-N309 [specified] The bare address redirecting to the UI — plan: plans/p2-n309-bare-address-redirect.md · spec: specs/p2-n309-bare-address-redirect.md
+    - P2-N309 [executing] The bare address redirecting to the UI — plan: plans/p2-n309-bare-address-redirect.md · spec: specs/p2-n309-bare-address-redirect.md
   - P2-N251 [identified] Preview stacks made on demand, one for each verification
   - P2-N261 [done] A deadline on each open task, from the node's estimate and the session's ETA — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
     - P2-N270 [done] Settings for the task deadline and the quiet-task signal — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
