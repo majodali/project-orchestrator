@@ -60,6 +60,7 @@ Gated nodes:
 
 - Log reads that return what the log holds (P2-N308) [majodali/project-orchestrator-service] [executing] — T1279
 - Verification of UI answering from its last reading when GitHub calls run low (P2-N305) [majodali/project-orchestrator-service] [specified] — T1281
+- Verification of The bare address redirecting to the UI (P2-N310) [majodali/project-orchestrator-service] [specified] — T1282
 
 ## In progress, children carry the work
 
@@ -727,6 +728,9 @@ Documents: [plan](plans/orchestration-service.md).
     A request for / answers a 302 whose Location is /view, at the owner's domain and at the execute-api address alike, because one route key serves both and the redirect names no host.
     [plan](plans/p2-n309-bare-address-redirect.md), [spec](specs/p2-n309-bare-address-redirect.md)
     Note: Added at the owner's instruction, 2026-12-14 ("1. Worked 2. Yes it should redirect. 3. All three approved as recommended. 4. Merged"). https://orchestrator.collab-build.net/ answers 404 {"message":"Not Found"}: template.yaml declares no route for /. The owner typed the bare address first. Criteria for the plan step to refine: 1. GET / answers a redirect to /view on both hosts, declared in template.yaml and handled in the app, with a test. 2. No other route changes; /health, /mcp and /view answer as before. 3. The live check after the deploy is recorded: curl of the bare address on the owner's domain shows the redirect. 4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
+    - check: **Verification of The bare address redirecting to the UI** (P2-N310, specified) [majodali/project-orchestrator-service]
+      P2-N309 is verified against its outcome.
+      [plan](plans/p2-n309-bare-address-redirect.md), [spec](specs/p2-n309-bare-address-redirect.md)
 - **Preview stacks made on demand, one for each verification** (P2-N251, identified) [majodali/project-orchestrator-service]
   A verification that needs a preview gets a stack of its own, made when asked for and deleted when the verification is done, several at once, with no reservation to wait for.
   after P2-N233
