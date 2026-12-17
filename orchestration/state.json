@@ -65649,9 +65649,11 @@
         "Deploy #249's branch directly (before merging to main) so the pin can reference that commit, then proceed with either option above"
       ],
       "default": "Merge and deploy #249, then switch P2-N300's repository to majodali/project-orchestrator so it can offer a second execute task there for criterion 14",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1265 at close.",
+      "chosen": "Merge and deploy #249, then add a child node under P2-N300 in majodali/project-orchestrator for criterion 14, leaving P2-N300 itself scoped to this repository",
+      "decided": "2026-12-17",
+      "rationale": "The owner, 2026-12-17, approving the attached assistant's recommendations of 2026-12-15 for D761-D775: option 2: the owner's rule is that a change in a second repository is its own child node there. The attached assistant adds the child once service pull request 249 is merged and deployed.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Approve all fifteen",
       "standing": false,
       "source": null
     },
