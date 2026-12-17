@@ -70508,6 +70508,16 @@
         "node": "P2-N312"
       },
       "text": "PR #263's description is cut mid-c3 in both the claim's answer and plan_read, so the records for c4 to c11 were unreadable. I judged those from the diff, the commit message and D779/D780."
+    },
+    {
+      "id": "IE-331",
+      "at": "2026-12-17T12:19:21Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N262"
+      },
+      "text": "Bare fire: P2-N262 execute fired 2026-12-17T00:18:14Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
     }
   ],
   "flows": {
