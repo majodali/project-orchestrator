@@ -8,6 +8,11 @@ its stage and its outcome. The state file holds the rest.
 
 ## Waiting on the owner
 
+Open decisions:
+
+- D776 on Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service]: D770 says P2-N307 waits for P2-N308, but the node's after is still empty: a planner may not write its own node's dependencies with node_update, and task_close carries no after field. Criterion c11 carries the dependency instead, by requiring every live reading to be taken against a deployment that carries P2-N308's log reads. Add the after entry in the view as well, or let c11 carry it alone? Default: Let criterion c11 carry it alone and leave after empty
+- D777 on Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service]: Criteria c4 and c6 each need a measured hour under load, at least 60 commits on main. How is that load made? The 2026-12-14 measurement wrote fifty node_update calls on P2-N276's note and restored it, which also gave concurrent sessions two main-moved refusals and five Internal Server Errors. Default: The same method: repeated note writes on one done node, restored in the same session, named in the pull request
+
 Gated nodes:
 
 - Allegro's plan state in its own repository (P6-N004): start needs the owner's approval
@@ -35,10 +40,11 @@ Gated nodes:
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying]
+- Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
-- Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service] [planned] — T1286
+None.
 
 ## In progress, children carry the work
 
@@ -695,9 +701,9 @@ Documents: [plan](plans/orchestration-service.md).
     Below a quarter of the GitHub allowance the UI answers the plan and pull-request check state from its last reading, with that reading's age shown.
     after P2-N289 · [plan](plans/p2-n294-view-last-reading.md), [spec](specs/p2-n294-view-last-reading.md)
     Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended.", answering D721). P2-N289's criterion 11, left out of its pull request as a caching subsystem of its own. Criteria for the plan step to refine: 1. Below a quarter of the allowance, the UI answers the plan and the pull-request check state from its last reading and shows that reading's age. 2. Above it, behaviour is unchanged. 3. The threshold and where the reading is kept are stated; no new AWS resource unless the owner agrees. 4. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
-  - **Requests that finish under the time limit and commits under eight GitHub calls** (P2-N307, planned) [majodali/project-orchestrator-service]
+  - **Requests that finish under the time limit and commits under eight GitHub calls** (P2-N307, specified) [majodali/project-orchestrator-service]
     No request or checks run is killed at the 29-second limit under load, and a commit on main costs at most 7.5 GitHub calls on average, both measured live.
-    [plan](plans/p2-n307-requests-under-the-limit.md)
+    [plan](plans/p2-n307-requests-under-the-limit.md), [spec](specs/p2-n307-requests-under-the-limit.md) · 2 open decisions
     Note: Added at the owner's instruction, 2026-12-14 ("1. Worked 2. Yes it should redirect. 3. All three approved as recommended. 4. Merged"). P2-N289's two missed targets. Live measurements, 2026-12-14, service commit 8b85e0b (deployed 21:53:50 UTC), taken by the attached assistant. Fifty node_update writes on P2-N276's note (each 3,290 characters) and the restore, 22:18:52 to 22:29:08 UTC, while T1259, T1260, T1262, T1263, T1264 and a fire of trig_01BU5iiU2c7K1XTyquEbJLMG wrote: 51 of 51 committed in 58 attempts; none answered an error after committing; 2 refused "main moved"; 5 answered Internal Server Error with nothing committed (four under 4 s, one at 29.2 s). Commit time: median 7.9 s, longest 25.5 s. Status: timeout (service_ops_read, timeouts, 1h): 7 after the deploy, at 21:57:04, 21:59:11, 22:19:22, 22:21:00, 22:27:51, 22:28:12, 22:29:12, with memory up to 1,022 of 1,024 MB (requests 19f04b51, a task_open at step idempotency-record, 1,010 MB; 8fdea6dd, 1,022 MB). GitHub calls: /health read 4,142 at 22:18:45 and 2,978 at 22:29:20 over 68 commits on main, about 17 a commit, against 27 before and a target of 7.5; a 330-commit hour projects to about 5,600. Read from /health, not from github-calls lines, which no session could read. Criteria c12's target and c18 are missed and raised to the owner, who approved a follow-up node. Criteria for the plan step to refine: 1. Each of the seven killed invocations is named as a request or a checks run with its step log, or the plan says what evidence is missing. 2. Why memory reaches the 1,024 MB limit is named, and whether it causes the kills. 3. The calls one commit costs are tabulated from github-calls lines by place and family, and the families that make up the gap from 17 to 7.5 are named and cut. 4. A measured hour under load after the change: no Status: timeout, mean calls a commit recorded whichever way it falls (RU-019), the allowance never zero. 5. No new AWS resource and no change to the function's Timeout unless the owner agrees. 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
   - **The bare address redirecting to the UI** (P2-N309, done 2026-12-15) [majodali/project-orchestrator-service]
     A request for / answers a 302 whose Location is /view, at the owner's domain and at the execute-api address alike, because one route key serves both and the redirect names no host.
