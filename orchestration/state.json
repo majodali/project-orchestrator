@@ -65685,9 +65685,11 @@
         "Give it the same window walk in this node"
       ],
       "default": "Leave it to its own node once this change is proven",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1271 at close.",
+      "chosen": "Leave it to its own node once this change is proven",
+      "decided": "2026-12-17",
+      "rationale": "The owner, 2026-12-17, approving the attached assistant's recommendations of 2026-12-15 for D761-D775: the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Approve all fifteen",
       "standing": false,
       "source": null,
       "parked": true
