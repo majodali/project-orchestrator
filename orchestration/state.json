@@ -65797,9 +65797,11 @@
         "Lower the target"
       ],
       "default": "Close on the record and raise the remaining gap as its own ask",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1270 at close.",
+      "chosen": "Close on the record and raise the remaining gap as its own ask",
+      "decided": "2026-12-17",
+      "rationale": "The owner, 2026-12-17, approving the attached assistant's recommendations of 2026-12-15 for D761-D775: the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Approve all fifteen",
       "standing": false,
       "source": null,
       "parked": true
