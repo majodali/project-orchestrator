@@ -16268,10 +16268,7 @@
       "parent": "P2-N290",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1285: Thirteen criteria met: the domain is live and answers all four of criterion 1's reads, the tools list included. Criterion 10 not met — docs/ops-apply-first-run.md still records only P2-N233's run, with no run id, plan diff or approval for the four new Sids. Criterion 7's sign-in unexercised: no view token."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -53514,7 +53511,7 @@
       "id": "T1290",
       "node": "P2-N290",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MsYzjzo1bfGDe3Frqn",
@@ -53523,11 +53520,11 @@
         "out": null
       },
       "opened": "2026-12-17T00:36:19Z",
-      "closed": null,
+      "closed": "2026-12-17T00:46:52Z",
       "base": "042541d3f8e3af0e8b5e7b4f469ea8d9905fba12",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: record P2-N290's Ops apply run (id, plan diff naming the four new Sids, owner's approval) in docs/ops-apply-first-run.md to satisfy criterion 10.",
+      "ref": "fcd040f5075cfa99260d6b9ca395fceb99a487bd",
+      "pr": "majodali/project-orchestrator-service#262",
+      "summary": "Rework: added a \"P2-N290's run\" section to docs/ops-apply-first-run.md naming Ops apply run 49357553853 (triggered by #242's merge), its plan diff for the four new deploy-role Sids and three preview denials, the owner's operations-environment approval, and that no log names the account number beyond the existing role-to-assume echo. Closes criterion 10. Criterion 7's live half still needs the owner's view token.",
       "notes": null,
       "taken": "service"
     },
@@ -70169,6 +70166,16 @@
         "node": "P2-N307"
       },
       "text": "A decision that adds a dependency has no path onto the node: a planner may not write its own node's after, and task_close carries no after field. D770 stayed unapplied; criterion c11 carries it."
+    },
+    {
+      "id": "IE-326",
+      "at": "2026-12-17T00:46:52Z",
+      "source": "session",
+      "by": "session_015Vm2MsYzjzo1bfGDe3Frqn",
+      "place": {
+        "node": "P2-N290"
+      },
+      "text": "Browser checks' treeSkeletonCheck.ts failed once (reload-keeps-fold timing) on this doc-only PR, then passed clean on an unchanged re-run."
     }
   ],
   "flows": {
