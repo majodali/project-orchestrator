@@ -53284,6 +53284,27 @@
           "path": "test/opsRead.test.ts"
         }
       ]
+    },
+    {
+      "id": "T1285",
+      "node": "P2-N292",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MrP5Qid9EtfLVNuk7m",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-17T00:16:52Z",
+      "closed": null,
+      "base": "19fb0dbedd8dd961cfa36594f3d06b99c1c47b9c",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N290 \"UI served under the owner's domain\" against its fourteen criteria, re-measuring the six (1, 4, 6, 7, 10, 14) that needed the live domain after D762's boundary fix and D764's rework round.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
