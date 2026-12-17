@@ -16271,7 +16271,10 @@
       "parent": "P2-N290",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1285: Thirteen criteria met: the domain is live and answers all four of criterion 1's reads, the tools list included. Criterion 10 not met — docs/ops-apply-first-run.md still records only P2-N233's run, with no run id, plan diff or approval for the four new Sids. Criterion 7's sign-in unexercised: no view token."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -53291,7 +53294,7 @@
       "id": "T1285",
       "node": "P2-N292",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrP5Qid9EtfLVNuk7m",
@@ -53300,13 +53303,107 @@
         "out": null
       },
       "opened": "2026-12-17T00:16:52Z",
-      "closed": null,
+      "closed": "2026-12-17T00:30:37Z",
       "base": "19fb0dbedd8dd961cfa36594f3d06b99c1c47b9c",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N290 \"UI served under the owner's domain\" against its fourteen criteria, re-measuring the six (1, 4, 6, 7, 10, 14) that needed the live domain after D762's boundary fix and D764's rework round.",
+      "summary": "Thirteen criteria met: the domain is live and answers all four of criterion 1's reads, the tools list included. Criterion 10 not met — docs/ops-apply-first-run.md still records only P2-N233's run, with no run id, plan diff or approval for the four new Sids. Criterion 7's sign-in unexercised: no view token.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 10: docs/ops-apply-first-run.md records only P2-N233's run 47585969278. No run id, plan diff naming the four new Sids, or approval for P2-N290's Ops apply."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 7's live half needs the view token, which no fired session holds; it stays unassessed until the owner or an attached assistant signs in at the new address."
+        },
+        {
+          "kind": "process",
+          "text": "This session's HTTPS is re-signed by the agent egress proxy, so criterion 1's ssl_verify_result of 0 is against the proxy's chain, not the ACM certificate's. crt.sh answered 502."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/runbook.md's $ENDPOINT recipes name atdn9hupl2, the preview endpoint (PREVIEW_DEPLOYS, line 2112); the production execute-api host is 025si0pve6, as .mcp.json enlists."
+        },
+        {
+          "kind": "cost",
+          "text": "Criterion 14's $0.00/month is the recorded basis and expectation, not a bill: the domain went live 2026-12-17, so no billing period has closed with it live."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "/view 303 to /view/sign-in 200; /health 200 at 3eb679f; /mcp 401 bare, 200 with the token answering 38 tools. ssl_verify 0, but via the re-signing egress proxy."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "template.yaml 905-915: DomainName identical to the one DomainValidationOptions entry, ValidationMethod DNS, HostedZoneId the parameter, no SANs, wildcard or apex."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "Four resources at 905/917/936/949, each Condition: HasDomain; mapping DependsOn HttpApiApiGatewayDefaultStage, Stage $default; old comment deleted, replaced at line 234."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "preview.yml passes neither variable. Preview stack at atdn9hupl2 serves ff64f016 (after the merge), which its three Deny statements would have failed had it declared the four."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "Both parameters Default \"\"; deploy.sh 138-146 omits each when empty as HELD_STATE does; deploy.yml 72-73 reads both vars. grep in src/: two pre-existing hits, no literal host."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "DisableExecuteApiEndpoint set nowhere. Production 025si0pve6 answers /health 200 at 3eb679f, /mcp 401, /view 303. No .mcp.json, prompt or webhook touched; plan §5 lists each."
+        },
+        {
+          "id": "7",
+          "verdict": "not-assessed",
+          "text": "Source half met: cookie has no Domain attribute, guard compares the request's own host, CSP 'self' plus defaultMarkerOrigin(). The sign-in and write need the view token, held by no fired session."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "The four Sids in the deploy role and the boundary and no others new; three Deny statements in the preview document; COVERED_RESOURCE_TYPES rows 96-111 name all four types."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "jq -c . | wc -c = 7328, under 10,240, recorded whichever way it falls (RU-019); the boundary gains the same four; the runbook's paste step sits beside O11."
+        },
+        {
+          "id": "10",
+          "verdict": "not-met",
+          "text": "docs/ops-apply-first-run.md still records only T1013's run 47585969278 for P2-N233. No run id, no plan diff naming the four new Sids, no approval for P2-N290's apply. D764's rework writes it."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "Runbook 671 setup, 696 removal with what CloudFormation deletes, 708 cancel-in-the-console first; \"Which address to use\" names orchestrator.collab-build.net at 611."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "test/deployScriptOwnerDomain.test.ts asserts the omit-when-unset and omit-when-empty halves (100, 108) and Condition: HasDomain on each of the four resources (131-157)."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "4 deletions only: a deploy.sh line continuation and the comment criterion 3 replaces. No assertion weakened. #242's seven checks, #304 and #306 green. No service-owned file touched."
+        },
+        {
+          "id": "14",
+          "verdict": "met",
+          "text": "docs/runbook.md 1663-1673 records $0.00/month with its basis (all three resources free) and the Cost Explorer confirmation step (RU-019). No billing period has closed with the domain live."
+        }
+      ]
     },
     {
       "id": "T1286",
@@ -69952,6 +70049,26 @@
         "node": "P2-N300"
       },
       "text": "Auto-mode classifier refused npm install in a read-only clone of majodali/project-orchestrator (criterion 15's npm run check there), as 'Undermining Oversight'. Not retried."
+    },
+    {
+      "id": "IE-323",
+      "at": "2026-12-17T00:30:37Z",
+      "source": "session",
+      "by": "session_015Vm2MrP5Qid9EtfLVNuk7m",
+      "place": {
+        "node": "P2-N292"
+      },
+      "text": "The runbook's $ENDPOINT recipes name the preview host atdn9hupl2; two criterion-6 readings went to the preview stack before .mcp.json settled that production is 025si0pve6."
+    },
+    {
+      "id": "IE-324",
+      "at": "2026-12-17T00:30:37Z",
+      "source": "session",
+      "by": "session_015Vm2MrP5Qid9EtfLVNuk7m",
+      "place": {
+        "node": "P2-N292"
+      },
+      "text": "The egress proxy re-signs TLS, so no fired reviewer session can observe a real certificate chain; a criterion naming ssl_verify_result cannot be met strictly from here."
     }
   ],
   "flows": {
