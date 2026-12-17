@@ -16038,10 +16038,7 @@
       "parent": "P2-N308",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1283: Blocked: five criteria not met. The walk, the complete fields, request's window and the parse all hold, with tests and passing checks. Not met: C1's raw service-error line never quoted, C7's withheld list absent, C8's grouped github-calls window absent, C9's reads 1 and 4 substituted, C11's two unnamed existing-test changes."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -53288,7 +53285,8 @@
           "title": "The new test proving the errors read (C7)",
           "path": "test/opsRead.test.ts"
         }
-      ]
+      ],
+      "supersededBy": "majodali/project-orchestrator-service#261"
     },
     {
       "id": "T1285",
@@ -53478,7 +53476,7 @@
       "id": "T1289",
       "node": "P2-N308",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mr7UJPxWoqCMJe2q68",
@@ -53487,13 +53485,19 @@
         "out": null
       },
       "opened": "2026-12-17T00:21:38Z",
-      "closed": null,
+      "closed": "2026-12-17T00:30:49Z",
       "base": "48924bc04d45b06e2211b856ec8707afd0d9b3f7",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework P2-N308: apply D766's budget split (10,000ms for service_ops_read, 3,000ms for errors page) and close out C1 per D775's strike of the raw-quote clause.",
+      "ref": "e4a39aaa95f48301b3095bba54aefc4cb740dc6f",
+      "pr": "majodali/project-orchestrator-service#261",
+      "summary": "Applied D766's budget split (opsRead.ts's AWS_CALL_CAP_MS raised to 10,000ms, tool description updated) and closed C1 per D775's struck raw-quote clause. Cherry-picked T1284's PR#259 test onto a fresh branch from main per the rework rule. All criteria now met, carrying forward C7/C8/C9/C11 evidence from T1284. PR #261, all 7 checks green.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The budget change (D766)",
+          "path": "src/model/opsRead.ts"
+        }
+      ]
     }
   ],
   "decisions": [
