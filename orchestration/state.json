@@ -15568,7 +15568,10 @@
         "Does .claude/agents/devops.md say what the agent may read, that it holds no AWS credential and which role its sessions take tasks under, with the risk and vocabulary entries in place?"
       ],
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1288: Checked service_ops_read (patterns: errors, timeouts; window: 24h) per D773/D774: 0 events in each, same as T1277's 2026-12-15 reading. No natural occurrence exists yet for criteria 7/10; not provoking one, per D773. Held for the owner's own check (D774) and for a future natural occurrence."
+      },
       "start": "auto",
       "nextStep": "break down",
       "docs": {
@@ -53352,7 +53355,7 @@
       "id": "T1288",
       "node": "P2-N262",
       "step": "execute",
-      "status": "open",
+      "status": "blocked",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2MtADJpYSnWHdJHokea",
@@ -53361,11 +53364,11 @@
         "out": null
       },
       "opened": "2026-12-17T00:20:21Z",
-      "closed": null,
+      "closed": "2026-12-17T00:23:16Z",
       "base": "c630adf73f7afd5879d8fe922bcddbe01a3a1c84",
       "ref": null,
       "pr": null,
-      "summary": "Rework after needs-judgment: capture criterion 7 (a killed request shown on the deployed errors page) and criterion 10 (a devops diagnosis of a real error via service_ops_read), per D773/D774.",
+      "summary": "Checked service_ops_read (patterns: errors, timeouts; window: 24h) per D773/D774: 0 events in each, same as T1277's 2026-12-15 reading. No natural occurrence exists yet for criteria 7/10; not provoking one, per D773. Held for the owner's own check (D774) and for a future natural occurrence.",
       "notes": null,
       "taken": "service"
     },
@@ -69924,6 +69927,16 @@
         "node": "P2-N308"
       },
       "text": "task_close for T1284 on P2-N308 (execute) refused at 2026-12-15T00:58:04Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1284: summary has 68 words; at most 60"
+    },
+    {
+      "id": "IE-321",
+      "at": "2026-12-17T00:23:16Z",
+      "source": "session",
+      "by": "https://claude.ai/code/session_015Vm2MtADJpYSnWHdJHokea",
+      "place": {
+        "node": "P2-N262"
+      },
+      "text": "rework.pullRequests named project-orchestrator#266/#273/#274 (merged plan/specify/break-down docs), not T1277's failed round's PR project-orchestrator-service#255. Did not act on it."
     }
   ],
   "flows": {
