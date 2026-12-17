@@ -65703,9 +65703,11 @@
         "The fix tolerates all three shapes and the pull request names which the deployed log holds, read back once it is live"
       ],
       "default": "The fix tolerates all three shapes and the pull request names which the deployed log holds, read back once it is live",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1271 at close.",
+      "chosen": "The fix tolerates all three shapes and the pull request names which the deployed log holds, read back once it is live",
+      "decided": "2026-12-17",
+      "rationale": "The owner, 2026-12-17, approving the attached assistant's recommendations of 2026-12-15 for D761-D775: the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Approve all fifteen",
       "standing": false,
       "source": null,
       "parked": true
