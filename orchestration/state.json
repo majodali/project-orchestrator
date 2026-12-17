@@ -65667,9 +65667,11 @@
         "Keep 3,000 ms for the errors page's render and allow 10,000 ms for service_ops_read alone"
       ],
       "default": "Keep 3,000 ms as the total for one answer's AWS calls, answering complete false when it runs out",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1271 at close.",
+      "chosen": "Keep 3,000 ms for the errors page's render and allow 10,000 ms for service_ops_read alone",
+      "decided": "2026-12-17",
+      "rationale": "The owner, 2026-12-17, approving the attached assistant's recommendations of 2026-12-15 for D761-D775: option 3: 3,000 ms for the errors page, 10,000 ms for service_ops_read.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Approve all fifteen",
       "standing": false,
       "source": null,
       "parked": true
