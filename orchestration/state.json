@@ -66007,10 +66007,10 @@
     "P6": 77
   },
   "highlights": {
-    "text": "2026-12-14. Waiting on you in the assistant session: thirteen decisions (D730 to D742), six duplicate \"Repeat cause\" nodes to remove, pull request 316 to merge, and your four steps for orchestrator.collab-build.net against service pull request 242. Plan: 554 done, 12 in flight. The assistant checks every two hours for offered steps that were not fired.",
-    "at": "2026-12-14T10:51:25Z",
-    "session": "session_015Vm2MuBeQZve9M2xraAqcj",
-    "sha": "5167d6684cb87828b2bc0d6f41cf08142d82aadd"
+    "text": "Plan counts by stage: done 576, in-progress 16, waiting 11, gated 19, blocked 5, paused 4, actionable 5, in-flight 1. Most recently finished nodes: P2-N293 \"Offered steps fired without waiting for the next write\" (2026-12-17); P2-N306 \"Verification of Offered steps fired without waiting for the next write\" (2026-12-17); P2-N294 \"UI answering from its last reading when GitHub calls run low\" (2026-12-15).",
+    "at": "2026-12-17T00:17:14Z",
+    "session": "triager",
+    "sha": "8658d1d5cf2943c6c6d845eb18ac00856237be14"
   },
   "lines": {
     "P1": {
