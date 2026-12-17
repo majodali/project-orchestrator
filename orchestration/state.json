@@ -53305,6 +53305,27 @@
       "summary": "Verify P2-N290 \"UI served under the owner's domain\" against its fourteen criteria, re-measuring the six (1, 4, 6, 7, 10, 14) that needed the live domain after D762's boundary fix and D764's rework round.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1286",
+      "node": "P2-N307",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mr8f13HupxyfAhMrdY",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-17T00:19:07Z",
+      "closed": null,
+      "base": "8f973bccde68aa22c97107964cf7e725978a8237",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P2-N307: refine the ten criteria to the depth the execute step needs, set the fence, tools, acceptance check and next step, now that D770, D771 and D772 are answered.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
