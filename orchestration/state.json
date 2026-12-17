@@ -70312,6 +70312,16 @@
         "node": "P2-N292"
       },
       "text": "A reviewer cannot read a workflow run a criterion names: the service repository serves a fired session anonymous git reads only, and its GitHub API answers 403."
+    },
+    {
+      "id": "IE-328",
+      "at": "2026-12-17T01:32:13Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N307"
+      },
+      "text": "task_close for T1291 on P2-N307 (execute) refused at 2026-12-17T01:32:12Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1291: summary has 75 words; at most 60"
     }
   ],
   "flows": {
