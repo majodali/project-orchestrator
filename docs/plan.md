@@ -39,12 +39,11 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying]
 - Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service] [specified]
 
 ## In flight
 
-None.
+- UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying] — T1290
 
 ## In progress, children carry the work
 
