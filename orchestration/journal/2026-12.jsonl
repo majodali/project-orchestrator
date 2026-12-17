@@ -6669,3 +6669,4 @@
 {"ts":"2026-12-17T00:46:52Z","event":"step-offered","node":"P2-N292","step":"verify"}
 {"ts":"2026-12-17T00:47:03Z","event":"fired","node":"P2-N292","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":null,"offeredForSeconds":12}
 {"ts":"2026-12-17T00:47:03Z","event":"fired-session","node":"P2-N292","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","sessionId":"cse_015Vm2MreQebSshFxcBiFEKK","sessionUrl":"https://claude.ai/code/cse_015Vm2MreQebSshFxcBiFEKK"}
+{"ts":"2026-12-17T00:47:46Z","event":"state-written","task":"T1292","node":"P2-N292","stage":null,"role":null,"model":null,"session":"session_015Vm2MreQebSshFxcBiFEKK","ref":"5b0b2f2c2e22f3996137d47de438d2d28566626a","note":"task_open T1292 on P2-N292, verify: Verify P2-N290 (UI served under the owner's domain) against its fourteen criteria, measuring the six that need the live domain and criterion 10's Ops apply record."}
