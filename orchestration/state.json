@@ -17616,7 +17616,10 @@
         "by": "T1244"
       },
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "T1287: Scope changed during T1287: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Rework after D765. Rebased #249's commit (15aa8c6, criteria 1-13,15,17,18 already met) onto current main with no conflicts; no code changes needed. Removed criterion 14 from P2-N300's own criteria, since D765 moves that out-of-repo work to a child [cut]"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -53330,7 +53333,7 @@
       "id": "T1287",
       "node": "P2-N300",
       "step": "execute",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "implementer",
       "model": null,
       "session": "https://claude.ai/code/session_015Vm2MsvFvrHRfKA8QjfztR",
@@ -53339,11 +53342,11 @@
         "out": null
       },
       "opened": "2026-12-17T00:20:09Z",
-      "closed": null,
+      "closed": "2026-12-17T00:28:06Z",
       "base": "b2dba0d55c3e53a4ffa0a78de2563146525b1734",
       "ref": null,
-      "pr": null,
-      "summary": "Rework after D765: rebase PR #249's branch onto current main, open a fresh PR naming the superseded one; add a child node under P2-N300 in majodali/project-orchestrator for criterion 14's out-of-repo work.",
+      "pr": "majodali/project-orchestrator-service#260",
+      "summary": "Scope changed during T1287: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Rework after D765. Rebased #249's commit (15aa8c6, criteria 1-13,15,17,18 already met) onto current main with no conflicts; no code changes needed. Removed criterion 14 from P2-N300's own criteria, since D765 moves that out-of-repo work to a child [cut]",
       "notes": null,
       "taken": "service"
     },
@@ -69936,6 +69939,16 @@
         "node": "P2-N262"
       },
       "text": "rework.pullRequests named project-orchestrator#266/#273/#274 (merged plan/specify/break-down docs), not T1277's failed round's PR project-orchestrator-service#255. Did not act on it."
+    },
+    {
+      "id": "IE-322",
+      "at": "2026-12-17T00:28:06Z",
+      "source": "session",
+      "by": "https://claude.ai/code/session_015Vm2MsvFvrHRfKA8QjfztR",
+      "place": {
+        "node": "P2-N300"
+      },
+      "text": "Auto-mode classifier refused npm install in a read-only clone of majodali/project-orchestrator (criterion 15's npm run check there), as 'Undermining Oversight'. Not retried."
     }
   ],
   "flows": {
