@@ -16505,7 +16505,7 @@
       "kind": "work",
       "title": "Requests that finish under the time limit and commits under eight GitHub calls",
       "outcome": "No request or checks run is killed at the 29-second limit under load, and a commit on main costs at most 7.5 GitHub calls on average, both measured live.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N223",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -16573,6 +16573,25 @@
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-14 (\"1. Worked 2. Yes it should redirect. 3. All three approved as recommended. 4. Merged\"). P2-N289's two missed targets. Live measurements, 2026-12-14, service commit 8b85e0b (deployed 21:53:50 UTC), taken by the attached assistant. Fifty node_update writes on P2-N276's note (each 3,290 characters) and the restore, 22:18:52 to 22:29:08 UTC, while T1259, T1260, T1262, T1263, T1264 and a fire of trig_01BU5iiU2c7K1XTyquEbJLMG wrote: 51 of 51 committed in 58 attempts; none answered an error after committing; 2 refused \"main moved\"; 5 answered Internal Server Error with nothing committed (four under 4 s, one at 29.2 s). Commit time: median 7.9 s, longest 25.5 s. Status: timeout (service_ops_read, timeouts, 1h): 7 after the deploy, at 21:57:04, 21:59:11, 22:19:22, 22:21:00, 22:27:51, 22:28:12, 22:29:12, with memory up to 1,022 of 1,024 MB (requests 19f04b51, a task_open at step idempotency-record, 1,010 MB; 8fdea6dd, 1,022 MB). GitHub calls: /health read 4,142 at 22:18:45 and 2,978 at 22:29:20 over 68 commits on main, about 17 a commit, against 27 before and a target of 7.5; a 330-commit hour projects to about 5,600. Read from /health, not from github-calls lines, which no session could read. Criteria c12's target and c18 are missed and raised to the owner, who approved a follow-up node.\n\nCriteria for the plan step to refine:\n1. Each of the seven killed invocations is named as a request or a checks run with its step log, or the plan says what evidence is missing.\n2. Why memory reaches the 1,024 MB limit is named, and whether it causes the kills.\n3. The calls one commit costs are tabulated from github-calls lines by place and family, and the families that make up the gap from 17 to 7.5 are named and cut.\n4. A measured hour under load after the change: no Status: timeout, mean calls a commit recorded whichever way it falls (RU-019), the allowance never zero.\n5. No new AWS resource and no change to the function's Timeout unless the owner agrees.\n6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.",
       "estimateMinutes": 420
+    },
+    {
+      "id": "P2-N312",
+      "kind": "check",
+      "title": "Verification of Requests that finish under the time limit and commits under eight GitHub calls",
+      "outcome": "P2-N307 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N307",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n307-requests-under-the-limit.md",
+        "spec": "docs/specs/p2-n307-requests-under-the-limit.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N309",
@@ -53532,7 +53551,7 @@
       "id": "T1291",
       "node": "P2-N307",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrqbcJsEdo3NYiz86G",
@@ -53541,13 +53560,19 @@
         "out": null
       },
       "opened": "2026-12-17T00:37:31Z",
-      "closed": null,
+      "closed": "2026-12-17T01:32:47Z",
       "base": "5f300888cf1eb1e66e22450a00f242791e4664d3",
-      "ref": null,
-      "pr": null,
-      "summary": "Execute P2-N307: bound the two caches by bytes with LRU eviction, tabulate and cut a commit's GitHub calls toward 7.5, name the seven killed invocations, and measure memory vs timeouts.",
+      "ref": "c11463dbf043ebabc76d355ab47540ffcf672694",
+      "pr": "majodali/project-orchestrator-service#263",
+      "summary": "Bounded registerFetcher's two caches by bytes with LRU eviction (c3, tested). The seven 2026-12-14 kills are now unreachable (24h tool cap, c1), but the same failure reproduced today. Found c4/c6's github-calls measurement structurally blocked (zero-call log flood saturates the 200-event cap). Made no speculative cut (c5). Kept CHECKS_RUN_MARGIN_MS (c7). Checks pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Pull request: caches bounded by bytes, with LRU eviction, and the github-calls measurement obstacle",
+          "path": "src/planRegister/registerFetcher.ts"
+        }
+      ]
     },
     {
       "id": "T1292",
@@ -66250,6 +66275,30 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T1292 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D779",
+      "node": "P2-N307",
+      "question": "The github-calls log pattern cannot produce a complete reading at any window service_ops_read offers, today: a dense stream of zero-GitHub-call, un-narrowed \"place\":\"/mcp/:owner/:repo\" lines alone exhausts the 200-event answer cap in well under a minute, confirmed twice 20 minutes apart on two different hours (one with 60 commits, one with 24). This blocks P2-N307's own c4/c6 and any future use of this pattern. Should a follow-up node fix the github-calls logging itself (e.g. only log the line when a request made at least one real GitHub call, billed or not, carefully preserving P2-N294's answeredFromReading signal, which can itself be zero-call), or is a different approach preferred?",
+      "options": [],
+      "default": "Raise a follow-up node once this merges to make the github-calls log pattern complete-able within an hour; no logging change made in this pull request.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1291 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D780",
+      "node": "P2-N307",
+      "question": "Spec section 5 candidate 2 (each check kind re-reading the same missing journal month) is a real, low-risk fix (cache a confirmed-404 at a fixed sha+path the same way a hit is cached) but is not cut here since c5 forbids cutting without a table naming it, and the prior ask's obstacle means no such table exists. Once that is resolved, should this candidate be revisited directly, or folded into whichever node fixes the logging?",
+      "options": [],
+      "default": "Revisit as part of the same follow-up node the prior ask proposes, once its own table exists.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1291 at close.",
       "standing": false,
       "source": null
     }
