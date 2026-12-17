@@ -16583,7 +16583,10 @@
       "parent": "P2-N307",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1293: Failed: c4, c5 and c6 not met. No calls-per-commit table and no measured hour exist. The github-calls pattern cannot complete at any window service_ops_read offers: my own 1h read answered complete false, limit-reached, 200 zero-call lines over 107 seconds. c1, c2, c3, c7 to c11 met; all seven checks green."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -53691,7 +53694,7 @@
       "id": "T1293",
       "node": "P2-N312",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtSSd5grMSoNVdMoj7",
@@ -53700,13 +53703,100 @@
         "out": null
       },
       "opened": "2026-12-17T01:33:45Z",
-      "closed": null,
+      "closed": "2026-12-17T01:40:34Z",
       "base": "fbf6177544cab95bbf73a7310a7d39836ea1006f",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N307 against its criteria: requests finishing under the time limit and commits under eight GitHub calls.",
+      "summary": "Failed: c4, c5 and c6 not met. No calls-per-commit table and no measured hour exist. The github-calls pattern cannot complete at any window service_ops_read offers: my own 1h read answered complete false, limit-reached, 200 zero-call lines over 107 seconds. c1, c2, c3, c7 to c11 met; all seven checks green.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "c4: no tabulation of a commit's calls by place and family, no window of at least 60 commits on main, and no commit count recorded. Nothing to read the gap from 17 to 7.5 against."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "c6: no measured hour after the change. Neither target (no kills, mean at or under 7.5) has a number, so D772's close-on-the-record path has no record to close on."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "c5: the specification's three cut candidates are neither confirmed nor dropped. Each needs c4's table, which does not exist; D780 defers candidate 2 to a later node."
+        },
+        {
+          "kind": "defect",
+          "text": "service_ops_read's narrowest window is 1h and github-calls' 200-event cap covered 107 s of zero-call lines in my own read. The spec section 2's narrower sub-windows do not exist."
+        },
+        {
+          "kind": "defect",
+          "text": "That same read answered searched.from equal to searched.to (both 2026-12-17T01:37:45.889Z) on a limit-reached stop, so the answer names no covered range to walk back from."
+        },
+        {
+          "kind": "process",
+          "text": "c2's two groups come from unlike windows: timeouts over 6h (n=1), reports over a 19-minute recency-biased slice (n=178). The PR names the bias; the comparison is still between unlike samples."
+        },
+        {
+          "kind": "documentation",
+          "text": "Spec section 2 says the 2026-12-14 kills are still readable because the log group is undeclared. Retention is not the obstacle: the tool's 24h window cap is, which the same section names."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "c1",
+          "verdict": "met",
+          "text": "Not named; the criterion's own fallback is recorded — three reads narrowest-first, with complete, searched and stoppedBecause verbatim. 24h cannot reach 2026-12-14."
+        },
+        {
+          "id": "c2",
+          "verdict": "met",
+          "text": "Mechanism named from the source; timeout group median 625 MB, 0/1 above 900; non-timeout median 288 MB, 0/178; one sentence. Recorded whichever way it fell (RU-019)."
+        },
+        {
+          "id": "c3",
+          "verdict": "met",
+          "text": "BoundedCache in registerFetcher.ts: 128 MiB/8 MiB with bases, Buffer.byteLength, LRU until fit, over-ceiling refused evicting nothing, primeContentAtSha same path, comment corrected, 4 tests."
+        },
+        {
+          "id": "c4",
+          "verdict": "not-met",
+          "text": "No table by place and family, no window of 60+ commits, no commit count. Confirmed myself: github-calls at 1h answers complete false, limit-reached, 200 lines over 107 s."
+        },
+        {
+          "id": "c5",
+          "verdict": "not-met",
+          "text": "No cut made, which the criterion allows, but the spec's three candidates are neither confirmed nor dropped: without c4's table none can be. D780 defers candidate 2."
+        },
+        {
+          "id": "c6",
+          "verdict": "not-met",
+          "text": "No measured hour after the change. No kill count, no mean billed calls a commit, no x-ratelimit-remaining, no peak memory. The execute task itself ran 55 minutes."
+        },
+        {
+          "id": "c7",
+          "verdict": "met",
+          "text": "Kept at 13,000 ms, the reason recorded in src/checks/consumer.ts lines 54-61: c6's window does not exist and needs a deployment carrying this change."
+        },
+        {
+          "id": "c8",
+          "verdict": "met",
+          "text": "template.yaml, ops/ and .github/ untouched in the diff. MemorySize 1024, Timeout 29, VisibilityTimeout 30 at the PR head."
+        },
+        {
+          "id": "c9",
+          "verdict": "met",
+          "text": "Three files changed: src/checks/consumer.ts, src/planRegister/registerFetcher.ts, test/registerFetcher.test.ts. All inside the service-repo fence; no service-written file touched."
+        },
+        {
+          "id": "c10",
+          "verdict": "met",
+          "text": "The test diff is purely additive (+134, -0); consumer.ts changes a comment only. All seven checks success at c11463d, Browser checks included."
+        },
+        {
+          "id": "c11",
+          "verdict": "met",
+          "text": "Readings taken against 3eb679f, which the clone confirms is the merge of P2-N308's #258; live alias moved 2026-12-17T00:20:05.890Z, named in the PR."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -70395,6 +70485,26 @@
         "node": "P2-N307"
       },
       "text": "task_close for T1291 on P2-N307 (execute) refused at 2026-12-17T01:32:12Z: refused: the change would violate the state's invariants; nothing was committed.\nviolation 6 T1291: summary has 75 words; at most 60"
+    },
+    {
+      "id": "IE-329",
+      "at": "2026-12-17T01:40:34Z",
+      "source": "session",
+      "by": "session_015Vm2MtSSd5grMSoNVdMoj7",
+      "place": {
+        "node": "P2-N312"
+      },
+      "text": "A reviewer fired for a service-repo node cannot reach that repository's GitHub API: gh api answered 403 (not in scope) and api.github.com through the proxy answered 403. Read from a clone."
+    },
+    {
+      "id": "IE-330",
+      "at": "2026-12-17T01:40:34Z",
+      "source": "session",
+      "by": "session_015Vm2MtSSd5grMSoNVdMoj7",
+      "place": {
+        "node": "P2-N312"
+      },
+      "text": "PR #263's description is cut mid-c3 in both the claim's answer and plan_read, so the records for c4 to c11 were unreadable. I judged those from the diff, the commit message and D779/D780."
     }
   ],
   "flows": {

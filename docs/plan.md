@@ -42,10 +42,11 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
-- Verification of Requests that finish under the time limit and commits under eight GitHub calls (P2-N312) [majodali/project-orchestrator-service] [specified] — T1293
+None.
 
 ## In progress, children carry the work
 
@@ -64,7 +65,6 @@ Gated nodes:
 - Plan state held in the service's store and mirrored to git (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying]
-- Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service] [verifying]
 - Scheduled task prompts reduced to a few lines (P2-N265) [broken-down]
 
 ## Waiting on a dependency
@@ -86,6 +86,7 @@ Gated nodes:
 - Blind review with no route to the worker's account (P6-N068) [verifying] — T1227: No work in majodali/project-orchestrator remains for criterion 1 (and criterion 9): both trace to src/stateTools.ts in majodali/project-orchestrator-service, owned by child P6-N076 (stage planned, nextStep execute, out of this repository's scope per the One Repository rule). D734 on P6-N073 already asks the owner how P6-N073 should wait for P6-N076; nothing new to add. Confirmed no other criterion regressed.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying] — T1288: Checked service_ops_read (patterns: errors, timeouts; window: 24h) per D773/D774: 0 events in each, same as T1277's 2026-12-15 reading. No natural occurrence exists yet for criteria 7/10; not provoking one, per D773. Held for the owner's own check (D774) and for a future natural occurrence.
+- Verification of Requests that finish under the time limit and commits under eight GitHub calls (P2-N312) [majodali/project-orchestrator-service] [specified] — T1293: Failed: c4, c5 and c6 not met. No calls-per-commit table and no measured hour exist. The github-calls pattern cannot complete at any window service_ops_read offers: my own 1h read answered complete false, limit-reached, 200 zero-call lines over 107 seconds. c1, c2, c3, c7 to c11 met; all seven checks green.
 
 ## Paused by a hold or a park above
 
@@ -704,7 +705,7 @@ Documents: [plan](plans/orchestration-service.md).
     No request or checks run is killed at the 29-second limit under load, and a commit on main costs at most 7.5 GitHub calls on average, both measured live.
     [plan](plans/p2-n307-requests-under-the-limit.md), [spec](specs/p2-n307-requests-under-the-limit.md) · 4 open decisions
     Note: Added at the owner's instruction, 2026-12-14 ("1. Worked 2. Yes it should redirect. 3. All three approved as recommended. 4. Merged"). P2-N289's two missed targets. Live measurements, 2026-12-14, service commit 8b85e0b (deployed 21:53:50 UTC), taken by the attached assistant. Fifty node_update writes on P2-N276's note (each 3,290 characters) and the restore, 22:18:52 to 22:29:08 UTC, while T1259, T1260, T1262, T1263, T1264 and a fire of trig_01BU5iiU2c7K1XTyquEbJLMG wrote: 51 of 51 committed in 58 attempts; none answered an error after committing; 2 refused "main moved"; 5 answered Internal Server Error with nothing committed (four under 4 s, one at 29.2 s). Commit time: median 7.9 s, longest 25.5 s. Status: timeout (service_ops_read, timeouts, 1h): 7 after the deploy, at 21:57:04, 21:59:11, 22:19:22, 22:21:00, 22:27:51, 22:28:12, 22:29:12, with memory up to 1,022 of 1,024 MB (requests 19f04b51, a task_open at step idempotency-record, 1,010 MB; 8fdea6dd, 1,022 MB). GitHub calls: /health read 4,142 at 22:18:45 and 2,978 at 22:29:20 over 68 commits on main, about 17 a commit, against 27 before and a target of 7.5; a 330-commit hour projects to about 5,600. Read from /health, not from github-calls lines, which no session could read. Criteria c12's target and c18 are missed and raised to the owner, who approved a follow-up node. Criteria for the plan step to refine: 1. Each of the seven killed invocations is named as a request or a checks run with its step log, or the plan says what evidence is missing. 2. Why memory reaches the 1,024 MB limit is named, and whether it causes the kills. 3. The calls one commit costs are tabulated from github-calls lines by place and family, and the families that make up the gap from 17 to 7.5 are named and cut. 4. A measured hour under load after the change: no Status: timeout, mean calls a commit recorded whichever way it falls (RU-019), the allowance never zero. 5. No new AWS resource and no change to the function's Timeout unless the owner agrees. 6. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint and format pass.
-    - check: **Verification of Requests that finish under the time limit and commits under eight GitHub calls** (P2-N312, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of Requests that finish under the time limit and commits under eight GitHub calls** (P2-N312, specified, blocked: T1293: Failed: c4, c5 and c6 not met. No calls-per-commit table and no measured hour exist. The github-calls pattern cannot complete at any window service_ops_read offers: my own 1h read answered complete false, limit-reached, 200 zero-call lines over 107 seconds. c1, c2, c3, c7 to c11 met; all seven checks green.) [majodali/project-orchestrator-service]
       P2-N307 is verified against its outcome.
       [plan](plans/p2-n307-requests-under-the-limit.md), [spec](specs/p2-n307-requests-under-the-limit.md)
   - **The bare address redirecting to the UI** (P2-N309, done 2026-12-15) [majodali/project-orchestrator-service]
