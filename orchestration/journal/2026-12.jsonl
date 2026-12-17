@@ -6609,3 +6609,4 @@
 {"ts":"2026-12-17T00:15:38Z","event":"step-offered","node":"P2-N300","step":"execute"}
 {"ts":"2026-12-17T00:15:44Z","event":"state-written","task":null,"node":"P2-N308","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"a4d3cad841c2000caef85089ae2425b1fdfd8893","note":"decision_close D766: Keep 3,000 ms for the errors page's render and allow 10,000 ms for service_ops_read alone [no task; the owner's instruction: \"Approve all fifteen\"]"}
 {"ts":"2026-12-17T00:15:49Z","event":"fired","node":"P2-N292","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
+{"ts":"2026-12-17T00:15:49Z","event":"fired-session","node":"P2-N292","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","sessionId":"cse_015Vm2MrP5Qid9EtfLVNuk7m","sessionUrl":"https://claude.ai/code/cse_015Vm2MrP5Qid9EtfLVNuk7m"}
