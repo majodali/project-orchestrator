@@ -65614,9 +65614,11 @@
         "Leave the node unheld and let verify re-offer each time, accepting a session per round"
       ],
       "default": "Apply the hold to P2-N292, lifting it once orchestrator.collab-build.net resolves",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1262 at close.",
+      "chosen": "Leave the node unheld and let verify re-offer each time, accepting a session per round",
+      "decided": "2026-12-17",
+      "rationale": "The owner, 2026-12-17, approving the attached assistant's recommendations of 2026-12-15 for D761-D775: no hold: the domain has been live since 2026-12-14, so the next verify round can measure it.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Approve all fifteen",
       "standing": false,
       "source": null
     },
