@@ -53553,7 +53553,7 @@
       "id": "T1292",
       "node": "P2-N292",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MreQebSshFxcBiFEKK",
@@ -53562,13 +53562,99 @@
         "out": null
       },
       "opened": "2026-12-17T00:47:46Z",
-      "closed": null,
+      "closed": "2026-12-17T00:58:29Z",
       "base": "5b0b2f2c2e22f3996137d47de438d2d28566626a",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N290 (UI served under the owner's domain) against its fourteen criteria, measuring the six that need the live domain and criterion 10's Ops apply record.",
+      "summary": "Round 7: thirteen criteria met, one not assessed, none not met. Criterion 10's Ops apply record is written and in form at #262, seven checks green. Criterion 7's live half — a sign-in and one write through the view at the new address — cannot be exercised or detected by a fired session. Asked.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "Criterion 7's live half cannot be assessed by a fired session: none holds the view token, and neither the journal nor service_ops_read records a request's host."
+        },
+        {
+          "kind": "process",
+          "text": "Ops apply run 49357553853's own logs were unreadable: gh api and api.github.com both answered HTTP 403, GitHub API access to the service repository not enabled for this session."
+        },
+        {
+          "kind": "cost",
+          "text": "Criterion 14's $0.00/month is derived from AWS published pricing, not a bill: no billing period has closed with the domain live, which it became 2026-12-17."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "All four reads recorded at the domain 00:49-00:51Z; TLS chain seen is the egress proxy's, recorded as a caveat."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "template.yaml 905-915: identical DomainName reference, DNS validation, no SANs, no wildcard, no apex."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "Four resources at 905/917/936/949, each Condition: HasDomain; old comment gone; sam validate --lint green."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "preview.yml passes neither variable; preview serves ff64f016, which contains da5766c and declares all four."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "Both parameters default empty, omitted when unset by deploy.sh 138-145, read from vars in deploy.yml 72-73."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "DisableExecuteApiEndpoint unset; 025si0pve6 answers /health 200, /mcp 401, /view 303 at the same commit 3eb679f."
+        },
+        {
+          "id": "7",
+          "verdict": "not-assessed",
+          "text": "Source half met. Live half needs the view token no fired session holds; no record ties a view write to a host."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "Exactly four Sids added vs base ea4fcb3, matching the specification's section 2; identical in the boundary."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "jq -c | wc -c = 7328, under 10,240 (RU-019); boundary has the same four; runbook 671-695 gives the paste step."
+        },
+        {
+          "id": "10",
+          "verdict": "met",
+          "text": "#262 writes the record in the document's own form; trigger time and the role's AWS state corroborated; run log unread."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "Runbook 696 removal, 708 cancel-in-console, 600-620 names the new address."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "test/deployScriptOwnerDomain.test.ts asserts both halves in deployScriptHeldState.test.ts's form."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "#262 is one docs file, no test touched; seven checks green; no service-owned file changed in either repository."
+        },
+        {
+          "id": "14",
+          "verdict": "met",
+          "text": "$0.00/month with its method and conclusion recorded (RU-019); derived from published pricing, no billing period closed."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -66147,6 +66233,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D778",
+      "node": "P2-N292",
+      "question": "Criterion 7's live half - a sign-in and one write through the view at https://orchestrator.collab-build.net/view - is P2-N290's last unassessed criterion, after six rounds. No fired session holds the view token (a credential distinct from the MCP bearer token, V16), and nothing in the journal or the service's masked log records a request's host, so even a sign-in already made cannot be tied to the new address from a verification. Round 6 put this to you outside the close, where it gated nothing and the node re-offered verify into the same wall. How is it settled?",
+      "options": [
+        "You sign in at https://orchestrator.collab-build.net/view and close one decision or take one node action there, then say so; the next verify round records it on your word and closes P2-N290",
+        "An attached assistant session, which holds the view token, exercises the sign-in and one write at the new address and records the reading; the next verify round reads that record",
+        "Strike criterion 7's live half as unmeasurable by a fired verification and close the node on its source half alone, recording why"
+      ],
+      "default": "You sign in at https://orchestrator.collab-build.net/view and close one decision there; the next verify round records it on your word and closes P2-N290.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1292 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -70197,6 +70299,16 @@
         "node": "P2-N290"
       },
       "text": "Browser checks' treeSkeletonCheck.ts failed once (reload-keeps-fold timing) on this doc-only PR, then passed clean on an unchanged re-run."
+    },
+    {
+      "id": "IE-327",
+      "at": "2026-12-17T00:58:29Z",
+      "source": "session",
+      "by": "session_015Vm2MreQebSshFxcBiFEKK",
+      "place": {
+        "node": "P2-N292"
+      },
+      "text": "A reviewer cannot read a workflow run a criterion names: the service repository serves a fired session anonymous git reads only, and its GitHub API answers 403."
     }
   ],
   "flows": {
