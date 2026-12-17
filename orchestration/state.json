@@ -65843,9 +65843,11 @@
       "question": "C1 asks for the raw message of one matched service-error line, quoted as the log holds it. D768 (open, parked, from the plan step) already defaults instead to \"the fix tolerates all three shapes\" — T1279 took that default, and this round confirms it is now the shipped behaviour, which makes the raw quote unreachable through the sanctioned service_ops_read path (no session holds an AWS credential, and the tool withholds exactly the unrecognised line that would settle it; confirmed again this round — zero service-error events on the preview stack over the last 24 hours to quote even if it exposed raw text). Do you paste one raw service-error line from the CloudWatch console now, closing D768 with its first option so a further rework can quote it verbatim and meet C1 as written; or strike C1's raw-quote clause, since D768's own shipped default makes it unmeetable through the only path a session has?",
       "options": [],
       "default": "Strike C1's raw-quote clause; D768's own default (tolerate three shapes) stands as sufficient, and C1 is met by the three single-call causes alone",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1284 at close.",
+      "chosen": "Strike C1's raw-quote clause; D768's own default (tolerate three shapes) stands as sufficient, and C1 is met by the three single-call causes alone",
+      "decided": "2026-12-17",
+      "rationale": "The owner, 2026-12-17, approving the attached assistant's recommendations of 2026-12-15 for D761-D775: the default: the raw-quote clause of criterion C1 is struck.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Approve all fifteen",
       "standing": false,
       "source": null
     }
