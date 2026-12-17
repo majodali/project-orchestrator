@@ -65815,9 +65815,11 @@
         "Approve a specific provocation method for the next rework"
       ],
       "default": "Wait for a natural occurrence; the next rework records it, whichever way it falls (RU-019), as soon as one appears on the preview's errors page or in service_ops_read's own reads.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1277 at close.",
+      "chosen": "Wait for a natural occurrence; the next rework records it, whichever way it falls (RU-019), as soon as one appears on the preview's errors page or in service_ops_read's own reads.",
+      "decided": "2026-12-17",
+      "rationale": "The owner, 2026-12-17, approving the attached assistant's recommendations of 2026-12-15 for D761-D775: the default.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Approve all fifteen",
       "standing": false,
       "source": null
     },
