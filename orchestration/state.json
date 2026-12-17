@@ -53326,6 +53326,27 @@
       "summary": "Specify P2-N307: refine the ten criteria to the depth the execute step needs, set the fence, tools, acceptance check and next step, now that D770, D771 and D772 are answered.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1287",
+      "node": "P2-N300",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "https://claude.ai/code/session_015Vm2MsvFvrHRfKA8QjfztR",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-17T00:20:09Z",
+      "closed": null,
+      "base": "b2dba0d55c3e53a4ffa0a78de2563146525b1734",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework after D765: rebase PR #249's branch onto current main, open a fresh PR naming the superseded one; add a child node under P2-N300 in majodali/project-orchestrator for criterion 14's out-of-repo work.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
