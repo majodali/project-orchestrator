@@ -65597,9 +65597,11 @@
         "Clear both repository variables for now, leaving the stack on the execute-api address, and return to the domain when the boundary is settled"
       ],
       "default": "Compare the console's default boundary version with ops/iam/operations-boundary.policy.json, paste a version carrying all four statements as the file gives them with <REGION> and <ACCOUNT_ID> substituted, make it default, then re-run Deploy",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1262 at close.",
+      "chosen": "Compare the boundary's default version in the console with ops/iam/operations-boundary.policy.json, paste a version carrying all four statements exactly as that file gives them (substituting <REGION> and <ACCOUNT_ID> in AcmCertificateLifecycle, line 203), make it the default version, then re-run Deploy",
+      "decided": "2026-12-17",
+      "rationale": "The owner, 2026-12-17, approving the attached assistant's recommendations of 2026-12-15 for D761-D775: already done: the live boundary named the placeholder hosted zone id; the owner corrected it on 2026-12-14 and Deploy succeeded; orchestrator.collab-build.net is live.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Approve all fifteen",
       "standing": false,
       "source": null
     },
