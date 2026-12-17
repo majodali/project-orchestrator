@@ -17593,10 +17593,6 @@
           "text": "The node page (src/view/nodePage.ts) shows, on a decision closed this way, who answered and the decision it was closed under, as a link to that decision, in a span marked data-approved-by, and shows no owner's words. A preview check covers it, as the landing decision check covers today's fields."
         },
         {
-          "id": "14",
-          "text": "In majodali/project-orchestrator, as this node's second execute task after the service change deploys: docs/process/task-loop.md and docs/process/state-model.md state the fourth authority and the field; the role pages under .claude/agents/ say when a session cites rather than asks, with node plugin/scripts/sync_agents.ts --check clean; docs/vocabulary.md gains no row, approvedBy being a term the project already carries (D430); package.json's project-orchestrator-service pin moves from 081b3f7d to the deployed commit; and npm run check passes."
-        },
-        {
           "id": "15",
           "text": "No assertion in an existing test is removed or weakened; an expectation the new behaviour forces may be updated, each one named in the pull request. npm run build, npm test, npm run lint and npm run format pass in majodali/project-orchestrator-service; npm run check passes in majodali/project-orchestrator."
         },
@@ -17629,7 +17625,7 @@
       },
       "added": "2026-12-14T18:17:11Z",
       "done": null,
-      "note": "Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended, add the deploy-fix node.\"). Standing D423 lets the attached assistant close some decisions unasked. The only way to make that write today is to pass ownerInstruction with the owner's words from the day the trial began. On 2026-12-14 the session's permission check refused that, rightly: those words were not said about the decision being closed. The assistant has brought every decision to the owner since.\n\nCriteria for the plan step to refine:\n1. decision_close accepts a reference to a standing decision in place of ownerInstruction, only where that decision is closed, standing, and names who may use it.\n2. The closed decision records the standing decision it was closed under and the session, and shows both in the UI; it carries no ownerWords.\n3. The exclusions D423 lists are stated in the tool's description; the service enforces those it can check (a new term, a parked ask excluded or not, as the plan decides).\n4. A reversal by the owner pauses the rule (the 2026-12-08 addition): the plan says how the service knows.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format pass.",
+      "note": "Added at the owner's instruction, 2026-12-14 (\\\"All asks agreed as recommended, add the deploy-fix node.\\\"). Standing D423 lets the attached assistant close some decisions unasked. The only way to make that write today is to pass ownerInstruction with the owner's words from the day the trial began. On 2026-12-14 the session's permission check refused that, rightly: those words were not said about the decision being closed. The assistant has brought every decision to the owner since.\n\nD765 (2026-12-17): once #249 merges and deploys, add a child node under P2-N300 in majodali/project-orchestrator carrying the dropped criterion's work (docs/process/task-loop.md and docs/process/state-model.md state the fourth authority and the field; the role pages under .claude/agents/ say when a session cites rather than asks, with node plugin/scripts/sync_agents.ts --check clean; docs/vocabulary.md gains no row, approvedBy already a term the project carries (D430); package.json's project-orchestrator-service pin moves from 081b3f7d to the deployed commit). The attached assistant adds that child once the deploy lands — not gated on this node's own close.",
       "estimateMinutes": 180
     },
     {
