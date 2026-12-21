@@ -53800,6 +53800,27 @@
           "text": "Readings taken against 3eb679f, which the clone confirms is the merge of P2-N308's #258; live alias moved 2026-12-17T00:20:05.890Z, named in the PR."
         }
       ]
+    },
+    {
+      "id": "T1294",
+      "node": "P2-N307",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mte1e8G1988DY1wHav",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-21T02:08:15Z",
+      "closed": null,
+      "base": "1bba177ead4b22ac59bdd49e5876766d68b6f241",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of P2-N307: address c4/c5/c6 (calls-per-commit table, cut decisions, measured hour) per D776/D779/D780, branching from PR #263's head.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
