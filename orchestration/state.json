@@ -16586,10 +16586,7 @@
       "parent": "P2-N307",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1293: Failed: c4, c5 and c6 not met. No calls-per-commit table and no measured hour exist. The github-calls pattern cannot complete at any window service_ops_read offers: my own 1h read answered complete false, limit-reached, 200 zero-call lines over 107 seconds. c1, c2, c3, c7 to c11 met; all seven checks green."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -53581,7 +53578,8 @@
           "title": "Pull request: caches bounded by bytes, with LRU eviction, and the github-calls measurement obstacle",
           "path": "src/planRegister/registerFetcher.ts"
         }
-      ]
+      ],
+      "supersededBy": "majodali/project-orchestrator-service#264"
     },
     {
       "id": "T1292",
@@ -53808,7 +53806,7 @@
       "id": "T1294",
       "node": "P2-N307",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mte1e8G1988DY1wHav",
@@ -53817,13 +53815,19 @@
         "out": null
       },
       "opened": "2026-12-21T02:08:15Z",
-      "closed": null,
+      "closed": "2026-12-21T03:50:42Z",
       "base": "1bba177ead4b22ac59bdd49e5876766d68b6f241",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of P2-N307: address c4/c5/c6 (calls-per-commit table, cut decisions, measured hour) per D776/D779/D780, branching from PR #263's head.",
+      "ref": "57fb2dce07858c3ca5d2f1351980183fb0193d99",
+      "pr": "majodali/project-orchestrator-service#264",
+      "summary": "Rebuilt c4's calls-per-commit table (12.603 billed/commit, 73 commits, 89 min, walked in sub-windows since no single read ever completes) and cut candidate 1 (cache a known 404). Candidates 2/3 confirmed by the table, deferred to D780's follow-up node. c6 needs deploy first; asks propose D699's pattern. PR #264, all 7 checks green, clean.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The pull request: calls-per-commit table, the first cut, and the c6 asks",
+          "path": "src/planRegister/registerFetcher.ts"
+        }
+      ]
     },
     {
       "id": "T1295",
@@ -66559,6 +66563,39 @@
       "ownerWords": null,
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D781",
+      "node": "P2-N307",
+      "question": "c6 (the measured hour after the change) cannot be taken inside this execute task: the change it measures is this pull request's own commit, not deployed until the pull request merges, which follows verification, which follows this close. Should the attached assistant take the post-deploy measured hour once this merges and deploys, and record it directly on P2-N307 with no follow-up task — the same resolution D699 gave P2-N276's identical criteria 9, 12 and 13?",
+      "options": [
+        "Yes, the D699 pattern: attached assistant measures post-deploy, records on the node, no follow-up task",
+        "No: open a follow-up task on this node instead",
+        "No: strike or reword c6"
+      ],
+      "default": "Yes: the attached assistant measures after deploy, by the same load method (D777), and records it directly on P2-N307; no follow-up task.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1294 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D782",
+      "node": "P2-N307",
+      "question": "Candidate 3 (ref answers not reused across a write's own checks) is confirmed by this round's table (ref, billed, 2.795/commit, exceeding 1) but not cut in this pull request: I treated it as joining candidate 2 in the follow-up node D780 already deferred, since both are the same class of fix (a shared, per-invocation resolution threaded through the four post-commit checks, the way P2-N276's lazyStatePair already threads shared state) and both now have the same table behind them. Does that extension of D780 to candidate 3 hold, or should candidate 3 be cut now in a rework instead?",
+      "options": [
+        "Extend D780: candidate 3 joins candidate 2 in the follow-up node",
+        "Cut candidate 3 now, in a rework of this pull request"
+      ],
+      "default": "Candidate 3 joins candidate 2 in the same follow-up node (extending D780).",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1294 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
@@ -70679,6 +70716,16 @@
         "node": "P2-N292"
       },
       "text": "The egress proxy re-signs TLS, so criterion 1's own ssl_verify_result reads the proxy's chain; no fired session can observe an ACM certificate chain directly."
+    },
+    {
+      "id": "IE-334",
+      "at": "2026-12-21T03:50:42Z",
+      "source": "session",
+      "by": "session_015Vm2Mte1e8G1988DY1wHav",
+      "place": {
+        "node": "P2-N307"
+      },
+      "text": "service_ops_read's searched.from/searched.to both always equal \"now\" on stoppedBecause:limit-reached (confirmed again, P2-N308); no gap-free resume cursor without tracking event ts by hand."
     }
   ],
   "flows": {
