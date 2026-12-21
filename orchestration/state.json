@@ -66414,9 +66414,11 @@
         "Strike criterion 7's live half as unmeasurable by a fired verification and close the node on its source half alone, recording why"
       ],
       "default": "You sign in at https://orchestrator.collab-build.net/view and close one decision there; the next verify round records it on your word and closes P2-N290.",
-      "chosen": null,
-      "decided": null,
+      "chosen": "You sign in at https://orchestrator.collab-build.net/view and close one decision there; the next verify round records it on your word and closes P2-N290.",
+      "decided": "2026-12-21",
       "rationale": "Asked by T1292 at close.",
+      "answeredBy": "view",
+      "ownerWords": null,
       "standing": false,
       "source": null
     },
