@@ -6776,3 +6776,4 @@
 {"ts":"2026-12-21T03:50:49Z","event":"state-written","task":"T1294","node":"P2-N307","stage":null,"role":null,"model":null,"session":"cost hook, session 519c7dfd-b54e-5fb5-bb9c-562f645d1319","ref":"dbc5fb9da6870e8a2ad8d75a39958afcb337d4be","note":"task_cost T1294: 350 in, 191993 out, 55837683 cache read, 567624 cache write, claude-sonnet-5 (transcript)"}
 {"ts":"2026-12-21T03:50:51Z","event":"fired","node":"P2-N312","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"session_015Vm2Mte1e8G1988DY1wHav","offeredForSeconds":9}
 {"ts":"2026-12-21T03:50:51Z","event":"fired-session","node":"P2-N312","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","sessionId":"cse_015Vm2Ms19LGrxtQUHabsw3Z","sessionUrl":"https://claude.ai/code/cse_015Vm2Ms19LGrxtQUHabsw3Z"}
+{"ts":"2026-12-21T03:51:23Z","event":"triager-fired","events":["decision-opened","second-failed-verification"],"task":"trig_01ExQeRspHhmCVSCx2t4dL1N","session":"session_015Vm2Mte1e8G1988DY1wHav"}
