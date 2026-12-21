@@ -66355,9 +66355,11 @@
         "Add after: P2-N308 in the view as well, so the service itself holds the node until P2-N308 is done"
       ],
       "default": "Let criterion c11 carry it alone and leave after empty",
-      "chosen": null,
-      "decided": null,
+      "chosen": "Let criterion c11 carry it alone and leave after empty",
+      "decided": "2026-12-21",
       "rationale": "Asked by T1286 at close.",
+      "answeredBy": "view",
+      "ownerWords": null,
       "standing": false,
       "source": null,
       "parked": true

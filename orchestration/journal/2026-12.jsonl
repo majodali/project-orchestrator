@@ -6692,3 +6692,4 @@
 {"ts":"2026-12-17T12:19:32Z","event":"triager-fired","events":["decision-opened","second-failed-verification"],"task":"trig_01ExQeRspHhmCVSCx2t4dL1N","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
 {"ts":"2026-12-17T12:19:51Z","event":"triager-fired","events":["decision-opened","second-failed-verification"],"task":"trig_01ExQeRspHhmCVSCx2t4dL1N","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
 {"ts":"2026-12-18T23:57:51Z","event":"state-written","task":null,"node":null,"stage":null,"role":null,"model":null,"session":"triager","ref":"39d3957cc1010d3e3e1a38e947274dfb1526cb82","note":"highlights_set: 228 character(s)"}
+{"ts":"2026-12-21T02:05:09Z","event":"state-written","task":null,"node":"P2-N307","stage":null,"role":null,"model":null,"session":"the owner, in the view","ref":"7c322849333a2571923084a66a9d59b973c483de","note":"decision_close D776: Let criterion c11 carry it alone and leave after empty","kind":"decision-close"}
