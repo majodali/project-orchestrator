@@ -6697,3 +6697,4 @@
 {"ts":"2026-12-21T02:06:43Z","event":"state-written","task":null,"node":"P2-N307","stage":null,"role":null,"model":null,"session":"the owner, in the view","ref":"342dfe74c60f619d45237e4d29ad08ed02b332af","note":"decision_close D780: Revisit as part of the same follow-up node the prior ask proposes, once its own table exists.","kind":"decision-close"}
 {"ts":"2026-12-21T02:06:43Z","event":"step-offered","node":"P2-N307","step":"execute"}
 {"ts":"2026-12-21T02:06:50Z","event":"fired","node":"P2-N307","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","session":"the owner, in the view","offeredForSeconds":7}
+{"ts":"2026-12-21T02:06:50Z","event":"fired-session","node":"P2-N307","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","sessionId":"cse_015Vm2Mte1e8G1988DY1wHav","sessionUrl":"https://claude.ai/code/cse_015Vm2Mte1e8G1988DY1wHav"}
