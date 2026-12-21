@@ -6703,3 +6703,4 @@
 {"ts":"2026-12-21T02:08:27Z","event":"triager-fired","events":["decision-opened","second-failed-verification","highlights-stale"],"task":"trig_01ExQeRspHhmCVSCx2t4dL1N","session":"session_015Vm2Mte1e8G1988DY1wHav"}
 {"ts":"2026-12-21T02:08:35Z","event":"state-written","task":null,"node":"P2-N292","stage":null,"role":null,"model":null,"session":"the owner, in the view","ref":"28c53e90f61565daae85c169dde99080e5b72e3d","note":"decision_close D778: You sign in at https://orchestrator.collab-build.net/view and close one decision there; the next verify round records it on your word and closes P2-N290.","kind":"decision-close"}
 {"ts":"2026-12-21T02:08:35Z","event":"step-offered","node":"P2-N292","step":"verify"}
+{"ts":"2026-12-21T02:08:41Z","event":"fired","node":"P2-N292","step":"verify","task":"trig_01NAdmvA9ib1UZAeLBe8p7mj","session":"the owner, in the view","offeredForSeconds":6}
