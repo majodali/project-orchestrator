@@ -66620,10 +66620,10 @@
     "P6": 77
   },
   "highlights": {
-    "text": "Open decisions: 5 (D776-D780, all on P2-N307 except D778 on P2-N292). None closed by the triager. D778: P2-N290's live sign-in criterion unassessed after six verify rounds. Counts by stage and recent finishes not read this hour.",
-    "at": "2026-12-18T23:57:51Z",
+    "text": "Plan counts by stage: done 576, in-progress 16, waiting 11, gated 20, blocked 4, paused 8, actionable 2, in-flight 1. Most recently finished nodes: P2-N293 \"Offered steps fired without waiting for the next write\" (2026-12-17); P2-N306 \"Verification of Offered steps fired without waiting for the next write\" (2026-12-17); P2-N294 \"UI answering from its last reading when GitHub calls run low\" (2026-12-15).",
+    "at": "2026-12-21T02:09:02Z",
     "session": "triager",
-    "sha": "39d3957cc1010d3e3e1a38e947274dfb1526cb82"
+    "sha": "2809cc508e2de909cc0d1681dca72fc15aa0c6f2"
   },
   "lines": {
     "P1": {
