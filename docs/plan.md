@@ -27,6 +27,8 @@ Gated nodes:
 - Scratch project that compares review regimes (P2-N051): Held by the owner, 2026-11-21, until the discussion of what the test includes is settled: outcomes in place of planned deliverables, larger leaf nodes, and one review for several nodes
 - First IAM change applied from source control with containment proven (P2-N233) [majodali/project-orchestrator-service]: held for: parked decision(s) D650 open on P2-N233; the merge rule owner-approves on P2-N233
 - Verification of First IAM change applied from source control with containment proven (P2-N260) [majodali/project-orchestrator-service]: held for: parked decision(s) D650 open on P2-N233; the merge rule owner-approves on P2-N233
+- UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service]: held for: the merge rule owner-approves on P2-N290
+- Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service]: held for: the merge rule owner-approves on P2-N290
 - The stored prompts' rules on the role pages (P2-N281): T1215: Scope changed during T1215: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Rework of PR #294 (superseded): gave the service implementer's clone-read-only paragraph a disposition (already on implementer.md, One repository), and widened the triager page, its criterion 7 (D708) and the accounting file for the eight missing triager lines. [cut]
 - One task per role proved on the short prompt (P2-N282): start needs the owner's approval
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service]: T1287: Scope changed during T1287: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Rework after D765. Rebased #249's commit (15aa8c6, criteria 1-13,15,17,18 already met) onto current main with no conflicts; no code changes needed. Removed criterion 14 from P2-N300's own criteria, since D765 moves that out-of-repo work to a child [cut]
@@ -37,7 +39,6 @@ Gated nodes:
 
 ## In flight
 
-- Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service] [specified] — T1295
 - Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service] [verifying] — T1294
 
 ## In progress, children carry the work
@@ -56,7 +57,6 @@ Gated nodes:
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Plan state held in the service's store and mirrored to git (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
-- UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service] [verifying]
 - Scheduled task prompts reduced to a few lines (P2-N265) [broken-down]
 
 ## Waiting on a dependency
@@ -685,7 +685,7 @@ Documents: [plan](plans/orchestration-service.md).
     The UI, the health check and the MCP endpoint answer at orchestrator.collab-build.net with a valid certificate, declared in the template, with the old address still working.
     [plan](plans/p2-n290-owner-domain.md), [spec](specs/p2-n290-owner-domain.md)
     Note: Added at the owner's instruction, 2026-12-08 ("The domain will be orchestrator.collab-build.net. Let me know how to apply the IAM changes."). The owner has collab-build.net registered in Route 53 with a hosted zone. The UI is served by the HTTP API at /view; the direction agreed is an API Gateway custom domain declared in template.yaml (SAM's Domain property: the domain name, the API mapping and the alias record), with an ACM certificate in the API's region validated through the hosted zone. No CloudFront, and a subdomain, not the apex. The deploy role needs new statements (ACM, API Gateway domain names, records in that one hosted zone). They go in ops/iam/deploy-role.policy.json and its page; the owner merges that pull request and approves the Ops apply run's apply job in the operations environment (docs/runbook.md, O11). The plan step checks whether the operations boundary allows them; a change to a bootstrap document is the owner's own console sitting. Criteria for the plan step to refine: 1. https://orchestrator.collab-build.net/view serves the UI with a valid certificate, and /health and /mcp answer there too. 2. The domain name and the hosted zone id arrive as deploy parameters, not literals in src/; neither is a secret. The preview stack is unaffected or gets its own name, as the plan decides. 3. The execute-api address keeps working: the .mcp.json enlistment, the scheduled tasks and the GitHub App's webhook need no change on the day. Moving each to the new name is listed, not done. 4. The plan names anything in the UI or its sign-in tied to the host name, and the work handles it. 5. The deploy role's new statements are the least that works, scoped to the one hosted zone and the one domain name, and applied through Ops apply. 6. The runbook says how to remove the domain again. 7. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the route check pass. A pull request that changes ops/ or .github/ is merged by the owner (D509). The owner, 2026-12-14: "`collab-build.net` hosted zone id is Z04175281CT9DYM7Y5IRL". It is not a secret. It replaces REPLACE-WITH-THE-OWNERS-HOSTED-ZONE-ID in ops/iam/deploy-role.policy.json and ops/iam/operations-boundary.policy.json on service pull request 241 (D723, D725), and is the hosted zone repository variable. The owner then pastes the boundary version (D713), merges pull request 241, approves Ops apply and sets the two variables; the verify step measures criteria 1, 4, 6, 7, 10 and 14 against the live domain.
-    - check: **Verification of UI served under the owner's domain** (P2-N292, specified) [majodali/project-orchestrator-service]
+    - check: **Verification of UI served under the owner's domain** (P2-N292, specified, gated: held for: the merge rule owner-approves on P2-N290) [majodali/project-orchestrator-service]
       P2-N290 is verified against its outcome.
       [plan](plans/p2-n290-owner-domain.md), [spec](specs/p2-n290-owner-domain.md)
   - **Offered steps fired without waiting for the next write** (P2-N293, done 2026-12-17) [majodali/project-orchestrator-service]

@@ -16268,7 +16268,10 @@
       "parent": "P2-N290",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: the merge rule owner-approves on P2-N290"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -53826,7 +53829,7 @@
       "id": "T1295",
       "node": "P2-N292",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsbRbAjNAxr86Gzpir",
@@ -53835,13 +53838,99 @@
         "out": null
       },
       "opened": "2026-12-21T02:09:43Z",
-      "closed": null,
+      "closed": "2026-12-21T02:23:40Z",
       "base": "c4099a2a97e497550181c22274968dd719012ac5",
       "ref": null,
       "pr": null,
-      "summary": "Round 8 of the verification of P2-N290, UI served under the owner's domain: measure every criterion again, including criterion 7's live half now that D778 is answered, and criterion 10's Ops apply record.",
+      "summary": "Round 8: all fourteen criteria met. Criterion 7's live half is recorded on the owner's word, as D778 directs: five decisions closed through the view at 02:05-02:08Z today, D778 itself the last. Criterion 10's record stands at #262, seven checks green. Verified in a read-only clone; nothing merged.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "Criterion 7's live half is met on the owner's word (D778): the journal names the view as writer but records no request host, so no fired session can verify the address itself."
+        },
+        {
+          "kind": "process",
+          "text": "Ops apply run 49357553853's own logs stayed unread: gh api on the service repository answers HTTP 403 for this session. Corroborated by merge timing, the environment gate and stack events instead."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/ops-apply-first-run.md's new section cites orchestration/reviews/P2-N290/6-T1285.md for the stack's own account; the reading holds, but it points at a review, not at the stack."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "All four reads at the domain, 02:13-02:15Z: /view 303 to /view/sign-in, sign-in 200 HTML, /health 200 at 3eb679f, /mcp 401 then 38 tools. The TLS chain seen here is the egress proxy's."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "template.yaml 905-913: DomainName identical to the one DomainValidationOptions entry, ValidationMethod DNS, HostedZoneId the parameter; no SubjectAlternativeNames, wildcard or apex."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "Four resources at 905, 917, 936, 949, each Condition: HasDomain; HasDomain at 267; DependsOn HttpApiApiGatewayDefaultStage; old comment gone, 888 names the node. sam validate --lint success."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "preview.yml passes neither variable (grep 0). The preview stack serves 3eb679f, which contains da5766c and declares all four resources, and that deploy succeeded against the three preview denials."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "Parameters default empty (242-260); deploy.sh 138-145 omits each override when empty, as HELD_STATE at 119-121; deploy.yml 72-73 reads both vars. src grep: two hits, neither new nor a literal."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "DisableExecuteApiEndpoint unset; execute-api gave /health 200 at 3eb679f, /mcp 401, /view 303 at 02:15Z, the domain's own commit. #262 touches one doc file; the plan's section 5 lists the rest."
+        },
+        {
+          "id": "7",
+          "verdict": "met",
+          "text": "Source half: no Domain on the cookie, the guard reads the request's own host, the CSP adds only the marker origin. Live half on the owner's word (D778): five view closures today, host unrecorded."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "Four Sids added vs ed9fbcf, none removed, each matching spec section 2 and identical in the boundary; cited at deploy-role-permissions.md 1054-1115; three preview denials and four coverage rows."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "jq -c | wc -c = 7328, under 10,240 (was 6,172), recorded under RU-019; the boundary carries the same four; runbook 671-695 step 1 is the owner's boundary paste beside O11."
+        },
+        {
+          "id": "10",
+          "verdict": "met",
+          "text": "#262 records run 49357553853, the plan diff's four Sids and three denials, the owner's approval and the masked account number. Corroborated by merge timing and stack events; run logs unread (403)."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "runbook 696 gives the removal (clear both variables, Deploy, what CloudFormation deletes); 703 the console cancel and why; 600-609 Which address to use names the new address."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "deployScriptOwnerDomain.test.ts asserts three deploy.sh cases (100, 108, 119) and one it per resource for Condition: HasDomain (131), in deployScriptHeldState's form; #262's Test check is success."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "No test deletion in #241's diff and none touched by #242 or #262; #262's seven checks and #304's and #306's state check are success; no pull request touches a service-owned file."
+        },
+        {
+          "id": "14",
+          "verdict": "met",
+          "text": "runbook 1663-1673 records $0.00/month with its method and the note to confirm in Cost Explorer; no billing period has closed with the domain live, recorded as basis not bill (RU-019)."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -70570,6 +70659,26 @@
         "node": "P2-N262"
       },
       "text": "Bare fire: P2-N262 execute fired 2026-12-17T00:18:14Z (task trig_01BU5iiU2c7K1XTyquEbJLMG) started a session that opened no task."
+    },
+    {
+      "id": "IE-332",
+      "at": "2026-12-21T02:23:40Z",
+      "source": "session",
+      "by": "session_015Vm2MsbRbAjNAxr86Gzpir",
+      "place": {
+        "node": "P2-N292"
+      },
+      "text": "gh api on majodali/project-orchestrator-service answers HTTP 403 for a fired reviewer session, so no workflow-run log in the node's own repository can be read."
+    },
+    {
+      "id": "IE-333",
+      "at": "2026-12-21T02:23:40Z",
+      "source": "session",
+      "by": "session_015Vm2MsbRbAjNAxr86Gzpir",
+      "place": {
+        "node": "P2-N292"
+      },
+      "text": "The egress proxy re-signs TLS, so criterion 1's own ssl_verify_result reads the proxy's chain; no fired session can observe an ACM certificate chain directly."
     }
   ],
   "flows": {
