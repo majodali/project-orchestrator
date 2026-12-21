@@ -53943,7 +53943,7 @@
       "id": "T1296",
       "node": "P2-N312",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Ms19LGrxtQUHabsw3Z",
@@ -53952,13 +53952,96 @@
         "out": null
       },
       "opened": "2026-12-21T03:51:34Z",
-      "closed": null,
+      "closed": "2026-12-21T04:02:34Z",
       "base": "b884fb014899c50b3303e95b3219e203db18c1d0",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N307 against its criteria: requests under the time limit and commits under eight GitHub calls. Read the pull request at its head, check each criterion, record verdicts and close.",
+      "summary": "c6 not met: no measured hour after the change exists, and no execute task on this pull request can take one, since the change deploys only at merge. The other ten criteria are met, all seven checks green at 57fb2dc. Asked the owner to answer D781's question, which gates nothing today.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "c6: no measured hour after the change exists, and no execute task on this pull request can take one - the change it measures deploys only at merge, which follows this verification."
+        },
+        {
+          "kind": "process",
+          "text": "c4's method departs from spec section 2: all eight reads stopped limit-reached, where the spec requires each sub-window to answer complete true and a non-completing one's lines to be left out."
+        },
+        {
+          "kind": "process",
+          "text": "c5's cut (candidate 1, the 404 cache) is named and tested but its call count is not re-measured, as the cut branch requires. The re-measurement is the same reading c6 is missing."
+        },
+        {
+          "kind": "process",
+          "text": "My own git log of origin/main over the PR's window (01:11:25-02:40:47Z) counts 77 commits, not the 73 recorded. The mean would be 11.95 rather than 12.603; both are above the 7.5 target."
+        },
+        {
+          "kind": "documentation",
+          "text": "PR #264's c8/c9 section says the branch diff touches only registerFetcher.ts and its test. It also carries src/checks/consumer.ts, a comment-only change from #263's commit, inside the same fence."
+        },
+        {
+          "kind": "documentation",
+          "text": "c1's and c2's records live in superseded PR #263, not #264, which carries them by reference. Both read in full there and verified; no criterion text requires the record to be restated."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "c1",
+          "verdict": "met",
+          "text": "#263 section c1 records three reads narrowest-first: 24h complete false out-of-budget, 6h and 1h complete true. None of the seven named; the criterion's own fallback is the record."
+        },
+        {
+          "id": "c2",
+          "verdict": "met",
+          "text": "Mechanism named from source, confirmed in the pre-change diff: both maps bounded by entries only. Timeout median 625 MB, 0/1 over 900; non-timeout 288 MB, 0/178. One sentence (RU-019)."
+        },
+        {
+          "id": "c3",
+          "verdict": "met",
+          "text": "BoundedCache: 128 MiB/8 MiB with bases, Buffer.byteLength, LRU until fit, over-ceiling refused evicting nothing, primeContentAtSha same path, comment corrected. Five tests read."
+        },
+        {
+          "id": "c4",
+          "verdict": "met",
+          "text": "Table by family and place; 12.603 billed/commit over 89 min, 73 commits (I count 77). Arithmetic re-checked. journalRead 4.164, ref 2.795, stateRead 1.123. Method departure named as a finding."
+        },
+        {
+          "id": "c5",
+          "verdict": "met",
+          "text": "All three candidates confirmed or dropped against c4's table; candidate 1 cut, named, tested; 2 and 3 kept with reasons (D780, D782). No cut to an unnamed family. Re-measurement rides on c6."
+        },
+        {
+          "id": "c6",
+          "verdict": "not-met",
+          "text": "No measured hour after the change. No timeout count, no post-change mean with its 330-commit projection, no x-ratelimit-remaining, no peak memory. D772 covers a number that misses, not an absent one."
+        },
+        {
+          "id": "c7",
+          "verdict": "met",
+          "text": "Kept at 13,000 ms, the reason recorded in src/checks/consumer.ts: re-deriving it needs c6's window, which needs this change deployed. The criterion's own second branch."
+        },
+        {
+          "id": "c8",
+          "verdict": "met",
+          "text": "template.yaml untouched at the head: MemorySize 1024 (line 283), Timeout 29 (296), VisibilityTimeout 30 (388). No AWS resource, no ops/ document, no .github/ workflow added or changed."
+        },
+        {
+          "id": "c9",
+          "verdict": "met",
+          "text": "Three files: consumer.ts, registerFetcher.ts, registerFetcher.test.ts, all inside service-repo (src/, test/). No orchestration/, docs/plan.md, plan-register.md or backlog.md."
+        },
+        {
+          "id": "c10",
+          "verdict": "met",
+          "text": "Test diff +159/-0, nothing removed or weakened; consumer.ts changes a comment only. All seven checks completed/success at the head 57fb2dc, read from check-runs at that commit."
+        },
+        {
+          "id": "c11",
+          "verdict": "met",
+          "text": "Readings against 3eb679f, which the clone shows is the merge of #258 (t1279-p2-n308-log-reads); live alias 2026-12-17T00:20:05.890Z named. service_identity at my own claim still answers 3eb679f."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -66620,6 +66703,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D783",
+      "node": "P2-N312",
+      "question": "P2-N307's criterion c6 (a measured hour under load after the change) cannot be taken by any execute task on this pull request: the change it measures is this pull request's own commit, deployed only when the service merges it, which follows this verification. c6 is the one criterion not met, so this round cannot close closed, and a rework would meet the same wall T1293's round met. D781, open and parked on P2-N307, asks exactly this and gates nothing today. How is c6 satisfied?",
+      "options": [
+        "The D699 pattern: this verification closes on the other ten criteria, the service merges and deploys, and the attached assistant then takes the measured hour by D777's load method and records it on P2-N307, with no follow-up task",
+        "Open a follow-up task on P2-N307 for the measured hour",
+        "Strike or reword c6 so it needs no post-deploy reading"
+      ],
+      "default": "The D699 pattern, as D781's own default proposes: answer D781, this verification then closes on the other ten criteria, the service merges and deploys, and the attached assistant takes and records the measured hour on P2-N307, with no follow-up task.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1296 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -70750,6 +70849,36 @@
         "node": "P2-N307"
       },
       "text": "service_ops_read's searched.from/searched.to both always equal \"now\" on stoppedBecause:limit-reached (confirmed again, P2-N308); no gap-free resume cursor without tracking event ts by hand."
+    },
+    {
+      "id": "IE-335",
+      "at": "2026-12-21T04:02:34Z",
+      "source": "session",
+      "by": "session_015Vm2Ms19LGrxtQUHabsw3Z",
+      "place": {
+        "node": "P2-N312"
+      },
+      "text": "The claim's envelope and plan_read both truncate PR #264's description mid-criterion c4 (\"[cut]\"), so the evidence for c5 to c11 could not be read from either."
+    },
+    {
+      "id": "IE-336",
+      "at": "2026-12-21T04:02:34Z",
+      "source": "session",
+      "by": "session_015Vm2Ms19LGrxtQUHabsw3Z",
+      "place": {
+        "node": "P2-N312"
+      },
+      "text": "gh api and api.github.com both answered HTTP 403 for majodali/project-orchestrator-service until add_repo attached it. A reviewer whose node lives there cannot read its pull request as fired."
+    },
+    {
+      "id": "IE-337",
+      "at": "2026-12-21T04:02:34Z",
+      "source": "session",
+      "by": "session_015Vm2Ms19LGrxtQUHabsw3Z",
+      "place": {
+        "node": "P2-N312"
+      },
+      "text": "The session's project-orchestrator checkout is shallow, reaching back about 14 minutes, so git log --since silently undercounts commits on main. A depth fetch was needed to count the window."
     }
   ],
   "flows": {
