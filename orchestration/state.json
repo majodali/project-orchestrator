@@ -66374,9 +66374,11 @@
         "Make the load on a scratch project of its own"
       ],
       "default": "The same method: repeated note writes on one done node, restored in the same session, named in the pull request",
-      "chosen": null,
-      "decided": null,
+      "chosen": "The same method: repeated note writes on one done node, restored in the same session, named in the pull request",
+      "decided": "2026-12-21",
       "rationale": "Asked by T1286 at close.",
+      "answeredBy": "view",
+      "ownerWords": null,
       "standing": false,
       "source": null,
       "parked": true
