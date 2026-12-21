@@ -66403,9 +66403,11 @@
       "question": "The github-calls log pattern cannot produce a complete reading at any window service_ops_read offers, today: a dense stream of zero-GitHub-call, un-narrowed \"place\":\"/mcp/:owner/:repo\" lines alone exhausts the 200-event answer cap in well under a minute, confirmed twice 20 minutes apart on two different hours (one with 60 commits, one with 24). This blocks P2-N307's own c4/c6 and any future use of this pattern. Should a follow-up node fix the github-calls logging itself (e.g. only log the line when a request made at least one real GitHub call, billed or not, carefully preserving P2-N294's answeredFromReading signal, which can itself be zero-call), or is a different approach preferred?",
       "options": [],
       "default": "Raise a follow-up node once this merges to make the github-calls log pattern complete-able within an hour; no logging change made in this pull request.",
-      "chosen": null,
-      "decided": null,
+      "chosen": "Raise a follow-up node once this merges to make the github-calls log pattern complete-able within an hour; no logging change made in this pull request.",
+      "decided": "2026-12-21",
       "rationale": "Asked by T1291 at close.",
+      "answeredBy": "view",
+      "ownerWords": null,
       "standing": false,
       "source": null
     },
