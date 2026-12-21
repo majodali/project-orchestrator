@@ -66417,9 +66417,11 @@
       "question": "Spec section 5 candidate 2 (each check kind re-reading the same missing journal month) is a real, low-risk fix (cache a confirmed-404 at a fixed sha+path the same way a hit is cached) but is not cut here since c5 forbids cutting without a table naming it, and the prior ask's obstacle means no such table exists. Once that is resolved, should this candidate be revisited directly, or folded into whichever node fixes the logging?",
       "options": [],
       "default": "Revisit as part of the same follow-up node the prior ask proposes, once its own table exists.",
-      "chosen": null,
-      "decided": null,
+      "chosen": "Revisit as part of the same follow-up node the prior ask proposes, once its own table exists.",
+      "decided": "2026-12-21",
       "rationale": "Asked by T1291 at close.",
+      "answeredBy": "view",
+      "ownerWords": null,
       "standing": false,
       "source": null
     }
