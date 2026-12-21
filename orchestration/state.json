@@ -53821,6 +53821,27 @@
       "summary": "Rework of P2-N307: address c4/c5/c6 (calls-per-commit table, cut decisions, measured hour) per D776/D779/D780, branching from PR #263's head.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1295",
+      "node": "P2-N292",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MsbRbAjNAxr86Gzpir",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-21T02:09:43Z",
+      "closed": null,
+      "base": "c4099a2a97e497550181c22274968dd719012ac5",
+      "ref": null,
+      "pr": null,
+      "summary": "Round 8 of the verification of P2-N290, UI served under the owner's domain: measure every criterion again, including criterion 7's live half now that D778 is answered, and criterion 10's Ops apply record.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
