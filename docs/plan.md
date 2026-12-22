@@ -18,7 +18,6 @@ Gated nodes:
 
 - Allegro's plan state in its own repository (P6-N004): start needs the owner's approval
 - Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]: start needs the owner's approval
-- The criteria in notes moved into the field on the live plan (P5-N134): T1174: Scope changed during T1174: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: criteria_from_notes ran once (2e12cae): 80 nodes written, 0 already had the field, 0 skipped. Before (2026-12-07): 77/468. After: 80/480 — the +3 nodes/+12 items are P5-N134, P2-N258 (both added 12-07) and P2-N280 (added 12-08), all after the [cut]
 - Repeat cause: session-permission-refusal (P5-N156): start needs the owner's approval
 - Repeat cause: main-moved (P5-N162): start needs the owner's approval
 - Repeat cause: cross-repository-claim (P5-N163): start needs the owner's approval
@@ -39,6 +38,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- The criteria in notes moved into the field on the live plan (P5-N134) [executing]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The stored prompts' rules on the role pages (P2-N281) [verifying]
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying]
@@ -1196,7 +1196,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Every live node past identified whose criteria sit in a document carries them in the field, or is named as skipped with the reason.
     after P5-N126 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
     Note: Child D of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the four items under Criteria of child D in that document. It carries D623, answered 2026-12-07: the set is the rule in that document's The backfill from documents, not its count of 46, and the session recomputes it at its own base. 270 of 328 document references are to a shared document, so which list belongs to which node is a judgement, which is why this is a planner's child and not a script. Waits for P5-N126, the field it writes. Work is in this coordinating repository, under the root fence orchestrator-repo, which the registry already holds and which excludes the three rendered documents. No acceptance check (D532).
-  - **The criteria in notes moved into the field on the live plan** (P5-N134, executing, gated: T1174: Scope changed during T1174: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: criteria_from_notes ran once (2e12cae): 80 nodes written, 0 already had the field, 0 skipped. Before (2026-12-07): 77/468. After: 80/480 — the +3 nodes/+12 items are P5-N134, P2-N258 (both added 12-07) and P2-N280 (added 12-08), all after the [cut])
+  - **The criteria in notes moved into the field on the live plan** (P5-N134, executing)
     The deployed service's criteria_from_notes has run over the live plan, and every node whose note held a criteria list carries it in its criteria field.
     after P5-N126
     Note: Added at the owner's instruction, 2026-12-07 (D633, raised by the reviewer of P5-N126 in its verification and answered A). P5-N126 builds the criteria field and the tool that fills it from notes; only the deployed service may write the plan, so the run itself falls after that node's merge and deploy, and its specification gave it to no step. Criteria: 1. criteria_from_notes is run once on the live project by the deployed service, under this node's task. 2. The count after the run is recorded beside the count before it (77 nodes and 468 items were counted on 2026-12-07, with 234 work nodes answering none), and any difference is explained node by node. 3. No note loses text: a note's criteria list stays in the note unless the tool's specification says it moves. 4. npm run check passes on main after the run. No file changes; a plan that fits this note needs no file (D137). P5-N129 backfills the nodes whose criteria sit in documents (D623).

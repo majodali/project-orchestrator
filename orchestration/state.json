@@ -5257,10 +5257,7 @@
       "after": [
         "P5-N126"
       ],
-      "hold": {
-        "kind": "gated",
-        "reason": "T1174: Scope changed during T1174: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: criteria_from_notes ran once (2e12cae): 80 nodes written, 0 already had the field, 0 skipped. Before (2026-12-07): 77/468. After: 80/480 — the +3 nodes/+12 items are P5-N134, P2-N258 (both added 12-07) and P2-N280 (added 12-08), all after the [cut]"
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
