@@ -54576,7 +54576,12 @@
       "pr": null,
       "summary": "Higher review of P5-N092 \"A status shown on each criterion\" against its specification's questions, in majodali/project-orchestrator-service.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "lastUpdate": {
+        "at": "2026-12-22T05:11:31Z",
+        "note": "Higher review of P5-N092: criteria 1,2,3,5,6 verified (suite 2462 passed at 3eb679f, invariant 19 exercised, migration diff byte-checked). Waiting on view:browser-checks for criterion 4.",
+        "etaAt": "2026-12-22T05:31:31Z"
+      }
     },
     {
       "id": "T1305",
