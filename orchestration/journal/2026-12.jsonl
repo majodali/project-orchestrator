@@ -6814,3 +6814,4 @@
 {"ts":"2026-12-22T04:46:18Z","event":"step-offered","node":"P6-N079","step":"plan"}
 {"ts":"2026-12-22T04:46:24Z","event":"state-written","task":"T1299","node":"P2-N311","stage":null,"role":null,"model":null,"session":"session_015Vm2MrRu5kzzy8SU9RMczD","ref":"8d93ce567c3c3637a09b3b32f721b407d0b78543","note":"task_open T1299 on P2-N311, verify: Verify P2-N308, Log reads that return what the log holds, against its criteria and outcome; judge the newest pull request at its head and close with the verdict."}
 {"ts":"2026-12-22T04:46:29Z","event":"fired","node":"P6-N079","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"session_015Vm2MuBeQZve9M2xraAqcj","offeredForSeconds":11}
+{"ts":"2026-12-22T04:46:29Z","event":"fired-session","node":"P6-N079","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2MrwGQwEYFg9dv1XDDH","sessionUrl":"https://claude.ai/code/cse_015Vm2MrwGQwEYFg9dv1XDDH"}
