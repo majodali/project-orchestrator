@@ -17464,7 +17464,10 @@
       "parent": "P2-N281",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1310: Criterion 7 not met: .claude/agents/triager.md names neither docs/plans/p2-n265-stored-prompts.md nor D708, two of its listed sources, and leaves p5-n033's The three tools and The stored prompt uncited. Criterion 3's two gaps are closed. Thirteen criteria met; all four checks pass on #339."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -54925,7 +54928,7 @@
       "id": "T1310",
       "node": "P2-N288",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mr2WuU1bTc8ojiJqJv",
@@ -54934,13 +54937,111 @@
         "out": null
       },
       "opened": "2026-12-22T05:56:31Z",
-      "closed": null,
+      "closed": "2026-12-22T06:07:49Z",
       "base": "66c3e6e1cec056bf9f5c0a1616854858fb390c7c",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N281, The stored prompts' rules on the role pages, against its criteria and outcome; round two after T1184 failed criteria 3 and 7.",
+      "summary": "Criterion 7 not met: .claude/agents/triager.md names neither docs/plans/p2-n265-stored-prompts.md nor D708, two of its listed sources, and leaves p5-n033's The three tools and The stored prompt uncited. Criterion 3's two gaps are closed. Thirteen criteria met; all four checks pass on #339.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "triager.md cites neither docs/plans/p2-n265-stored-prompts.md nor D708, two of criterion 7's named sources; p5-n033's The three tools and The stored prompt are uncited too."
+        },
+        {
+          "kind": "documentation",
+          "text": "Six accounting-file triager rows carry stale step numbers: open_decisions 1->2, watch_check_quiet 2->3, merge_rule_check 3->4, improvement_group 4->5, owner 5->7, never-ownerInstruction 6->2/8."
+        },
+        {
+          "kind": "documentation",
+          "text": "The payload row says the rule sits in the opening paragraph after the steps list's lead-in; it is the paragraph before that lead-in, at triager.md lines 14-21."
+        },
+        {
+          "kind": "documentation",
+          "text": "triager.md enumerates six payload kinds; triager.events in orchestration/orchestrator.json holds seven, omitting task-quiet."
+        },
+        {
+          "kind": "documentation",
+          "text": "The accounting file cites implementer.md's Merge rule as a pointer to how-we-work.md; that section points to docs/process/merging.md instead."
+        },
+        {
+          "kind": "process",
+          "text": "Criterion 6 pins how-we-work.md to 314 lines at 63f8c21; other nodes' merges took main to 338, so the count cannot be read at a head as written. Judged against the node's own commit."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "Five replacements, each at most five lines, verbatim from the plan; the five trig identifiers match orchestration/orchestrator.json."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "Role, pointer, standing instruction, one-task bound, page-wins only; no step order, branch rule, report format, tool name or repository."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "Both T1184 gaps closed: clone-read-only row points at implementer.md One repository (line 105); all eight triager lines have rows."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "Per D701: the planner's prompt is verbatim in docs/plans/p2-n265-stored-prompts.md, Planner, in the tree at the head."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "Rules 1-4 in the In every task: list of planner, implementer, reviewer; rules 1 and 4 in Refusals and tools on orchestrator and triager."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "A refused call at how-we-work.md 222-227, both rules in full. Node's own commit 4c8b34af left the file at 314; the 338 at head is main's growth."
+        },
+        {
+          "id": "7",
+          "verdict": "not-met",
+          "text": "triager.md cites neither docs/plans/p2-n265-stored-prompts.md nor D708; p5-n033's The three tools and The stored prompt are uncited too."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "model claude-haiku-5-5, tools list covers the run including service_identity and highlights_set; sync_agents --check in sync (6 agents)."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "briefInstructions carries the firedFor exception beside the orchestrator's; session-brief.test.ts asserts both sentences verbatim."
+        },
+        {
+          "id": "10",
+          "verdict": "met",
+          "text": "how-we-work.md 186-188, under Run by the service: the prompt holds the role, the page holds the rest, a change edits the page."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "mayClose [], causeParent P5-N101, model claude-haiku-5-5 all match orchestrator.json. The six-kind payload list vs seven events is a finding."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "The accounting file names D450 and D639 as discharged; both sentences are on triager.md at steps 4 and 5."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "The ask is D707, answered 2026-12-14. Each prompt sits beside its replacement; orchestration/orchestrator.json is untouched."
+        },
+        {
+          "id": "17",
+          "verdict": "met",
+          "text": "npm test 319 pass, lint pass, format pass, check 0 violations with 4 pre-existing warnings; none of the five service-owned files changed."
+        }
+      ]
     }
   ],
   "decisions": [
