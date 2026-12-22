@@ -46,7 +46,6 @@ Gated nodes:
 
 - vivace-logic worked through the orchestrator (P6-N079) [identified] — T1300
 - Verification of The criteria in notes moved into the field on the live plan (P5-N170) [specified] — T1301
-- Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying] — T1302
 - Verification of Log reads that return what the log holds (P2-N311) [majodali/project-orchestrator-service] [specified] — T1299
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying] — T1297
 
@@ -67,6 +66,7 @@ Gated nodes:
 - The service's state store, a bounded journal and a deploy write test (P2-N025) [broken-down]
 - Plan state held in the service's store and mirrored to git (P2-N137) [majodali/project-orchestrator-service] [broken-down]
 - Operations on AWS from source control, with guardrails (P2-N223) [majodali/project-orchestrator-service] [broken-down]
+- Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying]
 - Log reads that return what the log holds (P2-N308) [majodali/project-orchestrator-service] [verifying]
 - Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service] [verifying]
 - Scheduled task prompts reduced to a few lines (P2-N265) [broken-down]
@@ -92,7 +92,6 @@ Gated nodes:
 
 - Verification of Blind review with no route to the worker's account (P6-N073) [specified] — T1225: Question 1 still not met at service main ea4fcb3: bare plan_read's openDecisions/openTasks (stateTools.ts:1618) and run_read's parkedDecisions (:6332) reach no withholding helper. D709's remedy P6-N076 is planned, never executed; T1221 mistook its plan pull request #312 for the fix. Questions 2-6 met.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
-- Verification of Diagnosis of a service error from its own log (P2-N303) [majodali/project-orchestrator-service] [specified] — T1260: Higher review of P2-N262: criteria 7 and 10 not met. No killed request, real or provoked, is recorded on a deployed errors page, and no diagnosis from the tool on a real error is recorded. The other thirteen are met; build and 2400 tests pass at 8b85e0b. Deploy green, so the preview route is open.
 - Verification of The stored prompts' rules on the role pages (P2-N288) [specified] — T1184: Criterion 3 not met. Against the five prompts' real text (docs/plans/p2-n265-stored-prompts.md, D701): the service implementer's "clone majodali/project-orchestrator read-only" paragraph has no disposition, and eight triager lines (service_identity, payload-as-data, the "Fire: too many bare attempts" closing, highlights_set, report form, never-call, never-edit/push/merge, no-resend) have no table row. Thirteen other criteria met.
 - Verification of Decisions closed under a standing decision, citing it (P2-N304) [majodali/project-orchestrator-service] [specified] — T1261: Criterion 14 is not met: the second execute task in majodali/project-orchestrator — the process pages, the role pages with sync_agents --check clean, and the service pin — is not done. Criteria 1-13 and 15-18 are met on #249 at 15aa8c6; all seven checks green. Criterion 16: zero citing closes, zero reversed.
 
@@ -676,9 +675,6 @@ Documents: [plan](plans/orchestration-service.md).
       The service deploys again: the function's role can read the function's own log group without the template naming the function in the role's own policy.
       [plan](plans/p2-n299-deploy-circular-dependency.md), [spec](specs/p2-n299-deploy-circular-dependency.md)
       Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended, add the deploy-fix node."). The Deploy runs for service commits ea4fcb3 (06:31 UTC) and 4edd420 (08:43 UTC) failed at the changeset: "Circular dependency between resources: [... McpFunction, McpFunctionRole ...]". The cause is P2-N267's statement ReadFunctionLogs in template.yaml, whose Resource names ${McpFunction} inside the function's own role. Production still serves ed9fbcf, of 2026-12-08; everything merged since is not live. Criteria for the plan step to refine: 1. The changeset is created and the Deploy run passes; /health answers the new commit. 2. The function can still call logs:FilterLogEvents on its own log group and nothing wider (for example a separate AWS::IAM::Policy attached to the role, or a log group name that does not reference the function). 3. sam validate --lint or a test catches a circular dependency of this kind before merge, or the pull request says why it cannot. 4. If the deploy role or the boundary needs a new statement, the pull request says so and the owner applies it (D509). 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the route check pass.
-    - check: **Verification of Diagnosis of a service error from its own log** (P2-N303, specified, blocked: T1260: Higher review of P2-N262: criteria 7 and 10 not met. No killed request, real or provoked, is recorded on a deployed errors page, and no diagnosis from the tool on a real error is recorded. The other thirteen are met; build and 2400 tests pass at 8b85e0b. Deploy green, so the preview route is open.) [majodali/project-orchestrator-service]
-      P2-N262 is verified against its outcome.
-      [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
     - **Log reads that return what the log holds** (P2-N308, verifying) [majodali/project-orchestrator-service]
       service_ops_read answers its named reads with the lines the log holds — timeouts, one request's lines by id, reports, errors and github-calls — and says when a search did not cover its window.
       [plan](plans/p2-n308-log-reads.md), [spec](specs/p2-n308-log-reads.md)

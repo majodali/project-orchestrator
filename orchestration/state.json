@@ -15974,10 +15974,7 @@
       "parent": "P2-N262",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1260: Higher review of P2-N262: criteria 7 and 10 not met. No killed request, real or provoked, is recorded on a deployed errors page, and no diagnosis from the tool on a real error is recorded. The other thirteen are met; build and 2400 tests pass at 8b85e0b. Deploy green, so the preview route is open."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -54203,7 +54200,7 @@
       "id": "T1302",
       "node": "P2-N262",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqdzKpJ71Qggfmjh5R",
@@ -54212,11 +54209,11 @@
         "out": null
       },
       "opened": "2026-12-22T04:50:31Z",
-      "closed": null,
+      "closed": "2026-12-22T04:52:39Z",
       "base": "ad2041a6e5cc3794cdcec51dca4a09ed2c1479c5",
       "ref": null,
       "pr": null,
-      "summary": "Rework of P2-N262: check service_ops_read for a natural occurrence per D773/D774, record evidence for criteria 7 and 10 if found, and close out the now-superseded PR #255.",
+      "summary": "Natural occurrence found (D773): real killed request 5f87fb96… (29000ms timeout, 580/1024MB, 04:46:34Z) and real service-error 44c80ca7… (triager-check threw, class qv, 04:44:32Z), both diagnosed from service_ops_read alone, quoted in PR #255's close comment. Did not view the errors page itself (no view-cookie, per D774). Closed superseded PR #255 (duplicate of merged P2-N308 fix).",
       "notes": null,
       "taken": "service"
     }
@@ -71066,6 +71063,26 @@
         "node": "P5-N134"
       },
       "text": "T1174 closed needs-judgment only because criteria_from_notes wrote this node's own criteria field under its own task; a self-inflicted change, not an owner question; cost a second task."
+    },
+    {
+      "id": "IE-339",
+      "at": "2026-12-22T04:52:39Z",
+      "source": "session",
+      "by": "session_015Vm2MqdzKpJ71Qggfmjh5R",
+      "place": {
+        "node": "P2-N262"
+      },
+      "text": "P2-N308 (a4c21f2) already fixed the envelope-parsing bug P2-N262 was chasing (general parseOuterObject rewrite), uncross-referenced between the two nodes; wasted a full rework cycle (PR #255)."
+    },
+    {
+      "id": "IE-340",
+      "at": "2026-12-22T04:52:39Z",
+      "source": "session",
+      "by": "session_015Vm2MqdzKpJ71Qggfmjh5R",
+      "place": {
+        "node": "P2-N262"
+      },
+      "text": "service-error lines' class field is the deployed bundle's minified constructor name (e.g. \"qv\"), not the source class name, reducing diagnostic value; not addressed by this node's criteria."
     }
   ],
   "flows": {
