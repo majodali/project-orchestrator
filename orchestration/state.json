@@ -72450,6 +72450,16 @@
         "node": "P2-N288"
       },
       "text": "The session checkout is a shallow clone, so attributing docs/process/how-we-work.md's 314-to-338 growth needed heading comparison rather than history."
+    },
+    {
+      "id": "IE-355",
+      "at": "2026-12-22T06:51:21Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N288"
+      },
+      "text": "task_close for T1315 on P2-N288 (verify) refused at 2026-12-22T06:51:20Z: majodali/project-orchestrator#342 cannot be merged: GitHub refused the merge (HTTP 405): {\"message\":\"Pull Request has merge conflicts\",\"documentation_url\":\"https://do"
     }
   ],
   "flows": {
