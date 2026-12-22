@@ -55085,6 +55085,27 @@
       "summary": "Rework P2-N281: fix criterion 7's remaining citation gaps on .claude/agents/triager.md (docs/plans/p2-n265-stored-prompts.md, D708, p5-n033's The three tools and The stored prompt).",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1312",
+      "node": "P2-N314",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mu2Zi7pqLaeT5xZbp7",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-22T06:16:55Z",
+      "closed": null,
+      "base": "4b4c765d35684be4f6e8fde24e5fb1f70a8b242a",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N313, the written rule for closing a decision by citing a standing one, against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
