@@ -49,11 +49,10 @@ Gated nodes:
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
 - vivace-logic worked through the orchestrator (P6-N079) [planned]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- The stored prompts' rules on the role pages (P2-N281) [verifying]
 
 ## In flight
 
-None.
+- The stored prompts' rules on the role pages (P2-N281) [verifying] — T1314
 
 ## In progress, children carry the work
 

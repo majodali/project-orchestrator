@@ -55295,6 +55295,27 @@
           "text": "Ran at 947f1f03: check 0 violations 4 pre-existing warnings, test 319 passed, lint clean, format clean. None of the five service-owned files touched."
         }
       ]
+    },
+    {
+      "id": "T1314",
+      "node": "P2-N281",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mu1WDY7g98JLiEP15P",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-22T06:28:41Z",
+      "closed": null,
+      "base": "a950ce5fa9e286474b6b6097c9d5f72a23fda5dc",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework of #341 (superseded): give the reviewer's \"read it in a read-only clone in a separate directory\" stored-prompt line a disposition row and a rule on reviewer.md, per T1313's finding.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
