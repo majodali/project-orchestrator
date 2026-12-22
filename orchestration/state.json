@@ -17379,7 +17379,7 @@
       "kind": "work",
       "title": "The stored prompts' rules on the role pages",
       "outcome": "Every rule the five stored prompts held beyond the role, the standing instruction and the one-task bound is on a role page a session can edit, a triager page exists, and the five replacements are written out for the owner.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N265",
       "repository": "majodali/project-orchestrator",
       "fence": "p2-n265-pages-and-brief",
@@ -17452,7 +17452,7 @@
         "spec": "docs/specs/p2-n265-scheduled-task-prompts.md"
       },
       "added": "2026-12-08T07:54:03Z",
-      "done": null,
+      "done": "2026-12-22",
       "note": "Child 1 of P2-N265, entered by T1155 from docs/specs/p2-n265-scheduled-task-prompts.md (The children, as the break down step is to enter them). Criteria: the parent's 1 to 13 and 17 verbatim, criterion 13's \"the repository child's close\" read as this node's own close, since this is that child.\n\nOne pull request: the four existing role pages, the new .claude/agents/triager.md, plugin/agents/ (synced), docs/process/how-we-work.md, plugin/scripts/lib/session-brief.ts, test/session-brief.test.ts and the accounting file docs/specs/p2-n265-prompt-accounting.md. The specification fixes the text of the four rules, which page carries which, the triager page's frontmatter and six-step body, the brief's two sentences, how-we-work's measured line budget and the accounting file's shape; the worker does not re-derive that wording.\n\nIts close carries the one ask of the owner: paste the five replacements into the five scheduled tasks (D238, a stored prompt is the owner's). The pull request edits no prompt.\n\nafter P2-N256 (The rework rule on the pages), which settled the branch rule criterion 5 writes on the same pages; P2-N256 reached done on 2026-12-08, so this holds nothing. D695 and D696 stand parked on the parent, both with defaults this node builds on, and each is answerable up to the moment this node closes. No acceptance check: the work is prose on pages, and criteria 14 to 16, which are P2-N282's whole content, are the oracle.\n\nD708 answered by the owner, 2026-12-14 (\"All asks agreed as recommended.\"): criterion 7 and .claude/agents/triager.md are widened to cover the lines of the triager's stored prompt that the page lacks, as docs/plans/p2-n265-stored-prompts.md records them (service_identity, the routine-fire-payload rule, the \"Fire: too many bare attempts\" closing rule, highlights_set tied to the payload, the report format, the never-call list, the never-edit rule, no resend on an error). D707: the paste of the five replacement prompts waits until this node passes."
     },
     {
@@ -17460,7 +17460,7 @@
       "kind": "check",
       "title": "Verification of The stored prompts' rules on the role pages",
       "outcome": "P2-N281 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N281",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -17471,7 +17471,7 @@
         "plan": "docs/plans/p2-n265-scheduled-task-prompts.md",
         "spec": "docs/specs/p2-n265-scheduled-task-prompts.md"
       },
-      "done": null,
+      "done": "2026-12-22",
       "note": null
     },
     {
@@ -55483,7 +55483,7 @@
       "id": "T1317",
       "node": "P2-N288",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqwMquMWU8tThQvs6H",
@@ -55492,13 +55492,103 @@
         "out": null
       },
       "opened": "2026-12-22T07:04:23Z",
-      "closed": null,
+      "closed": "2026-12-22T07:14:50Z",
       "base": "6fbac67094616a846518b1368955b7edc511799c",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N281 (The stored prompts' rules on the role pages) against its criteria: the fifth round, after T1315 found criterion 17 not met because #342 could not be merged.",
+      "summary": "All fourteen criteria met on #343. Criterion 3's reviewer clone line now has a row and a rule; criterion 17 clear — #343 is mergeable (dry-run merge into main exits 0), and check, test, lint and format all pass on main merged with it. Five files, all inside the fence.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "The accounting file still frames the reviewer's and service implementer's prompts as unread or presumed, though stored-prompts.md records both verbatim and the reviewer's is confirmed exact."
+        },
+        {
+          "kind": "documentation",
+          "text": "how-we-work.md is 338 lines on main, not criterion 6's 314; the growth came from nodes merged beside this one, so a later node reusing that budget would read it wrongly."
+        },
+        {
+          "kind": "process",
+          "text": "Four of five rounds failed on one accounting row or page citation at a time; one pass comparing every prompt line to the recorded text would have closed all three content gaps at once."
+        },
+        {
+          "kind": "process",
+          "text": "#342 could not merge because its branch carried an earlier merge of main and main moved on the three service-written files; every rework branched from the previous head inherits that."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "Five sections in the accounting file, each headed by its trig identifier from orchestrator.json; each replacement three lines, under the five-line bound."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "Each replacement holds only role, page pointer, standing instruction, one-task bound and page-wins; no step order, branch rule, report format, tool name or repository."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "T1313's gap closed: the reviewer clone line has a row and reviewer.md step 3 the rule. Checked whole against the recorded prompts and, for the reviewer, against this session's own fired prompt."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "Planner's prompt verbatim in docs/plans/p2-n265-stored-prompts.md, Planner, on main since #284 (D701)."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "Grep over the five pages: tools and ToolSearch on all five, branch and asks on three, refusal pointer on all five; the spec's table names the two exceptions with reasons."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "A refused call is its own section stating both rules; 314 lines at 63f8c21 (GitHub API) and 314 at the node's head 8704a2d. Main's 338 came from nodes merged beside this one."
+        },
+        {
+          "id": "7",
+          "verdict": "met",
+          "text": "triager.md carries every listed element across its eight steps and two opening paragraphs, with all ten sources named at the lines they source."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "Frontmatter names model claude-haiku-5-5 and every tool the run calls; sync_agents.ts --check answers in sync (6 agents)."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "session-brief.ts:100 carries the firedFor exception beside the orchestrator's; test/session-brief.test.ts:124-134 asserts both wordings; this session's own brief shows it."
+        },
+        {
+          "id": "10",
+          "verdict": "met",
+          "text": "how-we-work.md:184-188: the prompt holds role, standing instruction and the one-task bound; the page holds the rest; a process change edits the page."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "mayClose [], causeParent P5-N101 and model claude-haiku-5-5 all match orchestrator.json today; no page claims the role comes from firedFor (D695)."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "Both sentences on the page (steps 4 and 5); D450 and D639 named as discharged in #294's description and in the accounting file's triager table."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "The ask reached the owner at T1158's close with the accounting file as showcase; it is D707. No pull request edits a stored prompt."
+        },
+        {
+          "id": "17",
+          "verdict": "met",
+          "text": "check (0 violations, 4 pre-existing warnings), test (319), lint and format all pass on main merged with #343; diff is five fenced files, none the service owns; #343 mergeable clean."
+        }
+      ]
     }
   ],
   "decisions": [
