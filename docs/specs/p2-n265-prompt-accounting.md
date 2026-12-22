@@ -195,6 +195,7 @@ supports the assumption without confirming this prompt's own text.
 | The branch pattern and the `claude/` branch | added by this node — `.claude/agents/reviewer.md`, *In every task:* |
 | `asks` without waiting | added by this node — `.claude/agents/reviewer.md`, *In every task:* |
 | The two refusal rules | added by this node — `.claude/agents/reviewer.md`, *In every task:*, by pointer to `docs/process/how-we-work.md`, *A refused call* |
+| "Where the work is in another repository, read it in a read-only clone in a separate directory. Change no file and merge nothing." | added by this node — `.claude/agents/reviewer.md`, step 3 ("Where the node's work is in a repository other than this session's own, read it in a read-only clone in a separate directory, never in this session's own checkout."); "Change no file and merge nothing" is not repeated there: the page already states both, generally, in its opening paragraph ("You never fix the work and never edit a project file") and in *The verdict is the close* ("You never merge") |
 | Everything else the role's own loop needs | on a page — `.claude/agents/reviewer.md`, pre-existing |
 
 A reviewer-specific line neither the implementer's nor the planner's prompt
