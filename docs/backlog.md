@@ -321,6 +321,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **Cutover: the deadline switched on, and the pages that tell sessions to report** (P2-N273) — When: 2026-12-08. Status: done. Pointer: [plan](plans/p2-n261-task-deadline.md), [spec](specs/p2-n261-task-deadline.md).
 - [x] **A write answered as soon as it commits** (P2-N276) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: [plan](plans/p2-n276-checks-outside-the-request.md), [spec](specs/p2-n276-checks-outside-the-request.md).
 - [x] **Tool list test that names each tool** (P2-N280) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: `orchestration/state.json`.
+- [x] **Decisions closed under a standing decision, citing it** (P2-N300) [majodali/project-orchestrator-service] — When: 2026-12-22. Status: done. Pointer: [plan](plans/p2-n300-standing-decision-closes.md), [spec](specs/p2-n300-standing-decision-closes.md).
 
 ## Upcoming
 
@@ -375,5 +376,4 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Scheduled task prompts reduced to a few lines** (P2-N265) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n265-scheduled-task-prompts.md), [spec](specs/p2-n265-scheduled-task-prompts.md).
 - [ ] **The stored prompts' rules on the role pages** (P2-N281) — When: not dated. Status: verifying, ready, starts automatically. Pointer: [plan](plans/p2-n265-scheduled-task-prompts.md), [spec](specs/p2-n265-scheduled-task-prompts.md).
 - [ ] **One task per role proved on the short prompt** (P2-N282) — When: after P2-N281. Status: identified, waiting on the owner. Pointer: [plan](plans/p2-n265-scheduled-task-prompts.md), [spec](specs/p2-n265-scheduled-task-prompts.md).
-- [ ] **Decisions closed under a standing decision, citing it** (P2-N300) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p2-n300-standing-decision-closes.md), [spec](specs/p2-n300-standing-decision-closes.md).
-- [ ] **Process and role pages on closing a decision by citing a standing one** (P2-N313) — When: after P2-N300. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
+- [ ] **Process and role pages on closing a decision by citing a standing one** (P2-N313) — When: not dated. Status: identified, ready, starts automatically. Pointer: `orchestration/state.json`.
