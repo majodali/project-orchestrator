@@ -40,13 +40,13 @@ Gated nodes:
 
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying]
 - The stored prompts' rules on the role pages (P2-N281) [verifying]
 
 ## In flight
 
 - vivace-logic worked through the orchestrator (P6-N079) [identified] — T1300
 - Verification of The criteria in notes moved into the field on the live plan (P5-N170) [specified] — T1301
+- Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying] — T1302
 - Verification of Log reads that return what the log holds (P2-N311) [majodali/project-orchestrator-service] [specified] — T1299
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying] — T1297
 
