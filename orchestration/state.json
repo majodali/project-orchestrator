@@ -17706,10 +17706,7 @@
       "parent": "P2-N300",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1261: Criterion 14 is not met: the second execute task in majodali/project-orchestrator — the process pages, the role pages with sync_agents --check clean, and the service pin — is not done. Criteria 1-13 and 15-18 are met on #249 at 15aa8c6; all seven checks green. Criterion 16: zero citing closes, zero reversed."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -53540,7 +53537,8 @@
       "pr": "majodali/project-orchestrator-service#260",
       "summary": "Scope changed during T1287: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Rework after D765. Rebased #249's commit (15aa8c6, criteria 1-13,15,17,18 already met) onto current main with no conflicts; no code changes needed. Removed criterion 14 from P2-N300's own criteria, since D765 moves that out-of-repo work to a child [cut]",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#265"
     },
     {
       "id": "T1288",
@@ -54114,7 +54112,7 @@
       "id": "T1297",
       "node": "P2-N300",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqUudQbsZMxqv6TR33",
@@ -54123,11 +54121,11 @@
         "out": null
       },
       "opened": "2026-12-22T04:45:10Z",
-      "closed": null,
+      "closed": "2026-12-22T04:57:00Z",
       "base": "b92b77826eff2811251fff90ca1844dfb70d3a76",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework P2-N300: branch from PR #249's head (15aa8c6), verify criteria 1-13,15,17,18 still met after criterion 14's removal per D765, and reopen a pull request for a fresh verification round.",
+      "ref": "cc4d6e875d403266b2eed120c130ea9af63100f3",
+      "pr": "majodali/project-orchestrator-service#265",
+      "summary": "Rework after D765: branched #249's head (15aa8c6) onto a new branch, merged current main with no conflicts, no code changes needed. Criteria 1-13,15,17,18 confirmed met; criterion 16 is the reviewer's to record. Opened #265, superseding #249. Build, test, lint, format all green.",
       "notes": null,
       "taken": "service"
     },
@@ -71167,6 +71165,16 @@
         "node": "P5-N170"
       },
       "text": "The session's clone was shallow (53 commits) and lacked the 2026-12-08 migration commit; verifying a service write needed git fetch --unshallow, which ran over 2 minutes."
+    },
+    {
+      "id": "IE-342",
+      "at": "2026-12-22T04:57:00Z",
+      "source": "session",
+      "by": "session_015Vm2MqUudQbsZMxqv6TR33",
+      "place": {
+        "node": "P2-N300"
+      },
+      "text": "Browser checks' treeSkeletonCheck.ts failed once in CI on this PR (fold-persists-on-reload case) but passed locally and on rerun; looks flaky, not caused by this change."
     }
   ],
   "flows": {
