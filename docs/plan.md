@@ -83,6 +83,7 @@ Gated nodes:
 - Risk and vocabulary entries for operations on AWS (P2-N236) [specified] — after First IAM change applied from source control with containment proven (P2-N233) [majodali/project-orchestrator-service]
 - The rest of the hand-set configuration in source control (P2-N237) [majodali/project-orchestrator-service] [identified] — after First IAM change applied from source control with containment proven (P2-N233) [majodali/project-orchestrator-service]
 - Preview stacks made on demand, one for each verification (P2-N251) [majodali/project-orchestrator-service] [identified] — after First IAM change applied from source control with containment proven (P2-N233) [majodali/project-orchestrator-service]
+- Process and role pages on closing a decision by citing a standing one (P2-N313) [identified] — after Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service]
 
 ## Blocked
 
@@ -759,6 +760,10 @@ Documents: [plan](plans/orchestration-service.md).
   - check: **Verification of Decisions closed under a standing decision, citing it** (P2-N304, specified, blocked: T1261: Criterion 14 is not met: the second execute task in majodali/project-orchestrator — the process pages, the role pages with sync_agents --check clean, and the service pin — is not done. Criteria 1-13 and 15-18 are met on #249 at 15aa8c6; all seven checks green. Criterion 16: zero citing closes, zero reversed.) [majodali/project-orchestrator-service]
     P2-N300 is verified against its outcome.
     [plan](plans/p2-n300-standing-decision-closes.md), [spec](specs/p2-n300-standing-decision-closes.md)
+  - **Process and role pages on closing a decision by citing a standing one** (P2-N313, identified)
+    The process pages and role pages say when a session closes a decision by citing a standing decision instead of asking, and this repository pins the service commit that carries it.
+    after P2-N300
+    Note: Added at the owner's instruction (D765, 2026-12-17; "All approved.", 2026-12-22). P2-N300's criterion 14, moved out of that node because its work is in this repository. Criteria for the plan step to refine: 1. docs/process/task-loop.md and docs/process/state-model.md state the fourth authority for a decision close, approvedBy, and its field. 2. The role pages under .claude/agents/ say when a session cites a standing decision rather than asking; node plugin/scripts/sync_agents.ts --check is clean. 3. docs/vocabulary.md gains no row: approvedBy is already a term (D430). 4. package.json's project-orchestrator-service pin moves to the deployed commit that carries P2-N300. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run check, npm test, lint and format pass.
 
 ### Improved project model: outcomes, evidence and dependencies (P3)
 

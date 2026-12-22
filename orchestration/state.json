@@ -17663,6 +17663,28 @@
       },
       "done": null,
       "note": null
+    },
+    {
+      "id": "P2-N313",
+      "kind": "work",
+      "title": "Process and role pages on closing a decision by citing a standing one",
+      "outcome": "The process pages and role pages say when a session closes a decision by citing a standing decision instead of asking, and this repository pins the service commit that carries it.",
+      "stage": "identified",
+      "parent": "P2-N300",
+      "repository": "majodali/project-orchestrator",
+      "after": [
+        "P2-N300"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-22T04:46:11Z",
+      "done": null,
+      "note": "Added at the owner's instruction (D765, 2026-12-17; \"All approved.\", 2026-12-22). P2-N300's criterion 14, moved out of that node because its work is in this repository.\n\nCriteria for the plan step to refine:\n1. docs/process/task-loop.md and docs/process/state-model.md state the fourth authority for a decision close, approvedBy, and its field.\n2. The role pages under .claude/agents/ say when a session cites a standing decision rather than asking; node plugin/scripts/sync_agents.ts --check is clean.\n3. docs/vocabulary.md gains no row: approvedBy is already a term (D430).\n4. package.json's project-orchestrator-service pin moves to the deployed commit that carries P2-N300.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run check, npm test, lint and format pass."
     }
   ],
   "tasks": [
