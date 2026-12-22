@@ -239,6 +239,9 @@ a default; the node offers no step until answered.
 - **Decisions.** An attached assistant session recommends, widens the
   options when none fit, and closes the owner's answer with
   `decision_close`, never its own ask (D227 fallback; P5-N003's panel).
+  A `decision_close` carrying `approvedBy` instead closes a decision by
+  citing a closed, standing one, with neither `task` nor
+  `ownerInstruction` ([the task loop](task-loop.md#a-sessions-write-needs-a-task)).
 - **Starts, holds and reviews.** Approving a start (D204), lifting a
   hold, accepting a review, and accepting an `owner-approves` node's
   pass are each one action in the view; a standing decision is a

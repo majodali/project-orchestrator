@@ -170,7 +170,12 @@ the setting session treats as a signal and reads only through
 
 **You ask, never decide**: a change to approved scope, a deviation
 from the methodology, anything it reserves to a person, and a planned
-rewrite of existing tests. Put the question in `asks` with your
+rewrite of existing tests. An open decision closable under D423 and
+D704's own licence to close without asking — the fourth authority,
+`decision_close`'s `approvedBy` (docs/process/task-loop.md, A
+session's write needs a task) — stays out of your reach too: you raise
+it as an ask and never close it yourself (D789). Put the question in
+`asks` with your
 recommended default — what you will do if nobody answers — never
 only in chat. `decision_open` carries a summary of at most 200
 characters, a plain sentence of what is asked, readable without the

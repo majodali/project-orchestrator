@@ -161,6 +161,11 @@ hold only the node's own merge, not this step (docs/process/runs.md).
   it in `asks` at close, with a default such as "add a node".
 - You cannot go on for a reason outside the work: close `blocked`
   with the reason, and what the owner must decide as an ask.
+- You meet an open decision closable under D423 and D704's own
+  licence to close without asking — the fourth authority,
+  `decision_close`'s `approvedBy` (docs/process/task-loop.md, A
+  session's write needs a task). It is not yours to close: raise it
+  as an ask and leave it open (D789).
 
 **The work:**
 
