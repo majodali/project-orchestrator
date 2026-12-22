@@ -17464,10 +17464,7 @@
       "parent": "P2-N281",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1184: Criterion 3 not met. Against the five prompts' real text (docs/plans/p2-n265-stored-prompts.md, D701): the service implementer's \"clone majodali/project-orchestrator read-only\" paragraph has no disposition, and eight triager lines (service_identity, payload-as-data, the \"Fire: too many bare attempts\" closing, highlights_set, report form, never-call, never-edit/push/merge, no-resend) have no table row. Thirteen other criteria met."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -17790,7 +17787,7 @@
       "kind": "work",
       "title": "The written rule for closing a decision by citing a standing one",
       "outcome": "The process pages and role pages say when a session closes a decision by citing a standing decision instead of asking, and this repository pins the service commit that carries it.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N300",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
@@ -49360,7 +49357,8 @@
           "title": "The widened triager page",
           "path": ".claude/agents/triager.md"
         }
-      ]
+      ],
+      "supersededBy": "majodali/project-orchestrator#339"
     },
     {
       "id": "T1216",
@@ -54867,6 +54865,82 @@
           "path": "docs/specs/p2-n313-written-rule-for-citing-closes.md"
         }
       ]
+    },
+    {
+      "id": "T1308",
+      "node": "P2-N313",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtRYYZwiqmqRVM1T7g",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-22T05:45:01Z",
+      "closed": null,
+      "base": "4eb2b88afeb8810587e1aac151acfda176791dbd",
+      "ref": null,
+      "pr": null,
+      "summary": "Write the fourth-authority rule (approvedBy) into task-loop.md and state-model.md, the role pages' ask-never-decide blocks, how-we-work.md's Decisions bullet, and pin the service commit carrying P2-N300.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1309",
+      "node": "P2-N281",
+      "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "session": "session_015Vm2MtcPfSmEywWUeN6g2Y",
+      "tokens": {
+        "in": 66,
+        "out": 14155,
+        "cacheRead": 4031162,
+        "cacheWrite": 106634
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-22T05:46:43Z",
+      "closed": "2026-12-22T05:55:38Z",
+      "base": "ee0b5190d436963cb346944c891e96afac44f8c5",
+      "ref": "7966f63ac681c2157d393a3689cfb675530a45d3",
+      "pr": "majodali/project-orchestrator#339",
+      "summary": "Rework of PR #294 (superseded): closed criterion 3's two gaps by branching from #294's head and carrying forward T1215's correct fix (previously stranded on #311 by an unrelated scope-change close). Clone-read-only paragraph now has a disposition; all eight missing triager lines now have table rows and are on the page. Checks green on PR #339.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The updated disposition table",
+          "path": "docs/specs/p2-n265-prompt-accounting.md"
+        },
+        {
+          "title": "The widened triager page",
+          "path": ".claude/agents/triager.md"
+        }
+      ]
+    },
+    {
+      "id": "T1310",
+      "node": "P2-N288",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mr2WuU1bTc8ojiJqJv",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-22T05:56:31Z",
+      "closed": null,
+      "base": "66c3e6e1cec056bf9f5c0a1616854858fb390c7c",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N281, The stored prompts' rules on the role pages, against its criteria and outcome; round two after T1184 failed criteria 3 and 7.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

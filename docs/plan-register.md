@@ -369,4 +369,4 @@ Dependencies are in the state file, not in sibling order.
   - P2-N276 [done] A write answered as soon as it commits — plan: plans/p2-n276-checks-outside-the-request.md · spec: specs/p2-n276-checks-outside-the-request.md
   - P2-N280 [done] Tool list test that names each tool
   - P2-N300 [done] Decisions closed under a standing decision, citing it — plan: plans/p2-n300-standing-decision-closes.md · spec: specs/p2-n300-standing-decision-closes.md
-    - P2-N313 [specified] The written rule for closing a decision by citing a standing one — plan: plans/p2-n313-written-rule-for-citing-closes.md · spec: specs/p2-n313-written-rule-for-citing-closes.md
+    - P2-N313 [executing] The written rule for closing a decision by citing a standing one — plan: plans/p2-n313-written-rule-for-citing-closes.md · spec: specs/p2-n313-written-rule-for-citing-closes.md
