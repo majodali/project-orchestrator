@@ -17640,10 +17640,7 @@
         "by": "T1244"
       },
       "after": [],
-      "hold": {
-        "kind": "gated",
-        "reason": "T1287: Scope changed during T1287: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Rework after D765. Rebased #249's commit (15aa8c6, criteria 1-13,15,17,18 already met) onto current main with no conflicts; no code changes needed. Removed criterion 14 from P2-N300's own criteria, since D765 moves that out-of-repo work to a child [cut]"
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {

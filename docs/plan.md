@@ -37,11 +37,11 @@ Gated nodes:
 - Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service]: held for: the merge rule owner-approves on P2-N290
 - The stored prompts' rules on the role pages (P2-N281): T1215: Scope changed during T1215: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Rework of PR #294 (superseded): gave the service implementer's clone-read-only paragraph a disposition (already on implementer.md, One repository), and widened the triager page, its criterion 7 (D708) and the accounting file for the eight missing triager lines. [cut]
 - One task per role proved on the short prompt (P2-N282): start needs the owner's approval
-- Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service]: T1287: Scope changed during T1287: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Rework after D765. Rebased #249's commit (15aa8c6, criteria 1-13,15,17,18 already met) onto current main with no conflicts; no code changes needed. Removed criterion 14 from P2-N300's own criteria, since D765 moves that out-of-repo work to a child [cut]
 
 ## Ready, starting automatically when the loop runs
 
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
+- Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
@@ -85,6 +85,7 @@ None.
 - Blind review with no route to the worker's account (P6-N068) [verifying] — T1227: No work in majodali/project-orchestrator remains for criterion 1 (and criterion 9): both trace to src/stateTools.ts in majodali/project-orchestrator-service, owned by child P6-N076 (stage planned, nextStep execute, out of this repository's scope per the One Repository rule). D734 on P6-N073 already asks the owner how P6-N073 should wait for P6-N076; nothing new to add. Confirmed no other criterion regressed.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying] — T1288: Checked service_ops_read (patterns: errors, timeouts; window: 24h) per D773/D774: 0 events in each, same as T1277's 2026-12-15 reading. No natural occurrence exists yet for criteria 7/10; not provoking one, per D773. Held for the owner's own check (D774) and for a future natural occurrence.
+- Verification of Decisions closed under a standing decision, citing it (P2-N304) [majodali/project-orchestrator-service] [specified] — T1261: Criterion 14 is not met: the second execute task in majodali/project-orchestrator — the process pages, the role pages with sync_agents --check clean, and the service pin — is not done. Criteria 1-13 and 15-18 are met on #249 at 15aa8c6; all seven checks green. Criterion 16: zero citing closes, zero reversed.
 
 ## Paused by a hold or a park above
 
@@ -94,7 +95,6 @@ None.
 - Verification of Diagnosis of a service error from its own log (P2-N303) [majodali/project-orchestrator-service] [specified] — under Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service]
 - Log reads that return what the log holds (P2-N308) [majodali/project-orchestrator-service] [verifying] — under Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service]
 - Verification of The stored prompts' rules on the role pages (P2-N288) [specified] — under The stored prompts' rules on the role pages (P2-N281)
-- Verification of Decisions closed under a standing decision, citing it (P2-N304) [majodali/project-orchestrator-service] [specified] — under Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service]
 
 ## The plan
 
@@ -756,7 +756,7 @@ Documents: [plan](plans/orchestration-service.md).
 - **Tool list test that names each tool** (P2-N280, done 2026-12-08) [majodali/project-orchestrator-service]
   test/loopFixes.test.ts asserts the server's tools by name, so two pull requests that each add a tool conflict at merge and main's checks never fail on a stale count.
   Note: Added at the owner's instruction, 2026-12-08, under D529: two recorded faults share one cause. The service's main checks failed at 110584f (D641, expected 28 tools, found 29) and at f1818b7 (D681, expected 33, found 35), each time because pull requests that each added a tool merged one after another and the test's hard-coded count went stale on main. Criteria: 1. The assertion in test/loopFixes.test.ts ("what a session is told") compares tools/list against a sorted list of tool names written in the test, one name per line, and no longer asserts a bare count. 2. The pull request shows that two branches each adding a different tool to that list conflict in git, or says why they do not and what else stops a stale list reaching main. 3. This is the one existing assertion changed, named here by the owner's agreement; no other assertion in an existing test is removed or weakened. Tests, typecheck, lint and format pass. A plan that fits this note needs no file (D137).
-- **Decisions closed under a standing decision, citing it** (P2-N300, verifying, gated: T1287: Scope changed during T1287: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Rework after D765. Rebased #249's commit (15aa8c6, criteria 1-13,15,17,18 already met) onto current main with no conflicts; no code changes needed. Removed criterion 14 from P2-N300's own criteria, since D765 moves that out-of-repo work to a child [cut]) [majodali/project-orchestrator-service]
+- **Decisions closed under a standing decision, citing it** (P2-N300, verifying) [majodali/project-orchestrator-service]
   A session closes a decision by citing the standing decision that allows it, with no owner's words from another day, and the closed decision records that citation and the session.
   [plan](plans/p2-n300-standing-decision-closes.md), [spec](specs/p2-n300-standing-decision-closes.md)
   Note: Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended, add the deploy-fix node.\"). Standing D423 lets the attached assistant close some decisions unasked. The only way to make that write today is to pass ownerInstruction with the owner's words from the day the trial began. On 2026-12-14 the session's permission check refused that, rightly: those words were not said about the decision being closed. The assistant has brought every decision to the owner since. D765 (2026-12-17): once #249 merges and deploys, add a child node under P2-N300 in majodali/project-orchestrator carrying the dropped criterion's work (docs/process/task-loop.md and docs/process/state-model.md state the fourth authority and the field; the role pages under .claude/agents/ say when a session cites rather than asks, with node plugin/scripts/sync_agents.ts --check clean; docs/vocabulary.md gains no row, approvedBy already a term the project carries (D430); package.json's project-orchestrator-service pin moves from 081b3f7d to the deployed commit). The attached assistant adds that child once the deploy lands — not gated on this node's own close.
