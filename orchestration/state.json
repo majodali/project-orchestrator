@@ -17790,13 +17790,14 @@
       "kind": "work",
       "title": "The written rule for closing a decision by citing a standing one",
       "outcome": "The process pages and role pages say when a session closes a decision by citing a standing decision instead of asking, and this repository pins the service commit that carries it.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P2-N300",
       "repository": "majodali/project-orchestrator",
+      "fence": "p6-n006-pages-and-copies",
       "criteria": [
         {
           "id": "c1",
-          "text": "docs/process/task-loop.md, in `A session's write needs a task`, states the fourth authority: a decision_close carrying approvedBy is accepted with neither task nor ownerInstruction, and names every check the service makes — the cited decision closed, standing: true, unreplaced and in the citable set; chosen character-identical to this decision's own default; no standing: true on the close itself. It cites D423, D704, D749 and D752, and says a decision whose own default is null can never be closed this way."
+          "text": "docs/process/task-loop.md, in `A session's write needs a task`, states the fourth authority: a decision_close carrying approvedBy is accepted with neither task nor ownerInstruction, and names every check the service makes — the cited decision closed, standing: true, unreplaced and in the citable set; chosen character-identical to this decision's own default; no standing: true on the close itself. It cites D423, D704, D749 and D752, and says a decision whose own default is null can never be closed this way, stated as a consequence of the character-identity check rather than as a separate check the service makes."
         },
         {
           "id": "c2",
@@ -17808,11 +17809,11 @@
         },
         {
           "id": "c4",
-          "text": "docs/process/state-model.md, in The data model, carries approvedBy as a decision's own optional field: the cited identifier, written only by decision_close and never after, recorded beside answeredBy, with the decision's ownerWords null. It also records that a parked decision is closable this way (D751)."
+          "text": "docs/process/state-model.md, in The data model's decision bullets, carries approvedBy as a decision's own optional field: the cited identifier, written only by decision_close and never after, recorded beside answeredBy, with the decision's ownerWords null. Because that page's decision bullets name neither answeredBy nor ownerWords today, the same bullet gives each of those two fields one clause and no more, so \"beside answeredBy\" has an antecedent on the page. It also records that a parked decision is closable this way (D751)."
         },
         {
           "id": "c5",
-          "text": "Neither process page uses the bare name approvedBy without saying which record it sits on. Each of the two senses — the fence record's content approval beside a write that still needs its own authority, and the decision record's own authority — is stated once where that record is described, and each names the other."
+          "text": "Neither process page uses the bare name approvedBy without saying which record it sits on, at any of its four places: `fence_add` and the fourth authority in docs/process/task-loop.md, and Fences and the decision bullets in docs/process/state-model.md. Each of the two senses — the fence record's content approval beside a write that still needs its own authority, and the decision record's own authority — is stated once where that record is described, and each names the other."
         },
         {
           "id": "c6",
@@ -17820,7 +17821,7 @@
         },
         {
           "id": "c7",
-          "text": "The role pages under .claude/agents/ say what a session under a task does when it meets an open decision it could close, as the owner answers ask A1, and name approvedBy and D704 so a session can trace the rule. `node plugin/scripts/sync_agents.ts` has been run and `node plugin/scripts/sync_agents.ts --check` exits 0.",
+          "text": ".claude/agents/planner.md, implementer.md and reviewer.md each say, in that page's own \"You ask, never decide\" block, what a session under a task does when it meets an open decision it could close, and name approvedBy and D704 so a session can trace the rule. .claude/agents/devops.md is untouched, because a session reading it claims and closes under the implementer role (D658), and .claude/agents/orchestrator.md is untouched, because the orchestrator takes no task. `node plugin/scripts/sync_agents.ts` has been run and `node plugin/scripts/sync_agents.ts --check` exits 0.",
           "test": "node plugin/scripts/sync_agents.ts --check"
         },
         {
@@ -17829,11 +17830,15 @@
         },
         {
           "id": "c9",
-          "text": "package.json's project-orchestrator-service pin names the deployed commit that carries P2-N300, read from service_identity in the execute task itself, and `npm ci` then `npm run check` pass at that pin. The commit recorded in the pull request is the one service_identity answered, with the date it was read."
+          "text": "package.json and package-lock.json both pin project-orchestrator-service at the deployed commit service_identity answered inside the execute task, and that build's decision_close description names approvedBy as a close's own authority beside neither task nor ownerInstruction, which is how the task knows the commit carries P2-N300. `npm ci` then `npm run check` pass at that pin. The pull request records the commit service_identity answered and the date it was read."
         },
         {
           "id": "c10",
           "text": "No assertion in an existing test is removed or weakened; an expectation this node's text forces may be updated, each one named in the pull request. npm run check, npm test, npm run lint and npm run format pass."
+        },
+        {
+          "id": "c11",
+          "text": "The pull request says which option of D789 the three role pages were written to and whether D789 was open at the execute claim. Where it was open, the pages carry the default — the licence stays with the attached assistant and the triager — and nothing in them asserts that a session under a task may close a decision."
         }
       ],
       "complexity": {
@@ -17850,7 +17855,7 @@
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n313-written-rule-for-citing-closes.md",
-        "spec": null
+        "spec": "docs/specs/p2-n313-written-rule-for-citing-closes.md"
       },
       "added": "2026-12-22T04:46:11Z",
       "done": null,
@@ -54840,7 +54845,7 @@
       "id": "T1307",
       "node": "P2-N313",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mu9zSx76FHjZWZGPA8",
@@ -54849,13 +54854,19 @@
         "out": null
       },
       "opened": "2026-12-22T05:28:36Z",
-      "closed": null,
+      "closed": "2026-12-22T05:38:32Z",
       "base": "0509c6705ca82ade97afe75083e1d3aca432ed71",
       "ref": null,
-      "pr": null,
-      "summary": "Specify P2-N313: settle the criteria depth for the written rule on closing a decision by citing a standing one, name the node's fence, next step and tools, and deliver the specification.",
+      "pr": "majodali/project-orchestrator#338",
+      "summary": "Specified P2-N313: nine places in four files, criterion 7's role pages narrowed to planner, implementer and reviewer, what the execute task writes while D789 stays parked, and how the pin's commit is proved. Fence p6-n006-pages-and-copies reused, no acceptance check, next execute. Criterion 11 added; 4, 5, 7 and 9 refined. No asks.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "P2-N313 specification",
+          "path": "docs/specs/p2-n313-written-rule-for-citing-closes.md"
+        }
+      ]
     }
   ],
   "decisions": [
@@ -71938,6 +71949,16 @@
         "node": "P2-N313"
       },
       "text": "task_close for T1307 on P2-N313 (specify) refused at 2026-12-22T05:35:11Z: majodali/project-orchestrator#338 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
+    },
+    {
+      "id": "IE-353",
+      "at": "2026-12-22T05:38:32Z",
+      "source": "session",
+      "by": "session_015Vm2Mu9zSx76FHjZWZGPA8",
+      "place": {
+        "node": "P2-N313"
+      },
+      "text": "The fence registry carries duplicate-shape derived fences (p5-n101-pages and p2-n254-pages are identical selects), so picking one costs a judgment each specify step."
     }
   ],
   "flows": {
