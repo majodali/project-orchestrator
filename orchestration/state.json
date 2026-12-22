@@ -54312,6 +54312,27 @@
       "summary": "Higher review of P5-N092 \"A status shown on each criterion\" against its specification's questions, in majodali/project-orchestrator-service.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1305",
+      "node": "P2-N304",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MuNq7xcvBHJgDW1Wvd",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-22T04:58:02Z",
+      "closed": null,
+      "base": "0485a271c66144defe0fcd365554941fbf405e6e",
+      "ref": null,
+      "pr": null,
+      "summary": "Higher review of P2-N300 (decisions closed under a standing decision, citing it) against its specification's questions, on the newest pull request per repository.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

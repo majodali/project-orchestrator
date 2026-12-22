@@ -48,6 +48,7 @@ Gated nodes:
 - Verification of A status shown on each criterion (P5-N171) [majodali/project-orchestrator-service] [specified] — T1304
 - Verification of Diagnosis of a service error from its own log (P2-N303) [majodali/project-orchestrator-service] [specified] — T1303
 - Verification of Log reads that return what the log holds (P2-N311) [majodali/project-orchestrator-service] [specified] — T1299
+- Verification of Decisions closed under a standing decision, citing it (P2-N304) [majodali/project-orchestrator-service] [specified] — T1305
 
 ## In progress, children carry the work
 
@@ -761,6 +762,9 @@ Documents: [plan](plans/orchestration-service.md).
   A session closes a decision by citing the standing decision that allows it, with no owner's words from another day, and the closed decision records that citation and the session.
   [plan](plans/p2-n300-standing-decision-closes.md), [spec](specs/p2-n300-standing-decision-closes.md)
   Note: Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended, add the deploy-fix node.\"). Standing D423 lets the attached assistant close some decisions unasked. The only way to make that write today is to pass ownerInstruction with the owner's words from the day the trial began. On 2026-12-14 the session's permission check refused that, rightly: those words were not said about the decision being closed. The assistant has brought every decision to the owner since. D765 (2026-12-17): once #249 merges and deploys, add a child node under P2-N300 in majodali/project-orchestrator carrying the dropped criterion's work (docs/process/task-loop.md and docs/process/state-model.md state the fourth authority and the field; the role pages under .claude/agents/ say when a session cites rather than asks, with node plugin/scripts/sync_agents.ts --check clean; docs/vocabulary.md gains no row, approvedBy already a term the project carries (D430); package.json's project-orchestrator-service pin moves from 081b3f7d to the deployed commit). The attached assistant adds that child once the deploy lands — not gated on this node's own close.
+  - check: **Verification of Decisions closed under a standing decision, citing it** (P2-N304, specified) [majodali/project-orchestrator-service]
+    P2-N300 is verified against its outcome.
+    [plan](plans/p2-n300-standing-decision-closes.md), [spec](specs/p2-n300-standing-decision-closes.md)
   - **Process and role pages on closing a decision by citing a standing one** (P2-N313, identified)
     The process pages and role pages say when a session closes a decision by citing a standing decision instead of asking, and this repository pins the service commit that carries it.
     after P2-N300
