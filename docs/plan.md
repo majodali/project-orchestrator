@@ -38,6 +38,7 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
+- Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying]
 - The stored prompts' rules on the role pages (P2-N281) [verifying]
@@ -71,6 +72,8 @@ Gated nodes:
 
 - The pilot's real tasks recorded (P6-N002) [identified] — after methodology-tools' sessions taking tasks from the service (P2-N006)
 - Allegro's migration to the orchestrator's model (P6-N013) [majodali/allegro] [identified] — after Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]
+- Blind review with no route to the worker's account (P6-N068) [verifying] — after Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service]
+- Blind review: the two further reads in the process pages (P6-N078) [identified] — after Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service]
 - The UI's reads served without a read of GitHub (P5-N022) [majodali/project-orchestrator-service] [specified] — after The service's state store, a bounded journal and a deploy write test (P2-N025)
 - The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service] [identified] — after Scratch project that compares review regimes (P2-N051)
 - Removal and re-verification answered by the service (P3-N028) [majodali/project-orchestrator-service] [identified] — after The edge and the evidence kind in the schema (P3-N027) [majodali/project-orchestrator-service]
@@ -83,17 +86,11 @@ Gated nodes:
 
 ## Blocked
 
-- Blind review with no route to the worker's account (P6-N068) [verifying] — T1227: No work in majodali/project-orchestrator remains for criterion 1 (and criterion 9): both trace to src/stateTools.ts in majodali/project-orchestrator-service, owned by child P6-N076 (stage planned, nextStep execute, out of this repository's scope per the One Repository rule). D734 on P6-N073 already asks the owner how P6-N073 should wait for P6-N076; nothing new to add. Confirmed no other criterion regressed.
+- Verification of Blind review with no route to the worker's account (P6-N073) [specified] — T1225: Question 1 still not met at service main ea4fcb3: bare plan_read's openDecisions/openTasks (stateTools.ts:1618) and run_read's parkedDecisions (:6332) reach no withholding helper. D709's remedy P6-N076 is planned, never executed; T1221 mistook its plan pull request #312 for the fix. Questions 2-6 met.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 - Verification of Diagnosis of a service error from its own log (P2-N303) [majodali/project-orchestrator-service] [specified] — T1260: Higher review of P2-N262: criteria 7 and 10 not met. No killed request, real or provoked, is recorded on a deployed errors page, and no diagnosis from the tool on a real error is recorded. The other thirteen are met; build and 2400 tests pass at 8b85e0b. Deploy green, so the preview route is open.
 - Verification of The stored prompts' rules on the role pages (P2-N288) [specified] — T1184: Criterion 3 not met. Against the five prompts' real text (docs/plans/p2-n265-stored-prompts.md, D701): the service implementer's "clone majodali/project-orchestrator read-only" paragraph has no disposition, and eight triager lines (service_identity, payload-as-data, the "Fire: too many bare attempts" closing, highlights_set, report form, never-call, never-edit/push/merge, no-resend) have no table row. Thirteen other criteria met.
 - Verification of Decisions closed under a standing decision, citing it (P2-N304) [majodali/project-orchestrator-service] [specified] — T1261: Criterion 14 is not met: the second execute task in majodali/project-orchestrator — the process pages, the role pages with sync_agents --check clean, and the service pin — is not done. Criteria 1-13 and 15-18 are met on #249 at 15aa8c6; all seven checks green. Criterion 16: zero citing closes, zero reversed.
-
-## Paused by a hold or a park above
-
-- Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned] — under Blind review with no route to the worker's account (P6-N068)
-- Verification of Blind review with no route to the worker's account (P6-N073) [specified] — under Blind review with no route to the worker's account (P6-N068)
-- Blind review: the two further reads in the process pages (P6-N078) [identified] — under Blind review with no route to the worker's account (P6-N068)
 
 ## The plan
 
@@ -1475,7 +1472,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
 - **This repository's pin moved past the parked decision** (P6-N025, done 2026-12-03)
   This repository's pinned service version knows a decision's parked field, so `npm run check` reports the state file as canonical and a render keeps the field.
   Note: Added at the owner's instruction, 2026-12-03 (D446, raised by the reviewer of P6-N010 and answered with its default). This node's plan needs no file (D137, standing): the criteria below are its plan and its specification. Its work is one pull request in this repository. Why. package.json pins majodali/project-orchestrator-service at cdd03fa, which predates P6-N014's merge (c4a143f). The pinned CLI does not know a decision's parked field: `npm run check` adds the warning "orchestration/state.json is not in the canonical format", and `npm run render` would strip parked: true from the decisions that carry it. Criteria. 1. The pin moves to a commit of majodali/project-orchestrator-service that is deployed at the time and is c4a143f or later; the pull request names it and how it was read as deployed (service_identity). 2. `npm run check` reports no canonical-format warning for the state file, and `npm run render` leaves every parked field in place; the pull request shows both. 3. docs/process/state-model.md names the parked field if it does not already, in at most three lines. 4. `npm test`, `npm run typecheck`, `npm run lint` and `npm run format` pass. No file the service owns is committed.
-- **Blind review with no route to the worker's account** (P6-N068, verifying, blocked: T1227: No work in majodali/project-orchestrator remains for criterion 1 (and criterion 9): both trace to src/stateTools.ts in majodali/project-orchestrator-service, owned by child P6-N076 (stage planned, nextStep execute, out of this repository's scope per the One Repository rule). D734 on P6-N073 already asks the owner how P6-N073 should wait for P6-N076; nothing new to add. Confirmed no other criterion regressed.)
+- **Blind review with no route to the worker's account** (P6-N068, verifying)
   With the blind review setting on, no service read gives a reviewer the worker's account: the claim, plan_read of the verified node and open_decisions withhold the worker-raised decisions, the execute summaries and the showcase titles, which the owner's view shows.
   after P6-N076 · [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md)
   Note: Added at the owner's instruction, 2026-12-08 (D677, raised by the reviewer of P6-N009). A blind review claim withholds a pull request's description and every execute task's summary, but the worker's own account still reaches a reviewer two other ways: a decision the worker opened at close carries their words in the claim's decisions block (D626 on P6-N050 is the live case), and plan_read of the verified node answers its execute summary in full (T995's finding). Both routes are closed before P6-N012, Allegro's first budgeted run, turns the setting review.withholdWorkerAccount on; P6-N009 stays done. A decision's text stays readable to the owner and to every session that is not the blind reviewer of that node. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request.

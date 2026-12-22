@@ -2201,10 +2201,7 @@
       "after": [
         "P6-N076"
       ],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1227: No work in majodali/project-orchestrator remains for criterion 1 (and criterion 9): both trace to src/stateTools.ts in majodali/project-orchestrator-service, owned by child P6-N076 (stage planned, nextStep execute, out of this repository's scope per the One Repository rule). D734 on P6-N073 already asks the owner how P6-N073 should wait for P6-N076; nothing new to add. Confirmed no other criterion regressed."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "break down",
       "docs": {

@@ -58,7 +58,7 @@ Dependencies are in the state file, not in sibling order.
   - P6-N012 [identified] Allegro's first budgeted run
   - P6-N013 [identified] Allegro's migration to the orchestrator's model
   - P6-N025 [done] This repository's pin moved past the parked decision
-  - P6-N068 [verifying] [blocked: T1227: No work in majodali/project-orchestrator remains for criterion 1 (and criterion 9): both trace to src/stateTools.ts in majodali/project-orchestrator-service, owned by child P6-N076 (stage planned, nextStep execute, out of this repository's scope per the One Repository rule). D734 on P6-N073 already asks the owner how P6-N073 should wait for P6-N076; nothing new to add. Confirmed no other criterion regressed.] Blind review with no route to the worker's account — plan: plans/p6-n068-no-route-to-the-worker.md · spec: specs/p6-n068-no-route-to-the-worker.md
+  - P6-N068 [verifying] Blind review with no route to the worker's account — plan: plans/p6-n068-no-route-to-the-worker.md · spec: specs/p6-n068-no-route-to-the-worker.md
     - P6-N069 [done] The withheld worker account in the service's three reads — plan: plans/p6-n068-no-route-to-the-worker.md · spec: specs/p6-n068-no-route-to-the-worker.md
     - P6-N070 [done] The blind read in the process pages — plan: plans/p6-n068-no-route-to-the-worker.md · spec: specs/p6-n068-no-route-to-the-worker.md
     - P6-N076 [planned] Blind review: no worker-raised decision in plan_read or run_read — plan: plans/p6-n076-the-two-remaining-reads.md
