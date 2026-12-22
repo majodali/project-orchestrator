@@ -17790,7 +17790,7 @@
       "kind": "work",
       "title": "The written rule for closing a decision by citing a standing one",
       "outcome": "The process pages and role pages say when a session closes a decision by citing a standing decision instead of asking, and this repository pins the service commit that carries it.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N300",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
@@ -17861,6 +17861,25 @@
       "done": null,
       "note": "Added at the owner's instruction (D765, 2026-12-17; \"All approved.\", 2026-12-22). P2-N300's criterion 14, moved out of that node because its work is in this repository.\n\nCriteria for the plan step to refine:\n1. docs/process/task-loop.md and docs/process/state-model.md state the fourth authority for a decision close, approvedBy, and its field.\n2. The role pages under .claude/agents/ say when a session cites a standing decision rather than asking; node plugin/scripts/sync_agents.ts --check is clean.\n3. docs/vocabulary.md gains no row: approvedBy is already a term (D430).\n4. package.json's project-orchestrator-service pin moves to the deployed commit that carries P2-N300.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run check, npm test, lint and format pass.",
       "estimateMinutes": 90
+    },
+    {
+      "id": "P2-N314",
+      "kind": "check",
+      "title": "Verification of The written rule for closing a decision by citing a standing one",
+      "outcome": "P2-N313 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N313",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n313-written-rule-for-citing-closes.md",
+        "spec": "docs/specs/p2-n313-written-rule-for-citing-closes.md"
+      },
+      "done": null,
+      "note": null
     }
   ],
   "tasks": [
@@ -54873,7 +54892,7 @@
       "id": "T1308",
       "node": "P2-N313",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MtRYYZwiqmqRVM1T7g",
@@ -54882,11 +54901,11 @@
         "out": null
       },
       "opened": "2026-12-22T05:45:01Z",
-      "closed": null,
+      "closed": "2026-12-22T06:16:10Z",
       "base": "4eb2b88afeb8810587e1aac151acfda176791dbd",
-      "ref": null,
-      "pr": null,
-      "summary": "Write the fourth-authority rule (approvedBy) into task-loop.md and state-model.md, the role pages' ask-never-decide blocks, how-we-work.md's Decisions bullet, and pin the service commit carrying P2-N300.",
+      "ref": "b5a45ea2ba52d6693e25539fed119629566e9157",
+      "pr": "majodali/project-orchestrator#340",
+      "summary": "Wrote the fourth authority (approvedBy) into task-loop.md and state-model.md, disambiguated it at all four places, added the citing close to how-we-work.md, and the three role pages' ask-never-decide blocks to D789's open default. Pinned package.json/lock to the deployed commit 5f32b40 (carries P2-N300). npm ci, check, test, lint, format all pass.",
       "notes": null,
       "taken": "service"
     },

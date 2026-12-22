@@ -51,7 +51,6 @@ Gated nodes:
 ## In flight
 
 - The stored prompts' rules on the role pages (P2-N281) [verifying] — T1311
-- The written rule for closing a decision by citing a standing one (P2-N313) [executing] — T1308
 
 ## In progress, children carry the work
 
@@ -71,6 +70,7 @@ Gated nodes:
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying]
 - Requests that finish under the time limit and commits under eight GitHub calls (P2-N307) [majodali/project-orchestrator-service] [verifying]
 - Scheduled task prompts reduced to a few lines (P2-N265) [broken-down]
+- The written rule for closing a decision by citing a standing one (P2-N313) [verifying]
 
 ## Waiting on a dependency
 
@@ -755,7 +755,7 @@ Documents: [plan](plans/orchestration-service.md).
   A session closes a decision by citing the standing decision that allows it, with no owner's words from another day, and the closed decision records that citation and the session.
   [plan](plans/p2-n300-standing-decision-closes.md), [spec](specs/p2-n300-standing-decision-closes.md)
   Note: Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended, add the deploy-fix node.\"). Standing D423 lets the attached assistant close some decisions unasked. The only way to make that write today is to pass ownerInstruction with the owner's words from the day the trial began. On 2026-12-14 the session's permission check refused that, rightly: those words were not said about the decision being closed. The assistant has brought every decision to the owner since. D765 (2026-12-17): once #249 merges and deploys, add a child node under P2-N300 in majodali/project-orchestrator carrying the dropped criterion's work (docs/process/task-loop.md and docs/process/state-model.md state the fourth authority and the field; the role pages under .claude/agents/ say when a session cites rather than asks, with node plugin/scripts/sync_agents.ts --check clean; docs/vocabulary.md gains no row, approvedBy already a term the project carries (D430); package.json's project-orchestrator-service pin moves from 081b3f7d to the deployed commit). The attached assistant adds that child once the deploy lands — not gated on this node's own close.
-  - **The written rule for closing a decision by citing a standing one** (P2-N313, executing)
+  - **The written rule for closing a decision by citing a standing one** (P2-N313, verifying)
     The process pages and role pages say when a session closes a decision by citing a standing decision instead of asking, and this repository pins the service commit that carries it.
     after P2-N300 · [plan](plans/p2-n313-written-rule-for-citing-closes.md), [spec](specs/p2-n313-written-rule-for-citing-closes.md) · 1 open decision
     Note: Added at the owner's instruction (D765, 2026-12-17; "All approved.", 2026-12-22). P2-N300's criterion 14, moved out of that node because its work is in this repository. Criteria for the plan step to refine: 1. docs/process/task-loop.md and docs/process/state-model.md state the fourth authority for a decision close, approvedBy, and its field. 2. The role pages under .claude/agents/ say when a session cites a standing decision rather than asking; node plugin/scripts/sync_agents.ts --check is clean. 3. docs/vocabulary.md gains no row: approvedBy is already a term (D430). 4. package.json's project-orchestrator-service pin moves to the deployed commit that carries P2-N300. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run check, npm test, lint and format pass.
