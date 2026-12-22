@@ -15565,10 +15565,7 @@
         "Does .claude/agents/devops.md say what the agent may read, that it holds no AWS credential and which role its sessions take tasks under, with the risk and vocabulary entries in place?"
       ],
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1288: Checked service_ops_read (patterns: errors, timeouts; window: 24h) per D773/D774: 0 events in each, same as T1277's 2026-12-15 reading. No natural occurrence exists yet for criteria 7/10; not provoking one, per D773. Held for the owner's own check (D774) and for a future natural occurrence."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "break down",
       "docs": {
