@@ -47,11 +47,11 @@ Gated nodes:
 - vivace-logic worked through the orchestrator (P6-N079) [planned]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The stored prompts' rules on the role pages (P2-N281) [verifying]
-- Process and role pages on closing a decision by citing a standing one (P2-N313) [identified]
 
 ## In flight
 
 - Verification of A status shown on each criterion (P5-N171) [majodali/project-orchestrator-service] [specified] — T1304
+- Process and role pages on closing a decision by citing a standing one (P2-N313) [identified] — T1306
 
 ## In progress, children carry the work
 
