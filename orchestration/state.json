@@ -17464,10 +17464,7 @@
       "parent": "P2-N281",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1310: Criterion 7 not met: .claude/agents/triager.md names neither docs/plans/p2-n265-stored-prompts.md nor D708, two of its listed sources, and leaves p5-n033's The three tools and The stored prompt uncited. Criterion 3's two gaps are closed. Thirteen criteria met; all four checks pass on #339."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -54944,7 +54941,8 @@
           "title": "The widened triager page",
           "path": ".claude/agents/triager.md"
         }
-      ]
+      ],
+      "supersededBy": "majodali/project-orchestrator#341"
     },
     {
       "id": "T1310",
@@ -55069,7 +55067,7 @@
       "id": "T1311",
       "node": "P2-N281",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MqtBMi8Uxoje91emeZ",
@@ -55078,13 +55076,19 @@
         "out": null
       },
       "opened": "2026-12-22T06:10:48Z",
-      "closed": null,
+      "closed": "2026-12-22T06:17:23Z",
       "base": "1940167a6bb896cb59279bb9ccffcf122e20236e",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework P2-N281: fix criterion 7's remaining citation gaps on .claude/agents/triager.md (docs/plans/p2-n265-stored-prompts.md, D708, p5-n033's The three tools and The stored prompt).",
+      "ref": "947f1f039c4ea7856d6aaf513156064c7ab0ccae",
+      "pr": "majodali/project-orchestrator#341",
+      "summary": "Rework of #294 and #339 (both superseded): closed criterion 7's remaining gap by citing docs/plans/p2-n265-stored-prompts.md (Triager), D708, and p5-n033's The three tools and The stored prompt on .claude/agents/triager.md, beside the lines they source. sync_agents and all four checks pass on #341.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "triager.md with all ten sources cited",
+          "path": ".claude/agents/triager.md"
+        }
+      ]
     },
     {
       "id": "T1312",
