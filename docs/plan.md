@@ -41,6 +41,8 @@ Gated nodes:
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service]: held for: the merge rule owner-approves on P2-N290
 - Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service]: held for: the merge rule owner-approves on P2-N290
 - One task per role proved on the short prompt (P2-N282): start needs the owner's approval
+- The written rule for closing a decision by citing a standing one (P2-N313): held for: parked decision(s) D789 open on P2-N313
+- Verification of The written rule for closing a decision by citing a standing one (P2-N314): held for: parked decision(s) D789 open on P2-N313
 
 ## Ready, starting automatically when the loop runs
 
@@ -50,8 +52,7 @@ Gated nodes:
 
 ## In flight
 
-- The stored prompts' rules on the role pages (P2-N281) [verifying] — T1311
-- The written rule for closing a decision by citing a standing one (P2-N313) [executing] — T1308
+- The stored prompts' rules on the role pages (P2-N281) [verifying] — T1314
 
 ## In progress, children carry the work
 
@@ -92,7 +93,7 @@ Gated nodes:
 
 - Verification of Blind review with no route to the worker's account (P6-N073) [specified] — T1225: Question 1 still not met at service main ea4fcb3: bare plan_read's openDecisions/openTasks (stateTools.ts:1618) and run_read's parkedDecisions (:6332) reach no withholding helper. D709's remedy P6-N076 is planned, never executed; T1221 mistook its plan pull request #312 for the fix. Questions 2-6 met.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
-- Verification of The stored prompts' rules on the role pages (P2-N288) [specified] — T1310: Criterion 7 not met: .claude/agents/triager.md names neither docs/plans/p2-n265-stored-prompts.md nor D708, two of its listed sources, and leaves p5-n033's The three tools and The stored prompt uncited. Criterion 3's two gaps are closed. Thirteen criteria met; all four checks pass on #339.
+- Verification of The stored prompts' rules on the role pages (P2-N288) [specified] — T1313: Criterion 3 not met: the reviewer's stored prompt line "read it in a read-only clone in a separate directory" (docs/plans/p2-n265-stored-prompts.md, Reviewer) has no disposition row, and .claude/agents/reviewer.md carries no such rule, so its catch-all row is wrong. Criterion 7 is closed. Thirteen met; four checks pass on #341.
 
 ## The plan
 
@@ -737,7 +738,7 @@ Documents: [plan](plans/orchestration-service.md).
     Every rule the five stored prompts held beyond the role, the standing instruction and the one-task bound is on a role page a session can edit, a triager page exists, and the five replacements are written out for the owner.
     after P2-N256 · [plan](plans/p2-n265-scheduled-task-prompts.md), [spec](specs/p2-n265-scheduled-task-prompts.md)
     Note: Child 1 of P2-N265, entered by T1155 from docs/specs/p2-n265-scheduled-task-prompts.md (The children, as the break down step is to enter them). Criteria: the parent's 1 to 13 and 17 verbatim, criterion 13's "the repository child's close" read as this node's own close, since this is that child. One pull request: the four existing role pages, the new .claude/agents/triager.md, plugin/agents/ (synced), docs/process/how-we-work.md, plugin/scripts/lib/session-brief.ts, test/session-brief.test.ts and the accounting file docs/specs/p2-n265-prompt-accounting.md. The specification fixes the text of the four rules, which page carries which, the triager page's frontmatter and six-step body, the brief's two sentences, how-we-work's measured line budget and the accounting file's shape; the worker does not re-derive that wording. Its close carries the one ask of the owner: paste the five replacements into the five scheduled tasks (D238, a stored prompt is the owner's). The pull request edits no prompt. after P2-N256 (The rework rule on the pages), which settled the branch rule criterion 5 writes on the same pages; P2-N256 reached done on 2026-12-08, so this holds nothing. D695 and D696 stand parked on the parent, both with defaults this node builds on, and each is answerable up to the moment this node closes. No acceptance check: the work is prose on pages, and criteria 14 to 16, which are P2-N282's whole content, are the oracle. D708 answered by the owner, 2026-12-14 ("All asks agreed as recommended."): criterion 7 and .claude/agents/triager.md are widened to cover the lines of the triager's stored prompt that the page lacks, as docs/plans/p2-n265-stored-prompts.md records them (service_identity, the routine-fire-payload rule, the "Fire: too many bare attempts" closing rule, highlights_set tied to the payload, the report format, the never-call list, the never-edit rule, no resend on an error). D707: the paste of the five replacement prompts waits until this node passes.
-    - check: **Verification of The stored prompts' rules on the role pages** (P2-N288, specified, blocked: T1310: Criterion 7 not met: .claude/agents/triager.md names neither docs/plans/p2-n265-stored-prompts.md nor D708, two of its listed sources, and leaves p5-n033's The three tools and The stored prompt uncited. Criterion 3's two gaps are closed. Thirteen criteria met; all four checks pass on #339.)
+    - check: **Verification of The stored prompts' rules on the role pages** (P2-N288, specified, blocked: T1313: Criterion 3 not met: the reviewer's stored prompt line "read it in a read-only clone in a separate directory" (docs/plans/p2-n265-stored-prompts.md, Reviewer) has no disposition row, and .claude/agents/reviewer.md carries no such rule, so its catch-all row is wrong. Criterion 7 is closed. Thirteen met; four checks pass on #341.)
       P2-N281 is verified against its outcome.
       [plan](plans/p2-n265-scheduled-task-prompts.md), [spec](specs/p2-n265-scheduled-task-prompts.md)
   - **One task per role proved on the short prompt** (P2-N282, identified)
@@ -755,10 +756,13 @@ Documents: [plan](plans/orchestration-service.md).
   A session closes a decision by citing the standing decision that allows it, with no owner's words from another day, and the closed decision records that citation and the session.
   [plan](plans/p2-n300-standing-decision-closes.md), [spec](specs/p2-n300-standing-decision-closes.md)
   Note: Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended, add the deploy-fix node.\"). Standing D423 lets the attached assistant close some decisions unasked. The only way to make that write today is to pass ownerInstruction with the owner's words from the day the trial began. On 2026-12-14 the session's permission check refused that, rightly: those words were not said about the decision being closed. The assistant has brought every decision to the owner since. D765 (2026-12-17): once #249 merges and deploys, add a child node under P2-N300 in majodali/project-orchestrator carrying the dropped criterion's work (docs/process/task-loop.md and docs/process/state-model.md state the fourth authority and the field; the role pages under .claude/agents/ say when a session cites rather than asks, with node plugin/scripts/sync_agents.ts --check clean; docs/vocabulary.md gains no row, approvedBy already a term the project carries (D430); package.json's project-orchestrator-service pin moves from 081b3f7d to the deployed commit). The attached assistant adds that child once the deploy lands — not gated on this node's own close.
-  - **The written rule for closing a decision by citing a standing one** (P2-N313, executing)
+  - **The written rule for closing a decision by citing a standing one** (P2-N313, verifying)
     The process pages and role pages say when a session closes a decision by citing a standing decision instead of asking, and this repository pins the service commit that carries it.
     after P2-N300 · [plan](plans/p2-n313-written-rule-for-citing-closes.md), [spec](specs/p2-n313-written-rule-for-citing-closes.md) · 1 open decision
     Note: Added at the owner's instruction (D765, 2026-12-17; "All approved.", 2026-12-22). P2-N300's criterion 14, moved out of that node because its work is in this repository. Criteria for the plan step to refine: 1. docs/process/task-loop.md and docs/process/state-model.md state the fourth authority for a decision close, approvedBy, and its field. 2. The role pages under .claude/agents/ say when a session cites a standing decision rather than asking; node plugin/scripts/sync_agents.ts --check is clean. 3. docs/vocabulary.md gains no row: approvedBy is already a term (D430). 4. package.json's project-orchestrator-service pin moves to the deployed commit that carries P2-N300. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run check, npm test, lint and format pass.
+    - check: **Verification of The written rule for closing a decision by citing a standing one** (P2-N314, specified, gated: held for: parked decision(s) D789 open on P2-N313)
+      P2-N313 is verified against its outcome.
+      [plan](plans/p2-n313-written-rule-for-citing-closes.md), [spec](specs/p2-n313-written-rule-for-citing-closes.md)
 
 ### Improved project model: outcomes, evidence and dependencies (P3)
 

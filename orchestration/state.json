@@ -17466,7 +17466,7 @@
       "after": [],
       "hold": {
         "kind": "blocked",
-        "reason": "T1310: Criterion 7 not met: .claude/agents/triager.md names neither docs/plans/p2-n265-stored-prompts.md nor D708, two of its listed sources, and leaves p5-n033's The three tools and The stored prompt uncited. Criterion 3's two gaps are closed. Thirteen criteria met; all four checks pass on #339."
+        "reason": "T1313: Criterion 3 not met: the reviewer's stored prompt line \"read it in a read-only clone in a separate directory\" (docs/plans/p2-n265-stored-prompts.md, Reviewer) has no disposition row, and .claude/agents/reviewer.md carries no such rule, so its catch-all row is wrong. Criterion 7 is closed. Thirteen met; four checks pass on #341."
       },
       "start": "auto",
       "nextStep": "execute",
@@ -17790,7 +17790,7 @@
       "kind": "work",
       "title": "The written rule for closing a decision by citing a standing one",
       "outcome": "The process pages and role pages say when a session closes a decision by citing a standing decision instead of asking, and this repository pins the service commit that carries it.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N300",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
@@ -17861,6 +17861,28 @@
       "done": null,
       "note": "Added at the owner's instruction (D765, 2026-12-17; \"All approved.\", 2026-12-22). P2-N300's criterion 14, moved out of that node because its work is in this repository.\n\nCriteria for the plan step to refine:\n1. docs/process/task-loop.md and docs/process/state-model.md state the fourth authority for a decision close, approvedBy, and its field.\n2. The role pages under .claude/agents/ say when a session cites a standing decision rather than asking; node plugin/scripts/sync_agents.ts --check is clean.\n3. docs/vocabulary.md gains no row: approvedBy is already a term (D430).\n4. package.json's project-orchestrator-service pin moves to the deployed commit that carries P2-N300.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run check, npm test, lint and format pass.",
       "estimateMinutes": 90
+    },
+    {
+      "id": "P2-N314",
+      "kind": "check",
+      "title": "Verification of The written rule for closing a decision by citing a standing one",
+      "outcome": "P2-N313 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N313",
+      "repository": "majodali/project-orchestrator",
+      "after": [],
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: parked decision(s) D789 open on P2-N313"
+      },
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n313-written-rule-for-citing-closes.md",
+        "spec": "docs/specs/p2-n313-written-rule-for-citing-closes.md"
+      },
+      "done": null,
+      "note": null
     }
   ],
   "tasks": [
@@ -54873,20 +54895,23 @@
       "id": "T1308",
       "node": "P2-N313",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
-      "model": null,
+      "model": "claude-sonnet-5",
       "session": "session_015Vm2MtRYYZwiqmqRVM1T7g",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 184,
+        "out": 40126,
+        "cacheRead": 14359149,
+        "cacheWrite": 160331
       },
+      "costSource": "transcript",
       "opened": "2026-12-22T05:45:01Z",
-      "closed": null,
+      "closed": "2026-12-22T06:16:10Z",
       "base": "4eb2b88afeb8810587e1aac151acfda176791dbd",
-      "ref": null,
-      "pr": null,
-      "summary": "Write the fourth-authority rule (approvedBy) into task-loop.md and state-model.md, the role pages' ask-never-decide blocks, how-we-work.md's Decisions bullet, and pin the service commit carrying P2-N300.",
+      "ref": "b5a45ea2ba52d6693e25539fed119629566e9157",
+      "pr": "majodali/project-orchestrator#340",
+      "summary": "Wrote the fourth authority (approvedBy) into task-loop.md and state-model.md, disambiguated it at all four places, added the citing close to how-we-work.md, and the three role pages' ask-never-decide blocks to D789's open default. Pinned package.json/lock to the deployed commit 5f32b40 (carries P2-N300). npm ci, check, test, lint, format all pass.",
       "notes": null,
       "taken": "service"
     },
@@ -54922,7 +54947,8 @@
           "title": "The widened triager page",
           "path": ".claude/agents/triager.md"
         }
-      ]
+      ],
+      "supersededBy": "majodali/project-orchestrator#341"
     },
     {
       "id": "T1310",
@@ -55047,20 +55073,247 @@
       "id": "T1311",
       "node": "P2-N281",
       "step": "execute",
+      "status": "closed",
+      "role": "implementer",
+      "model": "claude-sonnet-5",
+      "session": "session_015Vm2MqtBMi8Uxoje91emeZ",
+      "tokens": {
+        "in": 70,
+        "out": 17985,
+        "cacheRead": 4350490,
+        "cacheWrite": 113525
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-22T06:10:48Z",
+      "closed": "2026-12-22T06:17:23Z",
+      "base": "1940167a6bb896cb59279bb9ccffcf122e20236e",
+      "ref": "947f1f039c4ea7856d6aaf513156064c7ab0ccae",
+      "pr": "majodali/project-orchestrator#341",
+      "summary": "Rework of #294 and #339 (both superseded): closed criterion 7's remaining gap by citing docs/plans/p2-n265-stored-prompts.md (Triager), D708, and p5-n033's The three tools and The stored prompt on .claude/agents/triager.md, beside the lines they source. sync_agents and all four checks pass on #341.",
+      "notes": null,
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "triager.md with all ten sources cited",
+          "path": ".claude/agents/triager.md"
+        }
+      ]
+    },
+    {
+      "id": "T1312",
+      "node": "P2-N314",
+      "step": "verify",
+      "status": "closed",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mu2Zi7pqLaeT5xZbp7",
+      "tokens": {
+        "in": 50,
+        "out": 27734,
+        "cacheRead": 2420372,
+        "cacheWrite": 98159
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-22T06:16:55Z",
+      "closed": "2026-12-22T06:24:32Z",
+      "base": "4b4c765d35684be4f6e8fde24e5fb1f70a8b242a",
+      "ref": null,
+      "pr": null,
+      "summary": "All eleven criteria met. #340 writes the fourth authority, approvedBy, into task-loop.md and state-model.md, disambiguates both senses at all four places, adds the citing close to how-we-work.md and the three role pages to D789's default, and pins the deployed commit 5f32b40. Checks, tests, lint, format and sync --check pass.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "state-model.md line 218 uses the bare name approvedBy one bullet before the bullet that says which record it sits on; \"the decision record's own\" would make the D751 sentence self-contained."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "c1",
+          "verdict": "met",
+          "text": "task-loop.md 723: fourth authority, all four checks, D423/D704/D749/D752, null default as a consequence of the identity check."
+        },
+        {
+          "id": "c2",
+          "verdict": "met",
+          "text": "Same paragraph lists every exclusion and says the citing session attests to them itself."
+        },
+        {
+          "id": "c3",
+          "verdict": "met",
+          "text": "Same paragraph: refusal naming the reversed decision and its replacement; resumedAfter in orchestrator.json (D704, D750)."
+        },
+        {
+          "id": "c4",
+          "verdict": "met",
+          "text": "state-model.md 220: decision's own approvedBy, written only by decision_close; answeredBy and ownerWords one clause each; D751 on the parked bullet."
+        },
+        {
+          "id": "c5",
+          "verdict": "met",
+          "text": "Five uses, all four places; each sense stated once and naming the other. Line 218's bare use is inside the decision-bullets place (finding)."
+        },
+        {
+          "id": "c6",
+          "verdict": "met",
+          "text": "how-we-work.md Decisions bullet: one sentence naming the citing close, linking the task-loop section."
+        },
+        {
+          "id": "c7",
+          "verdict": "met",
+          "text": "planner, implementer, reviewer each in their own ask block, naming approvedBy and D704; devops and orchestrator untouched; sync_agents --check exit 0."
+        },
+        {
+          "id": "c8",
+          "verdict": "met",
+          "text": "docs/vocabulary.md is not in the pull request's diff."
+        },
+        {
+          "id": "c9",
+          "verdict": "met",
+          "text": "Both files pin 5f32b40, which service_identity answers as deployed; that build's decision_close names approvedBy. npm ci and npm run check exit 0."
+        },
+        {
+          "id": "c10",
+          "verdict": "met",
+          "text": "No test file in the diff. check, test (319/319), lint and format all exit 0 at the head; the 4 warnings are pre-existing."
+        },
+        {
+          "id": "c11",
+          "verdict": "met",
+          "text": "#340 says D789 was open and parked at the claim and the pages were written to its default; the diff bears it out."
+        }
+      ]
+    },
+    {
+      "id": "T1313",
+      "node": "P2-N288",
+      "step": "verify",
+      "status": "blocked",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqMMhTvknxZ6XjX9GV",
+      "tokens": {
+        "in": 52,
+        "out": 31570,
+        "cacheRead": 2862157,
+        "cacheWrite": 109292
+      },
+      "costSource": "transcript",
+      "opened": "2026-12-22T06:18:19Z",
+      "closed": "2026-12-22T06:27:47Z",
+      "base": "a47c5cc37b36a64c797df97465121a800a2496b9",
+      "ref": null,
+      "pr": null,
+      "summary": "Criterion 3 not met: the reviewer's stored prompt line \"read it in a read-only clone in a separate directory\" (docs/plans/p2-n265-stored-prompts.md, Reviewer) has no disposition row, and .claude/agents/reviewer.md carries no such rule, so its catch-all row is wrong. Criterion 7 is closed. Thirteen met; four checks pass on #341.",
+      "notes": null,
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Reviewer prompt line 5's read-only-clone instruction has no disposition row in docs/specs/p2-n265-prompt-accounting.md and no equivalent rule on .claude/agents/reviewer.md."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 6's 314-line figure for docs/process/how-we-work.md was overtaken by other work: main is 338 before this change and 338 after. The figure needs re-basing."
+        },
+        {
+          "kind": "documentation",
+          "text": "The accounting file says reconciling the three unread prompts against #284's confirmed text \"is raised as an ask\"; its Asks section carries no such ask."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "Five replacements, each at most three lines, under headings naming all five trig ids, which match orchestration/orchestrator.json."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "Each replacement holds only role, pointer, standing instruction, one-task bound and page-wins; no step order, branch rule, report format, tool name or repository."
+        },
+        {
+          "id": "3",
+          "verdict": "not-met",
+          "text": "The reviewer's read-only-clone line has no row; the catch-all row claims reviewer.md carries it and the page does not (only an unreadable-PR fallback, line 50)."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "Planner's prompt verbatim in docs/plans/p2-n265-stored-prompts.md, Planner, on main (D701); the other prompts quoted or marked unread with the assumption."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "All four rules on planner/implementer/reviewer; tools and refused-call on orchestrator and triager; the spec table names each omission with its reason."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "A refused call section states both rules in full. wc -l: 314 at 63f8c21, 338 on main before the change, 338 at the head; this change is net zero."
+        },
+        {
+          "id": "7",
+          "verdict": "met",
+          "text": "All fifteen required elements on triager.md, and all ten sources named: p5-n033's four sections, p2-n265-stored-prompts.md Triager, D335, D441, D450, D639, D708."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "Frontmatter names claude-haiku-5-5 and the ten tools the run calls; node plugin/scripts/sync_agents.ts --check: in sync (6 agents)."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "briefInstructions carries the firedFor exception beside the orchestrator's; test/session-brief.test.ts asserts both wordings. 319 tests pass."
+        },
+        {
+          "id": "10",
+          "verdict": "met",
+          "text": "how-we-work.md, Run by the service: the prompt holds role, standing instruction and one-task bound; the page holds the rest; a process change edits the page."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "No page claims the role comes from elsewhere (D695 kept it in the prompt). Setting claims checked: triager.mayClose [] and improve.causeParent P5-N101."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "D450 at triager.md step 4 and D639 at step 5; the accounting file's table names both as discharged by the page."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "One ask, D707, carries the five replacements; showcases on T1180 and T1309 name docs/specs/p2-n265-prompt-accounting.md. No stored prompt edited."
+        },
+        {
+          "id": "17",
+          "verdict": "met",
+          "text": "Ran at 947f1f03: check 0 violations 4 pre-existing warnings, test 319 passed, lint clean, format clean. None of the five service-owned files touched."
+        }
+      ]
+    },
+    {
+      "id": "T1314",
+      "node": "P2-N281",
+      "step": "execute",
       "status": "open",
       "role": "implementer",
       "model": null,
-      "session": "session_015Vm2MqtBMi8Uxoje91emeZ",
+      "session": "session_015Vm2Mu1WDY7g98JLiEP15P",
       "tokens": {
         "in": null,
         "out": null
       },
-      "opened": "2026-12-22T06:10:48Z",
+      "opened": "2026-12-22T06:28:41Z",
       "closed": null,
-      "base": "1940167a6bb896cb59279bb9ccffcf122e20236e",
+      "base": "a950ce5fa9e286474b6b6097c9d5f72a23fda5dc",
       "ref": null,
       "pr": null,
-      "summary": "Rework P2-N281: fix criterion 7's remaining citation gaps on .claude/agents/triager.md (docs/plans/p2-n265-stored-prompts.md, D708, p5-n033's The three tools and The stored prompt).",
+      "summary": "Rework of #341 (superseded): give the reviewer's \"read it in a read-only clone in a separate directory\" stored-prompt line a disposition row and a rule on reviewer.md, per T1313's finding.",
       "notes": null,
       "taken": "service"
     }
@@ -72155,6 +72408,16 @@
         "node": "P2-N313"
       },
       "text": "The fence registry carries duplicate-shape derived fences (p5-n101-pages and p2-n254-pages are identical selects), so picking one costs a judgment each specify step."
+    },
+    {
+      "id": "IE-354",
+      "at": "2026-12-22T06:27:47Z",
+      "source": "session",
+      "by": "session_015Vm2MqMMhTvknxZ6XjX9GV",
+      "place": {
+        "node": "P2-N288"
+      },
+      "text": "The session checkout is a shallow clone, so attributing docs/process/how-we-work.md's 314-to-338 growth needed heading comparison rather than history."
     }
   ],
   "flows": {
