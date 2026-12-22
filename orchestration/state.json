@@ -17464,10 +17464,7 @@
       "parent": "P2-N281",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1313: Criterion 3 not met: the reviewer's stored prompt line \"read it in a read-only clone in a separate directory\" (docs/plans/p2-n265-stored-prompts.md, Reviewer) has no disposition row, and .claude/agents/reviewer.md carries no such rule, so its catch-all row is wrong. Criterion 7 is closed. Thirteen met; four checks pass on #341."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -55097,7 +55094,8 @@
           "title": "triager.md with all ten sources cited",
           "path": ".claude/agents/triager.md"
         }
-      ]
+      ],
+      "supersededBy": "majodali/project-orchestrator#342"
     },
     {
       "id": "T1312",
@@ -55300,7 +55298,7 @@
       "id": "T1314",
       "node": "P2-N281",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2Mu1WDY7g98JLiEP15P",
@@ -55309,13 +55307,23 @@
         "out": null
       },
       "opened": "2026-12-22T06:28:41Z",
-      "closed": null,
+      "closed": "2026-12-22T06:39:02Z",
       "base": "a950ce5fa9e286474b6b6097c9d5f72a23fda5dc",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework of #341 (superseded): give the reviewer's \"read it in a read-only clone in a separate directory\" stored-prompt line a disposition row and a rule on reviewer.md, per T1313's finding.",
+      "ref": "7bc901f128417759827ee1f414f5e3574ebf6ef7",
+      "pr": "majodali/project-orchestrator#342",
+      "summary": "Rework of #341 (superseded): T1313's gap closed — gave the reviewer's \"read-only clone in a separate directory\" stored-prompt line a disposition row and a matching rule on reviewer.md step 3. All four checks and sync_agents --check pass on #342.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Reviewer page's new clone-in-a-separate-directory rule",
+          "path": ".claude/agents/reviewer.md"
+        },
+        {
+          "title": "Updated disposition table",
+          "path": "docs/specs/p2-n265-prompt-accounting.md"
+        }
+      ]
     }
   ],
   "decisions": [
