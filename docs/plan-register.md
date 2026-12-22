@@ -118,7 +118,7 @@ Dependencies are in the state file, not in sibling order.
     - P5-N127 [done] The reviewer's verdict on each criterion — plan: plans/p5-n092-criterion-status.md · spec: specs/p5-n092-criterion-status.md
     - P5-N128 [done] A test's result on each criterion — plan: plans/p5-n128-test-result-on-a-criterion.md · spec: specs/p5-n128-test-result-on-a-criterion.md
     - P5-N129 [done] The live nodes' criteria read from their documents — plan: plans/p5-n092-criterion-status.md · spec: specs/p5-n092-criterion-status.md
-    - P5-N134 [executing] The criteria in notes moved into the field on the live plan
+    - P5-N134 [verifying] The criteria in notes moved into the field on the live plan
     - P5-N155 [done] Criteria, verdicts and test results in the process pages — plan: plans/p5-n155-criteria-in-the-process-pages.md
   - P5-N093 [done] Recurring review of all node titles — plan: plans/p5-n093-whole-tree-titles.md · spec: specs/p5-n093-whole-tree-titles.md
   - P5-N096 [done] Workflow runs awaiting the owner's approval shown in the UI — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
