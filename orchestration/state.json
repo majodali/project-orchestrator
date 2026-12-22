@@ -15518,7 +15518,7 @@
         },
         {
           "id": "7",
-          "text": "(E2) One real killed request, or one provoked on the preview deployment, is shown on the deployed errors page, its output recorded whichever way it falls (RU-019)."
+          "text": "(E2) One real killed request, on production or the preview deployment, or one provoked on the preview deployment, is shown on that deployment's errors page, its output recorded whichever way it falls (RU-019)."
         },
         {
           "id": "8",
@@ -15530,7 +15530,7 @@
         },
         {
           "id": "10",
-          "text": "(E3) A recorded diagnosis: a devops session is given one real error from the errors page and names, from the tool alone, what failed, where and when, with the tool's answers quoted, whichever way it falls (RU-019)."
+          "text": "(E3) A recorded diagnosis: a devops session is given one real error, from production's or the preview's errors page, and names, from the tool alone, what failed, where and when, with the tool's answers quoted, whichever way it falls (RU-019)."
         },
         {
           "id": "11",
