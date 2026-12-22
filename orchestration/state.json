@@ -55042,6 +55042,27 @@
           "text": "npm test 319 pass, lint pass, format pass, check 0 violations with 4 pre-existing warnings; none of the five service-owned files changed."
         }
       ]
+    },
+    {
+      "id": "T1311",
+      "node": "P2-N281",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqtBMi8Uxoje91emeZ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-22T06:10:48Z",
+      "closed": null,
+      "base": "1940167a6bb896cb59279bb9ccffcf122e20236e",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework P2-N281: fix criterion 7's remaining citation gaps on .claude/agents/triager.md (docs/plans/p2-n265-stored-prompts.md, D708, p5-n033's The three tools and The stored prompt).",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
