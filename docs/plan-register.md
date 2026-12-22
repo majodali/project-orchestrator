@@ -33,12 +33,12 @@ Dependencies are in the state file, not in sibling order.
     - P6-N043 [done] A node's acceptance check and the disjointness rule — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-in-the-service.md
     - P6-N044 [done] The acceptance check's refusals at the two closes — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-in-the-service.md
     - P6-N045 [done] The acceptance check in the process pages — plan: plans/p6-n006-acceptance-check-on-a-node.md · spec: specs/p6-n006-acceptance-check-on-a-node.md
-  - P6-N007 [broken-down] Running custom tools at set points in a node's work — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-on-a-node.md
+  - P6-N007 [done] Running custom tools at set points in a node's work — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-on-a-node.md
     - P6-N056 [done] A node's tools and their resolution — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-service.md
     - P6-N057 [done] The tool run and the point before an execute close — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-service.md
     - P6-N058 [done] The tool point at verification — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-service.md
-    - P6-N059 [verifying] The tool point after the merge — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-service.md
-    - P6-N060 [specified] The tool points in the process pages — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-pages.md
+    - P6-N059 [done] The tool point after the merge — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-service.md
+    - P6-N060 [done] The tool points in the process pages — plan: plans/p6-n007-tool-points-on-a-node.md · spec: specs/p6-n007-tool-points-in-the-pages.md
   - P6-N008 [done] The merge rule on a node — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
     - P6-N027 [done] The merge rule in the service and the UI — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
     - P6-N028 [done] The merge rule in the process pages — plan: plans/p6-n008-merge-rule-on-a-node.md · spec: specs/p6-n008-merge-rule-on-a-node.md
@@ -58,9 +58,12 @@ Dependencies are in the state file, not in sibling order.
   - P6-N012 [identified] Allegro's first budgeted run
   - P6-N013 [identified] Allegro's migration to the orchestrator's model
   - P6-N025 [done] This repository's pin moved past the parked decision
-  - P6-N068 [broken-down] Blind review with no route to the worker's account — plan: plans/p6-n068-no-route-to-the-worker.md · spec: specs/p6-n068-no-route-to-the-worker.md
+  - P6-N068 [verifying] Blind review with no route to the worker's account — plan: plans/p6-n068-no-route-to-the-worker.md · spec: specs/p6-n068-no-route-to-the-worker.md
     - P6-N069 [done] The withheld worker account in the service's three reads — plan: plans/p6-n068-no-route-to-the-worker.md · spec: specs/p6-n068-no-route-to-the-worker.md
-    - P6-N070 [executing] The blind read in the process pages — plan: plans/p6-n068-no-route-to-the-worker.md · spec: specs/p6-n068-no-route-to-the-worker.md
+    - P6-N070 [done] The blind read in the process pages — plan: plans/p6-n068-no-route-to-the-worker.md · spec: specs/p6-n068-no-route-to-the-worker.md
+    - P6-N076 [planned] Blind review: no worker-raised decision in plan_read or run_read — plan: plans/p6-n076-the-two-remaining-reads.md
+    - P6-N078 [identified] Blind review: the two further reads in the process pages
+  - P6-N079 [planned] vivace-logic worked through the orchestrator — plan: plans/p6-n079-vivace-logic.md
 - P5-N001 [broken-down] User experience
   - P5-N002 [done] A responsive view: changes shown within seconds and actions acknowledged at once
   - P5-N003 [broken-down] Analysis of the UI's layout, comprehensibility and workflows — plan: plans/p5-n003-view-faults.md · spec: specs/p5-n003-view-target-form.md
@@ -110,22 +113,23 @@ Dependencies are in the state file, not in sibling order.
   - P5-N089 [done] GitHub in a new tab and each task linked to its session
   - P5-N090 [done] The counts at the top of the UI opening a list of their nodes
   - P5-N091 [done] A node's criteria shown as a table — plan: plans/p5-n091-criteria-table.md · spec: specs/p5-n091-criteria-table.md
-  - P5-N092 [broken-down] A status shown on each criterion — plan: plans/p5-n092-criterion-status.md · spec: specs/p5-n092-criterion-status.md
+  - P5-N092 [done] A status shown on each criterion — plan: plans/p5-n092-criterion-status.md · spec: specs/p5-n092-criterion-status.md
     - P5-N126 [done] Criteria as a field of the node record — plan: plans/p5-n092-criterion-status.md · spec: specs/p5-n092-criterion-status.md
-    - P5-N127 [executing] The reviewer's verdict on each criterion — plan: plans/p5-n092-criterion-status.md · spec: specs/p5-n092-criterion-status.md
-    - P5-N128 [identified] A test's result on each criterion — plan: plans/p5-n092-criterion-status.md
-    - P5-N129 [executing] The live nodes' criteria read from their documents — plan: plans/p5-n092-criterion-status.md · spec: specs/p5-n092-criterion-status.md
-    - P5-N134 [executing] The criteria in notes moved into the field on the live plan
+    - P5-N127 [done] The reviewer's verdict on each criterion — plan: plans/p5-n092-criterion-status.md · spec: specs/p5-n092-criterion-status.md
+    - P5-N128 [done] A test's result on each criterion — plan: plans/p5-n128-test-result-on-a-criterion.md · spec: specs/p5-n128-test-result-on-a-criterion.md
+    - P5-N129 [done] The live nodes' criteria read from their documents — plan: plans/p5-n092-criterion-status.md · spec: specs/p5-n092-criterion-status.md
+    - P5-N134 [done] The criteria in notes moved into the field on the live plan
+    - P5-N155 [done] Criteria, verdicts and test results in the process pages — plan: plans/p5-n155-criteria-in-the-process-pages.md
   - P5-N093 [done] Recurring review of all node titles — plan: plans/p5-n093-whole-tree-titles.md · spec: specs/p5-n093-whole-tree-titles.md
-  - P5-N096 [broken-down] Workflow runs awaiting the owner's approval shown in the UI — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
+  - P5-N096 [done] Workflow runs awaiting the owner's approval shown in the UI — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
     - P5-N107 [done] Deployments waiting for your approval, listed on the plan page — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
-    - P5-N108 [verifying] A waiting deployment in your queue and marked on its node — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
+    - P5-N108 [done] A waiting deployment in your queue and marked on its node — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
     - P5-N109 [done] The deployment wait's row in the vocabulary — plan: plans/p5-n096-deployment-wait.md · spec: specs/p5-n096-deployment-wait.md
   - P5-N099 [done] A name and a purpose for each plan line — plan: plans/p5-n099-plan-line-names.md · spec: specs/p5-n099-plan-line-names.md
     - P5-N104 [done] The plan line's name and purpose in the service — plan: plans/p5-n099-plan-line-names.md · spec: specs/p5-n099-plan-line-names.md
     - P5-N105 [done] The plan line's name and purpose in the process pages — plan: plans/p5-n099-plan-line-names.md · spec: specs/p5-n099-plan-line-names.md
   - P5-N100 [done] A node's verification and each step's firing shown in the UI
-  - P5-N101 [verifying] Continual improvement built into the orchestrator — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
+  - P5-N101 [done] Continual improvement built into the orchestrator — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N111 [done] One improvement list fed by the owner and by sessions — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N112 [done] The notice control on every page of the UI — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
     - P5-N113 [done] The service's own symptoms as improvement entries — plan: plans/p5-n101-continual-improvement.md · spec: specs/p5-n101-continual-improvement.md
@@ -140,6 +144,12 @@ Dependencies are in the state file, not in sibling order.
       - P5-N141 [done] Complexity and delivered value recorded on a node — plan: plans/p5-n121-lead-time-correlation.md · spec: specs/p5-n121-lead-time-correlation.md
       - P5-N142 [done] Lead time by complexity level and by value level — plan: plans/p5-n121-lead-time-correlation.md · spec: specs/p5-n121-lead-time-correlation.md
       - P5-N143 [done] Field rules for every field the node record carries — plan: plans/p5-n121-lead-time-correlation.md · spec: specs/p5-n121-lead-time-correlation.md
+    - P5-N156 [identified] Repeat cause: session-permission-refusal
+    - P5-N162 [identified] Repeat cause: main-moved
+    - P5-N163 [identified] Repeat cause: cross-repository-claim
+    - P5-N165 [identified] Repeat cause: fence-not-applied
+    - P5-N166 [identified] Repeat cause: answer-over-output-cap
+    - P5-N167 [identified] Repeat cause: checks-workflow-not-started
   - P5-N135 [identified] Title round due
 - P3-N001 [broken-down] Improved project model: outcomes, evidence and dependencies — plan: plans/comprehension-and-continuous-implementation.md · spec: specs/p3-n001-comprehension-and-continuous-implementation.md
   - P3-N003 [broken-down] Common risk catalogue — plan: plans/p3-n003-common-risk-catalogue.md · spec: specs/p3-n003-common-risk-catalogue.md
@@ -322,9 +332,10 @@ Dependencies are in the state file, not in sibling order.
     - P2-N230 [done] A retired address that says where to go — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
     - P2-N231 [done] The three copies named on the one page — plan: plans/p2-n218-copies-current.md · spec: plans/p2-n218-copies-current-spec.md
   - P2-N252 [done] Fires that start no session: cause fixed and shown in the UI
-  - P2-N254 [verifying] A rework in its own pull request — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
+  - P2-N254 [done] A rework in its own pull request — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
     - P2-N255 [done] The superseded pull request in the service — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
     - P2-N256 [done] The rework rule on the pages — plan: plans/p2-n254-rework-pull-request.md · spec: specs/p2-n254-rework-pull-request.md
+    - P2-N295 [done] A rework head after a needs-judgment close — plan: plans/p2-n295-rework-head-after-needs-judgment.md · spec: specs/p2-n295-rework-head-after-needs-judgment.md
   - P2-N258 [done] A write that answers an error only when nothing was committed
   - P2-N223 [broken-down] Operations on AWS from source control, with guardrails — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N232 [done] The deploy roles' policies in source control — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-iam-in-source-control.md
@@ -333,18 +344,29 @@ Dependencies are in the state file, not in sibling order.
     - P2-N235 [done] A stack's last failure in plain words — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N236 [specified] Risk and vocabulary entries for operations on AWS — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
     - P2-N237 [identified] The rest of the hand-set configuration in source control — plan: plans/p2-n223-aws-operations.md · spec: specs/p2-n223-aws-operations.md
-    - P2-N262 [broken-down] Diagnosis of a service error from its own log — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
+    - P2-N262 [verifying] Diagnosis of a service error from its own log — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
       - P2-N266 [done] Every error the service catches, on an errors page in the UI — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
-      - P2-N267 [executing] A request killed at its limit on the errors page — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
-      - P2-N268 [specified] A read-only tool for the service's own log and stack — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
-      - P2-N269 [specified] Role page for the agent that diagnoses service errors — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
+      - P2-N267 [done] A request killed at its limit on the errors page — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
+      - P2-N268 [done] A read-only tool for the service's own log and stack — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
+      - P2-N269 [done] Role page for the agent that diagnoses service errors — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
+      - P2-N299 [done] Deploy restored: the log-read permission without a circular dependency — plan: plans/p2-n299-deploy-circular-dependency.md · spec: specs/p2-n299-deploy-circular-dependency.md
+      - P2-N308 [done] Log reads that return what the log holds — plan: plans/p2-n308-log-reads.md · spec: specs/p2-n308-log-reads.md
+    - P2-N289 [done] Checks runs that finish in time and spend few GitHub calls — plan: plans/p2-n289-github-calls-per-write.md · spec: specs/p2-n289-github-calls-per-write.md
+    - P2-N290 [verifying] UI served under the owner's domain — plan: plans/p2-n290-owner-domain.md · spec: specs/p2-n290-owner-domain.md
+    - P2-N293 [done] Offered steps fired without waiting for the next write — plan: plans/p2-n293-offered-steps-re-fired.md · spec: specs/p2-n293-offered-steps-re-fired.md
+    - P2-N294 [done] UI answering from its last reading when GitHub calls run low — plan: plans/p2-n294-view-last-reading.md · spec: specs/p2-n294-view-last-reading.md
+    - P2-N307 [verifying] Requests that finish under the time limit and commits under eight GitHub calls — plan: plans/p2-n307-requests-under-the-limit.md · spec: specs/p2-n307-requests-under-the-limit.md
+    - P2-N309 [done] The bare address redirecting to the UI — plan: plans/p2-n309-bare-address-redirect.md · spec: specs/p2-n309-bare-address-redirect.md
   - P2-N251 [identified] Preview stacks made on demand, one for each verification
-  - P2-N261 [broken-down] A deadline on each open task, from the node's estimate and the session's ETA — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
+  - P2-N261 [done] A deadline on each open task, from the node's estimate and the session's ETA — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
     - P2-N270 [done] Settings for the task deadline and the quiet-task signal — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
-    - P2-N271 [verifying] The deadline rule and the progress report in the service — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
-    - P2-N272 [specified] Each open task's last update and deadline in the UI — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
-    - P2-N273 [specified] Cutover: the deadline switched on, and the pages that tell sessions to report — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
+    - P2-N271 [done] The deadline rule and the progress report in the service — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
+    - P2-N272 [done] Each open task's last update and deadline in the UI — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
+    - P2-N273 [done] Cutover: the deadline switched on, and the pages that tell sessions to report — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
   - P2-N265 [broken-down] Scheduled task prompts reduced to a few lines — plan: plans/p2-n265-scheduled-task-prompts.md · spec: specs/p2-n265-scheduled-task-prompts.md
-    - P2-N281 [specified] The stored prompts' rules on the role pages — plan: plans/p2-n265-scheduled-task-prompts.md · spec: specs/p2-n265-scheduled-task-prompts.md
-  - P2-N276 [executing] A write answered as soon as it commits — plan: plans/p2-n276-checks-outside-the-request.md · spec: specs/p2-n276-checks-outside-the-request.md
-  - P2-N280 [executing] Tool list test that names each tool
+    - P2-N281 [verifying] The stored prompts' rules on the role pages — plan: plans/p2-n265-scheduled-task-prompts.md · spec: specs/p2-n265-scheduled-task-prompts.md
+    - P2-N282 [identified] One task per role proved on the short prompt — plan: plans/p2-n265-scheduled-task-prompts.md · spec: specs/p2-n265-scheduled-task-prompts.md
+  - P2-N276 [done] A write answered as soon as it commits — plan: plans/p2-n276-checks-outside-the-request.md · spec: specs/p2-n276-checks-outside-the-request.md
+  - P2-N280 [done] Tool list test that names each tool
+  - P2-N300 [done] Decisions closed under a standing decision, citing it — plan: plans/p2-n300-standing-decision-closes.md · spec: specs/p2-n300-standing-decision-closes.md
+    - P2-N313 [executing] The written rule for closing a decision by citing a standing one — plan: plans/p2-n313-written-rule-for-citing-closes.md · spec: specs/p2-n313-written-rule-for-citing-closes.md

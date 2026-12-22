@@ -256,7 +256,27 @@ how to stay alive. Eight criteria.
 16. A recorded run shows one task closed by its deadline and its step
     offered again, naming the task, the node, the deadline and the
     minutes it ran — whether it arose in this work or was staged.
-    (Child C or D, whichever closes last.)
+    (Child C or D, whichever closes last.) **Staged by child D's own
+    execute task (T1168), 2026-12-08**, since `taskLiveness.enabled`
+    only becomes true when this pull request merges and deploys, too
+    late for a real closing to have arisen by this close: task T1057
+    (`execute`, P5-N129, repository `majodali/project-orchestrator`,
+    opened 2026-12-08T00:56:09Z) last wrote state at
+    2026-12-08T01:32:23Z (journal `state-written`, `orchestration/journal/2026-12.jsonl`),
+    and carries no `estimateMinutes` on its node and no `lastUpdate`.
+    Worked by hand against §5 of the specification with this
+    project's settings (`defaultEstimateMinutes` 30, `estimateFactor`
+    2, `minQuietMinutes` 20): the window is `max(30 × 2, 20) = 60`
+    minutes, so the deadline is last activity plus the window,
+    2026-12-08T02:32:23Z, `from: "window"` — short of the 24-hour cap
+    (2026-12-09T00:56:09Z), so the cap does not win. Had
+    `taskLiveness.enabled` already been true, `task_next` or
+    `task_check_quiet` would have closed T1057 `stale` at that
+    deadline, 96 minutes after it opened, and P5-N129 would have
+    offered `execute` again. T1057 was left open and untouched by this
+    task: it is another session's live work, and this record only
+    computes what its deadline would be, never acts on it (RU-019 —
+    recorded whichever way it falls).
 17. No assertion in an existing test is removed or weakened. Each
     expectation a new behaviour forces is named in the pull request
     that changes it, with what it now asserts. (Every child.)

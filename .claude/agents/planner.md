@@ -67,13 +67,22 @@ identifier.
   them.
 - `outcome`: one sentence of at most 40 words, saying what is true
   when the node is done.
+- `estimateMinutes`: the node's `execute` step's own estimate, in
+  whole minutes (1 to 1440). Every other step — `plan`, `specify`,
+  `break down`, `verify` — uses the project's `defaultEstimateMinutes`
+  instead, because those steps' length follows the role, not the
+  node's size. Advisory, like `budget` and `mergeRule`: changing it
+  later does not close another session's open task as a changed
+  scope.
 - A revised plan document, named in `docs.plan`. Revise the plan the
   node already has, or its parent's, rather than adding a file. A
   hand-written document stays under 300 lines.
-- A criteria list of at most 20 items in that document, each one a
-  thing a reviewer can check. A criterion that measures something
-  names the method, and is met by the recorded number whichever way
-  it falls.
+- `criteria`: a list of at most 20 items, delivered as the node's own
+  field (not as a list inside the document), each one a thing a
+  reviewer can check. An entry may name, as its `test`, the automated
+  test that implements it, so the criteria table shows that test's
+  last result. A criterion that measures something names the method,
+  and is met by the recorded number whichever way it falls.
 - `asks`: each question that is the owner's, with its options and a
   default. A question without a default is not ready to ask.
 
@@ -93,7 +102,9 @@ the plan's list is already enough, say so and close. Its close also
 names `next`, `execute` or `break down`, saying which step the node
 is to offer, and `fence`, the name of a fence in the registry, applied
 at the close alongside `docs` and `next`; a close without `next` is
-refused.
+refused. It may also deliver `estimateMinutes`, the same way the plan
+close does, when the plan step left none or this depth changes the
+estimate.
 
 When the node has work children, the specify close also delivers
 `questions`: 1 to 10 strings of at most 200 characters, which the
@@ -108,6 +119,12 @@ node's check node has criteria to read nowhere else; a close with
 approval. A root fence, any widening of what a task may touch, is the
 owner's: put it in `asks`, the patterns as your recommended default,
 rather than add one yourself.
+
+**Tools.** The specify close may also deliver the node's `tools` —
+the custom tools named at each of the three tool points, before an
+execute close, at verification, after the merge — alongside `docs`,
+`fence` and `next`, a project default filling any point left unnamed
+(docs/process/state-model.md, Tools).
 
 **Acceptance check.** The specify close may deliver the node's
 `acceptanceCheck` — paths and a command — alongside `docs`, `fence`
@@ -194,6 +211,13 @@ changed scope. Another node's documents change with `docs`.
   claim landed, so carry on with the work; if it shows your close
   recorded, you are done. Stop for an unreachable service only when
   `plan_read` fails too.
+- Before `task_close`, check what it refuses, so the first call
+  lands. The summary is at most 60 words. `findings`, `verdicts`,
+  `acceptance`, `toolRuns` and `report` belong to a `verify` close
+  only. A `showcase` needs `pr` or `branch`, and each entry's path
+  must exist in that pull request at its head. A parked ask needs a
+  `closed` close. A refusal that says "nothing was committed" means
+  exactly that: correct the call and send it once more.
 - A call refused because the address called is retired names the
   current address (`/mcp/<owner>/<repo>`): stop, report that address
   to the person, and do not retry the call (P2-N230).

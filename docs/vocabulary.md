@@ -388,6 +388,17 @@ five as written. This row is added by child 9, node P5-N119.
 | <a id="def-value-measure"></a>value measure | One of the project's fixed measures, each naming the value it returns, its unit and its direction. | [the plan of P5-N101](plans/p5-n101-continual-improvement.md), Terms introduced; D608 |
 | <a id="def-bare-fire"></a>bare fire | A fire whose session opened no task. | [the plan of P5-N101](plans/p5-n101-continual-improvement.md), Terms introduced; D608 |
 
+## Ratified 2026-12-08, no route to the worker's account
+
+Introduced by [the plan of P6-N068](plans/p6-n068-no-route-to-the-worker.md),
+T1135 on node P6-N068, and ratified by the owner as **D693**,
+2026-12-08, both as written.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-blind-read"></a>blind read | A read of the service made, while `review.withholdWorkerAccount` is on, for the blind reviewer of a node under verification — the claim, and `plan_read` or `open_decisions` named with that reviewer's session. | [the plan of P6-N068](plans/p6-n068-no-route-to-the-worker.md), Terms introduced; D693 |
+| <a id="def-worker-raised-decision"></a>worker-raised decision | A decision whose origin task is an `execute` task on the node it sits on. | [the plan of P6-N068](plans/p6-n068-no-route-to-the-worker.md), Terms introduced; D693 |
+
 ## Ratified 2026-12-08, lead time's correlation
 
 Introduced by [the plan of P5-N121](plans/p5-n121-lead-time-correlation.md),
@@ -400,3 +411,59 @@ T1077 on node P5-N121, and ratified by the owner as **D664**,
 | <a id="def-delivered-value"></a>delivered value | The owner's rating of what a node's outcome was worth, on a fixed five-level scale, recorded once the node is delivered and never inferred. | [the plan of P5-N121](plans/p5-n121-lead-time-correlation.md), Terms introduced; D664 |
 | <a id="def-basis"></a>basis | Where a complexity or a delivered value came from — an estimate entered by hand, or a reading from the project's target domain model. | [the plan of P5-N121](plans/p5-n121-lead-time-correlation.md), Terms introduced; D664 |
 | <a id="def-inherited-value"></a>inherited value | A delivered value a node reads from its nearest rated ancestor, having none of its own. | [the plan of P5-N121](plans/p5-n121-lead-time-correlation.md), Terms introduced; D664 |
+
+## Ratified 2026-12-07, the tool run
+
+Introduced by [the plan of P6-N007](plans/p6-n007-tool-points-on-a-node.md),
+T1021 on node P6-N007, and ratified by the owner as **D611**,
+2026-12-07, the row added by [P6-N007's
+child B](specs/p6-n007-tool-points-in-the-pages.md), criterion 11.
+The row's wording is the corrected one (D722, 2026-12-14): D611
+ratified "recorded as a journal line and never in the state file", and
+a `verify` close in fact records its verdicts on its task.
+*custom tool* and *tool point*, above, are unchanged and still match
+what P6-N007's children A1 to A4 built.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-tool-run"></a>tool run | One start of a custom tool at a tool point and the verdict the service later read for it. The `tool-run`/`tool-run-closed` line pair is the journal's alone, at all three points, for good; separately, a `verify` close also records its verdicts on its own task, as that task's `toolRuns` field in the state file, where they stay once the task is closed. | [the plan of P6-N007](plans/p6-n007-tool-points-on-a-node.md), Terms introduced; D611 |
+
+## Ratified 2026-12-07, the criterion verdict and criterion status
+
+Introduced by [the plan of P5-N092](plans/p5-n092-criterion-status.md),
+What this plan asks the owner, ask 3; ratified by the owner as
+**D625**, 2026-12-07, both with the plan's wording.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-criterion-verdict"></a>criterion verdict | A reviewer's judgement on one criterion at a verify close, met, not met or not assessed, recorded on the verify task. | [the plan of P5-N092](plans/p5-n092-criterion-status.md), What this plan asks the owner; D625 |
+| <a id="def-criterion-status"></a>criterion status | What the table's status column shows for one row: the criterion verdict, or the last result of the test that implements the criterion. | [the plan of P5-N092](plans/p5-n092-criterion-status.md), What this plan asks the owner; D625 |
+
+## Ratified 2026-12-08, the diagnosis of a service error
+
+Introduced by [the plan of P2-N262](plans/p2-n262-service-errors.md)
+and [its specification](specs/p2-n262-service-errors.md), T1100 on
+node P2-N262. The plan's four terms were ratified by the owner as
+**D659**, 2026-12-08, all four; the specification's three were
+ratified as **D675**, 2026-12-08, all three.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-service-error"></a>a service error | A failure the service catches, or is killed by, while answering a request; never a refusal, which is an answer in words the plan does not allow. | [the plan of P2-N262](plans/p2-n262-service-errors.md), Terms introduced; D659 |
+| <a id="def-error-line"></a>an error line | The one JSON log line written for a service error. | [the plan of P2-N262](plans/p2-n262-service-errors.md), Terms introduced; D659 |
+| <a id="def-errors-page"></a>the errors page | `/view/<owner>/<repo>/errors`, the UI's list of a project's service errors, newest first. | [the plan of P2-N262](plans/p2-n262-service-errors.md), Terms introduced; D659 |
+| <a id="def-devops-agent"></a>the devops agent | The role page whose sessions diagnose service errors through the read-only tool, holding no AWS credential. | [the plan of P2-N262](plans/p2-n262-service-errors.md), Terms introduced; D659, defined in `.claude/agents/devops.md` |
+| <a id="def-log-envelope"></a>the log envelope | The single set of keys that both the write-step line and the error line carry, so one query selects both. | [the specification of P2-N262](specs/p2-n262-service-errors.md#2-the-log-line-one-envelope-two-events), Terms introduced; D675 |
+| <a id="def-allowlist-of-shapes"></a>the allowlist of shapes | The rule that only the service's own JSON lines and the platform's own `START`, `END`, `REPORT` and `Task timed out` lines are ever shown; anything else is withheld. | [the specification of P2-N262](specs/p2-n262-service-errors.md#9-what-is-never-shown), Terms introduced; D675 |
+| <a id="def-request-scope"></a>the request scope | The per-request identifier and project, set once by the app and read by the log helper. | [the specification of P2-N262](specs/p2-n262-service-errors.md#3-where-the-identifier-comes-from), Terms introduced; D675 |
+
+## Ratified 2026-12-14, the criterion test and tool report
+
+Introduced by [the plan of P5-N128](plans/p5-n128-test-result-on-a-criterion.md),
+What this plan asks the owner, ask 3; ratified by the owner as
+**D728**, 2026-12-14, both with the plan's wording.
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-criterion-test"></a>criterion test | The automated test a criterion names as its implementation, held as that criterion's `test`. | [the plan of P5-N128](plans/p5-n128-test-result-on-a-criterion.md), What this plan asks the owner; D728 |
+| <a id="def-tool-report"></a>tool report | The per-test report one tool run carries, read at the point D624 names and judged by nobody. | [the plan of P5-N128](plans/p5-n128-test-result-on-a-criterion.md), What this plan asks the owner; D728 |

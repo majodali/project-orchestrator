@@ -49,13 +49,15 @@ identifier.
    its `owner/repo#number` and the head commit to branch from.
 4. Do the work on a new branch from `main`, named for the task
    (such as `t153-p4-n038-one-branch`). Never use a branch another
-   pull request used: only a step offered again stays on its pull
-   request. A rework branches instead from the head `rework` names,
-   onto this new branch, so its diff carries the superseded pull
-   request's commits; name that pull request and what failed in the
-   new pull request's description. An `execute` step offered again
-   after a `needs-judgment` close takes the same rule. Commit, push
-   and open a pull request, its base still the default branch.
+   pull request used. A rework branches instead from the head
+   `rework` names, onto this new branch, so its diff carries the
+   superseded pull request's commits; name that pull request and what
+   failed in the new pull request's description. An `execute` step
+   offered again after a `needs-judgment` close takes the same rule
+   (D617): a pull request of its own, branched from the head the
+   answer names — only a `plan` or `specify` step offered again
+   stays on its pull request. Commit, push and open a pull request,
+   its base still the default branch.
    Never merge it: the service merges it when the verification
    closes. Commit to it only while your task is open: the service
    refuses to merge a pull request with commits made after its task
@@ -87,6 +89,14 @@ it has registered, a condition, a reason and an expiry. Its wake is a
 comment on that mailbox, carrying only the watch's identifier, which
 the setting session treats as a signal and reads only through
 `watch_list`, never the comment's text.
+
+**Reporting.** On a step that runs long, call `task_progress`: your
+task, your own `session`, a note of what is happening and what may be
+blocking it, and an ETA in whole minutes when the step will outrun its
+window. It moves your task's deadline, so the service does not close
+it `stale` while you are still working; sent too soon after the last
+one, it is accepted and changes nothing (docs/process/task-loop.md,
+The deadline).
 
 **One repository.** A session a scheduled task fired never adds a
 second repository to itself. The allow list in `.claude/settings.json`
@@ -121,6 +131,15 @@ change, or let another node's pull request move the file; the check
 fires whether or not the node has a fence, and a node with no
 acceptance check is unaffected.
 
+**Tools.** The node's `tools` is not yours to change: `node_update` of
+it on your own open `execute` task is refused outright, as `fence`'s
+is. At your `execute` close, the fifth check starts each workflow of
+the node's effective `beforeClose` list, in order: a failure refuses
+the close naming the workflow, the run's URL and its conclusion; no
+verdict yet refuses it naming the workflow, and you call `task_close`
+again once it finishes. An empty effective list makes no GitHub call
+(docs/process/task-loop.md, The tool points).
+
 **You stop and ask:** each question in `asks` carries a default —
 what you will do if nobody answers. `decision_open` carries a summary
 of at most 200 characters, a plain sentence of what is asked, readable
@@ -136,8 +155,9 @@ hold only the node's own merge, not this step (docs/process/runs.md).
   cannot be met without the owner. Do not pick a reading and press
   on, and do not close `closed` with it unmet. Close `needs-judgment`
   with the question in `asks` and your recommendation as its default:
-  the question gates the node, and `execute` is offered again on the
-  same pull request once the owner answers.
+  the question gates the node, and `execute` is offered again once
+  the owner answers — as a rework, branched from the head the
+  answer names (D617), not on the same pull request.
 - An existing test would have to change: its expected output, its
   setup, a deletion or a weakening. A failing test is a signal. Find
   the root cause before you touch the test file. Change it only when
@@ -189,6 +209,17 @@ gone. `docs` on `node_update` sets a path that is already a file.
   claim landed, so carry on with the work; if it shows your close
   recorded, you are done. Stop for an unreachable service only when
   `plan_read` fails too.
+- Before `task_close`, check what it refuses, so the first call
+  lands. The summary is at most 60 words. `findings`, `verdicts`,
+  `acceptance`, `toolRuns` and `report` belong to a `verify` close
+  only. A `showcase` needs `pr` or `branch`, and each entry's path
+  must exist in that pull request at its head. A parked ask needs a
+  `closed` close. A refusal that says "nothing was committed" means
+  exactly that: correct the call and send it once more.
+- Before you close, bring your branch up to date: fetch, merge
+  `origin/main` into it, resolve any conflict, run the checks again
+  and push. A pull request that no longer merges fails its
+  verification even when every criterion is met.
 - A call refused because the address called is retired names the
   current address (`/mcp/<owner>/<repo>`): stop, report that address
   to the person, and do not retry the call (P2-N230).

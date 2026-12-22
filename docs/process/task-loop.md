@@ -86,10 +86,65 @@ owner's accept-review action marks the node's open check nodes done with
 it. Invariant 11: a node at `verifying` has exactly one check node not
 done, and a check node has a parent.
 
+### The deadline
+
+An open task carries a **deadline**: computed fresh wherever it is
+needed, from the task, its node, the journal and the project's
+`taskLiveness` settings (`orchestration/orchestrator.json`: `enabled`,
+`defaultEstimateMinutes`, `estimateFactor`, `minQuietMinutes`,
+`etaGraceMinutes`, `minReportMinutes`). `null` — so the task is never
+closed by it — for one that is not open or whose `opened` is null, an
+imported task among them.
+
+With `enabled` false, which it is until a project's pages have told
+its sessions how to stay alive, the deadline is the task's `opened`
+plus the existing 24-hour cap alone: today's behaviour, unchanged.
+
+With it true:
+
+1. **Last activity** — the latest of the task's `opened`, the last
+   journaled state write naming the task, and its last progress
+   report (`lastUpdate.at`, below).
+2. **The window** — a node's `execute` step uses its own
+   `estimateMinutes`, delivered by a plan or specify close ([how we
+   work](how-we-work.md#the-roles), Planner); every other step, and a
+   node with none, uses `defaultEstimateMinutes`. The window is the
+   estimate times `estimateFactor`, floored at `minQuietMinutes`.
+3. **The deadline** itself is last activity plus the window — or,
+   when the task's last reported ETA plus `etaGraceMinutes` falls
+   later, the ETA instead.
+4. **The cap wins.** A deadline past the task's `opened` plus 24 hours
+   is the cap: a reported ETA never buys more than that.
+
+A working session reports with `task_progress` — its task, its own
+`session`, a `note` of 1 to 200 characters saying what is happening
+and what may be blocking it, and an optional whole-minute `etaMinutes`
+— which replaces the task's `lastUpdate` and moves the deadline. A
+report within `minReportMinutes` of the one before it commits nothing
+and is accepted, answering that nothing was recorded and when the next
+one is due; `task_progress` is refused, naming what it found, when
+the task is not open or its `session` is set and differs from the
+caller's.
+
+The rule runs by one shared function in two places: `task_next`, below,
+and `task_check_quiet`, the triager's hourly backstop ([how we
+work](how-we-work.md#watches-and-the-triager)), so a plan with no
+session calling anything is not left open either. Both close every
+task past its deadline `stale`, keeping its summary, and record the
+deadline they used as the task's `staleDeadline`.
+
+A write naming a task closed this way, and a `task_close` on it, are
+then refused naming the deadline it passed and when it closed, so a
+session that wakes later reports instead of writing into a closed
+task — its branch and pull request stand, and the re-offered step
+continues on them, as a re-offered step does today.
+
 ### `task_next(role?)`
 
-1. Closes every open task older than the 24-hour limit as `stale`, with
-   a summary saying so, in one commit, before answering.
+1. Closes every open task past its deadline (above) as `stale`, with
+   one improvement entry per close naming the deadline, the estimate
+   it came from and the last activity, in one commit, before
+   answering.
 2. Walks the nodes in tree order, answering the first offering a step
    for the given role. A node offers none when `done`, `parked`, held,
    awaiting approval, with an open task, an open decision, or an undone
@@ -144,18 +199,23 @@ document from `plan`, the specification from `specify`. Then:
   verification's asks go on the node it verified. `closed` means every
   criterion is met; a session never closes `closed` otherwise.
 - `needs-judgment` or `blocked`, with asks: no hold; the decisions gate
-  the node at its stage, offering the step again once answered, on the
-  same pull request — how a task needing the owner hands over.
+  the node at its stage, offering the step again once answered — on
+  the same pull request, how a task needing the owner hands over,
+  except an `execute` step: it takes the rework rule above instead
+  (D617), a pull request of its own, branched from the head the
+  answer names.
 - `needs-judgment` or `blocked`, no ask: the node is held `gated` or
   `blocked` with the summary as reason, and the owner lifts the hold.
 - A verification closed `blocked` has failed, with or without asks: the
   check node is held, as above.
 - `stale`: the record only.
 
-### The execute close's four checks
+### The execute close's five checks
 
 `task_close` on an `execute` step at status `closed` applies these, in
-order, before anything commits, stopping at the first that fires:
+order, before anything commits: the first four stop at the first that
+fires, and the fifth, last, is the only one of the five that starts
+work.
 
 1. **Scope changed** (the rule above, now counting `fence` and
    `acceptanceCheck`): the task closes `needs-judgment` and the node
@@ -176,14 +236,23 @@ order, before anything commits, stopping at the first that fires:
 4. **A file outside the fence**: when the node has a fence, refused,
    naming up to ten such files and counting the rest. A rename counts
    both its paths; a deleted file counts like any other.
+5. **The before-close tools** ([the tool points](#the-tool-points),
+   below): for each workflow of the node's effective `beforeClose`
+   list, in order — a pass lets the close through to the next tool; a
+   failure refuses it, naming the workflow, the run's URL and its
+   conclusion; no verdict yet refuses it, naming the workflow and that
+   the close is to be called again. An empty effective list makes no
+   GitHub call.
 
-Not refused: a close at `blocked` or `needs-judgment` — recorded, and
-the files inside the acceptance check and outside the fence both
-named in the answer, so the next task knows; a `plan`, `specify` or
-`break down` close — its pull request is in the coordinating
-repository and is checked against neither; a node with no fence and
-no acceptance check — takes the close as before, the base check
-still firing.
+Not refused: a close at `blocked` or `needs-judgment` — recorded, with
+the files inside the acceptance check, the files outside the fence,
+and each effective before-close tool's recorded verdict or its absence
+all named in the answer, so the next task knows, the fifth check
+reading only what the journal already carries there and dispatching
+nothing; a `plan`, `specify` or `break down` close — its pull request
+is in the coordinating repository and is checked against none of the
+five; a node with no fence, no acceptance check and no before-close
+tool — takes the close as before, the base check still firing.
 
 The service reads the pull request's changed files and its base from
 GitHub (`Pull requests: Read`, `Metadata: Read`; no new permission —
@@ -223,12 +292,172 @@ and `plan_read` answer it within the node's own record, which
 P2-N081's bound answers whole, never reducing it, so a reviewer is
 given what to run.
 
+### The verify close's per-criterion record
+
+`task_close` on a `verify` step carries `verdicts` (docs/specs/
+p5-n092-criterion-status.md, The verdict): 0 to 20 entries, the same
+bound the verified node's own `criteria` carries, each an `id` of the
+verified node's own `criteria`, a `verdict` of `met`, `not-met` or
+`not-assessed`, and optional text. Written only by a `verify` step;
+refused on any other, naming the step. An unknown id, or one repeated,
+is refused, naming the id and the node, whether or not the node
+carries criteria at all. On a node whose `criteria` is present and
+non-empty, a `closed` close owes `met` on every criterion and a
+`blocked` close at least one `not-met`; a node whose `criteria` is
+absent or empty takes every verify close exactly as before.
+`verdictsAbsent` is set true on a `blocked` or `needs-judgment` close,
+on such a node, that carries no `verdicts` — the absence noted rather
+than missed, as `acceptanceAbsent` is for the acceptance record.
+Neither `verdicts` nor a criterion's test result (below) passes or
+fails the verification itself, as `findings` does not: the reviewer's
+own verdict and criteria decide the close.
+
+`task_close` also carries `testResults` (docs/specs/
+p5-n128-test-result-on-a-criterion.md, What the close records): a
+field of the task, written only by `task_close` on a `verify` step and
+refused on any other, naming the step. One entry per test a criterion
+of the verified node names, at most 20, each carrying the criterion's
+`id`, the `test` name that criterion named at the time (so a later
+edit of the criteria stays visible), its `result` — `passed`, `failed`,
+`skipped` or `not-found` — and, absent only on `not-found`, the time it
+ran and its run's URL. A criterion naming a test that no read report
+carries is recorded `not-found`, with no time and no URL. Where two
+read reports carry one test's name, the entry with the later run time
+answers, ties going to the earlier `toolRuns` entry (below), and its
+`runUrl` is that run's. No `testResults` is recorded where no report
+was read at all, the reason standing on `toolRuns` instead; a node
+whose criteria name no test records none either, and makes no artifact
+call; and a node with no effective `atVerify` tool takes the claim and
+the close exactly as today, with no GitHub call.
+
+A test's result refuses no close and holds no node: a `closed` verify
+close carrying `met` on a criterion whose test is `failed` is accepted
+and its verdicts recorded unchanged (D610, RU-019).
+
+The criteria table's Status column, on a node's own page, shows each
+row the last verification's verdict on that id — from the last
+`verify` task on the node's check child alone, linked to that task —
+and nothing where there is none; and, where the row's criterion names
+a test with a recorded result, that result and the time it ran beside
+the verdict, from the same task. A table read from a note, rather than
+the node's `criteria` field, shows no result: a note item names no
+test.
+
 The service itself runs no acceptance check and holds no checkout:
 the command is the reviewer's to run, in the reviewer's own session,
 under that session's own limits, and the service judges the result
-nowhere (RU-019). The three points where a project's own custom tool
-could run one before, at or after a close are tool points, P6-N007's,
-not this loop's.
+nowhere (RU-019). The three points at which the service itself starts
+a project's own custom tool and reads its pass or fail — before an
+execute close, at verification, after the merge — are this loop's own
+([the tool points](#the-tool-points), below), and there too the
+service holds no checkout and runs no project command of its own.
+
+### The tool points
+
+A node's `tools` names, at each of three points in its life, the
+custom tools the service starts there and whose pass or fail it reads
+([the state model](state-model.md#tools), Tools; [the
+vocabulary](../vocabulary.md), *custom tool*, *tool point*). Each is
+dispatched as one `workflow_dispatch` of `.github/workflows/<name>` on
+a stated ref with exactly one input, `tool`, a JSON object carrying
+the point, the node's identifier, title, stage and repository, the
+task, the step, the pull request and its head commit, the dispatched
+ref, the fence's resolved `include` and `exclude`, and the acceptance
+check's `paths`, bounded at 8,000 characters with those three lists
+replaced by their counts past the bound and no identifying field ever
+dropped; the service reads no workflow file itself. The run is found
+by one listing of that workflow's runs for the dispatched ref's head
+commit, with no poll: the newest run created at or after the dispatch
+decides, `success` passing, any other completed conclusion failing,
+`queued` or `running` deciding nothing. A tool that cannot be started
+or read — the workflow missing from the ref, no `workflow_dispatch`
+declared, a fork's head branch, a refused dispatch or read — refuses
+what it gates, naming what was required and what was found, never
+passing for want of an answer (RU-013).
+
+1. **Before an execute close** — the fifth check, above: a failing or
+   an unfinished tool refuses the close; a close at `blocked` or
+   `needs-judgment` is never refused for one.
+2. **At verification.** Dispatched at the `verify` claim, alongside
+   the preview dispatch (P2-N074), so the run has the claim's own
+   length to finish; the claim's answer names each tool's workflow,
+   the dispatched ref, that it was dispatched, and the runs URL. At
+   the close the service reads each verdict, records it on the task
+   and names it in the answer, on every status: a failure refuses no
+   close, the reviewer judging it against the node's criteria,
+   whichever way it falls (D610, RU-019), as the service judges no
+   acceptance check. This is also the point, and the only one (D727),
+   at which the service reads a tool run's per-test report (below,
+   The tool run): where the verified node's criteria name at least one
+   `test`, each run whose verdict was read here is read for its
+   report too.
+3. **After the merge.** At each of the four merges the service makes
+   — `node_update` to `done`, a `verify` close, a `decision_close`
+   that finishes a node, and the owner's accept in the view — it
+   starts each tool of the merged node's effective `afterMerge` list,
+   after the write that merged has committed, on the node's own
+   default branch with the merge commit as the subject. No tool
+   refuses or undoes a merge, and none refuses the write that made it:
+   a dispatch that cannot be made is recorded closed, verdict `none`,
+   and tried no second time, the merge standing regardless. The
+   verdict is read only after a committing write and on a view page
+   load, never on a timer (D218), under the merge watch's own grace
+   and verdict bound and a read cap of its own of ten runs per check,
+   oldest merge first, so tool runs and merge watches cannot starve
+   each other. A failing verdict opens
+   exactly one decision on the node, naming the repository, the
+   workflow, the run's URL and the conclusion, and the node stays
+   `done` with no hold set — reported as a failed deploy is today
+   (P2-N080). A run still running past the verdict bound closes
+   `unread` with a decision; one with no run found closes `none`
+   silently; runs the read cap leaves unread past the bound batch into
+   one decision naming the count, never one per run.
+
+**The tool run.** Each dispatch writes one journal line, `tool-run`,
+naming the node, the task, the point, the workflow, the dispatched ref
+and its recorded head, the subject commit, an identifier — a pure
+function of the node, the point, the workflow and the subject commit,
+so a second attempt on the same key computes the same one — and the
+time; closed by a later line, `tool-run-closed`, carrying that
+identifier and the verdict (`passed`, `failed`, `none` or `unread`),
+and, for `passed` or `failed`, the run's URL and conclusion. This line
+pair is the journal's alone, at all three points, for good. Separately,
+a `verify` close records its verdicts on its own task, as the task's
+own `toolRuns` field in `orchestration/state.json`, by `task_close`,
+and they stay on the closed task's record, read back by `plan_read`,
+`task_open` and `task_next`; the `verify` claim's own answer names each
+tool it dispatched from the dispatch itself, not from the state file.
+The opening line is written even when the close or
+claim that started the tool is itself then refused (D612), so a
+second attempt on the same subject commit finds it and starts nothing
+twice — departing from the habit that a refused call commits nothing.
+
+Each `toolRuns` entry of a `verify` close also carries `report`
+(docs/specs/p5-n128-test-result-on-a-criterion.md, What the close
+records): `read`, with the count of tests the report carried;
+`unread`, with the reason; or `none`, when no report was sought — the
+run had no verdict at this close, or the verified node's criteria name
+no test at all, so no artifact call was made.
+
+**The tool report.** The per-test report a tool run carries, read only
+at the verification point (D727), from one artifact listing and one
+download of the artifact named `tool-report`, under the App's existing
+`Actions: Read and write` (D152) — no new permission, no checkout and
+no project command. Validated whole by one schema: `toolRun`, the
+identifier the dispatch passed in `tool`; `ranAt`; and `tests`, each of
+a `name`, a `result` (`passed`, `failed` or `skipped`) and an optional
+`ranAt` of its own, which stands for that test where it has one and
+the report's own otherwise. A report whose `toolRun` is not that run's
+own identifier is stale or foreign: it is rejected and reported, never
+read. Each reading that cannot be made — an oversized artifact, an
+oversized or unparseable `report.json`, a missing or expired artifact,
+a run with no usable URL, a refused GitHub call, among others — is
+recorded as the report unread, with the reason naming what was
+required and what was found (RU-013), refusing nothing and holding
+nothing. Nothing of a report reaches a node's record in
+`orchestration/state.json`: it is read into the task's own
+`testResults` (above, The verify close's per-criterion record) and
+`toolRuns.report`, and no further.
 
 ### The blind review claim
 
@@ -259,6 +488,61 @@ envelope never drops the diff.
 A failed read, of GitHub or of a document, never fails a claim: the
 answer names what could not be read and why, and the claim still
 commits.
+
+A **worker-raised decision** of a node is one whose origin task is an
+`execute` task on that node. The origin is read from the decision's
+`rationale` — `Asked by <taskId> at close.` — against `state.tasks`,
+and otherwise from the journal's `state-written` line, as
+`originsOfDecisions` already reads it for `open_decisions`. A decision
+on the verified node or below it whose origin cannot be read is
+withheld — fail closed — the answer naming it and why. Kept, wherever
+withheld: `id`, `node`, `decided`, `source` and `parked`, marked
+withheld rather than dropped, so an answer's shape does not move with
+the setting; withheld: `question`, `options`, `default`, `chosen`,
+`rationale` and `ownerWords`. One helper decides this for all three
+surfaces below, so they cannot drift.
+
+Two more reads, besides the claim, carry the same withholding while
+`withholdWorkerAccount` is on: `plan_read` and `open_decisions`, each
+taking an optional `session`, the caller's own, described as the write
+tools describe it. A read of a node is a **blind read** when the
+setting is on and the caller's `session` holds the open `verify` task
+on that node's own check node, or on the check node of an ancestor
+under verification — the higher review's case. A `plan_read` naming no
+`session`, while the setting is on, withholds the same, the answer
+saying the read was withheld for want of a session. The window is
+exactly this: a node under verification or below one, and no other
+node, whatever the setting — a node that is neither answers in full,
+so a `done` node's record stays whole for every later reader.
+
+What each surface withholds and keeps, past the decisions above:
+
+- **The claim**, on a `verify` step: withholds each pull request's
+  `description` and every `execute` task's `summary`; keeps the
+  `plan`, `specify` and `break down` summaries and, on a rework, the
+  previous reviewer's account, as above.
+- **A blind `plan_read`**: withholds every `execute` task's `summary`,
+  `showcase` and `notes`; keeps the `plan`, `specify` and `break down`
+  summaries, every `verify` task's own `summary` and `findings`, and
+  each task's `id`, `step`, `status`, `pr`, `ref`, `session` and
+  `model`.
+- **A blind `open_decisions`**, bare or with `node`: withholds a
+  worker-raised decision's text under the rule above, keeping `id`,
+  `node`, the node's title and the raising `task` and `session`.
+
+A failed journal read never fails a read: the answer names what could
+not be read and why, and the read still answers.
+
+**What this node does not close.** Two routes outside the service
+still carry the worker's account, and this rule is their boundary, not
+a narrowing of either (D692): the pull request's body on GitHub, which
+carries the close summary as its body when a session closes with
+`branch` rather than a pull request, served to any session that can
+read the repository; and the state file and the journal in git,
+`orchestration/state.json` carrying every summary and every decision
+in full on `main` of the state repository. The view and the hourly
+triager read the store directly, never these tools, so withholding
+inside the tools costs them nothing.
 
 ### The verify refusal
 

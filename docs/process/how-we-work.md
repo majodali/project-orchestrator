@@ -14,17 +14,22 @@ request changing one fails the checks. Git is the only source of truth.
 
 A node is a piece of work: a title, a one-sentence outcome, a stage, the
 nodes it waits for, the documents that plan it, a fence, a merge
-rule, and an acceptance check. A fence has a name in the project's
-registry and may serve several nodes; a merge rule of `on-green`
-(most nodes) lets a passing verification finish the node itself. An
-acceptance check, where a node carries one, is paths plus a command,
-provably disjoint from the fence, that a `closed` verify close must
-run and record ([the state model](state-model.md), Field rules and
-The disjointness rule). Under `owner-approves` the
-`verify` close finishes the node the same way when its pull requests
-are already merged and no parked decision is open, and otherwise
-leaves it for the owner's accept, a noticed hand merge or the owner's
-instruction instead ([the merge rule](merging.md)).
+rule, an acceptance check, and its custom tools at three points in its
+life. A fence has a name in the project's registry and may serve
+several nodes; a merge rule of `on-green` (most nodes) lets a passing
+verification finish the node itself. An acceptance check, where a node
+carries one, is paths plus a command, provably disjoint from the
+fence, that a `closed` verify close must run and record ([the state
+model](state-model.md), Field rules and The disjointness rule). Under
+`owner-approves` the `verify` close finishes the node the same way
+when its pull requests are already merged and no parked decision is
+open, and otherwise leaves it for the owner's accept, a noticed hand
+merge or the owner's instruction instead ([the merge
+rule](merging.md)). A node's tools are workflows in its own repository
+that the service starts before an execute close, at verification and
+after the merge, reading each one's pass or fail, with a project
+default filling any point the node leaves unnamed and no tool ever
+refusing or undoing a merge ([the task loop](task-loop.md#the-tool-points)).
 [The state model](state-model.md) gives the fields and the
 invariants.
 
@@ -42,7 +47,9 @@ Work on a node goes through a task, whoever asked for it.
 3. **Work.** On a new branch from `main`, named for the task (e.g.
    `t153-p4-n038-one-branch`), never one another pull request used; a
    rework or re-offered step keeps its own. Open a pull request, never
-   merge it; commit only while the task is open.
+   merge it; commit only while the task is open. A long step reports
+   with `task_progress` — a note of what is happening and, when it
+   will outrun its window, an ETA — which moves the task's deadline.
 4. **Close.** `task_close` records the status, a summary of at most
    sixty words, the pull request, and the owner's questions as `asks`. A
    hook measures cost; give no token counts.
@@ -52,7 +59,9 @@ The status says what happens next:
 
 - `closed`: every criterion is met; never close `closed` otherwise.
 - `needs-judgment` with asks: the owner answers first; once answered,
-  the node offers the step again, on the same pull request.
+  the node offers the step again, on the same pull request. An
+  `execute` step is the exception (D617): it is offered again as a
+  rework, on a pull request of its own.
 - `blocked`: something outside the session stops the work; the node is
   held for the owner, or gated by the asks when there are any.
 
@@ -74,11 +83,19 @@ rework. [The task loop](task-loop.md#the-check-node) has the detail.
 
 A node offers no step while it is held or parked, waits for a dependency
 or for approval, has an open task or an open decision, or stands below a
-held node. A task open for over 24 hours is closed `stale`.
+held node. An open task carries a **deadline** — last activity plus the
+node's estimate times the factor, or a reported ETA plus its grace,
+whichever is later, capped at 24 hours from the task's open — and the
+service closes a task past it `stale`, its step offered again ([the
+task loop](task-loop.md#the-deadline)).
 
 A review's claim can be a **blind review claim**: a `review` setting
 gives it the diff and the node's documents and withholds the pull
 request's description and the worker's close summaries ([the task
+loop](task-loop.md#the-blind-review-claim)). The same setting makes
+`plan_read` and `open_decisions` blind reads for a session naming
+itself as the node's verifying reviewer, withholding the same
+worker-raised account there too ([the task
 loop](task-loop.md#the-blind-review-claim)). `task_open` of `verify`
 refuses the session that closed the check node's previous round
 ([the task loop](task-loop.md#the-verify-refusal)). A parent with
@@ -209,6 +226,11 @@ word for word, not retried and not worked around. One that refuses an
 ordinary command, such as a search, is met by another ordinary
 command that reads the same thing, the refusal noted in the report.
 
+A service error is logged as one line and listed on the deployed
+service's own errors page; a session diagnoses one through a
+read-only tool that holds no AWS credential, never by calling AWS
+itself (docs/open-risks.md, R27; `.claude/agents/devops.md`).
+
 ## The owner's decisions
 
 A question for the owner is an open decision on a node, with options and
@@ -305,9 +327,11 @@ fix, or accepts the commit isn't live — rerunning by default (P2-N080).
 
 ## Documents
 
-- A node's criteria are a list of at most 20 items in its plan document;
-  no node needs one for its own sake, and a new hand-written document is
-  at most 300 lines, moving with the work.
+- A node's criteria are a field of the node's own record, at most 20
+  entries (P5-N126, D582); the plan document carries the node's design
+  and its reasoning instead. No node needs a plan document for its own
+  sake, and a new hand-written document is at most 300 lines, moving
+  with the work.
 - A document that no longer describes what we do moves to
   `docs/archive/`, opening with a status line that says why and what
   replaced it. Archived files are records: nothing loads them.
