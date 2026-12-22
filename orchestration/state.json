@@ -17327,10 +17327,7 @@
       "after": [
         "P2-N256"
       ],
-      "hold": {
-        "kind": "gated",
-        "reason": "T1215: Scope changed during T1215: the node's title, outcome, parent, repository, fence, dependencies or documents differ from its base commit. Given status closed: Rework of PR #294 (superseded): gave the service implementer's clone-read-only paragraph a disposition (already on implementer.md, One repository), and widened the triager page, its criterion 7 (D708) and the accounting file for the eight missing triager lines. [cut]"
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
