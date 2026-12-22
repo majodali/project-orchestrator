@@ -46,6 +46,7 @@ Gated nodes:
 
 - vivace-logic worked through the orchestrator (P6-N079) [identified] — T1300
 - Verification of The criteria in notes moved into the field on the live plan (P5-N170) [specified] — T1301
+- Verification of Diagnosis of a service error from its own log (P2-N303) [majodali/project-orchestrator-service] [specified] — T1303
 - Verification of Log reads that return what the log holds (P2-N311) [majodali/project-orchestrator-service] [specified] — T1299
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying] — T1297
 
@@ -675,6 +676,9 @@ Documents: [plan](plans/orchestration-service.md).
       The service deploys again: the function's role can read the function's own log group without the template naming the function in the role's own policy.
       [plan](plans/p2-n299-deploy-circular-dependency.md), [spec](specs/p2-n299-deploy-circular-dependency.md)
       Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended, add the deploy-fix node."). The Deploy runs for service commits ea4fcb3 (06:31 UTC) and 4edd420 (08:43 UTC) failed at the changeset: "Circular dependency between resources: [... McpFunction, McpFunctionRole ...]". The cause is P2-N267's statement ReadFunctionLogs in template.yaml, whose Resource names ${McpFunction} inside the function's own role. Production still serves ed9fbcf, of 2026-12-08; everything merged since is not live. Criteria for the plan step to refine: 1. The changeset is created and the Deploy run passes; /health answers the new commit. 2. The function can still call logs:FilterLogEvents on its own log group and nothing wider (for example a separate AWS::IAM::Policy attached to the role, or a log group name that does not reference the function). 3. sam validate --lint or a test catches a circular dependency of this kind before merge, or the pull request says why it cannot. 4. If the deploy role or the boundary needs a new statement, the pull request says so and the owner applies it (D509). 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the route check pass.
+    - check: **Verification of Diagnosis of a service error from its own log** (P2-N303, specified) [majodali/project-orchestrator-service]
+      P2-N262 is verified against its outcome.
+      [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
     - **Log reads that return what the log holds** (P2-N308, verifying) [majodali/project-orchestrator-service]
       service_ops_read answers its named reads with the lines the log holds — timeouts, one request's lines by id, reports, errors and github-calls — and says when a search did not cover its window.
       [plan](plans/p2-n308-log-reads.md), [spec](specs/p2-n308-log-reads.md)
