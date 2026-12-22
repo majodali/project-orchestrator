@@ -17464,10 +17464,7 @@
       "parent": "P2-N281",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1315: Thirteen criteria met. Criterion 17 not met: #342 cannot be merged. Merging today's origin/main into its head conflicts on docs/plan.md, orchestration/state.json and orchestration/journal/2026-12.jsonl, three files the service owns, carried in by the branch's own earlier merges of main. The rework merges main again and pushes."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -55329,7 +55326,8 @@
           "title": "Updated disposition table",
           "path": "docs/specs/p2-n265-prompt-accounting.md"
         }
-      ]
+      ],
+      "supersededBy": "majodali/project-orchestrator#343"
     },
     {
       "id": "T1315",
@@ -55461,7 +55459,7 @@
       "id": "T1316",
       "node": "P2-N281",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrfTQroyxovgBEjRGD",
@@ -55470,11 +55468,11 @@
         "out": null
       },
       "opened": "2026-12-22T06:55:18Z",
-      "closed": null,
+      "closed": "2026-12-22T07:03:24Z",
       "base": "9b84f727a0a3e2b202f4de00244a8f6e4532d10e",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework #342: resolve merge conflicts with origin/main on docs/plan.md, state.json and journal so the pull request merges cleanly.",
+      "ref": "3b8cd6952624227e5435ce41898da185444fc94c",
+      "pr": "majodali/project-orchestrator#343",
+      "summary": "Rework of #342 (superseded): branched from its head, merged origin/main again, resolved the conflict on docs/plan.md, orchestration/state.json and orchestration/journal/2026-12.jsonl by taking main's content verbatim (diff-confirmed). No other file changed. All four checks and sync_agents --check pass; CI green on PR #343.",
       "notes": null,
       "taken": "service"
     }
