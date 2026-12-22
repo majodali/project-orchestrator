@@ -54888,6 +54888,27 @@
       "summary": "Write the fourth-authority rule (approvedBy) into task-loop.md and state-model.md, the role pages' ask-never-decide blocks, how-we-work.md's Decisions bullet, and pin the service commit carrying P2-N300.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1309",
+      "node": "P2-N281",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MtcPfSmEywWUeN6g2Y",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-22T05:46:43Z",
+      "closed": null,
+      "base": "ee0b5190d436963cb346944c891e96afac44f8c5",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework P2-N281: fix criterion 3 — disposition for the service implementer's clone-read-only paragraph and table rows for eight missing triager lines.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
