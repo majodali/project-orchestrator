@@ -45,7 +45,6 @@ Gated nodes:
 ## In flight
 
 - vivace-logic worked through the orchestrator (P6-N079) [identified] — T1300
-- Verification of The criteria in notes moved into the field on the live plan (P5-N170) [specified] — T1301
 - Verification of Diagnosis of a service error from its own log (P2-N303) [majodali/project-orchestrator-service] [specified] — T1303
 - Verification of Log reads that return what the log holds (P2-N311) [majodali/project-orchestrator-service] [specified] — T1299
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying] — T1297
@@ -55,8 +54,7 @@ Gated nodes:
 - Requirements for adoption by Allegro (P6-N001) [broken-down]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
-- A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [broken-down]
-- The criteria in notes moved into the field on the live plan (P5-N134) [verifying]
+- A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [verifying]
 - Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -1183,7 +1181,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   The node panel shows a node's criteria as a table, one row per criterion read from the node's note by one stated rule, and says where the criteria are when the rule answers none.
   [plan](plans/p5-n091-criteria-table.md), [spec](specs/p5-n091-criteria-table.md)
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks." This node is the first chunk: the table alone, with no status. Criteria live today as numbered lists in a node's note or its plan or specification document; the plan step decides how they are read and whether their form must change. The status on each criterion is the next node, which waits on this one and on the owner.
-- **A status shown on each criterion** (P5-N092, broken-down) [majodali/project-orchestrator-service]
+- **A status shown on each criterion** (P5-N092, verifying) [majodali/project-orchestrator-service]
   Criteria are a field of the node record, and each row of the criteria table shows a status: the reviewer's verdict on that criterion, and, where an automated test implements it, that test's last result.
   after P5-N091 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks." The second chunk, after the table. It waits for the owner's approval to start, because the owner asked that it be prioritised separately. Its plan step cuts it further: the reviewer's verdict per criterion is likely the smaller part, and a test's result per criterion the larger, since it needs a link from a criterion to a test and a place the result is written.
@@ -1203,12 +1201,10 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     Every live node past identified whose criteria sit in a document carries them in the field, or is named as skipped with the reason.
     after P5-N126 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
     Note: Child D of P5-N092, entered by T998 from docs/specs/p5-n092-criterion-status.md (The four children). Criteria: the four items under Criteria of child D in that document. It carries D623, answered 2026-12-07: the set is the rule in that document's The backfill from documents, not its count of 46, and the session recomputes it at its own base. 270 of 328 document references are to a shared document, so which list belongs to which node is a judgement, which is why this is a planner's child and not a script. Waits for P5-N126, the field it writes. Work is in this coordinating repository, under the root fence orchestrator-repo, which the registry already holds and which excludes the three rendered documents. No acceptance check (D532).
-  - **The criteria in notes moved into the field on the live plan** (P5-N134, verifying)
+  - **The criteria in notes moved into the field on the live plan** (P5-N134, done 2026-12-22)
     The deployed service's criteria_from_notes has run over the live plan, and every node whose note held a criteria list carries it in its criteria field.
     after P5-N126
     Note: Added at the owner's instruction, 2026-12-07 (D633, raised by the reviewer of P5-N126 in its verification and answered A). P5-N126 builds the criteria field and the tool that fills it from notes; only the deployed service may write the plan, so the run itself falls after that node's merge and deploy, and its specification gave it to no step. Criteria: 1. criteria_from_notes is run once on the live project by the deployed service, under this node's task. 2. The count after the run is recorded beside the count before it (77 nodes and 468 items were counted on 2026-12-07, with 234 work nodes answering none), and any difference is explained node by node. 3. No note loses text: a note's criteria list stays in the note unless the tool's specification says it moves. 4. npm run check passes on main after the run. No file changes; a plan that fits this note needs no file (D137). P5-N129 backfills the nodes whose criteria sit in documents (D623).
-    - check: **Verification of The criteria in notes moved into the field on the live plan** (P5-N170, specified)
-      P5-N134 is verified against its outcome.
   - **Criteria, verdicts and test results in the process pages** (P5-N155, done 2026-12-14)
     The process pages, the role pages and the vocabulary describe a node's criteria, a verify close's verdicts, a criterion's test and its test results as the deployed service holds and shows them, and the service pin carries that service.
     after P5-N128 · [plan](plans/p5-n155-criteria-in-the-process-pages.md)

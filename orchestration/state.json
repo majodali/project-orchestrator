@@ -4924,7 +4924,7 @@
       "kind": "work",
       "title": "A status shown on each criterion",
       "outcome": "Criteria are a field of the node record, and each row of the criteria table shows a status: the reviewer's verdict on that criterion, and, where an automated test implements it, that test's last result.",
-      "stage": "broken-down",
+      "stage": "verifying",
       "parent": "P5-N001",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -5252,7 +5252,7 @@
       "kind": "work",
       "title": "The criteria in notes moved into the field on the live plan",
       "outcome": "The deployed service's criteria_from_notes has run over the live plan, and every node whose note held a criteria list carries it in its criteria field.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P5-N092",
       "repository": "majodali/project-orchestrator",
       "criteria": [
@@ -5283,7 +5283,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-22",
       "note": "Added at the owner's instruction, 2026-12-07 (D633, raised by the reviewer of P5-N126 in its verification and answered A). P5-N126 builds the criteria field and the tool that fills it from notes; only the deployed service may write the plan, so the run itself falls after that node's merge and deploy, and its specification gave it to no step.\n\nCriteria:\n1. criteria_from_notes is run once on the live project by the deployed service, under this node's task.\n2. The count after the run is recorded beside the count before it (77 nodes and 468 items were counted on 2026-12-07, with 234 work nodes answering none), and any difference is explained node by node.\n3. No note loses text: a note's criteria list stays in the note unless the tool's specification says it moves.\n4. npm run check passes on main after the run.\n\nNo file changes; a plan that fits this note needs no file (D137). P5-N129 backfills the nodes whose criteria sit in documents (D623)."
     },
     {
@@ -5291,7 +5291,7 @@
       "kind": "check",
       "title": "Verification of The criteria in notes moved into the field on the live plan",
       "outcome": "P5-N134 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P5-N134",
       "repository": "majodali/project-orchestrator",
       "after": [],
@@ -5302,7 +5302,7 @@
         "plan": null,
         "spec": null
       },
-      "done": null,
+      "done": "2026-12-22",
       "note": null
     },
     {
@@ -5410,6 +5410,25 @@
         "spec": null
       },
       "done": "2026-12-14",
+      "note": null
+    },
+    {
+      "id": "P5-N171",
+      "kind": "check",
+      "title": "Verification of A status shown on each criterion",
+      "outcome": "P5-N092 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P5-N092",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p5-n092-criterion-status.md",
+        "spec": "docs/specs/p5-n092-criterion-status.md"
+      },
+      "done": null,
       "note": null
     },
     {
@@ -54179,7 +54198,7 @@
       "id": "T1301",
       "node": "P5-N170",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mr8cmEJye1YJ1oTgqL",
@@ -54188,13 +54207,41 @@
         "out": null
       },
       "opened": "2026-12-22T04:50:07Z",
-      "closed": null,
+      "closed": "2026-12-22T04:56:18Z",
       "base": "e4316e05f87d687c9f5f3136c5231db68eb33d14",
       "ref": null,
       "pr": null,
-      "summary": "Verify P5-N134, the criteria in notes moved into the field on the live plan, against its criteria and outcome; report the verdict at close.",
+      "summary": "All four criteria met. Commit 2e12cae (service bot, T1174) wrote the criteria field on exactly 80 work nodes, 480 items, changing no note and no other field; minus the three nodes added after 2026-12-07 that leaves the recorded 77/468. T1298's re-run wrote 0. npm run check on main: 0 violations, exit 0.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "process",
+          "text": "The write landed under T1174 on 2026-12-08 but that task closed needs-judgment on a mid-task scope change, so the node sat gated 14 days until the owner lifted the hold on 2026-12-22 (edac28e)."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "Commit 2e12cae \"criteria_from_notes (T1174)\" by the service bot, 2026-12-08, under execute task T1174 on P5-N134; the T1298 re-run wrote 0, so the write ran once."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "Recomputed across 2e12cae: 80 nodes/480 items written; P5-N134 (4), P2-N258 (5), P2-N280 (3) are the +3/+12; the remainder is exactly 77/468."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "Across 2e12cae 0 notes changed; criteria is the only field that differs on any node; all 80 still carry their first criterion verbatim in the note."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "npm run check on detached origin/main at 4af1f1fa4: plan-state 0 violations, 4 unrelated pre-existing warnings, exit 0 — pass."
+        }
+      ]
     },
     {
       "id": "T1302",
@@ -71107,6 +71154,16 @@
         "node": "P2-N262"
       },
       "text": "service-error lines' class field is the deployed bundle's minified constructor name (e.g. \"qv\"), not the source class name, reducing diagnostic value; not addressed by this node's criteria."
+    },
+    {
+      "id": "IE-341",
+      "at": "2026-12-22T04:56:18Z",
+      "source": "session",
+      "by": "session_015Vm2Mr8cmEJye1YJ1oTgqL",
+      "place": {
+        "node": "P5-N170"
+      },
+      "text": "The session's clone was shallow (53 commits) and lacked the 2026-12-08 migration commit; verifying a service write needed git fetch --unshallow, which ran over 2 minutes."
     }
   ],
   "flows": {
