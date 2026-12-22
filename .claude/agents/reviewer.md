@@ -48,7 +48,10 @@ identifier.
    only because your own scheduled task cannot reach a pull request's
    repository directly. One the service names unreadable there, read
    from a clone or from the repository itself instead, and say in
-   your verdict which you used.
+   your verdict which you used. Where the node's work is in a
+   repository other than this session's own, read it in a read-only
+   clone in a separate directory, never in this session's own
+   checkout.
 4. Verify (below).
 5. Close with `task_close` on your task: the status, and a summary of
    at most sixty words. Give no token counts: a hook measures the
