@@ -18,6 +18,7 @@ Open decisions:
 - D786 on vivace-logic worked through the orchestrator (P6-N079): majodali/vivace-logic is a repository new to the project, which RU-016 reserves to the owner. Grant it? Default: Grant it for P6-N079 and its children, recorded at child 1's start
 - D787 on vivace-logic worked through the orchestrator (P6-N079): Two of the vendored scripts import project-orchestrator-service, and plan-state check in vivace-logic's CI needs the same package. Does that OCaml repository gain a private Node manifest for the orchestration toolchain? Default: A private package.json pinning project-orchestrator-service, with check and render scripts, declared as the orchestration toolchain and untouched by dune
 - D788 on vivace-logic worked through the orchestrator (P6-N079): What merge rule does vivace-logic's project default carry, given the service merges a node's pull requests at its verification unless the project says otherwise? Default: owner-approves: each merge waits for the owner's accept in vivace-logic's view page or their hand merge
+- D789 on The written rule for closing a decision by citing a standing one (P2-N313): Does D423 and D704's licence to close a decision without asking reach a session working under a task, or stay with the attached assistant and the triager? D423 says "the attached assistant", and a fired role session is not that; but a fired session now meets open decisions no attached assistant will see. Default: A. It stays where D423 put it: the role pages say a session under a task raises a decision and never closes one, naming approvedBy as the path it does not take and why.
 
 Gated nodes:
 
@@ -47,11 +48,11 @@ Gated nodes:
 - vivace-logic worked through the orchestrator (P6-N079) [planned]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - The stored prompts' rules on the role pages (P2-N281) [verifying]
+- The written rule for closing a decision by citing a standing one (P2-N313) [planned]
 
 ## In flight
 
 - Verification of A status shown on each criterion (P5-N171) [majodali/project-orchestrator-service] [specified] — T1304
-- Process and role pages on closing a decision by citing a standing one (P2-N313) [identified] — T1306
 
 ## In progress, children carry the work
 
@@ -756,9 +757,9 @@ Documents: [plan](plans/orchestration-service.md).
   A session closes a decision by citing the standing decision that allows it, with no owner's words from another day, and the closed decision records that citation and the session.
   [plan](plans/p2-n300-standing-decision-closes.md), [spec](specs/p2-n300-standing-decision-closes.md)
   Note: Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended, add the deploy-fix node.\"). Standing D423 lets the attached assistant close some decisions unasked. The only way to make that write today is to pass ownerInstruction with the owner's words from the day the trial began. On 2026-12-14 the session's permission check refused that, rightly: those words were not said about the decision being closed. The assistant has brought every decision to the owner since. D765 (2026-12-17): once #249 merges and deploys, add a child node under P2-N300 in majodali/project-orchestrator carrying the dropped criterion's work (docs/process/task-loop.md and docs/process/state-model.md state the fourth authority and the field; the role pages under .claude/agents/ say when a session cites rather than asks, with node plugin/scripts/sync_agents.ts --check clean; docs/vocabulary.md gains no row, approvedBy already a term the project carries (D430); package.json's project-orchestrator-service pin moves from 081b3f7d to the deployed commit). The attached assistant adds that child once the deploy lands — not gated on this node's own close.
-  - **Process and role pages on closing a decision by citing a standing one** (P2-N313, identified)
+  - **The written rule for closing a decision by citing a standing one** (P2-N313, planned)
     The process pages and role pages say when a session closes a decision by citing a standing decision instead of asking, and this repository pins the service commit that carries it.
-    after P2-N300
+    after P2-N300 · [plan](plans/p2-n313-written-rule-for-citing-closes.md) · 1 open decision
     Note: Added at the owner's instruction (D765, 2026-12-17; "All approved.", 2026-12-22). P2-N300's criterion 14, moved out of that node because its work is in this repository. Criteria for the plan step to refine: 1. docs/process/task-loop.md and docs/process/state-model.md state the fourth authority for a decision close, approvedBy, and its field. 2. The role pages under .claude/agents/ say when a session cites a standing decision rather than asking; node plugin/scripts/sync_agents.ts --check is clean. 3. docs/vocabulary.md gains no row: approvedBy is already a term (D430). 4. package.json's project-orchestrator-service pin moves to the deployed commit that carries P2-N300. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run check, npm test, lint and format pass.
 
 ### Improved project model: outcomes, evidence and dependencies (P3)
