@@ -54354,7 +54354,7 @@
       "id": "T1303",
       "node": "P2-N303",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsYR1fXDKnwehGmdwG",
@@ -54363,13 +54363,124 @@
         "out": null
       },
       "opened": "2026-12-22T04:53:36Z",
-      "closed": null,
+      "closed": "2026-12-22T05:02:39Z",
       "base": "31efe7668a653abbec992ca3334c26f25086dfba",
       "ref": null,
       "pr": null,
-      "summary": "Higher review of P2-N262 (diagnosis of a service error from its own log) against its specification's nine questions, round 2 after T1260's blocked close on criteria 7 and 10.",
+      "summary": "Round 2 of P2-N262: criteria 7 and 10 still not met. A real killed request (5f87fb96, 04:46:34Z) and real service errors now exist, and I read them from service_ops_read, but no session can open the errors page, and the diagnosis's record sits in a closed pull request. Thirteen met; build and 2462 tests pass at 3eb679f.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 7: a real killed request now exists (5f87fb96, 04:46:34Z) but no session holds the view token to open the errors page, and D774's owner check is unreported since 2026-12-17."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 10: the diagnosis's quoted answers live only in a comment on closed pull request service#255. Its figures match what I read from the tool today, but the record itself is unreadable."
+        },
+        {
+          "kind": "defect",
+          "text": "The errors page lists journal lines only. All four real service errors of 04:44-04:46 today journalled nothing - their appends failed, main moved - so none of them reached the page."
+        },
+        {
+          "kind": "defect",
+          "text": "20 call sites now use logServiceError, which logs without journalling, up from 14 at round 1, so those errors can never appear on the errors page."
+        },
+        {
+          "kind": "defect",
+          "text": "src/webhook/route.ts:308 still writes free text on console.error. Added by 50fcde8 for P5-N107, so outside this node's 42, but unpicked since round 1."
+        },
+        {
+          "kind": "process",
+          "text": "Every service_ops_read answer today stopped out-of-budget with complete false at the deployed 3,000ms cap. D766's 10,000ms remedy sits in unmerged pull request service#261, behind P2-N308."
+        },
+        {
+          "kind": "process",
+          "text": "The errors page's own killed-request read is still one unpaged FilterLogEvents call over 24h (D767's default) - the shape that made the tool's own 24h read answer nothing before P2-N308."
+        },
+        {
+          "kind": "documentation",
+          "text": ".claude/agents/devops.md lists five log patterns; the deployed tool has six, github-calls having been added by P2-N308. It also still says the page lists every error line."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "None of section 12's 42 console.error sites remain in a production path. The one left, src/webhook/route.ts:308, was added by 50fcde8 for P5-N107, outside this node's 42."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "serviceErrorEnvelope, src/model/writeLog.ts:93, builds exactly section 2's keys; the live lines I read today carry event, requestId, project, place, step, ms, class, message."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "recordServiceError logs then appends through appendJournalLine, no state write; an append failure is logged as step journal-append and never raised - seen live on 44c80ca7 and a8892c3b."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "errorsPage.ts lists journal lines newest first with time, place link, class, message and request id, behind cookieGuard at src/view/routes.ts:1661."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "template.yaml:686 grants logs:FilterLogEvents on the function's own log group ARN alone; no ops/iam document changed. R27 records it."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "killedRequests.ts filters the timeouts pattern over 24h under remainingBudgetMs less CHECK_TIME_MARGIN_MS; no-permission, refused and out-of-budget are all returned and tested."
+        },
+        {
+          "id": "7",
+          "verdict": "not-met",
+          "text": "No killed request has been shown on any deployment's errors page. A real one exists (5f87fb96, 29,000ms, 580/1024MB, 04:46:34Z) and I read it from the log; T1302 did not open the page, nor can I."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "opsRead.ts holds section 7's three subjects, named patterns and three windows; I exercised log/timeouts, log/errors and request/UUID live. Section 10's five statements are in template.yaml."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "Caps in opsRead.ts: 200 events, 200 characters an event, 40,000 an answer, 3,000ms, 24h. Every event I read was cut at 200 characters; no token, secret, file content or account number appeared."
+        },
+        {
+          "id": "10",
+          "verdict": "not-met",
+          "text": "The diagnosis T1302 recorded is quoted only in a comment on closed pull request service#255, which is not one of the node's pull requests and which a read-only reviewer cannot read."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": ".claude/agents/devops.md carries the read, the no-credential statement and the implementer role (D658); node plugin/scripts/sync_agents.ts --check says in sync (5 agents)."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "docs/open-risks.md R27 names the five actions, their resources and the bounds, with nothing account-wide and no write."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "docs/vocabulary.md lines 452-458 carry all seven rows (D659's four, D675's three); how-we-work.md:229 has the sentences; package.json pins b90ee162, E3's merge commit."
+        },
+        {
+          "id": "14",
+          "verdict": "met",
+          "text": "The service's docs/runbook.md records the measurement against the stack's $0.64 with method and sources, concluding a retention period is not worth the owner's action (RU-019)."
+        },
+        {
+          "id": "15",
+          "verdict": "met",
+          "text": "Re-ran in my read-only clone at 3eb679f: npm run build passes, npm test 197 files, 2462 passed, 4 skipped, exit 0. No service-owned file in pull requests 266, 273 or 274."
+        }
+      ]
     },
     {
       "id": "T1304",
@@ -67089,6 +67200,37 @@
       "rationale": "Asked by T1296 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D784",
+      "node": "P2-N303",
+      "question": "Criterion 7 needs a killed request shown on a deployment's errors page. The page is behind the view token, which no session holds; D774 put the look with you on 2026-12-17 and nothing is recorded since. A real killed request is in the production log now (5f87fb96-443e-47f2-96b5-35fbce6c0718, 29,000ms, 580 of 1024MB, 2026-12-22T04:46:34Z), so the page can be checked today. How should criterion 7 be satisfied?",
+      "options": [
+        "You open /view/majodali/project-orchestrator/errors and record what the killed-requests section shows, whichever way it falls (RU-019)",
+        "Amend criterion 7 to accept the tool's own log read of a real killed request, plus the page's read path proven by test, since the page's read keeps the single-call shape D767 deliberately left for a later node",
+        "Give one verification session the view token, as a credential grant under D204"
+      ],
+      "default": "You open /view/majodali/project-orchestrator/errors and record what the killed-requests section shows, whichever way it falls (RU-019); nothing a session can do satisfies the criterion as written.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1303 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D785",
+      "node": "P2-N303",
+      "question": "Criterion 10 asks for a recorded diagnosis with the tool's answers quoted. T1302 made one, but quoted it in a comment on closed pull request majodali/project-orchestrator-service#255, which is not one of the node's recorded pull requests and which a reviewer with read-only access cannot read. Its figures are right: I read 5f87fb96 and 44c80ca7 from service_ops_read myself and they match T1302's summary exactly. Where should the record live?",
+      "options": [
+        "Accept T1302's close summary as the record, this round having corroborated every figure in it against the tool",
+        "A rework re-records the diagnosis where the plan points - the node's note, or a pull request the node carries"
+      ],
+      "default": "Accept T1302's close summary as the record, this round having corroborated every figure in it against the tool.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1303 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -71339,6 +71481,26 @@
         "node": "P2-N311"
       },
       "text": "npm ci in the service clone installs production-only here, leaving no vitest, tsc, eslint or prettier; rm -rf node_modules then npm ci --include=dev was needed before any check could run."
+    },
+    {
+      "id": "IE-347",
+      "at": "2026-12-22T05:02:39Z",
+      "source": "session",
+      "by": "session_015Vm2MsYR1fXDKnwehGmdwG",
+      "place": {
+        "node": "P2-N303"
+      },
+      "text": "task_open for T1303 answered Internal Server Error at 04:53:36Z. The claim had committed. Its request, 36c71d0a, was killed at the 29s limit with 1020 of 1024MB at 04:54:03Z."
+    },
+    {
+      "id": "IE-348",
+      "at": "2026-12-22T05:02:39Z",
+      "source": "session",
+      "by": "session_015Vm2MsYR1fXDKnwehGmdwG",
+      "place": {
+        "node": "P2-N303"
+      },
+      "text": "A read-only clone gives no GitHub API for majodali/project-orchestrator-service, so pull request 255's close comment, where criterion 10's evidence lives, could not be read at all."
     }
   ],
   "flows": {
