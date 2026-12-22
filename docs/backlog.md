@@ -327,7 +327,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Allegro's plan state in its own repository** (P6-N004) — When: after P6-N002. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Allegro's first budgeted run** (P6-N012) [majodali/allegro-plan] — When: after P6-N004. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Allegro's migration to the orchestrator's model** (P6-N013) [majodali/allegro] — When: after P6-N012. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
-- [ ] **Blind review with no route to the worker's account** (P6-N068) — When: not dated. Status: verifying, blocked. Pointer: [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md).
+- [ ] **Blind review with no route to the worker's account** (P6-N068) — When: after P6-N076. Status: verifying, blocked. Pointer: [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md).
 - [ ] **Blind review: no worker-raised decision in plan_read or run_read** (P6-N076) [majodali/project-orchestrator-service] — When: not dated. Status: planned, paused by a hold or a park above. Pointer: [plan](plans/p6-n076-the-two-remaining-reads.md).
 - [ ] **Blind review: the two further reads in the process pages** (P6-N078) — When: after P6-N076. Status: identified, paused by a hold or a park above. Pointer: `orchestration/state.json`.
 - [ ] **User experience** (P5-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: `orchestration/state.json`.
