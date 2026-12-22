@@ -42,11 +42,10 @@ Gated nodes:
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying]
 - The stored prompts' rules on the role pages (P2-N281) [verifying]
-- Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying]
 
 ## In flight
 
-None.
+- Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying] — T1297
 
 ## In progress, children carry the work
 

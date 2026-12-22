@@ -54033,6 +54033,27 @@
           "text": "Readings against 3eb679f, which the clone shows is the merge of #258 (t1279-p2-n308-log-reads); live alias 2026-12-17T00:20:05.890Z named. service_identity at my own claim still answers 3eb679f."
         }
       ]
+    },
+    {
+      "id": "T1297",
+      "node": "P2-N300",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MqUudQbsZMxqv6TR33",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-22T04:45:10Z",
+      "closed": null,
+      "base": "b92b77826eff2811251fff90ca1844dfb70d3a76",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework P2-N300: branch from PR #249's head (15aa8c6), verify criteria 1-13,15,17,18 still met after criterion 14's removal per D765, and reopen a pull request for a fresh verification round.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
