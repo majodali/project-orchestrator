@@ -105,6 +105,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **GitHub in a new tab and each task linked to its session** (P5-N089) [majodali/project-orchestrator-service] — When: 2026-12-06. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The counts at the top of the UI opening a list of their nodes** (P5-N090) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: `orchestration/state.json`.
 - [x] **A node's criteria shown as a table** (P5-N091) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p5-n091-criteria-table.md), [spec](specs/p5-n091-criteria-table.md).
+- [x] **A status shown on each criterion** (P5-N092) [majodali/project-orchestrator-service] — When: 2026-12-22. Status: done. Pointer: [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md).
 - [x] **Criteria as a field of the node record** (P5-N126) [majodali/project-orchestrator-service] — When: 2026-12-07. Status: done. Pointer: [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md).
 - [x] **The reviewer's verdict on each criterion** (P5-N127) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md).
 - [x] **A test's result on each criterion** (P5-N128) [majodali/project-orchestrator-service] — When: 2026-12-14. Status: done. Pointer: [plan](plans/p5-n128-test-result-on-a-criterion.md), [spec](specs/p5-n128-test-result-on-a-criterion.md).
@@ -337,7 +338,6 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **User experience** (P5-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **Analysis of the UI's layout, comprehensibility and workflows** (P5-N003) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p5-n003-view-faults.md), [spec](specs/p5-n003-view-target-form.md).
 - [ ] **The UI's reads served without a read of GitHub** (P5-N022) [majodali/project-orchestrator-service] — When: after P2-N025. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.
-- [ ] **A status shown on each criterion** (P5-N092) [majodali/project-orchestrator-service] — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md).
 - [ ] **Repeat cause: session-permission-refusal** (P5-N156) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Repeat cause: main-moved** (P5-N162) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.
 - [ ] **Repeat cause: cross-repository-claim** (P5-N163) — When: not dated. Status: identified, waiting on the owner. Pointer: `orchestration/state.json`.

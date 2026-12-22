@@ -52,14 +52,13 @@ Gated nodes:
 
 ## In flight
 
-- Verification of A status shown on each criterion (P5-N171) [majodali/project-orchestrator-service] [specified] — T1304
+None.
 
 ## In progress, children carry the work
 
 - Requirements for adoption by Allegro (P6-N001) [broken-down]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
-- A status shown on each criterion (P5-N092) [majodali/project-orchestrator-service] [verifying]
 - Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
 - Common risk catalogue (P3-N003) [broken-down]
 - Comprehension model (P3-N002) [broken-down]
@@ -1174,7 +1173,7 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
   The node panel shows a node's criteria as a table, one row per criterion read from the node's note by one stated rule, and says where the criteria are when the rule answers none.
   [plan](plans/p5-n091-criteria-table.md), [spec](specs/p5-n091-criteria-table.md)
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks." This node is the first chunk: the table alone, with no status. Criteria live today as numbered lists in a node's note or its plan or specification document; the plan step decides how they are read and whether their form must change. The status on each criterion is the next node, which waits on this one and on the owner.
-- **A status shown on each criterion** (P5-N092, verifying) [majodali/project-orchestrator-service]
+- **A status shown on each criterion** (P5-N092, done 2026-12-22) [majodali/project-orchestrator-service]
   Criteria are a field of the node record, and each row of the criteria table shows a status: the reviewer's verdict on that criterion, and, where an automated test implements it, that test's last result.
   after P5-N091 · [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
   Note: Added at the owner's instruction, 2026-12-06. The owner's words: "Node criteria should be written in a table for legibility. Ideally if they should have a status which is displayed. This is most useful criteria that are implemented as automated tests (and they are updated dynamically with every test execution), or for nodes with a review cycle. Some of this would be significant extra development, so should be prioritized in separate chunks." The second chunk, after the table. It waits for the owner's approval to start, because the owner asked that it be prioritised separately. Its plan step cuts it further: the reviewer's verdict per criterion is likely the smaller part, and a test's result per criterion the larger, since it needs a link from a criterion to a test and a place the result is written.
@@ -1202,9 +1201,6 @@ Note: Opened at the owner's instruction, 2026-11-30 ("open the line"). The owner
     The process pages, the role pages and the vocabulary describe a node's criteria, a verify close's verdicts, a criterion's test and its test results as the deployed service holds and shows them, and the service pin carries that service.
     after P5-N128 · [plan](plans/p5-n155-criteria-in-the-process-pages.md)
     Note: Added at the owner's instruction, 2026-12-14 ("D729 agreed as recommended"). P5-N128's criterion 14 put its documentation in this repository while its work is in the service, and a node writes to one repository. P5-N127's verdicts and verdictsAbsent are documented in neither page. A fifth child of P5-N092, whose specification names four. Criteria for the plan step to refine: 1. docs/process/state-model.md documents the four fields (criteria, verdicts and verdictsAbsent, test, testResults) as the deployed service holds them. 2. docs/process/task-loop.md says when each is written, with the report's shape and the UI's column. 3. docs/vocabulary.md gains rows for criterion test and tool report, ratified as D728 on 2026-12-14, with the plan of P5-N128's wording. 4. Each statement is checked against the service at the pin, and the pull request names the commit. 5. npm test, npm run check and the format check pass.
-  - check: **Verification of A status shown on each criterion** (P5-N171, specified) [majodali/project-orchestrator-service]
-    P5-N092 is verified against its outcome.
-    [plan](plans/p5-n092-criterion-status.md), [spec](specs/p5-n092-criterion-status.md)
 - **Recurring review of all node titles** (P5-N093, done 2026-12-08)
   The titles, read down the whole tree, give the owner a picture they can navigate by; the renames that achieve it are the owner's to approve, and the process says when the tree is read again.
   [plan](plans/p5-n093-whole-tree-titles.md), [spec](specs/p5-n093-whole-tree-titles.md)
