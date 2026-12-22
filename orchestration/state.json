@@ -2517,6 +2517,26 @@
       "note": "Added at the owner's instruction, 2026-12-14 (\"All asks agreed as recommended, add the deploy-fix node.\", answering D732). P6-N076 writes only to the service repository, so the pages' count of the reads, the boundary paragraph and the service pin have no node. Fence p6-n006-pages-and-copies.\n\nCriteria for the plan step to refine:\n1. docs/process/task-loop.md and the reviewer's page name the five reads as P6-N076 built them.\n2. The service pin is moved to a commit that contains P6-N076.\n3. Generated copies are synced; npm test, npm run check and the format check pass."
     },
     {
+      "id": "P6-N079",
+      "kind": "work",
+      "title": "vivace-logic worked through the orchestrator",
+      "outcome": "majodali/vivace-logic, an OCaml prototype outside the methodology, is a project of this deployment: its plan in its own state file, its sessions fired by scheduled tasks, and one of its nodes done through the loop.",
+      "stage": "identified",
+      "parent": "P6-N001",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-22T04:46:18Z",
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-22 (\"All approved.\"), on the attached assistant's report of 2026-12-21: bring one low-risk Allegro-related prototype over now, to test real multi-project work before Allegro's core (P6-N004, P6-N012). The owner chose majodali/vivace-logic.\n\nWhat the repository is (read 2026-12-21, commit de5789d): a prototype logic metamodel for Vivace in OCaml 5.3 with dune, about 2,200 lines; CI runs opam install, dune build and dune test; its CLAUDE.md names the commands; docs/status.md says what is next; docs/decisions.md holds the maintainer's rulings, L1 onward. It has no Backlog and does not follow the methodology.\n\nThe plan step settles, each as a child node where work is needed:\n- the first orchestration/state.json, written from docs/status.md, since the importer reads a Backlog;\n- its classification and CLAUDE.md, at the lightest tier that fits, and whether docs/decisions.md stays its rulings log;\n- its .mcp.json enlistment and session hooks;\n- the owner's actions, in order: a cloud environment with OCaml 5.3 and opam (the attached assistant proposes it), three scheduled tasks on the repository (planner, implementer, reviewer) with tokens stored under agent/project-orchestrator/vivace-logic/<role> (the service reads only that prefix), majodali/vivace-logic added to MCP_PROJECTS, and the GitHub App confirmed on it;\n- one real node of its own plan run through the loop, with what the run found recorded.\n\nNo new role is expected: the role pages are language-neutral; the environment differs. A change in vivace-logic is a child node there; a fired session never adds a second repository."
+    },
+    {
       "id": "P5-N001",
       "kind": "work",
       "title": "User experience",

@@ -39,6 +39,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
+- vivace-logic worked through the orchestrator (P6-N079) [identified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying]
 - The stored prompts' rules on the role pages (P2-N281) [verifying]
@@ -1500,6 +1501,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     The process pages count and describe the five reads a blind reviewer's withholding covers, and the service pin includes P6-N076.
     after P6-N076
     Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended, add the deploy-fix node.", answering D732). P6-N076 writes only to the service repository, so the pages' count of the reads, the boundary paragraph and the service pin have no node. Fence p6-n006-pages-and-copies. Criteria for the plan step to refine: 1. docs/process/task-loop.md and the reviewer's page name the five reads as P6-N076 built them. 2. The service pin is moved to a commit that contains P6-N076. 3. Generated copies are synced; npm test, npm run check and the format check pass.
+- **vivace-logic worked through the orchestrator** (P6-N079, identified)
+  majodali/vivace-logic, an OCaml prototype outside the methodology, is a project of this deployment: its plan in its own state file, its sessions fired by scheduled tasks, and one of its nodes done through the loop.
+  Note: Added at the owner's instruction, 2026-12-22 ("All approved."), on the attached assistant's report of 2026-12-21: bring one low-risk Allegro-related prototype over now, to test real multi-project work before Allegro's core (P6-N004, P6-N012). The owner chose majodali/vivace-logic. What the repository is (read 2026-12-21, commit de5789d): a prototype logic metamodel for Vivace in OCaml 5.3 with dune, about 2,200 lines; CI runs opam install, dune build and dune test; its CLAUDE.md names the commands; docs/status.md says what is next; docs/decisions.md holds the maintainer's rulings, L1 onward. It has no Backlog and does not follow the methodology. The plan step settles, each as a child node where work is needed: - the first orchestration/state.json, written from docs/status.md, since the importer reads a Backlog; - its classification and CLAUDE.md, at the lightest tier that fits, and whether docs/decisions.md stays its rulings log; - its .mcp.json enlistment and session hooks; - the owner's actions, in order: a cloud environment with OCaml 5.3 and opam (the attached assistant proposes it), three scheduled tasks on the repository (planner, implementer, reviewer) with tokens stored under agent/project-orchestrator/vivace-logic/<role> (the service reads only that prefix), majodali/vivace-logic added to MCP_PROJECTS, and the GitHub App confirmed on it; - one real node of its own plan run through the loop, with what the run found recorded. No new role is expected: the role pages are language-neutral; the environment differs. A change in vivace-logic is a child node there; a fired session never adds a second repository.
 
 ## Decisions taken
 
