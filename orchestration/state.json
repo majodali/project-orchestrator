@@ -17464,7 +17464,10 @@
       "parent": "P2-N281",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1313: Criterion 3 not met: the reviewer's stored prompt line \"read it in a read-only clone in a separate directory\" (docs/plans/p2-n265-stored-prompts.md, Reviewer) has no disposition row, and .claude/agents/reviewer.md carries no such rule, so its catch-all row is wrong. Criterion 7 is closed. Thirteen met; four checks pass on #341."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -55187,7 +55190,7 @@
       "id": "T1313",
       "node": "P2-N288",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqMMhTvknxZ6XjX9GV",
@@ -55196,13 +55199,99 @@
         "out": null
       },
       "opened": "2026-12-22T06:18:19Z",
-      "closed": null,
+      "closed": "2026-12-22T06:27:47Z",
       "base": "a47c5cc37b36a64c797df97465121a800a2496b9",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N281 (the stored prompts' rules on the role pages) against its criteria, round three, after T1310 found criterion 7 not met on the triager page's sources.",
+      "summary": "Criterion 3 not met: the reviewer's stored prompt line \"read it in a read-only clone in a separate directory\" (docs/plans/p2-n265-stored-prompts.md, Reviewer) has no disposition row, and .claude/agents/reviewer.md carries no such rule, so its catch-all row is wrong. Criterion 7 is closed. Thirteen met; four checks pass on #341.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Reviewer prompt line 5's read-only-clone instruction has no disposition row in docs/specs/p2-n265-prompt-accounting.md and no equivalent rule on .claude/agents/reviewer.md."
+        },
+        {
+          "kind": "documentation",
+          "text": "Criterion 6's 314-line figure for docs/process/how-we-work.md was overtaken by other work: main is 338 before this change and 338 after. The figure needs re-basing."
+        },
+        {
+          "kind": "documentation",
+          "text": "The accounting file says reconciling the three unread prompts against #284's confirmed text \"is raised as an ask\"; its Asks section carries no such ask."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "Five replacements, each at most three lines, under headings naming all five trig ids, which match orchestration/orchestrator.json."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "Each replacement holds only role, pointer, standing instruction, one-task bound and page-wins; no step order, branch rule, report format, tool name or repository."
+        },
+        {
+          "id": "3",
+          "verdict": "not-met",
+          "text": "The reviewer's read-only-clone line has no row; the catch-all row claims reviewer.md carries it and the page does not (only an unreadable-PR fallback, line 50)."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "Planner's prompt verbatim in docs/plans/p2-n265-stored-prompts.md, Planner, on main (D701); the other prompts quoted or marked unread with the assumption."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "All four rules on planner/implementer/reviewer; tools and refused-call on orchestrator and triager; the spec table names each omission with its reason."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "A refused call section states both rules in full. wc -l: 314 at 63f8c21, 338 on main before the change, 338 at the head; this change is net zero."
+        },
+        {
+          "id": "7",
+          "verdict": "met",
+          "text": "All fifteen required elements on triager.md, and all ten sources named: p5-n033's four sections, p2-n265-stored-prompts.md Triager, D335, D441, D450, D639, D708."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "Frontmatter names claude-haiku-5-5 and the ten tools the run calls; node plugin/scripts/sync_agents.ts --check: in sync (6 agents)."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "briefInstructions carries the firedFor exception beside the orchestrator's; test/session-brief.test.ts asserts both wordings. 319 tests pass."
+        },
+        {
+          "id": "10",
+          "verdict": "met",
+          "text": "how-we-work.md, Run by the service: the prompt holds role, standing instruction and one-task bound; the page holds the rest; a process change edits the page."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "No page claims the role comes from elsewhere (D695 kept it in the prompt). Setting claims checked: triager.mayClose [] and improve.causeParent P5-N101."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "D450 at triager.md step 4 and D639 at step 5; the accounting file's table names both as discharged by the page."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "One ask, D707, carries the five replacements; showcases on T1180 and T1309 name docs/specs/p2-n265-prompt-accounting.md. No stored prompt edited."
+        },
+        {
+          "id": "17",
+          "verdict": "met",
+          "text": "Ran at 947f1f03: check 0 violations 4 pre-existing warnings, test 319 passed, lint clean, format clean. None of the five service-owned files touched."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -72295,6 +72384,16 @@
         "node": "P2-N313"
       },
       "text": "The fence registry carries duplicate-shape derived fences (p5-n101-pages and p2-n254-pages are identical selects), so picking one costs a judgment each specify step."
+    },
+    {
+      "id": "IE-354",
+      "at": "2026-12-22T06:27:47Z",
+      "source": "session",
+      "by": "session_015Vm2MqMMhTvknxZ6XjX9GV",
+      "place": {
+        "node": "P2-N288"
+      },
+      "text": "The session checkout is a shallow clone, so attributing docs/process/how-we-work.md's 314-to-338 growth needed heading comparison rather than history."
     }
   ],
   "flows": {
