@@ -1,6 +1,10 @@
 # The written rule for closing a decision by citing a standing one (P2-N313)
 
-Status: planned (T1306, 2026-12-22). Child of [Decisions closed under a
+Status: specified (T1307, 2026-12-22); the
+[specification](../specs/p2-n313-written-rule-for-citing-closes.md)
+settles the places in each file, which role pages are edited, what is
+written while D789 is open, how the pin's commit is proved, the fence
+and the absence of an acceptance check. Child of [Decisions closed under a
 standing decision, citing it](p2-n300-standing-decision-closes.md),
 added at the owner's instruction (D765, 2026-12-17; "All approved.",
 2026-12-22) as that node's criterion 14, moved out of it because the
