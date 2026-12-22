@@ -38,13 +38,13 @@ Gated nodes:
 
 ## Ready, starting automatically when the loop runs
 
-- The criteria in notes moved into the field on the live plan (P5-N134) [executing]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - Diagnosis of a service error from its own log (P2-N262) [majodali/project-orchestrator-service] [verifying]
 - The stored prompts' rules on the role pages (P2-N281) [verifying]
 
 ## In flight
 
+- The criteria in notes moved into the field on the live plan (P5-N134) [executing] — T1298
 - Decisions closed under a standing decision, citing it (P2-N300) [majodali/project-orchestrator-service] [verifying] — T1297
 
 ## In progress, children carry the work
