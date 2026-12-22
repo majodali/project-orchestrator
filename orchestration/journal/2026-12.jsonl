@@ -6942,3 +6942,4 @@
 {"ts":"2026-12-22T06:54:11Z","event":"fired","node":"P2-N281","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","session":"session_015Vm2Mqi7d1N74C4q3h56FJ","offeredForSeconds":14}
 {"ts":"2026-12-22T06:54:11Z","event":"fired-session","node":"P2-N281","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","sessionId":"cse_015Vm2MrfTQroyxovgBEjRGD","sessionUrl":"https://claude.ai/code/cse_015Vm2MrfTQroyxovgBEjRGD"}
 {"ts":"2026-12-22T06:54:26Z","event":"state-written","task":"T1315","node":"P2-N288","stage":null,"role":null,"model":null,"session":"cost hook, session 58ffe1c0-0433-5864-a6d9-047d509f9a3b","ref":"64228dd435251ae48714285df0a4d27ef47e3239","note":"task_cost T1315: 76 in, 51801 out, 4747869 cache read, 139252 cache write, claude-opus-5 (transcript)"}
+{"ts":"2026-12-22T06:54:42Z","event":"triager-fired","events":["decision-opened","second-failed-verification"],"task":"trig_01ExQeRspHhmCVSCx2t4dL1N","session":"session_015Vm2Mqi7d1N74C4q3h56FJ"}
