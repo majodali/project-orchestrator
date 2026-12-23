@@ -55763,6 +55763,27 @@
           "text": "At e9c51ed: build, 199 files/2503 tests passed/4 skipped, lint, format, route check. Orchestrator at 6566821: check 0 violations, 319 tests, lint, format, render no diff."
         }
       ]
+    },
+    {
+      "id": "T1320",
+      "node": "P6-N079",
+      "step": "break down",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mse2cDVvuJDgMJdkAZ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-23T10:31:29Z",
+      "closed": null,
+      "base": "9e851636abbfa98ff9780212c15edc5283caa460",
+      "ref": null,
+      "pr": null,
+      "summary": "Break down P6-N079 into the children the plan and specification name: the state file, the classification and CLAUDE.md, the enlistment, the owner's actions, the loop run and the record, each with title, outcome and criteria, entered at the stage its specification supports.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
