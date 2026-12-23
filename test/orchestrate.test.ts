@@ -1110,6 +1110,13 @@ describe("orchestration/orchestrator.json (criterion 5)", () => {
                 secret: "agent/project-orchestrator/reviewer",
               },
             },
+            "majodali/methodology-tools": {
+              implementer: {
+                trig: "trig_015K6RKpJURnnvM9Ufeuzkaz",
+                secret:
+                  "agent/project-orchestrator/methodology-tools/implementer",
+              },
+            },
           },
         },
       },
