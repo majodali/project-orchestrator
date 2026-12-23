@@ -41,6 +41,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
+- vivace-logic's copies of this project's session files (P6-N082) [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 
 ## In flight
@@ -1498,6 +1499,10 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     vivace-logic's CLAUDE.md tells a session there to work through the task loop, names the files the service alone writes, and a check in its CI fails a pull request that changes one.
     after P6-N080 · [plan](plans/p6-n079-vivace-logic.md)
     Note: Slot 2 of P6-N079. Its plan step works from docs/plans/p6-n079-vivace-logic.md, "The children", child 2, and docs/specs/p6-n079-vivace-logic.md. It waits on slots 1, 3 and 4, not on slot 1 alone: the CI job it adds runs check_service_owned_files.ts, which is one of the files slot 3 vendors and slot 4 lands, and which reaches project-orchestrator-service/dist/model/store.js through lib/service-owned-paths.ts, so it also needs the manifest D787 puts in slot 4 (docs/specs/p6-n079-vivace-logic.md, Departures from the plan). The dependencies on slots 3 and 4 are added by node_update in this same break down task, once those nodes carry identifiers. No role page, hook or .mcp.json lands here: those are slots 3 and 4. The OCaml job in .github/workflows/ci.yml is unchanged. Fence: CLAUDE.md, .github/workflows/ci.yml. The registry holds no fence over majodali/vivace-logic — a root fence there is the owner's, asked as D791 — so this list stands in its place and the reviewer reads the pull request's changed files against it (docs/specs/p6-n079-vivace-logic.md, The fences).
+  - **vivace-logic's copies of this project's session files** (P6-N082, specified)
+    The vendoring generator writes majodali/vivace-logic's copies of the hooks, the guard and the three role pages, with every file each one imports in the same set.
+    [plan](plans/p6-n079-vivace-logic.md), [spec](specs/p6-n079-vivace-logic.md)
+    Note: Slot 3 of P6-N079, entered specified: its work is settled by this repository's own code, which the specification read at 83c1a32, and nothing about it waits on majodali/vivace-logic or on an owner action (RU-020). Its criteria above are the specification's table, docs/specs/p6-n079-vivace-logic.md, "Slot 3's criteria, entered with it"; the closure of the fourteen files is worked out there. It lands no copy in vivace-logic: slot 4 does that. The --check run here is over a read-only checkout and is expected to report every file absent or drifted. The reading that made this plan found methodology-tools' own entry is not closed — its vendored session_start.ts cannot resolve ./lib/pin-drift.ts. Criterion 3 records what the test says there whichever way it falls (RU-019) and raises it for a node of its own; it is not fixed here. Fence: p6-n079-vendor-generator, derived from orchestrator-repo and narrowed to plugin/, test/ and docs/. No acceptance check: everything its command could read is inside that fence, which the disjointness rule refuses (docs/process/state-model.md, The disjointness rule).
 
 ## Decisions taken
 

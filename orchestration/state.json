@@ -2656,6 +2656,49 @@
       "note": "Slot 2 of P6-N079. Its plan step works from docs/plans/p6-n079-vivace-logic.md, \"The children\", child 2, and docs/specs/p6-n079-vivace-logic.md.\n\nIt waits on slots 1, 3 and 4, not on slot 1 alone: the CI job it adds runs check_service_owned_files.ts, which is one of the files slot 3 vendors and slot 4 lands, and which reaches project-orchestrator-service/dist/model/store.js through lib/service-owned-paths.ts, so it also needs the manifest D787 puts in slot 4 (docs/specs/p6-n079-vivace-logic.md, Departures from the plan). The dependencies on slots 3 and 4 are added by node_update in this same break down task, once those nodes carry identifiers.\n\nNo role page, hook or .mcp.json lands here: those are slots 3 and 4. The OCaml job in .github/workflows/ci.yml is unchanged.\n\nFence: CLAUDE.md, .github/workflows/ci.yml. The registry holds no fence over majodali/vivace-logic — a root fence there is the owner's, asked as D791 — so this list stands in its place and the reviewer reads the pull request's changed files against it (docs/specs/p6-n079-vivace-logic.md, The fences)."
     },
     {
+      "id": "P6-N082",
+      "kind": "work",
+      "title": "vivace-logic's copies of this project's session files",
+      "outcome": "The vendoring generator writes majodali/vivace-logic's copies of the hooks, the guard and the three role pages, with every file each one imports in the same set.",
+      "stage": "specified",
+      "parent": "P6-N079",
+      "repository": null,
+      "fence": "p6-n079-vendor-generator",
+      "criteria": [
+        {
+          "id": "c1",
+          "text": "VENDORED_FILES carries majodali/vivace-logic with fourteen files: the eleven methodology-tools carries, plus plugin/scripts/lib/pin-drift.ts, plugin/scripts/lib/service-health.ts and plugin/scripts/lib/service-pin.ts."
+        },
+        {
+          "id": "c2",
+          "text": "A test proves each consumer's set closed: every relative import of a vendored file is itself vendored for that consumer."
+        },
+        {
+          "id": "c3",
+          "text": "What that test reports for majodali/methodology-tools is recorded whichever way it falls (RU-019) and raised at the close as a question or an improvement entry of its own; this node changes no methodology-tools entry and weakens no test to pass."
+        },
+        {
+          "id": "c4",
+          "text": "vendor_cost_hook.ts --check over a read-only checkout of majodali/vivace-logic names every one of the fourteen as absent or drifted, its output recorded in the task; this node lands no copy there."
+        },
+        {
+          "id": "c5",
+          "text": "npm run check, npm test, npm run lint and npm run format pass, and the pull request changes no file the service owns."
+        }
+      ],
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n079-vivace-logic.md",
+        "spec": "docs/specs/p6-n079-vivace-logic.md"
+      },
+      "added": "2026-12-23T10:34:25Z",
+      "done": null,
+      "note": "Slot 3 of P6-N079, entered specified: its work is settled by this repository's own code, which the specification read at 83c1a32, and nothing about it waits on majodali/vivace-logic or on an owner action (RU-020). Its criteria above are the specification's table, docs/specs/p6-n079-vivace-logic.md, \"Slot 3's criteria, entered with it\"; the closure of the fourteen files is worked out there.\n\nIt lands no copy in vivace-logic: slot 4 does that. The --check run here is over a read-only checkout and is expected to report every file absent or drifted.\n\nThe reading that made this plan found methodology-tools' own entry is not closed — its vendored session_start.ts cannot resolve ./lib/pin-drift.ts. Criterion 3 records what the test says there whichever way it falls (RU-019) and raises it for a node of its own; it is not fixed here.\n\nFence: p6-n079-vendor-generator, derived from orchestrator-repo and narrowed to plugin/, test/ and docs/. No acceptance check: everything its command could read is inside that fence, which the disjointness rule refuses (docs/process/state-model.md, The disjointness rule)."
+    },
+    {
       "id": "P5-N001",
       "kind": "work",
       "title": "User experience",
