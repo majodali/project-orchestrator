@@ -68342,11 +68342,14 @@
         "on-green: a passing verification merges"
       ],
       "default": "owner-approves: each merge waits for the owner's accept in vivace-logic's view page or their hand merge",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1300 at close.",
+      "chosen": "owner-approves: each merge waits for the owner's accept in vivace-logic's view page or their hand merge",
+      "decided": "2026-12-23",
+      "rationale": "The owner, 2026-12-23, approving the attached assistant's recommendations for D787-D789: the default: owner-approves for a new project on a new toolchain; it can move to on-green after a clean first run.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Approve all three",
       "standing": false,
-      "source": null
+      "source": null,
+      "approvedBy": null
     },
     {
       "id": "D789",
