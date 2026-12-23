@@ -68601,6 +68601,15 @@
         "docs/"
       ],
       "note": "P2-N309's fence, derived from service-repo (D609's root fence): the bare-address redirect adds one route resource to template.yaml, one app.get(\"/\") in src/httpApp.ts, a new test and an extension of test/previewEndpointCheck.test.ts under test/, and a third check in scripts/preview-endpoint-check.sh. docs/ is left in for an operational note, as P2-N299's fence does. The rest of src/ and scripts/, README.md, package.json and package-lock.json stay outside: no guard, no view route, no deploy script and no dependency changes."
+    },
+    "p6-n079-vendor-generator": {
+      "derivesFrom": "orchestrator-repo",
+      "select": [
+        "plugin/",
+        "test/",
+        "docs/"
+      ],
+      "note": "Derived from orchestrator-repo, narrowed to the vendoring generator, its tests and this repository's documents. For P6-N079's child 3, vivace-logic's copies of this project's session files (T1318, docs/specs/p6-n079-vivace-logic.md, The fences): no role page, manifest or lock file is changed there."
     }
   },
   "highWater": {
