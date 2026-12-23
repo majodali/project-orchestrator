@@ -55925,7 +55925,7 @@
       "id": "T1320",
       "node": "P6-N079",
       "step": "break down",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2Mse2cDVvuJDgMJdkAZ",
@@ -55934,11 +55934,11 @@
         "out": null
       },
       "opened": "2026-12-23T10:31:29Z",
-      "closed": null,
+      "closed": "2026-12-23T10:38:19Z",
       "base": "9e851636abbfa98ff9780212c15edc5283caa460",
       "ref": null,
       "pr": null,
-      "summary": "Break down P6-N079 into the children the plan and specification name: the state file, the classification and CLAUDE.md, the enlistment, the owner's actions, the loop run and the record, each with title, outcome and criteria, entered at the stage its specification supports.",
+      "summary": "Entered P6-N079's six children as the specification gives them: P6-N080, P6-N081, P6-N082, P6-N083, P6-N084, P6-N085. Slot 3 (P6-N082) entered specified with its five criteria and the p6-n079-vendor-generator fence; the other five identified, four carrying their path list as a fence. No file changed: the plan document sits at its 300-line bound.",
       "notes": null,
       "taken": "service"
     },
@@ -73223,6 +73223,26 @@
         "node": "P6-N079"
       },
       "text": "plan_read bare answered 71 KB, over the output cap: the harness persisted it to a file instead of to context, so the node index was unreadable in this session."
+    },
+    {
+      "id": "IE-361",
+      "at": "2026-12-23T10:38:19Z",
+      "source": "session",
+      "by": "session_015Vm2Mse2cDVvuJDgMJdkAZ",
+      "place": {
+        "node": "P6-N079"
+      },
+      "text": "docs/specs/p6-n079-vivace-logic.md says the break down adds slot 3's fence, but T1318 had already added p6-n079-vendor-generator; fence_add was refused as already existing."
+    },
+    {
+      "id": "IE-362",
+      "at": "2026-12-23T10:38:19Z",
+      "source": "session",
+      "by": "session_015Vm2Mse2cDVvuJDgMJdkAZ",
+      "place": {
+        "node": "P6-N079"
+      },
+      "text": "docs/plans/p6-n079-vivace-logic.md is 299 lines of its 300-line bound, so the break down had no room to record its children's identifiers there; each child's note carries its slot instead."
     }
   ],
   "flows": {

@@ -47,12 +47,12 @@ Gated nodes:
 
 ## In flight
 
-- vivace-logic worked through the orchestrator (P6-N079) [broken-down] — T1320
 - vivace-logic's copies of this project's session files (P6-N082) [executing] — T1321
 
 ## In progress, children carry the work
 
 - Requirements for adoption by Allegro (P6-N001) [broken-down]
+- vivace-logic worked through the orchestrator (P6-N079) [broken-down]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
