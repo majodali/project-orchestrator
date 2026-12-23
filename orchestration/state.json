@@ -68225,11 +68225,14 @@
         "No: strike or reword c6"
       ],
       "default": "Yes: the attached assistant measures after deploy, by the same load method (D777), and records it directly on P2-N307; no follow-up task.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1294 at close.",
+      "chosen": "Yes: the attached assistant measures after deploy, by the same load method (D777), and records it directly on P2-N307; no follow-up task.",
+      "decided": "2026-12-23",
+      "rationale": "The owner, 2026-12-23, approving the attached assistant's recommendations for D781-D786: the default: the attached assistant measures c6 after deploy by the D777 load method and records it on P2-N307.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-5 approved as recommended.",
       "standing": false,
       "source": null,
+      "approvedBy": null,
       "parked": true
     },
     {
