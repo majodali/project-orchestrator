@@ -68244,11 +68244,14 @@
         "Cut candidate 3 now, in a rework of this pull request"
       ],
       "default": "Candidate 3 joins candidate 2 in the same follow-up node (extending D780).",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1294 at close.",
+      "chosen": "Candidate 3 joins candidate 2 in the same follow-up node (extending D780).",
+      "decided": "2026-12-23",
+      "rationale": "The owner, 2026-12-23, approving the attached assistant's recommendations for D781-D786: the default: candidate 3 joins candidate 2 in the same follow-up node.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-5 approved as recommended.",
       "standing": false,
       "source": null,
+      "approvedBy": null,
       "parked": true
     },
     {
