@@ -22,6 +22,15 @@
  * `VENDORED_FILES` is keyed by consumer repository so each gets its
  * own file list; the same drift logic runs for either.
  *
+ * P6-N082 widened it to a third consumer (majodali/vivace-logic),
+ * which carries methodology-tools' eleven files plus the three files
+ * `session_start.ts` needs for the pin-drift line
+ * (docs/specs/p6-n079-vivace-logic.md, "Slot 3's criteria, entered
+ * with it"). `unclosedImports` checks a consumer's list is closed
+ * under relative import: every file a vendored file imports is itself
+ * in the same list, so a consumer never ends up with a copy that
+ * cannot resolve its own import.
+ *
  * A pull request that changes the source on purpose would otherwise
  * be blocked until a second, separate pull request in a consumer
  * repository catches up — a check only one of the two repositories
@@ -61,6 +70,22 @@ export const VENDORED_FILES: Record<string, readonly string[]> = {
     ".claude/agents/planner.md",
     ".claude/agents/implementer.md",
     ".claude/agents/reviewer.md",
+  ],
+  "majodali/vivace-logic": [
+    "plugin/scripts/task_cost_hook.ts",
+    "plugin/scripts/lib/task-cost.ts",
+    "plugin/scripts/session_start.ts",
+    "plugin/scripts/lib/cloud-install.ts",
+    "plugin/scripts/lib/session-brief.ts",
+    "plugin/scripts/lib/node-preflight.ts",
+    "plugin/scripts/check_service_owned_files.ts",
+    "plugin/scripts/lib/service-owned-paths.ts",
+    ".claude/agents/planner.md",
+    ".claude/agents/implementer.md",
+    ".claude/agents/reviewer.md",
+    "plugin/scripts/lib/pin-drift.ts",
+    "plugin/scripts/lib/service-health.ts",
+    "plugin/scripts/lib/service-pin.ts",
   ],
 };
 
@@ -144,6 +169,45 @@ export function driftNames(
     if (current.get(rel) !== text) drift.add(rel);
   }
   return [...drift].sort();
+}
+
+const RELATIVE_IMPORT = /^\s*import\s[^'"]*from\s+["'](\.\.?\/[^"']+)["']/gm;
+
+/** A vendored file's own relative imports (`.md` sources have none),
+ * each resolved to a path relative to the source repository's root,
+ * as `VENDORED_FILES` keys its own entries. */
+export function relativeImports(sourceRoot: string, rel: string): string[] {
+  if (!rel.endsWith(".ts")) return [];
+  const text = readFileSync(path.join(sourceRoot, rel), "utf-8");
+  const imports: string[] = [];
+  for (const m of text.matchAll(RELATIVE_IMPORT)) {
+    const spec = m[1] as string;
+    imports.push(
+      path.posix.normalize(path.posix.join(path.posix.dirname(rel), spec)),
+    );
+  }
+  return imports;
+}
+
+/** Whether a consumer's file list is closed under relative import: for
+ * each vendored file that imports another file by a relative path,
+ * that import must itself be in the same list, or the consumer's copy
+ * could not resolve it. Answers, for each file that is not closed, the
+ * imports it reaches outside the list; empty when the whole set
+ * closes. */
+export function unclosedImports(
+  sourceRoot: string,
+  files: readonly string[],
+): Map<string, string[]> {
+  const fileSet = new Set(files);
+  const gaps = new Map<string, string[]>();
+  for (const rel of files) {
+    const missing = relativeImports(sourceRoot, rel).filter(
+      (imp) => !fileSet.has(imp),
+    );
+    if (missing.length > 0) gaps.set(rel, missing);
+  }
+  return gaps;
 }
 
 /** Reads `DRIFT_EXCEPTION_FILE` under `sourceRoot`. `null` when there
