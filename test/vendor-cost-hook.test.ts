@@ -18,6 +18,7 @@ import {
   driftNames,
   expectedFiles,
   readDriftException,
+  unclosedImports,
   VENDORED_FILES,
   withHeader,
 } from "../plugin/scripts/lib/vendor-cost-hook.ts";
@@ -33,6 +34,7 @@ import {
 const SOURCE_REPO = "majodali/project-orchestrator";
 const SERVICE_REPO = "majodali/project-orchestrator-service";
 const MTOOL_REPO = "majodali/methodology-tools";
+const VIVACE_REPO = "majodali/vivace-logic";
 
 function filesFor(repository: string): readonly string[] {
   const files = VENDORED_FILES[repository];
@@ -110,6 +112,24 @@ describe("expectedFiles / currentFiles / driftNames", () => {
     expect(driftNames(expected, currentFiles(target, files))).toEqual([]);
   });
 
+  it("vendors the vivace-logic list, the methodology-tools eleven plus the pin-drift three", () => {
+    const target = tempDir();
+    const files = filesFor(VIVACE_REPO);
+    expect(files).toHaveLength(14);
+    for (const rel of filesFor(MTOOL_REPO)) expect(files).toContain(rel);
+    expect(files).toContain("plugin/scripts/lib/pin-drift.ts");
+    expect(files).toContain("plugin/scripts/lib/service-health.ts");
+    expect(files).toContain("plugin/scripts/lib/service-pin.ts");
+
+    const expected = expectedFiles(SOURCE_ROOT, SOURCE_REPO, files);
+    for (const [rel, text] of expected) {
+      const dest = path.join(target, rel);
+      mkdirSync(path.dirname(dest), { recursive: true });
+      writeFileSync(dest, text);
+    }
+    expect(driftNames(expected, currentFiles(target, files))).toEqual([]);
+  });
+
   it("inserts the header after a shebang line, otherwise prepends it", () => {
     expect(withHeader("#!/usr/bin/env node\nbody\n", "a.ts", SOURCE_REPO)).toBe(
       `#!/usr/bin/env node\n// Generated from a.ts in ${SOURCE_REPO} by vendor_cost_hook.ts (RU-012) - do not edit here; edit the source and re-run.\nbody\n`,
@@ -128,6 +148,41 @@ describe("expectedFiles / currentFiles / driftNames", () => {
       `<!-- Generated from a.md in ${SOURCE_REPO} by vendor_cost_hook.ts (RU-012) - do not edit here; edit the source and re-run. -->\nbody\n`,
     );
   });
+});
+
+describe("unclosedImports: each consumer's vendored set, closed under relative import", () => {
+  // Criterion c2 (P6-N082): every relative import of a vendored file
+  // must itself be vendored for that consumer, or the copy cannot
+  // resolve it once placed on its own.
+
+  it("closes majodali/vivace-logic's fourteen files", () => {
+    expect(unclosedImports(SOURCE_ROOT, filesFor(VIVACE_REPO))).toEqual(
+      new Map(),
+    );
+  });
+
+  it("closes majodali/project-orchestrator-service's two files", () => {
+    expect(unclosedImports(SOURCE_ROOT, filesFor(SERVICE_REPO))).toEqual(
+      new Map(),
+    );
+  });
+
+  it(
+    "does NOT close majodali/methodology-tools' eleven files (RU-019, criterion c3):" +
+      " session_start.ts now imports lib/pin-drift.ts, which that list" +
+      " lacks. Recorded here, not fixed by this node — raised as an" +
+      " ask/improvement entry at its close.",
+    () => {
+      expect(unclosedImports(SOURCE_ROOT, filesFor(MTOOL_REPO))).toEqual(
+        new Map([
+          [
+            "plugin/scripts/session_start.ts",
+            ["plugin/scripts/lib/pin-drift.ts"],
+          ],
+        ]),
+      );
+    },
+  );
 });
 
 describe("readDriftException", () => {
