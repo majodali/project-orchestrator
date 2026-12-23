@@ -2638,7 +2638,7 @@
       "kind": "work",
       "title": "vivace-logic's copies of this project's session files",
       "outcome": "The vendoring generator writes majodali/vivace-logic's copies of the hooks, the guard and the three role pages, with every file each one imports in the same set.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N079",
       "repository": null,
       "fence": "p6-n079-vendor-generator",
@@ -2675,6 +2675,25 @@
       "added": "2026-12-23T10:34:25Z",
       "done": null,
       "note": "Slot 3 of P6-N079, entered specified: its work is settled by this repository's own code, which the specification read at 83c1a32, and nothing about it waits on majodali/vivace-logic or on an owner action (RU-020). Its criteria above are the specification's table, docs/specs/p6-n079-vivace-logic.md, \"Slot 3's criteria, entered with it\"; the closure of the fourteen files is worked out there.\n\nIt lands no copy in vivace-logic: slot 4 does that. The --check run here is over a read-only checkout and is expected to report every file absent or drifted.\n\nThe reading that made this plan found methodology-tools' own entry is not closed — its vendored session_start.ts cannot resolve ./lib/pin-drift.ts. Criterion 3 records what the test says there whichever way it falls (RU-019) and raises it for a node of its own; it is not fixed here.\n\nFence: p6-n079-vendor-generator, derived from orchestrator-repo and narrowed to plugin/, test/ and docs/. No acceptance check: everything its command could read is inside that fence, which the disjointness rule refuses (docs/process/state-model.md, The disjointness rule)."
+    },
+    {
+      "id": "P6-N086",
+      "kind": "check",
+      "title": "Verification of vivace-logic's copies of this project's session files",
+      "outcome": "P6-N082 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N082",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n079-vivace-logic.md",
+        "spec": "docs/specs/p6-n079-vivace-logic.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N083",
@@ -55949,7 +55968,7 @@
       "id": "T1321",
       "node": "P6-N082",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrSSKKGMQE4Zmgxcjp",
@@ -55958,11 +55977,11 @@
         "out": null
       },
       "opened": "2026-12-23T10:35:56Z",
-      "closed": null,
+      "closed": "2026-12-23T10:44:05Z",
       "base": "5a8c80746497831c9326d5c70bb8d3f2b2651e36",
-      "ref": null,
-      "pr": null,
-      "summary": "Extend the vendoring generator so VENDORED_FILES covers vivace-logic's fourteen files, add the closed-import-set test, and run vendor_cost_hook.ts --check over a read-only vivace-logic checkout.",
+      "ref": "5401ab986beb749067d4277c8d40dc454b3dfdee",
+      "pr": "majodali/project-orchestrator#346",
+      "summary": "VENDORED_FILES carries majodali/vivace-logic with the eleven methodology-tools files plus pin-drift.ts, service-health.ts and service-pin.ts (c1). A new unclosedImports helper proves each consumer's set closed (c2), recording methodology-tools' own eleven no longer close (c3). --check over a read-only vivace-logic clone named all fourteen absent (c4); check/test/lint/format pass (c5).",
       "notes": null,
       "taken": "service"
     }
@@ -68825,6 +68844,21 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T1319 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D794",
+      "node": "P6-N082",
+      "question": "majodali/methodology-tools' own vendored set no longer closes: session_start.ts imports lib/pin-drift.ts, which that 11-file list lacks (recorded by this node's test, not fixed, per criterion c3). Add a node to widen methodology-tools' VENDORED_FILES entry to the same three pin-drift files vivace-logic's carries?",
+      "options": [
+        "Add a node to widen methodology-tools' entry to 14 files",
+        "Leave it open as a known gap for now"
+      ],
+      "default": "Add a node to widen methodology-tools' entry to 14 files",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1321 at close.",
       "standing": false,
       "source": null
     }
