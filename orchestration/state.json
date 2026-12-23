@@ -68298,11 +68298,14 @@
         "A rework re-records the diagnosis where the plan points - the node's note, or a pull request the node carries"
       ],
       "default": "Accept T1302's close summary as the record, this round having corroborated every figure in it against the tool.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1303 at close.",
+      "chosen": "Accept T1302's close summary as the record, this round having corroborated every figure in it against the tool.",
+      "decided": "2026-12-23",
+      "rationale": "The owner, 2026-12-23, approving the attached assistant's recommendations for D781-D786: the default: T1302's close summary is the record for criterion 10.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-5 approved as recommended.",
       "standing": false,
-      "source": null
+      "source": null,
+      "approvedBy": null
     },
     {
       "id": "D786",
