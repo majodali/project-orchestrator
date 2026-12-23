@@ -68305,11 +68305,14 @@
         "Do not grant; the owner carries each change by hand (RU-002)"
       ],
       "default": "Grant it for P6-N079 and its children, recorded at child 1's start",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1300 at close.",
+      "chosen": "Grant it for P6-N079 and its children, recorded at child 1's start",
+      "decided": "2026-12-23",
+      "rationale": "The owner, 2026-12-23, approving the attached assistant's recommendations for D781-D786: the default: majodali/vivace-logic is granted for P6-N079 and its children, recorded at child 1's start.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-5 approved as recommended.",
       "standing": false,
-      "source": null
+      "source": null,
+      "approvedBy": null
     },
     {
       "id": "D787",
