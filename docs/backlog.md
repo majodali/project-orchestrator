@@ -324,6 +324,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **A write answered as soon as it commits** (P2-N276) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: [plan](plans/p2-n276-checks-outside-the-request.md), [spec](specs/p2-n276-checks-outside-the-request.md).
 - [x] **Tool list test that names each tool** (P2-N280) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Decisions closed under a standing decision, citing it** (P2-N300) [majodali/project-orchestrator-service] — When: 2026-12-22. Status: done. Pointer: [plan](plans/p2-n300-standing-decision-closes.md), [spec](specs/p2-n300-standing-decision-closes.md).
+- [x] **The written rule for closing a decision by citing a standing one** (P2-N313) — When: 2026-12-23. Status: done. Pointer: [plan](plans/p2-n313-written-rule-for-citing-closes.md), [spec](specs/p2-n313-written-rule-for-citing-closes.md).
 
 ## Upcoming
 
@@ -376,4 +377,3 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Preview stacks made on demand, one for each verification** (P2-N251) [majodali/project-orchestrator-service] — When: after P2-N233. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **Scheduled task prompts reduced to a few lines** (P2-N265) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p2-n265-scheduled-task-prompts.md), [spec](specs/p2-n265-scheduled-task-prompts.md).
 - [ ] **One task per role proved on the short prompt** (P2-N282) — When: not dated. Status: identified, waiting on the owner. Pointer: [plan](plans/p2-n265-scheduled-task-prompts.md), [spec](specs/p2-n265-scheduled-task-prompts.md).
-- [ ] **The written rule for closing a decision by citing a standing one** (P2-N313) — When: not dated. Status: verifying, waiting on the owner. Pointer: [plan](plans/p2-n313-written-rule-for-citing-closes.md), [spec](specs/p2-n313-written-rule-for-citing-closes.md).

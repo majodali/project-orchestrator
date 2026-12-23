@@ -17787,7 +17787,7 @@
       "kind": "work",
       "title": "The written rule for closing a decision by citing a standing one",
       "outcome": "The process pages and role pages say when a session closes a decision by citing a standing decision instead of asking, and this repository pins the service commit that carries it.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P2-N300",
       "repository": "majodali/project-orchestrator",
       "fence": "p6-n006-pages-and-copies",
@@ -17855,7 +17855,7 @@
         "spec": "docs/specs/p2-n313-written-rule-for-citing-closes.md"
       },
       "added": "2026-12-22T04:46:11Z",
-      "done": null,
+      "done": "2026-12-23",
       "note": "Added at the owner's instruction (D765, 2026-12-17; \"All approved.\", 2026-12-22). P2-N300's criterion 14, moved out of that node because its work is in this repository.\n\nCriteria for the plan step to refine:\n1. docs/process/task-loop.md and docs/process/state-model.md state the fourth authority for a decision close, approvedBy, and its field.\n2. The role pages under .claude/agents/ say when a session cites a standing decision rather than asking; node plugin/scripts/sync_agents.ts --check is clean.\n3. docs/vocabulary.md gains no row: approvedBy is already a term (D430).\n4. package.json's project-orchestrator-service pin moves to the deployed commit that carries P2-N300.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run check, npm test, lint and format pass.",
       "estimateMinutes": 90
     },
@@ -17864,21 +17864,18 @@
       "kind": "check",
       "title": "Verification of The written rule for closing a decision by citing a standing one",
       "outcome": "P2-N313 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P2-N313",
       "repository": "majodali/project-orchestrator",
       "after": [],
-      "hold": {
-        "kind": "gated",
-        "reason": "held for: parked decision(s) D789 open on P2-N313"
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n313-written-rule-for-citing-closes.md",
         "spec": "docs/specs/p2-n313-written-rule-for-citing-closes.md"
       },
-      "done": null,
+      "done": "2026-12-23",
       "note": null
     }
   ],
@@ -68361,11 +68358,14 @@
         "C. It reaches a fired role session for any decision meeting D423's conditions, the session's own asks included."
       ],
       "default": "A. It stays where D423 put it: the role pages say a session under a task raises a decision and never closes one, naming approvedBy as the path it does not take and why.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1306 at close.",
+      "chosen": "A. It stays where D423 put it: the role pages say a session under a task raises a decision and never closes one, naming approvedBy as the path it does not take and why.",
+      "decided": "2026-12-23",
+      "rationale": "The owner, 2026-12-23, approving the attached assistant's recommendations for D787-D789: option A: closing a decision without asking stays with the attached assistant and the triager; a session under a task raises decisions and never closes one.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Approve all three",
       "standing": false,
       "source": null,
+      "approvedBy": null,
       "parked": true
     }
   ],
