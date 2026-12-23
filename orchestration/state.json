@@ -68264,11 +68264,14 @@
         "Strike or reword c6 so it needs no post-deploy reading"
       ],
       "default": "The D699 pattern, as D781's own default proposes: answer D781, this verification then closes on the other ten criteria, the service merges and deploys, and the attached assistant takes and records the measured hour on P2-N307, with no follow-up task.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1296 at close.",
+      "chosen": "The D699 pattern, as D781's own default proposes: answer D781, this verification then closes on the other ten criteria, the service merges and deploys, and the attached assistant takes and records the measured hour on P2-N307, with no follow-up task.",
+      "decided": "2026-12-23",
+      "rationale": "The owner, 2026-12-23, approving the attached assistant's recommendations for D781-D786: the default: D781 answered, verification closes on the other ten criteria, the service merges and deploys.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "1-5 approved as recommended.",
       "standing": false,
-      "source": null
+      "source": null,
+      "approvedBy": null
     },
     {
       "id": "D784",
