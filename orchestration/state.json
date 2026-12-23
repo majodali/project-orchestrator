@@ -73246,6 +73246,16 @@
         "node": "P6-N079"
       },
       "text": "docs/plans/p6-n079-vivace-logic.md is 299 lines of its 300-line bound, so the break down had no room to record its children's identifiers there; each child's note carries its slot instead."
+    },
+    {
+      "id": "IE-363",
+      "at": "2026-12-23T10:43:42Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P6-N082"
+      },
+      "text": "task_close for T1321 on P6-N082 (execute) refused at 2026-12-23T10:43:42Z: refused: verdicts is only for a verify close, not execute. Nothing was committed."
     }
   ],
   "flows": {
