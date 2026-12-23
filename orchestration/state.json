@@ -68324,11 +68324,14 @@
         "Defer the manifest until after the first run"
       ],
       "default": "A private package.json pinning project-orchestrator-service, with check and render scripts, declared as the orchestration toolchain and untouched by dune",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1300 at close.",
+      "chosen": "A private package.json pinning project-orchestrator-service, with check and render scripts, declared as the orchestration toolchain and untouched by dune",
+      "decided": "2026-12-23",
+      "rationale": "The owner, 2026-12-23, approving the attached assistant's recommendations for D787-D789: the default: vivace-logic gains a private package.json for the orchestration toolchain, kept apart from dune, so the session start hook, the service-owned-file guard and plan-state check in CI all run there.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "Approve all three",
       "standing": false,
-      "source": null
+      "source": null,
+      "approvedBy": null
     },
     {
       "id": "D788",
