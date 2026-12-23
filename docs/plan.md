@@ -12,6 +12,8 @@ Open decisions:
 
 - D790 on Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools]: Fire: too many bare attempts: P2-N182 execute has been fired twice since its last close with no task opened by the sessions those fires started. Default: acknowledge
 - D791 on vivace-logic worked through the orchestrator (P6-N079): A root fence over majodali/vivace-logic: four of P6-N079's children write there, and the registry holds no fence over that repository. Only the owner may add a root fence. Default: One root fence vivace-logic-repo admitting docs/, .claude/, plugin/, orchestration/, .github/workflows/ci.yml, .mcp.json, .gitignore, CLAUDE.md, package.json and package-lock.json, plus the derived vivace-logic-after-arrival excluding the five service-owned paths for slots 2, 4 and 5
+- D792 on Verification of Diagnosis of a service error from its own log (P2-N303) [majodali/project-orchestrator-service]: Criterion 7 needs a killed request shown on a deployment's errors page. You looked on 2026-12-23 and saw zero (D784). A real killed request is in production's 24-hour window now: eb6df333-20fd-408b-99de-931848b47c45, 29,000ms, 630 of 1024MB, 2026-12-23T10:00:17Z, which I read through service_ops_read. But the page's own read is still the single unpaged FilterLogEvents call over 24 hours that D767 deliberately left for a later node - the shape P2-N308 proved answers zero at 24 hours on this same log group and this same pattern, where a 1-hour read answered thirteen. So the zero you saw is as likely that deferred defect as an absent occurrence, and I cannot tell the two apart from outside the page. How should criterion 7 be settled? Default: Amend criterion 7 to accept the tool's own read plus the page's read path proven by test, carrying the live listing to D767's node: while the page keeps the deferred single-call shape, nothing a session can do satisfies the criterion as written, and a look that happens to succeed proves only luck.
+- D793 on Verification of Diagnosis of a service error from its own log (P2-N303) [majodali/project-orchestrator-service]: .claude/agents/devops.md carries two inaccuracies, flagged in rounds 1, 2 and 3 and unfixed: it says the errors page lists every error line and journal line, where the page lists journal lines and platform timeouts only, so the 20 logServiceError-only sites never appear on it; and it lists five log patterns where the deployed tool has six, github-calls having been added by P2-N308. Criterion 11's page is this node's own deliverable, so a close would carry both forward. Where are they corrected? Default: A rework of P2-N262 corrects both under its next execute step, since criterion 11's page is this node's own deliverable.
 
 Gated nodes:
 
@@ -43,7 +45,7 @@ Gated nodes:
 
 ## In flight
 
-- Verification of Diagnosis of a service error from its own log (P2-N303) [majodali/project-orchestrator-service] [specified] — T1319
+None.
 
 ## In progress, children carry the work
 
@@ -665,9 +667,6 @@ Documents: [plan](plans/orchestration-service.md).
       The service deploys again: the function's role can read the function's own log group without the template naming the function in the role's own policy.
       [plan](plans/p2-n299-deploy-circular-dependency.md), [spec](specs/p2-n299-deploy-circular-dependency.md)
       Note: Added at the owner's instruction, 2026-12-14 ("All asks agreed as recommended, add the deploy-fix node."). The Deploy runs for service commits ea4fcb3 (06:31 UTC) and 4edd420 (08:43 UTC) failed at the changeset: "Circular dependency between resources: [... McpFunction, McpFunctionRole ...]". The cause is P2-N267's statement ReadFunctionLogs in template.yaml, whose Resource names ${McpFunction} inside the function's own role. Production still serves ed9fbcf, of 2026-12-08; everything merged since is not live. Criteria for the plan step to refine: 1. The changeset is created and the Deploy run passes; /health answers the new commit. 2. The function can still call logs:FilterLogEvents on its own log group and nothing wider (for example a separate AWS::IAM::Policy attached to the role, or a log group name that does not reference the function). 3. sam validate --lint or a test catches a circular dependency of this kind before merge, or the pull request says why it cannot. 4. If the deploy role or the boundary needs a new statement, the pull request says so and the owner applies it (D509). 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. Build, tests, lint, format, sam validate --lint and the route check pass.
-    - check: **Verification of Diagnosis of a service error from its own log** (P2-N303, specified) [majodali/project-orchestrator-service]
-      P2-N262 is verified against its outcome.
-      [plan](plans/p2-n262-service-errors.md), [spec](specs/p2-n262-service-errors.md)
     - **Log reads that return what the log holds** (P2-N308, done 2026-12-22) [majodali/project-orchestrator-service]
       service_ops_read answers its named reads with the lines the log holds — timeouts, one request's lines by id, reports, errors and github-calls — and says when a search did not cover its window.
       [plan](plans/p2-n308-log-reads.md), [spec](specs/p2-n308-log-reads.md)

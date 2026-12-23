@@ -55625,7 +55625,7 @@
       "id": "T1319",
       "node": "P2-N303",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrYZg8Gkjt6fhNbCt5",
@@ -55634,13 +55634,132 @@
         "out": null
       },
       "opened": "2026-12-23T10:16:01Z",
-      "closed": null,
+      "closed": "2026-12-23T10:29:49Z",
       "base": "3613a93db43de4e9dd8477885326e5891c0c8a2e",
       "ref": null,
       "pr": null,
-      "summary": "Round 3 of P2-N262's higher review: judge the node against its outcome and specification questions, with D784 and D785 now answered, and record the verdict.",
+      "summary": "Round 3 of P2-N262: fourteen criteria met, criterion 7 not. A real killed request sits in production's 24-hour window now, but the errors page keeps the single unpaged read D767 deferred — the shape P2-N308 proved answers zero at 24 hours. Two asks: amend criterion 7, and fix devops.md.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 7: no killed request shown on any errors page. One is in production's window now (eb6df333, 29,000ms, 630/1024MB, 2026-12-23T10:00:17Z); the owner's look on 2026-12-23 saw zero."
+        },
+        {
+          "kind": "defect",
+          "text": "The page's killed-request read is still one unpaged FilterLogEvents call over 24h (D767 deferred the fix) - the shape P2-N308 proved answers zero at 24h where a 1h read answered thirteen."
+        },
+        {
+          "kind": "defect",
+          "text": "20 call sites use logServiceError, which logs without journalling, so those errors never reach the errors page. The five in postCommitChecks.ts have no store reachable."
+        },
+        {
+          "kind": "defect",
+          "text": "Both real service errors today (2e181b88 at 09:22, 18737b4e at 10:14) failed their journal append, class qv, \"main moved\", so neither reached the errors page."
+        },
+        {
+          "kind": "documentation",
+          "text": ".claude/agents/devops.md still says the errors page lists every error line and journal line. It lists journal lines and platform timeouts only; the 20 log-only sites never appear."
+        },
+        {
+          "kind": "documentation",
+          "text": ".claude/agents/devops.md lists five log patterns; the deployed tool has six, github-calls added by P2-N308. Flagged in round 2, unchanged."
+        },
+        {
+          "kind": "defect",
+          "text": "src/webhook/route.ts:308 still writes free text on console.error. git blame: 50fcde8, 2026-12-08, after §12's census at bcd2f27, so outside this node's 42. Unpicked since round 1."
+        },
+        {
+          "kind": "cost",
+          "text": "The cost record quotes AWS's us-east-1 published rates for a us-west-2 deployment and no Cost Explorer figure, each named rather than assumed (RU-019)."
+        },
+        {
+          "kind": "process",
+          "text": "sam validate --lint could not be run: sam is not installed in this session. Build, 2503 tests, lint and format pass at e9c51ed; the route check runs as test/routeGatewayCoverage.test.ts."
+        },
+        {
+          "kind": "process",
+          "text": "A window outside the three is still accepted and ignored under subject stack, but opsRead.ts:185 now names the reason (not one of §7's seven refusal cases), answering rounds 1 and 2."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "None of §12's 42 console.error sites remains at e9c51ed. The one left, src/webhook/route.ts:308, is 50fcde8 (2026-12-08), after the census at bcd2f27."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "serviceErrorEnvelope, src/model/writeLog.ts:93, builds §2's keys by name, so others drop. The live lines I read today carry exactly them."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "recordServiceError logs then appends via appendJournalLine, no state write; append failure logged step journal-append, never raised — seen live on 2e181b88 and 18737b4e today."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "Route src/view/routes.ts:3823, behind cookieGuard registered at 1661; errorsPage.ts lists newest first with time, place link, class, message, request id, plus the unreadable note."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "template.yaml:686-687 grants logs:FilterLogEvents alone, on the function's own log group ARN. No ops/iam document changed; R27 records it."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "killedRequests.ts filters the timeouts pattern over 24h under min(3000ms, remaining budget less the margin); test/viewErrors.test.ts:220-320 covers all three reasons and a listed entry."
+        },
+        {
+          "id": "7",
+          "verdict": "not-met",
+          "text": "No killed request has been shown on any errors page. One is in production's window now (eb6df333, 10:00:17Z); the owner's look on 2026-12-23 saw zero (D784), and I cannot open the page."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "opsRead.ts holds three subjects, named patterns and three windows; 13 refusal tests cover §7's seven cases; §10's five statements are in template.yaml, each resource-scoped."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "Caps 200/200/40,000/24h in opsRead.ts; the ms cap is 10,000 for the tool and 3,000 for the page, exactly D766's option 3. test/opsRead.test.ts:797 withholds or masks all four."
+        },
+        {
+          "id": "10",
+          "verdict": "met",
+          "text": "Under D785, T1302's close summary is the record: 5f87fb96 (29,000ms, 580/1024MB, 2026-12-22T04:46:34Z) and 44c80ca7, corroborated against the tool by T1303."
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "devops.md carries the read, the no-credential statement, the recommendation route and the implementer role (D658); sync_agents --check: in sync (6 agents), exit 0."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "docs/open-risks.md R27 names the five actions, their resources, the bounds (nothing account-wide, no write, D657) and what widening would take."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "vocabulary.md rows 452-458 carry all seven terms; how-we-work.md:229 has the sentences; package.json pins 5f32b40, a descendant of E3's merge b90ee162."
+        },
+        {
+          "id": "14",
+          "verdict": "met",
+          "text": "docs/runbook.md records the measurement against the stack's $0.64 with method and sources named, concluding a retention period is not worth the owner's action (RU-019)."
+        },
+        {
+          "id": "15",
+          "verdict": "met",
+          "text": "At e9c51ed: build, 199 files/2503 tests passed/4 skipped, lint, format, route check. Orchestrator at 6566821: check 0 violations, 319 tests, lint, format, render no diff."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -68472,6 +68591,37 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D792",
+      "node": "P2-N303",
+      "question": "Criterion 7 needs a killed request shown on a deployment's errors page. You looked on 2026-12-23 and saw zero (D784). A real killed request is in production's 24-hour window now: eb6df333-20fd-408b-99de-931848b47c45, 29,000ms, 630 of 1024MB, 2026-12-23T10:00:17Z, which I read through service_ops_read. But the page's own read is still the single unpaged FilterLogEvents call over 24 hours that D767 deliberately left for a later node - the shape P2-N308 proved answers zero at 24 hours on this same log group and this same pattern, where a 1-hour read answered thirteen. So the zero you saw is as likely that deferred defect as an absent occurrence, and I cannot tell the two apart from outside the page. How should criterion 7 be settled?",
+      "options": [
+        "Amend criterion 7 to accept the tool's own read of a real killed request plus the page's read path proven by test (test/viewErrors.test.ts covers a listed entry and all three unreadable reasons), and carry the page's live listing to D767's own node",
+        "You open /view/majodali/project-orchestrator/errors again now, while eb6df333 is still inside the 24-hour window, and record what the killed-requests section shows, whichever way it falls (RU-019)",
+        "Hold criterion 7 until D767's own node fixes the page's read, then look"
+      ],
+      "default": "Amend criterion 7 to accept the tool's own read plus the page's read path proven by test, carrying the live listing to D767's node: while the page keeps the deferred single-call shape, nothing a session can do satisfies the criterion as written, and a look that happens to succeed proves only luck.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1319 at close.",
+      "standing": false,
+      "source": null
+    },
+    {
+      "id": "D793",
+      "node": "P2-N303",
+      "question": ".claude/agents/devops.md carries two inaccuracies, flagged in rounds 1, 2 and 3 and unfixed: it says the errors page lists every error line and journal line, where the page lists journal lines and platform timeouts only, so the 20 logServiceError-only sites never appear on it; and it lists five log patterns where the deployed tool has six, github-calls having been added by P2-N308. Criterion 11's page is this node's own deliverable, so a close would carry both forward. Where are they corrected?",
+      "options": [
+        "A rework of P2-N262 corrects both under its next execute step",
+        "A new node corrects them, P2-N262 closing as it stands"
+      ],
+      "default": "A rework of P2-N262 corrects both under its next execute step, since criterion 11's page is this node's own deliverable.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1319 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
