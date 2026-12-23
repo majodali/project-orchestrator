@@ -7015,3 +7015,4 @@
 {"ts":"2026-12-23T10:34:25Z","event":"step-offered","node":"P6-N082","step":"execute"}
 {"ts":"2026-12-23T10:34:25Z","event":"step-offered","node":"P6-N082","step":"break down"}
 {"event":"idempotent-result","ts":"2026-12-23T10:34:31Z","tool":"node_add","key":"p6-n079-child-slot3-20261223","argsHash":"5985a1886eed0e861fcc0712d44a76fb085ca0c36d81b7615168f627637ea0e8","result":{"committed":true,"branch":"main","sha":"5f0cc62c7a9e542b679c82b8006f8cc14beffbf6","parentSha":"f774c1f0ab36b082ec6c15a7081487cbb56276fc","warnings":[],"warningsOmitted":{"count":4,"subjects":["P5-N116","P5-N140","P3-N008","-"]},"nodeId":"P6-N082"}}
+{"ts":"2026-12-23T10:34:38Z","event":"fired","node":"P6-N082","step":"execute","task":"trig_01C5J6Q2eQGVpW3bkL4ffDdx","session":"session_015Vm2Mse2cDVvuJDgMJdkAZ","offeredForSeconds":13}
