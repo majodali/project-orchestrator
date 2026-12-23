@@ -2634,6 +2634,28 @@
       "mergeRule": "owner-approves"
     },
     {
+      "id": "P6-N081",
+      "kind": "work",
+      "title": "vivace-logic's own session instructions",
+      "outcome": "vivace-logic's CLAUDE.md tells a session there to work through the task loop, names the files the service alone writes, and a check in its CI fails a pull request that changes one.",
+      "stage": "identified",
+      "parent": "P6-N079",
+      "repository": "majodali/vivace-logic",
+      "after": [
+        "P6-N080"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n079-vivace-logic.md",
+        "spec": null
+      },
+      "added": "2026-12-23T10:33:50Z",
+      "done": null,
+      "note": "Slot 2 of P6-N079. Its plan step works from docs/plans/p6-n079-vivace-logic.md, \"The children\", child 2, and docs/specs/p6-n079-vivace-logic.md.\n\nIt waits on slots 1, 3 and 4, not on slot 1 alone: the CI job it adds runs check_service_owned_files.ts, which is one of the files slot 3 vendors and slot 4 lands, and which reaches project-orchestrator-service/dist/model/store.js through lib/service-owned-paths.ts, so it also needs the manifest D787 puts in slot 4 (docs/specs/p6-n079-vivace-logic.md, Departures from the plan). The dependencies on slots 3 and 4 are added by node_update in this same break down task, once those nodes carry identifiers.\n\nNo role page, hook or .mcp.json lands here: those are slots 3 and 4. The OCaml job in .github/workflows/ci.yml is unchanged.\n\nFence: CLAUDE.md, .github/workflows/ci.yml. The registry holds no fence over majodali/vivace-logic — a root fence there is the owner's, asked as D791 — so this list stands in its place and the reviewer reads the pull request's changed files against it (docs/specs/p6-n079-vivace-logic.md, The fences)."
+    },
+    {
       "id": "P5-N001",
       "kind": "work",
       "title": "User experience",

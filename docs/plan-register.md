@@ -65,6 +65,7 @@ Dependencies are in the state file, not in sibling order.
     - P6-N078 [identified] Blind review: the two further reads in the process pages
   - P6-N079 [broken-down] vivace-logic worked through the orchestrator — plan: plans/p6-n079-vivace-logic.md · spec: specs/p6-n079-vivace-logic.md
     - P6-N080 [identified] vivace-logic's plan as a state file — plan: plans/p6-n079-vivace-logic.md
+    - P6-N081 [identified] vivace-logic's own session instructions — plan: plans/p6-n079-vivace-logic.md
 - P5-N001 [broken-down] User experience
   - P5-N002 [done] A responsive view: changes shown within seconds and actions acknowledged at once
   - P5-N003 [broken-down] Analysis of the UI's layout, comprehensibility and workflows — plan: plans/p5-n003-view-faults.md · spec: specs/p5-n003-view-target-form.md
