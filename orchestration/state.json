@@ -2521,7 +2521,7 @@
       "kind": "work",
       "title": "vivace-logic worked through the orchestrator",
       "outcome": "majodali/vivace-logic, an OCaml prototype outside the methodology, is a project of this deployment: its plan in its own state file, its sessions fired by scheduled tasks, and one of its nodes done through the loop.",
-      "stage": "specified",
+      "stage": "broken-down",
       "parent": "P6-N001",
       "repository": null,
       "criteria": [
@@ -2611,6 +2611,27 @@
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-22 (\"All approved.\"), on the attached assistant's report of 2026-12-21: bring one low-risk Allegro-related prototype over now, to test real multi-project work before Allegro's core (P6-N004, P6-N012). The owner chose majodali/vivace-logic.\n\nWhat the repository is (read 2026-12-21, commit de5789d): a prototype logic metamodel for Vivace in OCaml 5.3 with dune, about 2,200 lines; CI runs opam install, dune build and dune test; its CLAUDE.md names the commands; docs/status.md says what is next; docs/decisions.md holds the maintainer's rulings, L1 onward. It has no Backlog and does not follow the methodology.\n\nThe plan step settles, each as a child node where work is needed:\n- the first orchestration/state.json, written from docs/status.md, since the importer reads a Backlog;\n- its classification and CLAUDE.md, at the lightest tier that fits, and whether docs/decisions.md stays its rulings log;\n- its .mcp.json enlistment and session hooks;\n- the owner's actions, in order: a cloud environment with OCaml 5.3 and opam (the attached assistant proposes it), three scheduled tasks on the repository (planner, implementer, reviewer) with tokens stored under agent/project-orchestrator/vivace-logic/<role> (the service reads only that prefix), majodali/vivace-logic added to MCP_PROJECTS, and the GitHub App confirmed on it;\n- one real node of its own plan run through the loop, with what the run found recorded.\n\nNo new role is expected: the role pages are language-neutral; the environment differs. A change in vivace-logic is a child node there; a fired session never adds a second repository.",
       "estimateMinutes": 60
+    },
+    {
+      "id": "P6-N080",
+      "kind": "work",
+      "title": "vivace-logic's plan as a state file",
+      "outcome": "majodali/vivace-logic carries orchestration/state.json, imported from a Backlog written from docs/status.md, passing plan-state check, with that Backlog archived and its classification declared.",
+      "stage": "identified",
+      "parent": "P6-N079",
+      "repository": "majodali/vivace-logic",
+      "after": [],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n079-vivace-logic.md",
+        "spec": null
+      },
+      "added": "2026-12-23T10:33:24Z",
+      "done": null,
+      "note": "Slot 1 of P6-N079. Its plan step works from docs/plans/p6-n079-vivace-logic.md, \"The children\", child 1, whose eight bullets are the criteria to write, and docs/specs/p6-n079-vivace-logic.md for the fields and the evidence.\n\nstart: approve under D204 — the first write to majodali/vivace-logic, a repository new to the project; D786 grants it for P6-N079 and its children and is recorded at this node's start, so no child asks again.\n\nmergeRule: owner-approves because criterion 2 of P6-N079 requires the owner to have reviewed the import record before the merge, and D788's project default is not written in vivace-logic until slot 5.\n\nThe one arrival of orchestration/state.json, docs/backlog.md, docs/plan.md and docs/plan-register.md in vivace-logic by a session's hand; every later child's fence excludes them.\n\nFence: docs/, orchestration/, CLAUDE.md. The registry holds no fence over majodali/vivace-logic — a root fence there is the owner's, asked as D791 — so this list stands in its place and the reviewer reads the pull request's changed files against it (docs/specs/p6-n079-vivace-logic.md, The fences).",
+      "mergeRule": "owner-approves"
     },
     {
       "id": "P5-N001",
