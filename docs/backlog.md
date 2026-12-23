@@ -339,7 +339,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **vivace-logic worked through the orchestrator** (P6-N079) — When: not dated. Status: broken-down, in flight. Pointer: [plan](plans/p6-n079-vivace-logic.md), [spec](specs/p6-n079-vivace-logic.md).
 - [ ] **vivace-logic's plan as a state file** (P6-N080) [majodali/vivace-logic] — When: not dated. Status: identified, waiting on the owner. Pointer: [plan](plans/p6-n079-vivace-logic.md).
 - [ ] **vivace-logic's own session instructions** (P6-N081) [majodali/vivace-logic] — When: after P6-N080. Status: identified, waiting on a dependency. Pointer: [plan](plans/p6-n079-vivace-logic.md).
-- [ ] **vivace-logic's copies of this project's session files** (P6-N082) — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p6-n079-vivace-logic.md), [spec](specs/p6-n079-vivace-logic.md).
+- [ ] **vivace-logic's copies of this project's session files** (P6-N082) — When: not dated. Status: executing, in flight. Pointer: [plan](plans/p6-n079-vivace-logic.md), [spec](specs/p6-n079-vivace-logic.md).
 - [ ] **A session in vivace-logic that reaches the service** (P6-N083) [majodali/vivace-logic] — When: after P6-N080, P6-N082. Status: identified, waiting on the owner. Pointer: [plan](plans/p6-n079-vivace-logic.md).
 - [ ] **vivace-logic's sessions started by its own scheduled tasks** (P6-N084) [majodali/vivace-logic] — When: after P6-N083. Status: identified, waiting on the owner. Pointer: [plan](plans/p6-n079-vivace-logic.md).
 - [ ] **The first node of vivace-logic done through the orchestrator** (P6-N085) — When: after P6-N084. Status: identified, waiting on a dependency. Pointer: [plan](plans/p6-n079-vivace-logic.md).

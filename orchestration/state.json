@@ -2660,7 +2660,7 @@
       "kind": "work",
       "title": "vivace-logic's copies of this project's session files",
       "outcome": "The vendoring generator writes majodali/vivace-logic's copies of the hooks, the guard and the three role pages, with every file each one imports in the same set.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P6-N079",
       "repository": null,
       "fence": "p6-n079-vendor-generator",
@@ -55937,6 +55937,27 @@
       "ref": null,
       "pr": null,
       "summary": "Break down P6-N079 into the children the plan and specification name: the state file, the classification and CLAUDE.md, the enlistment, the owner's actions, the loop run and the record, each with title, outcome and criteria, entered at the stage its specification supports.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1321",
+      "node": "P6-N082",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrSSKKGMQE4Zmgxcjp",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-23T10:35:56Z",
+      "closed": null,
+      "base": "5a8c80746497831c9326d5c70bb8d3f2b2651e36",
+      "ref": null,
+      "pr": null,
+      "summary": "Extend the vendoring generator so VENDORED_FILES covers vivace-logic's fourteen files, add the closed-import-set test, and run vendor_cost_hook.ts --check over a read-only vivace-logic checkout.",
       "notes": null,
       "taken": "service"
     }
