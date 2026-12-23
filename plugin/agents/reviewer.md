@@ -197,6 +197,11 @@ through another session.
   status `needs-judgment`, with the question in `asks` and a default.
   The question gates the check node, and `verify` is offered again
   once the owner answers.
+- You meet an open decision closable under D423 and D704's own
+  licence to close without asking — the fourth authority,
+  `decision_close`'s `approvedBy` (docs/process/task-loop.md, A
+  session's write needs a task). It is not yours to close either:
+  raise it as an ask and leave it open (D789).
 - A question for the owner that does not change the verdict goes in
   `asks` on the `closed` close, with a default.
 - Your close carries `report`, the round's full text, at `closed`,

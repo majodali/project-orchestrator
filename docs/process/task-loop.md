@@ -716,9 +716,31 @@ The service refuses a session's write to a node, a decision, a fence
 or a plan line (`node_update`, `node_add`, `node_remove`,
 `decision_open`, `decision_close`, `fence_add`, `line_set`,
 `line_order_set`) unless the call names its open task (owner,
-2026-11-12). The one exception: a change the owner dictated, carried as
+2026-11-12). The first exception: a change the owner dictated, carried as
 `ownerInstruction`; being asked to work on a node is not that. The
 loop's tools, and the view's actions (the owner's), are unchanged.
+
+The second exception is `decision_close` carrying `approvedBy` — the
+decision record's own `approvedBy`, its write's authority, distinct
+from the fence record's own `approvedBy` below (`fence_add`), which
+approves only a root fence's content. It is a fourth authority beside
+`task`, `ownerInstruction` and the triager's `mayClose` verification: a
+close naming a closed, `standing: true`, unreplaced decision in the
+citable set (D749) is accepted with neither `task` nor
+`ownerInstruction` once `chosen` is character-identical to that cited
+decision's own `default` and the close itself carries no
+`standing: true` (D423, D704, D752) — so a decision whose own `default`
+is null can never be closed this way, a consequence of the
+character-identity check, not a separate one the service makes. What
+the service does not check, the citing session attests to itself: that
+the close mints no new term, no new rule or deviation, no changed test
+condition, no new dependency, repository, grant, credential or setting,
+no spending, no action only the owner can take, and that a later
+decision or merge can still undo it. While a decision closed this way
+stands replaced by a decision the owner closed, every citing close is
+refused, naming the reversed decision and its replacement (D704,
+D750); the owner resumes it by naming that replacement in
+`orchestration/orchestrator.json`'s `standingCloses.resumedAfter`.
 
 A pull request that changes one of the files the service owns fails this
 repository's checks; a linked file moves only as [the state
@@ -762,14 +784,17 @@ state file (P5-N007).
 
 `fence_add(name, …)` adds a named fence to the registry and commits,
 like `node_add`: a root fence, its `patterns` approved now by
-`ownerInstruction` or `approvedBy` naming a closed decision, or a
-derived fence, `derivesFrom` another fence's name plus an optional
-`select` and `exclude`, narrower than its parent by construction and
-needing no approval. It names its open task as `task`, refused without
-one unless it carries `ownerInstruction`; a name already in the
-registry is refused, naming it, and nothing removes a key. [The state
-model](state-model.md#fences) has the registry's two kinds, the
-resolution and the admission rule.
+`ownerInstruction` or by the fence record's own `approvedBy` naming a
+closed decision — content approval only, for a write that still needs
+its own `task` or `ownerInstruction`; the decision record's own
+`approvedBy`, a write's whole authority, is the fourth authority above
+(A session's write needs a task) — or a derived fence, `derivesFrom`
+another fence's name plus an optional `select` and `exclude`, narrower
+than its parent by construction and needing no approval. It names its
+open task as `task`, refused without one unless it carries
+`ownerInstruction`; a name already in the registry is refused, naming
+it, and nothing removes a key. [The state model](state-model.md#fences)
+has the registry's two kinds, the resolution and the admission rule.
 
 ### `line_set`
 

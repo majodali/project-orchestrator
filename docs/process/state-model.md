@@ -215,7 +215,19 @@ Field rules:
   stops no step and blocks only its node's merge ([the
   run](runs.md)). Written only when true, by `decision_open` or an
   ask of `task_close`; never set on a decision already closed. No
-  invariant reads it.
+  invariant reads it. A parked decision is closable under `approvedBy`
+  on the same terms as any other (D751).
+- A decision's `approvedBy`, absent or a closed decision's identifier,
+  is the decision record's own field: the cited decision, written only
+  by `decision_close` and never after, recorded beside `answeredBy`
+  (the session that recorded the answer) with the decision's
+  `ownerWords` (the owner's own words, where the close carried them)
+  left null. It is a write's whole authority, the fourth beside
+  `task`, `ownerInstruction` and the triager's `mayClose` verification
+  ([the task loop](task-loop.md#a-sessions-write-needs-a-task)) —
+  distinct from the fence record's own `approvedBy` below (Fences),
+  which approves only a root fence's content for a write that still
+  needs its own authority.
 - Resources, verification evidence and multi-project state are later
   schema versions, added when the view or the loop needs them.
 
@@ -314,9 +326,12 @@ A node's `docs.plan` and `docs.spec` are changed with `node_update`
 and never neither:
 
 - a **root fence**: `patterns`, 1 to 100, `derivesFrom: null`. Adding
-  one needs approval: the write carries `ownerInstruction`, or
-  `approvedBy`, a closed decision's identifier; an open or unknown
-  identifier is refused, naming it.
+  one needs approval: the write carries `ownerInstruction`, or the
+  fence record's own `approvedBy`, a closed decision's identifier
+  approving only this content; an open or unknown identifier is
+  refused, naming it. The decision record's own `approvedBy`, a
+  write's whole authority, is a different field on a different record
+  ([the task loop](task-loop.md#a-sessions-write-needs-a-task)).
 - a **derived fence**: `derivesFrom`, another fence's name, and
   optionally `select` and `exclude`, 0 to 100 each, narrower than its
   parent by construction. Needs no approval.
