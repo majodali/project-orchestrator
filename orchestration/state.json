@@ -2723,6 +2723,29 @@
       "mergeRule": "owner-approves"
     },
     {
+      "id": "P6-N084",
+      "kind": "work",
+      "title": "vivace-logic's sessions started by its own scheduled tasks",
+      "outcome": "vivace-logic's orchestration/orchestrator.json names its three scheduled tasks and their secrets, and the service has fired a session for an offered step of its plan.",
+      "stage": "identified",
+      "parent": "P6-N079",
+      "repository": "majodali/vivace-logic",
+      "after": [
+        "P6-N083"
+      ],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n079-vivace-logic.md",
+        "spec": null
+      },
+      "added": "2026-12-23T10:35:17Z",
+      "done": null,
+      "note": "Slot 5 of P6-N079. Its plan step works from docs/plans/p6-n079-vivace-logic.md, \"The children\", child 5, and docs/specs/p6-n079-vivace-logic.md.\n\nstart: approve under D204 — it needs O5, three scheduled tasks on majodali/vivace-logic for planner, implementer and reviewer, each fire token stored as agent/project-orchestrator/vivace-logic/<role>, which the service may already read (P2-N049), so no IAM change is needed.\n\nmergeRule: owner-approves — the pull request names the trig_ identifiers and secret names the owner confirms at the merge, and it writes D788's project default itself.\n\nThat file carries fire.repositories.\"majodali/vivace-logic\" with the identifier and secret name for each of the three roles, the deadline's settings, and mergeRule: owner-approves, which D788 sets as vivace-logic's project default and which governs slot 6's merges. No token value is in it.\n\nThe journal there must record at least one session the service fired for an offered step, with its node, step and role, which claimed its task with task_open unasked — what P2-N046 found a service-fired session does and a session started by another session does not.\n\nFence: orchestration/orchestrator.json. The registry holds no fence over majodali/vivace-logic — a root fence there is the owner's, asked as D791 — so this list stands in its place and the reviewer reads the pull request's changed files against it (docs/specs/p6-n079-vivace-logic.md, The fences).",
+      "mergeRule": "owner-approves"
+    },
+    {
       "id": "P5-N001",
       "kind": "work",
       "title": "User experience",
