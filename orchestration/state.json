@@ -2638,7 +2638,7 @@
       "kind": "work",
       "title": "vivace-logic's copies of this project's session files",
       "outcome": "The vendoring generator writes majodali/vivace-logic's copies of the hooks, the guard and the three role pages, with every file each one imports in the same set.",
-      "stage": "verifying",
+      "stage": "done",
       "parent": "P6-N079",
       "repository": null,
       "fence": "p6-n079-vendor-generator",
@@ -2673,7 +2673,7 @@
         "spec": "docs/specs/p6-n079-vivace-logic.md"
       },
       "added": "2026-12-23T10:34:25Z",
-      "done": null,
+      "done": "2026-12-23",
       "note": "Slot 3 of P6-N079, entered specified: its work is settled by this repository's own code, which the specification read at 83c1a32, and nothing about it waits on majodali/vivace-logic or on an owner action (RU-020). Its criteria above are the specification's table, docs/specs/p6-n079-vivace-logic.md, \"Slot 3's criteria, entered with it\"; the closure of the fourteen files is worked out there.\n\nIt lands no copy in vivace-logic: slot 4 does that. The --check run here is over a read-only checkout and is expected to report every file absent or drifted.\n\nThe reading that made this plan found methodology-tools' own entry is not closed — its vendored session_start.ts cannot resolve ./lib/pin-drift.ts. Criterion 3 records what the test says there whichever way it falls (RU-019) and raises it for a node of its own; it is not fixed here.\n\nFence: p6-n079-vendor-generator, derived from orchestrator-repo and narrowed to plugin/, test/ and docs/. No acceptance check: everything its command could read is inside that fence, which the disjointness rule refuses (docs/process/state-model.md, The disjointness rule)."
     },
     {
@@ -2681,7 +2681,7 @@
       "kind": "check",
       "title": "Verification of vivace-logic's copies of this project's session files",
       "outcome": "P6-N082 is verified against its outcome.",
-      "stage": "specified",
+      "stage": "done",
       "parent": "P6-N082",
       "repository": null,
       "after": [],
@@ -2692,7 +2692,7 @@
         "plan": "docs/plans/p6-n079-vivace-logic.md",
         "spec": "docs/specs/p6-n079-vivace-logic.md"
       },
-      "done": null,
+      "done": "2026-12-23",
       "note": null
     },
     {
@@ -55992,7 +55992,7 @@
       "id": "T1322",
       "node": "P6-N086",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsyDHHDFqnBvN4kVLf",
@@ -56001,13 +56001,50 @@
         "out": null
       },
       "opened": "2026-12-23T10:45:27Z",
-      "closed": null,
+      "closed": "2026-12-23T10:50:47Z",
       "base": "21a11863426daa68c13ea735b675971cbda5751f",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P6-N082, vivace-logic's copies of this project's session files, against its criteria and outcome: read the work in a read-only clone, change nothing, merge nothing.",
+      "ref": "5401ab986beb749067d4277c8d40dc454b3dfdee",
+      "pr": "majodali/project-orchestrator#346",
+      "summary": "Round 1 of P6-N082 passes. All five criteria met, checked at PR #346's head 5401ab9: the fourteen-file vivace-logic entry, the closure test over all three consumers, methodology-tools' gap recorded not fixed, --check naming all fourteen absent over a read-only vivace-logic clone, and check, test, lint, format green.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "test-gap",
+          "text": "unclosedImports' regex matches only static `import ... from`; dynamic import(), side-effect imports and `export ... from` re-exports are invisible to it, so a future one could pass falsely."
+        },
+        {
+          "kind": "process",
+          "text": "vendor-drift-exception.json is repository-wide and names P2-N182 (methodology-tools' refresh); removing it before P6-N079's slot 4 lands vivace-logic's copy would fail this repository's own check."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "c1",
+          "verdict": "met",
+          "text": "VENDORED_FILES at head carries majodali/vivace-logic with 14 entries: methodology-tools' eleven verbatim plus pin-drift.ts, service-health.ts, service-pin.ts."
+        },
+        {
+          "id": "c2",
+          "verdict": "met",
+          "text": "unclosedImports plus three test cases, one per consumer key; I confirmed every relative reference in the 14 files resolves inside the list."
+        },
+        {
+          "id": "c3",
+          "verdict": "met",
+          "text": "Diff is +119 -0: methodology-tools' entry untouched, no test weakened. The non-closure is asserted as fact and raised as D794."
+        },
+        {
+          "id": "c4",
+          "verdict": "met",
+          "text": "I ran --check against clone de5789d: all 14 named OUT OF SYNC, exit 0 under the P2-N182 exception. vivace-logic has no plugin/ or .claude/."
+        },
+        {
+          "id": "c5",
+          "verdict": "met",
+          "text": "At head: check 0 violations, 323 tests passed, eslint clean, prettier clean, tsc clean. Only two files changed, both inside the fence."
+        }
+      ]
     }
   ],
   "decisions": [

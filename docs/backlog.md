@@ -59,6 +59,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [x] **This repository's pin moved past the parked decision** (P6-N025) — When: 2026-12-03. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The withheld worker account in the service's three reads** (P6-N069) [majodali/project-orchestrator-service] — When: 2026-12-08. Status: done. Pointer: [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md).
 - [x] **The blind read in the process pages** (P6-N070) — When: 2026-12-08. Status: done. Pointer: [plan](plans/p6-n068-no-route-to-the-worker.md), [spec](specs/p6-n068-no-route-to-the-worker.md).
+- [x] **vivace-logic's copies of this project's session files** (P6-N082) — When: 2026-12-23. Status: done. Pointer: [plan](plans/p6-n079-vivace-logic.md), [spec](specs/p6-n079-vivace-logic.md).
 - [x] **A responsive view: changes shown within seconds and actions acknowledged at once** (P5-N002) [majodali/project-orchestrator-service] — When: 2026-11-30. Status: done. Pointer: `orchestration/state.json`.
 - [x] **The node panel beside the tree** (P5-N017) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
 - [x] **Statuses on the nodes in place of the lists** (P5-N019) [majodali/project-orchestrator-service] — When: 2026-12-01. Status: done. Pointer: `orchestration/state.json`.
@@ -338,9 +339,8 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Blind review: the two further reads in the process pages** (P6-N078) — When: after P6-N076. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **vivace-logic worked through the orchestrator** (P6-N079) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p6-n079-vivace-logic.md), [spec](specs/p6-n079-vivace-logic.md).
 - [ ] **vivace-logic's plan as a state file** (P6-N080) [majodali/vivace-logic] — When: not dated. Status: identified, waiting on the owner. Pointer: [plan](plans/p6-n079-vivace-logic.md).
-- [ ] **vivace-logic's copies of this project's session files** (P6-N082) — When: not dated. Status: verifying, in progress, its children carry the work. Pointer: [plan](plans/p6-n079-vivace-logic.md), [spec](specs/p6-n079-vivace-logic.md).
-- [ ] **A session in vivace-logic that reaches the service** (P6-N083) [majodali/vivace-logic] — When: after P6-N080, P6-N082. Status: identified, waiting on the owner. Pointer: [plan](plans/p6-n079-vivace-logic.md).
-- [ ] **vivace-logic's own session instructions** (P6-N081) [majodali/vivace-logic] — When: after P6-N080, P6-N082, P6-N083. Status: identified, waiting on a dependency. Pointer: [plan](plans/p6-n079-vivace-logic.md).
+- [ ] **A session in vivace-logic that reaches the service** (P6-N083) [majodali/vivace-logic] — When: after P6-N080. Status: identified, waiting on the owner. Pointer: [plan](plans/p6-n079-vivace-logic.md).
+- [ ] **vivace-logic's own session instructions** (P6-N081) [majodali/vivace-logic] — When: after P6-N080, P6-N083. Status: identified, waiting on a dependency. Pointer: [plan](plans/p6-n079-vivace-logic.md).
 - [ ] **vivace-logic's sessions started by its own scheduled tasks** (P6-N084) [majodali/vivace-logic] — When: after P6-N083. Status: identified, waiting on the owner. Pointer: [plan](plans/p6-n079-vivace-logic.md).
 - [ ] **The first node of vivace-logic done through the orchestrator** (P6-N085) — When: after P6-N084. Status: identified, waiting on a dependency. Pointer: [plan](plans/p6-n079-vivace-logic.md).
 - [ ] **User experience** (P5-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: `orchestration/state.json`.
