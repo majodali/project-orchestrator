@@ -68532,10 +68532,10 @@
     "P6": 77
   },
   "highlights": {
-    "text": "Counts by stage: done 576, in-progress 16, waiting 11, gated 19, blocked 5, paused 6, actionable 5. Most recently finished: Verification of Offered steps fired without waiting for the next write (P2-N306, 2026-12-17); Offered steps fired without waiting for the next write (P2-N293, 2026-12-17); Verification of The bare address redirecting to the UI (P2-N310, 2026-12-15).",
-    "at": "2026-12-22T04:44:53Z",
-    "session": "triager",
-    "sha": "bbdfc992328f81a23ce0f59fe3c64c5b06e03a2d"
+    "text": "placeholder",
+    "at": "2026-12-23T04:57:52Z",
+    "session": "triager-hourly",
+    "sha": "09c18e174ada199b47e50a76c6e5d1ad48faf05b"
   },
   "lines": {
     "P1": {
