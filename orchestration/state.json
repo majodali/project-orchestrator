@@ -2634,28 +2634,6 @@
       "mergeRule": "owner-approves"
     },
     {
-      "id": "P6-N081",
-      "kind": "work",
-      "title": "vivace-logic's own session instructions",
-      "outcome": "vivace-logic's CLAUDE.md tells a session there to work through the task loop, names the files the service alone writes, and a check in its CI fails a pull request that changes one.",
-      "stage": "identified",
-      "parent": "P6-N079",
-      "repository": "majodali/vivace-logic",
-      "after": [
-        "P6-N080"
-      ],
-      "hold": null,
-      "start": "auto",
-      "nextStep": "execute",
-      "docs": {
-        "plan": "docs/plans/p6-n079-vivace-logic.md",
-        "spec": null
-      },
-      "added": "2026-12-23T10:33:50Z",
-      "done": null,
-      "note": "Slot 2 of P6-N079. Its plan step works from docs/plans/p6-n079-vivace-logic.md, \"The children\", child 2, and docs/specs/p6-n079-vivace-logic.md.\n\nIt waits on slots 1, 3 and 4, not on slot 1 alone: the CI job it adds runs check_service_owned_files.ts, which is one of the files slot 3 vendors and slot 4 lands, and which reaches project-orchestrator-service/dist/model/store.js through lib/service-owned-paths.ts, so it also needs the manifest D787 puts in slot 4 (docs/specs/p6-n079-vivace-logic.md, Departures from the plan). The dependencies on slots 3 and 4 are added by node_update in this same break down task, once those nodes carry identifiers.\n\nNo role page, hook or .mcp.json lands here: those are slots 3 and 4. The OCaml job in .github/workflows/ci.yml is unchanged.\n\nFence: CLAUDE.md, .github/workflows/ci.yml. The registry holds no fence over majodali/vivace-logic — a root fence there is the owner's, asked as D791 — so this list stands in its place and the reviewer reads the pull request's changed files against it (docs/specs/p6-n079-vivace-logic.md, The fences)."
-    },
-    {
       "id": "P6-N082",
       "kind": "work",
       "title": "vivace-logic's copies of this project's session files",
@@ -2721,6 +2699,30 @@
       "done": null,
       "note": "Slot 4 of P6-N079. Its plan step works from docs/plans/p6-n079-vivace-logic.md, \"The children\", child 4, whose seven bullets are the criteria to write, and docs/specs/p6-n079-vivace-logic.md.\n\nstart: approve under D204 — it needs settings only the owner holds: O3, majodali/vivace-logic in the deployment's MCP_PROJECTS, and O4, a cloud environment there with OCaml 5.3, opam, Node >= 22 and MCP_AUTH_TOKEN. The session confirms O2, O3 and O4 before the trial and names in its close any that is not done.\n\nmergeRule: owner-approves — D788's project default is not written in vivace-logic until slot 5, so the rule on the node carries it until then.\n\nD787 lands here: a private package.json pinning project-orchestrator-service with check and render scripts, declared as the orchestration toolchain and untouched by dune, with .gitignore covering node_modules/. The pin is read from this repository's package-lock.json at the commit this node branches from, not from the plan's b90ee16, which has moved. This node drops no criterion for it.\n\nThis repository's workflow installs that package with a bare npm ci and no secret, though package-lock.json resolves it over git+ssh. This node records whether a bare npm ci also succeeds in vivace-logic's environment and in its CI, whichever way it falls (RU-019). If it does not, the credential that makes it succeed is an owner action beside O3 to O5, and the node closes needs-judgment with it as an ask rather than committing a token or a workaround (docs/specs/p6-n079-vivace-logic.md, What slot 4 confirms about installing the package).\n\nThe trial advances no node's stage and leaves vivace-logic's plan in a state the owner clears in one action, as P4-N047's trial did.\n\nFence: .mcp.json, .claude/, plugin/, package.json, package-lock.json, .gitignore, docs/, excluding docs/plan.md, docs/plan-register.md, docs/backlog.md, orchestration/state.json and orchestration/journal/. The registry holds no fence over majodali/vivace-logic — a root fence there is the owner's, asked as D791 — so this list stands in its place and the reviewer reads the pull request's changed files against it (docs/specs/p6-n079-vivace-logic.md, The fences).",
       "mergeRule": "owner-approves"
+    },
+    {
+      "id": "P6-N081",
+      "kind": "work",
+      "title": "vivace-logic's own session instructions",
+      "outcome": "vivace-logic's CLAUDE.md tells a session there to work through the task loop, names the files the service alone writes, and a check in its CI fails a pull request that changes one.",
+      "stage": "identified",
+      "parent": "P6-N079",
+      "repository": "majodali/vivace-logic",
+      "after": [
+        "P6-N080",
+        "P6-N082",
+        "P6-N083"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n079-vivace-logic.md",
+        "spec": null
+      },
+      "added": "2026-12-23T10:33:50Z",
+      "done": null,
+      "note": "Slot 2 of P6-N079. Its plan step works from docs/plans/p6-n079-vivace-logic.md, \"The children\", child 2, and docs/specs/p6-n079-vivace-logic.md.\n\nIt waits on slots 1, 3 and 4, not on slot 1 alone: the CI job it adds runs check_service_owned_files.ts, which is one of the files slot 3 vendors and slot 4 lands, and which reaches project-orchestrator-service/dist/model/store.js through lib/service-owned-paths.ts, so it also needs the manifest D787 puts in slot 4 (docs/specs/p6-n079-vivace-logic.md, Departures from the plan). The dependencies on slots 3 and 4 are added by node_update in this same break down task, once those nodes carry identifiers.\n\nNo role page, hook or .mcp.json lands here: those are slots 3 and 4. The OCaml job in .github/workflows/ci.yml is unchanged.\n\nFence: CLAUDE.md, .github/workflows/ci.yml. The registry holds no fence over majodali/vivace-logic — a root fence there is the owner's, asked as D791 — so this list stands in its place and the reviewer reads the pull request's changed files against it (docs/specs/p6-n079-vivace-logic.md, The fences)."
     },
     {
       "id": "P6-N084",
