@@ -48,7 +48,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- Verification of vivace-logic's copies of this project's session files (P6-N086) [specified] — T1322
 
 ## In progress, children carry the work
 
@@ -1504,6 +1504,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     The vendoring generator writes majodali/vivace-logic's copies of the hooks, the guard and the three role pages, with every file each one imports in the same set.
     [plan](plans/p6-n079-vivace-logic.md), [spec](specs/p6-n079-vivace-logic.md) · 1 open decision
     Note: Slot 3 of P6-N079, entered specified: its work is settled by this repository's own code, which the specification read at 83c1a32, and nothing about it waits on majodali/vivace-logic or on an owner action (RU-020). Its criteria above are the specification's table, docs/specs/p6-n079-vivace-logic.md, "Slot 3's criteria, entered with it"; the closure of the fourteen files is worked out there. It lands no copy in vivace-logic: slot 4 does that. The --check run here is over a read-only checkout and is expected to report every file absent or drifted. The reading that made this plan found methodology-tools' own entry is not closed — its vendored session_start.ts cannot resolve ./lib/pin-drift.ts. Criterion 3 records what the test says there whichever way it falls (RU-019) and raises it for a node of its own; it is not fixed here. Fence: p6-n079-vendor-generator, derived from orchestrator-repo and narrowed to plugin/, test/ and docs/. No acceptance check: everything its command could read is inside that fence, which the disjointness rule refuses (docs/process/state-model.md, The disjointness rule).
+    - check: **Verification of vivace-logic's copies of this project's session files** (P6-N086, specified)
+      P6-N082 is verified against its outcome.
+      [plan](plans/p6-n079-vivace-logic.md), [spec](specs/p6-n079-vivace-logic.md)
   - **A session in vivace-logic that reaches the service** (P6-N083, identified) [majodali/vivace-logic]
     A session started in majodali/vivace-logic reaches this deployment on its own project path, task_next answers a node of its plan, and one write commits there as the GitHub App with its journal line.
     after P6-N080, P6-N082 · [plan](plans/p6-n079-vivace-logic.md)
