@@ -68283,11 +68283,14 @@
         "Give one verification session the view token, as a credential grant under D204"
       ],
       "default": "You open /view/majodali/project-orchestrator/errors and record what the killed-requests section shows, whichever way it falls (RU-019); nothing a session can do satisfies the criterion as written.",
-      "chosen": null,
-      "decided": null,
-      "rationale": "Asked by T1303 at close.",
+      "chosen": "You open /view/majodali/project-orchestrator/errors and record what the killed-requests section shows, whichever way it falls (RU-019)",
+      "decided": "2026-12-23",
+      "rationale": "The owner opened the production errors page on 2026-12-23 and reported: \"Zero killed requests listed.\" Recorded whichever way it falls (RU-019): criterion 7 is not met by this look; it waits for an occurrence that the page shows.",
+      "answeredBy": "session_015Vm2MuBeQZve9M2xraAqcj",
+      "ownerWords": "6. Zero killed requests listed.",
       "standing": false,
-      "source": null
+      "source": null,
+      "approvedBy": null
     },
     {
       "id": "D785",
