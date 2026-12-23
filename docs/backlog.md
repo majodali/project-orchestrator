@@ -340,6 +340,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **vivace-logic's plan as a state file** (P6-N080) [majodali/vivace-logic] — When: not dated. Status: identified, waiting on the owner. Pointer: [plan](plans/p6-n079-vivace-logic.md).
 - [ ] **vivace-logic's own session instructions** (P6-N081) [majodali/vivace-logic] — When: after P6-N080. Status: identified, waiting on a dependency. Pointer: [plan](plans/p6-n079-vivace-logic.md).
 - [ ] **vivace-logic's copies of this project's session files** (P6-N082) — When: not dated. Status: specified, ready, starts automatically. Pointer: [plan](plans/p6-n079-vivace-logic.md), [spec](specs/p6-n079-vivace-logic.md).
+- [ ] **A session in vivace-logic that reaches the service** (P6-N083) [majodali/vivace-logic] — When: after P6-N080, P6-N082. Status: identified, waiting on the owner. Pointer: [plan](plans/p6-n079-vivace-logic.md).
 - [ ] **User experience** (P5-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **Analysis of the UI's layout, comprehensibility and workflows** (P5-N003) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p5-n003-view-faults.md), [spec](specs/p5-n003-view-target-form.md).
 - [ ] **The UI's reads served without a read of GitHub** (P5-N022) [majodali/project-orchestrator-service] — When: after P2-N025. Status: specified, waiting on a dependency. Pointer: `orchestration/state.json`.

@@ -2699,6 +2699,30 @@
       "note": "Slot 3 of P6-N079, entered specified: its work is settled by this repository's own code, which the specification read at 83c1a32, and nothing about it waits on majodali/vivace-logic or on an owner action (RU-020). Its criteria above are the specification's table, docs/specs/p6-n079-vivace-logic.md, \"Slot 3's criteria, entered with it\"; the closure of the fourteen files is worked out there.\n\nIt lands no copy in vivace-logic: slot 4 does that. The --check run here is over a read-only checkout and is expected to report every file absent or drifted.\n\nThe reading that made this plan found methodology-tools' own entry is not closed — its vendored session_start.ts cannot resolve ./lib/pin-drift.ts. Criterion 3 records what the test says there whichever way it falls (RU-019) and raises it for a node of its own; it is not fixed here.\n\nFence: p6-n079-vendor-generator, derived from orchestrator-repo and narrowed to plugin/, test/ and docs/. No acceptance check: everything its command could read is inside that fence, which the disjointness rule refuses (docs/process/state-model.md, The disjointness rule)."
     },
     {
+      "id": "P6-N083",
+      "kind": "work",
+      "title": "A session in vivace-logic that reaches the service",
+      "outcome": "A session started in majodali/vivace-logic reaches this deployment on its own project path, task_next answers a node of its plan, and one write commits there as the GitHub App with its journal line.",
+      "stage": "identified",
+      "parent": "P6-N079",
+      "repository": "majodali/vivace-logic",
+      "after": [
+        "P6-N080",
+        "P6-N082"
+      ],
+      "hold": null,
+      "start": "approve",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n079-vivace-logic.md",
+        "spec": null
+      },
+      "added": "2026-12-23T10:34:53Z",
+      "done": null,
+      "note": "Slot 4 of P6-N079. Its plan step works from docs/plans/p6-n079-vivace-logic.md, \"The children\", child 4, whose seven bullets are the criteria to write, and docs/specs/p6-n079-vivace-logic.md.\n\nstart: approve under D204 — it needs settings only the owner holds: O3, majodali/vivace-logic in the deployment's MCP_PROJECTS, and O4, a cloud environment there with OCaml 5.3, opam, Node >= 22 and MCP_AUTH_TOKEN. The session confirms O2, O3 and O4 before the trial and names in its close any that is not done.\n\nmergeRule: owner-approves — D788's project default is not written in vivace-logic until slot 5, so the rule on the node carries it until then.\n\nD787 lands here: a private package.json pinning project-orchestrator-service with check and render scripts, declared as the orchestration toolchain and untouched by dune, with .gitignore covering node_modules/. The pin is read from this repository's package-lock.json at the commit this node branches from, not from the plan's b90ee16, which has moved. This node drops no criterion for it.\n\nThis repository's workflow installs that package with a bare npm ci and no secret, though package-lock.json resolves it over git+ssh. This node records whether a bare npm ci also succeeds in vivace-logic's environment and in its CI, whichever way it falls (RU-019). If it does not, the credential that makes it succeed is an owner action beside O3 to O5, and the node closes needs-judgment with it as an ask rather than committing a token or a workaround (docs/specs/p6-n079-vivace-logic.md, What slot 4 confirms about installing the package).\n\nThe trial advances no node's stage and leaves vivace-logic's plan in a state the owner clears in one action, as P4-N047's trial did.\n\nFence: .mcp.json, .claude/, plugin/, package.json, package-lock.json, .gitignore, docs/, excluding docs/plan.md, docs/plan-register.md, docs/backlog.md, orchestration/state.json and orchestration/journal/. The registry holds no fence over majodali/vivace-logic — a root fence there is the owner's, asked as D791 — so this list stands in its place and the reviewer reads the pull request's changed files against it (docs/specs/p6-n079-vivace-logic.md, The fences).",
+      "mergeRule": "owner-approves"
+    },
+    {
       "id": "P5-N001",
       "kind": "work",
       "title": "User experience",
