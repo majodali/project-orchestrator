@@ -37,12 +37,11 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
-- vivace-logic worked through the orchestrator (P6-N079) [planned]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 
 ## In flight
 
-None.
+- vivace-logic worked through the orchestrator (P6-N079) [planned] — T1318
 
 ## In progress, children carry the work
 
