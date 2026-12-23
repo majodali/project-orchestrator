@@ -56050,7 +56050,7 @@
       "id": "T1323",
       "node": "P2-N312",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrL8K8KUvspCUvu4z3",
@@ -56059,13 +56059,92 @@
         "out": null
       },
       "opened": "2026-12-23T11:09:21Z",
-      "closed": null,
+      "closed": "2026-12-23T11:17:28Z",
       "base": "85de8b310a7aa9542f646a9a5abf3e7d2364c1cf",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N307 against its eleven criteria at the head of its newest pull request, reading the service repository in a read-only clone. Round 3, after D781 and D783 answered how criterion c6's measured hour is taken.",
+      "summary": "Ten criteria met, c6 not: no measured hour after the change exists. #264 was merged by hand at 10:13:59Z today and deployed (e9c51ed), so c6 is now measurable. D783 directs a close on ten criteria, but the service refuses a closed close without met on every one. Asked the owner how to record c6.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "c6: no measured hour after the change exists anywhere. P2-N307's note still carries only the 2026-12-14 pre-change readings; nothing was recorded after today's deploy."
+        },
+        {
+          "kind": "process",
+          "text": "#264 was merged by hand at 2026-12-23T10:13:59Z by session_015Vm2MuBeQZve9M2xraAqcj, before this verification closed. CLAUDE.md reserves a task's merge to the service at the close."
+        },
+        {
+          "kind": "process",
+          "text": "#264 is already merged, so a later closed close on this node may be refused for a pull request that cannot be merged. Worth checking before the next round."
+        },
+        {
+          "kind": "process",
+          "text": "The D699/D781 waiver cannot be recorded in a verify close: verdicts requires met on every criterion for closed, and offers no waived value. D699's own round (T1169) predates verdicts."
+        },
+        {
+          "kind": "documentation",
+          "text": "c4's eight reads all answered complete false, limit-reached, where c4 and spec section 2 require consecutive complete-true sub-windows; the lines were retained, not left out. Met under RU-019."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "c1",
+          "verdict": "met",
+          "text": "#263's c1 section records three reads narrowest-first with complete, searched and stoppedBecause verbatim; the criterion's own fallback."
+        },
+        {
+          "id": "c2",
+          "verdict": "met",
+          "text": "Cause named from the source and confirmed in the pre-change diff; spec s4 method followed, timeout median 625 vs non-timeout 288, 0% above 900 MB."
+        },
+        {
+          "id": "c3",
+          "verdict": "met",
+          "text": "BoundedCache in registerFetcher.ts: 128 MiB and 8 MiB with bases, Buffer.byteLength sizing, LRU eviction, oversized entry refused, comment corrected, 4 tests."
+        },
+        {
+          "id": "c4",
+          "verdict": "met",
+          "text": "Table by family: 1444 total, 524 notBilled, 920 billed over 73 commits = 12.603/commit; 89-minute window under D777 load. Method departure named below."
+        },
+        {
+          "id": "c5",
+          "verdict": "met",
+          "text": "Candidate 1 cut (notFoundAtSha, tested, cuts journalRead at 4.164); candidates 2 and 3 confirmed by the table and kept per D780 and D782."
+        },
+        {
+          "id": "c6",
+          "verdict": "not-met",
+          "text": "No measured hour after the change exists: no timeout count, no post-change mean a commit, no rate-limit reading, no peak memory. The change deployed only today at 10:22:48Z."
+        },
+        {
+          "id": "c7",
+          "verdict": "met",
+          "text": "Kept at 13,000 ms, the criterion's second branch, with the reason recorded in src/checks/consumer.ts lines 54-62."
+        },
+        {
+          "id": "c8",
+          "verdict": "met",
+          "text": "template.yaml untouched on the branch; at the head MemorySize 1024 (283), Timeout 29 (296), VisibilityTimeout 30 (388). No ops/ or .github/ change."
+        },
+        {
+          "id": "c9",
+          "verdict": "met",
+          "text": "Three changed paths, all under the service-repo fence's src/ and test/. Nothing under orchestration/ and none of the three rendered documents."
+        },
+        {
+          "id": "c10",
+          "verdict": "met",
+          "text": "Test diff is +159/-0, no assertion removed or weakened; consumer.ts change is a comment. All seven checks at 57fb2dc success."
+        },
+        {
+          "id": "c11",
+          "verdict": "met",
+          "text": "Every reading names service commit 3eb679f, the merge of #258 (P2-N308's paged walk and github-calls pattern), live alias moved 2026-12-17T00:20:05.890Z."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -68943,6 +69022,22 @@
       "rationale": "Asked by T1321 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D795",
+      "node": "P2-N312",
+      "question": "P2-N307's criterion c6 (a measured hour under load after the change) has no record, and D783 directs this verification to close on the other ten criteria. That close cannot be made: a closed verify close is refused unless verdicts carries met for every criterion, and verdicts has no waived value, so the D699/D781 waiver cannot be recorded. D699's own round (T1169, 2026-12-08) predates verdicts, which is why the pattern worked then. One fact has changed since round 2: #264 was merged by hand at 2026-12-23T10:13:59Z and the merge watch passed at 10:22:48Z, so the change is deployed (service commit e9c51ed) and c6 is measurable for the first time. How should c6 be recorded?",
+      "options": [
+        "The attached assistant takes the measured hour now against the deployed change and records it on P2-N307 (D781); the next verify round closes closed with c6 met on that record",
+        "Strike or reword c6 so the post-deploy reading is not one of the node's criteria; the next verify round closes on the ten that remain",
+        "Change the service so a verify close may record a criterion a decision has waived, in a node of its own, and close this verification once it can"
+      ],
+      "default": "The attached assistant takes the measured hour now against the deployed change (service commit e9c51ed, live since 2026-12-23T10:22:48Z) and records it on P2-N307, as D781 says; the next verify round closes closed with c6 met on that record.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1323 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -73372,6 +73467,26 @@
         "node": "P6-N082"
       },
       "text": "task_close for T1321 on P6-N082 (execute) refused at 2026-12-23T10:43:42Z: refused: verdicts is only for a verify close, not execute. Nothing was committed."
+    },
+    {
+      "id": "IE-364",
+      "at": "2026-12-23T11:17:28Z",
+      "source": "session",
+      "by": "session_015Vm2MrL8K8KUvspCUvu4z3",
+      "place": {
+        "node": "P2-N312"
+      },
+      "text": "gh api on majodali/project-orchestrator-service answered HTTP 403, \"GitHub access to this repository is not enabled for this session\"; read the code in a read-only clone instead."
+    },
+    {
+      "id": "IE-365",
+      "at": "2026-12-23T11:17:28Z",
+      "source": "session",
+      "by": "session_015Vm2MrL8K8KUvspCUvu4z3",
+      "place": {
+        "node": "P2-N312"
+      },
+      "text": "The claim's envelope and plan_read both truncate #264's description mid-criterion c4 (\"[cut]\"), the third round running, so c5 to c10's prose was unreadable from the service."
     }
   ],
   "flows": {
