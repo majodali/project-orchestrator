@@ -2746,6 +2746,28 @@
       "mergeRule": "owner-approves"
     },
     {
+      "id": "P6-N085",
+      "kind": "work",
+      "title": "The first node of vivace-logic done through the orchestrator",
+      "outcome": "One node of vivace-logic's plan has gone from identified to done through the loop, worked by sessions started there, and what the run found is recorded in this repository.",
+      "stage": "identified",
+      "parent": "P6-N079",
+      "repository": null,
+      "after": [
+        "P6-N084"
+      ],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n079-vivace-logic.md",
+        "spec": null
+      },
+      "added": "2026-12-23T10:35:39Z",
+      "done": null,
+      "note": "Slot 6 of P6-N079. Its plan step works from docs/plans/p6-n079-vivace-logic.md, \"The children\", child 6, whose four bullets are the criteria to write, and docs/specs/p6-n079-vivace-logic.md.\n\nThis node's own repository is this one: its pull request carries the record, docs/plans/p6-n079-vivace-logic-record.md. The node of vivace-logic that runs is worked by vivace-logic's own sessions under vivace-logic's plan, not under this node's pull request; which node it is, is task_next's answer there. Each merge of it waits for the owner under D788.\n\nThe record names each task by identifier, date, role, model and cost; what the environment, the role pages or how we work lacked for a project that is not a Node project; and every departure from \"Enlisting a repository\" the run met, with what was wrong and what now stands. It states the figures whichever way they fall (RU-019), and any fix it implies is a node of its own, not a change made here.\n\nEach of those tasks carries a cost record written by the hook, not estimated by the session, and the verification's round is a file under orchestration/reviews/ in vivace-logic.\n\nFence: named at this node's specify step; a derived fence off orchestrator-repo narrowed to docs/ fits what it writes."
+    },
+    {
       "id": "P5-N001",
       "kind": "work",
       "title": "User experience",

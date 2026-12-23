@@ -69,6 +69,7 @@ Dependencies are in the state file, not in sibling order.
     - P6-N082 [specified] vivace-logic's copies of this project's session files — plan: plans/p6-n079-vivace-logic.md · spec: specs/p6-n079-vivace-logic.md
     - P6-N083 [identified] A session in vivace-logic that reaches the service — plan: plans/p6-n079-vivace-logic.md
     - P6-N084 [identified] vivace-logic's sessions started by its own scheduled tasks — plan: plans/p6-n079-vivace-logic.md
+    - P6-N085 [identified] The first node of vivace-logic done through the orchestrator — plan: plans/p6-n079-vivace-logic.md
 - P5-N001 [broken-down] User experience
   - P5-N002 [done] A responsive view: changes shown within seconds and actions acknowledged at once
   - P5-N003 [broken-down] Analysis of the UI's layout, comprehensibility and workflows — plan: plans/p5-n003-view-faults.md · spec: specs/p5-n003-view-target-form.md
