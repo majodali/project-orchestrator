@@ -17050,6 +17050,26 @@
       "note": null
     },
     {
+      "id": "P2-N316",
+      "kind": "work",
+      "title": "One fire per offered step when two fire checks run together",
+      "outcome": "An offered step is fired once, even when a write's fire check and the heartbeat's, or two writes' checks, run at the same moment; the second check sees the first's fire and fires nothing.",
+      "stage": "identified",
+      "parent": "P2-N223",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": null,
+        "spec": null
+      },
+      "added": "2026-12-24T08:46:39Z",
+      "done": null,
+      "note": "Added at the owner's instruction, 2026-12-24 (\"Add a node\"), on the attached assistant's report of a double fire.\n\nWhat was found: the December journal (orchestration/journal/2026-12.jsonl) holds 11 pairs of \"fired\" lines for the same node and step under a minute apart. Four pair a write's fire check with the heartbeat's: P2-N262 (2026-12-17 00:18:14/20), P2-N300 (2026-12-22 04:43:31/33), P2-N182 (2026-12-23 09:22:14/17), P2-N315 (2026-12-24 08:25:55/57). The other seven pair two writes' checks. Each check reads the journal's fired lines before the other's line is committed, so both decide to fire (decideFires, src/fire/decide.ts). Each extra fire starts a session that finds the task taken, costs usage, and can be reported as a bare fire: IE-358 and IE-359 are two reports of P2-N300's 04:43:31 fire, while T1297 was opened on that step two minutes later.\n\nCriteria for the plan step to refine:\n1. Two fire checks that start together over the same offered step make one fire between them; a test runs the two concurrently against one store.\n2. The claim that stops the second fire is atomic (a conditional write, not a read of the journal), and a claim that fails or expires never stops a later legitimate fire after checkAfterMinutes.\n3. A fire whose step a session opened within checkAfterMinutes is not reported as a bare fire; IE-358 and IE-359's case is a test.\n4. After deploy, a measured hour or the journal since deploy shows no pair of fired lines for one node and step under a minute apart, recorded whichever way it falls (RU-019).\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run build, npm test, lint and format pass."
+    },
+    {
       "id": "P2-N251",
       "kind": "work",
       "title": "Preview stacks made on demand, one for each verification",
