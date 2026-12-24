@@ -7123,3 +7123,4 @@
 {"ts":"2026-12-24T20:06:38Z","event":"triager-fired","events":["decision-opened","second-failed-verification","fire-report","stalled"],"task":"trig_01ExQeRspHhmCVSCx2t4dL1N","session":"session_015Vm2MuBeQZve9M2xraAqcj"}
 {"ts":"2026-12-24T20:23:35Z","event":"state-written","task":null,"node":"P2-N318","stage":null,"role":null,"model":null,"session":"the owner, in the view","ref":"b840a997a573b8718aa1d523ee74e80cf4725158","note":"node_update P2-N318: start auto. Approve the start","kind":"approve-start"}
 {"ts":"2026-12-24T20:23:35Z","event":"step-offered","node":"P2-N318","step":"plan"}
+{"ts":"2026-12-24T20:23:42Z","event":"fired","node":"P2-N318","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"the owner, in the view","offeredForSeconds":8}
