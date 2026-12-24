@@ -189,6 +189,11 @@ note's five.
 
 ## 6. For the specify step
 
+Settled by [the node's specification](../specs/p2-n315-errors-page-killed-requests.md)
+(T1325, 2026-12-24), which fixes the module, the walk's arguments, the
+answer's fields, the section's three states and every existing expectation
+the change forces.
+
 - **Fence:** `service-repo`, the root fence already in the registry
   (D609). Every path this node touches — `src/model/`, `src/view/`,
   `test/` — is inside it, and nothing here widens it.
