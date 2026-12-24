@@ -56501,7 +56501,7 @@
       "id": "T1330",
       "node": "P2-N317",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsBYAYqqF9aTEV4BGo",
@@ -56510,13 +56510,59 @@
         "out": null
       },
       "opened": "2026-12-24T09:42:53Z",
-      "closed": null,
+      "closed": "2026-12-24T09:51:18Z",
       "base": "eb014adf11815cf985b35738ab5a7bc903f254c1",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N315, the errors page listing every killed request the log holds, against its six criteria: round 2 after round 1 failed on c2 and c4.",
+      "summary": "Round 2: c1, c2, c3, c5 and c6 met — the view-level paging test closes round 1's c2 gap, and the full suite passes (199 files, 2511 tests). c4 is still not met: the deployed service is e9c51ed, so no round before merge can read the page live. Asked.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "c4's \"after the change is live\" cannot be met before merge, and the merge follows a passing verification: no execute round can break the deadlock. Round 1 already failed on it."
+        },
+        {
+          "kind": "process",
+          "text": "The c4 reading recorded in PR #267 was taken against the pre-change deployment (e9c51ed), so it evidences service_ops_read, not the page's fixed read; the two answers were never compared."
+        },
+        {
+          "kind": "process",
+          "text": "Four parked decisions gate this node's merge and two are duplicate pairs: D796 repeats as D800 (the 3,000 ms budget) and D797 as D801 (the live look), asked by T1324 then again by T1327."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "c1",
+          "verdict": "met",
+          "text": "logWindowWalk.ts holds walkWindow and the seam types; both readers import it; killedRequests.ts re-exports them; no cycle, no SDK import; viewSource V6/V17 green; 24-slice test passes."
+        },
+        {
+          "id": "c2",
+          "verdict": "met",
+          "text": "viewErrors.test.ts drives an empty first page with nextToken, then a REPORT page, and asserts the request renders under data-killed-requests. A second test asserts 24 slices newest first."
+        },
+        {
+          "id": "c3",
+          "verdict": "met",
+          "text": "Budget-cut-short and events-cap each render data-killed-requests-incomplete naming the part read and why, with entries and no \"0 killed requests.\"; a complete empty read still says it."
+        },
+        {
+          "id": "c4",
+          "verdict": "not-met",
+          "text": "Not live: service_identity answers e9c51ed, PR #267 open, preview serves e9c51ed vs expected 0087fd08. The service_ops_read reading is pre-change; no page list beside it, so no comparison."
+        },
+        {
+          "id": "c5",
+          "verdict": "met",
+          "text": "Seven removed assertions map to the five named forced changes; none weakened, no skip added, 4 skips pre-existing. Local build/test/lint/format pass; all 7 CI checks success."
+        },
+        {
+          "id": "c6",
+          "verdict": "met",
+          "text": "Six files, all under src/model/, src/view/ and test/, inside the service-repo fence (D609). No orchestration/ file, journal, docs/plan.md, docs/plan-register.md or docs/backlog.md touched."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -69509,6 +69555,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D802",
+      "node": "P2-N317",
+      "question": "Criterion 4 of P2-N315 asks that service_ops_read be read against the deployment \"after the change is live\" and the page's own list recorded beside it. The change goes live only when this verification passes, so no round before the merge can satisfy it, and the page half is token-gated in any case (D774). Round 1 (T1328) already failed on c4 and round 2's rework recorded all that was available to it: a live service_ops_read read at 2026-12-24T09:36:59.711Z naming three killed requests, incomplete out-of-budget, against the pre-change deployment e9c51ed. How should c4 be settled?",
+      "options": [
+        "Accept c4 on the test-proven read path plus the recorded pre-change service_ops_read reading, and let D797/D801 carry the live page look after the merge and deploy",
+        "Merge and deploy PR #267 first, then a further round records the page's list and service_ops_read's over the same window and closes c4 on the comparison",
+        "Keep c4 as written and send the node back to execute for another rework"
+      ],
+      "default": "Accept c4 on the test-proven read path plus the recorded pre-change service_ops_read reading, and let D797/D801 carry the live page look after the merge and deploy",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1330 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
