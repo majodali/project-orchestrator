@@ -56397,6 +56397,27 @@
       "summary": "Moved the shared window walk into src/model/logWindowWalk.ts; readKilledRequests now pages its 24-hour window in one-hour slices, newest first, as service_ops_read does. KilledRequestsResult gains complete/searched/stoppedBecause; the errors page renders complete, incomplete and unreadable states. Build, tests, lint, format, sam validate and the route check all pass.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1328",
+      "node": "P2-N317",
+      "step": "verify",
+      "status": "open",
+      "role": "reviewer",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MtaFfpxDfNyc8V2xiE",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-24T09:21:03Z",
+      "closed": null,
+      "base": "acdbbb02d70a0ea686e310521479e9cd139ccf0c",
+      "ref": null,
+      "pr": null,
+      "summary": "Verify P2-N315, the errors page listing every killed request the log holds, against its criteria and outcome.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

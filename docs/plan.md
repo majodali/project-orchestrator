@@ -56,7 +56,7 @@ Gated nodes:
 
 ## In flight
 
-None.
+- Verification of The errors page listing every killed request the log holds (P2-N317) [majodali/project-orchestrator-service] [specified] — T1328
 
 ## In progress, children carry the work
 
@@ -690,6 +690,9 @@ Documents: [plan](plans/orchestration-service.md).
       The errors page's read of killed requests pages through the log as service_ops_read does, and says the list is incomplete when its time budget cuts the read short, instead of showing none.
       [plan](plans/p2-n315-errors-page-killed-requests.md), [spec](specs/p2-n315-errors-page-killed-requests.md) · 4 open decisions
       Note: Added at the owner's instruction, 2026-12-24 ("Add the node"), carrying D767's answer ("Leave it to its own node once this change is proven"); P2-N308, the change it waited on, is done. What was found, 2026-12-23: the owner opened the production errors page twice and it showed zero requests killed at their limit, while service_ops_read (subject log, pattern timeouts, window 24h) answered one: request eb6df333-20fd-408b-99de-931848b47c45, 29,000 ms, status timeout, at 10:00:17 UTC. readKilledRequests (src/model/killedRequests.ts) makes one FilterLogEvents call over 24 hours and ignores nextToken, so an empty first page with a token reads as none. P2-N308 fixed the same single-call defect for service_ops_read (src/model/opsRead.ts). Criteria for the plan step to refine: 1. readKilledRequests follows nextToken within its own budget, as service_ops_read's log read does, sharing that code where it fits. 2. A test: a first page with no events and a nextToken, then a page holding a killed request, yields that request on the page. 3. A read cut short by its budget, or by the events cap, is shown as incomplete on the page, never as a count of zero; a test covers each. 4. After deploy, the page lists a real killed request that service_ops_read also answers, or records that none occurred in the window, whichever way it falls (RU-019). 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run build, npm test, lint and format pass. P2-N303's criterion 7 waits on this node.
+      - check: **Verification of The errors page listing every killed request the log holds** (P2-N317, specified) [majodali/project-orchestrator-service]
+        P2-N315 is verified against its outcome.
+        [plan](plans/p2-n315-errors-page-killed-requests.md), [spec](specs/p2-n315-errors-page-killed-requests.md)
   - **Checks runs that finish in time and spend few GitHub calls** (P2-N289, done 2026-12-14) [majodali/project-orchestrator-service]
     The service's checks runs finish inside their invocation, and its writes and checks spend few enough GitHub calls that the App's hourly allowance is never spent, with the cost of one write measured and shown.
     [plan](plans/p2-n289-github-calls-per-write.md), [spec](specs/p2-n289-github-calls-per-write.md)
