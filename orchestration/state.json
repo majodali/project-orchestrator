@@ -16334,7 +16334,7 @@
       "kind": "work",
       "title": "The errors page listing every killed request the log holds",
       "outcome": "The errors page's read of killed requests pages through the log as service_ops_read does, and says the list is incomplete when its time budget cuts the read short, instead of showing none.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P2-N262",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -16385,6 +16385,25 @@
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-24 (\"Add the node\"), carrying D767's answer (\"Leave it to its own node once this change is proven\"); P2-N308, the change it waited on, is done.\n\nWhat was found, 2026-12-23: the owner opened the production errors page twice and it showed zero requests killed at their limit, while service_ops_read (subject log, pattern timeouts, window 24h) answered one: request eb6df333-20fd-408b-99de-931848b47c45, 29,000 ms, status timeout, at 10:00:17 UTC. readKilledRequests (src/model/killedRequests.ts) makes one FilterLogEvents call over 24 hours and ignores nextToken, so an empty first page with a token reads as none. P2-N308 fixed the same single-call defect for service_ops_read (src/model/opsRead.ts).\n\nCriteria for the plan step to refine:\n1. readKilledRequests follows nextToken within its own budget, as service_ops_read's log read does, sharing that code where it fits.\n2. A test: a first page with no events and a nextToken, then a page holding a killed request, yields that request on the page.\n3. A read cut short by its budget, or by the events cap, is shown as incomplete on the page, never as a count of zero; a test covers each.\n4. After deploy, the page lists a real killed request that service_ops_read also answers, or records that none occurred in the window, whichever way it falls (RU-019).\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run build, npm test, lint and format pass.\n\nP2-N303's criterion 7 waits on this node.",
       "estimateMinutes": 150
+    },
+    {
+      "id": "P2-N317",
+      "kind": "check",
+      "title": "Verification of The errors page listing every killed request the log holds",
+      "outcome": "P2-N315 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P2-N315",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p2-n315-errors-page-killed-requests.md",
+        "spec": "docs/specs/p2-n315-errors-page-killed-requests.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P2-N303",
@@ -56359,7 +56378,7 @@
       "id": "T1327",
       "node": "P2-N315",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MrKU8AMCpgNyofkHmB",
@@ -56368,11 +56387,11 @@
         "out": null
       },
       "opened": "2026-12-24T08:57:22Z",
-      "closed": null,
+      "closed": "2026-12-24T09:20:08Z",
       "base": "8ad281b86a62e03bd7fc2caf7942277d29b2036d",
-      "ref": null,
-      "pr": null,
-      "summary": "Share P2-N308's window walk for readKilledRequests, carry complete/incomplete into the errors page's killed-requests list, and verify against a live deployment.",
+      "ref": "b17528e1415849d26e7efff7b960048013e80789",
+      "pr": "majodali/project-orchestrator-service#266",
+      "summary": "Moved the shared window walk into src/model/logWindowWalk.ts; readKilledRequests now pages its 24-hour window in one-hour slices, newest first, as service_ops_read does. KilledRequestsResult gains complete/searched/stoppedBecause; the errors page renders complete, incomplete and unreadable states. Build, tests, lint, format, sam validate and the route check all pass.",
       "notes": null,
       "taken": "service"
     }
@@ -69330,6 +69349,40 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T1326 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D800",
+      "node": "P2-N315",
+      "question": "D766 kept the errors page's killed-requests read at 3,000 ms. A full 24-hour walk is about 24 slices at roughly 100 ms a call (~2.4s), so the page will sometimes stop short and say so. Keep 3,000 ms, the page naming an incomplete list when it happens; raise the page's read to 10,000 ms, as service_ops_read has; or keep 3,000 ms and narrow the page's section to the last 6 hours, its heading saying so?",
+      "options": [
+        "Keep 3,000 ms, naming an incomplete list when it happens",
+        "Raise the page's read to 10,000 ms",
+        "Keep 3,000 ms and narrow the section to the last 6 hours"
+      ],
+      "default": "Keep 3,000 ms, naming an incomplete list when it happens",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1327 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D801",
+      "node": "P2-N315",
+      "question": "Criterion 4's page half needs a rendered page once this change is live, and the view is token-gated (D774, D778). Should the owner open the production errors page once the change is live and report the count and request identifiers, so a later rework records service_ops_read's own read of the same window beside it; should the owner give a view-token credential for the preview deployment instead, so a session reads the page itself; or should the page's read path be accepted as proven by test alone, recording that no live comparison was made?",
+      "options": [
+        "Owner opens the production errors page once live and reports; a rework records service_ops_read beside it",
+        "Owner gives a view-token credential for the preview deployment",
+        "Accept the page's read path as proven by test alone; no live comparison"
+      ],
+      "default": "Owner opens the production errors page once live and reports; a rework records service_ops_read beside it",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1327 at close.",
       "standing": false,
       "source": null,
       "parked": true

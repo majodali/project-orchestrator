@@ -357,7 +357,7 @@ Dependencies are in the state file, not in sibling order.
       - P2-N269 [done] Role page for the agent that diagnoses service errors — plan: plans/p2-n262-service-errors.md · spec: specs/p2-n262-service-errors.md
       - P2-N299 [done] Deploy restored: the log-read permission without a circular dependency — plan: plans/p2-n299-deploy-circular-dependency.md · spec: specs/p2-n299-deploy-circular-dependency.md
       - P2-N308 [done] Log reads that return what the log holds — plan: plans/p2-n308-log-reads.md · spec: specs/p2-n308-log-reads.md
-      - P2-N315 [executing] The errors page listing every killed request the log holds — plan: plans/p2-n315-errors-page-killed-requests.md · spec: specs/p2-n315-errors-page-killed-requests.md
+      - P2-N315 [verifying] The errors page listing every killed request the log holds — plan: plans/p2-n315-errors-page-killed-requests.md · spec: specs/p2-n315-errors-page-killed-requests.md
     - P2-N289 [done] Checks runs that finish in time and spend few GitHub calls — plan: plans/p2-n289-github-calls-per-write.md · spec: specs/p2-n289-github-calls-per-write.md
     - P2-N290 [verifying] UI served under the owner's domain — plan: plans/p2-n290-owner-domain.md · spec: specs/p2-n290-owner-domain.md
     - P2-N293 [done] Offered steps fired without waiting for the next write — plan: plans/p2-n293-offered-steps-re-fired.md · spec: specs/p2-n293-offered-steps-re-fired.md
