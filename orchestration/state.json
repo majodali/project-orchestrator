@@ -56233,6 +56233,27 @@
           "path": "docs/plans/p2-n315-errors-page-killed-requests.md"
         }
       ]
+    },
+    {
+      "id": "T1325",
+      "node": "P2-N315",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqpQ8rfcja47NYMQwU",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-24T08:42:05Z",
+      "closed": null,
+      "base": "5a70dd36edc1bceadb1556cc634316f238076414",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P2-N315: refine the criteria the plan step set, name the fence, the next step and the acceptance check for the errors page's killed-request read, so the execute step can start.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

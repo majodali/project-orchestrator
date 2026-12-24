@@ -48,11 +48,10 @@ Gated nodes:
 
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- The errors page listing every killed request the log holds (P2-N315) [majodali/project-orchestrator-service] [planned]
 
 ## In flight
 
-None.
+- The errors page listing every killed request the log holds (P2-N315) [majodali/project-orchestrator-service] [planned] — T1325
 
 ## In progress, children carry the work
 
