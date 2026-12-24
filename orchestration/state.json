@@ -16334,13 +16334,14 @@
       "kind": "work",
       "title": "The errors page listing every killed request the log holds",
       "outcome": "The errors page's read of killed requests pages through the log as service_ops_read does, and says the list is incomplete when its time budget cuts the read short, instead of showing none.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P2-N262",
       "repository": "majodali/project-orchestrator-service",
+      "fence": "service-repo",
       "criteria": [
         {
           "id": "c1",
-          "text": "readKilledRequests walks its 24-hour window in one-hour slices, newest first, paging each slice by nextToken, through the same code service_ops_read's log read walks it with: one implementation, imported by both, with no import cycle and no AWS SDK import added to anything src/view/ reaches (test/viewSource.test.ts, V6 and V17, stays green).",
+          "text": "readKilledRequests walks its 24-hour window in one-hour slices, newest first, paging each slice by nextToken, through the same code service_ops_read's log read walks it with: walkWindow and the three seam types live in src/model/logWindowWalk.ts and both readers import it, killedRequests.ts re-exporting the seam types so today's importers are unchanged, with no import cycle and no AWS SDK import added to anything src/view/ reaches (test/viewSource.test.ts, V6 and V17, stays green).",
           "test": "npm test -- viewSource"
         },
         {
@@ -16350,16 +16351,16 @@
         },
         {
           "id": "c3",
-          "text": "A read the budget cuts short, and a read the events cap cuts short, are each shown on the page as an incomplete list - the part of the window read, why it stopped, and the events already found - and never as a count of zero. A test covers each, and a third asserts that a complete read with no events still says zero.",
+          "text": "A read the budget cuts short, and a read the events cap cuts short, are each shown on the page as an incomplete list, marked data-killed-requests-incomplete - the part of the window read, why it stopped, and the events already found - and never as a count of zero: the bare \"N killed requests.\" sentence is not rendered for an incomplete read. A test covers each, and a third asserts that a complete read with no events still says \"0 killed requests.\" and shows no incomplete note.",
           "test": "npm test -- viewErrors"
         },
         {
           "id": "c4",
-          "text": "After the change is live, service_ops_read (subject log, pattern timeouts, window 24h) is read against the deployment and its answer recorded with the time it was read, whichever way the number falls (RU-019). The page's own list over the same window is recorded beside it when it can be read; when it cannot, the reason is stated (D774: no session holds the view token) and ask B carries the look. The two answers either name the same killed requests or the difference is recorded and reported."
+          "text": "After the change is live, service_ops_read (subject log, pattern timeouts, window 24h) is read against the deployment and its answer recorded with the time it was read, whichever way the number falls (RU-019). The page's own list over the same window is recorded beside it when it can be read; when it cannot, the reason is stated (D774: no session holds the view token) and D797 carries the look. The two answers either name the same killed requests or the difference is recorded and reported."
         },
         {
           "id": "c5",
-          "text": "No assertion in an existing test is removed or weakened. The one expectation this behaviour forces is test/viewErrors.test.ts's \"says out of budget, and still renders, when there is no time left\", which becomes an incomplete list in place of the unreadable note; any other expectation the change forces is named in the pull request the same way. The service's checks pass: build, tests, typecheck, lint, format, sam validate --lint and the route check."
+          "text": "No assertion in an existing test is removed or weakened. The five expectations this behaviour forces are the specification's §6 list: four in test/killedRequests.test.ts - the two out-of-budget answers, the 24-hour window assertion becoming a slice assertion with a page size of 201, and the toEqual that gains complete: true - and test/viewErrors.test.ts's \"says out of budget, and still renders, when there is no time left\", which becomes an incomplete list in place of the unreadable note. Any further expectation the change forces is named in the pull request the same way. The service's checks pass: build, tests, typecheck, lint, format, sam validate --lint and the route check."
         },
         {
           "id": "c6",
@@ -16378,7 +16379,7 @@
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p2-n315-errors-page-killed-requests.md",
-        "spec": null
+        "spec": "docs/specs/p2-n315-errors-page-killed-requests.md"
       },
       "added": "2026-12-24T08:25:47Z",
       "done": null,
@@ -56258,7 +56259,7 @@
       "id": "T1325",
       "node": "P2-N315",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqpQ8rfcja47NYMQwU",
@@ -56267,13 +56268,19 @@
         "out": null
       },
       "opened": "2026-12-24T08:42:05Z",
-      "closed": null,
+      "closed": "2026-12-24T08:52:09Z",
       "base": "5a70dd36edc1bceadb1556cc634316f238076414",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify P2-N315: refine the criteria the plan step set, name the fence, the next step and the acceptance check for the errors page's killed-request read, so the execute step can start.",
+      "ref": "fdb7ef9",
+      "pr": "majodali/project-orchestrator#348",
+      "summary": "Specified P2-N315: the walk and its seam types move to src/model/logWindowWalk.ts behind a WalkRequest object, the page read's answer gains complete, searched and stoppedBecause, its failure arm narrows, and the section renders three states. Names the tests to add and five existing expectations the change forces, four unnamed by the plan.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The specification",
+          "path": "docs/specs/p2-n315-errors-page-killed-requests.md"
+        }
+      ]
     },
     {
       "id": "T1326",
@@ -73711,6 +73718,16 @@
         "node": "P2-N315"
       },
       "text": "A plan step for a node whose repository is the service had to clone that repository by hand to read the source the plan describes; no tool offers a session that read."
+    },
+    {
+      "id": "IE-370",
+      "at": "2026-12-24T08:52:09Z",
+      "source": "session",
+      "by": "session_015Vm2MqpQ8rfcja47NYMQwU",
+      "place": {
+        "node": "P2-N315"
+      },
+      "text": "Specifying a node whose work is in the service repository needs that repository's source, which is outside this session's GitHub scope: it had to be cloned anonymously first."
     }
   ],
   "flows": {
