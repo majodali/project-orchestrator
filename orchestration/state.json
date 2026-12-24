@@ -74145,6 +74145,16 @@
         "node": "P2-N315"
       },
       "text": "Bare fire: P2-N315 plan fired 2026-12-24T08:25:57Z (task trig_01EL3D7C5ZaAcmCnvGVUAoxd) started a session that opened no task."
+    },
+    {
+      "id": "IE-374",
+      "at": "2026-12-24T20:33:39Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N318"
+      },
+      "text": "task_close for T1331 on P2-N318 (plan) refused at 2026-12-24T20:33:38Z: majodali/project-orchestrator#350 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing was "
     }
   ],
   "flows": {
