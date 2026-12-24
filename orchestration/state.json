@@ -56479,12 +56479,15 @@
       "step": "execute",
       "status": "closed",
       "role": "implementer",
-      "model": null,
+      "model": "claude-sonnet-5",
       "session": "session_015Vm2Mupt25PWKYtGVvGUZJ",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 118,
+        "out": 28041,
+        "cacheRead": 8313128,
+        "cacheWrite": 152370
       },
+      "costSource": "transcript",
       "opened": "2026-12-24T09:30:44Z",
       "closed": "2026-12-24T09:41:59Z",
       "base": "b22548a131da58af1ce765d32bc40bcab5cebb02",
