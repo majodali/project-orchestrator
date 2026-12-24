@@ -56586,6 +56586,27 @@
           "text": "Six files, all under src/model/, src/view/ and test/, inside the service-repo fence (D609). No orchestration/ file, journal, docs/plan.md, docs/plan-register.md or docs/backlog.md touched."
         }
       ]
+    },
+    {
+      "id": "T1331",
+      "node": "P2-N318",
+      "step": "plan",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2Mr3KWrGqB5pcWeLSfZ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-24T20:24:25Z",
+      "closed": null,
+      "base": "91eb6457b58f395559127d64e687933a4e934791",
+      "ref": null,
+      "pr": null,
+      "summary": "Plan the heartbeat tick starting from an EventBridge schedule instead of a self-sent queue message, so Lambda's recursive-loop detection never stops it; deliver title, outcome, criteria, estimate and a plan document.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
