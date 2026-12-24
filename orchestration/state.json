@@ -16334,7 +16334,7 @@
       "kind": "work",
       "title": "The errors page listing every killed request the log holds",
       "outcome": "The errors page's read of killed requests pages through the log as service_ops_read does, and says the list is incomplete when its time budget cuts the read short, instead of showing none.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P2-N262",
       "repository": "majodali/project-orchestrator-service",
       "fence": "service-repo",
@@ -56300,6 +56300,27 @@
       "ref": null,
       "pr": null,
       "summary": "Plan P2-N316: make an offered step fire once when two fire checks run concurrently. Deliver title, outcome, estimate, criteria and a plan document.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1327",
+      "node": "P2-N315",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MrKU8AMCpgNyofkHmB",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-24T08:57:22Z",
+      "closed": null,
+      "base": "8ad281b86a62e03bd7fc2caf7942277d29b2036d",
+      "ref": null,
+      "pr": null,
+      "summary": "Share P2-N308's window walk for readKilledRequests, carry complete/incomplete into the errors page's killed-requests list, and verify against a live deployment.",
       "notes": null,
       "taken": "service"
     }
