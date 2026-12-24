@@ -7078,3 +7078,4 @@
 {"ts":"2026-12-24T08:46:39Z","event":"step-offered","node":"P2-N316","step":"plan"}
 {"ts":"2026-12-24T08:46:48Z","event":"fired","node":"P2-N316","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"session_015Vm2MuBeQZve9M2xraAqcj","offeredForSeconds":10}
 {"ts":"2026-12-24T08:46:48Z","event":"fired-session","node":"P2-N316","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2MqdQbzzuhz2Q8ubYtj","sessionUrl":"https://claude.ai/code/cse_015Vm2MqdQbzzuhz2Q8ubYtj"}
+{"ts":"2026-12-24T08:47:49Z","event":"state-written","task":"T1326","node":"P2-N316","stage":null,"role":null,"model":null,"session":"session_015Vm2MqdQbzzuhz2Q8ubYtj","ref":"18d806d43a31edcd813feb8a72ae8abe764fc9fc","note":"task_open T1326 on P2-N316, plan: Plan P2-N316: make an offered step fire once when two fire checks run concurrently. Deliver title, outcome, estimate, criteria and a plan document."}

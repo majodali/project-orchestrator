@@ -56274,6 +56274,27 @@
       "summary": "Specify P2-N315: refine the criteria the plan step set, name the fence, the next step and the acceptance check for the errors page's killed-request read, so the execute step can start.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1326",
+      "node": "P2-N316",
+      "step": "plan",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqdQbzzuhz2Q8ubYtj",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-24T08:47:49Z",
+      "closed": null,
+      "base": "18d806d43a31edcd813feb8a72ae8abe764fc9fc",
+      "ref": null,
+      "pr": null,
+      "summary": "Plan P2-N316: make an offered step fire once when two fire checks run concurrently. Deliver title, outcome, estimate, criteria and a plan document.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [

@@ -48,11 +48,11 @@ Gated nodes:
 
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
-- One fire per offered step when two fire checks run together (P2-N316) [majodali/project-orchestrator-service] [identified]
 
 ## In flight
 
 - The errors page listing every killed request the log holds (P2-N315) [majodali/project-orchestrator-service] [planned] — T1325
+- One fire per offered step when two fire checks run together (P2-N316) [majodali/project-orchestrator-service] [identified] — T1326
 
 ## In progress, children carry the work
 
