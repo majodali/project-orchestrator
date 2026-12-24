@@ -365,7 +365,7 @@ Dependencies are in the state file, not in sibling order.
     - P2-N307 [verifying] Requests that finish under the time limit and commits under eight GitHub calls — plan: plans/p2-n307-requests-under-the-limit.md · spec: specs/p2-n307-requests-under-the-limit.md
     - P2-N309 [done] The bare address redirecting to the UI — plan: plans/p2-n309-bare-address-redirect.md · spec: specs/p2-n309-bare-address-redirect.md
     - P2-N316 [planned] One fire per offered step when two fire checks run together — plan: plans/p2-n316-one-fire-per-offered-step.md
-    - P2-N318 [identified] The heartbeat ticking from a schedule, never stopped as a loop
+    - P2-N318 [planned] Heartbeat ticks started by a fifteen-minute schedule — plan: plans/p2-n318-heartbeat-from-a-schedule.md
   - P2-N251 [identified] Preview stacks made on demand, one for each verification
   - P2-N261 [done] A deadline on each open task, from the node's estimate and the session's ETA — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
     - P2-N270 [done] Settings for the task deadline and the quiet-task signal — plan: plans/p2-n261-task-deadline.md · spec: specs/p2-n261-task-deadline.md
