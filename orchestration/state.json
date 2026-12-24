@@ -16395,7 +16395,10 @@
       "parent": "P2-N315",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "blocked",
+        "reason": "T1328: Round 1 fails. c2: no test in test/viewErrors.test.ts drives an empty first page carrying a nextToken, so the rendered page's paging is unproven; only the model-level test covers it. c4: no live reading recorded, the change not being deployed. c1, c3, c5, c6 met; 199 test files pass."
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -56402,7 +56405,7 @@
       "id": "T1328",
       "node": "P2-N317",
       "step": "verify",
-      "status": "open",
+      "status": "blocked",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtaFfpxDfNyc8V2xiE",
@@ -56411,13 +56414,63 @@
         "out": null
       },
       "opened": "2026-12-24T09:21:03Z",
-      "closed": null,
+      "closed": "2026-12-24T09:29:38Z",
       "base": "acdbbb02d70a0ea686e310521479e9cd139ccf0c",
       "ref": null,
       "pr": null,
-      "summary": "Verify P2-N315, the errors page listing every killed request the log holds, against its criteria and outcome.",
+      "summary": "Round 1 fails. c2: no test in test/viewErrors.test.ts drives an empty first page carrying a nextToken, so the rendered page's paging is unproven; only the model-level test covers it. c4: no live reading recorded, the change not being deployed. c1, c3, c5, c6 met; 199 test files pass.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "c2: test/viewErrors.test.ts contains no nextToken client; the paging defect is proven only in test/killedRequests.test.ts, not on the rendered page as c2 and the specification's §6 require."
+        },
+        {
+          "kind": "criterion-unmet",
+          "text": "c4: no live reading of service_ops_read or of the page recorded; the change is not deployed and the preview serves e9c51ed, not the PR's 05a75b4."
+        },
+        {
+          "kind": "process",
+          "text": "c4 is circular: it needs the change live, and the merge happens only when this verification closes closed. D801's third option (test alone) is the owner's lever; no rework can meet it as written."
+        },
+        {
+          "kind": "defect",
+          "text": "src/view/errorsPage.ts asserts killed.searched! and killed.stoppedBecause!; KilledRequestsResult does not tie them to complete:false, so a future producer omitting them would throw in incompleteNote."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "c1",
+          "verdict": "met",
+          "text": "logWindowWalk.ts holds walkWindow and the three seam types; both readers import it; killedRequests re-exports them; no cycle; npm test viewSource passes."
+        },
+        {
+          "id": "c2",
+          "verdict": "not-met",
+          "text": "No nextToken appears anywhere in test/viewErrors.test.ts: the paged-in request is never asserted on the rendered page. Slices-newest-first test present."
+        },
+        {
+          "id": "c3",
+          "verdict": "met",
+          "text": "Budget-cut and cap-cut each render data-killed-requests-incomplete naming the part read and why; no bare zero; complete-with-none still says 0 killed requests."
+        },
+        {
+          "id": "c4",
+          "verdict": "not-met",
+          "text": "No service_ops_read reading or page list recorded. PR unmerged, preview serves e9c51ed, not 05a75b4; the page is token-gated (D774, D778). D797/D801 open."
+        },
+        {
+          "id": "c5",
+          "verdict": "met",
+          "text": "Only the specification's five forced expectations changed, none removed or weakened; tsc, 199 test files (2510 passed, 4 skipped), eslint and prettier all pass locally and on the PR."
+        },
+        {
+          "id": "c6",
+          "verdict": "met",
+          "text": "Six files, all under src/ and test/, inside the service-repo fence; no orchestration/, docs/plan.md, docs/plan-register.md or docs/backlog.md touched."
+        }
+      ]
     }
   ],
   "decisions": [
