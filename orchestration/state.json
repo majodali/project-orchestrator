@@ -56474,6 +56474,27 @@
           "text": "Six files, all under src/ and test/, inside the service-repo fence; no orchestration/, docs/plan.md, docs/plan-register.md or docs/backlog.md touched."
         }
       ]
+    },
+    {
+      "id": "T1329",
+      "node": "P2-N315",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2Mupt25PWKYtGVvGUZJ",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-24T09:30:44Z",
+      "closed": null,
+      "base": "b22548a131da58af1ce765d32bc40bcab5cebb02",
+      "ref": null,
+      "pr": null,
+      "summary": "Rework P2-N315: add a viewErrors test driving an empty-first-page/nextToken paging case, and record a live service_ops_read comparison for criterion c4.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
