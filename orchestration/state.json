@@ -73510,6 +73510,16 @@
         "node": "P2-N312"
       },
       "text": "The claim's envelope and plan_read both truncate #264's description mid-criterion c4 (\"[cut]\"), the third round running, so c5 to c10's prose was unreadable from the service."
+    },
+    {
+      "id": "IE-366",
+      "at": "2026-12-24T08:26:27Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N182"
+      },
+      "text": "Bare fire: P2-N182 execute fired 2026-12-23T09:22:14Z (task trig_015K6RKpJURnnvM9Ufeuzkaz) started a session that opened no task."
     }
   ],
   "flows": {
