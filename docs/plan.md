@@ -47,7 +47,6 @@ Gated nodes:
 - Verification of First IAM change applied from source control with containment proven (P2-N260) [majodali/project-orchestrator-service]: held for: parked decision(s) D650 open on P2-N233; the merge rule owner-approves on P2-N233
 - UI served under the owner's domain (P2-N290) [majodali/project-orchestrator-service]: held for: the merge rule owner-approves on P2-N290
 - Verification of UI served under the owner's domain (P2-N292) [majodali/project-orchestrator-service]: held for: the merge rule owner-approves on P2-N290
-- The heartbeat ticking from a schedule, never stopped as a loop (P2-N318) [majodali/project-orchestrator-service]: start needs the owner's approval
 - One task per role proved on the short prompt (P2-N282): start needs the owner's approval
 
 ## Ready, starting automatically when the loop runs
@@ -55,6 +54,7 @@ Gated nodes:
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - One fire per offered step when two fire checks run together (P2-N316) [majodali/project-orchestrator-service] [planned]
+- The heartbeat ticking from a schedule, never stopped as a loop (P2-N318) [majodali/project-orchestrator-service] [identified]
 
 ## In flight
 
