@@ -73532,6 +73532,16 @@
         "node": "P2-N182"
       },
       "text": "Bare fire: P2-N182 execute fired 2026-12-23T09:22:17Z (task trig_015K6RKpJURnnvM9Ufeuzkaz) started a session that opened no task."
+    },
+    {
+      "id": "IE-368",
+      "at": "2026-12-24T08:27:04Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P2-N303"
+      },
+      "text": "Bare fire: P2-N303 verify fired 2026-12-23T10:14:54Z (task trig_01NAdmvA9ib1UZAeLBe8p7mj) started a session that opened no task."
     }
   ],
   "flows": {
