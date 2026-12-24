@@ -7076,3 +7076,4 @@
 {"ts":"2026-12-24T08:42:21Z","event":"merge-watch-passed","repository":"majodali/project-orchestrator","sha":"b6e2686cf5feca4877bb1203fae07ed27b85c97e"}
 {"ts":"2026-12-24T08:46:39Z","event":"state-written","task":null,"node":"P2-N316","stage":null,"role":null,"model":null,"session":"session_015Vm2MuBeQZve9M2xraAqcj","ref":"d4a740983b93eb0a59c29b0e458ce24f412141c8","note":"node_add P2-N316 under P2-N223: One fire per offered step when two fire checks run together [no task; the owner's instruction: \"Add a node\"]"}
 {"ts":"2026-12-24T08:46:39Z","event":"step-offered","node":"P2-N316","step":"plan"}
+{"ts":"2026-12-24T08:46:48Z","event":"fired","node":"P2-N316","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"session_015Vm2MuBeQZve9M2xraAqcj","offeredForSeconds":10}
