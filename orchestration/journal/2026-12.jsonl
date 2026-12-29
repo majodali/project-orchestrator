@@ -7180,3 +7180,4 @@
 {"ts":"2026-12-29T21:09:04Z","event":"state-written","task":null,"node":"P6-N080","stage":null,"role":null,"model":null,"session":"the owner, in the view","ref":"a42ae1ff234f40064c79b37de9a9d83e33aea79e","note":"node_update P6-N080: start auto. Approve the start","kind":"approve-start"}
 {"ts":"2026-12-29T21:09:04Z","event":"step-offered","node":"P6-N080","step":"plan"}
 {"ts":"2026-12-29T21:09:10Z","event":"fired","node":"P6-N080","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"the owner, in the view","offeredForSeconds":6}
+{"ts":"2026-12-29T21:09:10Z","event":"fired-session","node":"P6-N080","step":"plan","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2MrQ9tyAfbZjj7dnQCf","sessionUrl":"https://claude.ai/code/cse_015Vm2MrQ9tyAfbZjj7dnQCf"}
