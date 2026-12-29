@@ -57034,6 +57034,27 @@
       "summary": "Plan step for P6-N080: write the node's title, outcome, criteria and estimate from P6-N079's plan child 1 and its specification, and revise the plan document.",
       "notes": null,
       "taken": "service"
+    },
+    {
+      "id": "T1338",
+      "node": "P6-N087",
+      "step": "specify",
+      "status": "open",
+      "role": "planner",
+      "model": "claude-opus-5",
+      "session": "session_015Vm2MqFrJwj3aVmg4NUf81",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-29T21:10:42Z",
+      "closed": null,
+      "base": "211f237709c60f9e0eac8447a2152c83ca2aac90",
+      "ref": null,
+      "pr": null,
+      "summary": "Specify P6-N087: refine the eleven criteria to the depth the execute step needs, set the fence, the acceptance check and next, and record where the served list's file is read and who may change it.",
+      "notes": null,
+      "taken": "service"
     }
   ],
   "decisions": [
