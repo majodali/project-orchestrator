@@ -112,13 +112,15 @@ owner answers. Nothing else in this node waits on that merge.
 
 ## Criteria
 
-The node's own `criteria` field carries the list; it is the one the
-reviewer reads. In short: the standard set exists and closes (c1,
-c3); only a deliberately different repository keeps an entry (c2);
+The node's own `criteria` field carries the list, and that is the one
+the reviewer reads. In short: the standard set exists (c1) and closes
+under relative import (c4); only a repository whose set deliberately
+differs keeps an entry (c2); one resolver answers every caller (c3);
 the generator serves a repository with no entry and still refuses a
-malformed name (c4, c5); the prose here and in the onboarding page is
-corrected (c6, c7); the two drift jobs are untouched (c8); and no
-existing assertion is removed or weakened (c9).
+malformed name (c5, c6); the prose here (c7) and in the onboarding
+page (c8) is corrected; the two drift jobs are untouched (c9); and no
+existing assertion is removed or weakened, with the checks green
+(c10).
 
 ## Terms introduced
 
