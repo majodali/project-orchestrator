@@ -71,6 +71,7 @@ Gated nodes:
 ## In flight
 
 - Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service] [executing] — T1342
+- Verification of One standard set of copied session files for every project (P6-N092) [specified] — T1343
 - The enlistment command in plan-state (P6-N090) [majodali/project-orchestrator-service] [executing] — T1341
 
 ## In progress, children carry the work
@@ -1566,6 +1567,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   Any orchestrated repository is given the standard set of hooks, guard and role pages by the vendoring generator without being listed in it, so onboarding a project changes nothing in this repository.
   [plan](plans/p6-n088-standard-vendored-set.md), [spec](specs/p6-n088-standard-vendored-set.md) · 2 open decisions
   Note: Added at the owner's instruction, 2026-12-29 ("If there are any changes we could make simply, immediately then we can include them now. Otherwise, any changes should be handled by their own nodes."), on the attached assistant's review of docs/process/onboarding.md (pull request majodali/project-orchestrator#351) for steps that could be automated. Today plugin/scripts/lib/vendor-cost-hook.ts's VENDORED_FILES needs an entry per consumer, and vendor_cost_hook.ts refuses any other repository; that is onboarding step 5, the one change this repository makes per project (P6-N082 for majodali/vivace-logic). Criteria for the plan step to refine: 1. One named standard set, majodali/vivace-logic's list today, serves any consumer with no entry; a consumer keeps an entry only where it differs, as majodali/project-orchestrator-service does. 2. The closure test covers the standard set: every relative import of a copied file is copied. 3. The test that an unknown consumer is refused is replaced by one that the standard set is used, named in the pull request as an expectation the new behaviour forces. 4. docs/process/onboarding.md's step 5 says no change is needed here. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run check, npm test, lint and format pass.
+  - check: **Verification of One standard set of copied session files for every project** (P6-N092, specified)
+    P6-N088 is verified against its outcome.
+    [plan](plans/p6-n088-standard-vendored-set.md), [spec](specs/p6-n088-standard-vendored-set.md)
 - **One command that writes a new project's enlistment files** (P6-N089, broken-down) [majodali/project-orchestrator-service]
   A plan-state command writes an incoming repository's enlistment files and a starter Backlog, touching no file already in the checkout and writing no secret value, so a session onboards the project in one pull request.
   [plan](plans/p6-n089-enlistment-command.md), [spec](specs/p6-n089-enlistment-command.md) · 2 open decisions
