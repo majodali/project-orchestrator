@@ -2622,7 +2622,7 @@
       "repository": "majodali/vivace-logic",
       "after": [],
       "hold": null,
-      "start": "approve",
+      "start": "auto",
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p6-n079-vivace-logic.md",

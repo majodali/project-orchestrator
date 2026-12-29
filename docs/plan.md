@@ -37,7 +37,6 @@ Gated nodes:
 
 - Allegro's plan state in its own repository (P6-N004): start needs the owner's approval
 - Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]: start needs the owner's approval
-- vivace-logic's plan as a state file (P6-N080) [majodali/vivace-logic]: start needs the owner's approval
 - A session in vivace-logic that reaches the service (P6-N083) [majodali/vivace-logic]: start needs the owner's approval
 - vivace-logic's sessions started by its own scheduled tasks (P6-N084) [majodali/vivace-logic]: start needs the owner's approval
 - Repeat cause: session-permission-refusal (P5-N156): start needs the owner's approval
@@ -61,6 +60,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
+- vivace-logic's plan as a state file (P6-N080) [majodali/vivace-logic] [identified]
 - Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service] [planned]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - One fire per offered step when two fire checks run together (P2-N316) [majodali/project-orchestrator-service] [planned]
