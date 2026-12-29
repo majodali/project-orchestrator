@@ -70365,6 +70365,13 @@
         "README.md"
       ],
       "note": "Child 1 of P6-N089, the `plan-state enlist` command in majodali/project-orchestrator-service: its source, its tests, its templates and the README section that describes `import`, `check` and `render`. Narrowed off `scripts/`, `template.yaml`, `package.json` and `package-lock.json`, which the command needs only for a new dependency, infrastructure or the deploy scripts — none of which this node adds. Added by T1336 (specify)."
+    },
+    "p6-n089-onboarding-page": {
+      "derivesFrom": "orchestrator-repo",
+      "select": [
+        "docs/process/onboarding.md"
+      ],
+      "note": "Child 2 of P6-N089, the onboarding page naming the command: one file, docs/process/onboarding.md. Added by T1336 (specify)."
     }
   },
   "highWater": {
