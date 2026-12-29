@@ -3114,7 +3114,7 @@
       "kind": "work",
       "title": "The enlistment command in plan-state",
       "outcome": "plan-state writes an incoming repository's enlistment files and a starter Backlog in one pass, touching no path already in the checkout and writing no secret value.",
-      "stage": "specified",
+      "stage": "executing",
       "parent": "P6-N089",
       "repository": "majodali/project-orchestrator-service",
       "fence": "p6-n089-enlist",
@@ -57315,6 +57315,27 @@
       "ref": null,
       "pr": null,
       "summary": "Reduce VENDORED_FILES to a standard set served by default, keeping entries only where a repository deliberately differs; update vendor_cost_hook.ts, tests, and prose per the ten criteria.",
+      "notes": null,
+      "taken": "service"
+    },
+    {
+      "id": "T1341",
+      "node": "P6-N090",
+      "step": "execute",
+      "status": "open",
+      "role": "implementer",
+      "model": null,
+      "session": "session_015Vm2MuQbHBKN1cQZEm9WwG",
+      "tokens": {
+        "in": null,
+        "out": null
+      },
+      "opened": "2026-12-29T21:23:26Z",
+      "closed": null,
+      "base": "29ff1dfb2f2ffe2e1d6c76ffaf6890d533756469",
+      "ref": null,
+      "pr": null,
+      "summary": "Add `plan-state enlist` command: writes a new project's enlistment files (.mcp.json, .claude/settings.json, orchestrator.json, backlog, CI workflow) from a template, idempotently, with no secrets.",
       "notes": null,
       "taken": "service"
     }

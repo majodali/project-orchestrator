@@ -63,7 +63,6 @@ Gated nodes:
 
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
 - vivace-logic's plan as a state file (P6-N080) [majodali/vivace-logic] [planned]
-- The enlistment command in plan-state (P6-N090) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - One fire per offered step when two fire checks run together (P2-N316) [majodali/project-orchestrator-service] [planned]
 - Heartbeat ticks started by a fifteen-minute schedule (P2-N318) [majodali/project-orchestrator-service] [planned]
@@ -73,6 +72,7 @@ Gated nodes:
 - Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service] [planned] — T1338
 - One standard set of copied session files for every project (P6-N088) [executing] — T1340
 - One command that writes a new project's enlistment files (P6-N089) [majodali/project-orchestrator-service] [broken-down] — T1339
+- The enlistment command in plan-state (P6-N090) [majodali/project-orchestrator-service] [executing] — T1341
 
 ## In progress, children carry the work
 
@@ -1569,7 +1569,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   A plan-state command writes an incoming repository's enlistment files and a starter Backlog, touching no file already in the checkout and writing no secret value, so a session onboards the project in one pull request.
   [plan](plans/p6-n089-enlistment-command.md), [spec](specs/p6-n089-enlistment-command.md) · 2 open decisions
   Note: Added at the owner's instruction, 2026-12-29 ("If there are any changes we could make simply, immediately then we can include them now. Otherwise, any changes should be handled by their own nodes."), on the attached assistant's review of docs/process/onboarding.md (pull request majodali/project-orchestrator#351) for steps that could be automated. Steps 3, 4, 8 and 10 of docs/process/onboarding.md are files a session writes by hand from the guide: .mcp.json, .claude/settings.json, a private package.json for a project that is not a Node project (D787), the CI job for the service-owned-file guard, CLAUDE.md's orchestration block, a Backlog in the importer's shape, and orchestration/orchestrator.json with the fire section and mergeRule owner-approves (D788). Criteria for the plan step to refine: 1. plan-state gains a command, given owner/repo, that writes those files in a target checkout, leaving every existing file unchanged unless told, and lists what it wrote. 2. Its output passes plan-state check after import, and its .mcp.json and settings match how we work's "Enlisting a repository" exactly; a test compares them. 3. No token or secret value is written; the fire section carries secret names under agent/project-orchestrator/<repo>/<role> and placeholders for the trig identifiers. 4. docs/process/onboarding.md, in majodali/project-orchestrator, names the command at those steps, as a child node there. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run build, npm test, lint and format pass.
-  - **The enlistment command in plan-state** (P6-N090, specified) [majodali/project-orchestrator-service]
+  - **The enlistment command in plan-state** (P6-N090, executing) [majodali/project-orchestrator-service]
     plan-state writes an incoming repository's enlistment files and a starter Backlog in one pass, touching no path already in the checkout and writing no secret value.
     [plan](plans/p6-n089-enlistment-command.md), [spec](specs/p6-n089-enlistment-command.md)
     Note: Child 1 of P6-N089, entered by its break down step (T1339) from the specification's "The children as field values". Criteria 1 to 10, 12 to 14, 16 and 17 of P6-N089's list, verbatim with their own identifiers. Criterion 11 is child 2's; criterion 15 belongs to neither child alone — each child's pull request carries the half its repository's commands cover, and P6-N089's own check node reads it as question 6. The command, its templates, its report and its tests, as the plan's "The design" and "The files written" fix them. It writes no vendored file (P6-N088's work, step 5 of onboarding) and nothing the owner holds: not the grant, not the GitHub App, not MCP_PROJECTS (P6-N087), not the cloud environment, not a scheduled task or its token. D808 (which address a newly enlisted project is given) and D809 (where the service-owned-file guard lands in a project's CI) stand parked on P6-N089. Neither stops this step: D808's default keeps --url required, which every criterion here assumes, and D809's default changes a sentence of the onboarding page, which is child 2's work.
