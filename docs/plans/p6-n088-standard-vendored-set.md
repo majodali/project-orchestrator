@@ -101,19 +101,23 @@ the new project's first session.
 
 ## Pull request #351 and the order of the work
 
-`docs/process/onboarding.md` exists only in pull request
-majodali/project-orchestrator#351, which no task carries and the
-owner merges. Criterion c7 is written against the page on main. If
-the page is still not on main when the rest of the work is done, the
-execute task closes `needs-judgment`, asking the owner to merge #351,
-and the rework task amends the page on the same pull request: the
-service offers `execute` again from the head the claim names once the
-owner answers. Nothing else in this node waits on that merge.
+Settled at the `specify` step, T1335: pull request
+majodali/project-orchestrator#351 merged at 2026-12-29T21:04:37Z,
+four minutes after this plan task closed, so
+`docs/process/onboarding.md` is on main and criterion c8 reads
+against the page there. The contingency this section carried — that
+the execute task closes `needs-judgment` asking the owner to merge
+#351, and a rework task amends the page — is struck. Nothing in this
+node waits on a merge.
 
 ## Criteria
 
 The node's own `criteria` field carries the list, and that is the one
-the reviewer reads. In short: the standard set exists (c1) and closes
+the reviewer reads;
+[the specification](../specs/p6-n088-standard-vendored-set.md)
+settles the shape the criteria leave open — what the module exports,
+what the generator prints, which prose places change, and why the
+node carries no fence. In short: the standard set exists (c1) and closes
 under relative import (c4); only a repository whose set deliberately
 differs keeps an entry (c2); one resolver answers every caller (c3);
 the generator serves a repository with no entry and still refuses a
