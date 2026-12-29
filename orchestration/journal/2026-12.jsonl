@@ -7217,3 +7217,6 @@
 {"ts":"2026-12-29T21:20:41Z","event":"merge-watch-passed","repository":"majodali/project-orchestrator","sha":"7d89532e19948b318a012ad48bb080712a93cb2b"}
 {"ts":"2026-12-29T21:20:41Z","event":"merge-watch-passed","repository":"majodali/project-orchestrator","sha":"ec6b8172c5269e3b3030cf70017ea805fcff14da"}
 {"ts":"2026-12-29T21:20:56Z","event":"state-written","task":"T1340","node":"P6-N088","stage":null,"role":null,"model":null,"session":"session_015Vm2MubeJQgdm6HNnRCtNa","ref":"9b7acb138f35baff28c7da55d08c0f9635f8dae0","note":"task_open T1340 on P6-N088, execute (P6-N088 executing): Reduce VENDORED_FILES to a standard set served by default, keeping entries only where a repository deliberately differs; update vendor_cost_hook.ts, tests, and prose per the ten criteria."}
+{"ts":"2026-12-29T21:22:25Z","event":"state-written","task":"T1339","node":"P6-N090","stage":null,"role":null,"model":null,"session":"session_015Vm2MshGpuz74o2L6ZMnFG","ref":"c6aea655e6590411fc1906352cb607eddf1bc30b","note":"node_add P6-N090 under P6-N089: The enlistment command in plan-state; P6-N089 broken-down"}
+{"ts":"2026-12-29T21:22:25Z","event":"step-offered","node":"P6-N090","step":"execute"}
+{"ts":"2026-12-29T21:22:25Z","event":"step-offered","node":"P6-N090","step":"break down"}

@@ -3008,7 +3008,7 @@
       "kind": "work",
       "title": "One command that writes a new project's enlistment files",
       "outcome": "A plan-state command writes an incoming repository's enlistment files and a starter Backlog, touching no file already in the checkout and writing no secret value, so a session onboards the project in one pull request.",
-      "stage": "specified",
+      "stage": "broken-down",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
@@ -3108,6 +3108,89 @@
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-29 (\"If there are any changes we could make simply, immediately then we can include them now. Otherwise, any changes should be handled by their own nodes.\"), on the attached assistant's review of docs/process/onboarding.md (pull request majodali/project-orchestrator#351) for steps that could be automated.\n\nSteps 3, 4, 8 and 10 of docs/process/onboarding.md are files a session writes by hand from the guide: .mcp.json, .claude/settings.json, a private package.json for a project that is not a Node project (D787), the CI job for the service-owned-file guard, CLAUDE.md's orchestration block, a Backlog in the importer's shape, and orchestration/orchestrator.json with the fire section and mergeRule owner-approves (D788).\n\nCriteria for the plan step to refine:\n1. plan-state gains a command, given owner/repo, that writes those files in a target checkout, leaving every existing file unchanged unless told, and lists what it wrote.\n2. Its output passes plan-state check after import, and its .mcp.json and settings match how we work's \"Enlisting a repository\" exactly; a test compares them.\n3. No token or secret value is written; the fire section carries secret names under agent/project-orchestrator/<repo>/<role> and placeholders for the trig identifiers.\n4. docs/process/onboarding.md, in majodali/project-orchestrator, names the command at those steps, as a child node there.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run build, npm test, lint and format pass.",
       "estimateMinutes": 180
+    },
+    {
+      "id": "P6-N090",
+      "kind": "work",
+      "title": "The enlistment command in plan-state",
+      "outcome": "plan-state writes an incoming repository's enlistment files and a starter Backlog in one pass, touching no path already in the checkout and writing no secret value.",
+      "stage": "specified",
+      "parent": "P6-N089",
+      "repository": "majodali/project-orchestrator-service",
+      "fence": "p6-n089-enlist",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "`plan-state enlist --repo <path> --project <owner>/<name> --url <base>` exists; with `--write` it writes the seven entries of the plan's \"The files written\" table under the target checkout, and without it prints what it would write and changes no file. `--project` may be omitted, resolving from the target checkout's GitHub remote as `import` does; with neither the option nor a remote the command exits 2 naming `--project`."
+        },
+        {
+          "id": "2",
+          "text": "Every path already in the checkout is kept unchanged and reported as kept; it is rewritten only when named in `--overwrite <path>`, and an existing `CLAUDE.md` is appended to only under `--append-claude-md`. A test runs the command twice over a fixture and shows the second run writes nothing."
+        },
+        {
+          "id": "3",
+          "text": "The command's report lists every path written, kept or skipped, each with its reason, and its exit codes are `src/model/cli.ts`'s own: 0 clean, 1 a failure, 2 usage. A path the command was told to write and could not write exits 1."
+        },
+        {
+          "id": "4",
+          "text": "The `.mcp.json` written matches how we work's \"Enlisting a repository\": one server `project-orchestrator`, type `http`, url `<base>/mcp/<owner>/<name>`, header `Authorization: Bearer ${MCP_AUTH_TOKEN}`, timeout 30000. A test compares the written file field by field against that text."
+        },
+        {
+          "id": "5",
+          "text": "The `.claude/settings.json` written sets `enableAllProjectMcpServers` true, the SessionStart hook on `plugin/scripts/session_start.ts` and the PostToolUse hook on `mcp__project-orchestrator__task_close` running `plugin/scripts/task_cost_hook.ts`, with the timeouts majodali/project-orchestrator's own `.claude/settings.json` carries. A test compares them field by field."
+        },
+        {
+          "id": "6",
+          "text": "No host name is a literal under the service repository's `src/`: `--url` supplies it, absent `--url` the url in the target checkout's `.mcp.json` does, and with neither the command exits 2 naming `--url`. `grep -rn \"collab-build\\|execute-api\" src/` names nothing new, recorded in the pull request (P2-N290's criterion 2 recorded that grep)."
+        },
+        {
+          "id": "7",
+          "text": "No token or secret value is written. The fire section names each role's secret as `agent/project-orchestrator/<name>/<role>` and its `trig` as a placeholder, and `fire.enabled` is false while a placeholder stands. A test asserts the written tree holds no `trig_`-prefixed identifier and no value for `MCP_AUTH_TOKEN` beyond the `${MCP_AUTH_TOKEN}` reference."
+        },
+        {
+          "id": "8",
+          "text": "`orchestration/orchestrator.json` as written carries top-level `mergeRule: \"owner-approves\"` (D788), the fire section for planner, implementer and reviewer, and the deadline and liveness settings. A test runs the service's own readers — the fire settings reader and the merge-rule reader — over it and gets the owner-approves default and a disabled, well-formed fire section."
+        },
+        {
+          "id": "9",
+          "text": "`docs/backlog.md` as written is read by the importer: at least one `##` heading and rows in the `- [ ] **Title** — Outcome sentence.` shape, and `plan-state import` over the fixture maps every row, with no row in the import record as not mapped."
+        },
+        {
+          "id": "10",
+          "text": "Over a fixture checkout, `enlist --write`, then `import --write`, then `check` reports no violation. One test runs the three in order."
+        },
+        {
+          "id": "12",
+          "text": "The command writes no vendored file: no path under `plugin/` and no role page under `.claude/agents/`. A test asserts the written set holds none."
+        },
+        {
+          "id": "13",
+          "text": "`.github/workflows/orchestration-checks.yml` as written parses as YAML, runs `check_service_owned_files.ts` over a pull request's own diff and `plan-state check`, and is a new file: no workflow already in the fixture is changed."
+        },
+        {
+          "id": "14",
+          "text": "`plan-state` with no command lists `enlist` in its `commands:` list and its options in `options:`, in `usage()`'s existing shape, and the service repository's `README.md`, section \"The state file and `plan-state`\", describes `enlist` beside `import`, `check` and `render`."
+        },
+        {
+          "id": "16",
+          "text": "One copy of the `.mcp.json` shape: the service repository already carries it at `docs/mcp-enlistment.template.json`. A test asserts the file the command writes equals that template with `url` substituted, so the two cannot drift (RU-012, one canonical copy)."
+        },
+        {
+          "id": "17",
+          "text": "`docs/backlog.md` is written only where the target checkout has no `orchestration/state.json`; where the state file exists the Backlog is the service's rendering, and the command keeps it and reports it kept, naming the state file as the reason. A test covers both cases."
+        }
+      ],
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n089-enlistment-command.md",
+        "spec": "docs/specs/p6-n089-enlistment-command.md"
+      },
+      "added": "2026-12-29T21:22:25Z",
+      "done": null,
+      "note": "Child 1 of P6-N089, entered by its break down step (T1339) from the specification's \"The children as field values\". Criteria 1 to 10, 12 to 14, 16 and 17 of P6-N089's list, verbatim with their own identifiers. Criterion 11 is child 2's; criterion 15 belongs to neither child alone — each child's pull request carries the half its repository's commands cover, and P6-N089's own check node reads it as question 6.\n\nThe command, its templates, its report and its tests, as the plan's \"The design\" and \"The files written\" fix them. It writes no vendored file (P6-N088's work, step 5 of onboarding) and nothing the owner holds: not the grant, not the GitHub App, not MCP_PROJECTS (P6-N087), not the cloud environment, not a scheduled task or its token.\n\nD808 (which address a newly enlisted project is given) and D809 (where the service-owned-file guard lands in a project's CI) stand parked on P6-N089. Neither stops this step: D808's default keeps --url required, which every criterion here assumes, and D809's default changes a sentence of the onboarding page, which is child 2's work."
     },
     {
       "id": "P5-N001",
