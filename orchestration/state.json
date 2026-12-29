@@ -2935,13 +2935,13 @@
       "kind": "work",
       "title": "One command that writes a new project's enlistment files",
       "outcome": "A plan-state command writes an incoming repository's enlistment files and a starter Backlog, touching no file already in the checkout and writing no secret value, so a session onboards the project in one pull request.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
       "criteria": [
         {
           "id": "1",
-          "text": "`plan-state enlist --repo <path> --project <owner>/<name> --url <base>` exists; with `--write` it writes the seven entries of the plan's \"The files written\" table under the target checkout, and without it prints what it would write and changes no file."
+          "text": "`plan-state enlist --repo <path> --project <owner>/<name> --url <base>` exists; with `--write` it writes the seven entries of the plan's \"The files written\" table under the target checkout, and without it prints what it would write and changes no file. `--project` may be omitted, resolving from the target checkout's GitHub remote as `import` does; with neither the option nor a remote the command exits 2 naming `--project`."
         },
         {
           "id": "2",
@@ -2949,7 +2949,7 @@
         },
         {
           "id": "3",
-          "text": "The command's report lists every path written, kept or skipped, each with its reason, and the command exits non-zero when a path it was told to write could not be written."
+          "text": "The command's report lists every path written, kept or skipped, each with its reason, and its exit codes are `src/model/cli.ts`'s own: 0 clean, 1 a failure, 2 usage. A path the command was told to write and could not write exits 1."
         },
         {
           "id": "4",
@@ -2993,11 +2993,19 @@
         },
         {
           "id": "14",
-          "text": "`plan-state` with no command lists `enlist` and its options in its usage text, and the service repository's own documentation describes it where `import`, `check` and `render` are described."
+          "text": "`plan-state` with no command lists `enlist` in its `commands:` list and its options in `options:`, in `usage()`'s existing shape, and the service repository's `README.md`, section \"The state file and `plan-state`\", describes `enlist` beside `import`, `check` and `render`."
         },
         {
           "id": "15",
           "text": "No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each named in the pull request. `npm run build`, `npm test`, `npm run lint` and `npm run format` pass in the service repository, and `npm run check`, `npm test`, `npm run lint` and `npm run format` pass in majodali/project-orchestrator for child 2."
+        },
+        {
+          "id": "16",
+          "text": "One copy of the `.mcp.json` shape: the service repository already carries it at `docs/mcp-enlistment.template.json`. A test asserts the file the command writes equals that template with `url` substituted, so the two cannot drift (RU-012, one canonical copy)."
+        },
+        {
+          "id": "17",
+          "text": "`docs/backlog.md` is written only where the target checkout has no `orchestration/state.json`; where the state file exists the Backlog is the service's rendering, and the command keeps it and reports it kept, naming the state file as the reason. A test covers both cases."
         }
       ],
       "complexity": {
@@ -3006,13 +3014,22 @@
         "at": "2026-12-29T21:01:00Z",
         "by": "T1334"
       },
+      "questions": [
+        "Does `plan-state enlist` write every file steps 3, 4, 8 and 10 of onboarding a project ask a session to write by hand, and no file beyond the seven the plan's table names?",
+        "Over a checkout that already holds some of those paths, is each one kept unchanged and reported as kept, and does a second run write nothing at all?",
+        "Does the written tree carry no token and no `trig_` identifier, and does the service package still name no host under `src/`?",
+        "Do `enlist --write`, `import --write` and `check` run in that order over a fixture checkout with no violation reported?",
+        "Does `docs/process/onboarding.md` name the command at steps 3, 4, 8 and 10 and still say which files stay a session's or the owner's?",
+        "Did either child write a vendored file, edit a workflow it did not write, or weaken an assertion in an existing test?",
+        "Is the `.mcp.json` the command writes the same shape as `docs/mcp-enlistment.template.json`, with no second copy of that shape left to drift?"
+      ],
       "after": [],
       "hold": null,
       "start": "auto",
-      "nextStep": "execute",
+      "nextStep": "break down",
       "docs": {
         "plan": "docs/plans/p6-n089-enlistment-command.md",
-        "spec": null
+        "spec": "docs/specs/p6-n089-enlistment-command.md"
       },
       "added": "2026-12-29T20:49:26Z",
       "done": null,
@@ -57003,7 +57020,7 @@
       "id": "T1336",
       "node": "P6-N089",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtMXi59zxSiKEyeVUc",
@@ -57012,13 +57029,19 @@
         "out": null
       },
       "opened": "2026-12-29T21:05:00Z",
-      "closed": null,
+      "closed": "2026-12-29T21:16:56Z",
       "base": "da10db98e2cd27a69779fefc24b48a749830332c",
-      "ref": null,
-      "pr": null,
-      "summary": "Specify P6-N089: settle the criteria at execute depth, the fence, the acceptance check, the tools and whether the node executes or breaks down, from the plan document.",
+      "ref": "672831e",
+      "pr": "majodali/project-orchestrator#356",
+      "summary": "Specified P6-N089: the two children as field values, two derived fences added (p6-n089-enlist, p6-n089-onboarding-page), the evidence each criterion is met by, and seven questions for the check node. Two criteria added, three refined. The node offers break down: its children are in two repositories. No asks; D808 and D809 stay parked.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Specification of P6-N089, one command that writes a new project's enlistment files",
+          "path": "docs/specs/p6-n089-enlistment-command.md"
+        }
+      ]
     },
     {
       "id": "T1337",
@@ -74857,6 +74880,26 @@
         "node": "P6-N088"
       },
       "text": "git push rejected for email privacy: the session's default commit email is the owner's address. No role page or hook says to commit as 576567+majodali@users.noreply.github.com."
+    },
+    {
+      "id": "IE-382",
+      "at": "2026-12-29T21:16:56Z",
+      "source": "session",
+      "by": "session_015Vm2MtMXi59zxSiKEyeVUc",
+      "place": {
+        "node": "P6-N089"
+      },
+      "text": "fence_add refused: \"main moved ... 2 attempts over 15321ms, the branch kept moving. Nothing was committed\". The same call with the same idempotency key succeeded on retry."
+    },
+    {
+      "id": "IE-383",
+      "at": "2026-12-29T21:16:56Z",
+      "source": "session",
+      "by": "session_015Vm2MtMXi59zxSiKEyeVUc",
+      "place": {
+        "node": "P6-N089"
+      },
+      "text": "Specifying a node whose repository is another repo needed a read-only clone of it: the claim envelope names no file of that repository, and criteria 14 and 16 turn on two files in it."
     }
   ],
   "flows": {

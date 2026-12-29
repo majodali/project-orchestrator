@@ -62,6 +62,7 @@ Gated nodes:
 
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
 - One standard set of copied session files for every project (P6-N088) [specified]
+- One command that writes a new project's enlistment files (P6-N089) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - One fire per offered step when two fire checks run together (P2-N316) [majodali/project-orchestrator-service] [planned]
 - Heartbeat ticks started by a fifteen-minute schedule (P2-N318) [majodali/project-orchestrator-service] [planned]
@@ -70,7 +71,6 @@ Gated nodes:
 
 - vivace-logic's plan as a state file (P6-N080) [majodali/vivace-logic] [identified] — T1337
 - Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service] [planned] — T1338
-- One command that writes a new project's enlistment files (P6-N089) [majodali/project-orchestrator-service] [planned] — T1336
 
 ## In progress, children carry the work
 
@@ -1562,9 +1562,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   Any orchestrated repository is given the standard set of hooks, guard and role pages by the vendoring generator without being listed in it, so onboarding a project changes nothing in this repository.
   [plan](plans/p6-n088-standard-vendored-set.md), [spec](specs/p6-n088-standard-vendored-set.md) · 2 open decisions
   Note: Added at the owner's instruction, 2026-12-29 ("If there are any changes we could make simply, immediately then we can include them now. Otherwise, any changes should be handled by their own nodes."), on the attached assistant's review of docs/process/onboarding.md (pull request majodali/project-orchestrator#351) for steps that could be automated. Today plugin/scripts/lib/vendor-cost-hook.ts's VENDORED_FILES needs an entry per consumer, and vendor_cost_hook.ts refuses any other repository; that is onboarding step 5, the one change this repository makes per project (P6-N082 for majodali/vivace-logic). Criteria for the plan step to refine: 1. One named standard set, majodali/vivace-logic's list today, serves any consumer with no entry; a consumer keeps an entry only where it differs, as majodali/project-orchestrator-service does. 2. The closure test covers the standard set: every relative import of a copied file is copied. 3. The test that an unknown consumer is refused is replaced by one that the standard set is used, named in the pull request as an expectation the new behaviour forces. 4. docs/process/onboarding.md's step 5 says no change is needed here. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run check, npm test, lint and format pass.
-- **One command that writes a new project's enlistment files** (P6-N089, planned) [majodali/project-orchestrator-service]
+- **One command that writes a new project's enlistment files** (P6-N089, specified) [majodali/project-orchestrator-service]
   A plan-state command writes an incoming repository's enlistment files and a starter Backlog, touching no file already in the checkout and writing no secret value, so a session onboards the project in one pull request.
-  [plan](plans/p6-n089-enlistment-command.md) · 2 open decisions
+  [plan](plans/p6-n089-enlistment-command.md), [spec](specs/p6-n089-enlistment-command.md) · 2 open decisions
   Note: Added at the owner's instruction, 2026-12-29 ("If there are any changes we could make simply, immediately then we can include them now. Otherwise, any changes should be handled by their own nodes."), on the attached assistant's review of docs/process/onboarding.md (pull request majodali/project-orchestrator#351) for steps that could be automated. Steps 3, 4, 8 and 10 of docs/process/onboarding.md are files a session writes by hand from the guide: .mcp.json, .claude/settings.json, a private package.json for a project that is not a Node project (D787), the CI job for the service-owned-file guard, CLAUDE.md's orchestration block, a Backlog in the importer's shape, and orchestration/orchestrator.json with the fire section and mergeRule owner-approves (D788). Criteria for the plan step to refine: 1. plan-state gains a command, given owner/repo, that writes those files in a target checkout, leaving every existing file unchanged unless told, and lists what it wrote. 2. Its output passes plan-state check after import, and its .mcp.json and settings match how we work's "Enlisting a repository" exactly; a test compares them. 3. No token or secret value is written; the fire section carries secret names under agent/project-orchestrator/<repo>/<role> and placeholders for the trig identifiers. 4. docs/process/onboarding.md, in majodali/project-orchestrator, names the command at those steps, as a child node there. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run build, npm test, lint and format pass.
 
 ## Decisions taken
