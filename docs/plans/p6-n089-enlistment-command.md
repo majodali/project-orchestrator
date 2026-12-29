@@ -1,17 +1,20 @@
 # One command that writes a new project's enlistment files (P6-N089)
 
-Status: planned (T1334, 2026-12-29). Child of P6-N001, added at the
-owner's instruction, 2026-12-29 ("If there are any changes we could
-make simply, immediately then we can include them now. Otherwise, any
-changes should be handled by their own nodes."). Reader: the owner,
-and any session doing one of the two children below; it assumes
-[how we work](../process/how-we-work.md) and
-[onboarding a project](../process/onboarding.md), which is pull
-request majodali/project-orchestrator#351, open and unmerged at this
-writing. Sources: the node's note, neither restated nor reopened
-here; majodali/project-orchestrator-service at `e9c51ed`, read from a
-read-only clone on 2026-12-29; and this repository at `d7606d0`, with
-its service pin `5f32b40`.
+Status: broken down (T1339, 2026-12-29), planned by T1334 and
+specified by T1336, whose
+[specification](../specs/p6-n089-enlistment-command.md) fixes the two
+children below; all three steps ran on 2026-12-29. Child of P6-N001,
+added at the owner's instruction, 2026-12-29 ("If there are any
+changes we could make simply, immediately then we can include them
+now. Otherwise, any changes should be handled by their own nodes.").
+Reader: the owner, and any session doing one of the two children
+below; it assumes [how we work](../process/how-we-work.md) and
+[onboarding a project](../process/onboarding.md), which pull request
+majodali/project-orchestrator#351 brought to main on 2026-12-29,
+after the plan step wrote this. Sources: the node's note, neither
+restated nor reopened here; majodali/project-orchestrator-service at
+`e9c51ed`, read from a read-only clone on 2026-12-29; and this
+repository at `d7606d0`, with its service pin `5f32b40`.
 
 ## Outcome
 
@@ -121,30 +124,52 @@ whether the page changes or the command does.
 ## The children
 
 Two, because a child writes to one repository and this node's work is
-in the service repository.
+in the service repository. T1339 entered both on 2026-12-29, under
+this node's `break down` step, from the field values
+[the specification](../specs/p6-n089-enlistment-command.md) fixes;
+their identifiers and titles are below. Each child carries this plan
+and that specification as its own documents.
 
-### 1. The command in `plan-state`
+### P6-N090 — The enlistment command in `plan-state`
 
 Repository: majodali/project-orchestrator-service. The command, its
-templates, its report and its tests, as above. Criteria: 1 to 10 and
-12 to 14 of this node's list.
+templates, its report and its tests, as above. Criteria 1 to 10, 12
+to 14, 16 and 17 of this node's list, entered verbatim with their own
+identifiers. Entered `specified`, so it offers `execute` next: the
+specification is its criteria list and no further planning is wanted.
+Fence `p6-n089-enlist`, derived from `service-repo` and narrowed to
+`src/`, `test/`, `docs/` and `README.md`. Estimate 180 minutes. It
+waits on nothing.
 
-### 2. Onboarding a project names the command
+### P6-N091 — Onboarding a project names the enlistment command
 
-Repository: majodali/project-orchestrator. After child 1.
+Repository: majodali/project-orchestrator, this one.
 `docs/process/onboarding.md` names the command at steps 3, 4, 8 and
 10, says which files it writes and which stay a session's or the
 owner's, carries the address a session passes as `--url`, and moves
-P6-N089 out of "Simplifications planned". Criterion 11. It waits on
-child 1 so the page describes a command that exists.
+P6-N089 out of "Simplifications planned". Criterion 11, entered
+verbatim. Entered `specified`, offering `execute`. Fence
+`p6-n089-onboarding-page`, that one file. Estimate 30 minutes. It
+waits on P6-N090, so the page describes a command that exists.
 
-Child 2 waits on child 1; nothing else here waits on anything. Both
+Criterion 15 is on neither child. Each child's pull request runs its
+own repository's commands, and the rest of it — no assertion in an
+existing test removed or weakened — is question 6 of this node's own
+check node.
+
+P6-N091 waits on P6-N090; nothing else here waits on anything. Both
 repositories are in this project's permanently approved scope
 (RU-016), so neither child asks the owner for a grant, and neither
 starts by approval (D204: no credential, no setting of the owner's,
 no spending).
 
 ## Criteria
+
+The node's `criteria` field carries seventeen: the fifteen below with
+1, 3 and 14 refined, and 16 and 17 added, by the specification
+(T1336), which records each of the five under its *Departures from
+the plan*. The children carry the seventeen between them, as *The
+children* above says.
 
 1. `plan-state enlist --repo <path> --project <owner>/<name> --url <base>`
    exists; with `--write` it writes the seven entries of the table in
