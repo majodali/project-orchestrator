@@ -45,8 +45,20 @@ the first call (6 before 8). Reach comes before firing (8 before 10).
 ## The coordinating plan's node
 
 Onboard a project as a node in this repository's plan, under the line
-it serves (P6 for Allegro's projects), with one child per step a
-session does. P6-N079's six children are the pattern. Steps that touch
+it serves (P6 for Allegro's projects). The owner's words that add the
+node also grant the repository (step 1), so the grant is not a
+separate decision later. The node has four children:
+
+1. The state file (step 3), in the incoming repository.
+2. The generator's entry (step 5), in this repository.
+3. The session instructions, the guard and the enlistment (steps 4
+   and 8) in one pull request in the incoming repository, after 1 and
+   2.
+4. The fire settings and one node through the loop (steps 10 and 11),
+   in the incoming repository, after 3.
+
+P6-N079, the first such node, has six children; steps 4 and 8, and
+10 and 11, were separate there. Steps that touch
 the incoming repository carry `repository: <owner>/<repo>`. A fired
 session never adds a second repository: a change in the incoming
 repository is its own child there. Children that need an owner action
@@ -63,9 +75,10 @@ onboarding node and its children.
 ### 2. Install the GitHub App (owner)
 
 The service commits as its GitHub App. One account-level installation
-serves every repository in the account, if it was set up for all
-repositories. Otherwise add the repository to the installation. The
-service's runbook covers this as O3.
+serves every repository in the account. If the installation is set to
+"All repositories", this step needs nothing; if it is set to selected
+repositories, add the repository. The service's runbook covers this as
+O3.
 
 ### 3. The state file (incoming project)
 
@@ -198,3 +211,19 @@ of its own.
   starts it again (P2-N318).
 - The `/mcp` address with no project is retired. Every call names
   `/mcp/<owner>/<repo>`.
+
+## Simplifications planned
+
+Three nodes remove steps from this page. Until each is done, the step
+stands as written above.
+
+- P6-N087: the deployment reads the projects it serves from a checked
+  file here, so step 6 is a merged pull request with no Deploy.
+- P6-N088: the generator gives any project the standard set of copied
+  files, so step 5 needs no change in this repository.
+- P6-N089: one `plan-state` command writes the incoming project's
+  enlistment files and a starter Backlog, for steps 3, 4, 8 and 10.
+
+The owner's own steps stay: the grant, the GitHub App if it is not
+set to all repositories, the cloud environment, and the scheduled
+tasks' tokens.
