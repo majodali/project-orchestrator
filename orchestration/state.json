@@ -2866,45 +2866,52 @@
       "kind": "work",
       "title": "Projects served from a checked list, with no deploy to add one",
       "outcome": "The deployment reads the repositories it serves from orchestration/projects.json in majodali/project-orchestrator, so adding a project is a merged pull request there and no Deploy.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
+      "fence": "service-repo",
       "criteria": [
         {
           "id": "1",
-          "text": "One module resolves the served list: the file at `orchestration/projects.json`, read from the anchor repository's default-branch head through the same `CommitReader` the settings file uses, a 404 answered as null and never thrown past, with the reader and the environment injectable so no test reaches git."
+          "text": "One module, `src/projectList.ts`, resolves the served list (specification §2): the file at `orchestration/projects.json`, read from the anchor repository's default-branch head through the same `CommitReader` the settings file uses, a 404 answered as null and never thrown past, with the reader, the environment, the clock and the memo injectable so no test reaches git or shares the module memo.",
+          "test": "npm test -- projectList"
         },
         {
           "id": "2",
-          "text": "The anchor is the first item of `MCP_PROJECTS`, is always served whether or not the file lists it, and `service_identity` answers the anchor, the source the list came from (`file` or `environment`) and, for the file, the commit it was read at."
+          "text": "The anchor is the first item of the environment list as `loadProjectList` resolves it, so `MCP_PROJECT` alone names one (§4); it is always in the resolved list whether or not the file lists it; `firstProject` answers it; and `service_identity` answers `projectsAnchor`, `projectsSource` (`file` or `environment`), `projectsSha` and `projectsFallback`.",
+          "test": "npm test -- httpApp"
         },
         {
           "id": "3",
-          "text": "The file wins when it exists and parses. Absent, the environment list stands, and a test shows today's behaviour unchanged down to the refusal texts."
+          "text": "The file wins when it exists and parses. Absent, the environment list stands, and a test shows today's behaviour unchanged down to the refusal texts (§5). `src/projects.ts` keeps its signatures and its eleven tests unchanged.",
+          "test": "npm test -- projectList"
         },
         {
           "id": "4",
-          "text": "A file that is not an object, carries no `projects` array, or carries an item that is not `owner/repo`, a duplicate or an empty array refuses every call naming the file and what was required (RU-013), with no fallback. A key the schema does not name is ignored. Tests show each refusal."
+          "text": "A file that is not valid JSON, is not an object, carries no `projects` array, or carries an empty array, more than 50 items, an item that is not `owner/repo`, or a duplicate refuses every call naming the file, the commit and what was required (RU-013), with no fallback. A key the schema does not name is ignored. Tests show each refusal.",
+          "test": "npm test -- projectList"
         },
         {
           "id": "5",
-          "text": "A read that fails other than 404 uses the environment list, names that fallback in `service_identity` and the write log, and serves the call. A test shows it."
+          "text": "A read that fails other than 404 uses the environment list, names that fallback in `service_identity` and on a `project-list` line from `src/model/writeLog.ts` — a line of its own, never a field on `write-step` (§8) — and serves the call. A test shows it.",
+          "test": "npm test -- projectList"
         },
         {
           "id": "6",
-          "text": "A path outside the resolved list is refused as today, the refusal naming the path and the list's file when the file supplied the list; no installation token is minted for that repository and nothing in it is read (P2-N026, criterion 3). All four call sites — `httpApp`'s `resolveProject`, the webhook's two handlers and the view's `resolveProject` — read the one resolver."
+          "text": "A path outside the resolved list is refused as today, the refusal naming the path, and the list's file and commit when the file supplied the list; no installation token is minted for that repository and nothing in it is read (P2-N026, criterion 3). All five readers — `httpApp`'s `resolveProject`, the webhook's two handlers, and the view's `resolveProject` and `firstProject`, the reader the plan's four missed — read the one resolution, which the request-scope middleware sets for `/mcp/`, view and webhook paths only (§3, §9). A reader that finds none answers 500 naming the route, never falling back quietly."
         },
         {
           "id": "7",
-          "text": "The resolved list is memoised per instance for 60 seconds. The GitHub calls a served `/mcp` call adds, warm and cold, are measured with the request-scope counters and recorded in the pull request, whichever way the number falls (RU-019)."
+          "text": "The resolved list is memoised per instance for 60 seconds — a refusal and a fallback as well as a success — and a request arriving while a resolve is in flight awaits that same promise (§6). The GitHub calls a served `/mcp` call adds, warm and cold, are measured with the request-scope counters and recorded in the pull request, whichever way the number falls (RU-019)."
         },
         {
           "id": "8",
-          "text": "The preview is unchanged: its anchor carries no such file, so `PREVIEW_MCP_PROJECTS` stands, and a test holds that open."
+          "text": "The preview is unchanged: its anchor carries no such file, so `PREVIEW_MCP_PROJECTS` stands, `RESETTABLE_PROJECTS` is untouched, and a test holds that open.",
+          "test": "npm test -- projectList"
         },
         {
           "id": "9",
-          "text": "`docs/runbook.md`'s \"Adding a project\" says the file is the list, the variable is the anchor and the fallback, which wins, that adding a project is a merged pull request with no Deploy, that the list can be up to 60 seconds stale, and who may change the file."
+          "text": "`docs/runbook.md`'s \"Adding a project\" says the file is the list, the variable is the anchor and the fallback, which wins, that adding a project is a merged pull request with no Deploy, that the list can be up to 60 seconds stale, and who may change the file — that nothing in GitHub enforces it today, decision D810 holding the question of a required check."
         },
         {
           "id": "10",
@@ -2912,7 +2919,7 @@
         },
         {
           "id": "11",
-          "text": "No assertion in an existing test is removed or weakened. An expectation a new behaviour forces may be updated, each one named in the pull request. `npm run build`, `npm test`, lint and format pass."
+          "text": "No assertion in an existing test is removed or weakened. An expectation a new behaviour forces may be updated, each one named in the pull request. `/health` and `/` answer as today and make no GitHub call. `npm run build`, `npm test`, lint and format pass."
         }
       ],
       "complexity": {
@@ -2927,7 +2934,7 @@
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p6-n087-projects-from-a-checked-list.md",
-        "spec": null
+        "spec": "docs/specs/p6-n087-projects-from-a-checked-list.md"
       },
       "added": "2026-12-29T20:48:20Z",
       "done": null,
@@ -57261,7 +57268,7 @@
       "id": "T1338",
       "node": "P6-N087",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MqFrJwj3aVmg4NUf81",
@@ -57270,13 +57277,19 @@
         "out": null
       },
       "opened": "2026-12-29T21:10:42Z",
-      "closed": null,
+      "closed": "2026-12-29T21:24:17Z",
       "base": "211f237709c60f9e0eac8447a2152c83ca2aac90",
       "ref": null,
-      "pr": null,
-      "summary": "Specify P6-N087: refine the eleven criteria to the depth the execute step needs, set the fence, the acceptance check and next, and record where the served list's file is read and who may change it.",
+      "pr": "majodali/project-orchestrator#357",
+      "summary": "Specified: the list resolves once per request in httpApp's existing middleware, carried on the request scope, so the five readers stay synchronous and /health stays free; the anchor is the environment list's first item; a project-list log line names a fallback. Corrects criterion 6 — five readers, not four. Fence service-repo, next execute.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "Specification: Projects served from a checked list",
+          "path": "docs/specs/p6-n087-projects-from-a-checked-list.md"
+        }
+      ]
     },
     {
       "id": "T1339",
@@ -70526,6 +70539,23 @@
       "rationale": "Asked by T1337 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D814",
+      "node": "P6-N087",
+      "question": "Which project do the view's old single-project paths (`/view/node/:id`, `/view/task/:id`, `/view/version`) redirect to once `orchestration/projects.json` lists some repository other than the anchor first? The specification settles on the anchor (§4), because it is the one repository always served and the file's order is an annotation of a list, not a statement about where a bookmark goes. The two are the same value until the file's first item differs from `MCP_PROJECTS`'.",
+      "options": [
+        "The anchor, MCP_PROJECTS' first item, as the specification settles it",
+        "The resolved list's first item, so the file's own order decides the redirect",
+        "Keep the anchor and add a `first` key to the file, so the owner names the redirect target there"
+      ],
+      "default": "The anchor, MCP_PROJECTS' first item, as the specification settles it",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1338 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
@@ -75212,6 +75242,26 @@
         "node": "P6-N087"
       },
       "text": "task_close for T1338 on P6-N087 (specify) refused at 2026-12-29T21:23:18Z: refused: main moved from af2a81bcf672a59c1d70a3c46b00775266456123 since it was read; 2 attempts over 18709ms, the branch kept moving. Nothing was committed; try agai"
+    },
+    {
+      "id": "IE-388",
+      "at": "2026-12-29T21:24:17Z",
+      "source": "session",
+      "by": "session_015Vm2MqFrJwj3aVmg4NUf81",
+      "place": {
+        "node": "P6-N087"
+      },
+      "text": "task_open was refused once, \"main moved ... the branch kept moving\" after 2 attempts over 16.5s, and landed on a manual retry with the same key; three sessions were writing at once."
+    },
+    {
+      "id": "IE-389",
+      "at": "2026-12-29T21:24:17Z",
+      "source": "session",
+      "by": "session_015Vm2MqFrJwj3aVmg4NUf81",
+      "place": {
+        "node": "P6-N087"
+      },
+      "text": "task_close answered \"Internal Server Error\" after it had merged the pull request but before it committed the close; plan_read showed the task still open, and the same write with the same key landed."
     }
   ],
   "flows": {
