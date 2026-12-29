@@ -2792,21 +2792,74 @@
       "id": "P6-N087",
       "kind": "work",
       "title": "Projects served from a checked list, with no deploy to add one",
-      "outcome": "The deployment reads which repositories it serves from a file in the coordinating repository, so adding a project is a merged pull request, not a repository variable and a Deploy.",
-      "stage": "identified",
+      "outcome": "The deployment reads the repositories it serves from orchestration/projects.json in majodali/project-orchestrator, so adding a project is a merged pull request there and no Deploy.",
+      "stage": "planned",
       "parent": "P6-N001",
       "repository": "majodali/project-orchestrator-service",
+      "criteria": [
+        {
+          "id": "1",
+          "text": "One module resolves the served list: the file at `orchestration/projects.json`, read from the anchor repository's default-branch head through the same `CommitReader` the settings file uses, a 404 answered as null and never thrown past, with the reader and the environment injectable so no test reaches git."
+        },
+        {
+          "id": "2",
+          "text": "The anchor is the first item of `MCP_PROJECTS`, is always served whether or not the file lists it, and `service_identity` answers the anchor, the source the list came from (`file` or `environment`) and, for the file, the commit it was read at."
+        },
+        {
+          "id": "3",
+          "text": "The file wins when it exists and parses. Absent, the environment list stands, and a test shows today's behaviour unchanged down to the refusal texts."
+        },
+        {
+          "id": "4",
+          "text": "A file that is not an object, carries no `projects` array, or carries an item that is not `owner/repo`, a duplicate or an empty array refuses every call naming the file and what was required (RU-013), with no fallback. A key the schema does not name is ignored. Tests show each refusal."
+        },
+        {
+          "id": "5",
+          "text": "A read that fails other than 404 uses the environment list, names that fallback in `service_identity` and the write log, and serves the call. A test shows it."
+        },
+        {
+          "id": "6",
+          "text": "A path outside the resolved list is refused as today, the refusal naming the path and the list's file when the file supplied the list; no installation token is minted for that repository and nothing in it is read (P2-N026, criterion 3). All four call sites — `httpApp`'s `resolveProject`, the webhook's two handlers and the view's `resolveProject` — read the one resolver."
+        },
+        {
+          "id": "7",
+          "text": "The resolved list is memoised per instance for 60 seconds. The GitHub calls a served `/mcp` call adds, warm and cold, are measured with the request-scope counters and recorded in the pull request, whichever way the number falls (RU-019)."
+        },
+        {
+          "id": "8",
+          "text": "The preview is unchanged: its anchor carries no such file, so `PREVIEW_MCP_PROJECTS` stands, and a test holds that open."
+        },
+        {
+          "id": "9",
+          "text": "`docs/runbook.md`'s \"Adding a project\" says the file is the list, the variable is the anchor and the fallback, which wins, that adding a project is a merged pull request with no Deploy, that the list can be up to 60 seconds stale, and who may change the file."
+        },
+        {
+          "id": "10",
+          "text": "`docs/runbook.md`'s \"Adding a scheduled task\" (O2) states the `agent/project-orchestrator` prefix rule from `template.yaml`'s `ReadFireTokens`, gives `agent/project-orchestrator/<repo>/<role>` as the form for another repository, and leaves both names in use today inside the rule."
+        },
+        {
+          "id": "11",
+          "text": "No assertion in an existing test is removed or weakened. An expectation a new behaviour forces may be updated, each one named in the pull request. `npm run build`, `npm test`, lint and format pass."
+        }
+      ],
+      "complexity": {
+        "level": 3,
+        "basis": "estimate",
+        "at": "2026-12-29T21:06:44Z",
+        "by": "T1332"
+      },
       "after": [],
       "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": null,
+        "plan": "docs/plans/p6-n087-projects-from-a-checked-list.md",
         "spec": null
       },
       "added": "2026-12-29T20:48:20Z",
       "done": null,
-      "note": "Added at the owner's instruction, 2026-12-29 (\"If there are any changes we could make simply, immediately then we can include them now. Otherwise, any changes should be handled by their own nodes.\"), on the attached assistant's review of docs/process/onboarding.md (pull request majodali/project-orchestrator#351) for steps that could be automated.\n\nToday a project is served only once the owner adds it to the MCP_PROJECTS repository variable (PREVIEW_MCP_PROJECTS for the preview) and runs Deploy (template.yaml's McpProjects parameter). That is onboarding step 6 and the only one that needs a deploy.\n\nCriteria for the plan step to refine:\n1. The served list is read from one checked file in majodali/project-orchestrator, at head, cached as the settings file is; a repository absent from it is refused as today, naming the list's file.\n2. The list keeps the owner's control: the file is merged only by the owner, by CODEOWNERS or the merge rule, and the plan step records which.\n3. MCP_PROJECTS keeps working until the file exists, and the runbook's \"Adding a project\" says which wins; the preview's list is handled the same way.\n4. The runbook's \"Adding a scheduled task\" example secret name is corrected to agent/project-orchestrator/<repo>/<role>, the only prefix the execution role reads.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run build, npm test, lint and format pass."
+      "note": "Added at the owner's instruction, 2026-12-29 (\"If there are any changes we could make simply, immediately then we can include them now. Otherwise, any changes should be handled by their own nodes.\"), on the attached assistant's review of docs/process/onboarding.md (pull request majodali/project-orchestrator#351) for steps that could be automated.\n\nToday a project is served only once the owner adds it to the MCP_PROJECTS repository variable (PREVIEW_MCP_PROJECTS for the preview) and runs Deploy (template.yaml's McpProjects parameter). That is onboarding step 6 and the only one that needs a deploy.\n\nCriteria for the plan step to refine:\n1. The served list is read from one checked file in majodali/project-orchestrator, at head, cached as the settings file is; a repository absent from it is refused as today, naming the list's file.\n2. The list keeps the owner's control: the file is merged only by the owner, by CODEOWNERS or the merge rule, and the plan step records which.\n3. MCP_PROJECTS keeps working until the file exists, and the runbook's \"Adding a project\" says which wins; the preview's list is handled the same way.\n4. The runbook's \"Adding a scheduled task\" example secret name is corrected to agent/project-orchestrator/<repo>/<role>, the only prefix the execution role reads.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run build, npm test, lint and format pass.",
+      "estimateMinutes": 150
     },
     {
       "id": "P6-N088",
@@ -56842,7 +56895,7 @@
       "id": "T1332",
       "node": "P6-N087",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MtfoZ2MNbPHxCVtLaU",
@@ -56851,13 +56904,19 @@
         "out": null
       },
       "opened": "2026-12-29T20:49:49Z",
-      "closed": null,
+      "closed": "2026-12-29T21:06:44Z",
       "base": "a50e64b5094264a3d7c69e906b03b811705efadb",
       "ref": null,
-      "pr": null,
-      "summary": "Plan P6-N087: the served project list read from a checked file in the coordinating repository, so adding a project is a merged pull request rather than a repository variable and a Deploy. Deliver title, outcome, criteria, estimate and a plan document.",
+      "pr": "majodali/project-orchestrator#354",
+      "summary": "Planned: the served list reads orchestration/projects.json from the anchor repository's head, the anchor being MCP_PROJECTS' first item and always served; the file wins, the variable is the fallback, a malformed file refuses. Eleven criteria, the preview unchanged, no Deploy and no .github change. Two parked asks.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The plan: projects served from a checked list",
+          "path": "docs/plans/p6-n087-projects-from-a-checked-list.md"
+        }
+      ]
     },
     {
       "id": "T1333",
@@ -70074,6 +70133,39 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D810",
+      "node": "P6-N087",
+      "question": "What keeps orchestration/projects.json the owner's to change? A fence does not: the fence check fires only on an execute close and only when the node has one, and fenceRequired is absent from this project's settings.",
+      "options": [
+        "a required check in majodali/project-orchestrator failing a pull request that changes the file and whose author is not the owner, built as its own node there",
+        "CODEOWNERS on the path plus branch protection requiring a code-owner review, with the owner's own bypass",
+        "convention only: the runbook, this plan and CLAUDE.md say the file is the owner's"
+      ],
+      "default": "a required check in majodali/project-orchestrator failing a pull request that changes the file and whose author is not the owner, built as its own node there",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1332 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D811",
+      "node": "P6-N087",
+      "question": "Who writes the first orchestration/projects.json? It must list exactly what MCP_PROJECTS holds at its merge, or a project stops being served, and only the owner can read that variable.",
+      "options": [
+        "the owner's own pull request, after this node's change merges",
+        "a session writes it from orchestration/orchestrator.json's fire.repositories and the owner checks it against the variable before merging"
+      ],
+      "default": "the owner's own pull request, after this node's change merges",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1332 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
@@ -74653,6 +74745,16 @@
         "node": "P6-N089"
       },
       "text": "P6-N089's note names docs/process/onboarding.md, which exists only in open pull request #351; the plan had to be read from that branch, not from main."
+    },
+    {
+      "id": "IE-379",
+      "at": "2026-12-29T21:06:44Z",
+      "source": "session",
+      "by": "session_015Vm2MtfoZ2MNbPHxCVtLaU",
+      "place": {
+        "node": "P6-N087"
+      },
+      "text": "Planning a node whose repository is the service meant reading that code, which is outside this session's GitHub scope; it took an anonymous read-only clone."
     }
   ],
   "flows": {
