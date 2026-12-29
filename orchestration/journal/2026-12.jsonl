@@ -7166,3 +7166,4 @@
 {"ts":"2026-12-29T21:01:00Z","event":"step-offered","node":"P6-N089","step":"specify"}
 {"event":"merge-watch","ts":"2026-12-29T21:01:05Z","repository":"majodali/project-orchestrator","sha":"90da59b4b47cded67743c73e2aa41a741ba2d85e","pr":"majodali/project-orchestrator#353","node":"P6-N089","task":"T1334","session":"session_015Vm2Mrx5HXtNPAX7PAHuUe"}
 {"ts":"2026-12-29T21:03:56Z","event":"fired","node":"P6-N088","step":"specify","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","session":"the heartbeat","offeredForSeconds":199}
+{"ts":"2026-12-29T21:03:56Z","event":"fired-session","node":"P6-N088","step":"specify","task":"trig_01EL3D7C5ZaAcmCnvGVUAoxd","sessionId":"cse_015Vm2MuXW19NQvj3sqeu5KT","sessionUrl":"https://claude.ai/code/cse_015Vm2MuXW19NQvj3sqeu5KT"}
