@@ -2866,13 +2866,13 @@
       "kind": "work",
       "title": "One standard set of copied session files for every project",
       "outcome": "Any orchestrated repository is given the standard set of hooks, guard and role pages by the vendoring generator without being listed in it, so onboarding a project changes nothing in this repository.",
-      "stage": "planned",
+      "stage": "specified",
       "parent": "P6-N001",
       "repository": null,
       "criteria": [
         {
           "id": "c1",
-          "text": "plugin/scripts/lib/vendor-cost-hook.ts exports a named standard set holding the fourteen paths majodali/vivace-logic carries on main at this node's start: the cost hook and its library, the session start hook and the six libraries its imports reach, the service-owned-file guard and its library, and the three role pages."
+          "text": "plugin/scripts/lib/vendor-cost-hook.ts exports STANDARD_VENDORED_FILES, holding the fourteen paths majodali/vivace-logic carries on main at this node's start: the cost hook and its library, the session start hook and the six libraries its imports reach, the service-owned-file guard and its library, and the three role pages. The specification names each path."
         },
         {
           "id": "c2",
@@ -2880,27 +2880,27 @@
         },
         {
           "id": "c3",
-          "text": "A resolver in the same module answers, for any repository, the files to vendor and whether they came from the standard set or from that repository's own entry. vendor_cost_hook.ts and the tests read it; nothing picks a file list out of VENDORED_FILES directly."
+          "text": "vendoredSet(repository), in the same module, answers for any repository the files to vendor and whether the standard set or that repository's own entry served them, and owns the <owner>/<name> shape test. vendor_cost_hook.ts and the tests read it; no caller outside the module indexes VENDORED_FILES or matches the name pattern itself."
         },
         {
           "id": "c4",
-          "text": "A test asserts the standard set is closed under relative import: unclosedImports over it answers an empty map. The three closure tests on main still assert what they assert today, vivace-logic's now reading the set the resolver answers for it."
+          "text": "A test asserts the standard set is closed under relative import: unclosedImports over STANDARD_VENDORED_FILES answers an empty map. The three closure tests on main still assert what they assert today — vivace-logic's fourteen close, the service's two close, methodology-tools' eleven do not (RU-019, D794) — vivace-logic's now reading the set vendoredSet answers for it, with source \"standard\"."
         },
         {
           "id": "c5",
-          "text": "vendor_cost_hook.ts vendors, and --check checks, a repository with no entry of its own, using the standard set, and its message names which of the two sets it used and how many files. A repository argument not of the shape <owner>/<name> is refused, exit 1, with a message naming the argument."
+          "text": "vendor_cost_hook.ts vendors, and --check checks, a repository with no entry of its own, using the standard set. Every message that reports a file count names which of the two sets it used and how many files. A repository argument not of the shape <owner>/<name> is refused, exit 1, with a message naming the argument."
         },
         {
           "id": "c6",
-          "text": "The test that an unknown consumer repository is refused is replaced by two: one that a repository with no entry is given the standard set, one that a malformed name is still refused. The pull request names this as the expectation the new behaviour forces."
+          "text": "The CLI test \"fails with a message naming the unknown consumer when it is not a known repository\" is replaced by two: one that a well-formed repository with no entry is vendored the standard set, exit 0, with the message naming that set; one that a malformed name is refused, exit 1. The pull request names this as the expectation the new behaviour forces."
         },
         {
           "id": "c7",
-          "text": "The prose in this repository that says it changes once per project is corrected where it stands: the module comment of plugin/scripts/lib/vendor-cost-hook.ts, the usage block of plugin/scripts/vendor_cost_hook.ts, and the comment at the head of .github/workflows/checks.yml."
+          "text": "The prose in this repository that reads the file list as one entry per consumer is corrected where it stands: the module comment and VENDORED_FILES' doc comment of plugin/scripts/lib/vendor-cost-hook.ts, the module comment and usage block of plugin/scripts/vendor_cost_hook.ts, and the \"Cost hook drift\" paragraph at the head of .github/workflows/checks.yml."
         },
         {
           "id": "c8",
-          "text": "docs/process/onboarding.md says a repository with no entry of its own is served by the standard set and that onboarding needs no change in this repository: step 5, its row in the \"Who does what\" table, and the sentence that this repository \"changes in one place per project\". That page is today only in pull request majodali/project-orchestrator#351, which the owner merges: if it is not on main when the rest of the work is done, the execute task closes needs-judgment asking for that merge and the rework task amends the page. The criterion is met only once the page says it."
+          "text": "docs/process/onboarding.md, on main since pull request majodali/project-orchestrator#351 merged on 2026-12-29, says a repository with no entry of its own is served by the standard set and that onboarding needs no change in this repository, in four places: the \"Who does what\" bullet that this repository \"changes in one place per project\", the table row for step 5, the section \"5. The generator's entry (this repository)\", and the \"Simplifications planned\" bullet for P6-N088. The ordering sentence \"(5 before 8)\" stays as it is."
         },
         {
           "id": "c9",
@@ -2923,12 +2923,12 @@
       "nextStep": "execute",
       "docs": {
         "plan": "docs/plans/p6-n088-standard-vendored-set.md",
-        "spec": null
+        "spec": "docs/specs/p6-n088-standard-vendored-set.md"
       },
       "added": "2026-12-29T20:49:20Z",
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-29 (\"If there are any changes we could make simply, immediately then we can include them now. Otherwise, any changes should be handled by their own nodes.\"), on the attached assistant's review of docs/process/onboarding.md (pull request majodali/project-orchestrator#351) for steps that could be automated.\n\nToday plugin/scripts/lib/vendor-cost-hook.ts's VENDORED_FILES needs an entry per consumer, and vendor_cost_hook.ts refuses any other repository; that is onboarding step 5, the one change this repository makes per project (P6-N082 for majodali/vivace-logic).\n\nCriteria for the plan step to refine:\n1. One named standard set, majodali/vivace-logic's list today, serves any consumer with no entry; a consumer keeps an entry only where it differs, as majodali/project-orchestrator-service does.\n2. The closure test covers the standard set: every relative import of a copied file is copied.\n3. The test that an unknown consumer is refused is replaced by one that the standard set is used, named in the pull request as an expectation the new behaviour forces.\n4. docs/process/onboarding.md's step 5 says no change is needed here.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run check, npm test, lint and format pass.",
-      "estimateMinutes": 45
+      "estimateMinutes": 60
     },
     {
       "id": "P6-N089",
@@ -56976,7 +56976,7 @@
       "id": "T1335",
       "node": "P6-N088",
       "step": "specify",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MuXW19NQvj3sqeu5KT",
@@ -56985,13 +56985,19 @@
         "out": null
       },
       "opened": "2026-12-29T21:04:39Z",
-      "closed": null,
+      "closed": "2026-12-29T21:14:01Z",
       "base": "e9d336ee05a8bcc887ed3512414abcd9d7696a53",
       "ref": null,
-      "pr": null,
-      "summary": "Specify P6-N088: settle the criteria at execute depth, name the fence, the next step and the acceptance check for the standard vendored set.",
+      "pr": "majodali/project-orchestrator#355",
+      "summary": "Specified P6-N088 for execute: the spec settles the module's exports, the resolver, the generator's messages, the seven prose places and the test changes. Criterion c8 rewritten — #351 merged, so its needs-judgment contingency is struck. No fence: none admits .github/workflows/checks.yml; the root fence is asked, parked.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "The specification of the standard vendored set",
+          "path": "docs/specs/p6-n088-standard-vendored-set.md"
+        }
+      ]
     },
     {
       "id": "T1336",
@@ -70208,6 +70214,23 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D812",
+      "node": "P6-N088",
+      "question": "No fence in the registry admits .github/workflows/checks.yml, which P6-N088's criterion c7 corrects, and a derived fence can only narrow orchestrator-repo, which carries no .github/ pattern. Approve a root fence that admits workflow files?",
+      "options": [
+        "Approve a root fence orchestrator-repo-and-workflows: orchestrator-repo's own patterns plus .github/workflows/, with the same three exclusions",
+        "Leave this node, and any later one that touches a workflow file, unfenced",
+        "Fence this node to p6-n079-vendor-generator and drop the checks.yml comment from criterion c7, leaving that prose stale"
+      ],
+      "default": "Leave this node unfenced, as it is specified and as 621 of the plan's nodes are, and add the root fence orchestrator-repo-and-workflows when a node needs a fence that admits a workflow file.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1335 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
@@ -74824,6 +74847,16 @@
         "node": "P6-N088"
       },
       "text": "task_close for T1335 on P6-N088 (specify) refused at 2026-12-29T21:11:34Z: majodali/project-orchestrator#355 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
+    },
+    {
+      "id": "IE-381",
+      "at": "2026-12-29T21:14:01Z",
+      "source": "session",
+      "by": "session_015Vm2MuXW19NQvj3sqeu5KT",
+      "place": {
+        "node": "P6-N088"
+      },
+      "text": "git push rejected for email privacy: the session's default commit email is the owner's address. No role page or hook says to commit as 576567+majodali@users.noreply.github.com."
     }
   ],
   "flows": {
