@@ -35,6 +35,7 @@ Open decisions:
 - D812 on One standard set of copied session files for every project (P6-N088): No fence in the registry admits .github/workflows/checks.yml, which P6-N088's criterion c7 corrects, and a derived fence can only narrow orchestrator-repo, which carries no .github/ pattern. Approve a root fence that admits workflow files? Default: Leave this node unfenced, as it is specified and as 621 of the plan's nodes are, and add the root fence orchestrator-repo-and-workflows when a node needs a fence that admits a workflow file.
 - D813 on vivace-logic's plan as a state file (P6-N080) [majodali/vivace-logic]: After the import, docs/status.md §5 "Next steps, in order" and CLAUDE.md's "what is next" sentence both claim the role K-003, as RU-021 amends it, gives orchestration/state.json and its rendering docs/backlog.md. What does this node do about them? Default: (a) — the node would otherwise ship a repository whose first document contradicts the declaration the same pull request adds
 - D814 on Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service]: Which project do the view's old single-project paths (`/view/node/:id`, `/view/task/:id`, `/view/version`) redirect to once `orchestration/projects.json` lists some repository other than the anchor first? The specification settles on the anchor (§4), because it is the one repository always served and the file's order is an annotation of a list, not a statement about where a bookmark goes. The two are the same value until the file's first item differs from `MCP_PROJECTS`'. Default: The anchor, MCP_PROJECTS' first item, as the specification settles it
+- D815 on One standard set of copied session files for every project (P6-N088): D807's default carries the docs/vocabulary.md row for "standard set" in this node's execute pull request, but #360 adds no such row and merges on green. How is the row carried if D807 is answered with its default? Default: Answer D807 as framed and add the row by a small follow-up node of its own
 
 Gated nodes:
 
@@ -42,6 +43,8 @@ Gated nodes:
 - Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]: start needs the owner's approval
 - A session in vivace-logic that reaches the service (P6-N083) [majodali/vivace-logic]: start needs the owner's approval
 - vivace-logic's sessions started by its own scheduled tasks (P6-N084) [majodali/vivace-logic]: start needs the owner's approval
+- One standard set of copied session files for every project (P6-N088): held for: parked decision(s) D807, D812, D815 open on P6-N088
+- Verification of One standard set of copied session files for every project (P6-N092): held for: parked decision(s) D807, D812, D815 open on P6-N088
 - Repeat cause: session-permission-refusal (P5-N156): start needs the owner's approval
 - Repeat cause: main-moved (P5-N162): start needs the owner's approval
 - Repeat cause: cross-repository-claim (P5-N163): start needs the owner's approval
@@ -71,14 +74,12 @@ Gated nodes:
 ## In flight
 
 - Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service] [executing] — T1342
-- Verification of One standard set of copied session files for every project (P6-N092) [specified] — T1343
 - The enlistment command in plan-state (P6-N090) [majodali/project-orchestrator-service] [executing] — T1341
 
 ## In progress, children carry the work
 
 - Requirements for adoption by Allegro (P6-N001) [broken-down]
 - vivace-logic worked through the orchestrator (P6-N079) [broken-down]
-- One standard set of copied session files for every project (P6-N088) [verifying]
 - One command that writes a new project's enlistment files (P6-N089) [majodali/project-orchestrator-service] [broken-down]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
@@ -1565,9 +1566,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   Note: Added at the owner's instruction, 2026-12-29 ("If there are any changes we could make simply, immediately then we can include them now. Otherwise, any changes should be handled by their own nodes."), on the attached assistant's review of docs/process/onboarding.md (pull request majodali/project-orchestrator#351) for steps that could be automated. Today a project is served only once the owner adds it to the MCP_PROJECTS repository variable (PREVIEW_MCP_PROJECTS for the preview) and runs Deploy (template.yaml's McpProjects parameter). That is onboarding step 6 and the only one that needs a deploy. Criteria for the plan step to refine: 1. The served list is read from one checked file in majodali/project-orchestrator, at head, cached as the settings file is; a repository absent from it is refused as today, naming the list's file. 2. The list keeps the owner's control: the file is merged only by the owner, by CODEOWNERS or the merge rule, and the plan step records which. 3. MCP_PROJECTS keeps working until the file exists, and the runbook's "Adding a project" says which wins; the preview's list is handled the same way. 4. The runbook's "Adding a scheduled task" example secret name is corrected to agent/project-orchestrator/<repo>/<role>, the only prefix the execution role reads. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run build, npm test, lint and format pass.
 - **One standard set of copied session files for every project** (P6-N088, verifying)
   Any orchestrated repository is given the standard set of hooks, guard and role pages by the vendoring generator without being listed in it, so onboarding a project changes nothing in this repository.
-  [plan](plans/p6-n088-standard-vendored-set.md), [spec](specs/p6-n088-standard-vendored-set.md) · 2 open decisions
+  [plan](plans/p6-n088-standard-vendored-set.md), [spec](specs/p6-n088-standard-vendored-set.md) · 3 open decisions
   Note: Added at the owner's instruction, 2026-12-29 ("If there are any changes we could make simply, immediately then we can include them now. Otherwise, any changes should be handled by their own nodes."), on the attached assistant's review of docs/process/onboarding.md (pull request majodali/project-orchestrator#351) for steps that could be automated. Today plugin/scripts/lib/vendor-cost-hook.ts's VENDORED_FILES needs an entry per consumer, and vendor_cost_hook.ts refuses any other repository; that is onboarding step 5, the one change this repository makes per project (P6-N082 for majodali/vivace-logic). Criteria for the plan step to refine: 1. One named standard set, majodali/vivace-logic's list today, serves any consumer with no entry; a consumer keeps an entry only where it differs, as majodali/project-orchestrator-service does. 2. The closure test covers the standard set: every relative import of a copied file is copied. 3. The test that an unknown consumer is refused is replaced by one that the standard set is used, named in the pull request as an expectation the new behaviour forces. 4. docs/process/onboarding.md's step 5 says no change is needed here. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run check, npm test, lint and format pass.
-  - check: **Verification of One standard set of copied session files for every project** (P6-N092, specified)
+  - check: **Verification of One standard set of copied session files for every project** (P6-N092, specified, gated: held for: parked decision(s) D807, D812, D815 open on P6-N088)
     P6-N088 is verified against its outcome.
     [plan](plans/p6-n088-standard-vendored-set.md), [spec](specs/p6-n088-standard-vendored-set.md)
 - **One command that writes a new project's enlistment files** (P6-N089, broken-down) [majodali/project-orchestrator-service]

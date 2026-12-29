@@ -3019,7 +3019,10 @@
       "parent": "P6-N088",
       "repository": null,
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: parked decision(s) D807, D812, D815 open on P6-N088"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -57410,7 +57413,7 @@
       "id": "T1343",
       "node": "P6-N092",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2Msuu6ewueKnTtEJ4cV",
@@ -57419,13 +57422,79 @@
         "out": null
       },
       "opened": "2026-12-29T21:33:14Z",
-      "closed": null,
+      "closed": "2026-12-29T21:43:47Z",
       "base": "c53d1898e4d4975adf8d93477158009b57263b99",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N088, one standard set of copied session files for every project, against its criteria and outcome.",
+      "summary": "P6-N088 verified against all ten criteria at #360 head 52a5eea. Standard set equals vivace-logic's fourteen paths as sets; VENDORED_FILES holds two entries; vendoredSet is the only reader; generator vendors and checks an unlisted repository, refuses a malformed name. Tests 325 passed, lint, format, typecheck, check clean, PR green.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "vendor-cost-hook.ts:63 says the fourteen are in the order session_start.ts reaches them; node-preflight.ts is reached by check_service_owned_files.ts, and session-brief.ts only dynamically."
+        },
+        {
+          "kind": "process",
+          "text": "D807's default has the vocabulary row added by this node's execute pull request. #360 adds none and docs/vocabulary.md has no standard set row, so once it merges the default needs a follow-up."
+        },
+        {
+          "kind": "documentation",
+          "text": "docs/specs/p2-n006-pilot-adoption.md:71-72 still reads VENDORED_FILES as a list per consumer repository. Superseded spec, outside c7's list, so not a verdict matter."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "c1",
+          "verdict": "met",
+          "text": "STANDARD_VENDORED_FILES holds fourteen paths; set-compared against vivace-logic's deleted entry at the merge base, symmetric difference empty. Spec names each path."
+        },
+        {
+          "id": "c2",
+          "verdict": "met",
+          "text": "Two keys only; service's two and methodology-tools' eleven byte-identical to main. No vivace-logic key. vendoredSet answers it the same fourteen, source standard."
+        },
+        {
+          "id": "c3",
+          "verdict": "met",
+          "text": "vendoredSet returns files and source and owns REPOSITORY_PATTERN. Grep: no caller outside the module indexes VENDORED_FILES; the regex literal occurs once."
+        },
+        {
+          "id": "c4",
+          "verdict": "met",
+          "text": "New closure test over STANDARD_VENDORED_FILES; the three existing ones keep their assertions (methodology-tools' gap still recorded, RU-019, D794). All pass."
+        },
+        {
+          "id": "c5",
+          "verdict": "met",
+          "text": "Ran the CLI: brand-new-project vendored 14 files then in sync, both naming the standard set and the count; OUT OF SYNC names its own entry; not-a-repo and a/b/c refused, exit 1."
+        },
+        {
+          "id": "c6",
+          "verdict": "met",
+          "text": "Old unknown-consumer test replaced by two (standard set exit 0 naming the set; malformed name exit 1). #360 names it under its own c6 heading."
+        },
+        {
+          "id": "c7",
+          "verdict": "met",
+          "text": "All five places corrected: both module comments, VENDORED_FILES' doc comment, the Usage block, and checks.yml's Cost hook drift paragraph."
+        },
+        {
+          "id": "c8",
+          "verdict": "met",
+          "text": "Bullet, step-5 row and section 5 rewritten; the Simplifications bullet struck, as the spec settles at lines 148-151. The (5 before 8) sentence is byte-identical."
+        },
+        {
+          "id": "c9",
+          "verdict": "met",
+          "text": "checks.yml diff is comment-only; both drift invocations unchanged and both steps concluded success in run 52617707425."
+        },
+        {
+          "id": "c10",
+          "verdict": "met",
+          "text": "No assertion removed or weakened outside the c6 replacement, which #360 names. 325 tests pass; lint, format, typecheck clean; check 0 violations, 4 standing warnings."
+        }
+      ]
     }
   ],
   "decisions": [
@@ -70626,6 +70695,23 @@
       "chosen": null,
       "decided": null,
       "rationale": "Asked by T1338 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
+    },
+    {
+      "id": "D815",
+      "node": "P6-N088",
+      "question": "D807's default carries the docs/vocabulary.md row for \"standard set\" in this node's execute pull request, but #360 adds no such row and merges on green. How is the row carried if D807 is answered with its default?",
+      "options": [
+        "Answer D807 as framed and add the row by a small follow-up node of its own",
+        "Answer D807 as framed and treat the row as part of the next documentation node that touches docs/vocabulary.md",
+        "Strike the term instead, as D807's second option, so no row is needed"
+      ],
+      "default": "Answer D807 as framed and add the row by a small follow-up node of its own",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1343 at close.",
       "standing": false,
       "source": null,
       "parked": true
