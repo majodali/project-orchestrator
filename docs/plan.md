@@ -56,7 +56,6 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
-- One command that writes a new project's enlistment files (P6-N089) [majodali/project-orchestrator-service] [identified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
 - One fire per offered step when two fire checks run together (P2-N316) [majodali/project-orchestrator-service] [planned]
 - Heartbeat ticks started by a fifteen-minute schedule (P2-N318) [majodali/project-orchestrator-service] [planned]
@@ -65,6 +64,7 @@ Gated nodes:
 
 - Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service] [identified] — T1332
 - Copied session files for any project without an entry of its own (P6-N088) [identified] — T1333
+- One command that writes a new project's enlistment files (P6-N089) [majodali/project-orchestrator-service] [identified] — T1334
 
 ## In progress, children carry the work
 
