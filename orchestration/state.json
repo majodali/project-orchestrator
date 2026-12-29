@@ -3143,7 +3143,7 @@
       "kind": "work",
       "title": "The enlistment command in plan-state",
       "outcome": "plan-state writes an incoming repository's enlistment files and a starter Backlog in one pass, touching no path already in the checkout and writing no secret value.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N089",
       "repository": "majodali/project-orchestrator-service",
       "fence": "p6-n089-enlist",
@@ -3221,6 +3221,25 @@
       "done": null,
       "note": "Child 1 of P6-N089, entered by its break down step (T1339) from the specification's \"The children as field values\". Criteria 1 to 10, 12 to 14, 16 and 17 of P6-N089's list, verbatim with their own identifiers. Criterion 11 is child 2's; criterion 15 belongs to neither child alone — each child's pull request carries the half its repository's commands cover, and P6-N089's own check node reads it as question 6.\n\nThe command, its templates, its report and its tests, as the plan's \"The design\" and \"The files written\" fix them. It writes no vendored file (P6-N088's work, step 5 of onboarding) and nothing the owner holds: not the grant, not the GitHub App, not MCP_PROJECTS (P6-N087), not the cloud environment, not a scheduled task or its token.\n\nD808 (which address a newly enlisted project is given) and D809 (where the service-owned-file guard lands in a project's CI) stand parked on P6-N089. Neither stops this step: D808's default keeps --url required, which every criterion here assumes, and D809's default changes a sentence of the onboarding page, which is child 2's work.",
       "estimateMinutes": 180
+    },
+    {
+      "id": "P6-N093",
+      "kind": "check",
+      "title": "Verification of The enlistment command in plan-state",
+      "outcome": "P6-N090 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N090",
+      "repository": "majodali/project-orchestrator-service",
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n089-enlistment-command.md",
+        "spec": "docs/specs/p6-n089-enlistment-command.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N091",
@@ -57371,7 +57390,7 @@
       "id": "T1341",
       "node": "P6-N090",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MuQbHBKN1cQZEm9WwG",
@@ -57380,11 +57399,11 @@
         "out": null
       },
       "opened": "2026-12-29T21:23:26Z",
-      "closed": null,
+      "closed": "2026-12-29T21:49:37Z",
       "base": "29ff1dfb2f2ffe2e1d6c76ffaf6890d533756469",
-      "ref": null,
-      "pr": null,
-      "summary": "Add `plan-state enlist` command: writes a new project's enlistment files (.mcp.json, .claude/settings.json, orchestrator.json, backlog, CI workflow) from a template, idempotently, with no secrets.",
+      "ref": "37bba55d3f425f0073b0566a75c74fa15cd1d536",
+      "pr": "majodali/project-orchestrator-service#268",
+      "summary": "Added `plan-state enlist`: writes a new project's seven enlistment files idempotently and secret-free — .mcp.json, .claude/settings.json, package.json/.gitignore when needed, a new CI guard workflow, CLAUDE.md's block, a starter Backlog, and orchestrator.json (owner-approves, a disabled fire section). Tests cover every criterion; criterion 10 needed an added render step beyond its literal three, documented in the PR and as a fault.",
       "notes": null,
       "taken": "service"
     },
@@ -75444,6 +75463,16 @@
         "node": "P6-N089"
       },
       "text": "node_add with stage specified already sets nextStep execute, so a following node_update naming nextStep reports no change; the planner page does not say so."
+    },
+    {
+      "id": "IE-392",
+      "at": "2026-12-29T21:49:37Z",
+      "source": "session",
+      "by": "session_015Vm2MuQbHBKN1cQZEm9WwG",
+      "place": {
+        "node": "P6-N090"
+      },
+      "text": "Criterion 10 names enlist/import/check with no violation, but import --write never writes the renderings check compares against; a render --write step was needed between them (PR #268)."
     }
   ],
   "flows": {
