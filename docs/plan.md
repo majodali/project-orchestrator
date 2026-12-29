@@ -33,6 +33,7 @@ Open decisions:
 - D810 on Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service]: What keeps orchestration/projects.json the owner's to change? A fence does not: the fence check fires only on an execute close and only when the node has one, and fenceRequired is absent from this project's settings. Default: a required check in majodali/project-orchestrator failing a pull request that changes the file and whose author is not the owner, built as its own node there
 - D811 on Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service]: Who writes the first orchestration/projects.json? It must list exactly what MCP_PROJECTS holds at its merge, or a project stops being served, and only the owner can read that variable. Default: the owner's own pull request, after this node's change merges
 - D812 on One standard set of copied session files for every project (P6-N088): No fence in the registry admits .github/workflows/checks.yml, which P6-N088's criterion c7 corrects, and a derived fence can only narrow orchestrator-repo, which carries no .github/ pattern. Approve a root fence that admits workflow files? Default: Leave this node unfenced, as it is specified and as 621 of the plan's nodes are, and add the root fence orchestrator-repo-and-workflows when a node needs a fence that admits a workflow file.
+- D813 on vivace-logic's plan as a state file (P6-N080) [majodali/vivace-logic]: After the import, docs/status.md §5 "Next steps, in order" and CLAUDE.md's "what is next" sentence both claim the role K-003, as RU-021 amends it, gives orchestration/state.json and its rendering docs/backlog.md. What does this node do about them? Default: (a) — the node would otherwise ship a repository whose first document contradicts the declaration the same pull request adds
 
 Gated nodes:
 
@@ -61,6 +62,7 @@ Gated nodes:
 ## Ready, starting automatically when the loop runs
 
 - Blind review: no worker-raised decision in plan_read or run_read (P6-N076) [majodali/project-orchestrator-service] [planned]
+- vivace-logic's plan as a state file (P6-N080) [majodali/vivace-logic] [planned]
 - One standard set of copied session files for every project (P6-N088) [specified]
 - One command that writes a new project's enlistment files (P6-N089) [majodali/project-orchestrator-service] [specified]
 - Both hooks and the role pages in methodology-tools (P2-N182) [majodali/methodology-tools] [executing]
@@ -69,7 +71,6 @@ Gated nodes:
 
 ## In flight
 
-- vivace-logic's plan as a state file (P6-N080) [majodali/vivace-logic] [identified] — T1337
 - Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service] [planned] — T1338
 
 ## In progress, children carry the work
@@ -1530,9 +1531,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   majodali/vivace-logic, an OCaml prototype outside the methodology, is a project of this deployment: its plan in its own state file, its sessions fired by scheduled tasks, and one of its nodes done through the loop.
   [plan](plans/p6-n079-vivace-logic.md), [spec](specs/p6-n079-vivace-logic.md) · 1 open decision
   Note: Added at the owner's instruction, 2026-12-22 ("All approved."), on the attached assistant's report of 2026-12-21: bring one low-risk Allegro-related prototype over now, to test real multi-project work before Allegro's core (P6-N004, P6-N012). The owner chose majodali/vivace-logic. What the repository is (read 2026-12-21, commit de5789d): a prototype logic metamodel for Vivace in OCaml 5.3 with dune, about 2,200 lines; CI runs opam install, dune build and dune test; its CLAUDE.md names the commands; docs/status.md says what is next; docs/decisions.md holds the maintainer's rulings, L1 onward. It has no Backlog and does not follow the methodology. The plan step settles, each as a child node where work is needed: - the first orchestration/state.json, written from docs/status.md, since the importer reads a Backlog; - its classification and CLAUDE.md, at the lightest tier that fits, and whether docs/decisions.md stays its rulings log; - its .mcp.json enlistment and session hooks; - the owner's actions, in order: a cloud environment with OCaml 5.3 and opam (the attached assistant proposes it), three scheduled tasks on the repository (planner, implementer, reviewer) with tokens stored under agent/project-orchestrator/vivace-logic/<role> (the service reads only that prefix), majodali/vivace-logic added to MCP_PROJECTS, and the GitHub App confirmed on it; - one real node of its own plan run through the loop, with what the run found recorded. No new role is expected: the role pages are language-neutral; the environment differs. A change in vivace-logic is a child node there; a fired session never adds a second repository. O2 done, 2026-12-29: the owner set the GitHub App's installation to "All repositories" ("All three asks approved/completed."), so it covers majodali/vivace-logic with no further step.
-  - **vivace-logic's plan as a state file** (P6-N080, identified) [majodali/vivace-logic]
+  - **vivace-logic's plan as a state file** (P6-N080, planned) [majodali/vivace-logic]
     majodali/vivace-logic carries orchestration/state.json, imported from a Backlog written from docs/status.md, passing plan-state check, with that Backlog archived and its classification declared.
-    [plan](plans/p6-n079-vivace-logic.md)
+    [plan](plans/p6-n080-vivace-logic-state-file.md) · 1 open decision
     Note: Slot 1 of P6-N079. Its plan step works from docs/plans/p6-n079-vivace-logic.md, "The children", child 1, whose eight bullets are the criteria to write, and docs/specs/p6-n079-vivace-logic.md for the fields and the evidence. start: approve under D204 — the first write to majodali/vivace-logic, a repository new to the project; D786 grants it for P6-N079 and its children and is recorded at this node's start, so no child asks again. mergeRule: owner-approves because criterion 2 of P6-N079 requires the owner to have reviewed the import record before the merge, and D788's project default is not written in vivace-logic until slot 5. The one arrival of orchestration/state.json, docs/backlog.md, docs/plan.md and docs/plan-register.md in vivace-logic by a session's hand; every later child's fence excludes them. Fence: docs/, orchestration/, CLAUDE.md. The registry holds no fence over majodali/vivace-logic — a root fence there is the owner's, asked as D791 — so this list stands in its place and the reviewer reads the pull request's changed files against it (docs/specs/p6-n079-vivace-logic.md, The fences).
   - **vivace-logic's copies of this project's session files** (P6-N082, done 2026-12-23)
     The vendoring generator writes majodali/vivace-logic's copies of the hooks, the guard and the three role pages, with every file each one imports in the same set.

@@ -338,7 +338,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **Blind review: no worker-raised decision in plan_read or run_read** (P6-N076) [majodali/project-orchestrator-service] — When: not dated. Status: planned, ready, starts automatically. Pointer: [plan](plans/p6-n076-the-two-remaining-reads.md).
 - [ ] **Blind review: the two further reads in the process pages** (P6-N078) — When: after P6-N076. Status: identified, waiting on a dependency. Pointer: `orchestration/state.json`.
 - [ ] **vivace-logic worked through the orchestrator** (P6-N079) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p6-n079-vivace-logic.md), [spec](specs/p6-n079-vivace-logic.md).
-- [ ] **vivace-logic's plan as a state file** (P6-N080) [majodali/vivace-logic] — When: not dated. Status: identified, in flight. Pointer: [plan](plans/p6-n079-vivace-logic.md).
+- [ ] **vivace-logic's plan as a state file** (P6-N080) [majodali/vivace-logic] — When: not dated. Status: planned, ready, starts automatically. Pointer: [plan](plans/p6-n080-vivace-logic-state-file.md).
 - [ ] **A session in vivace-logic that reaches the service** (P6-N083) [majodali/vivace-logic] — When: after P6-N080. Status: identified, waiting on the owner. Pointer: [plan](plans/p6-n079-vivace-logic.md).
 - [ ] **vivace-logic's own session instructions** (P6-N081) [majodali/vivace-logic] — When: after P6-N080, P6-N083. Status: identified, waiting on a dependency. Pointer: [plan](plans/p6-n079-vivace-logic.md).
 - [ ] **vivace-logic's sessions started by its own scheduled tasks** (P6-N084) [majodali/vivace-logic] — When: after P6-N083. Status: identified, waiting on the owner. Pointer: [plan](plans/p6-n079-vivace-logic.md).

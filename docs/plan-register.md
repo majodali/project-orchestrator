@@ -64,7 +64,7 @@ Dependencies are in the state file, not in sibling order.
     - P6-N076 [planned] Blind review: no worker-raised decision in plan_read or run_read — plan: plans/p6-n076-the-two-remaining-reads.md
     - P6-N078 [identified] Blind review: the two further reads in the process pages
   - P6-N079 [broken-down] vivace-logic worked through the orchestrator — plan: plans/p6-n079-vivace-logic.md · spec: specs/p6-n079-vivace-logic.md
-    - P6-N080 [identified] vivace-logic's plan as a state file — plan: plans/p6-n079-vivace-logic.md
+    - P6-N080 [planned] vivace-logic's plan as a state file — plan: plans/p6-n080-vivace-logic-state-file.md
     - P6-N082 [done] vivace-logic's copies of this project's session files — plan: plans/p6-n079-vivace-logic.md · spec: specs/p6-n079-vivace-logic.md
     - P6-N083 [identified] A session in vivace-logic that reaches the service — plan: plans/p6-n079-vivace-logic.md
     - P6-N081 [identified] vivace-logic's own session instructions — plan: plans/p6-n079-vivace-logic.md

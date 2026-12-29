@@ -2617,21 +2617,94 @@
       "kind": "work",
       "title": "vivace-logic's plan as a state file",
       "outcome": "majodali/vivace-logic carries orchestration/state.json, imported from a Backlog written from docs/status.md, passing plan-state check, with that Backlog archived and its classification declared.",
-      "stage": "identified",
+      "stage": "planned",
       "parent": "P6-N079",
       "repository": "majodali/vivace-logic",
+      "criteria": [
+        {
+          "id": "c1",
+          "text": "One pull request in majodali/vivace-logic brings docs/backlog.md, orchestration/state.json, orchestration/import-record.md, the overrides file where one is needed, docs/plan.md, docs/plan-register.md, the archived Backlog and docs/classification.md. It is the first and only arrival of the state file and the three renderings there by a session's hand."
+        },
+        {
+          "id": "c2",
+          "text": "orchestration/state.json is plan-state import's output, never hand-written or hand-edited, and its project field is majodali/vivace-logic. Hand corrections are only in the overrides file, applied last with --overrides, each listed in the import record's \"Overrides applied\"."
+        },
+        {
+          "id": "c3",
+          "text": "The hand-written Backlog is at docs/backlog.md in the K-004 shape the importer reads: each row a - [x] or - [ ] item, a bolded lead of at least four words as its title, and the first em dash after it introducing a body whose first sentence is at most forty words. docs/plan-register.md does not exist when the import runs, because the importer reads it in the Backlog's place."
+        },
+        {
+          "id": "c4",
+          "text": "The Backlog has one row for each of docs/status.md §3's nine table rows, checked, and one for each of §5's five numbered steps, unchecked: fourteen rows. Any departure from those fourteen is named in the pull request with its reason."
+        },
+        {
+          "id": "c5",
+          "text": "§4's four choices are not rows. An open row that cannot be finished without one of them names that choice in its body's first sentence, or in the node's note through the overrides file. The import record reports fourteen rows read and fourteen mapped, or names each unmapped row with its reason."
+        },
+        {
+          "id": "c6",
+          "text": "Every row sits under a ## heading naming its source section of docs/status.md, so each node's note carries its provenance: the heading, the lead and the body's first sentence are the only parts of a row the import keeps."
+        },
+        {
+          "id": "c7",
+          "text": "The import, the renderings and the check are run from a checkout of majodali/project-orchestrator at the commit the branch is cut from, with --repo pointing at a checkout of majodali/vivace-logic, and the pull request names the project-orchestrator-service commit that repository pinned. vivace-logic gains no package.json and no node_modules: D787 puts its manifest in slot 4."
+        },
+        {
+          "id": "c8",
+          "text": "docs/plan.md, docs/plan-register.md and docs/backlog.md in majodali/vivace-logic are plan-state render --write's output at the state file's commit."
+        },
+        {
+          "id": "c9",
+          "text": "plan-state check over majodali/vivace-logic reports no violations. Its one warning, invariant 17 (line P1 has a node and no entry in lines), is recorded in the pull request with the reason it is not settled here: lines is written only by the service, through line_set, and the service does not serve majodali/vivace-logic until the owner's action O3."
+        },
+        {
+          "id": "c10",
+          "text": "Every non-empty list of the import record, \"Titles to review\" and \"Open nodes with no recorded dependency\" included, is carried into the pull request body, so the owner reviews it before the merge under the node's owner-approves rule."
+        },
+        {
+          "id": "c11",
+          "text": "The hand-written Backlog is archived at docs/archive/backlog.md, opening with a status line that says the service now renders docs/backlog.md and gives the date the Backlog was frozen."
+        },
+        {
+          "id": "c12",
+          "text": "docs/classification.md in majodali/vivace-logic declares C-tier, the pinned methodology version, S-level, type, target, Workflow and Family, each declared or declaring its omission default. The tier is the lightest that fits and the declaration quotes the definition it rests on from majodali/methodology at tag v1.6.0, docs/vocabulary.md."
+        },
+        {
+          "id": "c13",
+          "text": "The declaration states whether K-003 binds at the tier declared, K-003 applying at [C1+], and where it binds records the deviation RU-021 describes: orchestration/state.json is the progress truth and docs/backlog.md a rendering of it. CLAUDE.md's Classification and Deviations lines match the declaration."
+        },
+        {
+          "id": "c14",
+          "text": "The declaration says docs/decisions.md stays the maintainer's rulings log outside the state file, the importer's rulings reader parsing only docs/rulings.md's - RU-<n> shape. The state file carries no decisions and docs/decisions.md is unchanged."
+        },
+        {
+          "id": "c15",
+          "text": "docs/status.md §5 is replaced by one line pointing at docs/backlog.md, and CLAUDE.md's opening sentence no longer gives docs/status.md the \"what is next\" role, so no document but the state file's renderings claims it (K-003 as RU-021 amends it). §1 to §4, §6 and §7 stay. An answer to ask 1 other than its default stands in place of this criterion."
+        },
+        {
+          "id": "c16",
+          "text": "Nothing else in majodali/vivace-logic changes: no .mcp.json, no .claude/, no hook, no workflow, no package.json, no OCaml, opam or dune file, and no docs/requirements.md. Every changed file is inside docs/ or orchestration/ or is CLAUDE.md, the path list the node's note carries in place of a fence."
+        }
+      ],
+      "complexity": {
+        "level": 3,
+        "basis": "estimate",
+        "at": "2026-12-29T21:19:56Z",
+        "by": "T1337"
+      },
       "after": [],
       "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
-        "plan": "docs/plans/p6-n079-vivace-logic.md",
+        "plan": "docs/plans/p6-n080-vivace-logic-state-file.md",
         "spec": null
       },
       "added": "2026-12-23T10:33:24Z",
       "done": null,
       "note": "Slot 1 of P6-N079. Its plan step works from docs/plans/p6-n079-vivace-logic.md, \"The children\", child 1, whose eight bullets are the criteria to write, and docs/specs/p6-n079-vivace-logic.md for the fields and the evidence.\n\nstart: approve under D204 — the first write to majodali/vivace-logic, a repository new to the project; D786 grants it for P6-N079 and its children and is recorded at this node's start, so no child asks again.\n\nmergeRule: owner-approves because criterion 2 of P6-N079 requires the owner to have reviewed the import record before the merge, and D788's project default is not written in vivace-logic until slot 5.\n\nThe one arrival of orchestration/state.json, docs/backlog.md, docs/plan.md and docs/plan-register.md in vivace-logic by a session's hand; every later child's fence excludes them.\n\nFence: docs/, orchestration/, CLAUDE.md. The registry holds no fence over majodali/vivace-logic — a root fence there is the owner's, asked as D791 — so this list stands in its place and the reviewer reads the pull request's changed files against it (docs/specs/p6-n079-vivace-logic.md, The fences).",
-      "mergeRule": "owner-approves"
+      "mergeRule": "owner-approves",
+      "estimateMinutes": 180
     },
     {
       "id": "P6-N082",
@@ -57047,7 +57120,7 @@
       "id": "T1337",
       "node": "P6-N080",
       "step": "plan",
-      "status": "open",
+      "status": "closed",
       "role": "planner",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrQ9tyAfbZjj7dnQCf",
@@ -57056,13 +57129,19 @@
         "out": null
       },
       "opened": "2026-12-29T21:10:00Z",
-      "closed": null,
+      "closed": "2026-12-29T21:19:56Z",
       "base": "9cf7b37d135c5d72a1416ae0c9602ae940c8aeaa",
       "ref": null,
-      "pr": null,
-      "summary": "Plan step for P6-N080: write the node's title, outcome, criteria and estimate from P6-N079's plan child 1 and its specification, and revise the plan document.",
+      "pr": "majodali/project-orchestrator#358",
+      "summary": "Planned slot 1 of P6-N079. The node's own plan document carries the parent's eight bullets and adds how plan-state import reads a K-004 Backlog, the Backlog's shape, the order of the run, and what the import leaves for a later node. Sixteen criteria delivered. One ask.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "showcase": [
+        {
+          "title": "P6-N080's plan",
+          "path": "docs/plans/p6-n080-vivace-logic-state-file.md"
+        }
+      ]
     },
     {
       "id": "T1338",
@@ -70254,6 +70333,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D813",
+      "node": "P6-N080",
+      "question": "After the import, docs/status.md §5 \"Next steps, in order\" and CLAUDE.md's \"what is next\" sentence both claim the role K-003, as RU-021 amends it, gives orchestration/state.json and its rendering docs/backlog.md. What does this node do about them?",
+      "options": [
+        "(a) This node replaces §5 with one line pointing at docs/backlog.md, keeps §1 to §4, §6 and §7, and drops the \"what is next\" claim from CLAUDE.md's opening sentence, which slot 2 rewrites in full anyway",
+        "(b) This node changes neither, and the contradiction stands in vivace-logic until slot 2 merges, the import record naming it",
+        "(c) docs/status.md is archived whole beside the hand-written Backlog and its live parts move into docs/requirements.md"
+      ],
+      "default": "(a) — the node would otherwise ship a repository whose first document contradicts the declaration the same pull request adds",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1337 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {
@@ -74910,6 +75005,16 @@
         "node": "P6-N080"
       },
       "text": "task_close for T1337 on P6-N080 (plan) refused at 2026-12-29T21:18:45Z: could not open a pull request for t1337-p6-n080-state-file on majodali/vivace-logic (HTTP 422): {\"message\":\"Validation Failed\",\"errors\":[{\"resource\":\"PullRequest\",\"fiel"
+    },
+    {
+      "id": "IE-385",
+      "at": "2026-12-29T21:19:56Z",
+      "source": "session",
+      "by": "session_015Vm2MrQ9tyAfbZjj7dnQCf",
+      "place": {
+        "node": "P6-N080"
+      },
+      "text": "plan-state import never writes state.lines, and the overrides file cannot reach it, so every first import leaves an invariant 17 warning no session can clear."
     }
   ],
   "flows": {
