@@ -18,8 +18,9 @@ act:
 
 - **The owner** holds every grant, credential and deployment setting.
   Nothing a session can do replaces these.
-- **This repository** (majodali/project-orchestrator) changes in one
-  place per project: the vendoring generator's entry for it.
+- **This repository** (majodali/project-orchestrator) changes nothing
+  for a project the vendoring generator serves its standard set; an
+  entry is needed only when a project's set deliberately differs.
 - **The incoming project** does the rest, through its own pull
   requests.
 
@@ -29,7 +30,7 @@ act:
 | 2. GitHub App installed on the repository | Owner | GitHub settings |
 | 3. Backlog written and imported to a state file | Incoming project | Its pull request |
 | 4. Session instructions and the service-owned-file guard | Incoming project | Its pull request |
-| 5. The generator's entry for the repository | This repository | `plugin/scripts/lib/vendor-cost-hook.ts` |
+| 5. Run the generator against the repository | Incoming project | Its pull request |
 | 6. The repository added to `MCP_PROJECTS` | Owner | Service repository variable, then Deploy |
 | 7. A cloud environment for its sessions | Owner, proposed by the attached assistant | Claude Code environment settings |
 | 8. Enlistment: `.mcp.json`, settings, hooks, Node manifest | Incoming project | Its pull request |
@@ -116,16 +117,17 @@ project's shape.
   request changing one of those files fails. The project's own CI jobs
   are unchanged.
 
-### 5. The generator's entry (this repository)
+### 5. Run the generator (incoming project)
 
-`plugin/scripts/lib/vendor-cost-hook.ts`'s `VENDORED_FILES` gains the
-repository, with the same files majodali/vivace-logic carries: the
-cost hook, the session start hook and the files it imports, the
-service-owned-file guard, and the three role pages. Its test checks
-the set is closed, so every relative import of a copied file is
-copied too. Run the generator against the incoming repository to
-write the copies; `--check` there reports no drift. No copy is edited
-in the incoming repository.
+No entry is added to `VENDORED_FILES`: a repository with none of its
+own is served the standard set, the fourteen files
+majodali/vivace-logic carries today — the cost hook, the session
+start hook and the files it imports, the service-owned-file guard,
+and the three role pages. Its test checks the standard set is closed,
+so every relative import of a copied file is copied too. Run the
+generator against the incoming repository to write the copies;
+`--check` there reports no drift. No copy is edited in the incoming
+repository.
 
 ### 6. `MCP_PROJECTS` (owner)
 
@@ -219,8 +221,6 @@ stands as written above.
 
 - P6-N087: the deployment reads the projects it serves from a checked
   file here, so step 6 is a merged pull request with no Deploy.
-- P6-N088: the generator gives any project the standard set of copied
-  files, so step 5 needs no change in this repository.
 - P6-N089: one `plan-state` command writes the incoming project's
   enlistment files and a starter Backlog, for steps 3, 4, 8 and 10.
 

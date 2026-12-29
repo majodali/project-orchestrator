@@ -18,18 +18,22 @@
  * P2-N180 widened the generator to a second consumer
  * (majodali/methodology-tools), which carries the two cost-hook files
  * plus the session-start hook, the service-owned-files guard and the
- * three role pages (docs/specs/p2-n006-pilot-adoption.md, C1).
- * `VENDORED_FILES` is keyed by consumer repository so each gets its
- * own file list; the same drift logic runs for either.
+ * three role pages (docs/specs/p2-n006-pilot-adoption.md, C1). It
+ * keeps its own entry in `VENDORED_FILES`: its eleven files differ
+ * from the standard set below by lacking the three pin-drift files
+ * (D794).
  *
- * P6-N082 widened it to a third consumer (majodali/vivace-logic),
- * which carries methodology-tools' eleven files plus the three files
- * `session_start.ts` needs for the pin-drift line
- * (docs/specs/p6-n079-vivace-logic.md, "Slot 3's criteria, entered
- * with it"). `unclosedImports` checks a consumer's list is closed
- * under relative import: every file a vendored file imports is itself
- * in the same list, so a consumer never ends up with a copy that
- * cannot resolve its own import.
+ * P6-N082 gave majodali/vivace-logic methodology-tools' eleven files
+ * plus the three files `session_start.ts` needs for the pin-drift
+ * line (docs/specs/p6-n079-vivace-logic.md, "Slot 3's criteria,
+ * entered with it"). P6-N088 named that fourteen-file list the
+ * standard set, `STANDARD_VENDORED_FILES`, served to any repository
+ * with no entry of its own in `VENDORED_FILES`; an entry stays only
+ * for a repository whose set deliberately differs, as
+ * methodology-tools' and the service's do. `unclosedImports` checks a
+ * set is closed under relative import: every file a vendored file
+ * imports is itself in the same set, so a consumer never ends up with
+ * a copy that cannot resolve its own import.
  *
  * A pull request that changes the source on purpose would otherwise
  * be blocked until a second, separate pull request in a consumer
@@ -50,9 +54,32 @@ import path from "node:path";
 
 import { NODE_ID } from "project-orchestrator-service/dist/model/schema.js";
 
-/** Each consumer repository's vendored files, relative to its own
- * root (and to this repository's, since a copy keeps its source's
- * relative path). */
+/** Paths are relative to this repository's own root, and to a
+ * consumer's, since a copy keeps its source's relative path. */
+
+/** The standard set: what an orchestrated repository needs to run a
+ * session under the orchestrator. Given to any repository with no
+ * entry of its own in `VENDORED_FILES` — majodali/vivace-logic's
+ * fourteen files, in the order `session_start.ts` reaches them. */
+export const STANDARD_VENDORED_FILES: readonly string[] = [
+  "plugin/scripts/task_cost_hook.ts",
+  "plugin/scripts/lib/task-cost.ts",
+  "plugin/scripts/session_start.ts",
+  "plugin/scripts/lib/cloud-install.ts",
+  "plugin/scripts/lib/session-brief.ts",
+  "plugin/scripts/lib/node-preflight.ts",
+  "plugin/scripts/lib/pin-drift.ts",
+  "plugin/scripts/lib/service-health.ts",
+  "plugin/scripts/lib/service-pin.ts",
+  "plugin/scripts/check_service_owned_files.ts",
+  "plugin/scripts/lib/service-owned-paths.ts",
+  ".claude/agents/planner.md",
+  ".claude/agents/implementer.md",
+  ".claude/agents/reviewer.md",
+];
+
+/** A repository whose set deliberately differs from the standard
+ * one. Not a list of the repositories that are served. */
 export const VENDORED_FILES: Record<string, readonly string[]> = {
   "majodali/project-orchestrator-service": [
     "plugin/scripts/task_cost_hook.ts",
@@ -71,23 +98,36 @@ export const VENDORED_FILES: Record<string, readonly string[]> = {
     ".claude/agents/implementer.md",
     ".claude/agents/reviewer.md",
   ],
-  "majodali/vivace-logic": [
-    "plugin/scripts/task_cost_hook.ts",
-    "plugin/scripts/lib/task-cost.ts",
-    "plugin/scripts/session_start.ts",
-    "plugin/scripts/lib/cloud-install.ts",
-    "plugin/scripts/lib/session-brief.ts",
-    "plugin/scripts/lib/node-preflight.ts",
-    "plugin/scripts/check_service_owned_files.ts",
-    "plugin/scripts/lib/service-owned-paths.ts",
-    ".claude/agents/planner.md",
-    ".claude/agents/implementer.md",
-    ".claude/agents/reviewer.md",
-    "plugin/scripts/lib/pin-drift.ts",
-    "plugin/scripts/lib/service-health.ts",
-    "plugin/scripts/lib/service-pin.ts",
-  ],
 };
+
+/** A repository name of the shape `<owner>/<name>`, the same pattern
+ * the service's own tool schemas use for a repository. The only test
+ * of that shape in this module: no caller outside it, and no caller
+ * of `vendoredSet`, matches the pattern itself. */
+export const REPOSITORY_PATTERN = /^[\w.-]+\/[\w.-]+$/;
+
+export interface VendoredSet {
+  files: readonly string[];
+  /** "standard" when the standard set served it, "entry" when the
+   * repository's own entry did. */
+  source: "standard" | "entry";
+}
+
+/** The files to vendor to a repository, and which of the two places
+ * they came from. Throws when `repository` is not of the shape
+ * `<owner>/<name>`. The only reader of `VENDORED_FILES` or
+ * `STANDARD_VENDORED_FILES` outside this module should be this
+ * function, not either constant directly. */
+export function vendoredSet(repository: string): VendoredSet {
+  if (!REPOSITORY_PATTERN.test(repository)) {
+    throw new Error(
+      `not a repository (expected <owner>/<name>): ${JSON.stringify(repository)}`,
+    );
+  }
+  const entry = VENDORED_FILES[repository];
+  if (entry) return { files: entry, source: "entry" };
+  return { files: STANDARD_VENDORED_FILES, source: "standard" };
+}
 
 /** Relative to the source repository's root. */
 export const DRIFT_EXCEPTION_FILE =

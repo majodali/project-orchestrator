@@ -6,10 +6,13 @@
  * by a generator with a `--check` drift mode; the consumer never
  * edits its copy).
  *
- * `./lib/vendor-cost-hook.ts`'s `VENDORED_FILES` names each known
- * consumer's file list, at the same relative paths in both
- * repositories (docs/specs/orchestrator-session.md, S7;
- * docs/specs/p2-n006-pilot-adoption.md, C1, for the second consumer).
+ * `./lib/vendor-cost-hook.ts`'s `vendoredSet` answers, for any
+ * repository, the files to vendor, at the same relative paths in
+ * both repositories: the standard set, or that repository's own
+ * entry in `VENDORED_FILES` where it deliberately differs
+ * (docs/specs/orchestrator-session.md, S7;
+ * docs/specs/p2-n006-pilot-adoption.md, C1, for the second consumer;
+ * docs/specs/p6-n088-standard-vendored-set.md for the standard set).
  *
  * Unlike `sync_agents.ts`, which only ever mirrors within one
  * repository's own convention (`.claude/agents/` -> `plugin/agents/`)
@@ -27,7 +30,8 @@
  * writes anything, in either repository.
  *
  * Usage: vendor_cost_hook.ts [--check] <consumer-repository> <target-root>
- *   consumer-repository: a key of VENDORED_FILES, e.g.
+ *   consumer-repository: <owner>/<name>; served the standard set
+ *     unless VENDORED_FILES names its own entry, e.g.
  *     majodali/project-orchestrator-service.
  *   --check: exit 1 if the target's copy is out of sync and not
  *            covered by an exception (for an audit against a
@@ -42,7 +46,7 @@ import {
   driftNames,
   expectedFiles,
   readDriftException,
-  VENDORED_FILES,
+  vendoredSet,
 } from "./lib/vendor-cost-hook.ts";
 import { preflightNodeOrExit } from "./lib/node-preflight.ts";
 
@@ -64,11 +68,14 @@ function main(): number {
     return 1;
   }
 
-  const files = VENDORED_FILES[consumerArg];
-  if (!files) {
-    console.log(
-      `vendor_cost_hook: unknown consumer repository ${consumerArg}; known: ${Object.keys(VENDORED_FILES).join(", ")}`,
-    );
+  let files: readonly string[];
+  let label: string;
+  try {
+    const set = vendoredSet(consumerArg);
+    files = set.files;
+    label = set.source === "standard" ? "the standard set" : "its own entry";
+  } catch (err) {
+    console.log(`vendor_cost_hook: ${(err as Error).message}`);
     return 1;
   }
 
@@ -80,7 +87,9 @@ function main(): number {
   const drift = driftNames(expected, current);
 
   if (drift.length === 0) {
-    console.log(`vendor_cost_hook: in sync (${expected.size} files).`);
+    console.log(
+      `vendor_cost_hook: in sync (${expected.size} files, ${label}).`,
+    );
     return 0;
   }
 
@@ -92,13 +101,12 @@ function main(): number {
       console.log(`vendor_cost_hook: ${(err as Error).message}`);
       return 1;
     }
+    const base = `vendor_cost_hook: OUT OF SYNC: ${drift.join(", ")} (${expected.size} files, ${label})`;
     if (exception) {
-      console.log(
-        `vendor_cost_hook: OUT OF SYNC: ${drift.join(", ")} (exempt: ${exception.node} will refresh the copy)`,
-      );
+      console.log(`${base} (exempt: ${exception.node} will refresh the copy)`);
       return 0;
     }
-    console.log(`vendor_cost_hook: OUT OF SYNC: ${drift.join(", ")}`);
+    console.log(base);
     return 1;
   }
 
@@ -108,7 +116,7 @@ function main(): number {
     writeFileSync(dest, expected.get(rel) ?? "");
   }
   console.log(
-    `vendor_cost_hook: vendored ${drift.length} file(s) to ${targetRoot}.`,
+    `vendor_cost_hook: vendored ${drift.length} file(s) to ${targetRoot} (${expected.size} files, ${label}).`,
   );
   return 0;
 }

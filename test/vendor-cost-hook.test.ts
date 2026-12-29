@@ -18,8 +18,9 @@ import {
   driftNames,
   expectedFiles,
   readDriftException,
+  STANDARD_VENDORED_FILES,
   unclosedImports,
-  VENDORED_FILES,
+  vendoredSet,
   withHeader,
 } from "../plugin/scripts/lib/vendor-cost-hook.ts";
 
@@ -36,11 +37,6 @@ const SERVICE_REPO = "majodali/project-orchestrator-service";
 const MTOOL_REPO = "majodali/methodology-tools";
 const VIVACE_REPO = "majodali/vivace-logic";
 
-function filesFor(repository: string): readonly string[] {
-  const files = VENDORED_FILES[repository];
-  if (!files) throw new Error(`no VENDORED_FILES entry for ${repository}`);
-  return files;
-}
 const SOURCE_ROOT = path.resolve(fileURLToPath(import.meta.url), "..", "..");
 const SCRIPT = path.join(
   SOURCE_ROOT,
@@ -63,7 +59,7 @@ afterEach(() => {
 describe("expectedFiles / currentFiles / driftNames", () => {
   it("reports no drift when the target carries exactly the vendored copy", () => {
     const target = tempDir();
-    const files = filesFor(SERVICE_REPO);
+    const files = vendoredSet(SERVICE_REPO).files;
     const expected = expectedFiles(SOURCE_ROOT, SOURCE_REPO, files);
     for (const [rel, text] of expected) {
       const dest = path.join(target, rel);
@@ -75,7 +71,7 @@ describe("expectedFiles / currentFiles / driftNames", () => {
 
   it("names the file a missing or differing target drifts on", () => {
     const target = tempDir();
-    const files = filesFor(SERVICE_REPO);
+    const files = vendoredSet(SERVICE_REPO).files;
     const expected = expectedFiles(SOURCE_ROOT, SOURCE_REPO, files);
     expect(driftNames(expected, currentFiles(target, files))).toEqual(
       [...files].sort(),
@@ -96,7 +92,7 @@ describe("expectedFiles / currentFiles / driftNames", () => {
 
   it("vendors the methodology-tools list, which carries both role pages and both hooks", () => {
     const target = tempDir();
-    const files = filesFor(MTOOL_REPO);
+    const files = vendoredSet(MTOOL_REPO).files;
     expect(files).toContain("plugin/scripts/task_cost_hook.ts");
     expect(files).toContain("plugin/scripts/session_start.ts");
     expect(files).toContain(".claude/agents/planner.md");
@@ -112,11 +108,13 @@ describe("expectedFiles / currentFiles / driftNames", () => {
     expect(driftNames(expected, currentFiles(target, files))).toEqual([]);
   });
 
-  it("vendors the vivace-logic list, the methodology-tools eleven plus the pin-drift three", () => {
+  it("vendors the vivace-logic list, the standard set, the methodology-tools eleven plus the pin-drift three", () => {
     const target = tempDir();
-    const files = filesFor(VIVACE_REPO);
+    const { files, source } = vendoredSet(VIVACE_REPO);
+    expect(source).toBe("standard");
     expect(files).toHaveLength(14);
-    for (const rel of filesFor(MTOOL_REPO)) expect(files).toContain(rel);
+    for (const rel of vendoredSet(MTOOL_REPO).files)
+      expect(files).toContain(rel);
     expect(files).toContain("plugin/scripts/lib/pin-drift.ts");
     expect(files).toContain("plugin/scripts/lib/service-health.ts");
     expect(files).toContain("plugin/scripts/lib/service-pin.ts");
@@ -156,15 +154,15 @@ describe("unclosedImports: each consumer's vendored set, closed under relative i
   // resolve it once placed on its own.
 
   it("closes majodali/vivace-logic's fourteen files", () => {
-    expect(unclosedImports(SOURCE_ROOT, filesFor(VIVACE_REPO))).toEqual(
-      new Map(),
-    );
+    expect(
+      unclosedImports(SOURCE_ROOT, vendoredSet(VIVACE_REPO).files),
+    ).toEqual(new Map());
   });
 
   it("closes majodali/project-orchestrator-service's two files", () => {
-    expect(unclosedImports(SOURCE_ROOT, filesFor(SERVICE_REPO))).toEqual(
-      new Map(),
-    );
+    expect(
+      unclosedImports(SOURCE_ROOT, vendoredSet(SERVICE_REPO).files),
+    ).toEqual(new Map());
   });
 
   it(
@@ -173,7 +171,9 @@ describe("unclosedImports: each consumer's vendored set, closed under relative i
       " lacks. Recorded here, not fixed by this node — raised as an" +
       " ask/improvement entry at its close.",
     () => {
-      expect(unclosedImports(SOURCE_ROOT, filesFor(MTOOL_REPO))).toEqual(
+      expect(
+        unclosedImports(SOURCE_ROOT, vendoredSet(MTOOL_REPO).files),
+      ).toEqual(
         new Map([
           [
             "plugin/scripts/session_start.ts",
@@ -183,6 +183,12 @@ describe("unclosedImports: each consumer's vendored set, closed under relative i
       );
     },
   );
+
+  it("closes STANDARD_VENDORED_FILES itself, the set served to a repository with no entry of its own", () => {
+    expect(unclosedImports(SOURCE_ROOT, STANDARD_VENDORED_FILES)).toEqual(
+      new Map(),
+    );
+  });
 });
 
 describe("readDriftException", () => {
@@ -264,7 +270,7 @@ describe("vendor_cost_hook.ts --check (CLI)", () => {
     const result = run(SERVICE_REPO, target);
     const exception = readDriftException(SOURCE_ROOT);
     expect(result.stdout).toContain("OUT OF SYNC");
-    for (const rel of filesFor(SERVICE_REPO))
+    for (const rel of vendoredSet(SERVICE_REPO).files)
       expect(result.stdout).toContain(rel);
     if (exception) {
       expect(result.status).toBe(0);
@@ -289,7 +295,7 @@ describe("vendor_cost_hook.ts --check (CLI)", () => {
       expect(readDriftException(SOURCE_ROOT)).toBeNull();
 
       const target = tempDir();
-      const files = filesFor(SERVICE_REPO);
+      const files = vendoredSet(SERVICE_REPO).files;
       const expected = expectedFiles(SOURCE_ROOT, SOURCE_REPO, files);
       for (const [rel, text] of expected) {
         const dest = path.join(target, rel);
@@ -321,7 +327,7 @@ describe("vendor_cost_hook.ts --check (CLI)", () => {
 
   it("passes when the target carries exactly the vendored copy", () => {
     const target = tempDir();
-    const files = filesFor(SERVICE_REPO);
+    const files = vendoredSet(SERVICE_REPO).files;
     const expected = expectedFiles(SOURCE_ROOT, SOURCE_REPO, files);
     for (const [rel, text] of expected) {
       const dest = path.join(target, rel);
@@ -335,7 +341,7 @@ describe("vendor_cost_hook.ts --check (CLI)", () => {
 
   it("passes for the methodology-tools list when the target carries exactly that copy", () => {
     const target = tempDir();
-    const files = filesFor(MTOOL_REPO);
+    const files = vendoredSet(MTOOL_REPO).files;
     const expected = expectedFiles(SOURCE_ROOT, SOURCE_REPO, files);
     for (const [rel, text] of expected) {
       const dest = path.join(target, rel);
@@ -361,11 +367,35 @@ describe("vendor_cost_hook.ts --check (CLI)", () => {
     expect(result.stdout).toContain("usage");
   });
 
-  it("fails with a message naming the unknown consumer when it is not a known repository", () => {
-    const target = tempDir();
-    const result = run("majodali/no-such-repo", target);
+  it(
+    "vendors the standard set, exit 0, naming the set, to a" +
+      " repository with no entry of its own (criterion c6: the" +
+      " expectation this node's behaviour forces, replacing the" +
+      " former refusal of an unknown consumer)",
+    () => {
+      const target = tempDir();
+      const stdout = execFileSync(
+        "node",
+        [SCRIPT, "majodali/no-such-repo", target],
+        { encoding: "utf8" },
+      );
+      expect(stdout).toContain("the standard set");
+    },
+  );
+
+  it("fails with a message naming the argument when it is not shaped like a repository", () => {
+    const result = (() => {
+      try {
+        const stdout = execFileSync("node", [SCRIPT, "not-a-repo", tempDir()], {
+          encoding: "utf8",
+        });
+        return { status: 0, stdout };
+      } catch (err) {
+        const e = err as { status: number; stdout: string };
+        return { status: e.status, stdout: e.stdout };
+      }
+    })();
     expect(result.status).toBe(1);
-    expect(result.stdout).toContain("unknown consumer repository");
-    expect(result.stdout).toContain("majodali/no-such-repo");
+    expect(result.stdout).toContain("not-a-repo");
   });
 });

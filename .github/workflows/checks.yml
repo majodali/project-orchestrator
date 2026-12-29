@@ -16,10 +16,12 @@ name: Checks
 # frozen documents.
 #
 # "Cost hook drift" (P2-N158, RU-012; widened to a second consumer at
-# P2-N180) catches this repository's vendored files (per consumer,
-# plugin/scripts/lib/vendor-cost-hook.ts's VENDORED_FILES — the
-# source, owned here) moving ahead of their vendored copy in a
-# consumer repository: majodali/project-orchestrator-service, and
+# P2-N180) catches this repository's vendored files
+# (plugin/scripts/lib/vendor-cost-hook.ts's vendoredSet — the
+# standard set, or a consumer's own entry in VENDORED_FILES where it
+# deliberately differs; the source, owned here) moving ahead of their
+# vendored copy in a consumer repository:
+# majodali/project-orchestrator-service, and
 # majodali/methodology-tools. Both repositories are public, so each
 # checkout is a plain, anonymous clone of its main branch: no
 # credential, no secret. A pull request that changes the source on
