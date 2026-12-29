@@ -72,13 +72,13 @@ Gated nodes:
 
 - Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service] [executing] — T1342
 - One standard set of copied session files for every project (P6-N088) [executing] — T1340
-- One command that writes a new project's enlistment files (P6-N089) [majodali/project-orchestrator-service] [broken-down] — T1339
 - The enlistment command in plan-state (P6-N090) [majodali/project-orchestrator-service] [executing] — T1341
 
 ## In progress, children carry the work
 
 - Requirements for adoption by Allegro (P6-N001) [broken-down]
 - vivace-logic worked through the orchestrator (P6-N079) [broken-down]
+- One command that writes a new project's enlistment files (P6-N089) [majodali/project-orchestrator-service] [broken-down]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
 - Improved project model: outcomes, evidence and dependencies (P3-N001) [broken-down]
