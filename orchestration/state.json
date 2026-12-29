@@ -2950,10 +2950,7 @@
       "parent": "P6-N087",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": {
-        "kind": "blocked",
-        "reason": "T1345: Nine of eleven criteria met in majodali/project-orchestrator-service#269. Criterion 5 not met: no test anywhere asserts the project-list log line. Criterion 6 not met: of the five readers only httpApp's names the route when no resolution reached the scope; the view's two omit it and the webhook's two answer 200 ignored, not 500."
-      },
+      "hold": null,
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -57454,7 +57451,8 @@
       "pr": "majodali/project-orchestrator-service#269",
       "summary": "Served list now reads orchestration/projects.json in the anchor (MCP_PROJECTS' first item), memoised 60s; MCP_PROJECTS stands as anchor/fallback when absent or unreadable; malformed file refuses outright. All five readers share one request-scope resolution. service_identity gains four fields. runbook's two sections updated.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "supersededBy": "majodali/project-orchestrator-service#270"
     },
     {
       "id": "T1343",
@@ -57757,7 +57755,7 @@
       "id": "T1346",
       "node": "P6-N087",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MupdtirRryprd7d3Yz",
@@ -57766,11 +57764,11 @@
         "out": null
       },
       "opened": "2026-12-29T22:08:09Z",
-      "closed": null,
+      "closed": "2026-12-29T22:20:04Z",
       "base": "de7cfb5681e1f8d83876d10c79a68f730dc9ec99",
-      "ref": null,
-      "pr": null,
-      "summary": "Rework: add missing project-list log-line test (criterion 5) and fix view/webhook readers to answer 500 when no project resolution reached the request scope (criterion 6).",
+      "ref": "8dddd495fc7606a9fd4d46501768c8ff1148c720",
+      "pr": "majodali/project-orchestrator-service#270",
+      "summary": "Fixed both rework findings: view's resolveProject/firstProject/projectList now name the route in the \"not resolved\" message (matching httpApp's); webhook's push and deployment_review handlers now answer 500 server_misconfigured instead of 200 ignored when the project list can't be resolved. Added tests asserting the project-list log line's fields, its once-per-memo-miss cadence, and the new 500/route-naming behaviour.",
       "notes": null,
       "taken": "service"
     }

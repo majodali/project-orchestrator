@@ -74,12 +74,13 @@ Gated nodes:
 
 ## In flight
 
-- Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service] [verifying] — T1346
+None.
 
 ## In progress, children carry the work
 
 - Requirements for adoption by Allegro (P6-N001) [broken-down]
 - vivace-logic worked through the orchestrator (P6-N079) [broken-down]
+- Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service] [verifying]
 - One command that writes a new project's enlistment files (P6-N089) [majodali/project-orchestrator-service] [broken-down]
 - The enlistment command in plan-state (P6-N090) [majodali/project-orchestrator-service] [verifying]
 - User experience (P5-N001) [broken-down]
@@ -121,7 +122,6 @@ Gated nodes:
 ## Blocked
 
 - Verification of Blind review with no route to the worker's account (P6-N073) [specified] — T1225: Question 1 still not met at service main ea4fcb3: bare plan_read's openDecisions/openTasks (stateTools.ts:1618) and run_read's parkedDecisions (:6332) reach no withholding helper. D709's remedy P6-N076 is planned, never executed; T1221 mistook its plan pull request #312 for the fix. Questions 2-6 met.
-- Verification of Projects served from a checked list, with no deploy to add one (P6-N094) [majodali/project-orchestrator-service] [specified] — T1345: Nine of eleven criteria met in majodali/project-orchestrator-service#269. Criterion 5 not met: no test anywhere asserts the project-list log line. Criterion 6 not met: of the five readers only httpApp's names the route when no resolution reached the scope; the view's two omit it and the webhook's two answer 200 ignored, not 500.
 - Pin migrated to the release that retires the Backlog-as-truth deviation (P4-N042) [identified] — Waits for majodali/methodology to tag the release that carries the K-003 amendment (D079). The owner lifts this hold when it is tagged.
 
 ## The plan
@@ -1566,9 +1566,6 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   The deployment reads the repositories it serves from orchestration/projects.json in majodali/project-orchestrator, so adding a project is a merged pull request there and no Deploy.
   [plan](plans/p6-n087-projects-from-a-checked-list.md), [spec](specs/p6-n087-projects-from-a-checked-list.md) · 3 open decisions
   Note: Added at the owner's instruction, 2026-12-29 ("If there are any changes we could make simply, immediately then we can include them now. Otherwise, any changes should be handled by their own nodes."), on the attached assistant's review of docs/process/onboarding.md (pull request majodali/project-orchestrator#351) for steps that could be automated. Today a project is served only once the owner adds it to the MCP_PROJECTS repository variable (PREVIEW_MCP_PROJECTS for the preview) and runs Deploy (template.yaml's McpProjects parameter). That is onboarding step 6 and the only one that needs a deploy. Criteria for the plan step to refine: 1. The served list is read from one checked file in majodali/project-orchestrator, at head, cached as the settings file is; a repository absent from it is refused as today, naming the list's file. 2. The list keeps the owner's control: the file is merged only by the owner, by CODEOWNERS or the merge rule, and the plan step records which. 3. MCP_PROJECTS keeps working until the file exists, and the runbook's "Adding a project" says which wins; the preview's list is handled the same way. 4. The runbook's "Adding a scheduled task" example secret name is corrected to agent/project-orchestrator/<repo>/<role>, the only prefix the execution role reads. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run build, npm test, lint and format pass.
-  - check: **Verification of Projects served from a checked list, with no deploy to add one** (P6-N094, specified, blocked: T1345: Nine of eleven criteria met in majodali/project-orchestrator-service#269. Criterion 5 not met: no test anywhere asserts the project-list log line. Criterion 6 not met: of the five readers only httpApp's names the route when no resolution reached the scope; the view's two omit it and the webhook's two answer 200 ignored, not 500.) [majodali/project-orchestrator-service]
-    P6-N087 is verified against its outcome.
-    [plan](plans/p6-n087-projects-from-a-checked-list.md), [spec](specs/p6-n087-projects-from-a-checked-list.md)
 - **One standard set of copied session files for every project** (P6-N088, verifying)
   Any orchestrated repository is given the standard set of hooks, guard and role pages by the vendoring generator without being listed in it, so onboarding a project changes nothing in this repository.
   [plan](plans/p6-n088-standard-vendored-set.md), [spec](specs/p6-n088-standard-vendored-set.md) · 3 open decisions
