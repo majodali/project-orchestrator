@@ -37,6 +37,7 @@ Open decisions:
 - D814 on Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service]: Which project do the view's old single-project paths (`/view/node/:id`, `/view/task/:id`, `/view/version`) redirect to once `orchestration/projects.json` lists some repository other than the anchor first? The specification settles on the anchor (§4), because it is the one repository always served and the file's order is an annotation of a list, not a statement about where a bookmark goes. The two are the same value until the file's first item differs from `MCP_PROJECTS`'. Default: The anchor, MCP_PROJECTS' first item, as the specification settles it
 - D815 on One standard set of copied session files for every project (P6-N088): D807's default carries the docs/vocabulary.md row for "standard set" in this node's execute pull request, but #360 adds no such row and merges on green. How is the row carried if D807 is answered with its default? Default: Answer D807 as framed and add the row by a small follow-up node of its own
 - D816 on Verification of The enlistment command in plan-state (P6-N093) [majodali/project-orchestrator-service]: Criterion 10 of P6-N090 names three commands in order — `enlist --write`, `import --write`, `check` — reporting no violation. Over a fixture checkout that sequence exits 1 with three invariant-9 violations (docs/plan-register.md and docs/plan.md missing, docs/backlog.md stale), because `import --write` writes only orchestration/state.json and the import record. A control fixture with a hand-written Backlog and no `enlist` run at all reproduces the same three, so the cause is the existing `import`/`check` pair, not the new command. PR #268's test runs `render --write` as a fourth command and gets zero violations, and names the departure. How is criterion 10 settled? Default: (a) — the gap is in the existing import/check pair, which this node's plan scopes out ("What exists today", "The design"), and the four-command sequence README.md already documents runs clean, which I verified.
+- D817 on Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service]: src/mcpServer.ts's projectsSource describe text says "environment" is answered when orchestration/projects.json is "malformed and refused". It cannot be: a malformed file resolves ok:false, so service_identity answers none of the four keys and the /mcp call is refused 500. Round 1 (T1345) flagged this and the rework did not fix it. No criterion covers the describe text, so it did not change the verdict. Default: Correct the describe text in its own node of majodali/project-orchestrator-service
 
 Gated nodes:
 
@@ -44,6 +45,8 @@ Gated nodes:
 - Allegro's first budgeted run (P6-N012) [majodali/allegro-plan]: start needs the owner's approval
 - A session in vivace-logic that reaches the service (P6-N083) [majodali/vivace-logic]: start needs the owner's approval
 - vivace-logic's sessions started by its own scheduled tasks (P6-N084) [majodali/vivace-logic]: start needs the owner's approval
+- Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service]: held for: parked decision(s) D810, D811, D814, D817 open on P6-N087
+- Verification of Projects served from a checked list, with no deploy to add one (P6-N094) [majodali/project-orchestrator-service]: held for: parked decision(s) D810, D811, D814, D817 open on P6-N087
 - One standard set of copied session files for every project (P6-N088): held for: parked decision(s) D807, D812, D815 open on P6-N088
 - Verification of One standard set of copied session files for every project (P6-N092): held for: parked decision(s) D807, D812, D815 open on P6-N088
 - Repeat cause: session-permission-refusal (P5-N156): start needs the owner's approval
@@ -74,13 +77,12 @@ Gated nodes:
 
 ## In flight
 
-- Verification of Projects served from a checked list, with no deploy to add one (P6-N094) [majodali/project-orchestrator-service] [specified] — T1347
+None.
 
 ## In progress, children carry the work
 
 - Requirements for adoption by Allegro (P6-N001) [broken-down]
 - vivace-logic worked through the orchestrator (P6-N079) [broken-down]
-- Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service] [verifying]
 - One command that writes a new project's enlistment files (P6-N089) [majodali/project-orchestrator-service] [broken-down]
 - The enlistment command in plan-state (P6-N090) [majodali/project-orchestrator-service] [verifying]
 - User experience (P5-N001) [broken-down]
@@ -1564,9 +1566,9 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     Note: Slot 6 of P6-N079. Its plan step works from docs/plans/p6-n079-vivace-logic.md, "The children", child 6, whose four bullets are the criteria to write, and docs/specs/p6-n079-vivace-logic.md. This node's own repository is this one: its pull request carries the record, docs/plans/p6-n079-vivace-logic-record.md. The node of vivace-logic that runs is worked by vivace-logic's own sessions under vivace-logic's plan, not under this node's pull request; which node it is, is task_next's answer there. Each merge of it waits for the owner under D788. The record names each task by identifier, date, role, model and cost; what the environment, the role pages or how we work lacked for a project that is not a Node project; and every departure from "Enlisting a repository" the run met, with what was wrong and what now stands. It states the figures whichever way they fall (RU-019), and any fix it implies is a node of its own, not a change made here. Each of those tasks carries a cost record written by the hook, not estimated by the session, and the verification's round is a file under orchestration/reviews/ in vivace-logic. Fence: named at this node's specify step; a derived fence off orchestrator-repo narrowed to docs/ fits what it writes.
 - **Projects served from a checked list, with no deploy to add one** (P6-N087, verifying) [majodali/project-orchestrator-service]
   The deployment reads the repositories it serves from orchestration/projects.json in majodali/project-orchestrator, so adding a project is a merged pull request there and no Deploy.
-  [plan](plans/p6-n087-projects-from-a-checked-list.md), [spec](specs/p6-n087-projects-from-a-checked-list.md) · 3 open decisions
+  [plan](plans/p6-n087-projects-from-a-checked-list.md), [spec](specs/p6-n087-projects-from-a-checked-list.md) · 4 open decisions
   Note: Added at the owner's instruction, 2026-12-29 ("If there are any changes we could make simply, immediately then we can include them now. Otherwise, any changes should be handled by their own nodes."), on the attached assistant's review of docs/process/onboarding.md (pull request majodali/project-orchestrator#351) for steps that could be automated. Today a project is served only once the owner adds it to the MCP_PROJECTS repository variable (PREVIEW_MCP_PROJECTS for the preview) and runs Deploy (template.yaml's McpProjects parameter). That is onboarding step 6 and the only one that needs a deploy. Criteria for the plan step to refine: 1. The served list is read from one checked file in majodali/project-orchestrator, at head, cached as the settings file is; a repository absent from it is refused as today, naming the list's file. 2. The list keeps the owner's control: the file is merged only by the owner, by CODEOWNERS or the merge rule, and the plan step records which. 3. MCP_PROJECTS keeps working until the file exists, and the runbook's "Adding a project" says which wins; the preview's list is handled the same way. 4. The runbook's "Adding a scheduled task" example secret name is corrected to agent/project-orchestrator/<repo>/<role>, the only prefix the execution role reads. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run build, npm test, lint and format pass.
-  - check: **Verification of Projects served from a checked list, with no deploy to add one** (P6-N094, specified) [majodali/project-orchestrator-service]
+  - check: **Verification of Projects served from a checked list, with no deploy to add one** (P6-N094, specified, gated: held for: parked decision(s) D810, D811, D814, D817 open on P6-N087) [majodali/project-orchestrator-service]
     P6-N087 is verified against its outcome.
     [plan](plans/p6-n087-projects-from-a-checked-list.md), [spec](specs/p6-n087-projects-from-a-checked-list.md)
 - **One standard set of copied session files for every project** (P6-N088, verifying)

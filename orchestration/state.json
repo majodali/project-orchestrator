@@ -2950,7 +2950,10 @@
       "parent": "P6-N087",
       "repository": "majodali/project-orchestrator-service",
       "after": [],
-      "hold": null,
+      "hold": {
+        "kind": "gated",
+        "reason": "held for: parked decision(s) D810, D811, D814, D817 open on P6-N087"
+      },
       "start": "auto",
       "nextStep": "execute",
       "docs": {
@@ -57779,7 +57782,7 @@
       "id": "T1347",
       "node": "P6-N094",
       "step": "verify",
-      "status": "open",
+      "status": "closed",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MrgjoPdp9eogY6Av5S",
@@ -57788,13 +57791,88 @@
         "out": null
       },
       "opened": "2026-12-29T22:21:09Z",
-      "closed": null,
+      "closed": "2026-12-29T22:28:26Z",
       "base": "6557e049257822f0e80d86530ec0c7297dd67bbb",
-      "ref": null,
-      "pr": null,
-      "summary": "Verify P6-N087 \"Projects served from a checked list, with no deploy to add one\" against its eleven criteria, in majodali/project-orchestrator-service, after round 1 (T1345) failed criteria 5 and 6.",
+      "ref": "8dddd495fc7606a9fd4d46501768c8ff1148c720",
+      "pr": "majodali/project-orchestrator-service#270",
+      "summary": "Round 2: all eleven criteria met in majodali/project-orchestrator-service#270 (superseding #269). The rework closes criterion 5 (five project-list log-line tests) and criterion 6 (all five readers answer 500 naming the route). Seven checks green; build, lint, format and 2559 tests pass in a read-only clone.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "documentation",
+          "text": "src/mcpServer.ts projectsSource describe still says \"environment\" covers a file \"malformed and refused\"; on ok:false none of the four keys is answered. Flagged in round 1 (T1345), unfixed."
+        },
+        {
+          "kind": "documentation",
+          "text": "The plan and #269's body say src/projects.ts keeps \"its eleven tests\"; test/projects.test.ts runs 14. The file is unchanged, so criterion 3 holds; the count is wrong."
+        },
+        {
+          "kind": "documentation",
+          "text": "#270's body does not restate the forced service_identity expectation update or criterion 7's measured counters, both carried from superseded #269 where they were named."
+        },
+        {
+          "kind": "test-gap",
+          "text": "needsProjectList is exported \"so a test can check the boundary directly\" (specification §3) but no test calls it; /health and / making no GitHub call rests on reading the predicate."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "src/projectList.ts: readProjectsFileText 404→null via GithubFetchError; env, readerFor, now, cache all injectable and defaulted"
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "anchor = loadProjectList(env).projects[0]; ensureAnchorIncluded; firstProject answers anchor; four identity keys tested in httpApp.test.ts"
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "404 leaves source environment, sha null, fallback null; src/projects.ts and test/projects.test.ts byte-identical to e9c51ed"
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "parseProjectsFile refuses all nine shapes naming file, commit and requirement; unknown key ignored; one test per case"
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "Five new project-list log-line tests (projectList.test.ts:518-640): fields, fallback reason, scope envelope, memo-miss-only"
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "All five readers read the scope; each answers 500 naming c.req.routePath; webhook now 500 server_misconfigured, not 200 ignored"
+        },
+        {
+          "id": "7",
+          "verdict": "met",
+          "text": "60s memo, shared in-flight promise; cold 2 ref + 1 otherRead, warm adds none, asserted in the counters test (RU-019)"
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": ".github/ and template.yaml untouched; PREVIEW_MCP_PROJECTS and RESETTABLE_PROJECTS unchanged; preview test at projectList.test.ts:312"
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "runbook \"Adding a project\": file is the list, variable is anchor and fallback, no Deploy, up to 60s stale, D810 named"
+        },
+        {
+          "id": "10",
+          "verdict": "met",
+          "text": "runbook O2 states secret:agent/project-orchestrator* from ReadFireTokens, the <repo>/<role> form, both names in use inside the rule"
+        },
+        {
+          "id": "11",
+          "verdict": "met",
+          "text": "Only additions to existing tests; /health and / outside needsProjectList; build, lint, format, 2559 tests pass; seven checks green"
+        }
+      ]
     }
   ],
   "decisions": [
@@ -71031,6 +71109,23 @@
       "rationale": "Asked by T1344 at close.",
       "standing": false,
       "source": null
+    },
+    {
+      "id": "D817",
+      "node": "P6-N087",
+      "question": "src/mcpServer.ts's projectsSource describe text says \"environment\" is answered when orchestration/projects.json is \"malformed and refused\". It cannot be: a malformed file resolves ok:false, so service_identity answers none of the four keys and the /mcp call is refused 500. Round 1 (T1345) flagged this and the rework did not fix it. No criterion covers the describe text, so it did not change the verdict.",
+      "options": [
+        "Correct the describe text in its own node of majodali/project-orchestrator-service",
+        "Correct it in the next node that touches src/mcpServer.ts for another reason",
+        "Leave it: the text is a tool description, not a contract"
+      ],
+      "default": "Correct the describe text in its own node of majodali/project-orchestrator-service",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1347 at close.",
+      "standing": false,
+      "source": null,
+      "parked": true
     }
   ],
   "fences": {
