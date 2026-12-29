@@ -70334,6 +70334,16 @@
         "docs/"
       ],
       "note": "Derived from orchestrator-repo, narrowed to the vendoring generator, its tests and this repository's documents. For P6-N079's child 3, vivace-logic's copies of this project's session files (T1318, docs/specs/p6-n079-vivace-logic.md, The fences): no role page, manifest or lock file is changed there."
+    },
+    "p6-n089-enlist": {
+      "derivesFrom": "service-repo",
+      "select": [
+        "src/",
+        "test/",
+        "docs/",
+        "README.md"
+      ],
+      "note": "Child 1 of P6-N089, the `plan-state enlist` command in majodali/project-orchestrator-service: its source, its tests, its templates and the README section that describes `import`, `check` and `render`. Narrowed off `scripts/`, `template.yaml`, `package.json` and `package-lock.json`, which the command needs only for a new dependency, infrastructure or the deploy scripts — none of which this node adds. Added by T1336 (specify)."
     }
   },
   "highWater": {
