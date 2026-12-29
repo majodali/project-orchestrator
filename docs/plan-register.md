@@ -71,7 +71,7 @@ Dependencies are in the state file, not in sibling order.
     - P6-N084 [identified] vivace-logic's sessions started by its own scheduled tasks — plan: plans/p6-n079-vivace-logic.md
     - P6-N085 [identified] The first node of vivace-logic done through the orchestrator — plan: plans/p6-n079-vivace-logic.md
   - P6-N087 [identified] Projects served from a checked list, with no deploy to add one
-  - P6-N088 [identified] Copied session files for any project without an entry of its own
+  - P6-N088 [planned] One standard set of copied session files for every project — plan: plans/p6-n088-standard-vendored-set.md
   - P6-N089 [identified] One command that writes a new project's enlistment files
 - P5-N001 [broken-down] User experience
   - P5-N002 [done] A responsive view: changes shown within seconds and actions acknowledged at once
