@@ -57547,7 +57547,7 @@
       "id": "T1344",
       "node": "P6-N093",
       "step": "verify",
-      "status": "open",
+      "status": "needs-judgment",
       "role": "reviewer",
       "model": "claude-opus-5",
       "session": "session_015Vm2MsEbi5b9LVa9vGL63W",
@@ -57556,13 +57556,104 @@
         "out": null
       },
       "opened": "2026-12-29T21:50:36Z",
-      "closed": null,
+      "closed": "2026-12-29T22:02:01Z",
       "base": "ee9cea139626f5edab5d35bc35b9db5fb1de6a09",
       "ref": null,
       "pr": null,
-      "summary": "Verify P6-N090, the enlistment command in plan-state, against its criteria and outcome: read the pull request at its head in a read-only clone, check each criterion, its checks and branch, and close with the verdict.",
+      "summary": "Fourteen of fifteen criteria met, checked against PR #268 at 37bba55 in a read-only clone. Criterion 10 not met literally: enlist --write, import --write, check reports three invariant-9 violations. A control with no enlist reproduces them, so the gap is the existing import/check pair. The resolution is the owner's.",
       "notes": null,
-      "taken": "service"
+      "taken": "service",
+      "findings": [
+        {
+          "kind": "criterion-unmet",
+          "text": "Criterion 10: enlist --write, import --write, check over a fixture exits 1 with three invariant-9 violations. PR #268's test runs render --write as a fourth command to reach zero."
+        },
+        {
+          "kind": "process",
+          "text": "The criterion-10 gap is not enlist: a control fixture with no enlist run at all reproduces the same three violations after import --write. The cause is the existing import/check pair."
+        },
+        {
+          "kind": "defect",
+          "text": "The written package.json names the service with no #<sha>, while README.md says a managed repository depends on the package by commit. No criterion names the SHA; reported, not a verdict."
+        }
+      ],
+      "verdicts": [
+        {
+          "id": "1",
+          "verdict": "met",
+          "text": "Dry run wrote none of the 8 paths and printed \"dry run\"; --write wrote all 8 (the table's 7 rows); no --project and no remote exits 2 naming --project."
+        },
+        {
+          "id": "2",
+          "verdict": "met",
+          "text": "Re-ran enlist --write over the written fixture: sha256 of every file identical. --overwrite .mcp.json rewrote only that; orchestrator.json byte-identical."
+        },
+        {
+          "id": "3",
+          "verdict": "met",
+          "text": "Report gives write/keep/skip/failed with a reason each. My own failed-write run (.claude a regular file) printed \"failed: .claude/settings.json\" and exited 1; usage exits 2."
+        },
+        {
+          "id": "4",
+          "verdict": "met",
+          "text": "Written .mcp.json matches how-we-work's \"Enlisting a repository\" field by field: one server project-orchestrator, http, /mcp/majodali/example, Bearer ${MCP_AUTH_TOKEN}, timeout 30000."
+        },
+        {
+          "id": "5",
+          "verdict": "met",
+          "text": "Compared with majodali/project-orchestrator's own .claude/settings.json: same allow-list, enableAllProjectMcpServers true, SessionStart 300, PostToolUse matcher task_close, timeout 40."
+        },
+        {
+          "id": "6",
+          "verdict": "met",
+          "text": "grep -rn \"collab-build|execute-api\" src/ gives the same two matches at base e9c51ed and head 37bba55. --url fallback to an existing .mcp.json proven; neither exits 2 naming --url."
+        },
+        {
+          "id": "7",
+          "verdict": "met",
+          "text": "No trig_ anywhere in the written tree; MCP_AUTH_TOKEN appears only as ${MCP_AUTH_TOKEN}; fire.enabled false; secret names match onboarding.md's agent/project-orchestrator/<repo>/<role>."
+        },
+        {
+          "id": "8",
+          "verdict": "met",
+          "text": "Ran parseMergeRuleSetting and parseFireSettings over the written file: owner-approves, enabled false, three roles. checkAfterMinutes 45 and taskLiveness identical to this repo's own."
+        },
+        {
+          "id": "9",
+          "verdict": "met",
+          "text": "Import record over the written Backlog: \"1 read, 1 mapped, 0 not mapped\"; the not-mapped list is \"- none\"."
+        },
+        {
+          "id": "10",
+          "verdict": "not-met",
+          "text": "The three named commands in order exit 1 with three invariant-9 violations (plan-register.md, plan.md missing; backlog.md stale). PR #268's test runs render --write as a fourth and gets zero."
+        },
+        {
+          "id": "12",
+          "verdict": "met",
+          "text": "Written tree holds no plugin/ and no .claude/agents/; .claude holds settings.json alone."
+        },
+        {
+          "id": "13",
+          "verdict": "met",
+          "text": "yaml.safe_load parses it; steps pipe git diff --name-only HEAD^1 HEAD into check_service_owned_files.ts (which reads stdin) and run plan-state check. A seeded existing.yml was byte-identical after."
+        },
+        {
+          "id": "14",
+          "verdict": "met",
+          "text": "usage() lists enlist under commands: and --url, --overwrite, --append-claude-md under options:. README.md \"The state file and plan-state\" describes enlist beside import, check and render."
+        },
+        {
+          "id": "16",
+          "verdict": "met",
+          "text": "buildMcpJson substitutes the url field of docs/mcp-enlistment.template.json by regex and never re-serializes; written file equals the template with url replaced, every other field untouched."
+        },
+        {
+          "id": "17",
+          "verdict": "met",
+          "text": "Both cases run by me: with no state file the Backlog was written; with orchestration/state.json present it was kept, reason \"docs/backlog.md is the service's own rendering\"."
+        }
+      ]
     },
     {
       "id": "T1345",
@@ -70804,6 +70895,22 @@
       "standing": false,
       "source": null,
       "parked": true
+    },
+    {
+      "id": "D816",
+      "node": "P6-N093",
+      "question": "Criterion 10 of P6-N090 names three commands in order — `enlist --write`, `import --write`, `check` — reporting no violation. Over a fixture checkout that sequence exits 1 with three invariant-9 violations (docs/plan-register.md and docs/plan.md missing, docs/backlog.md stale), because `import --write` writes only orchestration/state.json and the import record. A control fixture with a hand-written Backlog and no `enlist` run at all reproduces the same three, so the cause is the existing `import`/`check` pair, not the new command. PR #268's test runs `render --write` as a fourth command and gets zero violations, and names the departure. How is criterion 10 settled?",
+      "options": [
+        "(a) Amend criterion 10 to name four commands — enlist --write, import --write, render --write, check — and accept P6-N090 as delivered; the next verify round closes it.",
+        "(b) Keep the three commands and rework P6-N090 until that sequence is clean, which means changing import --write to write the three renderings, or check to tolerate their absence before a render.",
+        "(c) Accept P6-N090 under (a) and add a node against the import/check pair, so a fresh import leaves check clean in three commands."
+      ],
+      "default": "(a) — the gap is in the existing import/check pair, which this node's plan scopes out (\"What exists today\", \"The design\"), and the four-command sequence README.md already documents runs clean, which I verified.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T1344 at close.",
+      "standing": false,
+      "source": null
     }
   ],
   "fences": {

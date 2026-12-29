@@ -36,6 +36,7 @@ Open decisions:
 - D813 on vivace-logic's plan as a state file (P6-N080) [majodali/vivace-logic]: After the import, docs/status.md §5 "Next steps, in order" and CLAUDE.md's "what is next" sentence both claim the role K-003, as RU-021 amends it, gives orchestration/state.json and its rendering docs/backlog.md. What does this node do about them? Default: (a) — the node would otherwise ship a repository whose first document contradicts the declaration the same pull request adds
 - D814 on Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service]: Which project do the view's old single-project paths (`/view/node/:id`, `/view/task/:id`, `/view/version`) redirect to once `orchestration/projects.json` lists some repository other than the anchor first? The specification settles on the anchor (§4), because it is the one repository always served and the file's order is an annotation of a list, not a statement about where a bookmark goes. The two are the same value until the file's first item differs from `MCP_PROJECTS`'. Default: The anchor, MCP_PROJECTS' first item, as the specification settles it
 - D815 on One standard set of copied session files for every project (P6-N088): D807's default carries the docs/vocabulary.md row for "standard set" in this node's execute pull request, but #360 adds no such row and merges on green. How is the row carried if D807 is answered with its default? Default: Answer D807 as framed and add the row by a small follow-up node of its own
+- D816 on Verification of The enlistment command in plan-state (P6-N093) [majodali/project-orchestrator-service]: Criterion 10 of P6-N090 names three commands in order — `enlist --write`, `import --write`, `check` — reporting no violation. Over a fixture checkout that sequence exits 1 with three invariant-9 violations (docs/plan-register.md and docs/plan.md missing, docs/backlog.md stale), because `import --write` writes only orchestration/state.json and the import record. A control fixture with a hand-written Backlog and no `enlist` run at all reproduces the same three, so the cause is the existing `import`/`check` pair, not the new command. PR #268's test runs `render --write` as a fourth command and gets zero violations, and names the departure. How is criterion 10 settled? Default: (a) — the gap is in the existing import/check pair, which this node's plan scopes out ("What exists today", "The design"), and the four-command sequence README.md already documents runs clean, which I verified.
 
 Gated nodes:
 
@@ -74,7 +75,6 @@ Gated nodes:
 ## In flight
 
 - Verification of Projects served from a checked list, with no deploy to add one (P6-N094) [majodali/project-orchestrator-service] [specified] — T1345
-- Verification of The enlistment command in plan-state (P6-N093) [majodali/project-orchestrator-service] [specified] — T1344
 
 ## In progress, children carry the work
 
@@ -1584,9 +1584,6 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
     plan-state writes an incoming repository's enlistment files and a starter Backlog in one pass, touching no path already in the checkout and writing no secret value.
     [plan](plans/p6-n089-enlistment-command.md), [spec](specs/p6-n089-enlistment-command.md)
     Note: Child 1 of P6-N089, entered by its break down step (T1339) from the specification's "The children as field values". Criteria 1 to 10, 12 to 14, 16 and 17 of P6-N089's list, verbatim with their own identifiers. Criterion 11 is child 2's; criterion 15 belongs to neither child alone — each child's pull request carries the half its repository's commands cover, and P6-N089's own check node reads it as question 6. The command, its templates, its report and its tests, as the plan's "The design" and "The files written" fix them. It writes no vendored file (P6-N088's work, step 5 of onboarding) and nothing the owner holds: not the grant, not the GitHub App, not MCP_PROJECTS (P6-N087), not the cloud environment, not a scheduled task or its token. D808 (which address a newly enlisted project is given) and D809 (where the service-owned-file guard lands in a project's CI) stand parked on P6-N089. Neither stops this step: D808's default keeps --url required, which every criterion here assumes, and D809's default changes a sentence of the onboarding page, which is child 2's work.
-    - check: **Verification of The enlistment command in plan-state** (P6-N093, specified) [majodali/project-orchestrator-service]
-      P6-N090 is verified against its outcome.
-      [plan](plans/p6-n089-enlistment-command.md), [spec](specs/p6-n089-enlistment-command.md)
   - **Onboarding a project names the enlistment command** (P6-N091, specified)
     Onboarding a project describes the command at steps 3, 4, 8 and 10, says which files it writes and which stay a session's or the owner's, and no longer lists P6-N089 as planned.
     after P6-N090 · [plan](plans/p6-n089-enlistment-command.md), [spec](specs/p6-n089-enlistment-command.md)
