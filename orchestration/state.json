@@ -2946,7 +2946,7 @@
       "kind": "work",
       "title": "One standard set of copied session files for every project",
       "outcome": "Any orchestrated repository is given the standard set of hooks, guard and role pages by the vendoring generator without being listed in it, so onboarding a project changes nothing in this repository.",
-      "stage": "executing",
+      "stage": "verifying",
       "parent": "P6-N001",
       "repository": null,
       "criteria": [
@@ -3009,6 +3009,25 @@
       "done": null,
       "note": "Added at the owner's instruction, 2026-12-29 (\"If there are any changes we could make simply, immediately then we can include them now. Otherwise, any changes should be handled by their own nodes.\"), on the attached assistant's review of docs/process/onboarding.md (pull request majodali/project-orchestrator#351) for steps that could be automated.\n\nToday plugin/scripts/lib/vendor-cost-hook.ts's VENDORED_FILES needs an entry per consumer, and vendor_cost_hook.ts refuses any other repository; that is onboarding step 5, the one change this repository makes per project (P6-N082 for majodali/vivace-logic).\n\nCriteria for the plan step to refine:\n1. One named standard set, majodali/vivace-logic's list today, serves any consumer with no entry; a consumer keeps an entry only where it differs, as majodali/project-orchestrator-service does.\n2. The closure test covers the standard set: every relative import of a copied file is copied.\n3. The test that an unknown consumer is refused is replaced by one that the standard set is used, named in the pull request as an expectation the new behaviour forces.\n4. docs/process/onboarding.md's step 5 says no change is needed here.\n5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run check, npm test, lint and format pass.",
       "estimateMinutes": 60
+    },
+    {
+      "id": "P6-N092",
+      "kind": "check",
+      "title": "Verification of One standard set of copied session files for every project",
+      "outcome": "P6-N088 is verified against its outcome.",
+      "stage": "specified",
+      "parent": "P6-N088",
+      "repository": null,
+      "after": [],
+      "hold": null,
+      "start": "auto",
+      "nextStep": "execute",
+      "docs": {
+        "plan": "docs/plans/p6-n088-standard-vendored-set.md",
+        "spec": "docs/specs/p6-n088-standard-vendored-set.md"
+      },
+      "done": null,
+      "note": null
     },
     {
       "id": "P6-N089",
@@ -57325,7 +57344,7 @@
       "id": "T1340",
       "node": "P6-N088",
       "step": "execute",
-      "status": "open",
+      "status": "closed",
       "role": "implementer",
       "model": null,
       "session": "session_015Vm2MubeJQgdm6HNnRCtNa",
@@ -57334,11 +57353,11 @@
         "out": null
       },
       "opened": "2026-12-29T21:20:56Z",
-      "closed": null,
+      "closed": "2026-12-29T21:32:08Z",
       "base": "9b7acb138f35baff28c7da55d08c0f9635f8dae0",
-      "ref": null,
-      "pr": null,
-      "summary": "Reduce VENDORED_FILES to a standard set served by default, keeping entries only where a repository deliberately differs; update vendor_cost_hook.ts, tests, and prose per the ten criteria.",
+      "ref": "52a5eea1604d7a678b96d6ae304b483887e9623c",
+      "pr": "majodali/project-orchestrator#360",
+      "summary": "Named the standard set (STANDARD_VENDORED_FILES, vivace-logic's 14 files) and one resolver, vendoredSet; VENDORED_FILES keeps only the service and methodology-tools entries. Generator serves any unlisted repository the standard set, refuses a malformed name. Corrected prose in both scripts, checks.yml and onboarding.md (4 places). All ten criteria met.",
       "notes": null,
       "taken": "service"
     },

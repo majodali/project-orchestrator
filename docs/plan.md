@@ -71,13 +71,13 @@ Gated nodes:
 ## In flight
 
 - Projects served from a checked list, with no deploy to add one (P6-N087) [majodali/project-orchestrator-service] [executing] — T1342
-- One standard set of copied session files for every project (P6-N088) [executing] — T1340
 - The enlistment command in plan-state (P6-N090) [majodali/project-orchestrator-service] [executing] — T1341
 
 ## In progress, children carry the work
 
 - Requirements for adoption by Allegro (P6-N001) [broken-down]
 - vivace-logic worked through the orchestrator (P6-N079) [broken-down]
+- One standard set of copied session files for every project (P6-N088) [verifying]
 - One command that writes a new project's enlistment files (P6-N089) [majodali/project-orchestrator-service] [broken-down]
 - User experience (P5-N001) [broken-down]
 - Analysis of the UI's layout, comprehensibility and workflows (P5-N003) [broken-down]
@@ -1562,7 +1562,7 @@ Note: Added at the owner's instruction, 2026-12-02 ("Record it."). The owner's r
   The deployment reads the repositories it serves from orchestration/projects.json in majodali/project-orchestrator, so adding a project is a merged pull request there and no Deploy.
   [plan](plans/p6-n087-projects-from-a-checked-list.md), [spec](specs/p6-n087-projects-from-a-checked-list.md) · 3 open decisions
   Note: Added at the owner's instruction, 2026-12-29 ("If there are any changes we could make simply, immediately then we can include them now. Otherwise, any changes should be handled by their own nodes."), on the attached assistant's review of docs/process/onboarding.md (pull request majodali/project-orchestrator#351) for steps that could be automated. Today a project is served only once the owner adds it to the MCP_PROJECTS repository variable (PREVIEW_MCP_PROJECTS for the preview) and runs Deploy (template.yaml's McpProjects parameter). That is onboarding step 6 and the only one that needs a deploy. Criteria for the plan step to refine: 1. The served list is read from one checked file in majodali/project-orchestrator, at head, cached as the settings file is; a repository absent from it is refused as today, naming the list's file. 2. The list keeps the owner's control: the file is merged only by the owner, by CODEOWNERS or the merge rule, and the plan step records which. 3. MCP_PROJECTS keeps working until the file exists, and the runbook's "Adding a project" says which wins; the preview's list is handled the same way. 4. The runbook's "Adding a scheduled task" example secret name is corrected to agent/project-orchestrator/<repo>/<role>, the only prefix the execution role reads. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run build, npm test, lint and format pass.
-- **One standard set of copied session files for every project** (P6-N088, executing)
+- **One standard set of copied session files for every project** (P6-N088, verifying)
   Any orchestrated repository is given the standard set of hooks, guard and role pages by the vendoring generator without being listed in it, so onboarding a project changes nothing in this repository.
   [plan](plans/p6-n088-standard-vendored-set.md), [spec](specs/p6-n088-standard-vendored-set.md) · 2 open decisions
   Note: Added at the owner's instruction, 2026-12-29 ("If there are any changes we could make simply, immediately then we can include them now. Otherwise, any changes should be handled by their own nodes."), on the attached assistant's review of docs/process/onboarding.md (pull request majodali/project-orchestrator#351) for steps that could be automated. Today plugin/scripts/lib/vendor-cost-hook.ts's VENDORED_FILES needs an entry per consumer, and vendor_cost_hook.ts refuses any other repository; that is onboarding step 5, the one change this repository makes per project (P6-N082 for majodali/vivace-logic). Criteria for the plan step to refine: 1. One named standard set, majodali/vivace-logic's list today, serves any consumer with no entry; a consumer keeps an entry only where it differs, as majodali/project-orchestrator-service does. 2. The closure test covers the standard set: every relative import of a copied file is copied. 3. The test that an unknown consumer is refused is replaced by one that the standard set is used, named in the pull request as an expectation the new behaviour forces. 4. docs/process/onboarding.md's step 5 says no change is needed here. 5. No assertion in an existing test is removed or weakened; an expectation a new behaviour forces may be updated, each one named in the pull request. npm run check, npm test, lint and format pass.
