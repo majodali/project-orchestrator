@@ -344,7 +344,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 - [ ] **vivace-logic's sessions started by its own scheduled tasks** (P6-N084) [majodali/vivace-logic] — When: after P6-N083. Status: identified, waiting on the owner. Pointer: [plan](plans/p6-n079-vivace-logic.md).
 - [ ] **The first node of vivace-logic done through the orchestrator** (P6-N085) — When: after P6-N084. Status: identified, waiting on a dependency. Pointer: [plan](plans/p6-n079-vivace-logic.md).
 - [ ] **Projects served from a checked list, with no deploy to add one** (P6-N087) [majodali/project-orchestrator-service] — When: not dated. Status: identified, in flight. Pointer: `orchestration/state.json`.
-- [ ] **Copied session files for any project without an entry of its own** (P6-N088) — When: not dated. Status: identified, ready, starts automatically. Pointer: `orchestration/state.json`.
+- [ ] **Copied session files for any project without an entry of its own** (P6-N088) — When: not dated. Status: identified, in flight. Pointer: `orchestration/state.json`.
 - [ ] **One command that writes a new project's enlistment files** (P6-N089) [majodali/project-orchestrator-service] — When: not dated. Status: identified, ready, starts automatically. Pointer: `orchestration/state.json`.
 - [ ] **User experience** (P5-N001) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: `orchestration/state.json`.
 - [ ] **Analysis of the UI's layout, comprehensibility and workflows** (P5-N003) — When: not dated. Status: broken-down, in progress, its children carry the work. Pointer: [plan](plans/p5-n003-view-faults.md), [spec](specs/p5-n003-view-target-form.md).
