@@ -57552,9 +57552,12 @@
       "model": "claude-opus-5",
       "session": "session_015Vm2MsEbi5b9LVa9vGL63W",
       "tokens": {
-        "in": null,
-        "out": null
+        "in": 54,
+        "out": 41705,
+        "cacheRead": 2873181,
+        "cacheWrite": 131631
       },
+      "costSource": "transcript",
       "opened": "2026-12-29T21:50:36Z",
       "closed": "2026-12-29T22:02:01Z",
       "base": "ee9cea139626f5edab5d35bc35b9db5fb1de6a09",
