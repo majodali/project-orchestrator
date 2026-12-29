@@ -70,7 +70,7 @@ Dependencies are in the state file, not in sibling order.
     - P6-N081 [identified] vivace-logic's own session instructions — plan: plans/p6-n079-vivace-logic.md
     - P6-N084 [identified] vivace-logic's sessions started by its own scheduled tasks — plan: plans/p6-n079-vivace-logic.md
     - P6-N085 [identified] The first node of vivace-logic done through the orchestrator — plan: plans/p6-n079-vivace-logic.md
-  - P6-N087 [executing] Projects served from a checked list, with no deploy to add one — plan: plans/p6-n087-projects-from-a-checked-list.md · spec: specs/p6-n087-projects-from-a-checked-list.md
+  - P6-N087 [verifying] Projects served from a checked list, with no deploy to add one — plan: plans/p6-n087-projects-from-a-checked-list.md · spec: specs/p6-n087-projects-from-a-checked-list.md
   - P6-N088 [verifying] One standard set of copied session files for every project — plan: plans/p6-n088-standard-vendored-set.md · spec: specs/p6-n088-standard-vendored-set.md
   - P6-N089 [broken-down] One command that writes a new project's enlistment files — plan: plans/p6-n089-enlistment-command.md · spec: specs/p6-n089-enlistment-command.md
     - P6-N090 [verifying] The enlistment command in plan-state — plan: plans/p6-n089-enlistment-command.md · spec: specs/p6-n089-enlistment-command.md
