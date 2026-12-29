@@ -467,3 +467,9 @@ What this plan asks the owner, ask 3; ratified by the owner as
 |---|---|---|
 | <a id="def-criterion-test"></a>criterion test | The automated test a criterion names as its implementation, held as that criterion's `test`. | [the plan of P5-N128](plans/p5-n128-test-result-on-a-criterion.md), What this plan asks the owner; D728 |
 | <a id="def-tool-report"></a>tool report | The per-test report one tool run carries, read at the point D624 names and judged by nobody. | [the plan of P5-N128](plans/p5-n128-test-result-on-a-criterion.md), What this plan asks the owner; D728 |
+
+## Ratified 2026-12-29, the standard set
+
+| Term | Meaning | Ratified in |
+|---|---|---|
+| <a id="def-standard-set"></a>standard set | The copied session files (hooks, the service-owned-file guard and the three role pages) the vendoring generator gives any orchestrated repository that has no entry of its own. | [Onboarding a project](process/onboarding.md), Simplifications planned; P6-N088's note; the owner, 2026-12-29 ("Ratify standard set") |
