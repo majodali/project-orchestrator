@@ -160,6 +160,9 @@ registers `plugin/scripts/task_cost_hook.ts` after `task_close` and
 `orchestration/state.json`; and `MCP_AUTH_TOKEN` is set where the
 session starts.
 
+The whole onboarding of a project, with who does each step, is
+[Onboarding a project](onboarding.md).
+
 The state file first arrives by one pull request, written by
 `plan-state import` from the project's Backlog. To confirm an
 enlistment, call `service_identity`. If the service cannot be
