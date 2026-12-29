@@ -75179,6 +75179,16 @@
         "node": "P6-N087"
       },
       "text": "task_close for T1338 on P6-N087 (specify) refused at 2026-12-29T21:20:18Z: majodali/project-orchestrator#357 cannot be merged: its checks are failing or still running. GitHub's own answer: mergeable true, mergeable_state unstable. Nothing w"
+    },
+    {
+      "id": "IE-387",
+      "at": "2026-12-29T21:23:19Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P6-N087"
+      },
+      "text": "task_close for T1338 on P6-N087 (specify) refused at 2026-12-29T21:23:18Z: refused: main moved from af2a81bcf672a59c1d70a3c46b00775266456123 since it was read; 2 attempts over 18709ms, the branch kept moving. Nothing was committed; try agai"
     }
   ],
   "flows": {
