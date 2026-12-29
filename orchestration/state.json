@@ -75497,6 +75497,16 @@
         "node": "P6-N090"
       },
       "text": "Criterion 10 names enlist/import/check with no violation, but import --write never writes the renderings check compares against; a render --write step was needed between them (PR #268)."
+    },
+    {
+      "id": "IE-393",
+      "at": "2026-12-29T21:57:45Z",
+      "source": "service",
+      "by": "service",
+      "place": {
+        "node": "P6-N087"
+      },
+      "text": "task_close for T1342 on P6-N087 (execute) refused at 2026-12-29T21:57:45Z: refused: verdicts is only for a verify close, not execute. Nothing was committed."
     }
   ],
   "flows": {
