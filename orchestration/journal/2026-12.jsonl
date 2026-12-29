@@ -7222,3 +7222,4 @@
 {"ts":"2026-12-29T21:22:25Z","event":"step-offered","node":"P6-N090","step":"break down"}
 {"event":"idempotent-result","ts":"2026-12-29T21:22:32Z","tool":"node_add","key":"p6-n089-child1-enlist-command-20261229","argsHash":"ebfd16b1351f44f003f26030bc8913c31705e6677924acd96c85a30289f86fee","result":{"committed":true,"branch":"main","sha":"e5bd0775ed59ff6d763490f14e0f03e73f47ee6b","parentSha":"c6aea655e6590411fc1906352cb607eddf1bc30b","warnings":[],"warningsOmitted":{"count":4,"subjects":["P5-N116","P5-N140","P3-N008","-"]},"nodeId":"P6-N090"}}
 {"ts":"2026-12-29T21:22:39Z","event":"fired","node":"P6-N090","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","session":"session_015Vm2MshGpuz74o2L6ZMnFG","offeredForSeconds":15}
+{"ts":"2026-12-29T21:22:39Z","event":"fired-session","node":"P6-N090","step":"execute","task":"trig_01BU5iiU2c7K1XTyquEbJLMG","sessionId":"cse_015Vm2MuQbHBKN1cQZEm9WwG","sessionUrl":"https://claude.ai/code/cse_015Vm2MuQbHBKN1cQZEm9WwG"}
